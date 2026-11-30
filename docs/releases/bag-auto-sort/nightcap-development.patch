@@ -1,83 +1,85 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -23,0 +24 @@
++| Carried bag sorting and item-move persistence | [Items and economy](references/items.md) / `bag-sorting` |
+--- a/references/items.md
++++ b/references/items.md
+@@ -1,0 +2,6 @@
++
++## Bag sorting live for player QA
++
++`#sortbags` puts ordinary carried-bag items into capacity-compatible slots by category and name. Full bags and separate stacks are supported. The zone moves existing inventory rows in one MariaDB request, verifies expected item IDs, GUIDs and charges, then moves the in-memory instances and refreshes RoF2 slots. Ambiguous database results quarantine the session. Do not retry the request or replay a deployment receipt.
++
++Main 8d026af6 is deployed on LocalDev and OVH on November 30, with zone 123252ca and 12 verified workers on each. The exact predecessor and command registration object were reproduced. The MariaDB client test preserved instance metadata and accepted a subsequent query on the same connection. Source, tests, operator and receipts are in E:/EQ_Local_Dev/_worktrees/bag-auto-sort/docs/releases/bag-auto-sort/. The zone restart activates the command. Reconnect using the installed RoF2 client. Player visual and camp/relog acceptance is open. The public wiki update is staged. Roll back the image with a new backup and preserve completed inventory moves.
 --- a/references/sources.json
 +++ b/references/sources.json
-@@ -364,7 +364,7 @@
-       {
-         "root": "C:/nightcap-development-mmo/zone-studies/lantern-scarp/build",
-         "path": "unity/Assets/Editor/ScarpStudy.cs",
--        "role": "Build Lantern’s scene, calibrate collision, audit routes and package both zones",
-+        "role": "Build Lanternâ€™s scene, calibrate collision, audit routes and package both zones",
-         "revision": "Lantern Scarp linked Windows study 2026-11-26, planning ca231540",
-         "sha256": "d140b6d48fae48e86e035b395108e7dd97b910b390dd47b04bdcd71cedf8a8ae"
-       },
-@@ -23748,6 +23748,50 @@
-         "revision": "Local trailers and owner-directed Lantern music revision 2026-11-27",
-         "sha256": "360fb4094b7e2c924081aca2bf2f1932725f6cbd9133a3cf9fa5683864b96b54"
-       }
+@@ -190 +190,2 @@
+-    "ordinary_ascended_seven_20261127": "Gameplay 4901749f900eb9f365c4d03d5cd4f8a754ec24a4; LocalDev and OVH live, static wiki and live Loot Finder verified, in-game QA open."
++    "ordinary_ascended_seven_20261127": "Gameplay 4901749f900eb9f365c4d03d5cd4f8a754ec24a4; LocalDev and OVH live, static wiki and live Loot Finder verified, in-game QA open.",
++    "bag_sorting_20261130": "Main 8d026af6 gameplay, verified LocalDev and OVH zone 123252ca, player acceptance open, public wiki staged."
+@@ -23750,0 +23752,65 @@
 +    ],
 +    "bag-sorting": [
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
 +        "path": "server-mods/code/zone/bag_sort.h",
-+        "role": "Category and capacity planner",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "da9004a0ab003baac793ed6befe181304747ce0ed2bd346b371388d36205bce3"
++        "role": "Capacity and category planner",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "d11b7e94fe8d6c2ee4404dce8072784269b886188fa96ff4ad7e5d8d29158176"
 +      },
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
 +        "path": "server-mods/code/zone/bag_sort_storage.h",
-+        "role": "Inventory SQL generation",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "ea186080057851293f854ac90ee47b571f7340afb8e8fe8b1c0dfb7cb9d565b3"
++        "role": "Transactional inventory move SQL",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "b0aebb0a3a79e5743a650876b51b60074781de1dcfa3350c18600b6c3414888f"
 +      },
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
 +        "path": "server-mods/code/zone/gm_commands/sort_bags.cpp",
-+        "role": "Player command and transactional moves",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "b06841c21cc64387de08ba17c4f3bacbdd72788c56e92be5027478142d7b59ce"
++        "role": "Player guard, in-memory move and RoF2 refresh",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "d1b22f7f92c28b6a15b3d8e621ab052960d8d2769686da2a471463600b96ea7c"
 +      },
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
 +        "path": "tools/tests/bag_sort_fixture.cpp",
-+        "role": "Planner verification",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "ab9575289389bca492536a31a8f32aa70cb76f75631e5b0068982b53a4ce57aa"
++        "role": "Exhaustive order and capacity fixture",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "328e80faa8ebabccd36dce08ae0718acc41fae227faf54b5ff9f6a1d1a1bb225"
 +      },
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
 +        "path": "tools/tests/test_bag_sort_storage.py",
-+        "role": "MariaDB regression test",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "29789ccd2a356a5d8ebf8bc005a5f2e4def1f9c5c519b46d08b15578523276fd"
++        "role": "MariaDB inventory and fault checks",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "5012b74967d04fb472f3b17ad19ce6ca08dc1ef01e7c37e00979dfa2af62c258"
 +      },
 +      {
 +        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
-+        "path": "docs/releases/bag-auto-sort/README.md",
-+        "role": "Status and player QA",
-+        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
-+        "sha256": "90dedae163ff2a2e919241077f748b3edce2c60faf3d6ddee13875895b5e850b"
++        "path": "docs/releases/bag-auto-sort/native-build.json",
++        "role": "Shipping reproduction and exact effective source fingerprints",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "ae11c413901b0bfe48ad489a7b7104943ef804c5261c1639065215f241db784b"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "docs/releases/bag-auto-sort/production-verified.json",
++        "role": "Production release receipt and acceptance boundary",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "5103c3c5786c415ff7139bafd432fe46596f6254113b07895061e196bbf927f7"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "docs/releases/bag-auto-sort/local-verified.json",
++        "role": "LocalDev release receipt",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "b0bbd1e952b3da010dc6147269bc6bf789e58554951246b4ffb78d7859a5e3db"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "docs/releases/bag-auto-sort/deployment.md",
++        "role": "Activation and rollback",
++        "revision": "8d026af6 gameplay and verified November 30 rollout",
++        "sha256": "48015e7a666d39e7168823a9d2ed10924b1e75001bd566eb3ab99ce6de72b9a2"
 +      }
-     ]
-   }
- }
---- a/references/items.md
-+++ b/references/items.md
-@@ -1,4 +1,8 @@
- # Items, loot, forging and economy
-+
-+## Bag sorting candidate for player QA
-+
-+`#sortbags` groups contents of ordinary carried bags by category and name, subject to bag size. Query topic `bag-sorting` for reviewed implementation and regression fixtures. Slot-only InnoDB updates commit before publishing inventory changes. The zone binary must be rebuilt. Automated planner and MariaDB checks passed November 29, 2026. Server deployment and player acceptance are pending. See `docs/releases/bag-auto-sort/README.md`.
- 
- ## Classic equipment paths Â· November21 deployed
- 
---- a/SKILL.md
-+++ b/SKILL.md
-@@ -21,6 +21,7 @@
- | AA availability, prerequisites and unchanged rank policy | [Multiclass and progression](references/multiclass.md) / `aa-availability` |
- | Quick Buff AA hotkey | [Multiclass and progression](references/multiclass.md) / `quick-buff` |
- | Tradeskills, loot tiers, augments, upgrades, trade/LORE, sell-all | [Items and economy](references/items.md) / `items` |
-+| Carried bag sorting and item-move persistence | [Items and economy](references/items.md) / `bag-sorting` |
- | Visible equipment ornaments, artisan conversion and world drops | [Items and economy](references/items.md) / `visible-ornaments` |
- | Classic stock focus coverage and healing/mana category validation | [Items and economy](references/items.md) / `classic-focus` |
- | Broad Classic stock focus/defensive gear, stacking and regeneration coverage | [Items and economy](references/items.md) / `classic-defense` |

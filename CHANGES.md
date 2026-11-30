@@ -1,6 +1,6 @@
-## November 29, 2026 · Player bag sorting candidate
+## November 30, 2026 · Player bag sorting deployed for QA
 
-The player command `#sortbags` groups items across ordinary carried bags by category and name. Full bags and mixed capacities are supported. Moves keep existing item instances and commit together. Deployment and in-game QA are pending. [Verification and player checks](docs/releases/bag-auto-sort/README.md)
+The player command `#sortbags` groups ordinary carried-bag items by category and name. LocalDev and OVH are running the tested zone with 12 verified workers each. Reconnect and test with an empty cursor. Existing stacks and instance metadata are preserved by the inventory transaction. In-game acceptance is open and the public wiki update is staged. [Deployment and player checks](docs/releases/bag-auto-sort/README.md)
 
 ## November 27, 2026 · 7% Ascended for ordinary equipment and bags
 

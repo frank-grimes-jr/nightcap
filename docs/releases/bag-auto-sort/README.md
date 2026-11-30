@@ -21,8 +21,8 @@ The database test uses a fresh temporary data directory and disables networking.
 
 ## Release status and rollback
 
-Candidate based on main `aaacd09dd`. Compiled and exercised the planner, checked the command translation unit with EQEmu headers and used MariaDB 10.11 for database tests. Production Linux linking, deployment, native client display and player acceptance remain pending. The GitHub integration denied a branch write (403). The shell cannot reach GitHub or open OVH SSH, and the LocalDev Docker engine is unavailable in this session.
+Deployed November 30 from main `8d026af6`. The Linux zone build and exact predecessor reproduction passed. LocalDev and OVH each run 12 verified workers on zone `123252ca`. A normal MariaDB 10.11 client exercised the inventory transaction in a disposable database. Reconnect to use the command. In-game display, inventory interactions, and camp/relog acceptance remain open. Git CLI branch creation and deletion succeeded. [Activation and rollback](deployment.md) · [LocalDev receipt](local-verified.json) · [OVH receipt](production-verified.json).
 
-Deploy a zone binary built against the current retained sources through the normal coordinated release. Check for connected players and verify the image, running workers and player-level command availability before QA. To withdraw the feature, redeploy the preceding zone release. Completed sorts are ordinary saved inventory positions. Preserve legitimate subsequent player changes during rollback.
+To withdraw the feature, use the pinned operator to restore the preceding zone release after a fresh stopped backup. Completed sorts are ordinary saved inventory positions. Preserve legitimate subsequent player changes during rollback.
 
-The command, equipment and Recent changes guides have candidate copy. The existing public wiki uses a separate retained source. Reconcile the three additions there before publication. Home, Features, item catalogs, zone catalogs and balance values have no changes for this command.
+Commands, Equipment and Change Log are updated in the staged public wiki package. The build changed these three pages and search. Publication is pending. [Wiki review](wiki-review.json).
