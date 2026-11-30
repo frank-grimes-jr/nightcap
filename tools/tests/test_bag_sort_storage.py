@@ -15,7 +15,7 @@ def check_storage(server, fixture):
             result = subprocess.run(
                 [server, "--no-defaults", "--bootstrap", "--console", "--skip-networking",
                  "--innodb-buffer-pool-size=16M", f"--datadir={directory}"],
-                input=sql + "\n", text=True, capture_output=True, timeout=40,
+                input=sql + "\n", text=True, errors="replace", capture_output=True, timeout=40,
             )
             if expected_error:
                 assert result.returncode and expected_error.lower() in (result.stderr + result.stdout).lower(), (result.returncode, result.stderr[-1600:], result.stdout[-400:])
@@ -36,6 +36,7 @@ INSERT INTO inventory VALUES (7,251,8,111,12,'augments'),(7,252,8,222,1,'bound')
         bootstrap(setup + "START TRANSACTION;\n" + stage + ";\n" + check("ROW_COUNT()=3"))
         # The open transaction above ended with a disconnect.
         bootstrap("USE bagtest;\n" + check(original))
+        bootstrap("USE bagtest;\nSTART TRANSACTION;\n" + transaction + ";", "Bag storage unavailable")
         bootstrap("USE bagtest;\nUPDATE inventory SET charges=11 WHERE character_id=7 AND slot_id=251;\n"
                   "START TRANSACTION;\n" + stage + ";\n" + check("ROW_COUNT()=2") + "\nROLLBACK;\n" + check(original))
         bootstrap("USE bagtest;\n" + transaction + ";", "Bag inventory changed")
