@@ -37,4 +37,20 @@ inline Updates BuildUpdates(uint32_t character, const std::vector<Move> &moves)
 			" AND slot_id IN (" + staged + ")"
 	};
 }
+
+// One MariaDB request owns the shared zone connection from START through COMMIT.
+// There are no intermediate result sets or opportunities for an unrelated save
+// to join this transaction. A lost acknowledgement must never be retried.
+inline std::string Transaction(uint32_t character, const std::vector<Move> &moves)
+{
+	const auto sql = BuildUpdates(character, moves);
+	const auto check = " IF ROW_COUNT()<>" + std::to_string(moves.size()) +
+		" THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Bag inventory changed'; END IF; ";
+	return "BEGIN NOT ATOMIC IF @@in_transaction<>0 OR NOT EXISTS (SELECT 1 FROM information_schema.TABLES "
+		"WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='inventory' AND ENGINE='InnoDB') THEN "
+		"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Bag storage unavailable'; END IF; "
+		"BEGIN DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END; "
+		"START TRANSACTION; " + sql.stage + ";" + check + sql.place + ";" + check + "COMMIT; END; END";
+}
+
 }

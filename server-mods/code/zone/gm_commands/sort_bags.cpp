@@ -7,31 +7,6 @@
 
 using namespace NightcapBagSort;
 
-namespace {
-bool SaveMoves(uint32 character, const std::vector<Move> &moves)
-{
-	const auto sql = BuildUpdates(character, moves);
-	const auto query = [](const std::string &statement) { return database.QueryDatabase(statement, false); };
-	auto ready = query("SELECT @@in_transaction=0 AND ENGINE='InnoDB' FROM information_schema.TABLES "
-		"WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='inventory'");
-	if (!ready.Success() || ready.RowCount() != 1 || !ready.begin()[0] || ready.begin()[0][0] != '1') { return false; }
-	if (!query("START TRANSACTION").Success()) { return false; }
-	try {
-		for (const auto *statement : {&sql.stage, &sql.place}) {
-			const auto result = query(*statement);
-			if (!result.Success() || result.RowsAffected() != moves.size()) {
-				query("ROLLBACK");
-				return false;
-			}
-		}
-		return query("COMMIT").Success();
-	} catch (...) {
-		query("ROLLBACK");
-		throw;
-	}
-}
-}
-
 void Client::SortBags()
 {
 	if (!client_data_loaded || !m_pet_armor_transfer_valid || IsZoning() || IsDead() || IsEngaged() ||
@@ -83,7 +58,7 @@ void Client::SortBags()
 	}
 	std::vector<std::unique_ptr<EQ::ItemInstance>> held(moves.size());
 	try {
-		if (!SaveMoves(CharacterID(), moves)) {
+		if (!database.QueryDatabase(Transaction(CharacterID(), moves), false).Success()) {
 			QuarantineItemTransfer("Your bag sort could not be confirmed. Reconnect to reload your inventory.");
 			return;
 		}

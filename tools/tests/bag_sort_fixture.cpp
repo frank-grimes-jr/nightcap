@@ -10,8 +10,9 @@ using namespace NightcapBagSort;
 int main(int argc, char **argv)
 {
 	if (argc == 2 && std::string(argv[1]) == "--sql") {
-		const auto updates = BuildUpdates(7, {{251,252,8,111,12}, {252,253,8,222,1}, {253,251,9,333,32767}});
-		std::cout << updates.stage << "\n" << updates.place << "\n";
+		const std::vector<Move> moves = {{251,252,8,111,12}, {252,253,8,222,1}, {253,251,9,333,32767}};
+		const auto updates = BuildUpdates(7, moves);
+		std::cout << updates.stage << "\n" << updates.place << "\n" << Transaction(7, moves) << "\n";
 		return 0;
 	}
 	using namespace EQ::item;

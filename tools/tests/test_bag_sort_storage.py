@@ -9,7 +9,7 @@ import tempfile
 
 
 def check_storage(server, fixture):
-    stage, place = subprocess.check_output([*fixture, "--sql"], text=True).splitlines()
+    stage, _, transaction = subprocess.check_output([*fixture, "--sql"], text=True).splitlines()
     with tempfile.TemporaryDirectory(prefix="nightcap-bags-") as directory:
         def bootstrap(sql, expected_error=None):
             result = subprocess.run(
@@ -38,12 +38,12 @@ INSERT INTO inventory VALUES (7,251,8,111,12,'augments'),(7,252,8,222,1,'bound')
         bootstrap("USE bagtest;\n" + check(original))
         bootstrap("USE bagtest;\nUPDATE inventory SET charges=11 WHERE character_id=7 AND slot_id=251;\n"
                   "START TRANSACTION;\n" + stage + ";\n" + check("ROW_COUNT()=2") + "\nROLLBACK;\n" + check(original))
-        bootstrap("USE bagtest;\nUPDATE inventory SET charges=12 WHERE character_id=7 AND slot_id=251;\n"
-                  "INSERT INTO inventory VALUES(7,10251,90,123,1,'reserved');\nSTART TRANSACTION;\n" +
-                  stage + ";", "duplicate")
-        bootstrap("USE bagtest;\n" + check(original) + "\nDELETE FROM inventory WHERE character_id=7 AND slot_id=10251;\n"
-                  "START TRANSACTION;\n" + stage + ";\n" + check("ROW_COUNT()=3") + "\n" +
-                  place + ";\n" + check("ROW_COUNT()=3") + "\nCOMMIT;")
+        bootstrap("USE bagtest;\n" + transaction + ";", "Bag inventory changed")
+        bootstrap("USE bagtest;\n" + check(original) + "\nUPDATE inventory SET charges=12 WHERE character_id=7 AND slot_id=251;\n"
+                  "INSERT INTO inventory VALUES(7,10251,90,123,1,'reserved');\n" +
+                  transaction + ";", "duplicate")
+        bootstrap("USE bagtest;\n" + check(original) + "\nDELETE FROM inventory WHERE character_id=7 AND slot_id=10251;\n" +
+                  transaction + ";")
         bootstrap("USE bagtest;\n" + check(
             "SELECT COUNT(*)=4 FROM inventory WHERE (character_id,slot_id,guid,charges,metadata) IN "
             "((7,252,111,12,'augments'),(7,253,222,1,'bound'),(7,251,333,32767,'ornament'),(8,251,111,12,'other character'))"
