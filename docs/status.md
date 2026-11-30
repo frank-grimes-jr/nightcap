@@ -1,3 +1,7 @@
+## November 29, 2026 · Player bag sorting candidate
+
+The player command `#sortbags` groups items across ordinary carried bags by category and name. Full bags and mixed capacities are supported. Moves keep existing item instances and commit together. Deployment and in-game QA are pending. [Verification and player checks](releases/bag-auto-sort/README.md)
+
 ## November 27, 2026 · Universal 7% Ascended ordinary drops live
 
 All eligible ordinary equipment and bags now have a 7% Ascended chance per fresh drop. OVH reopened with 12 healthy zone workers. Production rules and the tested native binary were verified after startup. [Live receipt](releases/ascended-seven-20261127/ops/production-verified.json) [Release and player checks](releases/ascended-seven-20261127/README.md)
