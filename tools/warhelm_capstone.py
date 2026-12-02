@@ -44,9 +44,8 @@ def run():
         for mode in ('Grind','Raid'):
             for seed in (101,2718,8675309):
                 enemy=dict(boss,id=32040)
-                if mode=='Raid':enemy['hp']=int(enemy['hp']*1.35)
                 sql(insert('npc_types',enemy).replace('INSERT INTO','REPLACE INTO',1))
-                data=copy.deepcopy(base);data['encounter']['chapterhouse_raid']=mode=='Raid'
+                data=copy.deepcopy(base)
                 name=f'sk-{boss["id"]}-{mode.lower()}-{seed}'
                 output=execute(name,data,seed)
                 assert output['encounter']['trace'][0]['npc_hp']==enemy['hp']

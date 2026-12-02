@@ -2,7 +2,6 @@
 #include "common/dungeon_catalog.h"
 #include <array>
 #include <cstdint>
-#include <limits>
 
 namespace NightcapDungeon {
 constexpr uint64_t Revision = 2026101601;
@@ -50,15 +49,6 @@ inline uint32_t BossItem(unsigned dungeon, unsigned design, Quality quality) {
 inline uint32_t FinalBossItem(unsigned dungeon, unsigned band, unsigned design, Quality quality) {
 	if (dungeon>=DungeonCount || band>=4 || design>=3 || unsigned(quality)<1 || unsigned(quality)>2) { return 0; }
 	return BossItem(dungeon,design,quality);
-}
-inline int64_t Scale(int64_t value, unsigned percent) {
-	if (value <= 0) { return value; }
-	if (!percent) { return 0; }
-	const auto limit = std::numeric_limits<int64_t>::max();
-	const auto whole=value/100;
-	const auto fraction=(uint64_t(value%100)*percent)/100;
-	if (whole>limit/percent || uint64_t(whole*percent)>uint64_t(limit)-fraction) { return limit; }
-	return whole*percent+fraction;
 }
 // Persisted seed; domains separate personal designs, quality and corpse rolls.
 // This is deterministic random selection, never an authorization token.

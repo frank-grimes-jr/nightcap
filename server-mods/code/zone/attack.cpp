@@ -4151,7 +4151,6 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 		damage = lua_ret;
 	}
 #endif
-	if (damage > 0 && NightcapDungeon::RaidNPC(attacker)) { damage = NightcapDungeon::Scale(damage, 115); }
 	// This method is called with skill_used=ABJURE for Damage Shield damage.
 	bool FromDamageShield = (skill_used == EQ::skills::SkillAbjuration);
 	bool ignore_invul = false;

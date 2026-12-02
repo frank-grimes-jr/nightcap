@@ -337,11 +337,6 @@ bool Boot() {
 		return true;
 	} catch (const std::exception &e) { healthy=false; LogError("Dungeon boot refused: [{}]",e.what()); return false; }
 }
-bool RaidNPC(Mob *mob) {
-	return Managed() && current.mode==Mode::Raid && mob && mob->IsNPC() && !mob->IsPet() && !mob->HasOwner() &&
-		!mob->IsMerc() && !mob->CastToNPC()->GetSwarmOwner() && mob->CastToNPC()->GetSpawnPointID()>0 &&
-		mob->GetClass()<=16 && mob->GetNPCTypeID()!=current.dungeon->keeper && mob->GetNPCTypeID()!=SkyKeyService;
-}
 bool SelectSpawn(uint32_t spawn, uint32_t &npc) {
 	if (Lantern::owned) { return false; }
 	if (!Managed()) { return true; }

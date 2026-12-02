@@ -302,7 +302,6 @@ bool Spawn2::Process() {
 			npc->SaveGuardSpot(glm::vec4(npc->GetX(), npc->GetY(), npc->GetZ(), heading));
 			npc->SetPosition(restored_position.x, restored_position.y, restored_position.z);
 		}
-		if (NightcapDungeon::RaidNPC(npc)) { npc->SetHP(npc->GetMaxHP()); }
 
 		npcthis = npc;
 

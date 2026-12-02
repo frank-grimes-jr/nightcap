@@ -22,7 +22,6 @@ bool Campaign(); // reserved Last Lantern instance; includes disabled recovery
 // suspension so quest callbacks cannot fall through to public-zone behavior.
 std::string RunID();
 float ExperienceModifier(float ordinary);
-bool RaidNPC(Mob *npc);
 bool SelectSpawn(uint32_t spawn, uint32_t &npc);
 void PrivateSpawns(std::vector<Spawn2Repository::Spawn2> &spawns);
 void RestoreTimers(std::unordered_map<uint32_t,uint32_t> &timers);

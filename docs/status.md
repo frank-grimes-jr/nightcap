@@ -1,3 +1,7 @@
+## November 30, 2026 · Raid instance difficulty candidate
+
+Raid enemies use native health and outgoing damage. In-game QA and deployment are pending. [Verification and player checks](dungeons/raid-native-difficulty.md)
+
 ## November 29, 2026 · Player bag sorting candidate
 
 The player command `#sortbags` groups items across ordinary carried bags by category and name. Full bags and mixed capacities are supported. Moves keep existing item instances and commit together. Deployment and in-game QA are pending. [Verification and player checks](releases/bag-auto-sort/README.md)

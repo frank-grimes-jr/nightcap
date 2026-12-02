@@ -1,3 +1,7 @@
+## November 30, 2026 · Raid instance difficulty
+
+Removed the Raid-only 35% bonus to NPC health and 15% outgoing damage bonus. The existing saved-HP setter caps a resumed enemy at its current maximum. This zone change requires a zone build. Player acceptance is pending.
+
 ## November 29, 2026 · Player bag sorting candidate
 
 The player command `#sortbags` groups items across ordinary carried bags by category and name. Full bags and mixed capacities are supported. Moves keep existing item instances and commit together. Deployment and in-game QA are pending. [Verification and player checks](docs/releases/bag-auto-sort/README.md)

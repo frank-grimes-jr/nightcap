@@ -113,7 +113,7 @@ struct Content {
 } content_db;
 namespace NightcapDungeon {
 bool managed=false;
-bool RequiredSpawn(uint32){return false;} bool Managed(){return managed;} bool RaidNPC(NPC*){return managed;}
+bool RequiredSpawn(uint32){return false;} bool Managed(){return managed;}
 }
 namespace NightcapLoot {
 void StampRestoredDropIDs(NPC*,const std::string&,uint32,int){}
