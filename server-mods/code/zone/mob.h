@@ -255,6 +255,8 @@ public:
 	virtual void DoRiposte(Mob* defender);
 	void ApplyMeleeDamageMods(uint16 skill, int64 &damage, Mob * defender = nullptr, ExtraAttackOptions *opts = nullptr);
 	int ACSum(bool skip_caps = false);
+	int GetShieldACBonus();
+	bool CanApplyItemBonuses(const EQ::ItemInstance* inst, bool is_augment, bool is_tribute, bool is_ammo_item) const;
 	inline int GetDisplayAC() { return 1000 * (ACSum(true) + compute_defense()) / 847; }
 	int offense(EQ::skills::SkillType skill);
 	int GetBestMeleeSkill();

@@ -1,3 +1,7 @@
+## December 3, 2026 · Heroic STR and shield AC candidate
+
+Post-cap heroic STR AC and consistent shield/augment protection are implemented for validation. No active server changes or production deployment are claimed. Main remains gated by owner in-game sign-off. [Evidence and exact checks](combat/heroic-shield-ac/README.md)
+
 ## November 27, 2026 · Universal 7% Ascended ordinary drops
 
 The tested update gives all eligible ordinary equipment and bags the same 7% Ascended chance per drop. The native test covers every outcome for five representative item types. [Release and player checks](releases/ascended-seven-20261127/README.md)

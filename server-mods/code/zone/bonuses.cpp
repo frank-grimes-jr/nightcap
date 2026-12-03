@@ -270,38 +270,71 @@ void Mob::ProcessItemCaps()
 	}
 }
 
-void Mob::AddItemBonuses(const EQ::ItemInstance* inst, StatBonuses* b, bool is_augment, bool is_tribute, int recommended_level_override, bool is_ammo_item) {
+bool Mob::CanApplyItemBonuses(const EQ::ItemInstance* inst, bool is_augment, bool is_tribute, bool is_ammo_item) const {
 	if (!inst || !inst->IsClassCommon()) {
-		return;
+		return false;
 	}
 
-	if (!is_augment && NightcapRaidAug::IsReward(inst->GetID())) { return; }
+	if (!is_augment && NightcapRaidAug::IsReward(inst->GetID())) { return false; }
 
 	if (inst->GetAugmentType() == 0 && is_augment) {
-		return;
+		return false;
 	}
 
 	const auto* item = inst->GetItem();
 	if (!item) {
-		return;
+		return false;
 	}
 
 	// multiclass: bonuses apply if any held class can equip the item
 	if (IsClient() && !is_tribute && !CastToClient()->CanEquipItem(item)) {
 		if (item->ItemType != EQ::item::ItemTypeFood && item->ItemType != EQ::item::ItemTypeDrink) {
-			return;
+			return false;
 		}
 	}
 
-	const auto current_level = GetLevel();
 
-	if (IsClient() && current_level < inst->GetItemRequiredLevel(true)) {
-		return;
+	if (IsClient() && GetLevel() < inst->GetItemRequiredLevel(true)) {
+		return false;
 	}
 
 	if (is_ammo_item) {
-		return;
+		return false;
 	}
+
+	return true;
+}
+
+int Mob::GetShieldACBonus()
+{
+	if (!IsClient()) { return 0; }
+	const auto* shield = GetInv().GetItem(EQ::invslot::slotSecondary);
+	if (!CanApplyItemBonuses(shield, false, false, false) ||
+		shield->GetItem()->ItemType != EQ::item::ItemTypeShield) { return 0; }
+
+	// Use the same host recommendation and per-component rounding as AddItemBonuses.
+	// Only item AC belongs here: applying worn effects again would add soft AC and
+	// mutate faction/spell state during an otherwise read-only mitigation query.
+	const auto recommended_level = shield->GetItemRecommendedLevel(true);
+	auto ac_bonus = [&](const EQ::ItemInstance* inst) -> int {
+		return GetLevel() >= recommended_level ? inst->GetItem()->AC :
+			CalcRecommendedLevelBonus(GetLevel(), recommended_level, inst->GetItem()->AC);
+	};
+	int ac = ac_bonus(shield);
+	for (int i = EQ::invaug::SOCKET_BEGIN; i <= EQ::invaug::SOCKET_END; ++i) {
+		const auto* augment = shield->GetAugment(i);
+		if (!CanApplyItemBonuses(augment, true, false, false)) { continue; }
+		// Raid rewards can contribute only from their selected chest socket.
+		if (NightcapRaidAug::IsReward(augment->GetID())) { continue; }
+		ac += ac_bonus(augment);
+	}
+	return ac;
+}
+
+void Mob::AddItemBonuses(const EQ::ItemInstance* inst, StatBonuses* b, bool is_augment, bool is_tribute, int recommended_level_override, bool is_ammo_item) {
+	if (!CanApplyItemBonuses(inst, is_augment, is_tribute, is_ammo_item)) { return; }
+	const auto* item = inst->GetItem();
+	const auto current_level = GetLevel();
 
 	const auto recommended_level = is_augment ? recommended_level_override : inst->GetItemRecommendedLevel(true);
 	const bool meets_recommended = (IsNPC() && !RuleB(Items, NPCUseRecommendedLevels)) || current_level >= recommended_level;
