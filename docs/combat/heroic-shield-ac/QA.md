@@ -1,6 +1,6 @@
 # Heroic STR and shield AC candidate QA
 
-December 3, 2026: source candidate only. Deployment and owner in-game acceptance are OPEN. Automated fixture/build results belong in their generated evidence; this checklist does not claim they passed or replace actual combat.
+December 3, 2026: installed on LocalDev/test. Owner in-game acceptance and main/production promotion are OPEN. Automated fixture/build results belong in their generated evidence; this checklist does not claim they passed or replace actual combat.
 
 ## Setup and evidence
 
