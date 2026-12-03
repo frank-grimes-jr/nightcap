@@ -43,7 +43,7 @@ def main():
     for filename, signatures in functions.items():
         raw = (zone / filename).read_bytes()
         hashes[filename] = hashlib.sha256(raw).hexdigest()
-        chunks.extend(extract(raw.decode(), s) for s in signatures)
+        chunks.extend(extract(raw.decode().replace("\r\n", "\n"), s) for s in signatures)
     header = (zone / "mob.h").read_text()
     hashes["mob.h"] = hashlib.sha256((zone / "mob.h").read_bytes()).hexdigest()
     display = extract(header, "inline int GetDisplayAC()")
@@ -59,7 +59,7 @@ def main():
         template = "#define HAVE_BASELINE 1\n" + template
     source = template.replace("// EXTRACTED_FUNCTIONS", "\n\n".join(chunks))
     if args.emit_source:
-        args.emit_source.write_text(source, encoding="utf-8")
+        args.emit_source.write_text(source, encoding="utf-8", newline="\n")
         print(json.dumps({"source_sha256": hashes, "baseline": str(args.baseline_zone), "generated_only": True}, indent=2))
         return
     compiler = args.compiler or shutil.which("clang++") or shutil.which("g++")
@@ -68,7 +68,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="heroic-shield-ac-") as temp:
         source_path = Path(temp) / "fixture.cpp"
         binary = Path(temp) / "fixture.exe"
-        source_path.write_text(source, encoding="utf-8")
+        source_path.write_text(source, encoding="utf-8", newline="\n")
         subprocess.run([compiler, "-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror",
                         str(source_path), "-o", str(binary)], check=True)
         subprocess.run([str(binary)], check=True)
