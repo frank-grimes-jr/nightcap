@@ -1,0 +1,23 @@
+{
+  "status": "installed_and_source_fingerprints_verified",
+  "code_revision": "32521ee89",
+  "files": [
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\SKILL.md",
+      "sha256": "ab3fe0f3761309471a1d0cf8fd54fcf9485678fd4cd53045c7aca574ca1fd841",
+      "matches_applied_patch": true
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\items.md",
+      "sha256": "f0655e0556fd7d52542968ae408ad4df72a5703478cc6870b656901e85355b77",
+      "matches_applied_patch": true
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\sources.json",
+      "sha256": "d94b6a67331fca8a8b408924b07bb15ce31f910f5f119804ff772ec15c930bb7",
+      "matches_applied_patch": true
+    }
+  ],
+  "context": "16 reviewed entries unchanged",
+  "creator_validator": "Unavailable in host Python: PyYAML is missing; frontmatter/routing manually checked"
+}
