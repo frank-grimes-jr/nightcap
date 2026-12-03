@@ -1,0 +1,11 @@
+# Heroic STR and shield AC
+
+Accepted intent: implement the historical THJ workbook's one hard AC per ten heroic STR and shield soft-cap protection to the best supported understanding, preserving custom content and existing valid shield benefits. The reference is player documentation, not proof of THJ engine internals. Current main ad375c13 and retained shipping zone656b7449 are the source authority.
+
+For players with the existing NightcapTHJBehaviors rule enabled, add the existing cached heroic STR AC bonus once after AC caps, whether unarmed, dual-wielding, two-handed or shielded. Remove its old shield-only soft-cap increment. Reuse existing HeroicStrengthMultiplier/data-bucket accounting; do not change food bonus ordering, melee damage, endurance, class softcaps or returns. Include the contribution in ACSum(true), used by display.
+
+Shield soft-cap protection already works. Preserve its native four-thirds conversion and cap-extension behavior. Correct only confirmed discrepancies: use accepted shield/augment item AC with the same required/class gates, host recommended level and per-component rounding as item bonuses. Worn/spell AC must not enter the shield-only component; invalid raid augments remain excluded. Preserve flag-off, NPC and bot paths.
+
+Files: bonuses.cpp and mob.h for a shared eligibility predicate and side-effect-free shield AC reader; attack.cpp for player AC accounting; the exact retained tune.cpp for matching GM tuning; regression fixtures, native build/evidence, QA, CHANGES/status and scoped wiki/knowledge updates. No schema, item, AA, spell, client protocol or new rule changes.
+
+Proof: failing baseline cases followed by passing actual-source fixtures, all heroic breakpoints below/above cap and multiple levels/held classes, legal/invalid/underrecommended shield augments, ordinary worn AC, flag-off and nonplayer controls, unchanged legal zero-heroic shield baselines, display/tuning parity, and a linked candidate over exact shipping reproduction. Promote through dev/test with explicit owner QA. Main/production/public publication remain separately gated by current AGENTS; this instruction is implementation authority, not recorded player acceptance.

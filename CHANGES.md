@@ -1,3 +1,7 @@
+## December 3, 2026 · Heroic STR and shield AC candidate
+
+Players gain cached heroic STR AC once after mitigation caps, with or without a shield. Shield protection matches eligible base/augment AC and individual recommended-level rounding. Legal shield benefits, custom content and class caps are preserved. Requires a rebuilt zone; no new rules, SQL or client files. Player QA and deployment pending. [Evidence](docs/combat/heroic-shield-ac/README.md)
+
 ## November 27, 2026 · 7% Ascended for ordinary equipment and bags
 
 Weapons, armor, shields, jewelry and bags now use one Ascended band of 700 out of 10,000 eligible drops. The release removes the separate armor bonus and preserves 20% Polished and 5% Exalted. Fresh-install SQL seeds the live rates. The server and Loot Finder use the same distribution. [Verification and in-game QA](docs/releases/ascended-seven-20261127/README.md)
