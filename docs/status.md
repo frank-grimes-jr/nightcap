@@ -1,3 +1,7 @@
+## December 3, 2026 · Heroic STR and shield AC candidate
+
+Post-cap heroic STR AC and consistent shield/augment protection are implemented for validation. No active server changes or production deployment are claimed. Main remains gated by owner in-game sign-off. [Evidence and exact checks](combat/heroic-shield-ac/README.md)
+
 ## November 30, 2026 · Raid instance difficulty candidate
 
 Raid enemies use native health and outgoing damage. In-game QA and deployment are pending. [Verification and player checks](dungeons/raid-native-difficulty.md)

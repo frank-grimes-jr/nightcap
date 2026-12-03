@@ -948,6 +948,8 @@ int Mob::ACSum(bool skip_caps)
 {
 	int ac = 0; // this should be base AC whenever shrouds come around
 	ac += itembonuses.AC; // items + food + tribute
+	const bool hard_heroic_ac = IsClient() && RuleB(Spells, NightcapTHJBehaviors);
+	const int heroic_ac = hard_heroic_ac ? std::max(0, itembonuses.heroic_str_shield_ac) : 0;
 	int shield_ac = 0;
 	if (HasShieldEquipped() && IsOfClientBot()) {
 		auto inst = (IsClient()) ? GetInv().GetItem(EQ::invslot::slotSecondary) : CastToBot()->GetBotItem(EQ::invslot::slotSecondary);
@@ -958,7 +960,11 @@ int Mob::ACSum(bool skip_caps)
 				shield_ac = CalcRecommendedLevelBonus(GetLevel(), inst->GetItemRecommendedLevel(true), inst->GetItemArmorClass(true));
 			}
 		}
-		shield_ac += itembonuses.heroic_str_shield_ac;
+		if (hard_heroic_ac) {
+			shield_ac = GetShieldACBonus();
+		} else {
+			shield_ac += itembonuses.heroic_str_shield_ac;
+		}
 	}
 	// EQ math
 	ac = (ac * 4) / 3;
@@ -1011,7 +1017,9 @@ int Mob::ACSum(bool skip_caps)
 		LogCombatDetail("ACSum ac [{}]", ac);
 	}
 
-	return ac;
+	// Hard heroic AC is independent of the equipped weapon and is never counted
+	// again in the shield cap. Keep it in the uncapped display path as well.
+	return ac + heroic_ac;
 }
 
 int Mob::GetBestMeleeSkill()
