@@ -1,0 +1,27 @@
+{
+  "binaries": {
+    "world": "a641bef73c39fcc37192685bb077f1f5e9acf77dd4d79e7998ae899912eff521",
+    "zone": "123252ca3d4bfe445f96adfe6646d60b4c6b64a8f4f7131b088999e7cefebc3a",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "shared_memory": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe"
+  },
+  "quests": {
+    "quests/fearplane/Cazic_Thule.lua": "a238808244debd1747667f321564abc3d14bd30de1c7d02a77a3b90cb69b2507",
+    "quests/global/global_player.lua": "d195f9be0c49182a0c64c1b4b0389e006aafc5cd89fc2f4cd64306ac3a29b719"
+  },
+  "cache": {
+    "items": "996cc1950ac23d90c6995302fd17d63ff273b46faa72c60b066a74ccaf2fc7f2",
+    "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+  },
+  "base_image": "sha256:6af7785730d1012626ddebfcaa71b383963bd6657706dd925d429826d0f6f553",
+  "base_tag": "nightcap-local:bag-auto-sort-20261130",
+  "source": "887e0a81166993cb868d058f031393294b3cff67",
+  "zone": "a2653757a57698e1bdbbd140d75afab879a6fa6a02c5ffad8347ad01547c0dc1",
+  "operator": {
+    "release.py": "6f5cf8383afa3594f5f34fe9750108b03c27364d181f20ab90cdb7ea970c16c4",
+    "common.py": "f6504f58a8272b02834f073dfd9902bac46c9e036d9a2b558b0101c89cac45ec",
+    "world_count.py": "e877bc0f7f2684597ec9ea930d91ec9a158253d86a48909b6222aaf5592c53f9",
+    "probe.py": "fcce918676c935cacc9a6f7e9b4fbc232cc1c5bdaed30b8c8a2e8eea16beec68"
+  }
+}

@@ -1,6 +1,6 @@
 ## December 3, 2026 · Heroic STR and shield AC candidate
 
-Players gain cached heroic STR AC once after mitigation caps, with or without a shield. Shield protection matches eligible base/augment AC and individual recommended-level rounding. Legal shield benefits, custom content and class caps are preserved. Requires a rebuilt zone; no new rules, SQL or client files. Player QA and deployment pending. [Evidence](docs/combat/heroic-shield-ac/README.md)
+Players gain cached heroic STR AC once after mitigation caps, with or without a shield. Shield protection matches eligible base/augment AC and individual recommended-level rounding. Legal shield benefits, custom content and class caps are preserved. Requires a rebuilt zone; no new rules, SQL or client files. Installed on LocalDev after native/regression validation. Player QA and main/production promotion pending. [Evidence](docs/combat/heroic-shield-ac/README.md)
 
 ## November 30, 2026 · Raid instance difficulty
 

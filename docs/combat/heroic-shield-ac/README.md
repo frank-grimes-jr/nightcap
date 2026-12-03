@@ -14,10 +14,18 @@ Validation passed: 7,544 actual-source fixture assertions and 1,264 reproduced s
 
 LocalDev uses the earlier bag-sort baseline `123252ca3d4bfe445f96adfe6646d60b4c6b64a8f4f7131b088999e7cefebc3a`. `--local-baseline` builds the same patch against that exact source, preserving its unrelated Raid behavior. Do not install the production-baseline binary on LocalDev as an incidental Raid update.
 
-In-game acceptance, main promotion and production activation remain pending. See [QA](QA.md). Current dev/test diverge from main; the candidate is built from current shipping source, not an old dev runtime. No active game runtime or database has been changed by this task.
+In-game acceptance, main promotion and production activation remain pending. See [QA](QA.md). Current dev/test diverge from main; the candidate is built from current shipping source, not an old dev runtime. LocalDev activation completed with zero players, a stopped database backup, 12 zone workers and admission reopened. Only the LocalDev zone image changed; no database content migration was applied. Production is untouched.
 
 ## Review and limits
 
 Independent review found no blocking issue in the shared eligibility predicate, post-cap heroic accounting or side-effect-free shield reader. Existing GetRawACNoShield diagnostics still use raw shield AC; the actual MIT and GetDisplayAC paths use the corrected calculation. TuneACSum retains its preexisting bot-cap differences; player parity is tested. Food heroic ordering and bot/NPC behavior are intentionally preserved.
 
 The Claude audit was rejected by automatic approval review because repository contents could be sent to an external service. Codex review and local native validation were used instead.
+
+## Branch integration
+
+Feature source `887e0a811` was integrated as `52f3e65fd` on dev and merged as `54e0918bb` on test. Only documentation conflicts required adaptation; existing target content was retained. Extracted AC functions match the reviewed native candidate exactly. Main is unchanged. Main-based wiki tests passed 20/20; dev has a preexisting missing `stock-sympathetic` anchor (19/20). Global wiki refresh remains review-required; no publication was performed. Patch-file context whitespace is retained exactly for native reproducibility and excluded from source whitespace checks.
+
+## LocalDev installation verified
+
+Installed AC-only zone `a2653757a57698e1bdbbd140d75afab879a6fa6a02c5ffad8347ad01547c0dc1` in image `sha256:0d0cec8f788b7415f47efe2cd48faa08fef0b29b6c42de6ba292f306b6ff3202`. Twelve workers, unchanged other executables, both caches and paired Cazic/global-player quests verified; admission is open. See local-activation-complete.json and local-activation-backup.json. Guarded operator/rollback is retained at E:/EQ_Local_Dev/artifacts/heroic-shield-ac-20261203/local/release.py; `rollback` restores the prior image without restoring player data. Public wiki remains unpublished and encounter acceptance is open.
