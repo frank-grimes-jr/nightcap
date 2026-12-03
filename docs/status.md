@@ -1,3 +1,7 @@
+## December 3, 2026 · Item Attunement AA candidate
+
+Implemented a General AA that converts one unspent point per use into Power Source item XP at the character's current focused-AA rate. Automated native, atomic SQL and full translation-unit checks cover the candidate; it is not installed or signed/published. Manual native client and combined-build balance QA remain open. [Release scope, pairing and player steps](releases/item-attunement-20261203/README.md).
+
 ## December 3, 2026 · Heroic STR and shield AC candidate
 
 Post-cap heroic STR AC and consistent shield/augment protection are on dev/test and installed on LocalDev, with 12 verified workers and unchanged caches/quests. Production and main are unchanged; owner in-game sign-off is open. [Evidence and exact checks](combat/heroic-shield-ac/README.md)

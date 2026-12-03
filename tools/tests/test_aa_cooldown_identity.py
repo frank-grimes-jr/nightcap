@@ -36,6 +36,7 @@ FIXTURE = r'''
 #include "common/nightcap_aa_policy.h"
 #include "common/aa_availability.h"
 #include "common/imitate_death.h"
+#include "common/item_xp_aa.h"
 using uint8=uint8_t;using uint16=uint16_t;using uint32=uint32_t;using int64=int64_t;
 /* TIMER_DECLARATIONS */
 uint32 clock_now=100000;
@@ -89,6 +90,7 @@ struct PTimerList {
  }
 };
 struct Client;
+namespace NightcapLoot {void AttuneItem(Client*);}
 namespace AA {
 struct Ability {
  int id=0,charges=0,type=0,category=0,grant_only=0,reset_on_death=0;
@@ -182,6 +184,7 @@ struct Client {
  void ExpendAlternateAdvancementCharge(int) {}
  void PublishAACompletion(int);
 };
+namespace NightcapLoot {void AttuneItem(Client* c) {c->casts.push_back(NightcapItemXPAA::RankID);}}
 void check(bool ok,const std::string& why) {if(!ok)throw std::runtime_error(why);}
 std::vector<int> family_representatives;
 void add_rank(int aid,int rid,int ordinal,int spell,int group,int seconds,int expansion,uint32 raw_classes) {
@@ -428,6 +431,22 @@ void completion_pulses() {
  Client c;own(c,258);c.PublishAACompletion(-1);
  check(c.actions.empty(),"invalid completion rank emitted unrelated cooldown pulse");
 }
+void item_attunement_activation() {
+ add_rank(NightcapItemXPAA::Family,NightcapItemXPAA::RankID,1,8,0,0,0,65535);
+ Client c;c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
+ check(c.casts.empty(),"unearned Item Attunement activated");
+ own(c,NightcapItemXPAA::RankID);
+ c.SendAlternateAdvancementRank(NightcapItemXPAA::Family,1);
+ check(c.catalog.back().spell_refresh==1,"Item Attunement Make Hotkey must be enabled");
+ c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
+ c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
+ check(c.casts==std::vector<int>{NightcapItemXPAA::RankID,NightcapItemXPAA::RankID},"repeated conversion dispatch");
+ check(c.actions.size()==2 && c.actions.back().begin==0 && c.actions.back().end==clock_now,"conversion ready packets");
+ check(!c.p_timers.Get(pTimerAAStart+NightcapItemXPAA::Family),"conversion must not start a timer");
+ c.valid=false;c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
+ check(c.casts.size()==2,"invalid ownership activated conversion");
+}
+
 int main(int argc,char** argv) {
  try {
   check(argc==2,"scenario required");content();std::string s=argv[1];
@@ -447,6 +466,7 @@ int main(int argc,char** argv) {
   else if(s=="class-remap")class_remap();
   else if(s=="focused-resend")focused_resend();
   else if(s=="completion-pulses")completion_pulses();
+  else if(s=="item-attunement")item_attunement_activation();
   else if(s=="imitate-death")imitate_death();
   else throw std::runtime_error("unknown scenario");
   std::cout<<s<<": PASS\n";return 0;
@@ -555,6 +575,7 @@ class AACooldownIdentityTests(unittest.TestCase):
     def test_class_slot_remap_preserves_family_deadlines(self): self.scenario("class-remap")
     def test_resend_focus_changes_preserve_stored_remaining_time(self): self.scenario("focused-resend")
     def test_native_successful_completion_pulses_target_catalog_slots(self): self.scenario("completion-pulses")
+    def test_item_attunement_ownership_hotkey_and_repeat_use(self): self.scenario("item-attunement")
     def test_imitate_death_immediate_reuse_stale_waits_and_guards(self): self.scenario("imitate-death")
 
 

@@ -16,7 +16,7 @@ class ItemXPNativeTests(unittest.TestCase):
         award='\n'.join(native.body(source,s) for s in (
             'InventoryRow FromItem(', 'std::vector<std::string> Values(',
             'bool CanTrainItem(', 'static bool TrainingLoreConflict(',
-            'TransferResult AwardItemExperience('))
+            'static TransferResult ApplyItemExperience(', 'TransferResult AwardItemExperience(', 'void AttuneItem('))
         native.FreeTradeTests.compile_run(self,fixture.replace('// NATIVE_METADATA',metadata).replace('// NATIVE_AWARD',award))
 
 

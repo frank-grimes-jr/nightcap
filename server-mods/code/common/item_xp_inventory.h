@@ -32,4 +32,39 @@ inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row aft
 		return sql;
 	} catch (...) { return {}; }
 }
+
+// Both rows change in a single autocommit InnoDB statement. The connected
+// session owns its wallet and pending XP, as in canonical AA purchases. Guard
+// durable expenditure plus the complete item to prevent stale/replayed debits.
+inline std::string PaidUpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row after,
+	uint32_t wallet, uint32_t spent, uint32_t expended, uint32_t partial_aa, uint32_t character_xp)
+{
+	if (!wallet || spent == UINT32_MAX || expended == UINT32_MAX ||
+		before.size() != NightcapBazaar::Columns().size() || before[1] != "21") { return {}; }
+	const auto original = UpdateSQL(before, after);
+	if (original.empty()) { return {}; }
+	const auto where = original.find(" WHERE ");
+	std::string predicate = original.substr(where + 7);
+	// Qualify inventory columns because character_data can share column names.
+	for (const auto &column : NightcapBazaar::Columns()) {
+		const auto key = '`' + column + '`';
+		size_t position = 0;
+		while ((position = predicate.find(key, position)) != std::string::npos) {
+			predicate.insert(position, "inventory."); position += key.size() + 10;
+		}
+	}
+	const auto custom = predicate.find("COALESCE(custom_data,");
+	if (custom == std::string::npos) { return {}; }
+	predicate.insert(custom + 9, "inventory.");
+	return "UPDATE inventory JOIN character_data ON character_data.id=inventory.character_id SET "
+		"inventory.item_id=" + after[2] + ",inventory.color=" + after[4] +
+		",inventory.custom_data=X'" + after[12] +
+		"',character_data.aa_points=" + std::to_string(wallet - 1) +
+		",character_data.aa_points_spent=" + std::to_string(spent + 1) +
+		",character_data.e_expended_aa_spent=" + std::to_string(expended + 1) +
+		",character_data.aa_exp=" + std::to_string(partial_aa) +
+		",character_data.exp=" + std::to_string(character_xp) +
+		" WHERE " + predicate + " AND character_data.aa_points_spent=" + std::to_string(spent) +
+		" AND character_data.e_expended_aa_spent=" + std::to_string(expended);
+}
 }

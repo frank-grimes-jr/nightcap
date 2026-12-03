@@ -12,6 +12,7 @@
 #include "common/item_xp_eligibility.h"
 #include "common/item_xp_metadata.h"
 #include "common/item_xp_inventory.h"
+#include "common/item_xp_aa.h"
 #include "common/paladin_weapon_grip.h"
 #include <algorithm>
 #include <limits>
@@ -428,9 +429,11 @@ static bool TrainingLoreConflict(Client *c, const EQ::ItemInstance *source, cons
 	return false;
 }
 
-TransferResult AwardItemExperience(Client *c, uint64_t experience)
+static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool spend_aa)
 {
 	if (!c || !c->Connected() || !c->ClientDataLoaded() || c->IsDead() || !experience) { return TransferResult::Declined; }
+	if (spend_aa && (!c->HasValidEarnedAAState() || !c->GetAAPoints() ||
+		c->GetPP().aapoints_spent == UINT32_MAX || c->GetEPP().expended_aa == UINT32_MAX)) { return TransferResult::Declined; }
 	const int16 slot = EQ::invslot::slotPowerSource;
 	const auto item = c->GetInv().GetItem(slot);
 	if (!CanTrainItem(c, item)) { return TransferResult::Declined; }
@@ -465,19 +468,33 @@ TransferResult AwardItemExperience(Client *c, uint64_t experience)
 		auto after = Values(FromItem(c->CharacterID(), slot, replacement));
 		before[12] = Hex(item->GetCustomDataString());
 		after[12] = Hex(after_data);
-		const auto sql = NightcapItemXP::UpdateSQL(before, after);
+		// As in canonical AA purchases, the connected session owns newly earned
+		// wallet/progress. Persist it with this debit; never invoke a profile
+		// save before the engine/session guards or overwrite durable expenditure.
+		const auto wallet = spend_aa ? c->GetAAPoints() : 0;
+		const auto spent = spend_aa ? c->GetPP().aapoints_spent : 0;
+		const auto expended = spend_aa ? c->GetEPP().expended_aa : 0;
+		const auto sql = spend_aa ? NightcapItemXP::PaidUpdateSQL(before, after, wallet, spent, expended,
+			c->GetPP().expAA, c->GetPP().exp)
+			: NightcapItemXP::UpdateSQL(before, after);
 		if (sql.empty()) { return TransferResult::Declined; }
 		// A single InnoDB statement commits progress and identity together. No
 		// retries, delete/summon window, independent side table or stale GUID key.
-		auto engine = database.QueryDatabase(std::string("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='inventory' AND ENGINE='InnoDB'"), false);
-		auto triggers = database.QueryDatabase(std::string("SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND EVENT_OBJECT_TABLE='inventory'"), false);
+		const std::string tables = spend_aa ? "IN ('inventory','character_data')" : "='inventory'";
+		auto engine = database.QueryDatabase("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME " + tables + " AND ENGINE='InnoDB'", false);
+		auto triggers = database.QueryDatabase("SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND EVENT_OBJECT_TABLE " + tables, false);
 		auto transaction = database.QueryDatabase(std::string("SELECT @@in_transaction,@@autocommit"), false);
-		if (!engine.Success() || engine.RowCount() != 1 || !engine.begin()[0] || atoi(engine.begin()[0]) != 1 ||
+		if (!engine.Success() || engine.RowCount() != 1 || !engine.begin()[0] || atoi(engine.begin()[0]) != (spend_aa ? 2 : 1) ||
 			!triggers.Success() || triggers.RowCount() != 1 || !triggers.begin()[0] || atoi(triggers.begin()[0]) != 0 ||
 			!transaction.Success() || transaction.RowCount() != 1 || !transaction.begin()[0] || !transaction.begin()[1] ||
 			atoi(transaction.begin()[0]) != 0 || atoi(transaction.begin()[1]) != 1) { return TransferResult::Declined; }
 		const auto updated = database.QueryDatabase(sql, false);
-		if (!updated.Success() || updated.RowsAffected() != 1) { return uncertain(); }
+		if (!updated.Success() || updated.RowsAffected() != (spend_aa ? 2 : 1)) { return uncertain(); }
+		if (spend_aa) {
+			c->GetPP().aapoints = wallet - 1;
+			c->GetPP().aapoints_spent = spent + 1;
+			c->GetEPP().expended_aa = expended + 1;
+		}
 		const auto old_id = item->GetID();
 		if (c->GetInv().PutItem(slot, replacement) != slot) { return uncertain(); }
 		if (old_id != target->ID) {
@@ -491,8 +508,42 @@ TransferResult AwardItemExperience(Client *c, uint64_t experience)
 				c->Message(Chat::Yellow, "%s training: %u%% toward the next quality.", target->Name, Percent(tier, progress.progress));
 			}
 		}
+		if (spend_aa) {
+			c->SendAlternateAdvancementPoints();
+			c->SendAlternateAdvancementStats();
+			c->Message(Chat::Green, "Item Attunement consumed 1 AA point and applied %llu experience to your training item.",
+				static_cast<unsigned long long>(experience));
+		}
 		return TransferResult::Delivered;
 	} catch (...) { return uncertain(); }
+}
+
+TransferResult AwardItemExperience(Client *c, uint64_t experience)
+{
+	return ApplyItemExperience(c, experience, false);
+}
+
+void AttuneItem(Client *c)
+{
+	if (!c || !c->Connected() || !c->ClientDataLoaded()) { return; }
+	if (c->IsDead() || c->IsUnconscious() || c->IsCasting() ||
+		!RuleB(Items, PowerSourceItemXP) || !c->HasValidEarnedAAState()) {
+		c->Message(Chat::Red, "You cannot use Item Attunement right now.");
+		return;
+	}
+	if (!c->GetAAPoints()) {
+		c->Message(Chat::Red, "Item Attunement requires 1 unspent AA point.");
+		return;
+	}
+	const auto experience = NightcapItemXPAA::ExperienceForPoint(c->GetEXPForLevel(c->GetLevel()),
+		c->GetEXPForLevel(c->GetLevel() + 1), RuleI(AA, LevelBasedPointsPerLevel));
+	if (!experience) {
+		c->Message(Chat::Red, "Item Attunement requires level-based AA progression.");
+		return;
+	}
+	if (ApplyItemExperience(c, experience, true) == TransferResult::Declined) {
+		c->Message(Chat::Red, "Item Attunement could not train your Power Source item. No AA point was spent.");
+	}
 }
 
 void RefreshTrainingDisplay(Client *c, int16_t from, int16_t to)

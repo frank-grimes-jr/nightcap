@@ -1,5 +1,8 @@
 {
   "id": "thj-behaviors-20261019",
+  "native_ranks": [
+    {"rank_id": 50001, "ability_id": 30202, "ordinal": 1, "expansion": 0, "level": 1}
+  ],
   "expansion_max": 13,
   "catalog": "tools/fixtures/aa-thj-behaviors-catalog.json.gz",
   "later_exceptions": [
