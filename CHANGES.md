@@ -1,3 +1,7 @@
+## December 3, 2026 · Item Attunement AA candidate
+
+Added a free-to-unlock General AA that permanently spends one unspent AA point per activation on the item training in the Power Source slot. The rate matches the current level's normal experience requirement for one focused AA point. One guarded statement checkpoints wallet, XP, expenditure and item progress together; failed/invalid training costs nothing and uncertain writes require reconnect. New signed client text and a zone build are required. Deployment and player QA are pending. [Implementation, verification and exact QA](docs/releases/item-attunement-20261203/README.md).
+
 ## November 30, 2026 · Raid instance difficulty
 
 Removed the Raid-only 35% bonus to NPC health and 15% outgoing damage bonus. The existing saved-HP setter caps a resumed enemy at its current maximum. This zone change requires a zone build. Player acceptance is pending.

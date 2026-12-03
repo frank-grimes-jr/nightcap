@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "status": "source_candidate_automatically_verified_not_deployed",
+  "item_xp_unittest": {"run": 14, "passed": 12, "skipped": 2},
+  "separate_disposable_paid_database": {
+    "passed": 1,
+    "engine": "MariaDB 10.11, network-disabled disposable container",
+    "cases": ["success", "replay", "full item drift", "pending wallet reduction", "pending wallet earnings", "XP checkpoint", "spent drift", "expended drift", "explicit transaction rollback", "late CHECK failure"],
+    "player_rows_accessed": false
+  },
+  "legacy_inventory_database_test": "Not opted in; no gameplay PEQ row reads or writes",
+  "aa_cooldown_tests": {"passed": 22, "ordered_family_pairs_per_direction_check": 46872, "same_family_rank_cases": 2416},
+  "aa_policy_tests": {"passed": 8, "content_ranks": 1845, "native_ranks": 1, "effective_ranks": 1846},
+  "aa_availability_tests": {"passed": 3, "packet_cases": 5724, "purchase_cases": 5808, "class_sets": 696},
+  "actual_combat_item_award_assertions": {"passed": 35, "failed": 0},
+  "actual_level_aa_assertions": {"passed": 369, "failed": 0},
+  "full_translation_units": {"passed": 2, "linked": false, "evidence": "build.json"},
+  "wiki": {"mirror_tests": 20, "retained_public_source_tests": 19, "node_search_checks": "both passed", "public_outputs": 631, "changed_outputs": 5, "unchanged_outputs": 626, "published": false, "global_refresh": "REVIEW REQUIRED: historical backlog retained"},
+  "independent_review": "No remaining code blocker under the existing one-authoritative-session model; findings resolved in REVIEW.md",
+  "claude_code": "Installed 2.1.183; headless Sonnet unavailable: ConnectionRefused to API. Codex implemented; separate fresh-context reviewer completed review.",
+  "unverified": ["linked release binary", "signed client delivery", "installation", "dev/test promotion", "native free purchase/hotkey/relog display", "combined-build encounter balance", "public wiki publication", "owner acceptance"]
+}

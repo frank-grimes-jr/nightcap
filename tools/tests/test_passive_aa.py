@@ -27,6 +27,7 @@ def function(source, signature):
 
 PRELUDE = r'''
 #include "common/aa_progression.h"
+#include "common/imitate_death.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -103,6 +104,8 @@ struct Client {
     uint32 GetAAXP() { return m_pp.expAA; }
     int GetSpentAA() { return 0; }
     uint32 GetAAPoints() { return m_pp.aapoints; }
+    uint32 GetAA(int) { return 0; } // packet-only Imitate Death ownership boundary
+    void SendAlternateAdvancementTimer(int,int,int) {}
     uint32 GetAAPercent() { return m_epp.perAA; }
     uint64 GetRequiredAAExperience() { return RuleI(AA,ExpPerPoint); }
     bool IsEXPEnabled() { return enabled; }
