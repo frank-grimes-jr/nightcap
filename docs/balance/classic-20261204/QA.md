@@ -26,6 +26,11 @@ spend, gear quality, augments, HA/SD/hSTR, focuses and combat log.
    and AA budgets. Record normal hits, criticals, combat skills, procs and spell
    damage separately. Use the final documented physical changes and expected values;
    do not assume all skills share the weapon multiplier.
+   On a Paladin with held Warrior, verify trained Kick actually makes an attack
+   and shares its ordinary cooldown with Bash. On a legal character with held
+   Berserker, verify Frenzy can make its normal extra rounds regardless of primary
+   class. Releasing the relevant class must remove its access; Monk timers remain
+   separate under their existing rules.
 6. Attempt earned pre-boss builds against Nagafen in Solusek B and the selected
    current Plane of Fear/Hate/Sky encounters. Exclude the boss's own rewards for
    first-kill checks. Record deaths, timeouts, adds, fear/stun, casting failures,

@@ -17,6 +17,15 @@ eligibility, crits and heroic WIS ordering remain. Procs, clicks, skills, period
 healing, other spell IDs and Greater Healing are unchanged by this code delta.
 The actual-method regression covers HA 0–750 and exclusion/preservation controls.
 
+Two current-native controls confirmed class-order bugs. Kick could consume its
+activation without damage for a trained Paladin/Warrior; its qualifying-class gate
+now checks held classes. Frenzy's extra-round rolls now recognize held Berserker
+in both client entry points. The native same-stat Frenzy branch control uses an
+explicitly synthetic primary-class comparison; it is not a legal Human Berserker
+creation example. Skill caps, existing chances, Monk routing, shared cooldowns
+and the Frenzy riposte exclusion remain. Both added regressions went red on the
+old behavior, then the 21-case actual-handler suite passed with the corrections.
+
 Stock item policy is generated from fresh public production captures, pinned stock
 identity/numeric vectors and verified current acquisition. Full rows are guarded;
 only approved HP, mana, HA, SD and heroic STR fields may change. Existing custom
