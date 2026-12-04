@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "database": "nightcap_classic_items_20261204",
+  "rows": 2617,
+  "targets": 2614,
+  "checks": [
+    "forward",
+    "forward idempotence",
+    "rollback",
+    "rollback idempotence",
+    "forward drift atomicity",
+    "missing row atomicity",
+    "rollback drift atomicity"
+  ],
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "before_checksum": "3742954403",
+  "after_checksum": "164439013",
+  "restored_checksum": "3742954403"
+}

@@ -4,6 +4,7 @@ from functools import lru_cache
 import argparse,csv,gzip,hashlib,json
 from pathlib import Path
 import starter_retune,thj_item_parity
+import classic_stock_stats
 from thj_item_migration import migration
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -87,6 +88,7 @@ def top_target(base):
     return target
 
 def tier_target(base,tier):
+    """Historical pinned model; reviewed_target is the authored current policy."""
     if tier not in (1,2,3):raise ValueError('Unknown quality')
     top=top_target(base);target={}
     for field,value in top.items():
@@ -97,6 +99,24 @@ def tier_target(base,tier):
         else:raise ValueError(f'Tier below stock: {base["id"]}/{field}')
     return target
 
+@lru_cache(maxsize=1)
+def reviewed_catalog():
+    catalog=classic_stock_stats.load()
+    ids={int(k) for k in catalog['families']}
+    if not ids<=stock().keys() or ids & (EPICS | starter_retune.APPROVED_IDS):
+        raise ValueError('Authored catalog contains unpinned or protected families')
+    return catalog
+
+def reviewed_target(base,tier):
+    legacy={f:int(base[f]) for f in FIELDS} if tier==0 else tier_target(base,tier)
+    return classic_stock_stats.apply(reviewed_catalog(),int(base['id']),base['Name'],tier,legacy)
+
+def reviewed_bootstrap_sql():
+    def legacy(ident,tier):
+        base=stock()[ident]
+        return {f:int(base[f]) for f in FIELDS} if tier==0 else tier_target(base,tier)
+    return classic_stock_stats.bootstrap_block(reviewed_catalog(),legacy,lambda ident,tier:reviewed_target(stock()[ident],tier))
+
 def plan(current):
     pairs=[];excluded=[];included=[]
     for ident,base in sorted(stock().items()):
@@ -105,15 +125,20 @@ def plan(current):
         normal=current.get(ident)
         if normal is None or normal['Name']!=base['Name'] or any(row is None or row['Name']!=base['Name']+' ('+label+')' for row,(_,label,_) in zip(family,TIERS)):
             excluded.append(dict(id=ident,reason='missing or nonstandard family identity'));continue
-        # Never silently rebaseline a custom Normal definition.
-        drift=[f for f in FIELDS if int(normal[f])!=int(base[f])]
-        if drift:
-            excluded.append(dict(id=ident,reason='Normal numeric drift',fields=drift));continue
-        try:targets={tier:tier_target(base,tier) for _,_,tier in TIERS}
+        authored=str(ident) in reviewed_catalog()['families']
+        try:targets={tier:reviewed_target(base,tier) for tier in range(4)}
         except ValueError as error:
             excluded.append(dict(id=ident,reason=str(error)));continue
+        # Accept complete old or approved vectors, not arbitrary per-field mixes.
+        matches=lambda row,values:all(int(row[f])==v for f,v in values.items())
+        drift=[f for f in FIELDS if int(normal[f])!=int(base[f])]
+        if authored and matches(normal,targets[0]):drift=[]
+        if drift:
+            excluded.append(dict(id=ident,reason='Normal numeric drift',fields=drift));continue
+        if authored and any(not matches(row,tier_target(base,tier)) and not matches(row,targets[tier]) for row,(_,_,tier) in zip(family,TIERS)):
+            excluded.append(dict(id=ident,reason='quality numeric drift'));continue
         included.append(ident)
-        for row,(_,_,tier) in zip(family,TIERS):
+        for tier,row in enumerate([normal]+family):
             after=dict(row);after.update(targets[tier])
             if any(str(after[f])!=str(row[f]) for f in FIELDS):pairs.append((row,after))
     return pairs,dict(included_families=included,excluded_families=excluded)
@@ -151,7 +176,7 @@ def main():
     for name,ps in [('gear-forward.sql.gz',pairs),('gear-rollback.sql.gz',[(new,old) for old,new in pairs])]:
         sql=migration(ps,data['columns']).replace('nightcap_thj_items_20261018','nightcap_thj_stock_20261019')
         (RELEASE/name).write_bytes(gzip.compress(sql.encode(),compresslevel=6,mtime=0))
-    audit.update(changed_definitions=len(pairs),capture_sha256=hashlib.sha256(args.capture.read_bytes()).hexdigest(),normal_modified=False,effects_modified=False,ownership_modified=False)
+    audit.update(changed_definitions=len(pairs),capture_sha256=hashlib.sha256(args.capture.read_bytes()).hexdigest(),normal_modified=any(int(old["id"])<200000 for old,_ in pairs),effects_modified=False,ownership_modified=False)
     (RELEASE/'gear-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     print(json.dumps({k:v for k,v in audit.items() if not k.endswith('_families')}))
 

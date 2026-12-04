@@ -21,10 +21,12 @@ class StockScaling(unittest.TestCase):
         self.assertFalse(s.starter_retune.APPROVED_IDS & s.stock().keys())
         pairs,audit=s.plan({});self.assertFalse(pairs);self.assertEqual(len(audit['excluded_families']),len(s.stock().keys()-s.EPICS))
     def test_full_row_effect_and_socket_preservation_and_custom_normal_exclusion(self):
-        base=dict(next(iter(s.stock().values())));ident=base['id'];current={ident:dict(base)}
-        for offset,label,_ in s.TIERS:current[ident+offset]=dict(base,id=ident+offset,Name=base['Name']+' ('+label+')',focuseffect=43200,augslot1type=7)
+        ident=int(next(iter(s.reviewed_catalog()['families'])));base=dict(s.stock()[ident]);current={ident:dict(base)}
+        for offset,label,tier in s.TIERS:current[ident+offset]=dict(base,**s.tier_target(base,tier),id=ident+offset,Name=base['Name']+' ('+label+')',focuseffect=43200,augslot1type=7)
         pairs,audit=s.plan(current)
-        for old,new in pairs:self.assertEqual(new['focuseffect'],43200);self.assertEqual(new['augslot1type'],7)
+        self.assertTrue(pairs)
+        for old,new in pairs:
+            if new['id']!=ident:self.assertEqual(new['focuseffect'],43200);self.assertEqual(new['augslot1type'],7)
         self.assertEqual(current[ident],base)
         current[ident]['hp']+=1
         self.assertFalse(s.plan(current)[0])
