@@ -1,0 +1,133 @@
+diff --git a/server-mods/code/common/item_xp_aa.h b/server-mods/code/common/item_xp_aa.h
+index 4b9ec771e..152582a18 100644
+--- a/server-mods/code/common/item_xp_aa.h
++++ b/server-mods/code/common/item_xp_aa.h
+@@ -18,6 +18,13 @@ inline uint64_t ExperienceForPoint(uint64_t start, uint64_t end, int points_per_
+ 	return (end - start) / points + ((end - start) % points != 0);
+ }
+ 
++// Convert the entire activation snapshot without overflowing the XP product.
++inline uint64_t ExperienceForPoints(uint64_t start, uint64_t end, int points_per_level, uint32_t points)
++{
++	const auto each = ExperienceForPoint(start, end, points_per_level);
++	return points && each <= UINT64_MAX / points ? each * points : 0;
++}
++
+ // This native-only catalog entry has no SQL migration. Refuse collisions rather
+ // than replacing content. Keep it loaded when training is disabled so earned
+ // ownership can still be resolved and saved.
+diff --git a/server-mods/code/common/item_xp_inventory.h b/server-mods/code/common/item_xp_inventory.h
+index 88def76a3..f6cc436a3 100644
+--- a/server-mods/code/common/item_xp_inventory.h
++++ b/server-mods/code/common/item_xp_inventory.h
+@@ -39,7 +39,7 @@ inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row aft
+ inline std::string PaidUpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row after,
+ 	uint32_t wallet, uint32_t spent, uint32_t expended, uint32_t partial_aa, uint32_t character_xp)
+ {
+-	if (!wallet || spent == UINT32_MAX || expended == UINT32_MAX ||
++	if (!wallet || wallet > UINT32_MAX - spent || wallet > UINT32_MAX - expended ||
+ 		before.size() != NightcapBazaar::Columns().size() || before[1] != "21") { return {}; }
+ 	const auto original = UpdateSQL(before, after);
+ 	if (original.empty()) { return {}; }
+@@ -59,9 +59,9 @@ inline std::string PaidUpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row
+ 	return "UPDATE inventory JOIN character_data ON character_data.id=inventory.character_id SET "
+ 		"inventory.item_id=" + after[2] + ",inventory.color=" + after[4] +
+ 		",inventory.custom_data=X'" + after[12] +
+-		"',character_data.aa_points=" + std::to_string(wallet - 1) +
+-		",character_data.aa_points_spent=" + std::to_string(spent + 1) +
+-		",character_data.e_expended_aa_spent=" + std::to_string(expended + 1) +
++		"',character_data.aa_points=" + std::to_string(0) +
++		",character_data.aa_points_spent=" + std::to_string(spent + wallet) +
++		",character_data.e_expended_aa_spent=" + std::to_string(expended + wallet) +
+ 		",character_data.aa_exp=" + std::to_string(partial_aa) +
+ 		",character_data.exp=" + std::to_string(character_xp) +
+ 		" WHERE " + predicate + " AND character_data.aa_points_spent=" + std::to_string(spent) +
+diff --git a/server-mods/code/zone/advanced_loot_inventory.cpp b/server-mods/code/zone/advanced_loot_inventory.cpp
+index f9ffbfa73..54947fee6 100644
+--- a/server-mods/code/zone/advanced_loot_inventory.cpp
++++ b/server-mods/code/zone/advanced_loot_inventory.cpp
+@@ -508,11 +508,13 @@ static bool TrainingLoreConflict(Client *c, const EQ::ItemInstance *source, cons
+ 	return false;
+ }
+ 
+-static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool spend_aa)
++static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32_t aa_points)
+ {
+ 	if (!c || !c->Connected() || !c->ClientDataLoaded() || c->IsDead() || !experience) { return TransferResult::Declined; }
+-	if (spend_aa && (!c->HasValidEarnedAAState() || !c->GetAAPoints() ||
+-		c->GetPP().aapoints_spent == UINT32_MAX || c->GetEPP().expended_aa == UINT32_MAX)) { return TransferResult::Declined; }
++	const bool spend_aa = aa_points != 0;
++	if (spend_aa && (!c->HasValidEarnedAAState() || c->GetPP().aapoints != aa_points ||
++		aa_points > UINT32_MAX - c->GetPP().aapoints_spent ||
++		aa_points > UINT32_MAX - c->GetEPP().expended_aa)) { return TransferResult::Declined; }
+ 	const int16 slot = EQ::invslot::slotPowerSource;
+ 	const auto item = c->GetInv().GetItem(slot);
+ 	if (!CanTrainItem(c, item)) { return TransferResult::Declined; }
+@@ -550,7 +552,7 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool s
+ 		// As in canonical AA purchases, the connected session owns newly earned
+ 		// wallet/progress. Persist it with this debit; never invoke a profile
+ 		// save before the engine/session guards or overwrite durable expenditure.
+-		const auto wallet = spend_aa ? c->GetAAPoints() : 0;
++		const auto wallet = aa_points;
+ 		const auto spent = spend_aa ? c->GetPP().aapoints_spent : 0;
+ 		const auto expended = spend_aa ? c->GetEPP().expended_aa : 0;
+ 		const auto sql = spend_aa ? NightcapItemXP::PaidUpdateSQL(before, after, wallet, spent, expended,
+@@ -570,9 +572,9 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool s
+ 		const auto updated = database.QueryDatabase(sql, false);
+ 		if (!updated.Success() || updated.RowsAffected() != (spend_aa ? 2 : 1)) { return uncertain(); }
+ 		if (spend_aa) {
+-			c->GetPP().aapoints = wallet - 1;
+-			c->GetPP().aapoints_spent = spent + 1;
+-			c->GetEPP().expended_aa = expended + 1;
++			c->GetPP().aapoints = 0;
++			c->GetPP().aapoints_spent = spent + wallet;
++			c->GetEPP().expended_aa = expended + wallet;
+ 		}
+ 		const auto old_id = item->GetID();
+ 		if (c->GetInv().PutItem(slot, replacement) != slot) { return uncertain(); }
+@@ -590,8 +592,8 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool s
+ 		if (spend_aa) {
+ 			c->SendAlternateAdvancementPoints();
+ 			c->SendAlternateAdvancementStats();
+-			c->Message(Chat::Green, "Item Attunement consumed 1 AA point and applied %llu experience to your training item.",
+-				static_cast<unsigned long long>(experience));
++			c->Message(Chat::Green, "Item Attunement spent %u AA point%s on your training item.",
++				wallet, wallet == 1 ? "" : "s");
+ 		}
+ 		return TransferResult::Delivered;
+ 	} catch (...) { return uncertain(); }
+@@ -599,7 +601,7 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, bool s
+ 
+ TransferResult AwardItemExperience(Client *c, uint64_t experience)
+ {
+-	return ApplyItemExperience(c, experience, false);
++	return ApplyItemExperience(c, experience, 0);
+ }
+ 
+ void AttuneItem(Client *c)
+@@ -610,18 +612,19 @@ void AttuneItem(Client *c)
+ 		c->Message(Chat::Red, "You cannot use Item Attunement right now.");
+ 		return;
+ 	}
+-	if (!c->GetAAPoints()) {
+-		c->Message(Chat::Red, "Item Attunement requires 1 unspent AA point.");
++	const auto points = c->GetPP().aapoints;
++	if (!points) {
++		c->Message(Chat::Red, "Item Attunement requires unspent AA points.");
+ 		return;
+ 	}
+-	const auto experience = NightcapItemXPAA::ExperienceForPoint(c->GetEXPForLevel(c->GetLevel()),
+-		c->GetEXPForLevel(c->GetLevel() + 1), RuleI(AA, LevelBasedPointsPerLevel));
++	const auto experience = NightcapItemXPAA::ExperienceForPoints(c->GetEXPForLevel(c->GetLevel()),
++		c->GetEXPForLevel(c->GetLevel() + 1), RuleI(AA, LevelBasedPointsPerLevel), points);
+ 	if (!experience) {
+ 		c->Message(Chat::Red, "Item Attunement requires level-based AA progression.");
+ 		return;
+ 	}
+-	if (ApplyItemExperience(c, experience, true) == TransferResult::Declined) {
+-		c->Message(Chat::Red, "Item Attunement could not train your Power Source item. No AA point was spent.");
++	if (ApplyItemExperience(c, experience, points) == TransferResult::Declined) {
++		c->Message(Chat::Red, "Item Attunement could not train your Power Source item. No AA points were spent.");
+ 	}
+ }
+ 

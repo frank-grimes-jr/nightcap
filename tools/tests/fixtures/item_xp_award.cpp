@@ -101,7 +101,7 @@ struct Client {
  struct EPP {uint32 expended_aa=2;} epp;
  bool valid_aa=true,unconscious=false,casting=false;int saves=0,aa_packets=0;
  PP& GetPP(){return pp;} EPP& GetEPP(){return epp;}
- uint32 GetAAPoints(){return pp.aapoints;} bool HasValidEarnedAAState(){return valid_aa;}
+ int GetAAPoints(){return pp.aapoints;} bool HasValidEarnedAAState(){return valid_aa;}
  void SendAlternateAdvancementStats(){CHECK(database.committed);++aa_packets;}
  void SendAlternateAdvancementPoints(){CHECK(database.committed);++aa_packets;}
  bool IsUnconscious(){return unconscious;} bool IsCasting(){return casting;}
@@ -175,13 +175,13 @@ int main() {
  {auto c=seed();c.loaded=false;prepare(c);CHECK(AwardItemExperience(&c,1)==TransferResult::Declined);}
  // Paid awards use the actual same item method, including all failure boundaries.
  {auto c=seed();prepare(c);database.paid=true;
-  CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Delivered);
-  CHECK(c.pp.aapoints==2&&c.pp.aapoints_spent==11&&c.epp.expended_aa==3);
+  CHECK(ApplyItemExperience(&c,136500,c.pp.aapoints)==TransferResult::Delivered);
+  CHECK(c.pp.aapoints==0&&c.pp.aapoints_spent==13&&c.epp.expended_aa==5);
   CHECK(c.saves==0&&c.aa_packets==2&&database.updates==1);
-  prepare(c);database.paid=true;CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Delivered);
-  CHECK(c.pp.aapoints==1&&c.pp.aapoints_spent==12&&c.epp.expended_aa==4);}
+  c.pp.aapoints=2;prepare(c);database.paid=true;CHECK(ApplyItemExperience(&c,136500,c.pp.aapoints)==TransferResult::Delivered);
+  CHECK(c.pp.aapoints==0&&c.pp.aapoints_spent==15&&c.epp.expended_aa==7);}
  for(int failure=1;failure<=9;++failure){auto c=seed();prepare(c);database.paid=true;database.failure=failure;
-  CHECK(ApplyItemExperience(&c,136500,true)==(failure<6?TransferResult::Declined:TransferResult::Uncertain));
+  CHECK(ApplyItemExperience(&c,136500,c.pp.aapoints)==(failure<6?TransferResult::Declined:TransferResult::Uncertain));
   CHECK(c.pp.aapoints==3&&c.pp.aapoints_spent==10&&c.epp.expended_aa==2&&!c.aa_packets);
   CHECK(!c.inventory.puts&&c.quarantines==(failure<6?0:1));}
  for(int invalid=0;invalid<7;++invalid){auto c=seed();
@@ -192,15 +192,29 @@ int main() {
   if(invalid==4)c.inventory.slots.clear();
   if(invalid==5)c.inventory.GetItem(21)->definition=database.items[601001];
   if(invalid==6)c.dead=true;
-  prepare(c);CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Declined&&!database.updates);}
+  prepare(c);CHECK(ApplyItemExperience(&c,136500,c.pp.aapoints?c.pp.aapoints:1)==TransferResult::Declined&&!database.updates);}
  {auto c=seed();near_upgrade(c);prepare(c);database.paid=true;c.packet_failure=true;
-  CHECK(ApplyItemExperience(&c,1,true)==TransferResult::Uncertain);
-  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==2&&c.epp.expended_aa==3);}
+  CHECK(ApplyItemExperience(&c,1,c.pp.aapoints)==TransferResult::Uncertain);
+  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==0&&c.epp.expended_aa==5);}
  {auto c=seed();prepare(c);database.paid=true;c.inventory.fail_put=true;
-  CHECK(ApplyItemExperience(&c,1,true)==TransferResult::Uncertain);
-  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==2);}
+  CHECK(ApplyItemExperience(&c,1,c.pp.aapoints)==TransferResult::Uncertain);
+  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==0);}
  {auto c=seed();prepare(c);database.paid=true;AttuneItem(&c);
-  CHECK(database.updates==1&&c.pp.aapoints==2);}
+  CHECK(database.updates==1&&c.pp.aapoints==0&&c.pp.aapoints_spent==13&&c.epp.expended_aa==5);}
+ {auto c=seed();c.pp.aapoints=55;prepare(c);database.paid=true;AttuneItem(&c);
+  CHECK(database.updates==1&&database.queries==4&&c.pp.aapoints==0&&c.pp.aapoints_spent==65&&c.epp.expended_aa==57);
+  CHECK(ReadMetadata(c.inventory.GetItem(21)->GetCustomDataString(),1001,0).progress==NightcapItemXP::Award(55*50,c.GetLevel()));
+  CHECK(c.aa_packets==2&&c.saves==0&&c.inventory.puts==1);
+  prepare(c);AttuneItem(&c);CHECK(database.updates==1&&c.pp.aapoints==0);}
+ {auto c=seed();c.pp.aapoints=UINT32_MAX;c.pp.aapoints_spent=0;c.epp.expended_aa=0;
+  prepare(c);database.paid=true;AttuneItem(&c);
+  CHECK(database.updates==1&&c.pp.aapoints==0&&c.pp.aapoints_spent==UINT32_MAX&&c.epp.expended_aa==UINT32_MAX);
+  CHECK(c.inventory.GetItem(21)->GetID()==601001);}
+ for(int counter=0;counter<2;++counter){auto c=seed();
+  if(counter)c.epp.expended_aa=UINT32_MAX-2;else c.pp.aapoints_spent=UINT32_MAX-2;
+  prepare(c);database.paid=true;AttuneItem(&c);CHECK(!database.updates&&c.pp.aapoints==3);}
+ {auto c=seed();prepare(c);database.paid=true;
+  CHECK(ApplyItemExperience(&c,150,2)==TransferResult::Declined&&!database.queries&&c.pp.aapoints==3);}
  for(int blocked=0;blocked<6;++blocked){auto c=seed();
   points_per_level=20;
   if(blocked==0)c.casting=true;if(blocked==1)c.unconscious=true;

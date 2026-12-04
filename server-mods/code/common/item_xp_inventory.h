@@ -39,7 +39,7 @@ inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row aft
 inline std::string PaidUpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row after,
 	uint32_t wallet, uint32_t spent, uint32_t expended, uint32_t partial_aa, uint32_t character_xp)
 {
-	if (!wallet || spent == UINT32_MAX || expended == UINT32_MAX ||
+	if (!wallet || wallet > UINT32_MAX - spent || wallet > UINT32_MAX - expended ||
 		before.size() != NightcapBazaar::Columns().size() || before[1] != "21") { return {}; }
 	const auto original = UpdateSQL(before, after);
 	if (original.empty()) { return {}; }
@@ -59,9 +59,9 @@ inline std::string PaidUpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row
 	return "UPDATE inventory JOIN character_data ON character_data.id=inventory.character_id SET "
 		"inventory.item_id=" + after[2] + ",inventory.color=" + after[4] +
 		",inventory.custom_data=X'" + after[12] +
-		"',character_data.aa_points=" + std::to_string(wallet - 1) +
-		",character_data.aa_points_spent=" + std::to_string(spent + 1) +
-		",character_data.e_expended_aa_spent=" + std::to_string(expended + 1) +
+		"',character_data.aa_points=" + std::to_string(0) +
+		",character_data.aa_points_spent=" + std::to_string(spent + wallet) +
+		",character_data.e_expended_aa_spent=" + std::to_string(expended + wallet) +
 		",character_data.aa_exp=" + std::to_string(partial_aa) +
 		",character_data.exp=" + std::to_string(character_xp) +
 		" WHERE " + predicate + " AND character_data.aa_points_spent=" + std::to_string(spent) +
