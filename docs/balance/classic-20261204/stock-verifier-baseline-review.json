@@ -1,0 +1,42 @@
+{
+  "head_ref": "1006c55fe220f5d96067a9437936f8a9fc1fb271",
+  "head_generator_matches_head_file": false,
+  "head_generated_equals_working_generated": true,
+  "head_file_equals_working_file": true,
+  "differences": [
+    {
+      "line": 2,
+      "old_excluded": 340,
+      "new_excluded": 55232,
+      "added": 54892,
+      "removed": 0,
+      "only_exclusion_list_changed": true
+    },
+    {
+      "line": 3,
+      "old_excluded": 340,
+      "new_excluded": 55232,
+      "added": 54892,
+      "removed": 0,
+      "only_exclusion_list_changed": true
+    },
+    {
+      "line": 4,
+      "old_excluded": 340,
+      "new_excluded": 55232,
+      "added": 54892,
+      "removed": 0,
+      "only_exclusion_list_changed": true
+    },
+    {
+      "line": 5,
+      "old_excluded": 340,
+      "new_excluded": 55232,
+      "added": 54892,
+      "removed": 0,
+      "only_exclusion_list_changed": true
+    }
+  ],
+  "generated_sha256": "da4ac24702cf29afd7d421d756c6afa838cab8e93d63852c94912e6ac56ad7c1",
+  "generated_bytes": 1371756
+}

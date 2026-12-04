@@ -1,3 +1,11 @@
+## December 4, 2026 · Classic balance candidate
+
+Light Healing's original direct-cast item-HA floor rises to 125%, with Minor Healing's 100% floor, Greater Healing and all proc/click/periodic exclusions preserved. Actual-method regression passes across HA 0–750. Broader rounded stock gear and physical progression are undergoing current-engine validation; this pass is not yet deployed. Custom definitions and AA ranks remain protected. [Scope and QA](docs/balance/classic-20261204/README.md)
+
+Corrected confirmed class-order bugs: trained Kick recognizes qualifying held classes, and held Berserkers receive the existing Frenzy extra-round rolls. Current-level caps, Monk routing, shared cooldowns and Frenzy riposte exclusions remain. Both new actual-handler regressions fail on the old behavior; all 21 handler checks pass on the candidate.
+
+Final rounded stock proposal covers 702 verified Classic families (2,614 definitions), including dropped, crafted and quested equipment. Wisdom/Intelligence roles gain healing/spell stats; missing resource pools gain bounded floors. Original STR-bearing stock receives measured heroic STR floors of 5/5/10/10. Authored targets use multiples of five and preserve stronger values, custom definitions and weapon ratios. Full-row SQL and cache guards pair the content with the zone release. Durable generation uses an explicit guarded overlay to prevent later regeneration undoing the balance pass; later-era unlisted families remain unchanged. Forward/rollback, idempotence and atomic refusal on drift/missing rows pass in the isolated rehearsal. Final encounter and server validation are pending.
+
 ## December 3, 2026 · Item Attunement AA candidate
 
 Added a free-to-unlock General AA that permanently spends one unspent AA point per activation on the item training in the Power Source slot. The rate matches the current level's normal experience requirement for one focused AA point. One guarded statement checkpoints wallet, XP, expenditure and item progress together; failed/invalid training costs nothing and uncertain writes require reconnect. New signed client text and a zone build are required. Deployment and player QA are pending. [Implementation, verification and exact QA](docs/releases/item-attunement-20261203/README.md).

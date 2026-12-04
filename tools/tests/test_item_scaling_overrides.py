@@ -22,7 +22,9 @@ class Regeneration(unittest.TestCase):
         before=combined.original_items();after=combined.proposed_items(combined.after_companions(before))
         sql=['CREATE TEMPORARY TABLE thj_template LIKE peq.items;','CREATE TEMPORARY TABLE items LIKE thj_template;']
         sql.extend(insert('items',row) for row in before.values())
-        sql += [compiler.block(),compiler.block()]
+        # This archived fixture owns the October subset, not the later full
+        # Classic catalog. Current overlay coverage is test_classic_stock_stats.
+        sql += [compiler.block(include_classic=False),compiler.block(include_classic=False)]
         expected=[]
         for row in compiler.overrides():
             fields=sorted(row['fields']);ident=row['id']
@@ -34,7 +36,7 @@ class Regeneration(unittest.TestCase):
     def test_missing_or_renamed_identity_rejected_before_starter_updates(self):
         from pok_hub_migration import read_sql
         before=combined.original_items()
-        guarded=compiler.block().replace('CALL nightcap_reviewed_item_scaling();','''DELIMITER //
+        guarded=compiler.block(include_classic=False).replace('CALL nightcap_reviewed_item_scaling();','''DELIMITER //
 CREATE PROCEDURE nightcap_compiler_test_catch()
 BEGIN
  DECLARE CONTINUE HANDLER FOR SQLEXCEPTION SET @failed=1;

@@ -1,0 +1,9 @@
+{
+  "status": "generated; not applied",
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "definitions": 2614,
+  "files": {
+    "forward.sql": "1799474c528b92241cf769927b715f5c5197b395a5b0411ef83fffe796e865dd",
+    "rollback.sql": "c6b2d3b8903c465b548b8b9fb304a992c8d3afe6beeb63d7943bea4b9868e35d"
+  }
+}
