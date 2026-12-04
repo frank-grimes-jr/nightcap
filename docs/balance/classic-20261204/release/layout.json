@@ -1,0 +1,14 @@
+{
+  "layout": {
+    "size": 1332,
+    "ID": 440,
+    "HP": 508,
+    "Mana": 512,
+    "HealAmt": 980,
+    "SpellDmg": 984,
+    "HeroicStr": 928
+  },
+  "vfs": "/tmp/nightcap-balance-classic-20261204/combined/after/vfs.json",
+  "probe_sha256": "d0032821b89b3e599085b95ed4a7de6e0d474b546109a79127a46791bf234c59",
+  "candidate_zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+}

@@ -1,0 +1,6305 @@
+{
+ "cases": [],
+ "effective_rules": [
+  {
+   "effective": "1000000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:ExpPerPoint",
+   "persisted": "1000000"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:LevelBasedPointsPerLevel",
+   "persisted": "20"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:MaxAAEXPPerKill",
+   "persisted": "-1"
+  },
+  {
+   "effective": "4000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:ModernAAScalingAALimit",
+   "persisted": "4000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:ModernAAScalingAAMinimum",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:ModernAAScalingEnabled",
+   "persisted": "false"
+  },
+  {
+   "effective": "1000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:ModernAAScalingStartPercent",
+   "persisted": "1000.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:NormalizedAAEnabled",
+   "persisted": "false"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:NormalizedAANumberOfWhiteConPerAA",
+   "persisted": "25"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:PassiveExpPercent",
+   "persisted": "10"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:SoundForAAEarned",
+   "persisted": "false"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "AA:UnusedAAPointCap",
+   "persisted": "-1"
+  },
+  {
+   "effective": "10000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:DistanceForRescueAccept",
+   "persisted": "10000.0000000000000"
+  },
+  {
+   "effective": "2500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:DistanceForRescueComplete",
+   "persisted": "2500.0000000000000"
+  },
+  {
+   "effective": "41000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:ItemIDToEnablePorts",
+   "persisted": "41000"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:LDoNBaseTrapDifficulty",
+   "persisted": "15.0000000000000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:LDoNCriticalFailTrapThreshold",
+   "persisted": "10.0000000000000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:LDoNLootCountModifier",
+   "persisted": "10"
+  },
+  {
+   "effective": "625",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:LDoNTrapDistanceUse",
+   "persisted": "625"
+  },
+  {
+   "effective": "9",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:MaxLevelRange",
+   "persisted": "9"
+  },
+  {
+   "effective": "6",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:MaxNumberForGroup",
+   "persisted": "6"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:MinNumberForGroup",
+   "persisted": "2"
+  },
+  {
+   "effective": "40",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Adventure:NumberKillsForBossSpawn",
+   "persisted": "40"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:AggroBotPets",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:AggroPlayerPets",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:AllowTickPulling",
+   "persisted": "false"
+  },
+  {
+   "effective": "40",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:BardAggroCap",
+   "persisted": "40"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:ClientAggroCheckIdleInterval",
+   "persisted": "6000"
+  },
+  {
+   "effective": "1000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:ClientAggroCheckMovingInterval",
+   "persisted": "1000"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:CriticallyWoundedAggroMod",
+   "persisted": "100"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:CurrentTargetAggroMod",
+   "persisted": "0"
+  },
+  {
+   "effective": "0|5013|5014|5023|5032",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Aggro:ExcludedFleeAllyFactionIDs",
+   "persisted": ""
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:InitialAggroBonus",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:InitialPetAggroBonus",
+   "persisted": "100"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:IntAggroThreshold",
+   "persisted": "20"
+  },
+  {
+   "effective": "400",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:MaxScalingProcAggro",
+   "persisted": "400"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:MeleeRangeAggroMod",
+   "persisted": "20"
+  },
+  {
+   "effective": "18",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:MinAggroLevel",
+   "persisted": "18"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:NPCAggroMaxDistanceEnabled",
+   "persisted": "true"
+  },
+  {
+   "effective": "40000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:PetAttackRange",
+   "persisted": "40000.0000000000000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:PetSpellAggroMod",
+   "persisted": "10"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:SittingAggroMod",
+   "persisted": "35"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:SmartAggroList",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:SpellAggroMod",
+   "persisted": "100"
+  },
+  {
+   "effective": "0.75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:TunnelVisionAggroMod",
+   "persisted": "0.7500000000000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:UndeadAlwaysAggro",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Aggro:UseLevelAggro",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Analytics:CrashReporting",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:AuditTrail",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:EnableParcelDelivery",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:EnableWarpToTrader",
+   "persisted": "true"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:MaxBarterSearchResults",
+   "persisted": "200"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:MaxBuyerInventorySearchResults",
+   "persisted": "200"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:MaxSearchResults",
+   "persisted": "200"
+  },
+  {
+   "effective": "0.2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:ParcelDeliveryCostMod",
+   "persisted": "0.2000000029802"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:UseAlternateBazaarSearch",
+   "persisted": "false"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bazaar:VoucherDeliveryCost",
+   "persisted": "200"
+  },
+  {
+   "effective": "5000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AEMezSuccessDelay",
+   "persisted": "5000"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AICastSpellTypeDelay",
+   "persisted": "100"
+  },
+  {
+   "effective": "2500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AICastSpellTypeHeldDelay",
+   "persisted": "2500"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowAIMez",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowAISpellPulling",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowApplyPoisonCommand",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowApplyPotionCommand",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowBotBlockedBuffs",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowBotEquipAnyClassGear",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowBotEquipAnyRaceGear",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowBuffingHealingFamiliars",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCamelCaseNames",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCastAAs",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCharmedPetBuffs",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCharmedPetCures",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCharmedPetHeals",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCommandedCharm",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCommandedLull",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCommandedMez",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCommandedResurrect",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCommandedSummonCorpse",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCopySettingsAnon",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowCrossGroupRaidAssist",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowForcedCastsBySpellID",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowMagicianEpicPet",
+   "persisted": "false"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowMagicianEpicPetLevel",
+   "persisted": "50"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowOwnerOptionAutoDefend",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowPickpocketCommand",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AllowRangedPulling",
+   "persisted": "true"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:AutosaveIntervalSeconds",
+   "persisted": "300"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotArcheryConsumesAmmo",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotBuffLevelRestrictions",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotCharacterLevel",
+   "persisted": "0"
+  },
+  {
+   "effective": "16383",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotExpansionSettings",
+   "persisted": "16383"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotHealOnLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotLevelsWithOwner",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsCanClickItems",
+   "persisted": "true"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsClickItemsMinLvl",
+   "persisted": "1"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsHasteCap",
+   "persisted": "100"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsHastev3Cap",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsIgnoreLevelBasedHasteCaps",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotSoftDeletes",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsRequireLoS",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotsUseLiveBlockedMessage",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:BotThrowingConsumesAmmo",
+   "persisted": "true"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CampTimer",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CanCastIllusionsOnPets",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CanCastPetOnlyOnOthersPets",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CanClickMageEpicV1",
+   "persisted": "true"
+  },
+  {
+   "effective": "13",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CasterStopMeleeLevel",
+   "persisted": "13"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CazicTouchBotsOwner",
+   "persisted": "true"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CommandSpellRank",
+   "persisted": "1"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CopySettingsOwnBotsOnly",
+   "persisted": "true"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CreationLimit",
+   "persisted": "150"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:CrossRaidBuffingAndHealing",
+   "persisted": "true"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:DefaultFollowDistance",
+   "persisted": "20"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:DisableSpecialAbilitiesAtMaxMelee",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:DoResponseAnimations",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:EnableBotTGB",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:Enabled",
+   "persisted": "false"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Bots:EpicPetSpellName",
+   "persisted": ""
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:FinishBuffing",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:GroupBuffing",
+   "persisted": "false"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:HasOrMayGetAggroThreshold",
+   "persisted": "90"
+  },
+  {
+   "effective": "24",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:HealRotationMaxMembers",
+   "persisted": "24"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:HealRotationMaxTargets",
+   "persisted": "12"
+  },
+  {
+   "effective": "562500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:LeashDistance",
+   "persisted": "562500.0000000000000"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:ManaRegen",
+   "persisted": "2.0000000000000"
+  },
+  {
+   "effective": "2000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MaxDelayBetweenInCombatCastAttempts",
+   "persisted": "2000"
+  },
+  {
+   "effective": "2500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MaxDelayBetweenOutCombatCastAttempts",
+   "persisted": "2500"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MaxDistanceRanged",
+   "persisted": "300"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MaxFollowDistance",
+   "persisted": "300"
+  },
+  {
+   "effective": "2500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MaxJitterTimer",
+   "persisted": "2500"
+  },
+  {
+   "effective": "4000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MezAEFailDelay",
+   "persisted": "4000"
+  },
+  {
+   "effective": "1250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MezFailDelay",
+   "persisted": "1250"
+  },
+  {
+   "effective": "2500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MezSuccessDelay",
+   "persisted": "2500"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinDelayBetweenInCombatCastAttempts",
+   "persisted": "500"
+  },
+  {
+   "effective": "1000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinDelayBetweenOutCombatCastAttempts",
+   "persisted": "1000"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinGroupCureTargets",
+   "persisted": "3"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinGroupHealTargets",
+   "persisted": "3"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinJitterTimer",
+   "persisted": "500"
+  },
+  {
+   "effective": "120",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinStatusBypassCreateLimit",
+   "persisted": "120"
+  },
+  {
+   "effective": "120",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinStatusBypassSpawnLimit",
+   "persisted": "120"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinStatusToBypassBotLevelRequirement",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinStatusToBypassCreateLimit",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinStatusToBypassSpawnLimit",
+   "persisted": "100"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinTargetsForAESpell",
+   "persisted": "3"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:MinTargetsForGroupSpell",
+   "persisted": "3"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:OldRaceRezEffects",
+   "persisted": "false"
+  },
+  {
+   "effective": "757",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:OldResurrectionSicknessSpell",
+   "persisted": "757"
+  },
+  {
+   "effective": "40",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastAEMez",
+   "persisted": "40"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastAEs",
+   "persisted": "75"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastBuff",
+   "persisted": "90"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastCure",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastDebuff",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastDispel",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastDOT",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastEscape",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastFear",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastGroupCure",
+   "persisted": "75"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastGroupHeal",
+   "persisted": "90"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastHateLine",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastHateRedux",
+   "persisted": "75"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastHeal",
+   "persisted": "90"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastInCombatBuff",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastLifetap",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastMez",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastNuke",
+   "persisted": "75"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastOtherType",
+   "persisted": "90"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastRoot",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastSlow",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PercentChanceToCastSnare",
+   "persisted": "75"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PreferNoManaCommandSpells",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PreventBotCampOnEngaged",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PreventBotCampOnFD",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PreventBotSpawnOnEngaged",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PreventBotSpawnOnFD",
+   "persisted": "true"
+  },
+  {
+   "effective": "5225",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:PullSpellID",
+   "persisted": "5225"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:QuestableSpawnLimit",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:RaidBuffing",
+   "persisted": "false"
+  },
+  {
+   "effective": "331",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:ReclaimEnergySpellID",
+   "persisted": "331"
+  },
+  {
+   "effective": "28034",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:RequiredMagicianEpicPetItemID",
+   "persisted": "28034"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:RequirePetAffinity",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:RestrictApplyPotionToRogue",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:ResurrectionSickness",
+   "persisted": "true"
+  },
+  {
+   "effective": "756",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:ResurrectionSicknessSpell",
+   "persisted": "756"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:RunSpellTypeChecksOnBoot",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:SendClassRaceOnHelp",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:ShowResistMessagesToOwner",
+   "persisted": "true"
+  },
+  {
+   "effective": "71",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:SpawnLimit",
+   "persisted": "71"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:SpellResistLimit",
+   "persisted": "150"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:StackSizeMin",
+   "persisted": "20"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:StunCastChanceIfCasting",
+   "persisted": "50"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:StunCastChanceNormal",
+   "persisted": "15"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:StunCastChancePaladins",
+   "persisted": "75"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:UseParentSpellTypeForChecks",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bots:UseSpellPulling",
+   "persisted": "true"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Bots:ZoneForcedSpawnLimits",
+   "persisted": ""
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Bots:ZoneSpawnLimits",
+   "persisted": ""
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Bots:ZonesWithForcedSpawnLimits",
+   "persisted": ""
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Bots:ZonesWithSpawnLimits",
+   "persisted": ""
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Bugs:ReportingSystemActive",
+   "persisted": "true"
+  },
+  {
+   "effective": "1440",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Channels:DeleteTimer",
+   "persisted": "1440"
+  },
+  {
+   "effective": "251",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Channels:RequiredStatusAdmin",
+   "persisted": "251"
+  },
+  {
+   "effective": "251",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Channels:RequiredStatusListAll",
+   "persisted": "251"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AAExpMinLevel",
+   "persisted": "1"
+  },
+  {
+   "effective": "0.65",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AAExpMultiplier",
+   "persisted": "0.6499999761581"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ActiveInvSnapshots",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AllowCrossClassTrainers",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AllowMQTarget",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AlwaysAllowNameChange",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AutoIdleFilterPackets",
+   "persisted": "true"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:AutosaveIntervalS",
+   "persisted": "300"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BandolierSwapDelay",
+   "persisted": "0"
+  },
+  {
+   "effective": "7",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BardTrackingDistanceMultiplier",
+   "persisted": "7"
+  },
+  {
+   "effective": "4352",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BaseHPRegenBonusRaces",
+   "persisted": "4352"
+  },
+  {
+   "effective": "36",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BaseInstrumentSoftCap",
+   "persisted": "36"
+  },
+  {
+   "effective": "158",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BaseRunSpeedCap",
+   "persisted": "158"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BeastlordTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BerserkerTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BindAnywhere",
+   "persisted": "false"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:BlueModifier",
+   "persisted": "100"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:CheckCursorEmptyWhenLooting",
+   "persisted": "true"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ClearXTargetDelay",
+   "persisted": "10"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ClericTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "604800000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:CorpseDecayTime",
+   "persisted": "604800000"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:CorpseOwnerOnlineCheckTime",
+   "persisted": "300"
+  },
+  {
+   "effective": "10800000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:CorpseResTime",
+   "persisted": "10800000"
+  },
+  {
+   "effective": "256",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DeathExpLossLevel",
+   "persisted": "256"
+  },
+  {
+   "effective": "255",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DeathExpLossMaxLevel",
+   "persisted": "255"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DeathExpLossMultiplier",
+   "persisted": "3"
+  },
+  {
+   "effective": "999",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DeathItemLossLevel",
+   "persisted": "999"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DeathKeepLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DefaultGuild",
+   "persisted": "0"
+  },
+  {
+   "effective": "8",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DefaultGuildRank",
+   "persisted": "8"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DismountWater",
+   "persisted": "true"
+  },
+  {
+   "effective": "400",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DragCorpseDistance",
+   "persisted": "400.0000000000000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DruidTrackingDistanceMultiplier",
+   "persisted": "10"
+  },
+  {
+   "effective": "600000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:DuelCorpseResTime",
+   "persisted": "600000"
+  },
+  {
+   "effective": "10800000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EmptyCorpseDecayTime",
+   "persisted": "10800000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableAggroMeter",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableAutoAFK",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableBardMelody",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableCharacterEXPMods",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableDiscoveredItems",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableFoodRequirement",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableGroupEXPModifier",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableGroupMemberEXPModifier",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableHackedFastCampForGM",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableHungerPenalties",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableRaidEXPModifier",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableRaidMemberEXPModifier",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableRangerAutoFire",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableTestBuff",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableTGB",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnableXTargetting",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnchanterTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnduranceRegenMultiplier",
+   "persisted": "100"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:EnvironmentDamageMulipliter",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ExperiencePercentCapPerKill",
+   "persisted": "-1"
+  },
+  {
+   "effective": "0.65",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ExpMultiplier",
+   "persisted": "0.65"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FeignKillsPet",
+   "persisted": "false"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FinalExpMultiplier",
+   "persisted": "1"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FinalRaidExpMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "32",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FoodLossPerUpdate",
+   "persisted": "32"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FullEndurOnDeath",
+   "persisted": "true"
+  },
+  {
+   "effective": "2.16",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FullGroupEXPModifier",
+   "persisted": "2.1600000858307"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:FullManaOnDeath",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:GrantHoTTOnCreate",
+   "persisted": "false"
+  },
+  {
+   "effective": "40",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:GreenModifier",
+   "persisted": "40"
+  },
+  {
+   "effective": "0.65",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:GroupExpMultiplier",
+   "persisted": "0.6499999761581"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:GroupInvitesRequireTarget",
+   "persisted": "false"
+  },
+  {
+   "effective": "0.2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:GroupMemberEXPModifier",
+   "persisted": "0.2000000029802"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HasteCap",
+   "persisted": "100"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:Hastev3Cap",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HealOnLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicAgilityMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicDexterityMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicIntelligenceIncreaseSpellDmgMultiplier",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicIntelligenceMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicStaminaMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicStatsUseDataBucketsToScale",
+   "persisted": "false"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicStrengthMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicWisdomIncreaseHealAmtMultiplier",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HeroicWisdomMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:HPRegenMultiplier",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:IgnoreLevelBasedHasteCaps",
+   "persisted": "false"
+  },
+  {
+   "effective": "95",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:IksarCommonTongue",
+   "persisted": "95"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:InvSnapshotHistoryD",
+   "persisted": "30"
+  },
+  {
+   "effective": "180",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:InvSnapshotMinIntervalM",
+   "persisted": "180"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:InvSnapshotMinRetryM",
+   "persisted": "30"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemAccuracyCap",
+   "persisted": "150"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemATKCap",
+   "persisted": "250"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemAvoidanceCap",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemCastsUseFocus",
+   "persisted": "false"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemClairvoyanceCap",
+   "persisted": "250"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemCombatEffectsCap",
+   "persisted": "100"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemDamageShieldCap",
+   "persisted": "30"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemDoTShieldingCap",
+   "persisted": "35"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemDSMitigationCap",
+   "persisted": "50"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemEnduranceRegenCap",
+   "persisted": "15"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemExtraDmgCap",
+   "persisted": "150"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemExtraSkillDamageCalcAsPercent",
+   "persisted": "false"
+  },
+  {
+   "effective": "750",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemHealAmtCap",
+   "persisted": "750"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemHealthRegenCap",
+   "persisted": "30"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemManaRegenCap",
+   "persisted": "15"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemShieldingCap",
+   "persisted": "35"
+  },
+  {
+   "effective": "750",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemSpellDmgCap",
+   "persisted": "750"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemSpellShieldingCap",
+   "persisted": "35"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemStrikethroughCap",
+   "persisted": "35"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ItemStunResistCap",
+   "persisted": "35"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:KeepLevelOverMax",
+   "persisted": "false"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:KillsPerGroupLeadershipAA",
+   "persisted": "250"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:KillsPerRaidLeadershipAA",
+   "persisted": "250"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:LeaveCorpses",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:LeaveCursorMoneyOnCorpse",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:LeaveNakedCorpses",
+   "persisted": "false"
+  },
+  {
+   "effective": "85",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:LightBlueModifier",
+   "persisted": "85"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MagicianTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaintainIntoxicationAcrossZones",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ManaRegenMultiplier",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MarqueeHPUpdates",
+   "persisted": "false"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaxCharmDurationForPlayerCharacter",
+   "persisted": "15"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaxDraggedCorpses",
+   "persisted": "2"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaxExpLevel",
+   "persisted": "50"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaxFearDurationForPlayerCharacter",
+   "persisted": "4"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MaxLevel",
+   "persisted": "50"
+  },
+  {
+   "effective": "199",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MendAlwaysSucceedValue",
+   "persisted": "199"
+  },
+  {
+   "effective": "80",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MinStatusForNoDropExemptions",
+   "persisted": "80"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:MonkTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:NecromancerTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:NoSkillsOnHorse",
+   "persisted": "false"
+  },
+  {
+   "effective": "95",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:OgreCommonTongue",
+   "persisted": "95"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:OldMinMana",
+   "persisted": "false"
+  },
+  {
+   "effective": "757",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:OldResurrectionSicknessSpellID",
+   "persisted": "757"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:OnInviteReceiveAlreadyinGroupMessage",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:OPClientUpdateVisualDebug",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PaladinTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PerCharacterBucketMaxLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PerCharacterQglobalMaxLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PetsUseReagents",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PetZoneWithOwner",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PlayerTradingLoreFeedback",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PreventMountsFromZoning",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ProcessFearedProximity",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:PVPEnableGuardFactionAssist",
+   "persisted": "true"
+  },
+  {
+   "effective": "0.2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RaidExpMultiplier",
+   "persisted": "0.2000000029802"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RangerTrackingDistanceMultiplier",
+   "persisted": "12"
+  },
+  {
+   "effective": "120",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RedModifier",
+   "persisted": "120"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RespawnAtZoneLine",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RespawnFromHover",
+   "persisted": "false"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RespawnFromHoverTimer",
+   "persisted": "300"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RestRegenEnabled",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RestRegenRaidTimeToActivate",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RestRegenTimeToActivate",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RestrictSpellScribing",
+   "persisted": "false"
+  },
+  {
+   "effective": "756",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ResurrectionSicknessSpellID",
+   "persisted": "756"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:RogueTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "1800",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SecondsBeforeAFKCombatZone",
+   "persisted": "1800"
+  },
+  {
+   "effective": "600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SecondsBeforeAFKNonCombatZone",
+   "persisted": "600"
+  },
+  {
+   "effective": "600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SecondsBeforeIdleCombatZone",
+   "persisted": "600"
+  },
+  {
+   "effective": "60",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SecondsBeforeIdleNonCombatZone",
+   "persisted": "60"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ShadowKnightTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ShamanTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SharedBankPlat",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:ShowExpValues",
+   "persisted": "0"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SkillCapMaxLevel",
+   "persisted": "-1"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SkillUpFromItems",
+   "persisted": "true"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SkillUpMaximumChancePercentage",
+   "persisted": "25"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SkillUpMinimumChancePercentage",
+   "persisted": "2"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SkillUpModifier",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SneakAlwaysSucceedOver100",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SoDClientUseSoDHPManaEnd",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:SoftDeletes",
+   "persisted": "true"
+  },
+  {
+   "effective": "425",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:StatCap",
+   "persisted": "425"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpAlchemy",
+   "persisted": "2"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpBaking",
+   "persisted": "2"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpBlacksmithing",
+   "persisted": "2"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpBrewing",
+   "persisted": "3"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpFletching",
+   "persisted": "2"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpJewelcrafting",
+   "persisted": "2"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpMakePoison",
+   "persisted": "2"
+  },
+  {
+   "effective": "2.5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpMinChance",
+   "persisted": "2.5000000000000"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpPottery",
+   "persisted": "4"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpResearch",
+   "persisted": "1"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpTailoring",
+   "persisted": "2"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TradeskillUpTinkering",
+   "persisted": "2"
+  },
+  {
+   "effective": "95",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:TrollCommonTongue",
+   "persisted": "95"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UnmemSpellsOnDeath",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseDeathExpLossMult",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseForageCommonFood",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseNewStatsWindow",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseNoJunkFishing",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseOldBindWound",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseOldClassExpPenalties",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseOldConSystem",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseOldRaceExpPenalties",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseOldRaceRezEffects",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseRaceClassExpBonuses",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseResurrectionSickness",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseSpellFileSongCap",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseStackablePickPocketing",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:UseXPConScaling",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:WarriorTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "105",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:WhiteModifier",
+   "persisted": "105"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:WizardTrackingDistanceMultiplier",
+   "persisted": "0"
+  },
+  {
+   "effective": "110",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Character:YellowModifier",
+   "persisted": "110"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:AlwaysCaptureCommandText",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:AutoInjectSaylinksToClientMessage",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:AutoInjectSaylinksToSay",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:ChannelsIgnoreNameFilter",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:DialogueWindowAnimatesNPCsIfNoneSet",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:EnableAntiSpam",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:EnableMailKeyIPVerification",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:EnableVoiceMacros",
+   "persisted": "true"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:GlobalChatLevelLimit",
+   "persisted": "1"
+  },
+  {
+   "effective": "60000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:IntervalDurationMS",
+   "persisted": "60000"
+  },
+  {
+   "effective": "72",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:KarmaGlobalChatLimit",
+   "persisted": "72"
+  },
+  {
+   "effective": "1200000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:KarmaUpdateIntervalMS",
+   "persisted": "1200000"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:MaximumMessagesPerInterval",
+   "persisted": "12"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:MaxMessagesBeforeKick",
+   "persisted": "20"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:MaxPermanentPlayerChannels",
+   "persisted": "0"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:MinimumMessagesPerInterval",
+   "persisted": "4"
+  },
+  {
+   "effective": "80",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:MinStatusToBypassAntiSpam",
+   "persisted": "80"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:QuestDialogueUsesDialogueWindow",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:ServerWideAuction",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:ServerWideOOC",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Chat:SuppressCommandErrors",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:EnableMQFastMemDetector",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:EnableMQGateDetector",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:EnableMQGhostDetector",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:EnableMQWarpDetector",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:EnableMQZoneDetector",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MarkMQWarpLT",
+   "persisted": "false"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQFastMemExemptStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQGateExemptStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQGhostExemptStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "9",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQWarpDetectionDistanceFactor",
+   "persisted": "9.0000000000000"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQWarpExemptStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Cheat:MQZoneExemptStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Client:UseLiveBlockedMessage",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Client:UseLiveFactionMessage",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AdjustProcPerMinute",
+   "persisted": "true"
+  },
+  {
+   "effective": "70",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AERampageMaxDistance",
+   "persisted": "70"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AllowRaidTargetBlind",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryBaseDamage",
+   "persisted": "0"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryBaseDamageBonus",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "51",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryBonusLevelRequirement",
+   "persisted": "51"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryBonusRequiresStationary",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryConsumesAmmo",
+   "persisted": "true"
+  },
+  {
+   "effective": "3400",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryCritDifficulty",
+   "persisted": "3400"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryHitPenalty",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ArcheryNPCMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "60",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AssassinateLevelRequirement",
+   "persisted": "60"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AssassinateOnlyHumanoids",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AssistNoTargetSelf",
+   "persisted": "false"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AvgDefProcsPerMinute",
+   "persisted": "2.0000000000000"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:AvgProcsPerMinute",
+   "persisted": "2.0000000000000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BackstabBaseDamage",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BackstabIgnoresBane",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BackstabIgnoresElemental",
+   "persisted": "false"
+  },
+  {
+   "effective": "0.035",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BaseProcChance",
+   "persisted": "0.0350000001490"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BashACBonusDivisor",
+   "persisted": "25.0000000000000"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BashBaseDamage",
+   "persisted": "2"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BashTwoHanderUseShoulderAC",
+   "persisted": "false"
+  },
+  {
+   "effective": "45",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BerserkerFrenzyEnd",
+   "persisted": "45"
+  },
+  {
+   "effective": "35",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:BerserkerFrenzyStart",
+   "persisted": "35"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:Classic2HBAnimation",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicMasterWu",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicNPCBackstab",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTauntSystem",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTripleAttack",
+   "persisted": "false"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTripleAttackChanceBerserker",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTripleAttackChanceMonk",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTripleAttackChanceRanger",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClassicTripleAttackChanceWarrior",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ClientStunMessage",
+   "persisted": "false"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:DefaultRampageTargets",
+   "persisted": "1"
+  },
+  {
+   "effective": "0.075",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:DefProcPerMinAgiContrib",
+   "persisted": "0.0750000029802"
+  },
+  {
+   "effective": "55",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:DoubleBackstabLevelRequirement",
+   "persisted": "55"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:DragonPunchBaseDamage",
+   "persisted": "12"
+  },
+  {
+   "effective": "7",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:EagleStrikeBaseDamage",
+   "persisted": "7"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:EnableFearPathing",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:EnableSneakPull",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:EnableWarriorShielding",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:EXPFromDmgShield",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ExtraAllowedKickClassesBitmask",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FinishingBlowOnlyWhenFleeing",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FleeGray",
+   "persisted": "true"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FleeGrayHPRatio",
+   "persisted": "50"
+  },
+  {
+   "effective": "18",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FleeGrayMaxLevel",
+   "persisted": "18"
+  },
+  {
+   "effective": "21",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FleeHPRatio",
+   "persisted": "21"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FleeIfNotAlone",
+   "persisted": "false"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FlyingKickBaseDamage",
+   "persisted": "25"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FrenzyBaseDamage",
+   "persisted": "10"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FrontalStunImmunityClasses",
+   "persisted": "0"
+  },
+  {
+   "effective": "512",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:FrontalStunImmunityRaces",
+   "persisted": "512"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:HeadshotOnlyHumanoids",
+   "persisted": "true"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:HitBoxMod",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:KickBaseDamage",
+   "persisted": "3"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:LegacyComputeDefense",
+   "persisted": "false"
+  },
+  {
+   "effective": "0.5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:LevelDifferenceRollBonus",
+   "persisted": "0.5000000000000"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:LevelDifferenceRollCheck",
+   "persisted": "-1"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:LevelToStopACTwinkControl",
+   "persisted": "50"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:LevelToStopDamageCaps",
+   "persisted": "0"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MaxFlurryHits",
+   "persisted": "2"
+  },
+  {
+   "effective": "55",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MaximumLevelStunsCripplingBlow",
+   "persisted": "55"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MaxProcs",
+   "persisted": "4"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MaxRampageTargets",
+   "persisted": "3"
+  },
+  {
+   "effective": "8900",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MeleeCritDifficulty",
+   "persisted": "8900"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MeleePush",
+   "persisted": "true"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MeleePushChance",
+   "persisted": "50"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MeleePushForceClientPercent",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MeleePushForcePetPercent",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "400",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MinHastedDelay",
+   "persisted": "400"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:MinRangedAttackDist",
+   "persisted": "25"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NightcapHeroicMeleeScaling",
+   "persisted": "true"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCAssistCap",
+   "persisted": "15"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCAssistCapTimer",
+   "persisted": "6000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCAttackMagicLevel",
+   "persisted": "10"
+  },
+  {
+   "effective": "6",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCBashKickLevel",
+   "persisted": "6"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCCanCrit",
+   "persisted": "false"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCFlurryChance",
+   "persisted": "20"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCKickStunLevel",
+   "persisted": "1"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCsUseFrontalStunImmunityClasses",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCsUseFrontalStunImmunityRaces",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:NPCtoNPCPush",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:OneProcPerWeapon",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:PCAccuracyAvoidanceMod2Scale",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:PCAttackPowerScaling",
+   "persisted": "100"
+  },
+  {
+   "effective": "56",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:PCKickStunLevel",
+   "persisted": "56"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:PetAttackMagicLevel",
+   "persisted": "30"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:PetBaseCritChance",
+   "persisted": "0"
+  },
+  {
+   "effective": "11000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ProcDexDivideBy",
+   "persisted": "11000.0000000000000"
+  },
+  {
+   "effective": "0.075",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ProcPerMinDexContrib",
+   "persisted": "0.0750000029802"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ProjectileDmgOnImpact",
+   "persisted": "true"
+  },
+  {
+   "effective": "1000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:QuiverHasteCap",
+   "persisted": "1000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:RampageHitsTarget",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:RogueBackstabHasteCorrection",
+   "persisted": "false"
+  },
+  {
+   "effective": "5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:RoundKickBaseDamage",
+   "persisted": "5"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:SlayDamageMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:SlayRateMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "400",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:SneakPullAssistRange",
+   "persisted": "400"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:StunChance",
+   "persisted": "12"
+  },
+  {
+   "effective": "2000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:StunDuration",
+   "persisted": "2000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:SummonMeleeRange",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:TauntChanceBonus",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:TauntOverAggro",
+   "persisted": "0"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:TauntOverLevel",
+   "persisted": "true"
+  },
+  {
+   "effective": "0.33",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:TauntSkillFalloff",
+   "persisted": "0.3300000131130"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ThrowingBaseDamage",
+   "persisted": "0"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ThrowingConsumesAmmo",
+   "persisted": "true"
+  },
+  {
+   "effective": "1100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:ThrowingCritDifficulty",
+   "persisted": "1100"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:TigerClawBaseDamage",
+   "persisted": "4"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseEnhancedMobStaticWeaponSkill",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseExtendedPoisonProcs",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseIntervalAC",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseLiveCombatRounds",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseLiveRiposteMechanics",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseMobStaticOffenseSkill",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseNPCDamageClassLevelMods",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:UseRevampHandToHand",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Combat:WaterMatchRequiredForAutoFireLoS",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Command:DyeCommandRequiresDyes",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Command:HideMeCommandDisablesTells",
+   "persisted": "true"
+  },
+  {
+   "effective": "53",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Command:MaxHelpLineLength",
+   "persisted": "53"
+  },
+  {
+   "effective": "600000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Console:SessionTimeOut",
+   "persisted": "600000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Doors:RequireKeyOnCursor",
+   "persisted": "false"
+  },
+  {
+   "effective": "60000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "DynamicZone:ClientRemovalDelayMS",
+   "persisted": "60000"
+  },
+  {
+   "effective": "1500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "DynamicZone:EmptyShutdownDelaySeconds",
+   "persisted": "1500"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "DynamicZone:EmptyShutdownEnabled",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "DynamicZone:EnableInDynamicZoneStatus",
+   "persisted": "false"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "DynamicZone:WorldProcessRate",
+   "persisted": "6000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EventLog:RecordBuyFromMerchant",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EventLog:RecordSellToMerchant",
+   "persisted": "false"
+  },
+  {
+   "effective": "30000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EvolvingItems:DelayUponEquipping",
+   "persisted": "30000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EvolvingItems:DestroyAugmentsOnEvolve",
+   "persisted": "false"
+  },
+  {
+   "effective": "0.1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EvolvingItems:PercentOfGroupExperience",
+   "persisted": "0.1000000014901"
+  },
+  {
+   "effective": "0.1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EvolvingItems:PercentOfRaidExperience",
+   "persisted": "0.1000000014901"
+  },
+  {
+   "effective": "0.1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "EvolvingItems:PercentOfSoloExperience",
+   "persisted": "0.1000000014901"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expansion:AutoGrantAAExpansion",
+   "persisted": "-1"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expansion:CurrentExpansion",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expansion:UseCurrentExpansionAAOnly",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expedition:AlwaysNotifyNewLeaderOnChange",
+   "persisted": "false"
+  },
+  {
+   "effective": "2000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expedition:ChooseLeaderCooldownTime",
+   "persisted": "2000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expedition:LockoutDurationMultiplier",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "80",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Expedition:MinStatusToBypassPlayerCountRequirements",
+   "persisted": "80"
+  },
+  {
+   "effective": "1100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:AllyFactionMinimum",
+   "persisted": "1100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:AmiablyFactionMinimum",
+   "persisted": "100"
+  },
+  {
+   "effective": "-100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:ApprehensivelyFactionMinimum",
+   "persisted": "-100"
+  },
+  {
+   "effective": "-500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:DubiouslyFactionMinimum",
+   "persisted": "-500"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:IndifferentlyFactionMinimum",
+   "persisted": "0"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:KindlyFactionMinimum",
+   "persisted": "500"
+  },
+  {
+   "effective": "-750",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:ThreateninglyFactionMinimum",
+   "persisted": "-750"
+  },
+  {
+   "effective": "750",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Faction:WarmlyFactionMinimum",
+   "persisted": "750"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "GM:MinStatusToBypassCheckSumVerification",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "GM:MinStatusToBypassLockedServer",
+   "persisted": "100"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "GM:MinStatusToLevelTarget",
+   "persisted": "100"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "GM:MinStatusToSummonItem",
+   "persisted": "250"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "GM:MinStatusToZoneAnywhere",
+   "persisted": "250"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:EnableLFGuild",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:PlayerCreationAllowed",
+   "persisted": "true"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:PlayerCreationLimit",
+   "persisted": "1"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:PlayerCreationRequiredLevel",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:PlayerCreationRequiredStatus",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:PlayerCreationRequiredTime",
+   "persisted": "0"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:TributePlatConversionRate",
+   "persisted": "10"
+  },
+  {
+   "effective": "600000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:TributeTime",
+   "persisted": "600000"
+  },
+  {
+   "effective": "180000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:TributeTimeRefreshInterval",
+   "persisted": "180000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Guild:UseCharacterMaxLevelForGuildTributes",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "HotReload:QuestsAutoReloadGlobalScripts",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "HotReload:QuestsRepopWhenPlayersNotInCombat",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "HotReload:QuestsRepopWithReload",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "HotReload:QuestsResetTimersWithReload",
+   "persisted": "true"
+  },
+  {
+   "effective": "3600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Instances:ExpireOffsetTimeSeconds",
+   "persisted": "3600"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Instances:GuildHallExpirationDays",
+   "persisted": "90"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Instances:RecycleInstanceIds",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Instances:ReservedInstances",
+   "persisted": "100"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:AllowAnyWeaponTransformation",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:AllowMultipleOfSameAugment",
+   "persisted": "false"
+  },
+  {
+   "effective": "53",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:AlternateAugmentationSealer",
+   "persisted": "53"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:DeleteTransformationMold",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:EnforceAugmentRestriction",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:EnforceAugmentUsability",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:EnforceAugmentWear",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:LazyLoadBank",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Inventory:TransformSummonedBags",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:AlwaysReturnHandins",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:AugmentItemAllowInvisibleAugments",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableAttuneable",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableBardFocusEffects",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableLore",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableNoDrop",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableNoPet",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableNoRent",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableNoTransfer",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisablePotionBelt",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:DisableSpellFocusEffects",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:FreeTrade",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:NPCUseRecommendedLevels",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:PowerSourceItemXP",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Items:SummonItemAllowInvisibleAugments",
+   "persisted": "false"
+  },
+  {
+   "effective": "10000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:BatchPlayerEventProcessChunkSize",
+   "persisted": "10000"
+  },
+  {
+   "effective": "5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:BatchPlayerEventProcessIntervalSeconds",
+   "persisted": "5"
+  },
+  {
+   "effective": "help,show",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:PlayerEventsIgnoreGMCommands",
+   "persisted": "help,show"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:PlayerEventsQSProcess",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:PrintFileFunctionAndLine",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Logging:WorldGMSayLogging",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mail:EnableMailSystem",
+   "persisted": "true"
+  },
+  {
+   "effective": "31536000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mail:ExpireRead",
+   "persisted": "31536000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mail:ExpireTrash",
+   "persisted": "0"
+  },
+  {
+   "effective": "31536000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mail:ExpireUnread",
+   "persisted": "31536000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:CheckForDoorLoSCheat",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:EnableLoSCheatExemptions",
+   "persisted": "false"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:FindBestZHeightAdjust",
+   "persisted": "1"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:FixPathingZMaxDeltaSendTo",
+   "persisted": "20.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:FixPathingZOnSendTo",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:FixZWhenPathing",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:MobPathingVisualDebug",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:MobZVisualDebug",
+   "persisted": "false"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:RangeCheckForDoorLoSCheat",
+   "persisted": "250.0000000000000"
+  },
+  {
+   "effective": "89,103",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Map:ZonesToCheckDoorCheat",
+   "persisted": "89,103"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:AllowCorpse",
+   "persisted": "false"
+  },
+  {
+   "effective": "2.5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:BuyCostMod",
+   "persisted": "2.5"
+  },
+  {
+   "effective": "3.45",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:ChaBonusMod",
+   "persisted": "3.4500000476837"
+  },
+  {
+   "effective": "1.52",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:ChaPenaltyMod",
+   "persisted": "1.5199999809265"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:EnableAltCurrencySell",
+   "persisted": "true"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:PriceBonusPct",
+   "persisted": "4"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:PricePenaltyPct",
+   "persisted": "4"
+  },
+  {
+   "effective": "1.05",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:SellCostMod",
+   "persisted": "1.0499999523163"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:UseClassicPriceMod",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Merchant:UsePriceMod",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:AggroRadius",
+   "persisted": "100"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:AggroRadiusPuller",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:AllowMercs",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:AllowMercSuspendInCombat",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:ChargeMercPurchaseCost",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:ChargeMercUpkeepCost",
+   "persisted": "false"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:MercsHasteCap",
+   "persisted": "100"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:MercsHastev3Cap",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:MercsIgnoreLevelBasedHasteCaps",
+   "persisted": "false"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:ResurrectRadius",
+   "persisted": "50"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:ScaleRate",
+   "persisted": "100"
+  },
+  {
+   "effective": "10000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:SuspendIntervalMS",
+   "persisted": "10000"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:SuspendIntervalS",
+   "persisted": "10"
+  },
+  {
+   "effective": "180000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Mercs:UpkeepIntervalMS",
+   "persisted": "180000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:ClientDataRate",
+   "persisted": "0.0000000000000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:CompressZoneStream",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:ResendDelayBaseMS",
+   "persisted": "100"
+  },
+  {
+   "effective": "1.5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:ResendDelayFactor",
+   "persisted": "1.5000000000000"
+  },
+  {
+   "effective": "5000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:ResendDelayMaxMS",
+   "persisted": "5000"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Network:ResendDelayMinMS",
+   "persisted": "100"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:AnimalsOpenDoors",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:BuffFriends",
+   "persisted": "true"
+  },
+  {
+   "effective": "150000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:CorpseUnlockTimer",
+   "persisted": "150000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:DisableLastNames",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:EmptyNPCCorpseDecayTime",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:EnableMeritBasedFaction",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:EnableNPCQuestJournal",
+   "persisted": "true"
+  },
+  {
+   "effective": "52,72,73,141,233,328,329,372,376,377,378,379,380,381,382,383,404,422,423,424,425,426,428,429,445,449,460,462,463,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,516,533,534,535,536,537,538,539,540,541,542,543,544,545,546,550,551,552,553,554,555,556,557,567,573,577,586,589,590,591,592,593,595,596,599,601,616,619,621,628,629,630,633,634,635,636,665,683,684,685,691,692,693,694,702,703,705,706,707,710,711,714,720,2250,2254",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:ExcludedFaceTargetRaces",
+   "persisted": "52,72,73,141,233,328,329,372,376,377,378,379,380,381,382,383,404,422,423,424,425,426,428,429,445,449,460,462,463,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,516,533,534,535,536,537,538,539,540,541,542,543,544,545,546,550,551,552,553,554,555,556,557,567,573,577,586,589,590,591,592,593,595,596,599,601,616,619,621,628,629,630,633,634,635,636,665,683,684,685,691,692,693,694,702,703,705,706,707,710,711,714,720,2250,2254"
+  },
+  {
+   "effective": "30000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:LastFightingDelayMovingMax",
+   "persisted": "30000"
+  },
+  {
+   "effective": "5000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:LastFightingDelayMovingMin",
+   "persisted": "5000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:LiveLikeEnrage",
+   "persisted": "false"
+  },
+  {
+   "effective": "1500000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:MajorNPCCorpseDecayTime",
+   "persisted": "1500000"
+  },
+  {
+   "effective": "732",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:MaxRaceID",
+   "persisted": "732"
+  },
+  {
+   "effective": "450000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:MinorNPCCorpseDecayTime",
+   "persisted": "450000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NewLevelScaling",
+   "persisted": "true"
+  },
+  {
+   "effective": "1.9",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCBackstabMod",
+   "persisted": "1.8999999761581"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCGateDistanceBind",
+   "persisted": "75"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCGateNearBind",
+   "persisted": "false"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCGatePercent",
+   "persisted": "20"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCHasteCap",
+   "persisted": "150"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCHastev3Cap",
+   "persisted": "25"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCHealOnGate",
+   "persisted": "true"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCHealOnGateAmount",
+   "persisted": "25.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCIgnoreLevelBasedHasteCaps",
+   "persisted": "false"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCToNPCAggroTimerMax",
+   "persisted": "6000"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:NPCToNPCAggroTimerMin",
+   "persisted": "500"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:OOCRegen",
+   "persisted": "1"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:SayPauseTimeInSec",
+   "persisted": "10"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:SmartLastFightingDelayMoving",
+   "persisted": "true"
+  },
+  {
+   "effective": "9",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:StartEnrageValue",
+   "persisted": "9"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:UseBaneDamage",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:UseClassAsLastName",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:UseItemBonusesForNonPets",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "NPC:UseMeditateBasedManaRegen",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:DeleteOnDuplicate",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:EnableDirectToInventoryDelivery",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:EnableParcelMerchants",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:EnablePruning",
+   "persisted": "false"
+  },
+  {
+   "effective": "30000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:ParcelDeliveryDelay",
+   "persisted": "30000"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:ParcelMaxItems",
+   "persisted": "50"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Parcel:ParcelPruneDelay",
+   "persisted": "30"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pathing:Fear",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pathing:Find",
+   "persisted": "true"
+  },
+  {
+   "effective": "1024",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pathing:MaxNavmeshNodes",
+   "persisted": "1024"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pathing:NavmeshStepSize",
+   "persisted": "100"
+  },
+  {
+   "effective": "130",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pathing:ShortMovementUpdateRange",
+   "persisted": "130.0000000000000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:AlwaysAllowPetRename",
+   "persisted": "true"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:AttackCommandRange",
+   "persisted": "200.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:CanTakeNoDrop",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:ClientPetsUseOwnerNameInLastName",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:LivelikeBreakCharmOnInvis",
+   "persisted": "true"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:PetPowerLevelCap",
+   "persisted": "10.0000000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:PetsRequireLoS",
+   "persisted": "false"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:PetTauntRange",
+   "persisted": "150"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Pets:UnTargetableSwarmPet",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerDropItems",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogAAPurchases",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogAARate",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogAlternateCurrencyTransactions",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogChat",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogConnectDisconnect",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogDeaths",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogDeletes",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogHandins",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogIssuedCommandes",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogLevels",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogMerchantTransactions",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogMoves",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogNPCKills",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogQGlobalUpdate",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogTaskUpdates",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogTrades",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogTradeSkillEvents",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "QueryServ:PlayerLogZone",
+   "persisted": "false"
+  },
+  {
+   "effective": "135",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:Anims",
+   "persisted": "135"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:BeginCast",
+   "persisted": "200"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:ClientPositionUpdates",
+   "persisted": "300"
+  },
+  {
+   "effective": "80",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:CriticalDamage",
+   "persisted": "80"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:DamageMessages",
+   "persisted": "50"
+  },
+  {
+   "effective": "135",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:Emote",
+   "persisted": "135"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:MaxDistanceToClickDoors",
+   "persisted": "100"
+  },
+  {
+   "effective": "600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:MobCloseScanDistance",
+   "persisted": "600"
+  },
+  {
+   "effective": "135",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:Say",
+   "persisted": "135"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:SongMessages",
+   "persisted": "75"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:SpellMessages",
+   "persisted": "75"
+  },
+  {
+   "effective": "135",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:SpellParticles",
+   "persisted": "135"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Range:StunMessages",
+   "persisted": "75"
+  },
+  {
+   "effective": "150",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:MaximumTauntDistance",
+   "persisted": "150"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:MaxTradeskillSearchSkillDiff",
+   "persisted": "50"
+  },
+  {
+   "effective": "21",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:MaxTrainResearch",
+   "persisted": "21"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:MaxTrainSpecializations",
+   "persisted": "50"
+  },
+  {
+   "effective": "21",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:MaxTrainTradeskills",
+   "persisted": "21"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:RequireTomeHandin",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:SelfLanguageLearning",
+   "persisted": "true"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:SenseHeadingStartValue",
+   "persisted": "200"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:SwimmingStartValue",
+   "persisted": "100"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:TrackingAutoRefreshSkillUps",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:TradeSkillClamp",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:TrainSenseHeading",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:TrivialTradeskillCombinesNoFail",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:UseAltSinisterStrikeFormula",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Skills:UseLimitTradeskillSearchSkillDiff",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AdditiveBonusWornType",
+   "persisted": "0"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_EngagedBeneficialOtherChance",
+   "persisted": "25"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_EngagedBeneficialSelfChance",
+   "persisted": "100"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_EngagedDetrimentalChance",
+   "persisted": "20"
+  },
+  {
+   "effective": "1000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_EngagedNoSpellMaxRecast",
+   "persisted": "1000"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_EngagedNoSpellMinRecast",
+   "persisted": "500"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_HealHPPct",
+   "persisted": "50"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_IdleBeneficialChance",
+   "persisted": "100"
+  },
+  {
+   "effective": "60000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_IdleNoSpellMaxRecast",
+   "persisted": "60000"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_IdleNoSpellMinRecast",
+   "persisted": "6000"
+  },
+  {
+   "effective": "90",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_PursueDetrimentalChance",
+   "persisted": "90"
+  },
+  {
+   "effective": "2000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_PursueNoSpellMaxRecast",
+   "persisted": "2000"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_PursueNoSpellMinRecast",
+   "persisted": "500"
+  },
+  {
+   "effective": "800",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AI_SpellCastFinishedFailRecast",
+   "persisted": "800"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AllowDoubleInvis",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AllowExtraDmgSkill",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AllowFocusOnSkillDamageSpells",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AllowItemTGB",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AllowSpellMemorizeFromItem",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AlwaysSendTargetsBuffs",
+   "persisted": "true"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "Spells:AlwaysStackSpells",
+   "persisted": ""
+  },
+  {
+   "effective": "6",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:AvgSpellProcsPerMinute",
+   "persisted": "6.0000000000000"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BaseCritChance",
+   "persisted": "0"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BaseCritRatio",
+   "persisted": "100"
+  },
+  {
+   "effective": "55",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BaseImmunityLevel",
+   "persisted": "55"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BreakFeignDeathWhenCastOn",
+   "persisted": "2.0000000000000"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BreakSneakWhenCastOn",
+   "persisted": "2.0000000000000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BuffLevelRestrictions",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:BuffsFadeOnDeath",
+   "persisted": "true"
+  },
+  {
+   "effective": "250",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CallOfTheHeroAggroClearDist",
+   "persisted": "250.0000000000000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CazicTouchTargetsPetOwner",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharismaCharmDuration",
+   "persisted": "false"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharismaEffectiveness",
+   "persisted": "10"
+  },
+  {
+   "effective": "255",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharismaEffectivenessCap",
+   "persisted": "255"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharmAggroOverLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharmBreakCheckChance",
+   "persisted": "25"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CharmDisablesSpecialAbilities",
+   "persisted": "false"
+  },
+  {
+   "effective": "5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ClericInnateHealFocus",
+   "persisted": "5"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:CompoundLifetapHeals",
+   "persisted": "true"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DeathSaveCharismaMod",
+   "persisted": "3"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DefaultAOEMaxTargets",
+   "persisted": "0"
+  },
+  {
+   "effective": "6",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DefensiveProcPenaltyLevelGap",
+   "persisted": "6"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DefensiveProcPenaltyLevelGapModifier",
+   "persisted": "10.0000000000000"
+  },
+  {
+   "effective": "8000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DivineInterventionHeal",
+   "persisted": "8000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DOTBonusDamageSplitOverDuration",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:DOTsScaleWithSpellDmg",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EnableBlockedBuffs",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EnableResistSoftCap",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EnableSpellBuckets",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EnableSpellGlobals",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EvacClearAggroInSameZone",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:EvacClearCharmPet",
+   "persisted": "false"
+  },
+  {
+   "effective": "70",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FearBreakCheckChance",
+   "persisted": "70"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FixBeaconHeading",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FlatItemExtraSpellAmt",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FocusCombatProcs",
+   "persisted": "false"
+  },
+  {
+   "effective": "80684",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FRProjectileItem_NPC",
+   "persisted": "80684"
+  },
+  {
+   "effective": "80684",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FRProjectileItem_SOF",
+   "persisted": "80684"
+  },
+  {
+   "effective": "1113",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:FRProjectileItem_Titanium",
+   "persisted": "1113"
+  },
+  {
+   "effective": "200",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:HarmTouchCritRatio",
+   "persisted": "200"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:HealAmountMessageFilterThreshold",
+   "persisted": "100"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:HOTBonusHealingSplitOverDuration",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:HOTsScaleWithHealAmt",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:IgnoreSpellDmgLvlRestriction",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:IllusionsAlwaysPersist",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:InvisRequiresGroup",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ItemExtraSpellAmtCalcAsPercent",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:July242002PetResists",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:Jun182014HundredHandsRevamp",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:LegacyManaburn",
+   "persisted": "false"
+  },
+  {
+   "effective": "9492",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:LegacyManaburnCap",
+   "persisted": "9492"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:LiveLikeFocusEffects",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ManaTapsOnAnyClass",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ManaTapsRequireNPCMana",
+   "persisted": "false"
+  },
+  {
+   "effective": "85",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:MaxBuffSlotsNPC",
+   "persisted": "85"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:MaxDiscSlotsNPC",
+   "persisted": "1"
+  },
+  {
+   "effective": "10",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:MaxSongSlotsNPC",
+   "persisted": "10"
+  },
+  {
+   "effective": "85",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:MaxTotalSlotsNPC",
+   "persisted": "85"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:MaxTotalSlotsPET",
+   "persisted": "30"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NightcapHeroicSpellScaling",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NightcapTHJBehaviors",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NightcapTHJDamageScaling",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPCBuffLevelRestrictions",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPCIgnoreBaseImmunity",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPCInnateProcOverride",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPCSpellPush",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPC_UseFocusFromItems",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:NPC_UseFocusFromSpells",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:OldRainTargets",
+   "persisted": "false"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:PointBlankAOEMaxTargets",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:PreNerfBardAEDoT",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:PreventFactionWarOnCharmBreak",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ReflectMessagesClose",
+   "persisted": "true"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ReflectType",
+   "persisted": "4"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:RequireMnemonicRetention",
+   "persisted": "true"
+  },
+  {
+   "effective": "67",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ResistFalloff",
+   "persisted": "67"
+  },
+  {
+   "effective": "2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:ResurrectionEffectBlock",
+   "persisted": "2"
+  },
+  {
+   "effective": "70",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:RootBreakCheckChance",
+   "persisted": "70"
+  },
+  {
+   "effective": "55",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:RootBreakFromSpells",
+   "persisted": "55"
+  },
+  {
+   "effective": "9963",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SacrificeItemID",
+   "persisted": "9963"
+  },
+  {
+   "effective": "70",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SacrificeMaxLevel",
+   "persisted": "70"
+  },
+  {
+   "effective": "46",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SacrificeMinLevel",
+   "persisted": "46"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SHDProcIDOffByOne",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SnareOverridesSpeedBonuses",
+   "persisted": "false"
+  },
+  {
+   "effective": "255",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SpellResistSoftCap",
+   "persisted": "255"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SuccorFailChance",
+   "persisted": "1"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:SwarmPetTargetLock",
+   "persisted": "false"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:TargetedAOEMaxTargets",
+   "persisted": "4"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:TargetsTargetRequiresCombatRange",
+   "persisted": "true"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:TranslocateTimeLimit",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseAdditiveFocusFromWornSlot",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseAdditiveFocusFromWornSlotWithLimits",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseCHAScribeHack",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseClassicHarmTouchDamage",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseClassicSpellFocus",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseFadingMemoriesMaxLevel",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseItemCastMessage",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseLegacyFizzleCode",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseLiveSpellProjectileGFX",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:UseSpellImpliedTargeting",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WaterMatchRequiredForLoS",
+   "persisted": "true"
+  },
+  {
+   "effective": "70",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WizardCritMaximumRandomRatio",
+   "persisted": "70"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WizardCritMinimumRandomRatio",
+   "persisted": "20"
+  },
+  {
+   "effective": "5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WizCritChance",
+   "persisted": "5"
+  },
+  {
+   "effective": "12",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WizCritLevel",
+   "persisted": "12"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Spells:WizCritRatio",
+   "persisted": "0"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:EnableTaskProximity",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:EnableTaskSystem",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:ExpRewardsIgnoreLevelBasedEXPMods",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:KeepOneRecordPerCompletedTask",
+   "persisted": "true"
+  },
+  {
+   "effective": "50",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:MaxUpdateMessages",
+   "persisted": "50"
+  },
+  {
+   "effective": "5",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:PeriodicCheckTimer",
+   "persisted": "5"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:RecordCompletedOptionalActivities",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:RecordCompletedTasks",
+   "persisted": "true"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:RequestCooldownTimerSeconds",
+   "persisted": "15"
+  },
+  {
+   "effective": "120000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:SharedTasksTerminateTimerMS",
+   "persisted": "120000"
+  },
+  {
+   "effective": "6000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:SharedTasksWorldProcessRate",
+   "persisted": "6000"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "TaskSystem:UpdateOneElementPerTask",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Watermap:CheckForWaterOnSendTo",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Watermap:CheckForWaterWhenFishing",
+   "persisted": "true"
+  },
+  {
+   "effective": "100",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Watermap:FishingLineLength",
+   "persisted": "100.0000000000000"
+  },
+  {
+   "effective": "1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Watermap:FishingLineStepSize",
+   "persisted": "1.0000000000000"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Watermap:FishingRodLength",
+   "persisted": "30.0000000000000"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:AddMaxClientsPerIP",
+   "persisted": "-1"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:AddMaxClientsStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:BootHour",
+   "persisted": "0"
+  },
+  {
+   "effective": "522239",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:CharacterSelectExpansionSettings",
+   "persisted": "522239"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:ClearTempMerchantlist",
+   "persisted": "true"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:CustomFilesAdminLevel",
+   "persisted": "20"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "World:CustomFilesKey",
+   "persisted": ""
+  },
+  {
+   "effective": "github.com/knervous/eqnexus/releases",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:CustomFilesUrl",
+   "persisted": "github.com/knervous/eqnexus/releases"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableAutoLogin",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableChecksumVerification",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableDevTools",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableIPExemptions",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnablePVPRegions",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableReturnHomeButton",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnableTutorialButton",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:EnforceCharacterLimitAtLogin",
+   "persisted": "false"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:ExemptMaxClientsStatus",
+   "persisted": "-1"
+  },
+  {
+   "effective": "2097151",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:ExpansionSettings",
+   "persisted": "2097151"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:FVNoDropFlag",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:GMAccountIPList",
+   "persisted": "false"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "World:IPExemptionZones",
+   "persisted": ""
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:IPLimitDisconnectAll",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:IsGMPetitionWindowEnabled",
+   "persisted": "false"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MaxClientsPerIP",
+   "persisted": "-1"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MaxClientsSetByStatus",
+   "persisted": "false"
+  },
+  {
+   "effective": "30",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MaximumQuestErrors",
+   "persisted": "30"
+  },
+  {
+   "effective": "15",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MaxLevelForTutorial",
+   "persisted": "15"
+  },
+  {
+   "effective": "11",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MinGMAntiHackStatus",
+   "persisted": "11"
+  },
+  {
+   "effective": "21600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:MinOfflineTimeToReturnHome",
+   "persisted": "21600"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "World:MOTD",
+   "persisted": ""
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:PVPMinLevel",
+   "persisted": "0"
+  },
+  {
+   "effective": "0",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:PVPSettings",
+   "persisted": "0"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:RealTimeCalculateGuilds",
+   "persisted": "false"
+  },
+  {
+   "effective": "",
+   "empty_persisted_ignored_by_native_SetRule": true,
+   "name": "World:Rules",
+   "persisted": ""
+  },
+  {
+   "effective": "22",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:SoFStartZoneID",
+   "persisted": "22"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:StartZoneSameAsBindOnCreation",
+   "persisted": "true"
+  },
+  {
+   "effective": "Titanium,SoF,SoD,UF,RoF,RoF2",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:SupportedClients",
+   "persisted": "Titanium,SoF,SoD,UF,RoF,RoF2"
+  },
+  {
+   "effective": "20",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:TellQueueSize",
+   "persisted": "20"
+  },
+  {
+   "effective": "-1",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:TitaniumStartZoneID",
+   "persisted": "-1"
+  },
+  {
+   "effective": "202",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:TutorialZoneID",
+   "persisted": "202"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:UseBannedIPsTable",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:UseClientBasedExpansionSettings",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:UseItemLinksForKeyRing",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:UseOldShadowKnightClassExport",
+   "persisted": "true"
+  },
+  {
+   "effective": "120000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "World:ZoneAutobootTimeoutMS",
+   "persisted": "120000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:AllowCrossZoneSpellsOnBots",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:AllowCrossZoneSpellsOnMercs",
+   "persisted": "false"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:AllowCrossZoneSpellsOnPets",
+   "persisted": "false"
+  },
+  {
+   "effective": "5000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:AutoShutdownDelay",
+   "persisted": "5000"
+  },
+  {
+   "effective": "60000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:ClientLinkdeadMS",
+   "persisted": "60000"
+  },
+  {
+   "effective": "40902",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:EbonCrystalItemID",
+   "persisted": "40902"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:EnableLoggedOffReplenishments",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:EnableShadowrest",
+   "persisted": "true"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:EnableZoneControllerGlobals",
+   "persisted": "false"
+  },
+  {
+   "effective": "399",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:FishingChance",
+   "persisted": "399"
+  },
+  {
+   "effective": "25",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:ForageChance",
+   "persisted": "25"
+  },
+  {
+   "effective": "4",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:GlobalLootMultiplier",
+   "persisted": "4"
+  },
+  {
+   "effective": "1200000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:GraveyardTimeMS",
+   "persisted": "1200000"
+  },
+  {
+   "effective": "0.75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:HotZoneBonus",
+   "persisted": "0.7500000000000"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:KillProcessOnDynamicShutdown",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:LevelBasedEXPMods",
+   "persisted": "true"
+  },
+  {
+   "effective": "500",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:LootTierEpicChance",
+   "persisted": "500"
+  },
+  {
+   "effective": "700",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:LootTierLegendaryChance",
+   "persisted": "700"
+  },
+  {
+   "effective": "2000",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:LootTierRareChance",
+   "persisted": "2000"
+  },
+  {
+   "effective": "21600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:MinOfflineTimeToReplenishments",
+   "persisted": "21600"
+  },
+  {
+   "effective": "4454",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:PEQZoneDebuff1",
+   "persisted": "4454"
+  },
+  {
+   "effective": "2209",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:PEQZoneDebuff2",
+   "persisted": "2209"
+  },
+  {
+   "effective": "75",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:PEQZoneHPRatio",
+   "persisted": "75"
+  },
+  {
+   "effective": "300",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:PEQZoneReuseTime",
+   "persisted": "300"
+  },
+  {
+   "effective": "40903",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:RadiantCrystalItemID",
+   "persisted": "40903"
+  },
+  {
+   "effective": "3",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:SpawnEventMin",
+   "persisted": "3"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:StateSaveBuffs",
+   "persisted": "true"
+  },
+  {
+   "effective": "7",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:StateSaveClearDays",
+   "persisted": "7"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:StateSaveEntityVariables",
+   "persisted": "true"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:StateSavingOnShutdown",
+   "persisted": "true"
+  },
+  {
+   "effective": "120",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:UpdateWhoTimer",
+   "persisted": "120"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:UsePEQZoneDebuffs",
+   "persisted": "false"
+  },
+  {
+   "effective": "true",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:UseZoneController",
+   "persisted": "true"
+  },
+  {
+   "effective": "600",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:WeatherTimer",
+   "persisted": "600"
+  },
+  {
+   "effective": "false",
+   "empty_persisted_ignored_by_native_SetRule": false,
+   "name": "Zone:ZoneShardQuestMenuOnly",
+   "persisted": "false"
+  }
+ ],
+ "melee_cases": [
+  {
+   "aa": [],
+   "bow_contacts": 0,
+   "channels": {
+    "weapon:primary:1:65535": {
+     "action": "primary",
+     "calls": 80,
+     "damage": 1189,
+     "kind": "weapon",
+     "landed": 40,
+     "requested_positive": 1189,
+     "skill": 1,
+     "spell": 65535
+    }
+   },
+   "damage": 1189,
+   "duration_ms": 120000,
+   "heroic_dex": 0,
+   "heroic_str": 0,
+   "id": "kick-primary-3",
+   "primary_interval_ms": 2457,
+   "primary_rounds": 48,
+   "ranged_interval_ms": 2966,
+   "secondary_interval_ms": 2000,
+   "secondary_opportunities": 0,
+   "secondary_rounds": 0,
+   "seed": 42,
+   "skill_requests": {
+    "30": {
+     "attempts": 31,
+     "native_damage_calls": 0,
+     "timer_started": 31
+    }
+   },
+   "spell_damage": 0,
+   "spent_points": 0,
+   "stage": "before",
+   "stats": {
+    "accuracy": 0,
+    "atk": 0,
+    "haste": 118,
+    "interval_ms": 2457,
+    "item_atk": 0,
+    "item_haste": 18
+   },
+   "target_id": 32002,
+   "target_original_hp": 9000
+  },
+  {
+   "aa": [],
+   "bow_contacts": 0,
+   "channels": {
+    "weapon:primary:1:65535": {
+     "action": "primary",
+     "calls": 80,
+     "damage": 1189,
+     "kind": "weapon",
+     "landed": 40,
+     "requested_positive": 1189,
+     "skill": 1,
+     "spell": 65535
+    }
+   },
+   "damage": 1189,
+   "duration_ms": 120000,
+   "heroic_dex": 0,
+   "heroic_str": 0,
+   "id": "kick-primary-3",
+   "primary_interval_ms": 2457,
+   "primary_rounds": 48,
+   "ranged_interval_ms": 2966,
+   "secondary_interval_ms": 2000,
+   "secondary_opportunities": 0,
+   "secondary_rounds": 0,
+   "seed": 42,
+   "skill_requests": {
+    "30": {
+     "attempts": 31,
+     "native_damage_calls": 0,
+     "timer_started": 31
+    }
+   },
+   "spell_damage": 0,
+   "spent_points": 0,
+   "stage": "after",
+   "stats": {
+    "accuracy": 0,
+    "atk": 0,
+    "haste": 118,
+    "interval_ms": 2457,
+    "item_atk": 0,
+    "item_haste": 18
+   },
+   "target_id": 32002,
+   "target_original_hp": 9000
+  },
+  {
+   "aa": [],
+   "bow_contacts": 0,
+   "channels": {
+    "combat_skill:skill_30:30:65535": {
+     "action": "skill_30",
+     "calls": 121,
+     "damage": 1591,
+     "kind": "combat_skill",
+     "landed": 57,
+     "requested_positive": 1591,
+     "skill": 30,
+     "spell": 65535
+    },
+    "weapon:primary:1:65535": {
+     "action": "primary",
+     "calls": 79,
+     "damage": 1255,
+     "kind": "weapon",
+     "landed": 44,
+     "requested_positive": 1255,
+     "skill": 1,
+     "spell": 65535
+    }
+   },
+   "damage": 2846,
+   "duration_ms": 120000,
+   "heroic_dex": 0,
+   "heroic_str": 0,
+   "id": "kick-primary-1",
+   "primary_interval_ms": 2457,
+   "primary_rounds": 48,
+   "ranged_interval_ms": 2966,
+   "secondary_interval_ms": 2000,
+   "secondary_opportunities": 0,
+   "secondary_rounds": 0,
+   "seed": 42,
+   "skill_requests": {
+    "30": {
+     "attempts": 121,
+     "native_damage_calls": 121,
+     "timer_started": 121
+    }
+   },
+   "spell_damage": 0,
+   "spent_points": 0,
+   "stage": "before",
+   "stats": {
+    "accuracy": 0,
+    "atk": 0,
+    "haste": 118,
+    "interval_ms": 2457,
+    "item_atk": 0,
+    "item_haste": 18
+   },
+   "target_id": 32002,
+   "target_original_hp": 9000
+  },
+  {
+   "aa": [],
+   "bow_contacts": 0,
+   "channels": {
+    "combat_skill:skill_30:30:65535": {
+     "action": "skill_30",
+     "calls": 121,
+     "damage": 1591,
+     "kind": "combat_skill",
+     "landed": 57,
+     "requested_positive": 1591,
+     "skill": 30,
+     "spell": 65535
+    },
+    "weapon:primary:1:65535": {
+     "action": "primary",
+     "calls": 79,
+     "damage": 1255,
+     "kind": "weapon",
+     "landed": 44,
+     "requested_positive": 1255,
+     "skill": 1,
+     "spell": 65535
+    }
+   },
+   "damage": 2846,
+   "duration_ms": 120000,
+   "heroic_dex": 0,
+   "heroic_str": 0,
+   "id": "kick-primary-1",
+   "primary_interval_ms": 2457,
+   "primary_rounds": 48,
+   "ranged_interval_ms": 2966,
+   "secondary_interval_ms": 2000,
+   "secondary_opportunities": 0,
+   "secondary_rounds": 0,
+   "seed": 42,
+   "skill_requests": {
+    "30": {
+     "attempts": 121,
+     "native_damage_calls": 121,
+     "timer_started": 121
+    }
+   },
+   "spell_damage": 0,
+   "spent_points": 0,
+   "stage": "after",
+   "stats": {
+    "accuracy": 0,
+    "atk": 0,
+    "haste": 118,
+    "interval_ms": 2457,
+    "item_atk": 0,
+    "item_haste": 18
+   },
+   "target_id": 32002,
+   "target_original_hp": 9000
+  }
+ ],
+ "melee_scope": "Fixed-position native offense controller. Current NPC defenses; HP raised only in memory to prevent truncation, no incoming NPC AI. Native attack rounds/double attack/flurry/dual wield/proc rolls and combat-ability handler/cooldowns. Bow samples resolve native contacts without projectile flight/ammo consumption. Six-second native buff ticks. No encounter win-rate or player acceptance claim.",
+ "scope": "Controlled timed native primary-hand attacks and native self-heal casting. Six-second native combat regeneration; no NPC AI, outgoing attack policy, buff ticking, pathing, or player acceptance. AA gate plus in-memory usable ranks, not persisted earned ownership."
+}

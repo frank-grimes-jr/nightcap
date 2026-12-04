@@ -524,7 +524,11 @@ int64 Mob::GetActSpellHealing(uint16 spell_id, int64 value, Mob* target, bool fr
 			if (RuleB(Spells, NightcapTHJBehaviors) && IsClient() && heroic && !from_buff_tic &&
 				(spell_id == 200 || spell_id == 17) && base_value > 0 &&
 				spells[spell_id].cast_time > 0 && !IsBardSong(spell_id)) {
-				return std::max<int64>(existing, std::max(0, GetHealAmt()));
+				// Light Healing keeps a throughput step above Minor Healing as HA
+				// grows, without reducing either spell's existing larger bonus.
+				const int64 heal_amount = std::max(0, GetHealAmt());
+				const int64 floor = heal_amount * (spell_id == 17 ? 125 : 100) / 100;
+				return std::max(existing, floor);
 			}
 			return existing;
 		};

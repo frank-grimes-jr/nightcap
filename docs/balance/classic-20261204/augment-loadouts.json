@@ -1,0 +1,1126 @@
+[
+  {
+    "profile": "raid-palwar",
+    "variant": "plain",
+    "assigned": [],
+    "augment_totals": {
+      "hp": 0,
+      "mana": 0,
+      "healamt": 0,
+      "spelldmg": 0,
+      "heroic_str": 0,
+      "heroic_wis": 0
+    }
+  },
+  {
+    "profile": "raid-palwar",
+    "variant": "healing",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 10,
+        "host": 604914,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679871,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 20,
+        "host": 632969,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 363,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-palwar",
+    "variant": "dodging",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 10,
+        "host": 604914,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679871,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 20,
+        "host": 632969,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 283,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-cleric_war",
+    "variant": "plain",
+    "assigned": [],
+    "augment_totals": {
+      "hp": 0,
+      "mana": 0,
+      "healamt": 0,
+      "spelldmg": 0,
+      "heroic_str": 0,
+      "heroic_wis": 0
+    }
+  },
+  {
+    "profile": "raid-cleric_war",
+    "variant": "healing",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 601549,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 10,
+        "host": 602290,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604882,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 17,
+        "host": 604882,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 363,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-cleric_war",
+    "variant": "dodging",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 601549,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 10,
+        "host": 602290,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604882,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 17,
+        "host": 604882,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 283,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-druid_war",
+    "variant": "plain",
+    "assigned": [],
+    "augment_totals": {
+      "hp": 0,
+      "mana": 0,
+      "healamt": 0,
+      "spelldmg": 0,
+      "heroic_str": 0,
+      "heroic_wis": 0
+    }
+  },
+  {
+    "profile": "raid-druid_war",
+    "variant": "healing",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 662293,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 10,
+        "host": 603804,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 631808,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 17,
+        "host": 631808,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 363,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-druid_war",
+    "variant": "dodging",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 662293,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 10,
+        "host": 603804,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 631808,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 17,
+        "host": 631808,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 283,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-shaman_war",
+    "variant": "plain",
+    "assigned": [],
+    "augment_totals": {
+      "hp": 0,
+      "mana": 0,
+      "healamt": 0,
+      "spelldmg": 0,
+      "heroic_str": 0,
+      "heroic_wis": 0
+    }
+  },
+  {
+    "profile": "raid-shaman_war",
+    "variant": "healing",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 10,
+        "host": 602290,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609607
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 363,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  },
+  {
+    "profile": "raid-shaman_war",
+    "variant": "dodging",
+    "assigned": [
+      {
+        "slot": 1,
+        "host": 679621,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 2,
+        "host": 662291,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 3,
+        "host": 601547,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 4,
+        "host": 662283,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 5,
+        "host": 601550,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 6,
+        "host": 601531,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 7,
+        "host": 604913,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 8,
+        "host": 601551,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 9,
+        "host": 662292,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 10,
+        "host": 602290,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 11,
+        "host": 601554,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 12,
+        "host": 604915,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 14,
+        "host": 601555,
+        "socket": 0,
+        "augment": 651904
+      },
+      {
+        "slot": 15,
+        "host": 662290,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 16,
+        "host": 679872,
+        "socket": 0,
+        "augment": 680382
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 17,
+        "host": 604912,
+        "socket": 2,
+        "augment": 963200
+      },
+      {
+        "slot": 18,
+        "host": 662286,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 19,
+        "host": 604917,
+        "socket": 0,
+        "augment": 609602
+      },
+      {
+        "slot": 20,
+        "host": 601556,
+        "socket": 0,
+        "augment": 680382
+      }
+    ],
+    "augment_totals": {
+      "hp": 1000,
+      "mana": 1540,
+      "healamt": 283,
+      "spelldmg": 275,
+      "heroic_str": 9,
+      "heroic_wis": 13
+    }
+  }
+]

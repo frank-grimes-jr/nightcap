@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "zone": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c"
+  },
+  "binaries": {
+    "zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+  },
+  "runtime_contract_sha256": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6",
+  "compiled_contract_header_sha256": "b7c3ba37592b16118a24a15fd70eb0039a6018a3a0457ea7cad603d8349e7b9d",
+  "full_build_receipt_sha256": "70455b236f3d78cbaf76f96829c0755a93ece3dbaef0dde10df345ff9b9f575b",
+  "units": [
+    "effects",
+    "special_attacks"
+  ],
+  "approved_patch": "81c541cdf96425562ad2477c59096429598662ff9c9c93f1dc6e8db31d10eb3d",
+  "target": "production",
+  "baseline_reproduction": "exact",
+  "deployment": "not performed"
+}

@@ -1,0 +1,6 @@
+# JSON evidence and manifests are hashed as bytes across Windows/Linux hosts.
+*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.jsonl -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.gz -text
+# Captured patches retain context whitespace as part of their byte fingerprints.
+*.patch -whitespace
