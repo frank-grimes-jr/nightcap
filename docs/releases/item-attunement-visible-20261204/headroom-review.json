@@ -1,0 +1,10 @@
+{
+  "captured_root_free_bytes": 1634979840,
+  "captured_archive_free_bytes": 24415444992,
+  "candidate_zone_bytes": 53498456,
+  "contract_bytes": 2445426,
+  "initial_and_measured_post_image_minimum_mib": 1400,
+  "post_backup_runtime_floor_mib": 1024,
+  "archive_requirement": "Mounted distinct filesystem; free space exceeds actual schema data size plus512MiB before stopped dump",
+  "decision": "Use fresh measurements before any admission changes; refuse if insufficient. No unrelated cleanup."
+}

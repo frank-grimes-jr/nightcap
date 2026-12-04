@@ -1,3 +1,7 @@
+## December 4, 2026 · Item Attunement RoF2 visibility correction candidate
+
+The owner found the deployed AA missing on Palwar. RoF2 never enumerates the original rank50001, and type3 selects Class. The correction uses visible rank49998 and type1 General, preserving family, signed strings, free unlock and conversion behavior. Native red/green, exact current-binary reproduction, all22 cooldown checks and28 rollout checks on both hosts pass. Deployment and visible player QA are pending. [Evidence and exact QA](releases/item-attunement-visible-20261204/README.md)
+
 ## December 3, 2026 · Item Attunement AA candidate
 
 Implemented a General AA that converts one unspent point per use into Power Source item XP at the character's current focused-AA rate. Automated native, atomic SQL and full translation-unit checks cover the candidate; it is not installed or signed/published. Manual native client and combined-build balance QA remain open. [Release scope, pairing and player steps](releases/item-attunement-20261203/README.md).

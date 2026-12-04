@@ -5,7 +5,8 @@
 
 namespace NightcapItemXPAA {
 constexpr int Family = 30202;
-constexpr int RankID = 50001;
+// RoF2 enumerates rank keys strictly below 49,999 when building its AA list.
+constexpr int RankID = 49998;
 constexpr int StringID = 50001;
 
 // Invert the current 100%-focused AA award, not its fixed storage units.
@@ -36,7 +37,7 @@ bool Install(Abilities &abilities, Ranks &ranks)
 	auto r = std::make_unique<Rank>();
 	a->id = Family; a->name = "Item Attunement"; a->category = 1;
 	a->classes = 0x3fffe; a->races = 0xffff; a->deities = 0x1ffff;
-	a->drakkin_heritage = 0x7f; a->status = 0; a->type = 3; a->charges = 0;
+	a->drakkin_heritage = 0x7f; a->status = 0; a->type = 1; a->charges = 0; // General tab: the native list uses type - 1.
 	a->grant_only = false; a->reset_on_death = false; a->auto_grant_enabled = false;
 	a->first_rank_id = RankID; a->first = nullptr;
 	r->id = RankID; r->upper_hotkey_sid = r->lower_hotkey_sid = StringID;
