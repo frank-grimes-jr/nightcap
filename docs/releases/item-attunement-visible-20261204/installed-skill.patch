@@ -1,0 +1,541 @@
+--- C:\Users\verre\.codex\skills\nightcap-development\references\items.md
++++ C:\Users\verre\.codex\skills\nightcap-development\references\items.md
+@@ -252,11 +252,11 @@
+ 
+ RoF2 formats the training name at whole percents; `#itemxp` reports progress independently. The owner reported on November 27 that the display required zoning. RoF2 interns incoming definitions by item ID. The November 27 signed RoF2 client preserves the incoming training instance definition, including its name and suppressed stats, even if a loose copy has already populated that cache. The deployed server already sends a new item packet on each whole-percent change and tier upgrade. Use signed RoF2 game channel 2026112701 to test same-zone updates. Check the training and ordinary copies together, then removal, zoning and relog. Player QA is open.
+ 
+-### Item Attunement AA · deployed after AC/STR
+-
+-Source feature/aa-item-experience in E:/EQ_Local_Dev/_worktrees/aa-item-experience.
+-Native family30202/rank50001/string50001 adds one free-to-unlock General AA for
+-all17classes and17deities. Each activated use permanently spends1unspent point.
++### Item Attunement AA · RoF2 visibility corrected December 4
++
++Source feature/item-attunement-visible in E:/EQ_Local_Dev/_worktrees/item-attunement-visible.
++Native family30202/rank49998/string50001 adds one free-to-unlock General AA for
++all17server classes and17deities. Each activated use permanently spends1unspent point.
+ Normal XP is ceil(actual current-level span / clamped positive
+ AA:LevelBasedPointsPerLevel), then existing item-XP normalization/advancement.
+ Allocation/passive/storage-unit/rate multipliers do not multiply the conversion.
+@@ -288,10 +288,26 @@
+ MariaDB10.11 success/replay/item/accounting drift, pending wallet changes, XP
+ checkpoint, transaction rollback and late CHECK failure. AA cooldown/eligibility
+ regressions and both full changed translation units pass. Independent review
+-resolved collision and persistence findings. Main1e39f8598 and OVH zonecc1dfc09 are deployed after exactly reproduced AC6652f9ed. All12workers have stable mapped identities, zero restarts/errors and open admission. Fresh stopped archive backup, saved-state/market, rules, runtime files, caches and unrelated services pass. Signed game2026120301 verifies all150HTTPS files and149retained assets. Fully exit EQ/normal launcher Play. Dev/test are promoted. LocalDev stays AC-only; AA zonef75098f9 is built but not installed. Public wiki publication and owner native/combined-build acceptance remain open. Exact proof, rollout boundaries and QA:
+-docs/releases/item-attunement-20261203/. Four wiki articles are staged Live testing
+-against the retained November27 public source; historical refresh backlog remains.
+-Context topic item-attunement pins this deployed AA separately from deployed training.
++resolved collision and persistence findings. The owner reported the original RoF2 list missing on Palwar. Its native AA window
++enumerates only0..49998; oldrank50001 was unreachable. Type1 selects General;
++the original type3 selected Class. Newrank49998/type1 retains family30202 and
++all signed SID50001 text. The SHA-pinned x86 listing regression reproduces red
++and green using actual loop, tab and class instructions; no protected client
++is launched or edited. Stock native class17 display remains a separate boundary.
++
++Production zone79fe4d56/imagef3ae1425 deploys over exactly reproduced Classic
++balance a9f55235;143/144 native inputs remain. All12mapped worker identities
++and zero errors/restarts, fresh stopped backup and preserved saved-state/market,
++rules, quests, caches, other binaries/services and signed channel341dd996 verify.
++Both old/new allocations had zero ownership and no content/history collisions;
++the operator checks again while stopped. After any49998unlock, retain a compatible
++catalog for recovery. No SQL migration or new client publication. Reconnect and
++reset AA filters/Recommended to find General. Existing game2026120301 text stays
++paired. LocalDev remains on its separate Classic build without this AA.
++Visible purchase, training, relog and combined-build acceptance stay OPEN.
++Source, actual-client red/green, native build,29Windows+29Linux rollout checks,
++operator, storage refusal/recovery and verified production receipt: E:/EQ_Local_Dev/_worktrees/item-attunement-visible/docs/releases/item-attunement-visible-20261204/
++Wiki sources are corrected; public publication remains pending.
+ 
+ ## Character sale recovery — October29 operational evidence
+ 
+--- C:\Users\verre\.codex\skills\nightcap-development\references\operations.md
++++ C:\Users\verre\.codex\skills\nightcap-development\references\operations.md
+@@ -14,9 +14,11 @@
+ disposable rehearsals must respect measured root/archive headroom and never prune
+ unrelated releases to pass a fixed threshold.
+ 
+-## Current native baseline · Item Attunement after AC/STR
+-
+-Main1e39f8598, imagesha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf, zonecc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c. Twelve stable mapped workers, zero restarts/errors, fresh stopped archive backup and preserved saved state/market, rules, quests, caches and other services verify. Game2026120301 is signed and all150HTTPS files verify;149assets/URLs and the proxy/catalog/config remain. Exit EQ and normal launcher Play for AA text. Source/operator/recovery/evidence: E:/EQ_Local_Dev/_worktrees/aa-item-experience/docs/releases/item-attunement-20261203/. No SQL, rule, item/spell cache or DLL migration. Retain catalog-compatible binaries after any rank50001 ownership; never restore player snapshots or replay terminal activation. LocalDev remains AC-only. Owner gameplay acceptance and wiki publication remain open.
++## Current native baseline · Item Attunement RoF2 visibility correction
++
++Main5c382efc, imagesha256:f3ae142547f9fe6e7e660f616535dfd63483381ee189135d6b63e707b6955350, zone79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1. Twelve stable mapped workers, zero native/quest/database errors and open admission verify. Preserves the currently deployed Classic balance a9f55235; do not build from the older cc1 baseline. Rank49998/type1 fixes the native RoF2 enumeration/tab defect; family30202/SID50001 and signed channel341dd996/game2026120301 remain. Both abandoned50001 and replacement49998 allocations were unowned and collision-free, rechecked after the clean stop. After any replacement ownership use a catalog-compatible forward recovery. LocalDev is unchanged. Owner visible QA remains open.
++
++V1 preflight refused disk headroom without changing services. Its eight files are hash-retained on the distinct mounted archive. V2 stages there and reuses the verified immutable image without a rebuild/tag fallback, rechecks native hashes/dependencies/crypto and measures1200MiB immediately before admission changes. Fresh stopped backup goes to the archive;1GiB runtime floor remains. Never prune unrelated releases, replay activation, restore players or assume rollback is safe after rank ownership. Exact receipts, reviewed operator and QA: E:/EQ_Local_Dev/_worktrees/item-attunement-visible/docs/releases/item-attunement-visible-20261204/
+ 
+ ## Previous native baseline · Heroic STR and shield AC December 4
+ 
+--- C:\Users\verre\.codex\skills\nightcap-development\references\wiki.md
++++ C:\Users\verre\.codex\skills\nightcap-development\references\wiki.md
+@@ -1,6 +1,6 @@
+-## Item Attunement · server/client verified, wiki staged
+-
+-Main1e39f8598 and signed game2026120301 are live after the completed AC/STR release. Item upgrades, Multiclass, Features and Recent changes source now label the AA Live testing; owner acceptance remains open. Public wiki publication is pending:631files, exactly four pages plus search change,626outputs retained from the actual November27 public source. Home, commands and generated item/zone numeric catalogs retain their existing behavior. Historical October24 global refresh backlog remains open. Evidence/operator/QA: E:/EQ_Local_Dev/_worktrees/aa-item-experience/docs/releases/item-attunement-20261203/. Server/client deployment does not publish this wiki package.
++## Item Attunement · RoF2 visibility corrected, wiki sources unpublished
++
++Production79fe4d56 fixes the absent original-client list entry with rank49998/type1. Existing signed text and one-point conversion remain. Player acceptance stays open. The current source updates Item upgrades discovery/reset-filter instructions, Features/Multiclass source provenance and Recent changes; item/zone catalogs, prices, XP rates, Home and commands have no mechanic changes. Preserve concurrent Classic balance and Raid notes. The earlier unpublished AA package predates this fix: rebase on the actual public predecessor and revalidate before publication. The public site is not updated by this server deployment. Historical October24 refresh drift stays REVIEW REQUIRED. Scope/tests/evidence: E:/EQ_Local_Dev/_worktrees/item-attunement-visible/docs/releases/item-attunement-visible-20261204/
+ 
+ ## Heroic STR and shield AC · December 4 deployed, wiki unpublished
+ 
+--- C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
++++ C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
+@@ -24301,228 +24301,340 @@
+     ],
+     "item-attunement": [
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "config/aa-policy.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "4cb076fb715489f3aed88749236fff2188dc92b588a294dc20f78eb3a777d06a"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "9b04ffb2b3f2351d2d22e3c7c8d8a51ecfd793ac2470c09fb0aed83437f21297"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/README.md",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "7b263ab4467f7f211a41b1cdc5fba2e77295029e5446da34c27ccf4d814c6d5f"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "7fe3438a4d9f247aab2c3fbc21faa66eaa89c221137d4b97feecdde358cb64d0"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/build.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "261825e0009ff1c85e1b10a7255e16470ac84137ee3808a1c1b2e4e279a42815"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "ceafb105476ac4354749310aed106384233eedc7b03466a60e657a84aee24f4a"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/client/candidate.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "27f0ccfcaea837d33b3050b0bdbd0c941d9f2043493745d152326c21f07f5458"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/client/hosted-verification.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "04d76a262bef90d4daafaa74c213b99a281ef7ff9134901ecd2b2c4232b7f7ac"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "9a5835aa25a3310428e2bd1616488f343c0544e83d8a0dfa08d2ad900c27eaaf"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/linked-builds.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "d71c824ae9cbfa0c2dc87cb9c34bf46db66e25ab6cccd19070adbe2cb60289eb"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/ops/control.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "89666bd332add3423eb86d0471aec1ed2b25afa8325f8237636e8c8bb21dcc33"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "b7ff9c5d34bc0ffc7cb938a926091307df4051ccb52bb8c623ddac8cfcf1f921"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/ops/production-verified.json",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "728b16fbd6f5a5fcfa594523e34c353ed8d0ae0ccd00dd1fa315ea0b0e1c20d3"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/ops/release.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "badfc04259b20f343de0d2d3ca7b7f0c4e0b15fafaab75cf069a3b1f693a036e"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/common/item_xp_aa.h",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "6e578f84ca659f6ae7377eb92a1cc05c4b40c088292c2e033784128121e6923c"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/common/item_xp_inventory.h",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "beb15ad2cdfb2493ac6a98a62deb8d7ebf10fe2670dab5bcaa756b6ae5a26d1e"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/common/nightcap_aa_policy.h",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "1860a0233f71b82d4935eceeb7b3850352b2047b38971974fd2d8ec3b712cc06"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/zone/aa.cpp",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "e34b3be8b0b1ae1a6db861ea35683e7a2c9af740bec84b7e2ae529e79e61ed57"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/zone/advanced_loot_inventory.cpp",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "412f7b5684d730b43d633ff4c88a858a011a4686ab69832f028303635130e2ea"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "server-mods/code/zone/advanced_loot_inventory.h",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "c37ea84c8a218c38139b36a85ab229c819adc71c54d9cb35b7939b94bfa62f22"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/aa_tbs_policy.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "3a9631f0229533dc46c21289f26c2e2de179a9871610894b5aae7ebe24c31dd1"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/item_xp_aa_client.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "7577fdaab0d59a84f28d0be6cac2435e5613c95d8767e55a8b75e1e18afe3b9a"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "fd36602df73c8858a76114c7af7a4803bb754604b9e8c5277581d6ad9d1f438f"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/tests/fixtures/item_xp_award.cpp",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "c948e679a68835c52a022535479618799a0b6bcd10819214348c50650ddfc792"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/tests/test_aa_cooldown_identity.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "f913194b6e46a2586e214fa01805e77c3af5f9a0184af884f0f8545044789b96"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/tests/test_item_xp_aa.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "d296129d7d6c89a7b834ff9e56ba5cf4db17a0c460ddc1eaebab034c296a11aa"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "c3a1415d8b0bee6d54846f705285e2d940250d7af4902eefe0a65cae290b7807"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/tests/test_item_xp_aa_database.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+-        "sha256": "733f2f16f43480dccd573e042dd43dcef4522665e74f3675bdc53c8a19f70919"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "810d530ebce17774258a2f0af2e8788399744c1de7bfede8ee6e50121e558da9"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/tests/test_item_xp_native.py",
+-        "revision": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement source, tests or verified release evidence",
+         "sha256": "b50635065237c0c2de6fba3e1f2c00eb7e325f401f7475831fb7f21390d1b000"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "wiki/articles/features.json",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "2b37db5c58d8a07997cc18fb90b58e2426259e57898b35f01bf5e7a8e0e81fe1"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "7bb71693fe82091776b713580195b276375404a31a76ad32b394c30b0884b127"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "wiki/articles/item-upgrades.json",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "ac53f36637bc8845d58d9c561024e437d11479e88fad75f03b2063a5d4607e40"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "efeda329a60fd92a262a69f80544bba06e79f1327b76e550a3e5b263c21e2484"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "wiki/articles/multiclass.json",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "79c891937d25a7c5f6d9fa02c870a2cdf780b4737cadc08dfb32e4b61b210fa3"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "bf2aba6bf2931c496d3cd70f6b4de8046eee4b593ff0d0e7928c7ed057e19f7e"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "wiki/articles/recent-changes.json",
+-        "revision": "8fa384093 with reviewed concurrent Raid documentation 079968f09; AA remains live testing, wiki source unpublished, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "5cc8ca1a637c4001a291f3e95fe3aa3cb2fb21e851422d844380397fc84b2a4b"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "8b505d673ef9637dccf49f6cea2e0fae7d4704275dee2b426747ac5817501cd0"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/wiki-review.md",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+         "sha256": "1efe2b5b9c5b9398402b023ef2d92903b5b67f9b731cb8c51748e056c72ac616"
+       },
+       {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "docs/releases/item-attunement-20261203/ops/README.md",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "b954386f4b49239205f38c8c4e4d47769d7127ebf0be1ace198544a9d74635ce"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "66ee5dd92da3b984481e8bd7bc7277988c3b175ab153dcdc0ac89686ab94ca2c"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/build_item_attunement_release.py",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "d53344756eb2dff0fb5b788d50953908f7a45a46c6c30caf52974014dbd11b60"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "86fa592d88a0579b23478012638efbcb4b02370a1e486852b1dfb9c1ea0346a0"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "tools/prepare_item_attunement_client.py",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "1c0a8f2087605fb6721de97ed05f61fee544b210ab2966ea4e3dd91a7daaa2fe"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "d4bcc959e7b00e04ba46ace1d7a67789ff4e41367dc68a7f3f4eb9f27df52710"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "eq-launcher/cmd/item-attunement-release-prepare/main.go",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "c84da49ed6dafc0f3e04364ea704f313f2b190f037e3c29050097a56d0e0feb0"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "sha256": "6d827135e66db2bd418d1f8bb74e5f468db57e9cd98fb178c6e37812595c7634"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
+         "path": "eq-launcher/cmd/item-attunement-release-verify/main.go",
+-        "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
+         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+-        "sha256": "da779a1c5b21210240b0659cc79b547a6460cd01354278e5378fdab173a7e481"
++        "sha256": "6f1c7ddd1e009f7ed44746f62e33aa723e2b18c23eb6ad7f7f0f10e33c4e5b0b"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/README.md",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "c3b7f8de1134a66ff612f52e9f2d826e5fb612bef08517a46c675d4fb773caa4"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/build.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "f3b1a890c486f6bb3d66a0ea251a622111bc099ed3b91a3e94f9f9de20ec9880"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/build.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "46ee2b8856fcf88d68a20e5e25dc5254d552d10594209edaea399830ffe31f29"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/approved.patch",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "5296da383b4a495c23bbbf9b36c464158888d722de761e9d4b76581267a76f26"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/verification.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "799dc20aa78f96561156696f7587193ff0d916936cc4ee98d5b5278fa092e832"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/headroom-review.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "23b13627f01ab99db29b9f5faf03f6657366cba827e83ccc40d99017c1a2370a"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/preflight-v1-retained.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "7a8b9b066c2ed48c2ceed0be4484b015f7aaaca5d20c9908777f4953033557c3"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/ops/control.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "acd6663a9cb312a3b8a7fd643570a4158ff7523f88b3bf01afd59abed673d668"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/ops/release.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "52950cb7a13612ed303c7c9fc61b7764707fbb10751fe98d210ea57fcd4bb3c2"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/ops/test_release.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "9fe67685b13f48046d9b4b66d84e5250d08f4be226363e1062d43f79b729d7bd"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/ops/production-verified.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "dbeef9e15d0e700f6e4f799e74d9db2f385a1916d7a36999a8c32c9f0eb83665"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/wiki-impact.md",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "8d85f97fd2d573cd52d90c5377811cb91e8d1bc0cb2a3b84acec744271e4cea3"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/wiki-refresh.json",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "4a1f42c854e6d627d8af33d09353bc6a55aaa02d1fea2ad1771baedefdfcd8f6"
++      },
++      {
++        "path": "docs/releases/item-attunement-visible-20261204/update_knowledge.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "d3c64ac5daea21f9f8599d0292f073658549a50d7302b207ecadbb2d50cf00ff"
++      },
++      {
++        "path": "tools/tests/test_item_attunement_list_native.py",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "466964df4e04762b04ca6957056c33aff1cff47147315ee16abcdf3bca184fe8"
++      },
++      {
++        "path": "eq-client-dll/tests/aa-item-attunement-list-native.cpp",
++        "role": "Reviewed RoF2 visibility fix, native regression or operational evidence",
++        "root": "E:/EQ_Local_Dev/_worktrees/item-attunement-visible",
++        "revision": "5c382efc plus reviewed verified RoF2 visibility correction; owner QA and public wiki publication open",
++        "sha256": "6c2a8d7fe0eec9f89c4af804e95a340dd47674e565f80fbab63406e62a6ceaf6"
+       }
+     ],
+     "classic-balance": [

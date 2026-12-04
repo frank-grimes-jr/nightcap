@@ -84,12 +84,12 @@
     "/opt/nightcap/releases/quick-buff-20261112-v2/rollout.py": "2c54fb5b25dc52186aca32ee8090a3efb78b44638b70408aa0801c7309c0e964",
     "/opt/nightcap/releases/classic-raid-augments-20261112-v2/rollout.py": "3aefe98ecbb5b492b455ed91ecae78b75129f2fa29c53b6e111dcc6f31651092"
   },
-  "source": "0b9338c872fabaedcb1b65024c6a6fae0e493f07",
+  "source": "5c382efc69ab5cbc83c265c2813f6ce8c7ee0031",
   "binaries": {
     "zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1"
   },
   "files": {
-    "release.py": "3e4ff4d86221d9391e6a891c9d9cab6f38d9bd748ee31c5304df9dbf73cd4954",
+    "release.py": "52950cb7a13612ed303c7c9fc61b7764707fbb10751fe98d210ea57fcd4bb3c2",
     "bin/zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
     "runtime-contract.json": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6",
     "build.json": "8b8e274332c4b17151a5af78ed313d3c63428c4b4d8fa4eb0c78e5c942513422"

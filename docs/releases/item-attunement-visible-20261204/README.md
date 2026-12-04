@@ -36,8 +36,12 @@ dungeon contract, dependencies and current client channel remain paired.
 
 ## Rollout
 
-Candidate is built and tested; deployment receipt is not yet recorded. The user's
-main/server authorization continues to cover correction of this reported failure.
+Main `5c382efc` is deployed on production. All twelve workers map zone `79fe4d56`
+with stable identities across fifteen seconds and zero native, quest or database
+errors. Admission is open. The fresh stopped backup, saved-state/market, rules,
+runtime files, caches, other binaries/services and signed channel are preserved.
+See [the verified receipt](ops/production-verified.json). The existing main/server
+authorization covers this correction; owner visible purchase/training QA stays open.
 
 Run `python -B docs/releases/item-attunement-visible-20261204/ops/control.py ACTION`:
 `capture`, `stage`, `preflight --start`, poll `preflight`, then one

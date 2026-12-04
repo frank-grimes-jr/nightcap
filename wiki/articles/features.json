@@ -74,7 +74,8 @@
     "docs/combat/heroic-shield-ac/production/production-verified.json; December 4 deployed, encounter acceptance open",
     "docs/releases/item-attunement-20261203/README.md; source candidate only, not deployed",
     "docs/releases/item-attunement-20261203/ops/production-verified.json and client/hosted-verification.json; deployed, owner QA open",
-    "docs/balance/classic-20261204/README.md and QA.md; Live testing; player acceptance remains open."
+    "docs/balance/classic-20261204/README.md and QA.md; Live testing; player acceptance remains open.",
+    "docs/releases/item-attunement-visible-20261204/README.md"
   ],
   "keywords": [
     "custom features",

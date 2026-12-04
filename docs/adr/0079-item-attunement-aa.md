@@ -7,7 +7,7 @@ Source slot and selected the normal XP needed to earn one focused AA point as it
 rate. Item Attunement has one free-to-unlock General rank and spends one unspent
 point on each activation. It is usable by all seventeen supported classes,
 including Cairnwright. It adds no passive power or changes to the legal combat AA
-pool. The native catalog owns family 30202 / rank 50001 / string 50001; any content
+pool. The native catalog owns family 30202 / rank 49998 / string 50001; any content
 identity or dangling-rank-chain collision fails catalog loading closed.
 
 Convert `ceil((GetEXPForLevel(level+1)-GetEXPForLevel(level)) /
@@ -46,3 +46,5 @@ normal-XP conversion. Separate wallet and inventory writes risk partial payment.
 
 Implementation, checks, pairing, rollback boundaries and player QA are in
 [the release candidate](../releases/item-attunement-20261203/README.md).
+
+The December 4 visibility correction supersedes the original rank50001/type3 allocation. Original RoF2 enumerates only rank keys0..49998; type1 selects General. The pinned native-client regression proves the old failure and corrected list/tab. No old/new owners existed; deployment rechecked both while stopped. Family and signed string identities remain. Evidence and open player QA: [visibility correction](../releases/item-attunement-visible-20261204/README.md).

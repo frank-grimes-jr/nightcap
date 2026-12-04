@@ -1,6 +1,6 @@
-## December 4, 2026 · Item Attunement RoF2 visibility correction candidate
+## December 4, 2026 · Item Attunement RoF2 visibility corrected
 
-The owner found the deployed AA missing on Palwar. RoF2 never enumerates the original rank50001, and type3 selects Class. The correction uses visible rank49998 and type1 General, preserving family, signed strings, free unlock and conversion behavior. Native red/green, exact current-binary reproduction, all22 cooldown checks and28 rollout checks on both hosts pass. Deployment and visible player QA are pending. [Evidence and exact QA](docs/releases/item-attunement-visible-20261204/README.md)
+Corrected the owner-reported missing entry on Palwar: RoF2 never enumerates old rank50001, and type3 selects Class. Rank49998/type1 now selects General, retaining family, signed strings, free unlock and one-point conversion. Main5c382efc is deployed over the current Classic build; all12 mapped workers run zone79fe4d56 with stable identities and zero native, quest or database errors. Fresh stopped backup, saved-state/market, rules, runtime files, caches, other binaries/services and signed channel are preserved. Native red/green,22 cooldown checks and29 Windows+29 Linux rollout checks pass. Reconnect and reset AA filters; owner visible purchase/training QA remains open. The public wiki is unchanged. [Evidence and exact QA](docs/releases/item-attunement-visible-20261204/README.md)
 
 ## December 4, 2026 · Classic balance live for testing
 

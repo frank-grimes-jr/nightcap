@@ -1,0 +1,8 @@
+{
+  "result": "REVIEW REQUIRED",
+  "source_ref": "5c382efc69ab5cbc83c265c2813f6ce8c7ee0031",
+  "include_worktree": true,
+  "full_output": "artifacts/item-attunement-visible-20261204/wiki-refresh.json",
+  "full_output_sha256": "84dac16dc35d56533471a86cf8f66d4a808fe72a11609e73711999bec315326b",
+  "scope": "All authored guides, Home/Features/commands, generated item/zone catalogs, values and release boundaries reviewed for this visibility fix. Four source articles updated; public site not published. Historical October24 review backlog remains open."
+}

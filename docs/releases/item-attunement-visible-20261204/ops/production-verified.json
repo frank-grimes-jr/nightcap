@@ -1,0 +1,85 @@
+{
+  "source": "5c382efc69ab5cbc83c265c2813f6ce8c7ee0031",
+  "image": "sha256:f3ae142547f9fe6e7e660f616535dfd63483381ee189135d6b63e707b6955350",
+  "workers": 12,
+  "rules_digest": "05571d65ec104c30273398c357f6944db48a9806db543681607aa780c761f653",
+  "backup": {
+    "path": "/mnt/archive/item-attunement-visible-20261204/20261204T162835Z-peq.sql.gz",
+    "sha256": "9dade50f12152c2f392ff57eb4a32defce2a1ba916e2d1618a7ea264aa14acdd",
+    "gzip_integrity": true
+  },
+  "gateway_open": true,
+  "binaries": {
+    "zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1"
+  },
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "zone_workers": [
+    {
+      "pid": 29,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984763"
+    },
+    {
+      "pid": 30,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984763"
+    },
+    {
+      "pid": 31,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984763"
+    },
+    {
+      "pid": 32,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984763"
+    },
+    {
+      "pid": 33,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984763"
+    },
+    {
+      "pid": 34,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984764"
+    },
+    {
+      "pid": 39,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984764"
+    },
+    {
+      "pid": 40,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984764"
+    },
+    {
+      "pid": 41,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984765"
+    },
+    {
+      "pid": 42,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984765"
+    },
+    {
+      "pid": 43,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984766"
+    },
+    {
+      "pid": 44,
+      "sha256": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+      "start_ticks": "190984766"
+    }
+  ],
+  "worker_identity_stable_seconds": 15,
+  "verified_utc": "2026-12-04T16:31:41.692290+00:00",
+  "channel_sha256": "341dd9960d15f5bd17205fcb544448111f39e5eb6b0170343c4217da9710a7e6"
+}
