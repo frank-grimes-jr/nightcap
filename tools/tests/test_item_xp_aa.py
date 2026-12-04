@@ -37,6 +37,10 @@ int main() {
   assert(AAProgression::Award(xp,0,1,1,50,100,10,20,1000000,
    [span](uint16_t level){return uint64_t(1)+(level-1)*uint64_t(span);})>=1000000);
  }
+ assert(ExperienceForPoints(1,1001,20,55)==2750);
+ assert(ExperienceForPoints(1,1001,20,0)==0);
+ assert(ExperienceForPoints(1,1001,20,UINT32_MAX)==uint64_t(50)*UINT32_MAX);
+ assert(ExperienceForPoints(0,UINT64_MAX,1,2)==0);
  assert(!ExperienceForPoint(0xFFFFFFFF,0xFFFFFFFF,20));
  assert(!ExperienceForPoint(100,100,20));
  assert(!ExperienceForPoint(101,100,20));
@@ -69,9 +73,9 @@ int main() {
  auto after=before; after[12]="6162";
  auto sql=PaidUpdateSQL(before,after,3,10,2,123,456);
  assert(sql.find("UPDATE inventory JOIN character_data") == 0);
- assert(sql.find("character_data.aa_points=2")!=std::string::npos);
- assert(sql.find("character_data.aa_points_spent=11")!=std::string::npos);
- assert(sql.find("character_data.e_expended_aa_spent=3")!=std::string::npos);
+ assert(sql.find("character_data.aa_points=0")!=std::string::npos);
+ assert(sql.find("character_data.aa_points_spent=13")!=std::string::npos);
+ assert(sql.find("character_data.e_expended_aa_spent=5")!=std::string::npos);
  assert(sql.find("character_data.aa_points_spent=10")!=std::string::npos);
  assert(sql.find("character_data.aa_exp=123")!=std::string::npos);
  assert(sql.find("character_data.exp=456")!=std::string::npos);
@@ -81,17 +85,29 @@ int main() {
  assert(PaidUpdateSQL(before,after,0,10,2,123,456).empty());
  assert(PaidUpdateSQL(before,after,3,UINT32_MAX,2,123,456).empty());
  assert(PaidUpdateSQL(before,after,3,10,UINT32_MAX,123,456).empty());
+ assert(PaidUpdateSQL(before,after,3,UINT32_MAX-2,2,123,456).empty());
+ assert(PaidUpdateSQL(before,after,3,10,UINT32_MAX-2,123,456).empty());
+ assert(!PaidUpdateSQL(before,after,3,UINT32_MAX-3,UINT32_MAX-3,123,456).empty());
  before[1]="22"; assert(PaidUpdateSQL(before,after,3,10,2,123,456).empty());
 }
 ''')
 
     def test_client_strings(self):
-        from item_xp_aa_client import strings, STRING_ID
+        from item_xp_aa_client import strings, STRING_ID, LEGACY_DESCRIPTION, DESCRIPTION
         raw=b'1^1^Keep exactly\r\n'
         updated=strings(raw)
         self.assertTrue(updated.startswith(raw))
         self.assertIn(f'{STRING_ID}^1^Item Attunement'.encode(), updated)
         self.assertEqual(strings(updated), updated)
+        legacy = (raw + f'{STRING_ID}^4^{LEGACY_DESCRIPTION}^0\r\n'.encode()
+                  + b'50002^4^Keep trailing text\n')
+        migrated = strings(legacy)
+        self.assertIn(f'{STRING_ID}^4^{DESCRIPTION}^0\r\n'.encode(), migrated)
+        self.assertIn(b'50002^4^Keep trailing text\n', migrated)
+        self.assertTrue(migrated.startswith(raw))
+        self.assertEqual(strings(migrated), migrated)
+        self.assertIn(b'all unspent AA points in one click', migrated)
+        self.assertIn(b'No confirmation.', migrated)
         with self.assertRaises(ValueError):
             strings(raw+f'{STRING_ID}^1^Another AA\n'.encode())
 

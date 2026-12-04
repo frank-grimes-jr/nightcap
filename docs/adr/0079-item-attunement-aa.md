@@ -48,3 +48,5 @@ Implementation, checks, pairing, rollback boundaries and player QA are in
 [the release candidate](../releases/item-attunement-20261203/README.md).
 
 The December 4 visibility correction supersedes the original rank50001/type3 allocation. Original RoF2 enumerates only rank keys0..49998; type1 selects General. The pinned native-client regression proves the old failure and corrected list/tab. No old/new owners existed; deployment rechecked both while stopped. Family and signed string identities remain. Evidence and open player QA: [visibility correction](../releases/item-attunement-visible-20261204/README.md).
+
+On December4 the owner confirmed visibility and requested all-points activation without confirmation. One click snapshots the whole unsigned wallet and converts points×the unchanged per-point XP in one atomic item/profile update. The entire wallet is spent on valid training, including final-quality overflow; invalid training spends nothing. Both cumulative counters must fit. The free rank and visible ID stay. [Implementation, pairing and QA](../releases/item-attunement-all-20261204/README.md).

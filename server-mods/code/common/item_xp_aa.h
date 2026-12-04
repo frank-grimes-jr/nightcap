@@ -18,6 +18,13 @@ inline uint64_t ExperienceForPoint(uint64_t start, uint64_t end, int points_per_
 	return (end - start) / points + ((end - start) % points != 0);
 }
 
+// Convert the entire activation snapshot without overflowing the XP product.
+inline uint64_t ExperienceForPoints(uint64_t start, uint64_t end, int points_per_level, uint32_t points)
+{
+	const auto each = ExperienceForPoint(start, end, points_per_level);
+	return points && each <= UINT64_MAX / points ? each * points : 0;
+}
+
 // This native-only catalog entry has no SQL migration. Refuse collisions rather
 // than replacing content. Keep it loaded when training is disabled so earned
 // ownership can still be resolved and saved.

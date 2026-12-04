@@ -1,3 +1,7 @@
+## December 4, 2026 · Item Attunement all-points candidate
+
+At the owner’s request, one activation spends the complete unspent AA wallet without confirmation. A single guarded item/profile update zeroes points and permanently accounts for the whole amount. Invalid items cost nothing; valid final-tier overflow is discarded. The known per-point XP rate and visible free General rank remain. A paired signed text-only candidate changes one description line and preserves149otherassets. Source/tests and exact player QA: [all-points release](releases/item-attunement-all-20261204/README.md). Deployment remains pending.
+
 ## December 4, 2026 · Item Attunement RoF2 visibility corrected
 
 Corrected the owner-reported missing entry on Palwar: RoF2 never enumerates old rank50001, and type3 selects Class. Rank49998/type1 now selects General, retaining family, signed strings, free unlock and one-point conversion. Main5c382efc is deployed over the current Classic build; all12 mapped workers run zone79fe4d56 with stable identities and zero native, quest or database errors. Fresh stopped backup, saved-state/market, rules, runtime files, caches, other binaries/services and signed channel are preserved. Native red/green,22 cooldown checks and29 Windows+29 Linux rollout checks pass. Reconnect and reset AA filters; owner visible purchase/training QA remains open. The public wiki is unchanged. [Evidence and exact QA](releases/item-attunement-visible-20261204/README.md)
