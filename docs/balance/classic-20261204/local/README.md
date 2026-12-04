@@ -1,4 +1,7 @@
-# LocalDev combined operator — prepared, not deployed
+# LocalDev combined operator — deployed and verified
+
+See `local-verified.json` for the reopened runtime and the separately recorded
+forward completion. Player encounter acceptance remains open.
 
 This is a distinct Windows/compose/world-RPC adapter, pinned to LocalDev image
 0d0cec8f and zone a2653757, with candidate9010d5d2. It shares the production

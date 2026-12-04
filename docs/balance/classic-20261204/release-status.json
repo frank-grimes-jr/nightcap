@@ -3,12 +3,14 @@
   "feature_source": "aea74f885",
   "dev": "bcb580ff5",
   "test": "33fe068ce",
-  "main": "pending validation",
-  "local_runtime": "PASS: installed,12stable workers,open admission,zero errors; local/local-verified.json",
-  "production_runtime": "Preflight PASS; not activated, one player online at immediate readiness check",
+  "main": "b644a62fcef57946bc8284e735e6ef57c8f90b7c (PR548)",
+  "local_runtime": "PASS: installed and open; twelve stable workers; local/local-verified.json",
+  "production_runtime": "PASS: installed and open; twelve stable workers; release/production-verified.json",
   "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
   "native": "Final regression, component and encounter assessments complete; remaining build gaps in melee/RESULTS.md",
   "player_acceptance": "open; QA.md is the explicit test checklist",
   "wiki": "source prepared; public publication not performed",
-  "knowledge_boundary": "Classic balance is validated on dev/test and installed on LocalDev with12verified workers. Production rehearsal passed; main promotion/production activation pending. Player acceptance is open. Wiki source is prepared and unpublished."
+  "knowledge_boundary": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+  "production_image": "sha256:5c1edd63cefc47568ef4a856a964630da7d47797ee735f159006bdb28d1a15f7",
+  "production_zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
 }

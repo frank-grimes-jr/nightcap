@@ -1,0 +1,48 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "receipts": [
+    "backup.json",
+    "content-applied.json",
+    "deployed.json",
+    "expected-boot-state.json",
+    "native-expiry.json",
+    "opening.json",
+    "started.json",
+    "stopped.json",
+    "verified-closed.json"
+  ],
+  "request_recorded": true,
+  "deployed": {
+    "source": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
+    "image": "sha256:5c1edd63cefc47568ef4a856a964630da7d47797ee735f159006bdb28d1a15f7",
+    "workers": 12,
+    "rules_digest": "05571d65ec104c30273398c357f6944db48a9806db543681607aa780c761f653",
+    "backup": "7a00f7765bd5d688ba23d07dfacb18bf6b042bdfcb9eb76ae069bf42a0239c0e",
+    "gateway_open": true,
+    "binaries": {
+      "zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+    },
+    "errors": {
+      "native": 0,
+      "quest": 0,
+      "database": 0
+    },
+    "item_cache": {
+      "records": 324798,
+      "changed": 2614,
+      "unchanged": 322184,
+      "items_sha256": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546"
+    },
+    "aa_ownership": {
+      "rows": 454,
+      "sha256": "931d2dc93a38fd00ecb7db540bfbf7f606fdf63af20bd2ba27325c053ab765f6"
+    }
+  },
+  "log_tail": "Dec 04 15:28:59 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Recreate\nDec 04 15:29:00 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Recreated\nDec 04 15:29:00 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Starting\nDec 04 15:29:00 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Started\nDec 04 15:29:00 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Waiting\nDec 04 15:29:15 vps-dcdc49fe python3[239632]:  Container nightcap-production-game-1 Healthy\nDec 04 15:31:21 vps-dcdc49fe python3[248623]:  Container nightcap-production-gateway-1 Starting\nDec 04 15:31:21 vps-dcdc49fe python3[248623]:  Container nightcap-production-gateway-1 Started\nDec 04 15:31:21 vps-dcdc49fe python3[248623]:  Container nightcap-production-gateway-1 Waiting\nDec 04 15:31:22 vps-dcdc49fe python3[248623]:  Container nightcap-production-gateway-1 Healthy\nDec 04 15:32:25 vps-dcdc49fe systemd[1]: nightcap-classic-balance-20261204-activate.service: Deactivated successfully.\nDec 04 15:32:25 vps-dcdc49fe systemd[1]: nightcap-classic-balance-20261204-activate.service: Consumed 2min 6.822s CPU time, 222.6M memory peak, 0B memory swap peak.\n"
+}

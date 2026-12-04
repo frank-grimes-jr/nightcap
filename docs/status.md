@@ -1,6 +1,6 @@
-## December 4, 2026 · Classic balance on test
+## December 4, 2026 · Classic balance live for testing
 
-Rounded stock stats, stronger Light Healing scaling and held-class Kick/Frenzy fixes are on test `33fe068ce` and verified on LocalDev: twelve stable workers, matched caches, open admission and zero runtime errors. Greater Healing and custom definitions are preserved. Native, encounter and migration validation is complete; remaining build gaps and player acceptance are explicit. Production rehearsal passed, but activation waits for an empty server. [Status](balance/classic-20261204/release-status.json) · [Exact in-game checks](balance/classic-20261204/QA.md)
+Main PR548 is deployed on LocalDev and production with twelve stable workers each, open admission and zero native, quest or database errors. Rounded stats cover 702 stock families; Light Healing scales better and held-class Kick/Frenzy are corrected. Greater Healing, custom definitions, ownership, client pairing and untouched cache records are preserved. Player acceptance and remaining build gaps are explicit. [Status and receipts](balance/classic-20261204/release-status.json) · [Player checks](balance/classic-20261204/QA.md) · [Measured limitations](balance/classic-20261204/melee/RESULTS.md)
 
 ## December 3, 2026 · Item Attunement AA live for testing
 

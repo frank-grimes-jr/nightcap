@@ -1,4 +1,4 @@
-# Combined production operator — prepared, not deployed
+# Combined production operator â€” deployed and verified
 
 The operator consumes the final policy and parent-generated full-row guarded SQL.
 It is pinned to the Item Attunement production baseline cc1dfc09 / image675eb952;
@@ -48,5 +48,5 @@ see v1/v2-retention inventories/results. Read-only initialization and preflight
 verification through the original v2 path pass. Root free1,635,729,408B was only
 25,116,672B above the unchanged1.5GiB activation gate at final capture, so it must
 be rechecked before activation. No unrelated cleanup occurred.
-No production activation has been performed by the operator author. `production-before.json`
+Production activation and post-open verification passed; see production-verified.json. Player encounter acceptance remains open. `production-before.json`
 is a dated read-only capture, not a deployment result.

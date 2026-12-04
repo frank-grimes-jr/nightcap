@@ -5,7 +5,7 @@ prepared wiki update until an authorized public package is published and verifie
 
 | Surface | Review result |
 | --- | --- |
-| Combat | Explain Light Healing's 125% floor, preserved Greater Healing/procs, held-class Kick and Frenzy. Replace superseded fast-heal wording after deployment. |
+| Combat | Explain Light Healing's 125% floor, preserved Greater Healing/procs, held-class Kick and Frenzy. Superseded fast-heal wording is replaced in the prepared source. |
 | Equipment | Explain rounded stock stats, original-stat role eligibility, four-quality heroic STR floors and preserved custom definitions. |
 | Features | Link the new equipment/healing behavior from the feature directory. |
 | Recent changes | Record the scoped release once, with actual deployment/acceptance status. |
@@ -18,7 +18,9 @@ prepared wiki update until an authorized public package is published and verifie
 
 `wiki_update.py` updates only reviewed article sources and never publishes.
 `wiki/check_refresh.py --ref HEAD --include-worktree` reported the existing
-historical review backlog (2,759 paths at this capture). `wiki-refresh.json`
+historical review backlog (2,817 paths at this capture). `wiki-refresh.json`
 retains that result. The old global review ledger is not silently advanced.
 Actual current source, native receipts and local/production deployment records
 must be considered separately; historical drift is not a fresh gameplay failure.
+
+Final source validation: 15 wiki tests and five refresh tests pass; search regression passes. The unpublished package builds 624 pages.

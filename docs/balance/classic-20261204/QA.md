@@ -1,7 +1,7 @@
 # Classic balance player checks
 
-Status: installed and verified on LocalDev; player acceptance is open. Production
-deployment status is recorded separately in `release-status.json`.
+Status: installed and verified on LocalDev and production; player acceptance
+is open. Exact deployment receipts are linked in `release-status.json`.
 Use a test character or earned legal equipment; record level, classes, actual AA
 spend, gear quality, augments, HA/SD/hSTR, focuses and combat log.
 
