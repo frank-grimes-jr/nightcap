@@ -1,3 +1,7 @@
+## December 4, 2026 · Raid deployment record
+
+Verified the December 2 Raid deployment against the December 4 AC build and worker receipts. Corrected the deployment status and wiki source. [Evidence and player checks](docs/dungeons/raid-native-difficulty.md)
+
 ## December 4, 2026 · Heroic STR and shield AC live
 
 Heroic STR hard AC and eligible shield protection are deployed to production after the owner requested main/server promotion. The verified zone preserves existing shield soft-cap protection, custom content, other binaries, rules, quests, caches and client publication. Reconnect; no download. Encounter QA remains open. [Receipt](docs/combat/heroic-shield-ac/production/production-verified.json)

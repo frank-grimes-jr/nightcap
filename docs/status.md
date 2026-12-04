@@ -10,9 +10,9 @@ Post-cap heroic STR AC and consistent shield/augment protection are on dev/test 
 
 Implemented a General AA that converts one unspent point per use into Power Source item XP at the character's current focused-AA rate. Automated native, atomic SQL and full translation-unit checks cover the candidate; it is not installed or signed/published. Manual native client and combined-build balance QA remain open. [Release scope, pairing and player steps](releases/item-attunement-20261203/README.md).
 
-## November 30, 2026 · Raid instance difficulty candidate
+## December 2, 2026 · Raid instance difficulty live on OVH
 
-Raid enemies use native health and outgoing damage. In-game QA and deployment are pending. [Verification and player checks](dungeons/raid-native-difficulty.md)
+All 12 workers ran the native-health and native-damage Raid build. The December 4 AC release carried it forward. In-game QA remains open. [Verification and player checks](dungeons/raid-native-difficulty.md)
 
 ## November 29, 2026 · Player bag sorting candidate
 
