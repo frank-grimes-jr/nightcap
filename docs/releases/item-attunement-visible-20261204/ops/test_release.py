@@ -84,7 +84,7 @@ class RolloutTests(unittest.TestCase):
             release, create=True, ACTIVE=self.active, ROOT=directory, STAGE=directory,
             ROLLBACK_MODE=False,
             m=self.manifest, op=operator, r=runtime, save=self.save, APPROVAL=self.preflight,
-            backup_database=self.database_backup,
+            backup_database=self.database_backup, archive_storage=lambda: dict(root_free=4*1024**3),
             publish_client=lambda: self.events.append("publish client"),
             contract=lambda: None,
             sql=lambda statement: '0' if 'character_alternate_abilities' in statement else '1\tRule\tunchanged',
@@ -93,11 +93,18 @@ class RolloutTests(unittest.TestCase):
         ))
 
     def test_low_current_headroom_blocks_before_admission_changes(self):
-        with patch.object(release.shutil, 'disk_usage', return_value=SimpleNamespace(free=1399*1024**2)):
+        with patch.object(release.shutil, 'disk_usage', return_value=SimpleNamespace(free=1199*1024**2)):
             with self.assertRaisesRegex(AssertionError, 'headroom'):
                 release.deploy()
         self.assertTrue(self.gateway)
         self.assertNotIn('close gateway', self.events)
+
+    def test_late_headroom_drift_blocks_before_admission_changes(self):
+        with patch.object(release, 'archive_storage', return_value=dict(root_free=1199*1024**2)):
+            with self.assertRaisesRegex(AssertionError, 'headroom'):
+                release.deploy()
+        self.assertTrue(self.gateway)
+        self.assertFalse(self.active.exists())
 
     def test_client_failure_never_opens_admission(self):
         with patch.object(release, 'publish_client', side_effect=RuntimeError('client publication failed')):

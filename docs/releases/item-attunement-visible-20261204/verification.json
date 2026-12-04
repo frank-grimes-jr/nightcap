@@ -16,8 +16,8 @@
     "aa_cooldown": 22,
     "ordered_family_pairs_per_packet_and_activation": 46872,
     "ordered_same_family_rank_cases": 2416,
-    "rollout_windows": 28,
-    "rollout_linux": 28,
+    "rollout_windows": 29,
+    "rollout_linux": 29,
     "native_original_client_listing": 1,
     "generated_policy": "PASS"
   },
@@ -28,5 +28,7 @@
   },
   "independent_review": "Confirmed actual native enumeration and tab indexing, exact source/binary pairs, compiled contract and ownership transition guards. No blocker after explicit archive mount/device and measured headroom gates.",
   "runtime_claim": "Not deployed by this record; see terminal production receipt separately",
-  "qa": "Owner visible list, purchase, training and relog remain open"
+  "qa": "Owner visible list, purchase, training and relog remain open",
+  "preflight_v1": "Failed its disk gate before changing services; exact private stage retained on archive",
+  "preflight_v2": "Pinned-image reuse and mounted archive staging; see terminal receipt separately"
 }
