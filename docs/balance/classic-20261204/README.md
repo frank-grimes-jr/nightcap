@@ -1,8 +1,8 @@
 # Classic balance pass · December 4, 2026
 
-Validated source is on dev `bcb580ff5` and test `33fe068ce`. LocalDev is installed,
-reopened and independently verified on twelve workers. Main promotion and
-production activation are tracked in `release-status.json`.
+Merged to main in PR548 and deployed on LocalDev and production. Both runtimes
+are reopened with twelve stable workers and zero native/quest/database errors.
+Exact receipts and remaining acceptance boundaries are in `release-status.json`.
 The owner authorized promotion and deployment after validation. That authorization
 does not establish player encounter acceptance.
 

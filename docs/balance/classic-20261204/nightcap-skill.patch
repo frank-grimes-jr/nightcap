@@ -1,423 +1,458 @@
 --- C:\Users\verre\.codex\skills\nightcap-development\references\balance.md
 +++ C:\Users\verre\.codex\skills\nightcap-development\references\balance.md
-@@ -1,3 +1,44 @@
-+## Classic rounded progression · December 4, 2026
-+
-+Source: E:/EQ_Local_Dev/_worktrees/classic-balance-20261204; docs/balance/classic-20261204/.
-+Only verified stock definitions receive the approved five-field policy: 702 families,
-+2614 definitions. Positive HP/mana/HA/SD round up to multiples of five. Original
-+WIS/INT roles gain bounded healing/spell stats; missing role-appropriate pools gain
-+floors. Original stock STR>=5 receives hSTR floors5/5/10/10, preserving stronger
-+values. Custom definitions, weapon ratios, effects, sockets, AA ranks and encounters
-+are unchanged. No blanket skill/proc multiplier and no claim of build parity.
-+
-+Original player direct Light Healing (17) uses max(existing item bonus, floor(HA*125/100));
-+Minor (200) keeps100%. Greater (15), Healing (12), other/custom IDs, procs/clicks,
-+periodic and excluded sources retain their formulas and eligibility. Heroic WIS
-+and critical ordering stay unchanged. Held qualifying classes enable trained Kick;
-+held Berserker receives existing Frenzy extra-round rolls in both client paths.
-+Preserve skill caps, Monk routing, shared timers and the explicit riposte exclusion.
-+
-+Durable config/classic-stock-stats.json overlays the pinned historical stock model.
-+Complete old or approved vectors are accepted; unrelated drift is rejected. Never
-+rebaseline tier math from improved Normal rows. Fresh bootstrap applies the authored
-+overlay last; active forge/loot use DB/cache definitions. Unlisted later-era stock
-+is unchanged; Classic-origin authored rewards retain their stats after era unlock.
-+
-+Validation: actual-method healing sweep HA0..750,21 combat-handler tests, guarded
-+full-row SQL forward/rollback/idempotence/drift faults.1910 fresh native processes
-+verify Greater780 same-gear cells, Paladin procs, sympathetic once5% capped48,
-+base750/Hunt+30 caps and strongest Dodging10. Full AI arenas preserve deaths and
-+timeouts; they exclude human movement/room execution and are not player acceptance.
-+
-+Pair production cc1 baseline with zonea9f55235; separate LocalDev a265 baseline
-+with zone9010d5d2. Only two translation units changed; remaining142 inputs retained.
-+Apply guarded SQL plus matching rebuilt item cache during whole-runtime maintenance;
-+no new rule, spell, world or signed-client update. Retain Item Attunement ownership
-+and the current signed client. Local preimages preserve existing click differences
-+on610215/610338; they do not prove production click parity. Never replay activation
-+or restore old player snapshots. Local memory-only world Lock does not survive boot:
-+use the reviewed stopped-only temporary locked config and restore exact original
-+bytes before explicit Unlock. Recovery stays closed and uses separate evidence.
-+
-+Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.
-+
+@@ -39,7 +39,7 @@
+ through an explicit root helper. Test readability as the actual runtime UID/GID,
+ not just root. Recovery stays closed and uses separate evidence.
+ 
+-Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.
++Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.
+ 
  ## Heroic STR and shield AC — December 3, 2026
- 
- Players with NightcapTHJBehaviors enabled receive cached heroic_str_shield_ac once after mitigation caps, shielded or not. Default conversion is one AC per ten heroic STR, preserving HeroicStrengthMultiplier and StrShieldAC buckets. No wholesale THJ mitigation rewrite is established. Existing shield cap-extension and four-thirds conversion are preserved; GetShieldACBonus matches accepted base/augment AC and individual host-recommended-level rounding. Worn effects do not become protected shield AC. Bots/NPCs, flag-off behavior, custom content, class returns and food ordering are unchanged.
-@@ -27,11 +68,6 @@
- The deployed mana-only guard fixes healing-to-mana leakage without changing any healing evaluation. All144paired category scenarios and260paired pressure comparisons preserve same-gear healing output exactly. See items.md / classic-focus and correction-validation.json in the current Classic focus worktree. Corrected three-attacker deaths26→13; older26→8 evidence included the defect. Reverse mana-to-healing behavior is intentionally preserved. Native primary-hand pressure does not establish full raid or player acceptance.
- 
- 
--## Fast direct heals · November 20 production
--
--Stock Minor Healing200 and Light Healing17 now use max(existing item HA bonus, effective HA) on original player direct casts. Existing level/item-mod gates apply; incoming effects, crits and heroic WIS retain their order. The floor uses NightcapTHJBehaviors, independently of the heroic-scaling switch. Procs, clicks, combat skills, NPCs, periodic/duration effects and all other spell IDs stay unchanged. Greater Healing/Healing and Paladin Blessing of Life/Healing Light proc values match exactly. Sympathetic healing remains once-only5%, capped48, with worn-heal precedence and normal overheal.
--
--Source and native evidence: E:/EQ_Local_Dev/_worktrees/fast-healing/docs/combat/fast-healing/. The live predecessor was reproduced exactly; merged effects.cpp matches the shipped full TU.144 seeded controlled-hit cells/28,800 attempts per binary and18Paladin proc cases pass. Palwar gear without earned AAs gives Minor42→115, Light137→169, Greater742 unchanged; legal487HA healer gear gives125→531,409→587,2208 unchanged. Minor overtakes Light in calculated high-HA throughput without spell haste; both stay below Greater.750HA is labeled synthetic stress. Controlled completion tests are not full NPC encounters or player acceptance. Main3870c08c; zone-only deploy preserves world, rules, current Guise cache and signed client2026112001. Twelve production workers verified. Player encounter/visual acceptance remains open. Use QA and production-verified.json; no cache rebuild/client download is needed for this code change.
- 
- ## Immediate post-combat rest · November 14 production
  
 --- C:\Users\verre\.codex\skills\nightcap-development\references\items.md
 +++ C:\Users\verre\.codex\skills\nightcap-development\references\items.md
-@@ -1,3 +1,44 @@
-+## Classic rounded progression · December 4, 2026
-+
-+Source: E:/EQ_Local_Dev/_worktrees/classic-balance-20261204; docs/balance/classic-20261204/.
-+Only verified stock definitions receive the approved five-field policy: 702 families,
-+2614 definitions. Positive HP/mana/HA/SD round up to multiples of five. Original
-+WIS/INT roles gain bounded healing/spell stats; missing role-appropriate pools gain
-+floors. Original stock STR>=5 receives hSTR floors5/5/10/10, preserving stronger
-+values. Custom definitions, weapon ratios, effects, sockets, AA ranks and encounters
-+are unchanged. No blanket skill/proc multiplier and no claim of build parity.
-+
-+Original player direct Light Healing (17) uses max(existing item bonus, floor(HA*125/100));
-+Minor (200) keeps100%. Greater (15), Healing (12), other/custom IDs, procs/clicks,
-+periodic and excluded sources retain their formulas and eligibility. Heroic WIS
-+and critical ordering stay unchanged. Held qualifying classes enable trained Kick;
-+held Berserker receives existing Frenzy extra-round rolls in both client paths.
-+Preserve skill caps, Monk routing, shared timers and the explicit riposte exclusion.
-+
-+Durable config/classic-stock-stats.json overlays the pinned historical stock model.
-+Complete old or approved vectors are accepted; unrelated drift is rejected. Never
-+rebaseline tier math from improved Normal rows. Fresh bootstrap applies the authored
-+overlay last; active forge/loot use DB/cache definitions. Unlisted later-era stock
-+is unchanged; Classic-origin authored rewards retain their stats after era unlock.
-+
-+Validation: actual-method healing sweep HA0..750,21 combat-handler tests, guarded
-+full-row SQL forward/rollback/idempotence/drift faults.1910 fresh native processes
-+verify Greater780 same-gear cells, Paladin procs, sympathetic once5% capped48,
-+base750/Hunt+30 caps and strongest Dodging10. Full AI arenas preserve deaths and
-+timeouts; they exclude human movement/room execution and are not player acceptance.
-+
-+Pair production cc1 baseline with zonea9f55235; separate LocalDev a265 baseline
-+with zone9010d5d2. Only two translation units changed; remaining142 inputs retained.
-+Apply guarded SQL plus matching rebuilt item cache during whole-runtime maintenance;
-+no new rule, spell, world or signed-client update. Retain Item Attunement ownership
-+and the current signed client. Local preimages preserve existing click differences
-+on610215/610338; they do not prove production click parity. Never replay activation
-+or restore old player snapshots. Local memory-only world Lock does not survive boot:
-+use the reviewed stopped-only temporary locked config and restore exact original
-+bytes before explicit Unlock. Recovery stays closed and uses separate evidence.
-+
-+Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.
-+
- # Items, loot, forging and economy
+@@ -39,9 +39,7 @@
+ through an explicit root helper. Test readability as the actual runtime UID/GID,
+ not just root. Recovery stays closed and uses separate evidence.
+ 
+-Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.
+-
+-# Items, loot, forging and economy
++Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.
  
  ## Bag sorting live for player QA
+ 
 --- C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
 +++ C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
-@@ -191,7 +191,8 @@
-     "bag_sorting_20261130": "Main 8d026af6 gameplay, verified LocalDev and OVH zone 123252ca, player acceptance open, public wiki staged.",
+@@ -192,7 +192,7 @@
      "raid_native_20261202": "Main ad375c13 deployed OVH zone656b7449; twelve verified workers; player QA open; wiki staged only.",
      "heroic_shield_ac_20261203": "main 19e256a88; production zone6652f9ed image4a4c5b85 verified December4; LocalDev a2653757; owner gameplay QA open",
--    "item_attunement_deployed": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open"
-+    "item_attunement_deployed": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
-+    "classic_balance_20261204": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83; Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished."
+     "item_attunement_deployed": "main1e39f8598986eeace05c141035dbd97ecd347c7b plus reviewed deployment documentation; OVH/client verified, owner QA open",
+-    "classic_balance_20261204": "b644a62fcef57946bc8284e735e6ef57c8f90b7c; Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished."
++    "classic_balance_20261204": "959fbf30cbe035b875b272e8615948f420e51eb7; Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending."
    },
    "topics": {
      "eq-texture-reference": [
-@@ -6409,11 +6410,11 @@
-         "sha256": "05c060d6ade7bebf5b7c8cf7a01638d06140ea6e152bf2620344ced23e3b6fd1"
+@@ -3425,36 +3425,36 @@
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cf34b9f46e0cc73b4982409ac116454593b526ada8a5b843f8e0e1b461646cb"
        },
        {
--        "root": "C:/Users/verre/.codex/worktrees/thj-item-spell-parity/EQ_Local_Dev",
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/runtime.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "6507ae6f183b15c148a4500cfe050c2356063e3eb4cba63bfc3d56838de3052e"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/test_boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "56c2160e318cdea415ea0ad4780e31b96fa191299c6564895437b9693ec0fefc"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/release.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "25cb3572e95f5573744dbe7ffaa24dbf5a789f6910ea42054e5391128cfe6849"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/isolated.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c3937ae70608589207165616afd81a7d9f6e0888bca67dff4daf0a9727a5586b"
+       }
+     ],
+@@ -6447,8 +6447,8 @@
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "tools/item_scaling_overrides.py",
--        "role": "THJ behavior/gear deployed for live testing; owner gameplay QA pending",
--        "revision": "70966674868e48466fa5ba4ae3393e08fd0df2ed + reviewed deployment evidence",
--        "sha256": "3527a14dda81408f3a2d65d8d81ca5b491d8445783245bc60bf09a29f43a0ad3"
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
        },
        {
-         "root": "C:/Users/verre/.codex/worktrees/thj-item-spell-parity/EQ_Local_Dev",
-@@ -6479,11 +6480,11 @@
-         "sha256": "454dcaa4a8c8b0c060acc610bef850a276286323c9c43949483dd2abd6a4e283"
-       },
+@@ -6517,8 +6517,8 @@
        {
--        "root": "C:/Users/verre/.codex/worktrees/thj-item-spell-parity/EQ_Local_Dev",
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "tools/thj_stock_scaling.py",
--        "role": "THJ behavior/gear deployed for live testing; owner gameplay QA pending",
--        "revision": "70966674868e48466fa5ba4ae3393e08fd0df2ed + reviewed deployment evidence",
--        "sha256": "f527b2ae02449d3f23a78befb5c74f7a80fb3a4d34d52dc0f8c63cca62b3a16c"
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
        },
        {
-         "root": "C:/Users/verre/.codex/worktrees/thj-item-spell-parity/EQ_Local_Dev",
-@@ -14184,11 +14185,11 @@
-         "sha256": "ea344cf13b5d25b0fb400e2d7ff4e871c25f3860af2557e228db2447dc1c3f66"
-       },
+@@ -14222,8 +14222,8 @@
        {
--        "root": "C:/Users/verre/Documents/Codex/2026-10-18/goa/work/thj-pet-scaling",
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "server-mods/code/zone/special_attacks.cpp",
--        "role": "Reviewed combined WPM/pet candidate; not deployed",
--        "revision": "a8e0a91 + feature/thj-pet-scaling working tree 2026-10-18",
--        "sha256": "2822179d6b3a4da4299dc87bd558ff12fe8c7909a213439a54a389c24671a2b0"
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
        },
        {
-         "root": "C:/Users/verre/.codex/worktrees/aa-tbs-policy/EQ_Local_Dev",
-@@ -14837,11 +14838,11 @@
-         "sha256": "3a9e99e3e01e71acd780f568b9186695b491258869bd630725f23a83ec36a6ac"
-       },
+@@ -14875,8 +14875,8 @@
        {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "server-mods/code/zone/effects.cpp",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "3ab1b61d966e9ccf09fb6e74aeabe268e00e1d334d83778955c256e6585df0b9"
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
        },
        {
-         "root": "E:/EQ_Local_Dev/_worktrees/wiki-interactive",
-@@ -22671,53 +22672,95 @@
-     ],
-     "fast-healing": [
+@@ -22709,127 +22709,127 @@
        {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "server-mods/code/zone/effects.cpp",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "3ab1b61d966e9ccf09fb6e74aeabe268e00e1d334d83778955c256e6585df0b9"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "server-mods/code/zone/special_attacks.cpp",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "config/classic-stock-stats.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "6e6adc15ce5a72c6ed71c32b5ea97ceff85c0749d7ef51985d955cf927baf458"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/classic_stock_stats.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "be4fa5cdf9b11092bed607112c73f82cd588304dcc0fcf6086a57fc4b351fa76"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/thj_stock_scaling.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/item_scaling_overrides.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "server-mods/code/zone/special_attacks.cpp",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "config/classic-stock-stats.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "6e6adc15ce5a72c6ed71c32b5ea97ceff85c0749d7ef51985d955cf927baf458"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/classic_stock_stats.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "be4fa5cdf9b11092bed607112c73f82cd588304dcc0fcf6086a57fc4b351fa76"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/thj_stock_scaling.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/item_scaling_overrides.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
          "path": "tools/tests/test_fast_healing.py",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "3b1985c22f7c6d6c7f2f1b7dbcc90f3c7c40d341b91bb1e1d39cdb602d44ba04"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
--        "path": "docs/combat/fast-healing/README.md",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "c0e9346d7b9b72b3730625b2ab853f87b14d2b6553ecad888e52da0f4c0ee699"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
--        "path": "docs/combat/fast-healing/validation.json",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "938af9c4f680a2ede41a9a50211f79b6c6b32212a6df73b13a00a28e9e60bfb3"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
--        "path": "docs/combat/fast-healing/build.json",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "66ad78051ea1405f29a49ad7473bbff50a0124e6562decd0d7d06493f9ec5556"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
--        "path": "docs/combat/fast-healing/production-verified.json",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "6cd0403958f321e13371e6dd20358888f23815ea39890f54424d5c578510fdc6"
--      },
--      {
--        "root": "E:/EQ_Local_Dev/_worktrees/fast-healing",
--        "path": "docs/combat/fast-healing/wiki-public-verification.json",
--        "role": "Reviewed fast-heal floor source/native/deployment; player encounter acceptance OPEN",
--        "revision": "24f08b2c31c7fe01a3509df2308d3b77157a653a",
--        "sha256": "1fc457da4bc2dfda28f83194acfc7cf0545aee78a9ca7d8260b7a8c31ee99e08"
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "9ebbee481b0e78437fdb8cc6f63b9dd7e6ca907906ce7fda68e988dcebdc5cf0"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/tests/test_monk_combat_reuse.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "7367bfe3a4eebda1742398fa2b4d430e6b1bc026d20eaff751a10e153bef0fc2"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/tests/test_classic_stock_stats.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "bd344de881300e97152679013208d1a7edc16df1be5f6ffb50bc0ed62f159f4a"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/README.md",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "8b6cb7af992e15ab693147ceecba567033f649bfdc07ea52ae258ee4c2c1e518"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/QA.md",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "7b15d4d2713c431ade7f7629b843ed42094d6d1bf42334d0b62a231ad58e4d15"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/native/final-summary.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "46c31b446431d6df229833edbbaaa7289594d2cf173c45de8a4199e19033dcaf"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/item-policy-summary.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "8e534d767602ccd9d674d8752a3b928081f25d21f4bee2230fd5d482b09998a8"
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "9ebbee481b0e78437fdb8cc6f63b9dd7e6ca907906ce7fda68e988dcebdc5cf0"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/tests/test_monk_combat_reuse.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "7367bfe3a4eebda1742398fa2b4d430e6b1bc026d20eaff751a10e153bef0fc2"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/tests/test_classic_stock_stats.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "bd344de881300e97152679013208d1a7edc16df1be5f6ffb50bc0ed62f159f4a"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/README.md",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
+-        "sha256": "7bb8289802c90c9aef9ef09aa72dbf6e8803a8e53bfb261ac66fd3f5c1fb53e1"
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
++        "sha256": "c5820222043856fa94964ce5d34d7e49af587b20250934cf85d178f5177a027f"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/QA.md",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
+-        "sha256": "e2107022e3fa14d59f278f1f1b4207379fcf8e2872560a9eb3dd09fb7940a959"
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
++        "sha256": "18e6ecaafa10c3b166909d0afe58a1605df7c245f40f1439492121cd00b9b294"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/native/final-summary.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "46c31b446431d6df229833edbbaaa7289594d2cf173c45de8a4199e19033dcaf"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/item-policy-summary.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "8e534d767602ccd9d674d8752a3b928081f25d21f4bee2230fd5d482b09998a8"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cf34b9f46e0cc73b4982409ac116454593b526ada8a5b843f8e0e1b461646cb"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/runtime.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "6507ae6f183b15c148a4500cfe050c2356063e3eb4cba63bfc3d56838de3052e"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/test_boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "56c2160e318cdea415ea0ad4780e31b96fa191299c6564895437b9693ec0fefc"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/release.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "25cb3572e95f5573744dbe7ffaa24dbf5a789f6910ea42054e5391128cfe6849"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/isolated.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c3937ae70608589207165616afd81a7d9f6e0888bca67dff4daf0a9727a5586b"
        }
      ],
-     "aa-availability": [
-@@ -24411,6 +24454,99 @@
-         "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
-         "sha256": "da779a1c5b21210240b0659cc79b547a6460cd01354278e5378fdab173a7e481"
+@@ -24529,127 +24529,127 @@
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "server-mods/code/zone/effects.cpp",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "server-mods/code/zone/special_attacks.cpp",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "config/classic-stock-stats.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "6e6adc15ce5a72c6ed71c32b5ea97ceff85c0749d7ef51985d955cf927baf458"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/classic_stock_stats.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "be4fa5cdf9b11092bed607112c73f82cd588304dcc0fcf6086a57fc4b351fa76"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/thj_stock_scaling.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/item_scaling_overrides.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/tests/test_fast_healing.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "9ebbee481b0e78437fdb8cc6f63b9dd7e6ca907906ce7fda68e988dcebdc5cf0"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/tests/test_monk_combat_reuse.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "7367bfe3a4eebda1742398fa2b4d430e6b1bc026d20eaff751a10e153bef0fc2"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "tools/tests/test_classic_stock_stats.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "bd344de881300e97152679013208d1a7edc16df1be5f6ffb50bc0ed62f159f4a"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/README.md",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
+-        "sha256": "7bb8289802c90c9aef9ef09aa72dbf6e8803a8e53bfb261ac66fd3f5c1fb53e1"
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
++        "sha256": "c5820222043856fa94964ce5d34d7e49af587b20250934cf85d178f5177a027f"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/QA.md",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
+-        "sha256": "e2107022e3fa14d59f278f1f1b4207379fcf8e2872560a9eb3dd09fb7940a959"
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
++        "sha256": "18e6ecaafa10c3b166909d0afe58a1605df7c245f40f1439492121cd00b9b294"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/native/final-summary.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "46c31b446431d6df229833edbbaaa7289594d2cf173c45de8a4199e19033dcaf"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/item-policy-summary.json",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "8e534d767602ccd9d674d8752a3b928081f25d21f4bee2230fd5d482b09998a8"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "1cf34b9f46e0cc73b4982409ac116454593b526ada8a5b843f8e0e1b461646cb"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/runtime.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "6507ae6f183b15c148a4500cfe050c2356063e3eb4cba63bfc3d56838de3052e"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/local/test_boot_config.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "56c2160e318cdea415ea0ad4780e31b96fa191299c6564895437b9693ec0fefc"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/release.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "25cb3572e95f5573744dbe7ffaa24dbf5a789f6910ea42054e5391128cfe6849"
+       },
+       {
+         "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
+         "path": "docs/balance/classic-20261204/release/isolated.py",
+-        "revision": "b644a62fcef57946bc8284e735e6ef57c8f90b7c",
+-        "role": "Classic balance is merged to main PR548 after dev/test validation and is installed on LocalDev with12verified workers. Production rehearsal passed; activation waits for an empty server. Player acceptance is open. Wiki source is prepared and unpublished.",
++        "revision": "959fbf30cbe035b875b272e8615948f420e51eb7",
++        "role": "Classic balance is merged to main PR548 and deployed on LocalDev and production with twelve verified workers each, zero runtime errors and open admission. Full-row/cache and saved-state/ownership preservation passed. Player encounter acceptance remains open; build parity is not established. Wiki source is updated but public publication remains pending.",
+         "sha256": "c3937ae70608589207165616afd81a7d9f6e0888bca67dff4daf0a9727a5586b"
        }
-+    ],
-+    "classic-balance": [
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "server-mods/code/zone/effects.cpp",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "91927f76dfeb4df4ad06b9f339cd020e6a5922e5759bfe5a46cb03faa865bf4e"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "server-mods/code/zone/special_attacks.cpp",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "efa15783e4e96ec6b3316e890a1f3f30bc31f7450562c78b4e681ba58f3d891d"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "config/classic-stock-stats.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "6e6adc15ce5a72c6ed71c32b5ea97ceff85c0749d7ef51985d955cf927baf458"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/classic_stock_stats.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "be4fa5cdf9b11092bed607112c73f82cd588304dcc0fcf6086a57fc4b351fa76"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/thj_stock_scaling.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/item_scaling_overrides.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "c2e84fd5e5a29bb0aa6f95fc265b305f73624631333f50bd58590920de7de6c4"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/tests/test_fast_healing.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "9ebbee481b0e78437fdb8cc6f63b9dd7e6ca907906ce7fda68e988dcebdc5cf0"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/tests/test_monk_combat_reuse.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "7367bfe3a4eebda1742398fa2b4d430e6b1bc026d20eaff751a10e153bef0fc2"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "tools/tests/test_classic_stock_stats.py",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "bd344de881300e97152679013208d1a7edc16df1be5f6ffb50bc0ed62f159f4a"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/README.md",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "8b6cb7af992e15ab693147ceecba567033f649bfdc07ea52ae258ee4c2c1e518"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/QA.md",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "7b15d4d2713c431ade7f7629b843ed42094d6d1bf42334d0b62a231ad58e4d15"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/native/final-summary.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "46c31b446431d6df229833edbbaaa7289594d2cf173c45de8a4199e19033dcaf"
-+      },
-+      {
-+        "root": "E:/EQ_Local_Dev/_worktrees/classic-balance-20261204",
-+        "path": "docs/balance/classic-20261204/item-policy-summary.json",
-+        "revision": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
-+        "role": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished.",
-+        "sha256": "8e534d767602ccd9d674d8752a3b928081f25d21f4bee2230fd5d482b09998a8"
-+      }
      ]
-   }
- }

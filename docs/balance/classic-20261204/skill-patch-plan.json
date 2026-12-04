@@ -1,17 +1,22 @@
 [
   {
     "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\balance.md",
-    "before": "0e72ef4575a681f2db6134bfb5ac6c209dbddfc9de0458df212edbc59ad4031d",
-    "after": "4c27651fa15e5f20849386d89c47cd67e0346ef6b376d09e86b12c91155ae602"
+    "before": "09be0fe45c4233231a9a9f1d0164d55c742950168acf2aa434c9e6e970f42b14",
+    "after": "61ebf8ae8d93fc32dfb9bcdc94b719d7891cae141ada77b7913ae91126fcf7b2"
   },
   {
     "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\items.md",
-    "before": "4fafceeeb35e37ab542943eae183879b4cb1c14ab8a8f7bdad22ec3575683825",
-    "after": "f0dc9b32bee4b279bc9131c328705ea5fa96a20590312c0d0dce9fc8d1eaf98e"
+    "before": "68fe55dd965a51ab1600a63676b8fb1197b1f6969b325dbf3ea1f90e8325cd46",
+    "after": "0b9e8d0248e93374ad142fe3ea1753ea58ba0ea6512e474be3b12d5002d787ec"
+  },
+  {
+    "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\operations.md",
+    "before": "4c316ef89522e59d8d6361c7fc40c539dc27fbd2cde1b757ea3f9df4eace4d22",
+    "after": "4c316ef89522e59d8d6361c7fc40c539dc27fbd2cde1b757ea3f9df4eace4d22"
   },
   {
     "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\sources.json",
-    "before": "93d8a9506de34a92d063b1f696f28e4728c1556940195ddfdf887bdf4cb5ea01",
-    "after": "e1937f60b77de5fe8841f13af73949893f0410045d740ec72c8559c9af5a2de3"
+    "before": "57aadd8d5058449bbf8568274c9169999467b2372a87fa5afde8347cc55aa27a",
+    "after": "68da80e358afb39dbc331d06ae30d182f092aebddd9a6f616f6cb88c4c2efa36"
   }
 ]
