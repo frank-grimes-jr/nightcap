@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-04",
+  "feature_source": "aea74f885",
+  "dev": "bcb580ff5",
+  "test": "33fe068ce",
+  "main": "pending validation",
+  "local_runtime": "v3 clean preflight in progress; v2 cache comparison passed all324798 records, but empty webhook schema/log guard required before installation",
+  "production_runtime": "v2 archive-backed isolated preflight in progress; v1 safely refused root headroom",
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "native": "1910 isolated processes verified; full AI encounter assessment in progress",
+  "player_acceptance": "open; QA.md is the explicit test checklist",
+  "wiki": "source prepared; public publication not performed",
+  "knowledge_boundary": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished."
+}

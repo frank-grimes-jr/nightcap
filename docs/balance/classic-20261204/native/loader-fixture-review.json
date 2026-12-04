@@ -1,0 +1,20 @@
+{
+  "local_fix": "Empty discord_webhooks and instance_list schemas; explicit public data copy allowlist; raw stdout/stderr loader.log preserved and genuine native/MySQL errors rejected even exit0; compact prepare CLI output",
+  "tests": {
+    "local": 25,
+    "production": 39,
+    "result": "PASS"
+  },
+  "production_review": "No blocking findings for archive-backed disposable public fixture, identity-scoped cleanup and preservation checks",
+  "reviewed_sha256": {
+    "local/runtime.py": "e1a418d252d64a781db11cfebcb61c197577ef38c41a44a39b49fa17b27a05a5",
+    "local/release.py": "f31c660206a159f98f409bc42dc6f13bbc173684ad480329209120c05b6c9422",
+    "local/test_loader.py": "baf549ff529c8d64548c85141ecabd371145b5bfce56fdeafa8ce87117769b00",
+    "release/isolated.py": "c3937ae70608589207165616afd81a7d9f6e0888bca67dff4daf0a9727a5586b",
+    "release/release.py": "25cb3572e95f5573744dbe7ffaa24dbf5a789f6910ea42054e5391128cfe6849",
+    "release/control.py": "ff4febf17c150fad127f13548526525ec81936423bdac7b58ae45c5db231bf0c"
+  },
+  "active_mutations": false,
+  "existing_packages": "v1 and v2 unchanged",
+  "target_preflight": "pending parent"
+}

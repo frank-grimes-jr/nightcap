@@ -1,3 +1,7 @@
+## December 4, 2026 · Classic balance on test
+
+Rounded stock stats, stronger Light Healing scaling and held-class Kick/Frenzy fixes are on test `33fe068ce`. Greater Healing and custom definitions are preserved. Native and migration regressions pass; full encounter assessment and environment-specific runtime rehearsals are underway. Main and active servers are unchanged by this pass. [Status](balance/classic-20261204/release-status.json) · [Exact in-game checks](balance/classic-20261204/QA.md)
+
 ## December 3, 2026 · Item Attunement AA live for testing
 
 Deployed after the completed AC/STR release on main 1e39f8598. All twelve production workers map zone cc1dfc09 and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game 2026120301 is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.

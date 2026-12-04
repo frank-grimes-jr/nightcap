@@ -1,0 +1,11 @@
+{
+  "unit": [
+    "Result=exit-code",
+    "ExecMainStatus=1",
+    "LoadState=loaded",
+    "ActiveState=failed"
+  ],
+  "receipt": null,
+  "log_tail": "Traceback (most recent call last):\n  File \"/opt/nightcap/releases/classic-balance-20261204-v1/release.py\", line 337, in <module>\n    if action=='preflight':print(json.dumps(preflight()))\n                                            ^^^^^^^^^^^\n  File \"/opt/nightcap/releases/classic-balance-20261204-v1/release.py\", line 260, in preflight\n    assert shutil.disk_usage(ROOT).free>=4*1024**3\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "activation_exists": false
+}

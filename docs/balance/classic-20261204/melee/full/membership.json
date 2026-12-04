@@ -1,0 +1,33 @@
+[
+  {
+    "character_id": 926001,
+    "classes": [
+      1,
+      3,
+      7
+    ]
+  },
+  {
+    "character_id": 926002,
+    "classes": [
+      1,
+      2,
+      12
+    ]
+  },
+  {
+    "character_id": 926003,
+    "classes": [
+      3,
+      1
+    ]
+  },
+  {
+    "character_id": 926004,
+    "classes": [
+      1,
+      3,
+      9
+    ]
+  }
+]

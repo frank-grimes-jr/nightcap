@@ -1,0 +1,17 @@
+{
+  "issue": "Packaged runtime_errors.py imported absent capture.py during lazy snapshot",
+  "fix": "Extract reviewed literal error patterns without module imports; pin JSON in manifest; offline isolated-interpreter smoke before prepare",
+  "baseline": "Immutable local-release-v1 reproduced ModuleNotFoundError for capture, all file bytes unchanged",
+  "tests": {
+    "local": 20,
+    "production": 31,
+    "result": "PASS"
+  },
+  "reviewed_sha256": {
+    "local/control.py": "d1a0498eb3fc57158aecea08f9f27c4743ccd71d907d62258c5c7fe0a8f21b8e",
+    "local/runtime.py": "d1ee56b5e45d2e196bf8d7bc95a40c9ecc17f93769eb67443df2d8bf38aee25d",
+    "local/test_package.py": "e897ad47e70f6b9df0591ae29b8661ce022deabedce580b6e45f06c2e308dd25"
+  },
+  "v2_package": "pending parent review",
+  "active_mutations": false
+}

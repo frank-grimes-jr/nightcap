@@ -1,6 +1,7 @@
 # Classic balance pass · December 4, 2026
 
-Candidate in development. No test/main/production promotion has occurred for this pass.
+Candidate is on dev `bcb580ff5` and test `33fe068ce`; main and active server
+deployment remain pending. See `release-status.json` for the latest boundary.
 The owner authorized promotion and deployment after validation. That authorization
 does not establish player encounter acceptance.
 

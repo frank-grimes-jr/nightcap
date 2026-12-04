@@ -1,0 +1,6158 @@
+{
+  "rules": [
+    [
+      "AA:ExpPerPoint",
+      "1000000"
+    ],
+    [
+      "AA:LevelBasedPointsPerLevel",
+      "20"
+    ],
+    [
+      "AA:MaxAAEXPPerKill",
+      "-1"
+    ],
+    [
+      "AA:ModernAAScalingAALimit",
+      "4000"
+    ],
+    [
+      "AA:ModernAAScalingAAMinimum",
+      "0"
+    ],
+    [
+      "AA:ModernAAScalingEnabled",
+      "false"
+    ],
+    [
+      "AA:ModernAAScalingStartPercent",
+      "1000.0000000000000"
+    ],
+    [
+      "AA:NormalizedAAEnabled",
+      "false"
+    ],
+    [
+      "AA:NormalizedAANumberOfWhiteConPerAA",
+      "25"
+    ],
+    [
+      "AA:PassiveExpPercent",
+      "10"
+    ],
+    [
+      "AA:SoundForAAEarned",
+      "false"
+    ],
+    [
+      "AA:UnusedAAPointCap",
+      "-1"
+    ],
+    [
+      "Adventure:DistanceForRescueAccept",
+      "10000.0000000000000"
+    ],
+    [
+      "Adventure:DistanceForRescueComplete",
+      "2500.0000000000000"
+    ],
+    [
+      "Adventure:ItemIDToEnablePorts",
+      "41000"
+    ],
+    [
+      "Adventure:LDoNBaseTrapDifficulty",
+      "15.0000000000000"
+    ],
+    [
+      "Adventure:LDoNCriticalFailTrapThreshold",
+      "10.0000000000000"
+    ],
+    [
+      "Adventure:LDoNLootCountModifier",
+      "10"
+    ],
+    [
+      "Adventure:LDoNTrapDistanceUse",
+      "625"
+    ],
+    [
+      "Adventure:MaxLevelRange",
+      "9"
+    ],
+    [
+      "Adventure:MaxNumberForGroup",
+      "6"
+    ],
+    [
+      "Adventure:MinNumberForGroup",
+      "2"
+    ],
+    [
+      "Adventure:NumberKillsForBossSpawn",
+      "40"
+    ],
+    [
+      "Aggro:AggroBotPets",
+      "false"
+    ],
+    [
+      "Aggro:AggroPlayerPets",
+      "false"
+    ],
+    [
+      "Aggro:AllowTickPulling",
+      "false"
+    ],
+    [
+      "Aggro:BardAggroCap",
+      "40"
+    ],
+    [
+      "Aggro:ClientAggroCheckIdleInterval",
+      "6000"
+    ],
+    [
+      "Aggro:ClientAggroCheckMovingInterval",
+      "1000"
+    ],
+    [
+      "Aggro:CriticallyWoundedAggroMod",
+      "100"
+    ],
+    [
+      "Aggro:CurrentTargetAggroMod",
+      "0"
+    ],
+    [
+      "Aggro:ExcludedFleeAllyFactionIDs",
+      ""
+    ],
+    [
+      "Aggro:InitialAggroBonus",
+      "100"
+    ],
+    [
+      "Aggro:InitialPetAggroBonus",
+      "100"
+    ],
+    [
+      "Aggro:IntAggroThreshold",
+      "20"
+    ],
+    [
+      "Aggro:MaxScalingProcAggro",
+      "400"
+    ],
+    [
+      "Aggro:MeleeRangeAggroMod",
+      "20"
+    ],
+    [
+      "Aggro:MinAggroLevel",
+      "18"
+    ],
+    [
+      "Aggro:NPCAggroMaxDistanceEnabled",
+      "true"
+    ],
+    [
+      "Aggro:PetAttackRange",
+      "40000.0000000000000"
+    ],
+    [
+      "Aggro:PetSpellAggroMod",
+      "10"
+    ],
+    [
+      "Aggro:SittingAggroMod",
+      "35"
+    ],
+    [
+      "Aggro:SmartAggroList",
+      "true"
+    ],
+    [
+      "Aggro:SpellAggroMod",
+      "100"
+    ],
+    [
+      "Aggro:TunnelVisionAggroMod",
+      "0.7500000000000"
+    ],
+    [
+      "Aggro:UndeadAlwaysAggro",
+      "true"
+    ],
+    [
+      "Aggro:UseLevelAggro",
+      "true"
+    ],
+    [
+      "Analytics:CrashReporting",
+      "true"
+    ],
+    [
+      "Bazaar:AuditTrail",
+      "true"
+    ],
+    [
+      "Bazaar:EnableParcelDelivery",
+      "true"
+    ],
+    [
+      "Bazaar:EnableWarpToTrader",
+      "true"
+    ],
+    [
+      "Bazaar:MaxBarterSearchResults",
+      "200"
+    ],
+    [
+      "Bazaar:MaxBuyerInventorySearchResults",
+      "200"
+    ],
+    [
+      "Bazaar:MaxSearchResults",
+      "200"
+    ],
+    [
+      "Bazaar:ParcelDeliveryCostMod",
+      "0.2000000029802"
+    ],
+    [
+      "Bazaar:UseAlternateBazaarSearch",
+      "false"
+    ],
+    [
+      "Bazaar:VoucherDeliveryCost",
+      "200"
+    ],
+    [
+      "Bots:AEMezSuccessDelay",
+      "5000"
+    ],
+    [
+      "Bots:AICastSpellTypeDelay",
+      "100"
+    ],
+    [
+      "Bots:AICastSpellTypeHeldDelay",
+      "2500"
+    ],
+    [
+      "Bots:AllowAIMez",
+      "true"
+    ],
+    [
+      "Bots:AllowAISpellPulling",
+      "true"
+    ],
+    [
+      "Bots:AllowApplyPoisonCommand",
+      "true"
+    ],
+    [
+      "Bots:AllowApplyPotionCommand",
+      "true"
+    ],
+    [
+      "Bots:AllowBotBlockedBuffs",
+      "true"
+    ],
+    [
+      "Bots:AllowBotEquipAnyClassGear",
+      "false"
+    ],
+    [
+      "Bots:AllowBotEquipAnyRaceGear",
+      "false"
+    ],
+    [
+      "Bots:AllowBuffingHealingFamiliars",
+      "false"
+    ],
+    [
+      "Bots:AllowCamelCaseNames",
+      "false"
+    ],
+    [
+      "Bots:AllowCastAAs",
+      "true"
+    ],
+    [
+      "Bots:AllowCharmedPetBuffs",
+      "true"
+    ],
+    [
+      "Bots:AllowCharmedPetCures",
+      "true"
+    ],
+    [
+      "Bots:AllowCharmedPetHeals",
+      "true"
+    ],
+    [
+      "Bots:AllowCommandedCharm",
+      "true"
+    ],
+    [
+      "Bots:AllowCommandedLull",
+      "true"
+    ],
+    [
+      "Bots:AllowCommandedMez",
+      "true"
+    ],
+    [
+      "Bots:AllowCommandedResurrect",
+      "true"
+    ],
+    [
+      "Bots:AllowCommandedSummonCorpse",
+      "true"
+    ],
+    [
+      "Bots:AllowCopySettingsAnon",
+      "false"
+    ],
+    [
+      "Bots:AllowCrossGroupRaidAssist",
+      "true"
+    ],
+    [
+      "Bots:AllowForcedCastsBySpellID",
+      "true"
+    ],
+    [
+      "Bots:AllowMagicianEpicPet",
+      "false"
+    ],
+    [
+      "Bots:AllowMagicianEpicPetLevel",
+      "50"
+    ],
+    [
+      "Bots:AllowOwnerOptionAutoDefend",
+      "true"
+    ],
+    [
+      "Bots:AllowPickpocketCommand",
+      "true"
+    ],
+    [
+      "Bots:AllowRangedPulling",
+      "true"
+    ],
+    [
+      "Bots:AutosaveIntervalSeconds",
+      "300"
+    ],
+    [
+      "Bots:BotArcheryConsumesAmmo",
+      "true"
+    ],
+    [
+      "Bots:BotBuffLevelRestrictions",
+      "true"
+    ],
+    [
+      "Bots:BotCharacterLevel",
+      "0"
+    ],
+    [
+      "Bots:BotExpansionSettings",
+      "16383"
+    ],
+    [
+      "Bots:BotHealOnLevel",
+      "false"
+    ],
+    [
+      "Bots:BotLevelsWithOwner",
+      "false"
+    ],
+    [
+      "Bots:BotsCanClickItems",
+      "true"
+    ],
+    [
+      "Bots:BotsClickItemsMinLvl",
+      "1"
+    ],
+    [
+      "Bots:BotsHasteCap",
+      "100"
+    ],
+    [
+      "Bots:BotsHastev3Cap",
+      "25"
+    ],
+    [
+      "Bots:BotsIgnoreLevelBasedHasteCaps",
+      "false"
+    ],
+    [
+      "Bots:BotSoftDeletes",
+      "true"
+    ],
+    [
+      "Bots:BotsRequireLoS",
+      "true"
+    ],
+    [
+      "Bots:BotsUseLiveBlockedMessage",
+      "true"
+    ],
+    [
+      "Bots:BotThrowingConsumesAmmo",
+      "true"
+    ],
+    [
+      "Bots:CampTimer",
+      "25"
+    ],
+    [
+      "Bots:CanCastIllusionsOnPets",
+      "false"
+    ],
+    [
+      "Bots:CanCastPetOnlyOnOthersPets",
+      "false"
+    ],
+    [
+      "Bots:CanClickMageEpicV1",
+      "true"
+    ],
+    [
+      "Bots:CasterStopMeleeLevel",
+      "13"
+    ],
+    [
+      "Bots:CazicTouchBotsOwner",
+      "true"
+    ],
+    [
+      "Bots:CommandSpellRank",
+      "1"
+    ],
+    [
+      "Bots:CopySettingsOwnBotsOnly",
+      "true"
+    ],
+    [
+      "Bots:CreationLimit",
+      "150"
+    ],
+    [
+      "Bots:CrossRaidBuffingAndHealing",
+      "true"
+    ],
+    [
+      "Bots:DefaultFollowDistance",
+      "20"
+    ],
+    [
+      "Bots:DisableSpecialAbilitiesAtMaxMelee",
+      "true"
+    ],
+    [
+      "Bots:DoResponseAnimations",
+      "true"
+    ],
+    [
+      "Bots:EnableBotTGB",
+      "true"
+    ],
+    [
+      "Bots:Enabled",
+      "false"
+    ],
+    [
+      "Bots:EpicPetSpellName",
+      ""
+    ],
+    [
+      "Bots:FinishBuffing",
+      "false"
+    ],
+    [
+      "Bots:GroupBuffing",
+      "false"
+    ],
+    [
+      "Bots:HasOrMayGetAggroThreshold",
+      "90"
+    ],
+    [
+      "Bots:HealRotationMaxMembers",
+      "24"
+    ],
+    [
+      "Bots:HealRotationMaxTargets",
+      "12"
+    ],
+    [
+      "Bots:LeashDistance",
+      "562500.0000000000000"
+    ],
+    [
+      "Bots:ManaRegen",
+      "2.0000000000000"
+    ],
+    [
+      "Bots:MaxDelayBetweenInCombatCastAttempts",
+      "2000"
+    ],
+    [
+      "Bots:MaxDelayBetweenOutCombatCastAttempts",
+      "2500"
+    ],
+    [
+      "Bots:MaxDistanceRanged",
+      "300"
+    ],
+    [
+      "Bots:MaxFollowDistance",
+      "300"
+    ],
+    [
+      "Bots:MaxJitterTimer",
+      "2500"
+    ],
+    [
+      "Bots:MezAEFailDelay",
+      "4000"
+    ],
+    [
+      "Bots:MezFailDelay",
+      "1250"
+    ],
+    [
+      "Bots:MezSuccessDelay",
+      "2500"
+    ],
+    [
+      "Bots:MinDelayBetweenInCombatCastAttempts",
+      "500"
+    ],
+    [
+      "Bots:MinDelayBetweenOutCombatCastAttempts",
+      "1000"
+    ],
+    [
+      "Bots:MinGroupCureTargets",
+      "3"
+    ],
+    [
+      "Bots:MinGroupHealTargets",
+      "3"
+    ],
+    [
+      "Bots:MinJitterTimer",
+      "500"
+    ],
+    [
+      "Bots:MinStatusBypassCreateLimit",
+      "120"
+    ],
+    [
+      "Bots:MinStatusBypassSpawnLimit",
+      "120"
+    ],
+    [
+      "Bots:MinStatusToBypassBotLevelRequirement",
+      "100"
+    ],
+    [
+      "Bots:MinStatusToBypassCreateLimit",
+      "100"
+    ],
+    [
+      "Bots:MinStatusToBypassSpawnLimit",
+      "100"
+    ],
+    [
+      "Bots:MinTargetsForAESpell",
+      "3"
+    ],
+    [
+      "Bots:MinTargetsForGroupSpell",
+      "3"
+    ],
+    [
+      "Bots:OldRaceRezEffects",
+      "false"
+    ],
+    [
+      "Bots:OldResurrectionSicknessSpell",
+      "757"
+    ],
+    [
+      "Bots:PercentChanceToCastAEMez",
+      "40"
+    ],
+    [
+      "Bots:PercentChanceToCastAEs",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastBuff",
+      "90"
+    ],
+    [
+      "Bots:PercentChanceToCastCure",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastDebuff",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastDispel",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastDOT",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastEscape",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastFear",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastGroupCure",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastGroupHeal",
+      "90"
+    ],
+    [
+      "Bots:PercentChanceToCastHateLine",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastHateRedux",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastHeal",
+      "90"
+    ],
+    [
+      "Bots:PercentChanceToCastInCombatBuff",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastLifetap",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastMez",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastNuke",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastOtherType",
+      "90"
+    ],
+    [
+      "Bots:PercentChanceToCastRoot",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastSlow",
+      "75"
+    ],
+    [
+      "Bots:PercentChanceToCastSnare",
+      "75"
+    ],
+    [
+      "Bots:PreferNoManaCommandSpells",
+      "true"
+    ],
+    [
+      "Bots:PreventBotCampOnEngaged",
+      "true"
+    ],
+    [
+      "Bots:PreventBotCampOnFD",
+      "true"
+    ],
+    [
+      "Bots:PreventBotSpawnOnEngaged",
+      "true"
+    ],
+    [
+      "Bots:PreventBotSpawnOnFD",
+      "true"
+    ],
+    [
+      "Bots:PullSpellID",
+      "5225"
+    ],
+    [
+      "Bots:QuestableSpawnLimit",
+      "false"
+    ],
+    [
+      "Bots:RaidBuffing",
+      "false"
+    ],
+    [
+      "Bots:ReclaimEnergySpellID",
+      "331"
+    ],
+    [
+      "Bots:RequiredMagicianEpicPetItemID",
+      "28034"
+    ],
+    [
+      "Bots:RequirePetAffinity",
+      "true"
+    ],
+    [
+      "Bots:RestrictApplyPotionToRogue",
+      "true"
+    ],
+    [
+      "Bots:ResurrectionSickness",
+      "true"
+    ],
+    [
+      "Bots:ResurrectionSicknessSpell",
+      "756"
+    ],
+    [
+      "Bots:RunSpellTypeChecksOnBoot",
+      "false"
+    ],
+    [
+      "Bots:SendClassRaceOnHelp",
+      "true"
+    ],
+    [
+      "Bots:ShowResistMessagesToOwner",
+      "true"
+    ],
+    [
+      "Bots:SpawnLimit",
+      "71"
+    ],
+    [
+      "Bots:SpellResistLimit",
+      "150"
+    ],
+    [
+      "Bots:StackSizeMin",
+      "20"
+    ],
+    [
+      "Bots:StunCastChanceIfCasting",
+      "50"
+    ],
+    [
+      "Bots:StunCastChanceNormal",
+      "15"
+    ],
+    [
+      "Bots:StunCastChancePaladins",
+      "75"
+    ],
+    [
+      "Bots:UseParentSpellTypeForChecks",
+      "true"
+    ],
+    [
+      "Bots:UseSpellPulling",
+      "true"
+    ],
+    [
+      "Bots:ZoneForcedSpawnLimits",
+      ""
+    ],
+    [
+      "Bots:ZoneSpawnLimits",
+      ""
+    ],
+    [
+      "Bots:ZonesWithForcedSpawnLimits",
+      ""
+    ],
+    [
+      "Bots:ZonesWithSpawnLimits",
+      ""
+    ],
+    [
+      "Bugs:ReportingSystemActive",
+      "true"
+    ],
+    [
+      "Channels:DeleteTimer",
+      "1440"
+    ],
+    [
+      "Channels:RequiredStatusAdmin",
+      "251"
+    ],
+    [
+      "Channels:RequiredStatusListAll",
+      "251"
+    ],
+    [
+      "Character:AAExpMinLevel",
+      "1"
+    ],
+    [
+      "Character:AAExpMultiplier",
+      "0.6499999761581"
+    ],
+    [
+      "Character:ActiveInvSnapshots",
+      "false"
+    ],
+    [
+      "Character:AllowCrossClassTrainers",
+      "false"
+    ],
+    [
+      "Character:AllowMQTarget",
+      "false"
+    ],
+    [
+      "Character:AlwaysAllowNameChange",
+      "false"
+    ],
+    [
+      "Character:AutoIdleFilterPackets",
+      "true"
+    ],
+    [
+      "Character:AutosaveIntervalS",
+      "300"
+    ],
+    [
+      "Character:BandolierSwapDelay",
+      "0"
+    ],
+    [
+      "Character:BardTrackingDistanceMultiplier",
+      "7"
+    ],
+    [
+      "Character:BaseHPRegenBonusRaces",
+      "4352"
+    ],
+    [
+      "Character:BaseInstrumentSoftCap",
+      "36"
+    ],
+    [
+      "Character:BaseRunSpeedCap",
+      "158"
+    ],
+    [
+      "Character:BeastlordTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:BerserkerTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:BindAnywhere",
+      "false"
+    ],
+    [
+      "Character:BlueModifier",
+      "100"
+    ],
+    [
+      "Character:CheckCursorEmptyWhenLooting",
+      "true"
+    ],
+    [
+      "Character:ClearXTargetDelay",
+      "10"
+    ],
+    [
+      "Character:ClericTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:CorpseDecayTime",
+      "604800000"
+    ],
+    [
+      "Character:CorpseOwnerOnlineCheckTime",
+      "300"
+    ],
+    [
+      "Character:CorpseResTime",
+      "10800000"
+    ],
+    [
+      "Character:DeathExpLossLevel",
+      "256"
+    ],
+    [
+      "Character:DeathExpLossMaxLevel",
+      "255"
+    ],
+    [
+      "Character:DeathExpLossMultiplier",
+      "3"
+    ],
+    [
+      "Character:DeathItemLossLevel",
+      "999"
+    ],
+    [
+      "Character:DeathKeepLevel",
+      "false"
+    ],
+    [
+      "Character:DefaultGuild",
+      "0"
+    ],
+    [
+      "Character:DefaultGuildRank",
+      "8"
+    ],
+    [
+      "Character:DismountWater",
+      "true"
+    ],
+    [
+      "Character:DragCorpseDistance",
+      "400.0000000000000"
+    ],
+    [
+      "Character:DruidTrackingDistanceMultiplier",
+      "10"
+    ],
+    [
+      "Character:DuelCorpseResTime",
+      "600000"
+    ],
+    [
+      "Character:EmptyCorpseDecayTime",
+      "10800000"
+    ],
+    [
+      "Character:EnableAggroMeter",
+      "true"
+    ],
+    [
+      "Character:EnableAutoAFK",
+      "false"
+    ],
+    [
+      "Character:EnableBardMelody",
+      "true"
+    ],
+    [
+      "Character:EnableCharacterEXPMods",
+      "false"
+    ],
+    [
+      "Character:EnableDiscoveredItems",
+      "false"
+    ],
+    [
+      "Character:EnableFoodRequirement",
+      "true"
+    ],
+    [
+      "Character:EnableGroupEXPModifier",
+      "true"
+    ],
+    [
+      "Character:EnableGroupMemberEXPModifier",
+      "true"
+    ],
+    [
+      "Character:EnableHackedFastCampForGM",
+      "false"
+    ],
+    [
+      "Character:EnableHungerPenalties",
+      "false"
+    ],
+    [
+      "Character:EnableRaidEXPModifier",
+      "true"
+    ],
+    [
+      "Character:EnableRaidMemberEXPModifier",
+      "true"
+    ],
+    [
+      "Character:EnableRangerAutoFire",
+      "true"
+    ],
+    [
+      "Character:EnableTestBuff",
+      "false"
+    ],
+    [
+      "Character:EnableTGB",
+      "true"
+    ],
+    [
+      "Character:EnableXTargetting",
+      "true"
+    ],
+    [
+      "Character:EnchanterTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:EnduranceRegenMultiplier",
+      "100"
+    ],
+    [
+      "Character:EnvironmentDamageMulipliter",
+      "1.0000000000000"
+    ],
+    [
+      "Character:ExperiencePercentCapPerKill",
+      "-1"
+    ],
+    [
+      "Character:ExpMultiplier",
+      "0.65"
+    ],
+    [
+      "Character:FeignKillsPet",
+      "false"
+    ],
+    [
+      "Character:FinalExpMultiplier",
+      "1"
+    ],
+    [
+      "Character:FinalRaidExpMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:FoodLossPerUpdate",
+      "32"
+    ],
+    [
+      "Character:FullEndurOnDeath",
+      "true"
+    ],
+    [
+      "Character:FullGroupEXPModifier",
+      "2.1600000858307"
+    ],
+    [
+      "Character:FullManaOnDeath",
+      "true"
+    ],
+    [
+      "Character:GrantHoTTOnCreate",
+      "false"
+    ],
+    [
+      "Character:GreenModifier",
+      "40"
+    ],
+    [
+      "Character:GroupExpMultiplier",
+      "0.6499999761581"
+    ],
+    [
+      "Character:GroupInvitesRequireTarget",
+      "false"
+    ],
+    [
+      "Character:GroupMemberEXPModifier",
+      "0.2000000029802"
+    ],
+    [
+      "Character:HasteCap",
+      "100"
+    ],
+    [
+      "Character:Hastev3Cap",
+      "25"
+    ],
+    [
+      "Character:HealOnLevel",
+      "false"
+    ],
+    [
+      "Character:HeroicAgilityMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HeroicDexterityMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HeroicIntelligenceIncreaseSpellDmgMultiplier",
+      "0.0000000000000"
+    ],
+    [
+      "Character:HeroicIntelligenceMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HeroicStaminaMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HeroicStatsUseDataBucketsToScale",
+      "false"
+    ],
+    [
+      "Character:HeroicStrengthMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HeroicWisdomIncreaseHealAmtMultiplier",
+      "0.0000000000000"
+    ],
+    [
+      "Character:HeroicWisdomMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Character:HPRegenMultiplier",
+      "100"
+    ],
+    [
+      "Character:IgnoreLevelBasedHasteCaps",
+      "false"
+    ],
+    [
+      "Character:IksarCommonTongue",
+      "95"
+    ],
+    [
+      "Character:InvSnapshotHistoryD",
+      "30"
+    ],
+    [
+      "Character:InvSnapshotMinIntervalM",
+      "180"
+    ],
+    [
+      "Character:InvSnapshotMinRetryM",
+      "30"
+    ],
+    [
+      "Character:ItemAccuracyCap",
+      "150"
+    ],
+    [
+      "Character:ItemATKCap",
+      "250"
+    ],
+    [
+      "Character:ItemAvoidanceCap",
+      "100"
+    ],
+    [
+      "Character:ItemCastsUseFocus",
+      "false"
+    ],
+    [
+      "Character:ItemClairvoyanceCap",
+      "250"
+    ],
+    [
+      "Character:ItemCombatEffectsCap",
+      "100"
+    ],
+    [
+      "Character:ItemDamageShieldCap",
+      "30"
+    ],
+    [
+      "Character:ItemDoTShieldingCap",
+      "35"
+    ],
+    [
+      "Character:ItemDSMitigationCap",
+      "50"
+    ],
+    [
+      "Character:ItemEnduranceRegenCap",
+      "15"
+    ],
+    [
+      "Character:ItemExtraDmgCap",
+      "150"
+    ],
+    [
+      "Character:ItemExtraSkillDamageCalcAsPercent",
+      "false"
+    ],
+    [
+      "Character:ItemHealAmtCap",
+      "750"
+    ],
+    [
+      "Character:ItemHealthRegenCap",
+      "30"
+    ],
+    [
+      "Character:ItemManaRegenCap",
+      "15"
+    ],
+    [
+      "Character:ItemShieldingCap",
+      "35"
+    ],
+    [
+      "Character:ItemSpellDmgCap",
+      "750"
+    ],
+    [
+      "Character:ItemSpellShieldingCap",
+      "35"
+    ],
+    [
+      "Character:ItemStrikethroughCap",
+      "35"
+    ],
+    [
+      "Character:ItemStunResistCap",
+      "35"
+    ],
+    [
+      "Character:KeepLevelOverMax",
+      "false"
+    ],
+    [
+      "Character:KillsPerGroupLeadershipAA",
+      "250"
+    ],
+    [
+      "Character:KillsPerRaidLeadershipAA",
+      "250"
+    ],
+    [
+      "Character:LeaveCorpses",
+      "false"
+    ],
+    [
+      "Character:LeaveCursorMoneyOnCorpse",
+      "false"
+    ],
+    [
+      "Character:LeaveNakedCorpses",
+      "false"
+    ],
+    [
+      "Character:LightBlueModifier",
+      "85"
+    ],
+    [
+      "Character:MagicianTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:MaintainIntoxicationAcrossZones",
+      "true"
+    ],
+    [
+      "Character:ManaRegenMultiplier",
+      "100"
+    ],
+    [
+      "Character:MarqueeHPUpdates",
+      "false"
+    ],
+    [
+      "Character:MaxCharmDurationForPlayerCharacter",
+      "15"
+    ],
+    [
+      "Character:MaxDraggedCorpses",
+      "2"
+    ],
+    [
+      "Character:MaxExpLevel",
+      "50"
+    ],
+    [
+      "Character:MaxFearDurationForPlayerCharacter",
+      "4"
+    ],
+    [
+      "Character:MaxLevel",
+      "50"
+    ],
+    [
+      "Character:MendAlwaysSucceedValue",
+      "199"
+    ],
+    [
+      "Character:MinStatusForNoDropExemptions",
+      "80"
+    ],
+    [
+      "Character:MonkTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:NecromancerTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:NoSkillsOnHorse",
+      "false"
+    ],
+    [
+      "Character:OgreCommonTongue",
+      "95"
+    ],
+    [
+      "Character:OldMinMana",
+      "false"
+    ],
+    [
+      "Character:OldResurrectionSicknessSpellID",
+      "757"
+    ],
+    [
+      "Character:OnInviteReceiveAlreadyinGroupMessage",
+      "true"
+    ],
+    [
+      "Character:OPClientUpdateVisualDebug",
+      "false"
+    ],
+    [
+      "Character:PaladinTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:PerCharacterBucketMaxLevel",
+      "false"
+    ],
+    [
+      "Character:PerCharacterQglobalMaxLevel",
+      "false"
+    ],
+    [
+      "Character:PetsUseReagents",
+      "true"
+    ],
+    [
+      "Character:PetZoneWithOwner",
+      "true"
+    ],
+    [
+      "Character:PlayerTradingLoreFeedback",
+      "true"
+    ],
+    [
+      "Character:PreventMountsFromZoning",
+      "false"
+    ],
+    [
+      "Character:ProcessFearedProximity",
+      "false"
+    ],
+    [
+      "Character:PVPEnableGuardFactionAssist",
+      "true"
+    ],
+    [
+      "Character:RaidExpMultiplier",
+      "0.2000000029802"
+    ],
+    [
+      "Character:RangerTrackingDistanceMultiplier",
+      "12"
+    ],
+    [
+      "Character:RedModifier",
+      "120"
+    ],
+    [
+      "Character:RespawnAtZoneLine",
+      "false"
+    ],
+    [
+      "Character:RespawnFromHover",
+      "false"
+    ],
+    [
+      "Character:RespawnFromHoverTimer",
+      "300"
+    ],
+    [
+      "Character:RestRegenEnabled",
+      "true"
+    ],
+    [
+      "Character:RestRegenRaidTimeToActivate",
+      "0"
+    ],
+    [
+      "Character:RestRegenTimeToActivate",
+      "0"
+    ],
+    [
+      "Character:RestrictSpellScribing",
+      "false"
+    ],
+    [
+      "Character:ResurrectionSicknessSpellID",
+      "756"
+    ],
+    [
+      "Character:RogueTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:SecondsBeforeAFKCombatZone",
+      "1800"
+    ],
+    [
+      "Character:SecondsBeforeAFKNonCombatZone",
+      "600"
+    ],
+    [
+      "Character:SecondsBeforeIdleCombatZone",
+      "600"
+    ],
+    [
+      "Character:SecondsBeforeIdleNonCombatZone",
+      "60"
+    ],
+    [
+      "Character:ShadowKnightTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:ShamanTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:SharedBankPlat",
+      "true"
+    ],
+    [
+      "Character:ShowExpValues",
+      "0"
+    ],
+    [
+      "Character:SkillCapMaxLevel",
+      "-1"
+    ],
+    [
+      "Character:SkillUpFromItems",
+      "true"
+    ],
+    [
+      "Character:SkillUpMaximumChancePercentage",
+      "25"
+    ],
+    [
+      "Character:SkillUpMinimumChancePercentage",
+      "2"
+    ],
+    [
+      "Character:SkillUpModifier",
+      "100"
+    ],
+    [
+      "Character:SneakAlwaysSucceedOver100",
+      "false"
+    ],
+    [
+      "Character:SoDClientUseSoDHPManaEnd",
+      "true"
+    ],
+    [
+      "Character:SoftDeletes",
+      "true"
+    ],
+    [
+      "Character:StatCap",
+      "425"
+    ],
+    [
+      "Character:TradeskillUpAlchemy",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpBaking",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpBlacksmithing",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpBrewing",
+      "3"
+    ],
+    [
+      "Character:TradeskillUpFletching",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpJewelcrafting",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpMakePoison",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpMinChance",
+      "2.5000000000000"
+    ],
+    [
+      "Character:TradeskillUpPottery",
+      "4"
+    ],
+    [
+      "Character:TradeskillUpResearch",
+      "1"
+    ],
+    [
+      "Character:TradeskillUpTailoring",
+      "2"
+    ],
+    [
+      "Character:TradeskillUpTinkering",
+      "2"
+    ],
+    [
+      "Character:TrollCommonTongue",
+      "95"
+    ],
+    [
+      "Character:UnmemSpellsOnDeath",
+      "false"
+    ],
+    [
+      "Character:UseDeathExpLossMult",
+      "false"
+    ],
+    [
+      "Character:UseForageCommonFood",
+      "true"
+    ],
+    [
+      "Character:UseNewStatsWindow",
+      "true"
+    ],
+    [
+      "Character:UseNoJunkFishing",
+      "false"
+    ],
+    [
+      "Character:UseOldBindWound",
+      "false"
+    ],
+    [
+      "Character:UseOldClassExpPenalties",
+      "false"
+    ],
+    [
+      "Character:UseOldConSystem",
+      "false"
+    ],
+    [
+      "Character:UseOldRaceExpPenalties",
+      "false"
+    ],
+    [
+      "Character:UseOldRaceRezEffects",
+      "false"
+    ],
+    [
+      "Character:UseRaceClassExpBonuses",
+      "true"
+    ],
+    [
+      "Character:UseResurrectionSickness",
+      "true"
+    ],
+    [
+      "Character:UseSpellFileSongCap",
+      "true"
+    ],
+    [
+      "Character:UseStackablePickPocketing",
+      "true"
+    ],
+    [
+      "Character:UseXPConScaling",
+      "true"
+    ],
+    [
+      "Character:WarriorTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:WhiteModifier",
+      "105"
+    ],
+    [
+      "Character:WizardTrackingDistanceMultiplier",
+      "0"
+    ],
+    [
+      "Character:YellowModifier",
+      "110"
+    ],
+    [
+      "Chat:AlwaysCaptureCommandText",
+      "false"
+    ],
+    [
+      "Chat:AutoInjectSaylinksToClientMessage",
+      "true"
+    ],
+    [
+      "Chat:AutoInjectSaylinksToSay",
+      "true"
+    ],
+    [
+      "Chat:ChannelsIgnoreNameFilter",
+      "false"
+    ],
+    [
+      "Chat:DialogueWindowAnimatesNPCsIfNoneSet",
+      "true"
+    ],
+    [
+      "Chat:EnableAntiSpam",
+      "true"
+    ],
+    [
+      "Chat:EnableMailKeyIPVerification",
+      "true"
+    ],
+    [
+      "Chat:EnableVoiceMacros",
+      "true"
+    ],
+    [
+      "Chat:GlobalChatLevelLimit",
+      "1"
+    ],
+    [
+      "Chat:IntervalDurationMS",
+      "60000"
+    ],
+    [
+      "Chat:KarmaGlobalChatLimit",
+      "72"
+    ],
+    [
+      "Chat:KarmaUpdateIntervalMS",
+      "1200000"
+    ],
+    [
+      "Chat:MaximumMessagesPerInterval",
+      "12"
+    ],
+    [
+      "Chat:MaxMessagesBeforeKick",
+      "20"
+    ],
+    [
+      "Chat:MaxPermanentPlayerChannels",
+      "0"
+    ],
+    [
+      "Chat:MinimumMessagesPerInterval",
+      "4"
+    ],
+    [
+      "Chat:MinStatusToBypassAntiSpam",
+      "80"
+    ],
+    [
+      "Chat:QuestDialogueUsesDialogueWindow",
+      "false"
+    ],
+    [
+      "Chat:ServerWideAuction",
+      "true"
+    ],
+    [
+      "Chat:ServerWideOOC",
+      "true"
+    ],
+    [
+      "Chat:SuppressCommandErrors",
+      "false"
+    ],
+    [
+      "Cheat:EnableMQFastMemDetector",
+      "true"
+    ],
+    [
+      "Cheat:EnableMQGateDetector",
+      "true"
+    ],
+    [
+      "Cheat:EnableMQGhostDetector",
+      "true"
+    ],
+    [
+      "Cheat:EnableMQWarpDetector",
+      "true"
+    ],
+    [
+      "Cheat:EnableMQZoneDetector",
+      "true"
+    ],
+    [
+      "Cheat:MarkMQWarpLT",
+      "false"
+    ],
+    [
+      "Cheat:MQFastMemExemptStatus",
+      "-1"
+    ],
+    [
+      "Cheat:MQGateExemptStatus",
+      "-1"
+    ],
+    [
+      "Cheat:MQGhostExemptStatus",
+      "-1"
+    ],
+    [
+      "Cheat:MQWarpDetectionDistanceFactor",
+      "9.0000000000000"
+    ],
+    [
+      "Cheat:MQWarpExemptStatus",
+      "-1"
+    ],
+    [
+      "Cheat:MQZoneExemptStatus",
+      "-1"
+    ],
+    [
+      "Client:UseLiveBlockedMessage",
+      "false"
+    ],
+    [
+      "Client:UseLiveFactionMessage",
+      "true"
+    ],
+    [
+      "Combat:AdjustProcPerMinute",
+      "true"
+    ],
+    [
+      "Combat:AERampageMaxDistance",
+      "70"
+    ],
+    [
+      "Combat:AllowRaidTargetBlind",
+      "false"
+    ],
+    [
+      "Combat:ArcheryBaseDamage",
+      "0"
+    ],
+    [
+      "Combat:ArcheryBaseDamageBonus",
+      "1.0000000000000"
+    ],
+    [
+      "Combat:ArcheryBonusLevelRequirement",
+      "51"
+    ],
+    [
+      "Combat:ArcheryBonusRequiresStationary",
+      "true"
+    ],
+    [
+      "Combat:ArcheryConsumesAmmo",
+      "true"
+    ],
+    [
+      "Combat:ArcheryCritDifficulty",
+      "3400"
+    ],
+    [
+      "Combat:ArcheryHitPenalty",
+      "0.0000000000000"
+    ],
+    [
+      "Combat:ArcheryNPCMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Combat:AssassinateLevelRequirement",
+      "60"
+    ],
+    [
+      "Combat:AssassinateOnlyHumanoids",
+      "true"
+    ],
+    [
+      "Combat:AssistNoTargetSelf",
+      "false"
+    ],
+    [
+      "Combat:AvgDefProcsPerMinute",
+      "2.0000000000000"
+    ],
+    [
+      "Combat:AvgProcsPerMinute",
+      "2.0000000000000"
+    ],
+    [
+      "Combat:BackstabBaseDamage",
+      "0"
+    ],
+    [
+      "Combat:BackstabIgnoresBane",
+      "false"
+    ],
+    [
+      "Combat:BackstabIgnoresElemental",
+      "false"
+    ],
+    [
+      "Combat:BaseProcChance",
+      "0.0350000001490"
+    ],
+    [
+      "Combat:BashACBonusDivisor",
+      "25.0000000000000"
+    ],
+    [
+      "Combat:BashBaseDamage",
+      "2"
+    ],
+    [
+      "Combat:BashTwoHanderUseShoulderAC",
+      "false"
+    ],
+    [
+      "Combat:BerserkerFrenzyEnd",
+      "45"
+    ],
+    [
+      "Combat:BerserkerFrenzyStart",
+      "35"
+    ],
+    [
+      "Combat:Classic2HBAnimation",
+      "false"
+    ],
+    [
+      "Combat:ClassicMasterWu",
+      "false"
+    ],
+    [
+      "Combat:ClassicNPCBackstab",
+      "false"
+    ],
+    [
+      "Combat:ClassicTauntSystem",
+      "false"
+    ],
+    [
+      "Combat:ClassicTripleAttack",
+      "false"
+    ],
+    [
+      "Combat:ClassicTripleAttackChanceBerserker",
+      "100"
+    ],
+    [
+      "Combat:ClassicTripleAttackChanceMonk",
+      "100"
+    ],
+    [
+      "Combat:ClassicTripleAttackChanceRanger",
+      "100"
+    ],
+    [
+      "Combat:ClassicTripleAttackChanceWarrior",
+      "100"
+    ],
+    [
+      "Combat:ClientStunMessage",
+      "false"
+    ],
+    [
+      "Combat:DefaultRampageTargets",
+      "1"
+    ],
+    [
+      "Combat:DefProcPerMinAgiContrib",
+      "0.0750000029802"
+    ],
+    [
+      "Combat:DoubleBackstabLevelRequirement",
+      "55"
+    ],
+    [
+      "Combat:DragonPunchBaseDamage",
+      "12"
+    ],
+    [
+      "Combat:EagleStrikeBaseDamage",
+      "7"
+    ],
+    [
+      "Combat:EnableFearPathing",
+      "true"
+    ],
+    [
+      "Combat:EnableSneakPull",
+      "false"
+    ],
+    [
+      "Combat:EnableWarriorShielding",
+      "true"
+    ],
+    [
+      "Combat:EXPFromDmgShield",
+      "false"
+    ],
+    [
+      "Combat:ExtraAllowedKickClassesBitmask",
+      "0"
+    ],
+    [
+      "Combat:FinishingBlowOnlyWhenFleeing",
+      "false"
+    ],
+    [
+      "Combat:FleeGray",
+      "true"
+    ],
+    [
+      "Combat:FleeGrayHPRatio",
+      "50"
+    ],
+    [
+      "Combat:FleeGrayMaxLevel",
+      "18"
+    ],
+    [
+      "Combat:FleeHPRatio",
+      "21"
+    ],
+    [
+      "Combat:FleeIfNotAlone",
+      "false"
+    ],
+    [
+      "Combat:FlyingKickBaseDamage",
+      "25"
+    ],
+    [
+      "Combat:FrenzyBaseDamage",
+      "10"
+    ],
+    [
+      "Combat:FrontalStunImmunityClasses",
+      "0"
+    ],
+    [
+      "Combat:FrontalStunImmunityRaces",
+      "512"
+    ],
+    [
+      "Combat:HeadshotOnlyHumanoids",
+      "true"
+    ],
+    [
+      "Combat:HitBoxMod",
+      "1.0000000000000"
+    ],
+    [
+      "Combat:KickBaseDamage",
+      "3"
+    ],
+    [
+      "Combat:LegacyComputeDefense",
+      "false"
+    ],
+    [
+      "Combat:LevelDifferenceRollBonus",
+      "0.5000000000000"
+    ],
+    [
+      "Combat:LevelDifferenceRollCheck",
+      "-1"
+    ],
+    [
+      "Combat:LevelToStopACTwinkControl",
+      "50"
+    ],
+    [
+      "Combat:LevelToStopDamageCaps",
+      "0"
+    ],
+    [
+      "Combat:MaxFlurryHits",
+      "2"
+    ],
+    [
+      "Combat:MaximumLevelStunsCripplingBlow",
+      "55"
+    ],
+    [
+      "Combat:MaxProcs",
+      "4"
+    ],
+    [
+      "Combat:MaxRampageTargets",
+      "3"
+    ],
+    [
+      "Combat:MeleeCritDifficulty",
+      "8900"
+    ],
+    [
+      "Combat:MeleePush",
+      "true"
+    ],
+    [
+      "Combat:MeleePushChance",
+      "50"
+    ],
+    [
+      "Combat:MeleePushForceClientPercent",
+      "0.0000000000000"
+    ],
+    [
+      "Combat:MeleePushForcePetPercent",
+      "0.0000000000000"
+    ],
+    [
+      "Combat:MinHastedDelay",
+      "400"
+    ],
+    [
+      "Combat:MinRangedAttackDist",
+      "25"
+    ],
+    [
+      "Combat:NightcapHeroicMeleeScaling",
+      "true"
+    ],
+    [
+      "Combat:NPCAssistCap",
+      "15"
+    ],
+    [
+      "Combat:NPCAssistCapTimer",
+      "6000"
+    ],
+    [
+      "Combat:NPCAttackMagicLevel",
+      "10"
+    ],
+    [
+      "Combat:NPCBashKickLevel",
+      "6"
+    ],
+    [
+      "Combat:NPCCanCrit",
+      "false"
+    ],
+    [
+      "Combat:NPCFlurryChance",
+      "20"
+    ],
+    [
+      "Combat:NPCKickStunLevel",
+      "1"
+    ],
+    [
+      "Combat:NPCsUseFrontalStunImmunityClasses",
+      "false"
+    ],
+    [
+      "Combat:NPCsUseFrontalStunImmunityRaces",
+      "true"
+    ],
+    [
+      "Combat:NPCtoNPCPush",
+      "false"
+    ],
+    [
+      "Combat:OneProcPerWeapon",
+      "true"
+    ],
+    [
+      "Combat:PCAccuracyAvoidanceMod2Scale",
+      "100"
+    ],
+    [
+      "Combat:PCAttackPowerScaling",
+      "100"
+    ],
+    [
+      "Combat:PCKickStunLevel",
+      "56"
+    ],
+    [
+      "Combat:PetAttackMagicLevel",
+      "30"
+    ],
+    [
+      "Combat:PetBaseCritChance",
+      "0"
+    ],
+    [
+      "Combat:ProcDexDivideBy",
+      "11000.0000000000000"
+    ],
+    [
+      "Combat:ProcPerMinDexContrib",
+      "0.0750000029802"
+    ],
+    [
+      "Combat:ProjectileDmgOnImpact",
+      "true"
+    ],
+    [
+      "Combat:QuiverHasteCap",
+      "1000"
+    ],
+    [
+      "Combat:RampageHitsTarget",
+      "false"
+    ],
+    [
+      "Combat:RogueBackstabHasteCorrection",
+      "false"
+    ],
+    [
+      "Combat:RoundKickBaseDamage",
+      "5"
+    ],
+    [
+      "Combat:SlayDamageMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Combat:SlayRateMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Combat:SneakPullAssistRange",
+      "400"
+    ],
+    [
+      "Combat:StunChance",
+      "12"
+    ],
+    [
+      "Combat:StunDuration",
+      "2000"
+    ],
+    [
+      "Combat:SummonMeleeRange",
+      "true"
+    ],
+    [
+      "Combat:TauntChanceBonus",
+      "0"
+    ],
+    [
+      "Combat:TauntOverAggro",
+      "0"
+    ],
+    [
+      "Combat:TauntOverLevel",
+      "true"
+    ],
+    [
+      "Combat:TauntSkillFalloff",
+      "0.3300000131130"
+    ],
+    [
+      "Combat:ThrowingBaseDamage",
+      "0"
+    ],
+    [
+      "Combat:ThrowingConsumesAmmo",
+      "true"
+    ],
+    [
+      "Combat:ThrowingCritDifficulty",
+      "1100"
+    ],
+    [
+      "Combat:TigerClawBaseDamage",
+      "4"
+    ],
+    [
+      "Combat:UseEnhancedMobStaticWeaponSkill",
+      "false"
+    ],
+    [
+      "Combat:UseExtendedPoisonProcs",
+      "false"
+    ],
+    [
+      "Combat:UseIntervalAC",
+      "true"
+    ],
+    [
+      "Combat:UseLiveCombatRounds",
+      "true"
+    ],
+    [
+      "Combat:UseLiveRiposteMechanics",
+      "false"
+    ],
+    [
+      "Combat:UseMobStaticOffenseSkill",
+      "false"
+    ],
+    [
+      "Combat:UseNPCDamageClassLevelMods",
+      "true"
+    ],
+    [
+      "Combat:UseRevampHandToHand",
+      "false"
+    ],
+    [
+      "Combat:WaterMatchRequiredForAutoFireLoS",
+      "true"
+    ],
+    [
+      "Command:DyeCommandRequiresDyes",
+      "false"
+    ],
+    [
+      "Command:HideMeCommandDisablesTells",
+      "true"
+    ],
+    [
+      "Command:MaxHelpLineLength",
+      "53"
+    ],
+    [
+      "Console:SessionTimeOut",
+      "600000"
+    ],
+    [
+      "Doors:RequireKeyOnCursor",
+      "false"
+    ],
+    [
+      "DynamicZone:ClientRemovalDelayMS",
+      "60000"
+    ],
+    [
+      "DynamicZone:EmptyShutdownDelaySeconds",
+      "1500"
+    ],
+    [
+      "DynamicZone:EmptyShutdownEnabled",
+      "true"
+    ],
+    [
+      "DynamicZone:EnableInDynamicZoneStatus",
+      "false"
+    ],
+    [
+      "DynamicZone:WorldProcessRate",
+      "6000"
+    ],
+    [
+      "EventLog:RecordBuyFromMerchant",
+      "false"
+    ],
+    [
+      "EventLog:RecordSellToMerchant",
+      "false"
+    ],
+    [
+      "EvolvingItems:DelayUponEquipping",
+      "30000"
+    ],
+    [
+      "EvolvingItems:DestroyAugmentsOnEvolve",
+      "false"
+    ],
+    [
+      "EvolvingItems:PercentOfGroupExperience",
+      "0.1000000014901"
+    ],
+    [
+      "EvolvingItems:PercentOfRaidExperience",
+      "0.1000000014901"
+    ],
+    [
+      "EvolvingItems:PercentOfSoloExperience",
+      "0.1000000014901"
+    ],
+    [
+      "Expansion:AutoGrantAAExpansion",
+      "-1"
+    ],
+    [
+      "Expansion:CurrentExpansion",
+      "0"
+    ],
+    [
+      "Expansion:UseCurrentExpansionAAOnly",
+      "false"
+    ],
+    [
+      "Expedition:AlwaysNotifyNewLeaderOnChange",
+      "false"
+    ],
+    [
+      "Expedition:ChooseLeaderCooldownTime",
+      "2000"
+    ],
+    [
+      "Expedition:LockoutDurationMultiplier",
+      "1.0000000000000"
+    ],
+    [
+      "Expedition:MinStatusToBypassPlayerCountRequirements",
+      "80"
+    ],
+    [
+      "Faction:AllyFactionMinimum",
+      "1100"
+    ],
+    [
+      "Faction:AmiablyFactionMinimum",
+      "100"
+    ],
+    [
+      "Faction:ApprehensivelyFactionMinimum",
+      "-100"
+    ],
+    [
+      "Faction:DubiouslyFactionMinimum",
+      "-500"
+    ],
+    [
+      "Faction:IndifferentlyFactionMinimum",
+      "0"
+    ],
+    [
+      "Faction:KindlyFactionMinimum",
+      "500"
+    ],
+    [
+      "Faction:ThreateninglyFactionMinimum",
+      "-750"
+    ],
+    [
+      "Faction:WarmlyFactionMinimum",
+      "750"
+    ],
+    [
+      "GM:MinStatusToBypassCheckSumVerification",
+      "100"
+    ],
+    [
+      "GM:MinStatusToBypassLockedServer",
+      "100"
+    ],
+    [
+      "GM:MinStatusToLevelTarget",
+      "100"
+    ],
+    [
+      "GM:MinStatusToSummonItem",
+      "250"
+    ],
+    [
+      "GM:MinStatusToZoneAnywhere",
+      "250"
+    ],
+    [
+      "Guild:EnableLFGuild",
+      "false"
+    ],
+    [
+      "Guild:PlayerCreationAllowed",
+      "true"
+    ],
+    [
+      "Guild:PlayerCreationLimit",
+      "1"
+    ],
+    [
+      "Guild:PlayerCreationRequiredLevel",
+      "0"
+    ],
+    [
+      "Guild:PlayerCreationRequiredStatus",
+      "0"
+    ],
+    [
+      "Guild:PlayerCreationRequiredTime",
+      "0"
+    ],
+    [
+      "Guild:TributePlatConversionRate",
+      "10"
+    ],
+    [
+      "Guild:TributeTime",
+      "600000"
+    ],
+    [
+      "Guild:TributeTimeRefreshInterval",
+      "180000"
+    ],
+    [
+      "Guild:UseCharacterMaxLevelForGuildTributes",
+      "true"
+    ],
+    [
+      "HotReload:QuestsAutoReloadGlobalScripts",
+      "false"
+    ],
+    [
+      "HotReload:QuestsRepopWhenPlayersNotInCombat",
+      "true"
+    ],
+    [
+      "HotReload:QuestsRepopWithReload",
+      "true"
+    ],
+    [
+      "HotReload:QuestsResetTimersWithReload",
+      "true"
+    ],
+    [
+      "Instances:ExpireOffsetTimeSeconds",
+      "3600"
+    ],
+    [
+      "Instances:GuildHallExpirationDays",
+      "90"
+    ],
+    [
+      "Instances:RecycleInstanceIds",
+      "true"
+    ],
+    [
+      "Instances:ReservedInstances",
+      "100"
+    ],
+    [
+      "Inventory:AllowAnyWeaponTransformation",
+      "false"
+    ],
+    [
+      "Inventory:AllowMultipleOfSameAugment",
+      "false"
+    ],
+    [
+      "Inventory:AlternateAugmentationSealer",
+      "53"
+    ],
+    [
+      "Inventory:DeleteTransformationMold",
+      "true"
+    ],
+    [
+      "Inventory:EnforceAugmentRestriction",
+      "false"
+    ],
+    [
+      "Inventory:EnforceAugmentUsability",
+      "false"
+    ],
+    [
+      "Inventory:EnforceAugmentWear",
+      "false"
+    ],
+    [
+      "Inventory:LazyLoadBank",
+      "true"
+    ],
+    [
+      "Inventory:TransformSummonedBags",
+      "false"
+    ],
+    [
+      "Items:AlwaysReturnHandins",
+      "true"
+    ],
+    [
+      "Items:AugmentItemAllowInvisibleAugments",
+      "false"
+    ],
+    [
+      "Items:DisableAttuneable",
+      "false"
+    ],
+    [
+      "Items:DisableBardFocusEffects",
+      "false"
+    ],
+    [
+      "Items:DisableLore",
+      "true"
+    ],
+    [
+      "Items:DisableNoDrop",
+      "false"
+    ],
+    [
+      "Items:DisableNoPet",
+      "false"
+    ],
+    [
+      "Items:DisableNoRent",
+      "false"
+    ],
+    [
+      "Items:DisableNoTransfer",
+      "false"
+    ],
+    [
+      "Items:DisablePotionBelt",
+      "false"
+    ],
+    [
+      "Items:DisableSpellFocusEffects",
+      "false"
+    ],
+    [
+      "Items:FreeTrade",
+      "true"
+    ],
+    [
+      "Items:NPCUseRecommendedLevels",
+      "false"
+    ],
+    [
+      "Items:PowerSourceItemXP",
+      "true"
+    ],
+    [
+      "Items:SummonItemAllowInvisibleAugments",
+      "false"
+    ],
+    [
+      "Logging:BatchPlayerEventProcessChunkSize",
+      "10000"
+    ],
+    [
+      "Logging:BatchPlayerEventProcessIntervalSeconds",
+      "5"
+    ],
+    [
+      "Logging:PlayerEventsIgnoreGMCommands",
+      "help,show"
+    ],
+    [
+      "Logging:PlayerEventsQSProcess",
+      "false"
+    ],
+    [
+      "Logging:PrintFileFunctionAndLine",
+      "false"
+    ],
+    [
+      "Logging:WorldGMSayLogging",
+      "true"
+    ],
+    [
+      "Mail:EnableMailSystem",
+      "true"
+    ],
+    [
+      "Mail:ExpireRead",
+      "31536000"
+    ],
+    [
+      "Mail:ExpireTrash",
+      "0"
+    ],
+    [
+      "Mail:ExpireUnread",
+      "31536000"
+    ],
+    [
+      "Map:CheckForDoorLoSCheat",
+      "true"
+    ],
+    [
+      "Map:EnableLoSCheatExemptions",
+      "false"
+    ],
+    [
+      "Map:FindBestZHeightAdjust",
+      "1"
+    ],
+    [
+      "Map:FixPathingZMaxDeltaSendTo",
+      "20.0000000000000"
+    ],
+    [
+      "Map:FixPathingZOnSendTo",
+      "false"
+    ],
+    [
+      "Map:FixZWhenPathing",
+      "true"
+    ],
+    [
+      "Map:MobPathingVisualDebug",
+      "false"
+    ],
+    [
+      "Map:MobZVisualDebug",
+      "false"
+    ],
+    [
+      "Map:RangeCheckForDoorLoSCheat",
+      "250.0000000000000"
+    ],
+    [
+      "Map:ZonesToCheckDoorCheat",
+      "89,103"
+    ],
+    [
+      "Merchant:AllowCorpse",
+      "false"
+    ],
+    [
+      "Merchant:BuyCostMod",
+      "2.5"
+    ],
+    [
+      "Merchant:ChaBonusMod",
+      "3.4500000476837"
+    ],
+    [
+      "Merchant:ChaPenaltyMod",
+      "1.5199999809265"
+    ],
+    [
+      "Merchant:EnableAltCurrencySell",
+      "true"
+    ],
+    [
+      "Merchant:PriceBonusPct",
+      "4"
+    ],
+    [
+      "Merchant:PricePenaltyPct",
+      "4"
+    ],
+    [
+      "Merchant:SellCostMod",
+      "1.0499999523163"
+    ],
+    [
+      "Merchant:UseClassicPriceMod",
+      "false"
+    ],
+    [
+      "Merchant:UsePriceMod",
+      "true"
+    ],
+    [
+      "Mercs:AggroRadius",
+      "100"
+    ],
+    [
+      "Mercs:AggroRadiusPuller",
+      "25"
+    ],
+    [
+      "Mercs:AllowMercs",
+      "false"
+    ],
+    [
+      "Mercs:AllowMercSuspendInCombat",
+      "true"
+    ],
+    [
+      "Mercs:ChargeMercPurchaseCost",
+      "false"
+    ],
+    [
+      "Mercs:ChargeMercUpkeepCost",
+      "false"
+    ],
+    [
+      "Mercs:MercsHasteCap",
+      "100"
+    ],
+    [
+      "Mercs:MercsHastev3Cap",
+      "25"
+    ],
+    [
+      "Mercs:MercsIgnoreLevelBasedHasteCaps",
+      "false"
+    ],
+    [
+      "Mercs:ResurrectRadius",
+      "50"
+    ],
+    [
+      "Mercs:ScaleRate",
+      "100"
+    ],
+    [
+      "Mercs:SuspendIntervalMS",
+      "10000"
+    ],
+    [
+      "Mercs:SuspendIntervalS",
+      "10"
+    ],
+    [
+      "Mercs:UpkeepIntervalMS",
+      "180000"
+    ],
+    [
+      "Network:ClientDataRate",
+      "0.0000000000000"
+    ],
+    [
+      "Network:CompressZoneStream",
+      "true"
+    ],
+    [
+      "Network:ResendDelayBaseMS",
+      "100"
+    ],
+    [
+      "Network:ResendDelayFactor",
+      "1.5000000000000"
+    ],
+    [
+      "Network:ResendDelayMaxMS",
+      "5000"
+    ],
+    [
+      "Network:ResendDelayMinMS",
+      "100"
+    ],
+    [
+      "NPC:AnimalsOpenDoors",
+      "true"
+    ],
+    [
+      "NPC:BuffFriends",
+      "true"
+    ],
+    [
+      "NPC:CorpseUnlockTimer",
+      "150000"
+    ],
+    [
+      "NPC:DisableLastNames",
+      "false"
+    ],
+    [
+      "NPC:EmptyNPCCorpseDecayTime",
+      "0"
+    ],
+    [
+      "NPC:EnableMeritBasedFaction",
+      "false"
+    ],
+    [
+      "NPC:EnableNPCQuestJournal",
+      "true"
+    ],
+    [
+      "NPC:ExcludedFaceTargetRaces",
+      "52,72,73,141,233,328,329,372,376,377,378,379,380,381,382,383,404,422,423,424,425,426,428,429,445,449,460,462,463,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,516,533,534,535,536,537,538,539,540,541,542,543,544,545,546,550,551,552,553,554,555,556,557,567,573,577,586,589,590,591,592,593,595,596,599,601,616,619,621,628,629,630,633,634,635,636,665,683,684,685,691,692,693,694,702,703,705,706,707,710,711,714,720,2250,2254"
+    ],
+    [
+      "NPC:LastFightingDelayMovingMax",
+      "30000"
+    ],
+    [
+      "NPC:LastFightingDelayMovingMin",
+      "5000"
+    ],
+    [
+      "NPC:LiveLikeEnrage",
+      "false"
+    ],
+    [
+      "NPC:MajorNPCCorpseDecayTime",
+      "1500000"
+    ],
+    [
+      "NPC:MaxRaceID",
+      "732"
+    ],
+    [
+      "NPC:MinorNPCCorpseDecayTime",
+      "450000"
+    ],
+    [
+      "NPC:NewLevelScaling",
+      "true"
+    ],
+    [
+      "NPC:NPCBackstabMod",
+      "1.8999999761581"
+    ],
+    [
+      "NPC:NPCGateDistanceBind",
+      "75"
+    ],
+    [
+      "NPC:NPCGateNearBind",
+      "false"
+    ],
+    [
+      "NPC:NPCGatePercent",
+      "20"
+    ],
+    [
+      "NPC:NPCHasteCap",
+      "150"
+    ],
+    [
+      "NPC:NPCHastev3Cap",
+      "25"
+    ],
+    [
+      "NPC:NPCHealOnGate",
+      "true"
+    ],
+    [
+      "NPC:NPCHealOnGateAmount",
+      "25.0000000000000"
+    ],
+    [
+      "NPC:NPCIgnoreLevelBasedHasteCaps",
+      "false"
+    ],
+    [
+      "NPC:NPCToNPCAggroTimerMax",
+      "6000"
+    ],
+    [
+      "NPC:NPCToNPCAggroTimerMin",
+      "500"
+    ],
+    [
+      "NPC:OOCRegen",
+      "1"
+    ],
+    [
+      "NPC:SayPauseTimeInSec",
+      "10"
+    ],
+    [
+      "NPC:SmartLastFightingDelayMoving",
+      "true"
+    ],
+    [
+      "NPC:StartEnrageValue",
+      "9"
+    ],
+    [
+      "NPC:UseBaneDamage",
+      "false"
+    ],
+    [
+      "NPC:UseClassAsLastName",
+      "true"
+    ],
+    [
+      "NPC:UseItemBonusesForNonPets",
+      "true"
+    ],
+    [
+      "NPC:UseMeditateBasedManaRegen",
+      "false"
+    ],
+    [
+      "Parcel:DeleteOnDuplicate",
+      "false"
+    ],
+    [
+      "Parcel:EnableDirectToInventoryDelivery",
+      "false"
+    ],
+    [
+      "Parcel:EnableParcelMerchants",
+      "true"
+    ],
+    [
+      "Parcel:EnablePruning",
+      "false"
+    ],
+    [
+      "Parcel:ParcelDeliveryDelay",
+      "30000"
+    ],
+    [
+      "Parcel:ParcelMaxItems",
+      "50"
+    ],
+    [
+      "Parcel:ParcelPruneDelay",
+      "30"
+    ],
+    [
+      "Pathing:Fear",
+      "true"
+    ],
+    [
+      "Pathing:Find",
+      "true"
+    ],
+    [
+      "Pathing:MaxNavmeshNodes",
+      "1024"
+    ],
+    [
+      "Pathing:NavmeshStepSize",
+      "100"
+    ],
+    [
+      "Pathing:ShortMovementUpdateRange",
+      "130.0000000000000"
+    ],
+    [
+      "Pets:AlwaysAllowPetRename",
+      "true"
+    ],
+    [
+      "Pets:AttackCommandRange",
+      "200.0000000000000"
+    ],
+    [
+      "Pets:CanTakeNoDrop",
+      "false"
+    ],
+    [
+      "Pets:ClientPetsUseOwnerNameInLastName",
+      "true"
+    ],
+    [
+      "Pets:LivelikeBreakCharmOnInvis",
+      "true"
+    ],
+    [
+      "Pets:PetPowerLevelCap",
+      "10.0000000000000"
+    ],
+    [
+      "Pets:PetsRequireLoS",
+      "false"
+    ],
+    [
+      "Pets:PetTauntRange",
+      "150"
+    ],
+    [
+      "Pets:UnTargetableSwarmPet",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerDropItems",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogAAPurchases",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogAARate",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogAlternateCurrencyTransactions",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogChat",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogConnectDisconnect",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogDeaths",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogDeletes",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogHandins",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogIssuedCommandes",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogLevels",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogMerchantTransactions",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogMoves",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogNPCKills",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogQGlobalUpdate",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogTaskUpdates",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogTrades",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogTradeSkillEvents",
+      "false"
+    ],
+    [
+      "QueryServ:PlayerLogZone",
+      "false"
+    ],
+    [
+      "Range:Anims",
+      "135"
+    ],
+    [
+      "Range:BeginCast",
+      "200"
+    ],
+    [
+      "Range:ClientPositionUpdates",
+      "300"
+    ],
+    [
+      "Range:CriticalDamage",
+      "80"
+    ],
+    [
+      "Range:DamageMessages",
+      "50"
+    ],
+    [
+      "Range:Emote",
+      "135"
+    ],
+    [
+      "Range:MaxDistanceToClickDoors",
+      "100"
+    ],
+    [
+      "Range:MobCloseScanDistance",
+      "600"
+    ],
+    [
+      "Range:Say",
+      "135"
+    ],
+    [
+      "Range:SongMessages",
+      "75"
+    ],
+    [
+      "Range:SpellMessages",
+      "75"
+    ],
+    [
+      "Range:SpellParticles",
+      "135"
+    ],
+    [
+      "Range:StunMessages",
+      "75"
+    ],
+    [
+      "Skills:MaximumTauntDistance",
+      "150"
+    ],
+    [
+      "Skills:MaxTradeskillSearchSkillDiff",
+      "50"
+    ],
+    [
+      "Skills:MaxTrainResearch",
+      "21"
+    ],
+    [
+      "Skills:MaxTrainSpecializations",
+      "50"
+    ],
+    [
+      "Skills:MaxTrainTradeskills",
+      "21"
+    ],
+    [
+      "Skills:RequireTomeHandin",
+      "false"
+    ],
+    [
+      "Skills:SelfLanguageLearning",
+      "true"
+    ],
+    [
+      "Skills:SenseHeadingStartValue",
+      "200"
+    ],
+    [
+      "Skills:SwimmingStartValue",
+      "100"
+    ],
+    [
+      "Skills:TrackingAutoRefreshSkillUps",
+      "true"
+    ],
+    [
+      "Skills:TradeSkillClamp",
+      "0"
+    ],
+    [
+      "Skills:TrainSenseHeading",
+      "false"
+    ],
+    [
+      "Skills:TrivialTradeskillCombinesNoFail",
+      "false"
+    ],
+    [
+      "Skills:UseAltSinisterStrikeFormula",
+      "false"
+    ],
+    [
+      "Skills:UseLimitTradeskillSearchSkillDiff",
+      "true"
+    ],
+    [
+      "Spells:AdditiveBonusWornType",
+      "0"
+    ],
+    [
+      "Spells:AI_EngagedBeneficialOtherChance",
+      "25"
+    ],
+    [
+      "Spells:AI_EngagedBeneficialSelfChance",
+      "100"
+    ],
+    [
+      "Spells:AI_EngagedDetrimentalChance",
+      "20"
+    ],
+    [
+      "Spells:AI_EngagedNoSpellMaxRecast",
+      "1000"
+    ],
+    [
+      "Spells:AI_EngagedNoSpellMinRecast",
+      "500"
+    ],
+    [
+      "Spells:AI_HealHPPct",
+      "50"
+    ],
+    [
+      "Spells:AI_IdleBeneficialChance",
+      "100"
+    ],
+    [
+      "Spells:AI_IdleNoSpellMaxRecast",
+      "60000"
+    ],
+    [
+      "Spells:AI_IdleNoSpellMinRecast",
+      "6000"
+    ],
+    [
+      "Spells:AI_PursueDetrimentalChance",
+      "90"
+    ],
+    [
+      "Spells:AI_PursueNoSpellMaxRecast",
+      "2000"
+    ],
+    [
+      "Spells:AI_PursueNoSpellMinRecast",
+      "500"
+    ],
+    [
+      "Spells:AI_SpellCastFinishedFailRecast",
+      "800"
+    ],
+    [
+      "Spells:AllowDoubleInvis",
+      "true"
+    ],
+    [
+      "Spells:AllowExtraDmgSkill",
+      "false"
+    ],
+    [
+      "Spells:AllowFocusOnSkillDamageSpells",
+      "false"
+    ],
+    [
+      "Spells:AllowItemTGB",
+      "false"
+    ],
+    [
+      "Spells:AllowSpellMemorizeFromItem",
+      "true"
+    ],
+    [
+      "Spells:AlwaysSendTargetsBuffs",
+      "true"
+    ],
+    [
+      "Spells:AlwaysStackSpells",
+      ""
+    ],
+    [
+      "Spells:AvgSpellProcsPerMinute",
+      "6.0000000000000"
+    ],
+    [
+      "Spells:BaseCritChance",
+      "0"
+    ],
+    [
+      "Spells:BaseCritRatio",
+      "100"
+    ],
+    [
+      "Spells:BaseImmunityLevel",
+      "55"
+    ],
+    [
+      "Spells:BreakFeignDeathWhenCastOn",
+      "2.0000000000000"
+    ],
+    [
+      "Spells:BreakSneakWhenCastOn",
+      "2.0000000000000"
+    ],
+    [
+      "Spells:BuffLevelRestrictions",
+      "true"
+    ],
+    [
+      "Spells:BuffsFadeOnDeath",
+      "true"
+    ],
+    [
+      "Spells:CallOfTheHeroAggroClearDist",
+      "250.0000000000000"
+    ],
+    [
+      "Spells:CazicTouchTargetsPetOwner",
+      "true"
+    ],
+    [
+      "Spells:CharismaCharmDuration",
+      "false"
+    ],
+    [
+      "Spells:CharismaEffectiveness",
+      "10"
+    ],
+    [
+      "Spells:CharismaEffectivenessCap",
+      "255"
+    ],
+    [
+      "Spells:CharmAggroOverLevel",
+      "false"
+    ],
+    [
+      "Spells:CharmBreakCheckChance",
+      "25"
+    ],
+    [
+      "Spells:CharmDisablesSpecialAbilities",
+      "false"
+    ],
+    [
+      "Spells:ClericInnateHealFocus",
+      "5"
+    ],
+    [
+      "Spells:CompoundLifetapHeals",
+      "true"
+    ],
+    [
+      "Spells:DeathSaveCharismaMod",
+      "3"
+    ],
+    [
+      "Spells:DefaultAOEMaxTargets",
+      "0"
+    ],
+    [
+      "Spells:DefensiveProcPenaltyLevelGap",
+      "6"
+    ],
+    [
+      "Spells:DefensiveProcPenaltyLevelGapModifier",
+      "10.0000000000000"
+    ],
+    [
+      "Spells:DivineInterventionHeal",
+      "8000"
+    ],
+    [
+      "Spells:DOTBonusDamageSplitOverDuration",
+      "true"
+    ],
+    [
+      "Spells:DOTsScaleWithSpellDmg",
+      "true"
+    ],
+    [
+      "Spells:EnableBlockedBuffs",
+      "true"
+    ],
+    [
+      "Spells:EnableResistSoftCap",
+      "false"
+    ],
+    [
+      "Spells:EnableSpellBuckets",
+      "false"
+    ],
+    [
+      "Spells:EnableSpellGlobals",
+      "false"
+    ],
+    [
+      "Spells:EvacClearAggroInSameZone",
+      "false"
+    ],
+    [
+      "Spells:EvacClearCharmPet",
+      "false"
+    ],
+    [
+      "Spells:FearBreakCheckChance",
+      "70"
+    ],
+    [
+      "Spells:FixBeaconHeading",
+      "false"
+    ],
+    [
+      "Spells:FlatItemExtraSpellAmt",
+      "true"
+    ],
+    [
+      "Spells:FocusCombatProcs",
+      "false"
+    ],
+    [
+      "Spells:FRProjectileItem_NPC",
+      "80684"
+    ],
+    [
+      "Spells:FRProjectileItem_SOF",
+      "80684"
+    ],
+    [
+      "Spells:FRProjectileItem_Titanium",
+      "1113"
+    ],
+    [
+      "Spells:HarmTouchCritRatio",
+      "200"
+    ],
+    [
+      "Spells:HealAmountMessageFilterThreshold",
+      "100"
+    ],
+    [
+      "Spells:HOTBonusHealingSplitOverDuration",
+      "true"
+    ],
+    [
+      "Spells:HOTsScaleWithHealAmt",
+      "true"
+    ],
+    [
+      "Spells:IgnoreSpellDmgLvlRestriction",
+      "true"
+    ],
+    [
+      "Spells:IllusionsAlwaysPersist",
+      "false"
+    ],
+    [
+      "Spells:InvisRequiresGroup",
+      "false"
+    ],
+    [
+      "Spells:ItemExtraSpellAmtCalcAsPercent",
+      "true"
+    ],
+    [
+      "Spells:July242002PetResists",
+      "true"
+    ],
+    [
+      "Spells:Jun182014HundredHandsRevamp",
+      "true"
+    ],
+    [
+      "Spells:LegacyManaburn",
+      "false"
+    ],
+    [
+      "Spells:LegacyManaburnCap",
+      "9492"
+    ],
+    [
+      "Spells:LiveLikeFocusEffects",
+      "true"
+    ],
+    [
+      "Spells:ManaTapsOnAnyClass",
+      "false"
+    ],
+    [
+      "Spells:ManaTapsRequireNPCMana",
+      "false"
+    ],
+    [
+      "Spells:MaxBuffSlotsNPC",
+      "85"
+    ],
+    [
+      "Spells:MaxDiscSlotsNPC",
+      "1"
+    ],
+    [
+      "Spells:MaxSongSlotsNPC",
+      "10"
+    ],
+    [
+      "Spells:MaxTotalSlotsNPC",
+      "85"
+    ],
+    [
+      "Spells:MaxTotalSlotsPET",
+      "30"
+    ],
+    [
+      "Spells:NightcapHeroicSpellScaling",
+      "true"
+    ],
+    [
+      "Spells:NightcapTHJBehaviors",
+      "true"
+    ],
+    [
+      "Spells:NightcapTHJDamageScaling",
+      "true"
+    ],
+    [
+      "Spells:NPCBuffLevelRestrictions",
+      "false"
+    ],
+    [
+      "Spells:NPCIgnoreBaseImmunity",
+      "true"
+    ],
+    [
+      "Spells:NPCInnateProcOverride",
+      "true"
+    ],
+    [
+      "Spells:NPCSpellPush",
+      "true"
+    ],
+    [
+      "Spells:NPC_UseFocusFromItems",
+      "false"
+    ],
+    [
+      "Spells:NPC_UseFocusFromSpells",
+      "true"
+    ],
+    [
+      "Spells:OldRainTargets",
+      "false"
+    ],
+    [
+      "Spells:PointBlankAOEMaxTargets",
+      "0"
+    ],
+    [
+      "Spells:PreNerfBardAEDoT",
+      "false"
+    ],
+    [
+      "Spells:PreventFactionWarOnCharmBreak",
+      "false"
+    ],
+    [
+      "Spells:ReflectMessagesClose",
+      "true"
+    ],
+    [
+      "Spells:ReflectType",
+      "4"
+    ],
+    [
+      "Spells:RequireMnemonicRetention",
+      "true"
+    ],
+    [
+      "Spells:ResistFalloff",
+      "67"
+    ],
+    [
+      "Spells:ResurrectionEffectBlock",
+      "2"
+    ],
+    [
+      "Spells:RootBreakCheckChance",
+      "70"
+    ],
+    [
+      "Spells:RootBreakFromSpells",
+      "55"
+    ],
+    [
+      "Spells:SacrificeItemID",
+      "9963"
+    ],
+    [
+      "Spells:SacrificeMaxLevel",
+      "70"
+    ],
+    [
+      "Spells:SacrificeMinLevel",
+      "46"
+    ],
+    [
+      "Spells:SHDProcIDOffByOne",
+      "false"
+    ],
+    [
+      "Spells:SnareOverridesSpeedBonuses",
+      "false"
+    ],
+    [
+      "Spells:SpellResistSoftCap",
+      "255"
+    ],
+    [
+      "Spells:SuccorFailChance",
+      "1"
+    ],
+    [
+      "Spells:SwarmPetTargetLock",
+      "false"
+    ],
+    [
+      "Spells:TargetedAOEMaxTargets",
+      "4"
+    ],
+    [
+      "Spells:TargetsTargetRequiresCombatRange",
+      "true"
+    ],
+    [
+      "Spells:TranslocateTimeLimit",
+      "0"
+    ],
+    [
+      "Spells:UseAdditiveFocusFromWornSlot",
+      "false"
+    ],
+    [
+      "Spells:UseAdditiveFocusFromWornSlotWithLimits",
+      "false"
+    ],
+    [
+      "Spells:UseCHAScribeHack",
+      "false"
+    ],
+    [
+      "Spells:UseClassicHarmTouchDamage",
+      "false"
+    ],
+    [
+      "Spells:UseClassicSpellFocus",
+      "false"
+    ],
+    [
+      "Spells:UseFadingMemoriesMaxLevel",
+      "false"
+    ],
+    [
+      "Spells:UseItemCastMessage",
+      "false"
+    ],
+    [
+      "Spells:UseLegacyFizzleCode",
+      "false"
+    ],
+    [
+      "Spells:UseLiveSpellProjectileGFX",
+      "false"
+    ],
+    [
+      "Spells:UseSpellImpliedTargeting",
+      "false"
+    ],
+    [
+      "Spells:WaterMatchRequiredForLoS",
+      "true"
+    ],
+    [
+      "Spells:WizardCritMaximumRandomRatio",
+      "70"
+    ],
+    [
+      "Spells:WizardCritMinimumRandomRatio",
+      "20"
+    ],
+    [
+      "Spells:WizCritChance",
+      "5"
+    ],
+    [
+      "Spells:WizCritLevel",
+      "12"
+    ],
+    [
+      "Spells:WizCritRatio",
+      "0"
+    ],
+    [
+      "TaskSystem:EnableTaskProximity",
+      "true"
+    ],
+    [
+      "TaskSystem:EnableTaskSystem",
+      "true"
+    ],
+    [
+      "TaskSystem:ExpRewardsIgnoreLevelBasedEXPMods",
+      "false"
+    ],
+    [
+      "TaskSystem:KeepOneRecordPerCompletedTask",
+      "true"
+    ],
+    [
+      "TaskSystem:MaxUpdateMessages",
+      "50"
+    ],
+    [
+      "TaskSystem:PeriodicCheckTimer",
+      "5"
+    ],
+    [
+      "TaskSystem:RecordCompletedOptionalActivities",
+      "true"
+    ],
+    [
+      "TaskSystem:RecordCompletedTasks",
+      "true"
+    ],
+    [
+      "TaskSystem:RequestCooldownTimerSeconds",
+      "15"
+    ],
+    [
+      "TaskSystem:SharedTasksTerminateTimerMS",
+      "120000"
+    ],
+    [
+      "TaskSystem:SharedTasksWorldProcessRate",
+      "6000"
+    ],
+    [
+      "TaskSystem:UpdateOneElementPerTask",
+      "true"
+    ],
+    [
+      "Watermap:CheckForWaterOnSendTo",
+      "false"
+    ],
+    [
+      "Watermap:CheckForWaterWhenFishing",
+      "true"
+    ],
+    [
+      "Watermap:FishingLineLength",
+      "100.0000000000000"
+    ],
+    [
+      "Watermap:FishingLineStepSize",
+      "1.0000000000000"
+    ],
+    [
+      "Watermap:FishingRodLength",
+      "30.0000000000000"
+    ],
+    [
+      "World:AddMaxClientsPerIP",
+      "-1"
+    ],
+    [
+      "World:AddMaxClientsStatus",
+      "-1"
+    ],
+    [
+      "World:BootHour",
+      "0"
+    ],
+    [
+      "World:CharacterSelectExpansionSettings",
+      "522239"
+    ],
+    [
+      "World:ClearTempMerchantlist",
+      "true"
+    ],
+    [
+      "World:CustomFilesAdminLevel",
+      "20"
+    ],
+    [
+      "World:CustomFilesKey",
+      ""
+    ],
+    [
+      "World:CustomFilesUrl",
+      "github.com/knervous/eqnexus/releases"
+    ],
+    [
+      "World:EnableAutoLogin",
+      "false"
+    ],
+    [
+      "World:EnableChecksumVerification",
+      "false"
+    ],
+    [
+      "World:EnableDevTools",
+      "true"
+    ],
+    [
+      "World:EnableIPExemptions",
+      "false"
+    ],
+    [
+      "World:EnablePVPRegions",
+      "true"
+    ],
+    [
+      "World:EnableReturnHomeButton",
+      "true"
+    ],
+    [
+      "World:EnableTutorialButton",
+      "false"
+    ],
+    [
+      "World:EnforceCharacterLimitAtLogin",
+      "false"
+    ],
+    [
+      "World:ExemptMaxClientsStatus",
+      "-1"
+    ],
+    [
+      "World:ExpansionSettings",
+      "2097151"
+    ],
+    [
+      "World:FVNoDropFlag",
+      "0"
+    ],
+    [
+      "World:GMAccountIPList",
+      "false"
+    ],
+    [
+      "World:IPExemptionZones",
+      ""
+    ],
+    [
+      "World:IPLimitDisconnectAll",
+      "false"
+    ],
+    [
+      "World:IsGMPetitionWindowEnabled",
+      "false"
+    ],
+    [
+      "World:MaxClientsPerIP",
+      "-1"
+    ],
+    [
+      "World:MaxClientsSetByStatus",
+      "false"
+    ],
+    [
+      "World:MaximumQuestErrors",
+      "30"
+    ],
+    [
+      "World:MaxLevelForTutorial",
+      "15"
+    ],
+    [
+      "World:MinGMAntiHackStatus",
+      "11"
+    ],
+    [
+      "World:MinOfflineTimeToReturnHome",
+      "21600"
+    ],
+    [
+      "World:MOTD",
+      ""
+    ],
+    [
+      "World:PVPMinLevel",
+      "0"
+    ],
+    [
+      "World:PVPSettings",
+      "0"
+    ],
+    [
+      "World:RealTimeCalculateGuilds",
+      "false"
+    ],
+    [
+      "World:Rules",
+      ""
+    ],
+    [
+      "World:SoFStartZoneID",
+      "22"
+    ],
+    [
+      "World:StartZoneSameAsBindOnCreation",
+      "true"
+    ],
+    [
+      "World:SupportedClients",
+      "Titanium,SoF,SoD,UF,RoF,RoF2"
+    ],
+    [
+      "World:TellQueueSize",
+      "20"
+    ],
+    [
+      "World:TitaniumStartZoneID",
+      "-1"
+    ],
+    [
+      "World:TutorialZoneID",
+      "202"
+    ],
+    [
+      "World:UseBannedIPsTable",
+      "true"
+    ],
+    [
+      "World:UseClientBasedExpansionSettings",
+      "false"
+    ],
+    [
+      "World:UseItemLinksForKeyRing",
+      "false"
+    ],
+    [
+      "World:UseOldShadowKnightClassExport",
+      "true"
+    ],
+    [
+      "World:ZoneAutobootTimeoutMS",
+      "120000"
+    ],
+    [
+      "Zone:AllowCrossZoneSpellsOnBots",
+      "false"
+    ],
+    [
+      "Zone:AllowCrossZoneSpellsOnMercs",
+      "false"
+    ],
+    [
+      "Zone:AllowCrossZoneSpellsOnPets",
+      "false"
+    ],
+    [
+      "Zone:AutoShutdownDelay",
+      "5000"
+    ],
+    [
+      "Zone:ClientLinkdeadMS",
+      "60000"
+    ],
+    [
+      "Zone:EbonCrystalItemID",
+      "40902"
+    ],
+    [
+      "Zone:EnableLoggedOffReplenishments",
+      "true"
+    ],
+    [
+      "Zone:EnableShadowrest",
+      "true"
+    ],
+    [
+      "Zone:EnableZoneControllerGlobals",
+      "false"
+    ],
+    [
+      "Zone:FishingChance",
+      "399"
+    ],
+    [
+      "Zone:ForageChance",
+      "25"
+    ],
+    [
+      "Zone:GlobalLootMultiplier",
+      "4"
+    ],
+    [
+      "Zone:GraveyardTimeMS",
+      "1200000"
+    ],
+    [
+      "Zone:HotZoneBonus",
+      "0.7500000000000"
+    ],
+    [
+      "Zone:KillProcessOnDynamicShutdown",
+      "false"
+    ],
+    [
+      "Zone:LevelBasedEXPMods",
+      "true"
+    ],
+    [
+      "Zone:LootTierEpicChance",
+      "500"
+    ],
+    [
+      "Zone:LootTierLegendaryChance",
+      "700"
+    ],
+    [
+      "Zone:LootTierRareChance",
+      "2000"
+    ],
+    [
+      "Zone:MinOfflineTimeToReplenishments",
+      "21600"
+    ],
+    [
+      "Zone:PEQZoneDebuff1",
+      "4454"
+    ],
+    [
+      "Zone:PEQZoneDebuff2",
+      "2209"
+    ],
+    [
+      "Zone:PEQZoneHPRatio",
+      "75"
+    ],
+    [
+      "Zone:PEQZoneReuseTime",
+      "300"
+    ],
+    [
+      "Zone:RadiantCrystalItemID",
+      "40903"
+    ],
+    [
+      "Zone:SpawnEventMin",
+      "3"
+    ],
+    [
+      "Zone:StateSaveBuffs",
+      "true"
+    ],
+    [
+      "Zone:StateSaveClearDays",
+      "7"
+    ],
+    [
+      "Zone:StateSaveEntityVariables",
+      "true"
+    ],
+    [
+      "Zone:StateSavingOnShutdown",
+      "true"
+    ],
+    [
+      "Zone:UpdateWhoTimer",
+      "120"
+    ],
+    [
+      "Zone:UsePEQZoneDebuffs",
+      "false"
+    ],
+    [
+      "Zone:UseZoneController",
+      "true"
+    ],
+    [
+      "Zone:WeatherTimer",
+      "600"
+    ],
+    [
+      "Zone:ZoneShardQuestMenuOnly",
+      "false"
+    ]
+  ],
+  "policy": {},
+  "cases": [],
+  "melee_cases": [
+    {
+      "id": "kick-primary-3",
+      "level": 50,
+      "classes": [
+        3,
+        1
+      ],
+      "character_id": 927001,
+      "slots": [
+        [
+          1,
+          79621,
+          []
+        ],
+        [
+          2,
+          4301,
+          []
+        ],
+        [
+          3,
+          4505,
+          []
+        ],
+        [
+          4,
+          62283,
+          []
+        ],
+        [
+          5,
+          62294,
+          []
+        ],
+        [
+          6,
+          4394,
+          []
+        ],
+        [
+          7,
+          1361,
+          []
+        ],
+        [
+          8,
+          1409,
+          []
+        ],
+        [
+          9,
+          8296,
+          []
+        ],
+        [
+          10,
+          8039,
+          []
+        ],
+        [
+          11,
+          8980,
+          []
+        ],
+        [
+          12,
+          3310,
+          []
+        ],
+        [
+          13,
+          8079,
+          []
+        ],
+        [
+          14,
+          8292,
+          []
+        ],
+        [
+          15,
+          79871,
+          []
+        ],
+        [
+          16,
+          79623,
+          []
+        ],
+        [
+          17,
+          4403,
+          []
+        ],
+        [
+          18,
+          62286,
+          []
+        ],
+        [
+          19,
+          8035,
+          []
+        ],
+        [
+          20,
+          32969,
+          []
+        ]
+      ],
+      "deity": 207,
+      "aa_rank_ids": [],
+      "aa_budget": 0,
+      "channeling": 200,
+      "base_stats": {
+        "str": 85,
+        "sta": 100,
+        "dex": 75,
+        "agi": 75,
+        "int": 75,
+        "wis": 80,
+        "cha": 85
+      },
+      "role": "healer",
+      "stage": "pre_raid",
+      "provenance": [
+        {
+          "slot": 13,
+          "item": 8079,
+          "name": "Sabertooth",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181070,
+            "npc_name": "#Barducks_Darkpaw",
+            "npc_level": 52,
+            "item": 8079,
+            "item_name": "Sabertooth",
+            "chance": 30,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 14,
+          "item": 8292,
+          "name": "Stone Studded Shield",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8292,
+            "item_name": "Stone Studded Shield",
+            "chance": 0.471,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 17,
+          "item": 4403,
+          "name": "Enameled Black Chestplate",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66100,
+            "npc_name": "a_ghoul_savant",
+            "npc_level": 35,
+            "item": 4403,
+            "item_name": "Enameled Black Chestplate",
+            "chance": 25,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 34,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 18,
+          "item": 62286,
+          "name": "Plate Greaves of the Golden Sun",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39118,
+            "npc_name": "#an_old_gargoyle",
+            "npc_level": 49,
+            "item": 62286,
+            "item_name": "Plate Greaves of the Golden Sun",
+            "chance": 19,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 5,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 19,
+          "item": 8035,
+          "name": "Sabertooth Forged Boots",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8035,
+            "item_name": "Sabertooth Forged Boots",
+            "chance": 0.353,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 2,
+          "item": 4301,
+          "name": "Skull-shaped Barbute",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66005,
+            "npc_name": "the_ghoul_lord",
+            "npc_level": 47,
+            "item": 4301,
+            "item_name": "Skull-shaped Barbute",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 33,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 7,
+          "item": 1361,
+          "name": "Azure Sleeves",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66173,
+            "npc_name": "a_minotaur_patriarch",
+            "npc_level": 35,
+            "item": 1361,
+            "item_name": "Azure Sleeves",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 30,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 12,
+          "item": 3310,
+          "name": "Dark Mail Gauntlets",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66163,
+            "npc_name": "a_ghoul_sentinel",
+            "npc_level": 42,
+            "item": 3310,
+            "item_name": "Dark Mail Gauntlets",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 30,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 6,
+          "item": 4394,
+          "name": "Imbued Granite Spauldors",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39105,
+            "npc_name": "a_massive_construct",
+            "npc_level": 40,
+            "item": 4394,
+            "item_name": "Imbued Granite Spauldors",
+            "chance": 0.5,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 8,
+          "item": 1409,
+          "name": "Hooded Black Cloak",
+          "source": {
+            "zone": "mistmoore",
+            "zoneid": 59,
+            "npc": 59102,
+            "npc_name": "a_cloaked_dhampyre",
+            "npc_level": 33,
+            "item": 1409,
+            "item_name": "Hooded Black Cloak",
+            "chance": 40,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 34,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 9,
+          "item": 8296,
+          "name": "Copper Plated Bracer",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8296,
+            "item_name": "Copper Plated Bracer",
+            "chance": 1.5,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 10,
+          "item": 8039,
+          "name": "Sabertooth Forged Bracer",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8039,
+            "item_name": "Sabertooth Forged Bracer",
+            "chance": 0.235,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 1,
+          "item": 79621,
+          "name": "Silverwing Loop",
+          "source": {
+            "zone": "mistmoore",
+            "zoneid": 59,
+            "npc": 59017,
+            "npc_name": "a_Mistmoore_guard",
+            "npc_level": 15,
+            "item": 79621,
+            "item_name": "Silverwing Loop",
+            "chance": 2.353,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 80,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 4,
+          "item": 62283,
+          "name": "Shiny Gold Earring",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39065,
+            "npc_name": "#an_old_construct",
+            "npc_level": 49,
+            "item": 62283,
+            "item_name": "Shiny Gold Earring",
+            "chance": 50,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 3,
+          "item": 4505,
+          "name": "Polished Mithril Mask",
+          "source": {
+            "zone": "soldungb",
+            "zoneid": 32,
+            "npc": 32041,
+            "npc_name": "Magus_Rokyl",
+            "npc_level": 51,
+            "item": 4505,
+            "item_name": "Polished Mithril Mask",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 5,
+          "item": 62294,
+          "name": "Rock Prism Necklace",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39031,
+            "npc_name": "a_ratman_inhabitant",
+            "npc_level": 51,
+            "item": 62294,
+            "item_name": "Rock Prism Necklace",
+            "chance": 1.218,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 11,
+          "item": 8980,
+          "name": "Cord of Potameid Braids",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181213,
+            "npc_name": "Lady_Fianya",
+            "npc_level": 51,
+            "item": 8980,
+            "item_name": "Cord of Potameid Braids",
+            "chance": 10,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 5,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 15,
+          "item": 79871,
+          "name": "Warforged Emerald Hoop",
+          "source": {
+            "zone": "soldunga",
+            "zoneid": 31,
+            "npc": 31025,
+            "npc_name": "young_goblin",
+            "npc_level": 18,
+            "item": 79871,
+            "item_name": "Warforged Emerald Hoop",
+            "chance": 0.651,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 25,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 16,
+          "item": 79623,
+          "name": "Silverwing Circlet",
+          "source": {
+            "zone": "permafrost",
+            "zoneid": 73,
+            "npc": 73019,
+            "npc_name": "an_ice_goblin",
+            "npc_level": 10,
+            "item": 79623,
+            "item_name": "Silverwing Circlet",
+            "chance": 0.847,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 20,
+          "item": 32969,
+          "name": "Cracked Leather Belt",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39166,
+            "npc_name": "Lost_Spirit",
+            "npc_level": 38,
+            "item": 32969,
+            "item_name": "Cracked Leather Belt",
+            "chance": 25,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        }
+      ],
+      "item_totals": {
+        "hp": 320,
+        "mana": 230,
+        "healamt": 0,
+        "spelldmg": 0,
+        "heroic_str": 0,
+        "heroic_wis": 0,
+        "heroic_int": 0,
+        "attack": 0
+      },
+      "skills": [
+        30
+      ],
+      "weapons": true,
+      "bow": false,
+      "behind": false,
+      "seed": 42,
+      "duration_ms": 120000,
+      "npc_id": 32002
+    },
+    {
+      "id": "kick-primary-1",
+      "level": 50,
+      "classes": [
+        1,
+        3
+      ],
+      "character_id": 927002,
+      "slots": [
+        [
+          1,
+          79621,
+          []
+        ],
+        [
+          2,
+          4301,
+          []
+        ],
+        [
+          3,
+          4505,
+          []
+        ],
+        [
+          4,
+          62283,
+          []
+        ],
+        [
+          5,
+          62294,
+          []
+        ],
+        [
+          6,
+          4394,
+          []
+        ],
+        [
+          7,
+          1361,
+          []
+        ],
+        [
+          8,
+          1409,
+          []
+        ],
+        [
+          9,
+          8296,
+          []
+        ],
+        [
+          10,
+          8039,
+          []
+        ],
+        [
+          11,
+          8980,
+          []
+        ],
+        [
+          12,
+          3310,
+          []
+        ],
+        [
+          13,
+          8079,
+          []
+        ],
+        [
+          14,
+          8292,
+          []
+        ],
+        [
+          15,
+          79871,
+          []
+        ],
+        [
+          16,
+          79623,
+          []
+        ],
+        [
+          17,
+          4403,
+          []
+        ],
+        [
+          18,
+          62286,
+          []
+        ],
+        [
+          19,
+          8035,
+          []
+        ],
+        [
+          20,
+          32969,
+          []
+        ]
+      ],
+      "deity": 396,
+      "aa_rank_ids": [],
+      "aa_budget": 0,
+      "channeling": 200,
+      "base_stats": {
+        "str": 85,
+        "sta": 110,
+        "dex": 75,
+        "agi": 80,
+        "int": 75,
+        "wis": 75,
+        "cha": 75
+      },
+      "role": "healer",
+      "stage": "pre_raid",
+      "provenance": [
+        {
+          "slot": 13,
+          "item": 8079,
+          "name": "Sabertooth",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181070,
+            "npc_name": "#Barducks_Darkpaw",
+            "npc_level": 52,
+            "item": 8079,
+            "item_name": "Sabertooth",
+            "chance": 30,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 14,
+          "item": 8292,
+          "name": "Stone Studded Shield",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8292,
+            "item_name": "Stone Studded Shield",
+            "chance": 0.471,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 17,
+          "item": 4403,
+          "name": "Enameled Black Chestplate",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66100,
+            "npc_name": "a_ghoul_savant",
+            "npc_level": 35,
+            "item": 4403,
+            "item_name": "Enameled Black Chestplate",
+            "chance": 25,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 34,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 18,
+          "item": 62286,
+          "name": "Plate Greaves of the Golden Sun",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39118,
+            "npc_name": "#an_old_gargoyle",
+            "npc_level": 49,
+            "item": 62286,
+            "item_name": "Plate Greaves of the Golden Sun",
+            "chance": 19,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 5,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 19,
+          "item": 8035,
+          "name": "Sabertooth Forged Boots",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8035,
+            "item_name": "Sabertooth Forged Boots",
+            "chance": 0.353,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 2,
+          "item": 4301,
+          "name": "Skull-shaped Barbute",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66005,
+            "npc_name": "the_ghoul_lord",
+            "npc_level": 47,
+            "item": 4301,
+            "item_name": "Skull-shaped Barbute",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 33,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 7,
+          "item": 1361,
+          "name": "Azure Sleeves",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66173,
+            "npc_name": "a_minotaur_patriarch",
+            "npc_level": 35,
+            "item": 1361,
+            "item_name": "Azure Sleeves",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 30,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 12,
+          "item": 3310,
+          "name": "Dark Mail Gauntlets",
+          "source": {
+            "zone": "gukbottom",
+            "zoneid": 66,
+            "npc": 66163,
+            "npc_name": "a_ghoul_sentinel",
+            "npc_level": 42,
+            "item": 3310,
+            "item_name": "Dark Mail Gauntlets",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 30,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 6,
+          "item": 4394,
+          "name": "Imbued Granite Spauldors",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39105,
+            "npc_name": "a_massive_construct",
+            "npc_level": 40,
+            "item": 4394,
+            "item_name": "Imbued Granite Spauldors",
+            "chance": 0.5,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 8,
+          "item": 1409,
+          "name": "Hooded Black Cloak",
+          "source": {
+            "zone": "mistmoore",
+            "zoneid": 59,
+            "npc": 59102,
+            "npc_name": "a_cloaked_dhampyre",
+            "npc_level": 33,
+            "item": 1409,
+            "item_name": "Hooded Black Cloak",
+            "chance": 40,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 34,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 9,
+          "item": 8296,
+          "name": "Copper Plated Bracer",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8296,
+            "item_name": "Copper Plated Bracer",
+            "chance": 1.5,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 10,
+          "item": 8039,
+          "name": "Sabertooth Forged Bracer",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181037,
+            "npc_name": "a_Darkpaw_warrior",
+            "npc_level": 42,
+            "item": 8039,
+            "item_name": "Sabertooth Forged Bracer",
+            "chance": 0.235,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 1,
+          "item": 79621,
+          "name": "Silverwing Loop",
+          "source": {
+            "zone": "mistmoore",
+            "zoneid": 59,
+            "npc": 59017,
+            "npc_name": "a_Mistmoore_guard",
+            "npc_level": 15,
+            "item": 79621,
+            "item_name": "Silverwing Loop",
+            "chance": 2.353,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 80,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 4,
+          "item": 62283,
+          "name": "Shiny Gold Earring",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39065,
+            "npc_name": "#an_old_construct",
+            "npc_level": 49,
+            "item": 62283,
+            "item_name": "Shiny Gold Earring",
+            "chance": 50,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 3,
+          "item": 4505,
+          "name": "Polished Mithril Mask",
+          "source": {
+            "zone": "soldungb",
+            "zoneid": 32,
+            "npc": 32041,
+            "npc_name": "Magus_Rokyl",
+            "npc_level": 51,
+            "item": 4505,
+            "item_name": "Polished Mithril Mask",
+            "chance": 75,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 5,
+          "item": 62294,
+          "name": "Rock Prism Necklace",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39031,
+            "npc_name": "a_ratman_inhabitant",
+            "npc_level": 51,
+            "item": 62294,
+            "item_name": "Rock Prism Necklace",
+            "chance": 1.218,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 11,
+          "item": 8980,
+          "name": "Cord of Potameid Braids",
+          "source": {
+            "zone": "jaggedpine",
+            "zoneid": 181,
+            "npc": 181213,
+            "npc_name": "Lady_Fianya",
+            "npc_level": 51,
+            "item": 8980,
+            "item_name": "Cord of Potameid Braids",
+            "chance": 10,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 5,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 15,
+          "item": 79871,
+          "name": "Warforged Emerald Hoop",
+          "source": {
+            "zone": "soldunga",
+            "zoneid": 31,
+            "npc": 31025,
+            "npc_name": "young_goblin",
+            "npc_level": 18,
+            "item": 79871,
+            "item_name": "Warforged Emerald Hoop",
+            "chance": 0.651,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 25,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 16,
+          "item": 79623,
+          "name": "Silverwing Circlet",
+          "source": {
+            "zone": "permafrost",
+            "zoneid": 73,
+            "npc": 73019,
+            "npc_name": "an_ice_goblin",
+            "npc_level": 10,
+            "item": 79623,
+            "item_name": "Silverwing Circlet",
+            "chance": 0.847,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 50,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        },
+        {
+          "slot": 20,
+          "item": 32969,
+          "name": "Cracked Leather Belt",
+          "source": {
+            "zone": "hole",
+            "zoneid": 39,
+            "npc": 39166,
+            "npc_name": "Lost_Spirit",
+            "npc_level": 38,
+            "item": 32969,
+            "item_name": "Cracked Leather Belt",
+            "chance": 25,
+            "probability": 100,
+            "lt_multiplier": 1,
+            "ld_multiplier": 1,
+            "spawn_chance": 100,
+            "condition": 0,
+            "condition_value": 1,
+            "npc_min_level": 0,
+            "npc_max_level": 0,
+            "trivial_min_level": 0,
+            "trivial_max_level": 0,
+            "s_min_expansion": -1,
+            "s_max_expansion": -1,
+            "s_content_flags": null,
+            "s_content_flags_disabled": null,
+            "e_min_expansion": -1,
+            "e_max_expansion": -1,
+            "e_content_flags": null,
+            "e_content_flags_disabled": null,
+            "lt_min_expansion": -1,
+            "lt_max_expansion": -1,
+            "lt_content_flags": null,
+            "lt_content_flags_disabled": null,
+            "ld_min_expansion": -1,
+            "ld_max_expansion": -1,
+            "ld_content_flags": null,
+            "ld_content_flags_disabled": null,
+            "l_min_expansion": -1,
+            "l_max_expansion": -1,
+            "l_content_flags": null,
+            "l_content_flags_disabled": null
+          }
+        }
+      ],
+      "item_totals": {
+        "hp": 320,
+        "mana": 230,
+        "healamt": 0,
+        "spelldmg": 0,
+        "heroic_str": 0,
+        "heroic_wis": 0,
+        "heroic_int": 0,
+        "attack": 0
+      },
+      "skills": [
+        30
+      ],
+      "weapons": true,
+      "bow": false,
+      "behind": false,
+      "seed": 42,
+      "duration_ms": 120000,
+      "npc_id": 32002
+    }
+  ]
+}
