@@ -1,0 +1,51 @@
+{
+  "changed_definitions": 2614,
+  "changed_families": 702,
+  "changed_families_by_category": {
+    "class_quest": 30,
+    "crafted_armor": 74,
+    "crafted_jewelry": 2,
+    "ro_quest": 7,
+    "stock_drop": 596
+  },
+  "changed_fields": {
+    "healamt": 841,
+    "heroic_str": 627,
+    "hp": 1670,
+    "mana": 1160,
+    "spelldmg": 1063
+  },
+  "eligible_families": 1337,
+  "family_exclusions": {
+    "item level or status gate": 1,
+    "missing current crafted or quest acquisition proof": 2,
+    "missing or malformed family identity": 113,
+    "no verified Classic route": 484,
+    "not pinned stock": 137,
+    "protected starter or epic family": 1
+  },
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "route_exclusions": {
+    "era or content flag gate": 2569,
+    "fabled source": 46,
+    "nonpositive route probability": 535,
+    "service or tutorial zone": 915,
+    "source level outside reviewed range": 33,
+    "unverified spawn condition": 2670
+  },
+  "source_sha256": {
+    "config/thj-item-parity.json": "7b491bd3e946dc37fb8a4fbfb43f88dc2e6621a2d18471711db68c63abda4a85",
+    "docs/balance/classic-20261204/equipment-path-routes.json.gz": "73209db6530c847d7da351ab6969a5e959423827afb3fcf6663ce09327533fd6",
+    "docs/balance/classic-20261204/equipment-paths-review.json": "6a6f8b1cfca9d00434f27be46b11b80a228f92754eb4138f98195e97780abeb5",
+    "docs/balance/classic-20261204/equipment-paths.json.gz": "5311145201b7ebb076f097f583b03921553f44d482cbd26c151319cc6658a5ce",
+    "docs/balance/classic-20261204/item_policy.py": "0b8950edbbf4eaf98bb79dfaab07873d429f5de1e23f8fee6ff75b2b07b5181d",
+    "docs/balance/classic-20261204/production.json.gz": "cc4a2aa5169c777e223cff56fcb893ed36f02f3ad9da9d28e48e9ea4ac235b95",
+    "docs/items/classic-equipment-paths/policy.json": "edb69e1981566bfc95737119cbc172fa4c75341fb67fdba503f62e04f1a86a3e",
+    "docs/items/stock-worn-atk/worksheet-check.csv": "7c8f63ee7babe5f0c9c62da37844ea50234af0c52a41c893a612618a694b884a",
+    "tools/fixtures/thj-stock-equipment.json.gz": "036cef2dd00d8cca7e6e67b11ca48b58d018e14a1829b04dfdd7102aa3152ee6",
+    "tools/starter_retune.py": "bd022ad40156e87acdad88afe13a1a3da65d04438e1f3f35f6f68ea1d9e40045",
+    "tools/thj_item_parity.py": "f17ab763c705e71e2af52febcc977311d097d0cd3b03d475b33aabe037bdb019",
+    "tools/thj_stock_scaling.py": "1cc0cd1ff2bd8e796618c1a0a58941a8ae5e17649c8ab55239d2b236648333b4"
+  },
+  "status": "candidate; not deployed"
+}

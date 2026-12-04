@@ -31,8 +31,27 @@ identity/numeric vectors and verified current acquisition. Full rows are guarded
 only approved HP, mana, HA, SD and heroic STR fields may change. Existing custom
 focus/worn effects, weapon ratios, procs, sockets and restrictions are preserved.
 The current candidate and exclusions are recorded in `item-policy-summary.json`.
-Physical tuning is still being measured; do not treat intermediate candidates as
-the approved release.
+The final proposal changes 2,614 definitions across 702 families. Original stock
+STR of at least 5 earns heroic STR floors of 5/5/10/10 across Normal, Polished,
+Exalted and Ascended, preserving stronger existing values. Native option D was
+selected over more aggressive floors: one-seed raid component controls improved
+Paladin/Warrior weapon-and-skill DPS by 38% and Rogue/Warrior by 47%, while the
+already strong Warrior/Monk improved 8%. These are selection measurements, not
+five-seed encounter acceptance. Final measurements remain pending.
+
+Wisdom-bearing stock gear gains Heal Amount; Intelligence-bearing gear gains Spell
+Damage. Missing role-appropriate mana and HP receive bounded progression floors.
+Positive HP, mana, HA and SD round upward to multiples of five. Full policy:
+`9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a`.
+Two quest families with unverified ingredient routes remain excluded. Custom
+definitions, stronger existing values and weapon damage/delay remain unchanged.
+
+`config/classic-stock-stats.json` also records the explicit approved stock targets
+for future generation. The historical stock model remains available for provenance;
+the guarded current overlay accepts complete old or approved vectors, rejects
+unrelated drift and avoids feeding the improved Normal stats back into tier math.
+Active forging and loot use cached database definitions. Later-era unlisted item
+families are untouched, while these earned Classic-origin stats persist.
 
 ## Evidence and boundaries
 

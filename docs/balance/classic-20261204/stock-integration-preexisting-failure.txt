@@ -1,0 +1,16 @@
+Ess
+======================================================================
+ERROR: test_generic_planner_cannot_overwrite_owned_policy (test_item_scaling_overrides.Regeneration.test_generic_planner_cannot_overwrite_owned_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\EQ_Local_Dev\_worktrees\classic-balance-20261204\tools\tests\test_item_scaling_overrides.py", line 17, in test_generic_planner_cannot_overwrite_owned_policy
+    tier_spell_scaling.sync_sql(check=True)
+  File "E:\EQ_Local_Dev\_worktrees\classic-balance-20261204\tools\tier_spell_scaling.py", line 181, in sync_sql
+    if target.read_text(encoding='utf-8')!=content: raise ValueError('Generated SQL drift: '+str(target))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Generated SQL drift: E:\EQ_Local_Dev\_worktrees\classic-balance-20261204\eq-solo-gm\scripts\verify_spelldmg_healamt.sql
+
+----------------------------------------------------------------------
+Ran 3 tests in 129.182s
+
+FAILED (errors=1, skipped=2)

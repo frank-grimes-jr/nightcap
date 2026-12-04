@@ -1,0 +1,2 @@
+SELECT JSON_OBJECT('id',id,'Name',Name,'classes',classes,'races',races,'deity',deity,'slots',slots,'augtype',augtype,'augrestrict',augrestrict,'loregroup',loregroup,'reqlevel',reqlevel,'reclevel',reclevel,'hp',hp,'mana',mana,'healamt',healamt,'spelldmg',spelldmg,'heroic_str',heroic_str,'heroic_wis',heroic_wis,'heroic_int',heroic_int,'worneffect',worneffect,'focuseffect',focuseffect)
+FROM items WHERE id IN (609602,609607,651903,651904,651907,679626,679870,680379,680382,680394,963200) ORDER BY id;

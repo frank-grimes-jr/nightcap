@@ -1,0 +1,28 @@
+{
+  "intent": "Improve full Classic progression, especially usable healing and physical melee, with rounded authored stats",
+  "authorization": "User authorizes test/main/production after validation; owner gameplay acceptance is recorded separately",
+  "baseline": "main d1a5b3660; OVH6652f9ed; LocalDev a2653757",
+  "preserve": [
+    "custom content definitions and acquisition",
+    "Greater Healing15 strength",
+    "AA ranks and ownership",
+    "No blanket Spell Damage/proc amplification",
+    "Unrelated future-era data"
+  ],
+  "rounding": "Authored amounts use sensible multiples of5/10/25; percentage-derived engine results need not be round.",
+  "measure": [
+    "ordinary/pre-raid/endgame gear",
+    "effective healing, interruptions, mana endurance",
+    "physical/weapon/proc/spell damage separately and together",
+    "legal AA pools and repeated native encounter trials",
+    "exact data/cache preservation"
+  ],
+  "plan": [
+    "Fresh capture and current-shipping diagnostic",
+    "Measured narrow healing/melee and stock gear progression changes",
+    "Independent review and rollback rehearsal",
+    "Dev/test LocalDev validation",
+    "Scoped main/production promotion",
+    "Documentation, wiki impact and knowledge maintenance"
+  ]
+}
