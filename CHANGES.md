@@ -1,3 +1,7 @@
+## December 4, 2026 · Classic balance candidate
+
+Light Healing's original direct-cast item-HA floor rises to 125%, with Minor Healing's 100% floor, Greater Healing and all proc/click/periodic exclusions preserved. Actual-method regression passes across HA 0–750. Broader rounded stock gear and physical progression are undergoing current-engine validation; this pass is not yet deployed. Custom definitions and AA ranks remain protected. [Scope and QA](docs/balance/classic-20261204/README.md)
+
 ## December 3, 2026 · Item Attunement AA live for testing
 
 Deployed after the completed AC/STR release on main 1e39f8598. All twelve production workers map zone cc1dfc09 and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game 2026120301 is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
