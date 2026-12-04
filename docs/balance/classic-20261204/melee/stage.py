@@ -30,4 +30,3 @@ def main():
     print('Staged 35 synthetic memberships and melee-input.json; zero player/account rows')
 
 if __name__=='__main__':main()
-
