@@ -3,6 +3,7 @@
 #include "common/item_xp_eligibility.h"
 #include "common/item_xp_metadata.h"
 #include "common/item_xp_inventory.h"
+#include "common/item_xp_aa.h"
 #include "common/paladin_weapon_grip.h"
 #include "common/advanced_loot_policy.h"
 #include <array>
@@ -16,8 +17,10 @@ using uint8=uint8_t;using uint32=uint32_t;using int16=int16_t;
 #define CHECK(x) do { if (!(x)) { std::fprintf(stderr,"line %d: %s\n",__LINE__,#x); std::exit(1); } } while(false)
 bool enabled=true;
 #define RuleB(category,rule) enabled
+#define RuleI(category,rule) points_per_level
+int points_per_level=20;
 constexpr int INVALID_INDEX=-1,invWhereWorn=1,invWhereSharedBank=8,ItemPacketTrade=1;
-namespace Chat {enum {Yellow,Green};}
+namespace Chat {enum {Yellow,Green,Red};}
 namespace Strings {
 std::vector<std::string> Split(const std::string& s,const std::string& delimiter) {
  std::vector<std::string> out;size_t start=0,end;
@@ -64,7 +67,7 @@ struct Reply {
  const char** begin(){pointers.clear();for(auto& field:row)pointers.push_back(field.c_str());return pointers.data();}
 };
 struct Database {
- std::map<uint32,EQ::ItemData> items;int failure=0,queries=0,updates=0;bool committed=false;
+ std::map<uint32,EQ::ItemData> items;int failure=0,queries=0,updates=0;bool committed=false,paid=false;
  EQ::ItemInstance *observed=nullptr;uint32 expected_id=0;std::string expected_data,sql;
  const EQ::ItemData* GetItem(uint32 id){auto it=items.find(id);return it==items.end()?nullptr:&it->second;}
  Reply QueryDatabase(const std::string& query,bool retry){
@@ -72,13 +75,14 @@ struct Database {
   if(query.find("UPDATE ")==0){
    CHECK(observed&&observed->GetID()==expected_id&&observed->GetCustomDataString()==expected_data);
    ++updates;sql=query;committed=true;
+   if(paid){CHECK(query.find("JOIN character_data")!=std::string::npos);r.affected=2;}
    if(failure==6){r.ok=false;return r;}
    if(failure==7){r.affected=0;committed=false;return r;}
    if(failure==8)throw std::runtime_error("lost acknowledgement");
-   if(failure==9){r.affected=2;return r;}
+   if(failure==9){r.affected=paid?1:2;return r;}
    return r;
   }
-  if(query.find("TABLES")!=std::string::npos){r.ok=failure!=1;if(failure==2)r.row={"0"};}
+  if(query.find("TABLES")!=std::string::npos){r.row={paid?"2":"1"};r.ok=failure!=1;if(failure==2)r.row={"0"};}
   if(query.find("TRIGGERS")!=std::string::npos)r.row={failure==3?"1":"0"};
   if(query.find("@@in_transaction")!=std::string::npos)r.row={failure==4?"1":"0",failure==5?"0":"1"};
   return r;
@@ -93,6 +97,15 @@ struct Inventory {
 struct Client {
  Inventory inventory;bool connected=true,loaded=true,dead=false,lore=false,pet_lore=false,bad_augment=false,packet_failure=false;
  uint8 level=10;int quarantines=0,packets=0,bonuses=0,messages=0;
+ struct PP {uint32 aapoints=3,aapoints_spent=10,expAA=123,exp=456;} pp;
+ struct EPP {uint32 expended_aa=2;} epp;
+ bool valid_aa=true,unconscious=false,casting=false;int saves=0,aa_packets=0;
+ PP& GetPP(){return pp;} EPP& GetEPP(){return epp;}
+ uint32 GetAAPoints(){return pp.aapoints;} bool HasValidEarnedAAState(){return valid_aa;}
+ void SendAlternateAdvancementStats(){CHECK(database.committed);++aa_packets;}
+ void SendAlternateAdvancementPoints(){CHECK(database.committed);++aa_packets;}
+ bool IsUnconscious(){return unconscious;} bool IsCasting(){return casting;}
+ uint32 GetEXPForLevel(int l){return static_cast<uint32>((l-1)*1000);}
  bool Connected(){return connected;}bool ClientDataLoaded(){return loaded;}bool IsDead(){return dead;}
  uint8 GetLevel(){return level;}uint32 CharacterID(){return 7;}Inventory& GetInv(){return inventory;}
  bool CheckLoreConflict(const EQ::ItemData*){return lore;}bool PetArmorLoreConflict(const EQ::ItemData*){return pet_lore;}
@@ -115,8 +128,8 @@ Client seed() {
  Client c;c.inventory.slots[21]=EQ::ItemInstance{};return c;
 }
 void prepare(Client& c) {
- database.observed=c.inventory.GetItem(21);database.expected_id=database.observed->GetID();
- database.expected_data=database.observed->GetCustomDataString();database.committed=false;
+ database.observed=c.inventory.GetItem(21);database.expected_id=database.observed?database.observed->GetID():0;
+ database.expected_data=database.observed?database.observed->GetCustomDataString():"";database.committed=false;
 }
 void near_upgrade(Client& c){auto* item=c.inventory.GetItem(21);item->SetCustomData(NightcapItemXP::Key,"1:1001:79999999");}
 int main() {
@@ -160,5 +173,39 @@ int main() {
  {auto c=seed();enabled=false;prepare(c);CHECK(AwardItemExperience(&c,1)==TransferResult::Declined);}
  {auto c=seed();c.level=0;prepare(c);CHECK(AwardItemExperience(&c,1)==TransferResult::Declined);}
  {auto c=seed();c.loaded=false;prepare(c);CHECK(AwardItemExperience(&c,1)==TransferResult::Declined);}
+ // Paid awards use the actual same item method, including all failure boundaries.
+ {auto c=seed();prepare(c);database.paid=true;
+  CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Delivered);
+  CHECK(c.pp.aapoints==2&&c.pp.aapoints_spent==11&&c.epp.expended_aa==3);
+  CHECK(c.saves==0&&c.aa_packets==2&&database.updates==1);
+  prepare(c);database.paid=true;CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Delivered);
+  CHECK(c.pp.aapoints==1&&c.pp.aapoints_spent==12&&c.epp.expended_aa==4);}
+ for(int failure=1;failure<=9;++failure){auto c=seed();prepare(c);database.paid=true;database.failure=failure;
+  CHECK(ApplyItemExperience(&c,136500,true)==(failure<6?TransferResult::Declined:TransferResult::Uncertain));
+  CHECK(c.pp.aapoints==3&&c.pp.aapoints_spent==10&&c.epp.expended_aa==2&&!c.aa_packets);
+  CHECK(!c.inventory.puts&&c.quarantines==(failure<6?0:1));}
+ for(int invalid=0;invalid<7;++invalid){auto c=seed();
+  if(invalid==0)c.pp.aapoints=0;
+  if(invalid==1)c.valid_aa=false;
+  if(invalid==2)c.pp.aapoints_spent=UINT32_MAX;
+  if(invalid==3)c.epp.expended_aa=UINT32_MAX;
+  if(invalid==4)c.inventory.slots.clear();
+  if(invalid==5)c.inventory.GetItem(21)->definition=database.items[601001];
+  if(invalid==6)c.dead=true;
+  prepare(c);CHECK(ApplyItemExperience(&c,136500,true)==TransferResult::Declined&&!database.updates);}
+ {auto c=seed();near_upgrade(c);prepare(c);database.paid=true;c.packet_failure=true;
+  CHECK(ApplyItemExperience(&c,1,true)==TransferResult::Uncertain);
+  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==2&&c.epp.expended_aa==3);}
+ {auto c=seed();prepare(c);database.paid=true;c.inventory.fail_put=true;
+  CHECK(ApplyItemExperience(&c,1,true)==TransferResult::Uncertain);
+  CHECK(database.committed&&c.quarantines==1&&c.pp.aapoints==2);}
+ {auto c=seed();prepare(c);database.paid=true;AttuneItem(&c);
+  CHECK(database.updates==1&&c.pp.aapoints==2);}
+ for(int blocked=0;blocked<6;++blocked){auto c=seed();
+  points_per_level=20;
+  if(blocked==0)c.casting=true;if(blocked==1)c.unconscious=true;
+  if(blocked==2)c.pp.aapoints=0;if(blocked==3)enabled=false;
+  if(blocked==4)c.valid_aa=false;if(blocked==5)points_per_level=0;
+  prepare(c);AttuneItem(&c);CHECK(!database.updates&&c.saves==0);}
  std::puts("actual award, failure, publication, metadata and lore cases passed");
 }

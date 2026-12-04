@@ -1,0 +1,24 @@
+{
+  "scope": "Full translation units only; no link, installation or runtime changes",
+  "base": "/tmp/nightcap-raid-augments-shipping-20261112-v3/source",
+  "files": {
+    "common/item_xp_aa.h": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393",
+    "common/item_xp_inventory.h": "66c779bb5b7be81ea6f43aab81ed1c62fae7420849294c8385f0151e057ec456",
+    "common/nightcap_aa_policy.h": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061",
+    "zone/aa.cpp": "a683cc33096a843395292397815f08ed68d8e17d9e7e01a2fb713e5979c3d6b4",
+    "zone/advanced_loot_inventory.cpp": "154f0c5685590f279714a52a432ac8a3d0d846c23a49f35db104c198725b8aaf",
+    "zone/advanced_loot_inventory.h": "263d54fbd24f823e107d442c83231b9ca87406532273a73f565099b94a425ede"
+  },
+  "units": [
+    {
+      "file": "zone/aa.cpp",
+      "returncode": 0,
+      "object_sha256": "55f8d01d6bef340f9e8fd2a9ae4eca8d7dc9f4565a01a8987056c912eb0fcb22"
+    },
+    {
+      "file": "zone/advanced_loot_inventory.cpp",
+      "returncode": 0,
+      "object_sha256": "3151955d31841974d22ca3bbe31c43c724d368da1353f71d8183eabfce76c333"
+    }
+  ]
+}

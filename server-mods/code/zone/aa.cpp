@@ -1,4 +1,6 @@
 #include "../common/nightcap_thj_behaviors.h"
+#include "../common/item_xp_aa.h"
+#include "zone/advanced_loot_inventory.h"
 #include "../common/imitate_death.h"
 /*	EQEMu: Everquest Server Emulator
 Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
@@ -1187,6 +1189,7 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 	aai->spell = rank->spell;
 	aai->spell_type = cooldown_slot;
 	aai->spell_refresh = NightcapImitateDeath::ClientPresentationReuse(ability->id, rank->recast_time);
+	if (ability->id == NightcapItemXPAA::Family) { aai->spell_refresh = 1; }
 	// Multiclass client display: the client both hides AAs whose class list excludes
 	// the character's class AND files them into tabs (Class/Archetype/General) from
 	// that same list. The server already authorized this AA (CanUse via the multiclass
@@ -1300,7 +1303,7 @@ int Client::GetAlternateAdvancementTimerSlot(int family_id) {
 
 // The public argument is a stable AA family ID. Only this boundary uses a wire slot.
 void Client::SendAlternateAdvancementTimer(int family_id, int begin, int end) {
-	if (family_id == NightcapImitateDeath::Family) {
+	if (family_id == NightcapImitateDeath::Family || family_id == NightcapItemXPAA::Family) {
 		begin = 0;
 		end = time(nullptr);
 	}
@@ -1564,6 +1567,11 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 
 	if (GetAlternateAdvancementTimerSlot(ability->id) < 0) {
 		Message(Chat::Red, "This ability has no available cooldown slot. Please report this to a GM.");
+		return;
+	}
+	if (ability->id == NightcapItemXPAA::Family && rank_id == NightcapItemXPAA::RankID) {
+		NightcapLoot::AttuneItem(this);
+		SendAlternateAdvancementTimer(ability->id, 0, time(nullptr));
 		return;
 	}
 	if (ability->id == NightcapImitateDeath::Family) {
@@ -2030,6 +2038,13 @@ void Zone::LoadAlternateAdvancement() {
 		aa_abilities.clear();
 		aa_ranks.clear();
 		LogInfo("Failed to load Alternate Advancement Data");
+		return;
+	}
+
+	if (!NightcapItemXPAA::Install(aa_abilities, aa_ranks)) {
+		aa_abilities.clear();
+		aa_ranks.clear();
+		LogError("Item Attunement AA allocation collision; refusing ambiguous AA catalog");
 		return;
 	}
 

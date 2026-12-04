@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Item Attunement AA: candidate and exact player QA](releases/item-attunement-20261203/README.md)
+
 - [November 6 augment audit: full list, icons and exact QA](audits/augments-20261106/README.md)
 
 - [Power Source item XP: verified candidate, balance target and exact QA](items/power-source-xp/QA.md)
