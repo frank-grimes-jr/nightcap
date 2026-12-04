@@ -1,3 +1,11 @@
+## December 4, 2026 · Heroic STR and shield AC live
+
+Heroic STR hard AC and eligible shield protection are deployed to production after the owner requested main/server promotion. The verified zone preserves existing shield soft-cap protection, custom content, other binaries, rules, quests, caches and client publication. Reconnect; no download. Encounter QA remains open. [Receipt](docs/combat/heroic-shield-ac/production/production-verified.json)
+
+## December 3, 2026 · Heroic STR and shield AC candidate
+
+Players gain cached heroic STR AC once after mitigation caps, with or without a shield. Shield protection matches eligible base/augment AC and individual recommended-level rounding. Legal shield benefits, custom content and class caps are preserved. Requires a rebuilt zone; no new rules, SQL or client files. Installed on LocalDev after native/regression validation. Player QA and main/production promotion pending. [Evidence](docs/combat/heroic-shield-ac/README.md)
+
 ## December 3, 2026 · Item Attunement AA candidate
 
 Added a free-to-unlock General AA that permanently spends one unspent AA point per activation on the item training in the Power Source slot. The rate matches the current level's normal experience requirement for one focused AA point. One guarded statement checkpoints wallet, XP, expenditure and item progress together; failed/invalid training costs nothing and uncertain writes require reconnect. New signed client text and a zone build are required. Deployment and player QA are pending. [Implementation, verification and exact QA](docs/releases/item-attunement-20261203/README.md).

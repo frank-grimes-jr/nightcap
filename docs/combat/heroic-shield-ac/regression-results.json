@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "result": "PASS",
+  "assertions": 7544,
+  "shipping_hard_ac_contract_mismatches": 1264,
+  "compiler": "clang++ -std=c++17 -O2 -Wall -Wextra -Werror",
+  "environment": "isolated nightcap-qa-build-20261127",
+  "runner": "tools/tests/test_heroic_shield_ac.py",
+  "fixture": "tools/tests/heroic_shield_ac_fixture.cpp",
+  "generated_source": "regression-fixture.cpp",
+  "extracted_actual_functions": ["Mob::ACSum", "Mob::TuneACSum", "Mob::CanApplyItemBonuses", "Mob::GetShieldACBonus", "Mob::CalcRecommendedLevelBonus", "Mob::SetHeroicStrBonuses", "Mob::GetDisplayAC"],
+  "source_sha256": {
+    "attack.cpp": "1c78f59728a7c591a016b1ed67bf0a407083cc19d6ca46feaac1b724e9e3f288",
+    "tune.cpp": "b75144282bed66980b5bbf19d1ed739ffa46685c5fb997fdfecb73040558bde1",
+    "bonuses.cpp": "90cdc1eb5c86c404b51861385978d1ad1b2ec33dd2d9f7b8436f13386a071ea3"
+  },
+  "coverage": [
+    "hSTR 0/9/10/19/20/100/250 converted by actual SetHeroicStrBonuses; cached AC units tested separately",
+    "levels 10/30/50/65, class IDs 1/3/11/14, softcap returns 0.25/0.5, both softcap sides, shield/no-shield, capped/display",
+    "unchanged zero-heroic legal shields and flag-off/bot/NPC baseline controls",
+    "CombatStability, defense, agility and class/race input isolation; tuning override/additional AC",
+    "required/class/common/null/ammo/tribute/food/drink eligibility inputs",
+    "invalid socket item and misplaced raid reward; stale shield flag ineligible-class baseline leak",
+    "per-component recommended-level rounding at level30/Rec60, raw AC1+AC1 =>2",
+    "ordinary worn/spell AC excluded from hard shield component",
+    "repeated simulated equip/remove and query stability; negative cached heroic floor",
+    "existing heroic multiplier and data bucket contribution retained"
+  ],
+  "limitations": [
+    "ItemInstance/inventory/CanEquipItem/rule/data-bucket dependencies are explicit deterministic stubs. This does not validate production reward ID membership, multiclass eligibility calculation, full AddItemBonuses, actual equip event processing, or encounters.",
+    "Source functions are extracted verbatim; no replacement AC implementation is used. Shipping ACSum and TuneACSum are extracted as differential controls.",
+    "Windows Strawberry g++ could not launch due WinError623 DLL relocation; isolated QA clang++ compiled and executed successfully.",
+    "No active game runtime, database, production, git branch, or deployment state was changed. Player QA remains separate."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "audited_at": "2026-10-12",
+  "scope": "Reviewed local files; not runtime or player QA evidence",
+  "topics": {
+    "heroic-shield-ac": [
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\server-mods\\code\\zone\\attack.cpp",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\server-mods\\code\\zone\\bonuses.cpp",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\server-mods\\code\\zone\\mob.h",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\server-mods\\code\\zone\\tune.cpp",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\tools\\tests\\test_heroic_shield_ac.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\tools\\tests\\heroic_shield_ac_fixture.cpp",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\build_native.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\local-activation-backup.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\local-activation-complete.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\local-manifest.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\local-prepared.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\local-workers.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\native-build-local.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\native-build.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\PLAN.md",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\QA.md",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\README.md",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\regression-results.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\wiki-impact.md",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\build.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\control.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\inspect_status.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\production-before.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\production-verified.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\record_knowledge.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\record_release.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\release.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\runtime-contract.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\staged.json",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\heroic-shield-ac\\docs\\combat\\heroic-shield-ac\\production\\test_release.py",
+        "role": "Reviewed heroic/shield AC implementation and validation; production and LocalDev verified; owner gameplay QA open",
+        "state": "unchanged"
+      }
+    ]
+  }
+}
