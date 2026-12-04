@@ -1,6 +1,6 @@
-## December 4, 2026 · Item Attunement all-points candidate
+## December 4, 2026 · Item Attunement spends all points
 
-At the owner’s request, one activation spends the complete unspent AA wallet without confirmation. A single guarded item/profile update zeroes points and permanently accounts for the whole amount. Invalid items cost nothing; valid final-tier overflow is discarded. The known per-point XP rate and visible free General rank remain. A paired signed text-only candidate changes one description line and preserves149otherassets. Source/tests and exact player QA: [all-points release](docs/releases/item-attunement-all-20261204/README.md). Deployment remains pending.
+Deployed main346d31975 after the owner requested one-click full-wallet training with no confirmation. A single guarded item/profile update sets unspent AA points to zero and permanently accounts for every point. Invalid training costs nothing; valid final-tier excess is lost. The per-point XP price and existing free General rank stay. All12 workers run zone17ee7fc2 with stable identities and zero native, quest or database errors. Existing ownership/wallet/XP, fresh stopped backup, saved-state/market, rules, runtime files, caches and other services passed preservation checks. Signed game2026120401 changes one description line, retains149assets/URLs and verifies all150HTTPS files. Fully exit EQ and press Play for the updated text. Bulk player QA and public wiki publication remain open. [Evidence and exact QA](docs/releases/item-attunement-all-20261204/README.md)
 
 ## December 4, 2026 · Item Attunement RoF2 visibility corrected
 

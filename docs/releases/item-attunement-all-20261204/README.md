@@ -49,9 +49,15 @@ A reconnect in an already-running client can retain the previous one-point text.
 
 ## Rollout and recovery
 
-Source and signed candidate are prepared; deployment is pending its terminal
-receipt. The existing user main/server authorization covers this requested update.
-LocalDev is unchanged. A server release does not publish the separate player wiki.
+Main `346d31975` is deployed on production. All twelve mapped workers run zone
+`17ee7fc2` with stable identities across fifteen seconds, zero native/quest/database
+errors and open admission. Existing AA ownership and wallet/XP hashes, the fresh
+stopped backup, saved-state/market, rules, runtime files, caches and other services
+are preserved. Signed game2026120401/channel0102cc8e verifies all150HTTPS files,
+including149retained assets/URLs. See [the terminal verified receipt](ops/production-verified.json)
+and [hosted verification](client/hosted-verification.json). Existing authorization
+covers this update; bulk player acceptance stays open. LocalDev is unchanged.
+The updated wiki source has not been published.
 
 Use `python -B docs/releases/item-attunement-all-20261204/ops/control.py ACTION`:
 capture, stage, preflight --start, poll status, one activate --start, poll status,
