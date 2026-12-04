@@ -1,5 +1,7 @@
 # Item Attunement AA candidate
 
+The owner subsequently reported a missing RoF2 list entry. The [December 4 visibility correction](../item-attunement-visible-20261204/README.md) supersedes the initial rank/type allocation; the original operational receipt did not establish visible-client acceptance.
+
 Implemented December 3, 2026 on `feature/aa-item-experience`, based on integrated
 `ad375c13e`. Not deployed, publicly published or accepted in game.
 

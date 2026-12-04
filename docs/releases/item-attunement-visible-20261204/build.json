@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "base_zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2",
+  "zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+  "source_before": {
+    "common/item_xp_aa.h": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393",
+    "common/nightcap_aa_policy.h": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061"
+  },
+  "source_after": {
+    "common/item_xp_aa.h": "6e578f84ca659f6ae7377eb92a1cc05c4b40c088292c2e033784128121e6923c",
+    "common/nightcap_aa_policy.h": "1860a0233f71b82d4935eceeb7b3850352b2047b38971974fd2d8ec3b712cc06"
+  },
+  "retained_link_inputs": 143,
+  "total_link_inputs": 144,
+  "vfs_sha256": "f41ddd9b805f54ccab659a94e399d56d01c25713876f1f8649e4f7cc31acf5c0",
+  "runtime_contract_header": "b7c3ba37592b16118a24a15fd70eb0039a6018a3a0457ea7cad603d8349e7b9d",
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  },
+  "scope": "AA list ID and General tab only; linked candidate, not installed",
+  "full_receipt_sha256": "cd885183ba5750facc1f167ba806855651ea00ae801d1e1b2acd096dd5a4aa13"
+}
