@@ -8,9 +8,13 @@ class FastHealing(unittest.TestCase):
     def test_floor_and_preservation(self):
         source=(ROOT/'server-mods/code/zone/effects.cpp').read_text()
         headers='\n'.join('#include "'+(ROOT/p).as_posix()+'"' for p in (
-            'server-mods/code/common/cairnwright.h',
             'server-mods/code/common/nightcap_spell_scaling.h',
             'server-mods/code/zone/nightcap_heroic_cast.h'))
+        # The older dev/test baseline predates Cairnwright. Compile its actual
+        # methods without importing that unrelated main-only gameplay feature.
+        cairnwright=ROOT/'server-mods/code/common/cairnwright.h'
+        if cairnwright.exists():
+            headers='#include "'+cairnwright.as_posix()+'"\n'+headers
         fixture=(Path(__file__).with_name('thj_spell_fixture.h').read_text()
                  .replace('spells[6000]', 'spells[65536]')
                  .replace('id<6000', 'id<65536')
