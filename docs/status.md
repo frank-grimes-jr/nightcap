@@ -11,9 +11,9 @@ Main source 19e256a88 is deployed on OVH with 12 stable workers, zero restarts a
 Post-cap heroic STR AC and consistent shield/augment protection are on dev/test and installed on LocalDev, with 12 verified workers and unchanged caches/quests. Production and main are unchanged; owner in-game sign-off is open. [Evidence and exact checks](combat/heroic-shield-ac/README.md)
 
 
-## November 30, 2026 · Raid instance difficulty candidate
+## December 2, 2026 · Raid instance difficulty live on OVH
 
-Raid enemies use native health and outgoing damage. In-game QA and deployment are pending. [Verification and player checks](dungeons/raid-native-difficulty.md)
+All 12 workers ran the native-health and native-damage Raid build. The December 4 AC release carried it forward. In-game QA remains open. [Verification and player checks](dungeons/raid-native-difficulty.md)
 
 ## November 29, 2026 · Player bag sorting candidate
 

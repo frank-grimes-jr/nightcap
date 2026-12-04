@@ -1,6 +1,6 @@
-# Raid instance difficulty candidate
+# Raid instance difficulty
 
-The zone no longer boosts Raid NPC maximum HP at stat calculation, tops off an NPC on Raid spawn, or multiplies outgoing damage in CommonDamage. Melee and spells follow native combat calculations. The existing saved-state loader calls SetHP, which caps an old saved HP value at the current maximum and preserves positive values below it. This change needs a rebuilt zone binary. No database migration or instance reset is required.
+The zone no longer boosts Raid NPC maximum HP at stat calculation, tops off an NPC on Raid spawn, or multiplies outgoing damage in CommonDamage. Melee and spells follow native combat calculations. The existing saved-state loader calls SetHP, which caps an old saved HP value at the current maximum and preserves positive values below it. OVH received the rebuilt zone on December 2. No database migration or instance reset is required.
 
 ## In-game checks
 
@@ -10,7 +10,7 @@ The zone no longer boosts Raid NPC maximum HP at stat calculation, tops off an N
 
 ## Wiki review
 
-The dungeon mode comparison and Change Log cover this candidate. Home, Features, commands, generated item and zone catalogs, and reward values require no change. Publication and player acceptance are pending.
+The dungeon mode comparison and Change Log cover this release. Home, Features, commands, generated item and zone catalogs, and reward values require no change. Publication and player acceptance are pending.
 
 ## Verification on November 30
 
@@ -24,4 +24,8 @@ The release applies the Raid change to GitHub main 8d026af614b1498e8074f2616bb1a
 
 All 23 dungeon checks and the separate saved-state fixture passed. The SQL collation check ran against the captured instance_list DDL with network-disabled MariaDB 10.11 bootstrap. The other 22 dungeon checks ran through unittest discovery. The main wiki build generated 624 pages and the search suite passed.
 
-The zone binary still needs to be built against the retained bag-sort predecessor and activated on OVH. Docker API access and SSH transport were denied. Direct Git could not resolve GitHub, and the GitHub integration returned HTTP 403 for the explicitly approved repository. Production activation, running worker verification and in-game acceptance are pending.
+## OVH deployment and subsequent release
+
+On December 2 at 9:12 p.m. Eastern, all 12 production workers matched the Raid binary built from main commit `ad375c13`. Admission was open with zero restarts and zero recorded native, quest or database errors. [Raid deployment summary](raid-native-release/verified-summary.json)
+
+The December 4 Heroic STR and shield AC build reproduced that same Raid binary as its predecessor. The subsequent production verification at 7:20 a.m. Eastern recorded 12 healthy workers on the new binary. Manual encounter and balance acceptance remain open. [AC build](../combat/heroic-shield-ac/production/build.json) and [production verification](../combat/heroic-shield-ac/production/production-verified.json)
