@@ -1,3 +1,7 @@
+## December 4, 2026 · Item Attunement RoF2 visibility correction candidate
+
+The owner found the deployed AA missing on Palwar. RoF2 never enumerates the original rank50001, and type3 selects Class. The correction uses visible rank49998 and type1 General, preserving family, signed strings, free unlock and conversion behavior. Native red/green, exact current-binary reproduction, all22 cooldown checks and28 rollout checks on both hosts pass. Deployment and visible player QA are pending. [Evidence and exact QA](releases/item-attunement-visible-20261204/README.md)
+
 ## December 4, 2026 · Classic balance live for testing
 
 Main PR548 is deployed on LocalDev and production with twelve stable workers each, open admission and zero native, quest or database errors. Rounded stats cover 702 stock families; Light Healing scales better and held-class Kick/Frenzy are corrected. Greater Healing, custom definitions, ownership, client pairing and untouched cache records are preserved. Player acceptance and remaining build gaps are explicit. [Status and receipts](balance/classic-20261204/release-status.json) · [Player checks](balance/classic-20261204/QA.md) · [Measured limitations](balance/classic-20261204/melee/RESULTS.md)

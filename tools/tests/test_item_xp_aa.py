@@ -47,7 +47,7 @@ int main() {
  assert(Install(abilities,ranks));
  assert(abilities.size()==1 && ranks.size()==1);
  const auto &a=*abilities.at(Family); const auto &r=*ranks.at(RankID);
- assert(a.first_rank_id==RankID && a.type==3 && a.classes==0x3fffe);
+ assert(a.first_rank_id==RankID && a.type==1 && a.classes==0x3fffe);
  assert((a.deities & 65536)!=0); // Veeshan is the seventeenth deity bit
  assert(!a.charges && !a.grant_only && !r.cost && r.spell==8);
  assert(r.title_sid==StringID && r.desc_sid==StringID && r.recast_time==0);

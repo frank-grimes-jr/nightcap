@@ -1,3 +1,7 @@
+## December 4, 2026 · Item Attunement RoF2 visibility correction candidate
+
+The owner found the deployed AA missing on Palwar. RoF2 never enumerates the original rank50001, and type3 selects Class. The correction uses visible rank49998 and type1 General, preserving family, signed strings, free unlock and conversion behavior. Native red/green, exact current-binary reproduction, all22 cooldown checks and28 rollout checks on both hosts pass. Deployment and visible player QA are pending. [Evidence and exact QA](docs/releases/item-attunement-visible-20261204/README.md)
+
 ## December 4, 2026 · Classic balance live for testing
 
 Light Healing's original direct-cast item-HA floor rises to 125%, with Minor Healing's 100% floor, Greater Healing and all proc/click/periodic exclusions preserved. Actual-method regression passes across HA 0–750. Rounded stock gear and physical progression are deployed on test and production through main PR548 after native, encounter, migration and cache validation. Custom definitions and AA ranks remain protected. [Scope and QA](docs/balance/classic-20261204/README.md)

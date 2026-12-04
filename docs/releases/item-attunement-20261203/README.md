@@ -1,5 +1,7 @@
 # Item Attunement AA · live for testing
 
+The owner subsequently reported a missing RoF2 list entry. The [December 4 visibility correction](../item-attunement-visible-20261204/README.md) supersedes the initial rank/type allocation; the original operational receipt did not establish visible-client acceptance.
+
 Deployed after the completed AC/STR release on main `1e39f8598`. All twelve production workers map zone `cc1dfc09` and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game `2026120301` is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
 
 Implementation began from `ad375c13e`; the release exactly reproduced both AC/STR
