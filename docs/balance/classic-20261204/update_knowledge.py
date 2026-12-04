@@ -8,7 +8,12 @@ FILES=['server-mods/code/zone/effects.cpp','server-mods/code/zone/special_attack
        'tools/tests/test_monk_combat_reuse.py','tools/tests/test_classic_stock_stats.py',
        'docs/balance/classic-20261204/README.md','docs/balance/classic-20261204/QA.md',
        'docs/balance/classic-20261204/native/final-summary.json',
-       'docs/balance/classic-20261204/item-policy-summary.json']
+       'docs/balance/classic-20261204/item-policy-summary.json',
+       'docs/balance/classic-20261204/local/boot_config.py',
+       'docs/balance/classic-20261204/local/runtime.py',
+       'docs/balance/classic-20261204/local/test_boot_config.py',
+       'docs/balance/classic-20261204/release/release.py',
+       'docs/balance/classic-20261204/release/isolated.py']
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def main():
     p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true');a=p.parse_args()
@@ -53,7 +58,9 @@ and the current signed client. Local preimages preserve existing click differenc
 on610215/610338; they do not prove production click parity. Never replay activation
 or restore old player snapshots. Local memory-only world Lock does not survive boot:
 use the reviewed stopped-only temporary locked config and restore exact original
-bytes before explicit Unlock. Recovery stays closed and uses separate evidence.
+bytes and uid/gid/mode before explicit Unlock. The backup is root-private; restore
+through an explicit root helper. Test readability as the actual runtime UID/GID,
+not just root. Recovery stays closed and uses separate evidence.
 
 STATUS_BOUNDARY
 
@@ -72,7 +79,10 @@ STATUS_BOUNDARY
     changes[target]=heading+'''\n\nWorld RPC Lock is memory-only. The reviewed Classic balance LocalDev operator
 hash-guards the original private config while the runtime is stopped, writes a
 temporary server.world.locked="true", verifies a locked zero-player boot, restores
-the exact original bytes, then explicitly Unlocks. Never assume a pre-stop RPC
+the exact original bytes and uid/gid/mode, then explicitly Unlocks. Root-created
+mode0600 files cannot be read by runtime UID1000. Use boot_config.py, its private
+backup and explicit root restore, and real nonroot readability tests. Inspect both
+Docker log streams. Never assume a pre-stop RPC
 Lock protects the new world process. An uncertain transition stays closed and
 uses separate recovery evidence; never replay activation or restore player data.
 Source/tests: docs/balance/classic-20261204/local/ in the Classic balance worktree.

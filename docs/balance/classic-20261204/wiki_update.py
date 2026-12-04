@@ -25,6 +25,11 @@ def main():
             old='Minor Healing and Light Healing gain at least one healing point per effective Heal Amount on an original cast.'
             new='Minor Healing gains at least 100% and Light Healing at least 125% of effective Heal Amount on an original direct cast.'
             assert old in d['body'] or new in d['body'];d['body']=d['body'].replace(old,new)
+            d['body']=d['body'].replace('<p>Healing strength is unchanged. Damage-focus items',
+                '<p>The equipment-focus pass preserved base healing strength. Damage-focus items')
+        if slug=='equipment' and a.deployed:
+            d['body']=d['body'].replace('Existing effects and stats stay unchanged.',
+                'Effects retain their existing strength; see <a href="#classic-balance">rounded stock stats</a> for current progression.')
         path.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
 if __name__=='__main__':main()

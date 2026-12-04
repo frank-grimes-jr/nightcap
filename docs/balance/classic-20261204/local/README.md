@@ -37,6 +37,19 @@ reverses only approved item fields, restores the compatible original image and
 stays locked. A partially written config transition with no acknowledged receipt
 fails closed for explicit inspection. Never restore old player data.
 
-17 mocked lifecycle, Windows lock and config-byte preservation tests pass. The
-approved local preimages passed a fresh read-only capture; no runtime rehearsal
-or actual activation has yet occurred. Owner in-game acceptance remains open.
+Current source passes 31 tests, including three Linux permission cases run
+separately as UID/GID1000. `boot_config.py` preserves original bytes, owner/group
+and mode; its private backup is restored through an explicit root helper. Both
+Docker log streams are checked. These corrections followed a real v3 test boot
+failure: the older helper made the config root-owned0600, preventing the game
+user from reading it before any native process started. The failed v3 package
+is retained unchanged; no players were admitted.
+
+The v3 rehearsal passed all324798 cache records before activation. Guarded SQL
+was applied after a stopped backup. The forward completion is separately recorded
+by `resume_config_repair.py` and `resume_config_repair_v2.py`; it never replays SQL
+or restores players. The first completion stopped before metadata repair because
+314 noncorpse cache rows approached the native seven-day expiry boundary. The
+second requires the exact audited row hashes and unambiguous cutoff, allowing only
+the unchanged native expiry behavior on boot. Actual runtime status remains in
+the parent `release-status.json`; owner in-game acceptance remains open.
