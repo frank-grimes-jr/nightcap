@@ -3,8 +3,8 @@
   "reviewed": "2026-10-24",
   "source_ref": "HEAD",
   "note": "Also inspect current deployment/owner evidence and changes outside Git. No automatic approval or publication.",
-  "changed_source_count": 2547,
-  "full_result_sha256": "1f02b9e5cba1cb2372ea9106a0615f32ed60ca105329ea104a4c9cabaa9d14e5",
-  "full_result": "artifacts/item-attunement-20261203/wiki-refresh-full.json",
-  "scope": "This candidate reviewed separately in wiki-review.md; historical source backlog remains open"
+  "changed_source_count": 2607,
+  "full_result_sha256": "a8f69c47832b2eae1b0ae2628351749145d92c3e6426de6eefa5cdf30b7c7556",
+  "full_result": "artifacts/item-attunement-20261203/wiki-refresh-final.json",
+  "scope": "Current source and working-tree evidence reviewed for this release; inherited historical backlog remains open"
 }

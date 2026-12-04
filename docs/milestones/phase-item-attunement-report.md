@@ -15,8 +15,6 @@ updated with its missing Imitate Death packet boundary; no XP formula changed.
 
 Cut: no unrelated AA pool/rank/effect changes, new gameplay SQL or DLL changes.
 
-Open: linked release build against the deployment's latest retained overlays,
-signed client text delivery, dev/test promotion, owner in-game/balance QA and
-public wiki publication. The older global wiki source-review backlog remains
+Deployed: dev/test/main promotion, linked builds against both AC/STR predecessors, production activation and signed client text passed. Open: owner in-game/balance QA and public wiki publication. The older global wiki source-review backlog remains
 open. Administrative wallet-only edits must be offline under the existing
 authoritative-session model. See the [release candidate](../releases/item-attunement-20261203/README.md).

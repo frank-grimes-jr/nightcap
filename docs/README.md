@@ -1,6 +1,6 @@
 # Nightcap documentation
 
-- [Item Attunement AA: source candidate, verification and exact player QA](releases/item-attunement-20261203/README.md)
+- [Item Attunement AA: verified production release and exact player QA](releases/item-attunement-20261203/README.md)
 
 - [Earned titles: automatic unlocks, matching suffixes, verified runtime/wiki and open native player QA](titles/automatic-suffix-20261114/README.md)
 

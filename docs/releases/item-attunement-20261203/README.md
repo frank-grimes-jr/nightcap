@@ -1,7 +1,10 @@
-# Item Attunement AA candidate
+# Item Attunement AA · live for testing
 
-Implemented December 3, 2026 on `feature/aa-item-experience`, based on integrated
-`ad375c13e`. Not deployed, publicly published or accepted in game.
+Deployed after the completed AC/STR release on main `1e39f8598`. All twelve production workers map zone `cc1dfc09` and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game `2026120301` is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
+
+Implementation began from `ad375c13e`; the release exactly reproduced both AC/STR
+predecessors before adding Item Attunement. LocalDev remains on the AC-only
+image; its separately linked AA candidate is staged and has not been installed.
 
 Item Attunement is a free single-rank General AA. Make its hotkey after unlocking
 it. Each use permanently converts one unspent AA point into normal XP for the item
@@ -116,3 +119,7 @@ rollback. A public signed-text counter requires a higher corrective release.
 
 Native RoF2/Hailstone behavior, combined-build pacing/balance and manual acceptance
 remain OPEN. The wiki impact and publication boundary are in [wiki-review.md](wiki-review.md).
+
+## Verified deployment evidence
+
+[Production receipt](ops/production-verified.json), [public client verification](client/hosted-verification.json), [branch promotion](ops/promotion.json), [paired rollout and recovery](ops/README.md) and [linked builds](linked-builds.json) record the completed source/server/client delivery. Native player QA below remains open.

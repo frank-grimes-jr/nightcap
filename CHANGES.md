@@ -1,3 +1,7 @@
+## December 3, 2026 · Item Attunement AA live for testing
+
+Deployed after the completed AC/STR release on main 1e39f8598. All twelve production workers map zone cc1dfc09 and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game 2026120301 is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
+
 ## December 4, 2026 · Heroic STR and shield AC live
 
 Heroic STR hard AC and eligible shield protection are deployed to production after the owner requested main/server promotion. The verified zone preserves existing shield soft-cap protection, custom content, other binaries, rules, quests, caches and client publication. Reconnect; no download. Encounter QA remains open. [Receipt](docs/combat/heroic-shield-ac/production/production-verified.json)
@@ -6,9 +10,6 @@ Heroic STR hard AC and eligible shield protection are deployed to production aft
 
 Players gain cached heroic STR AC once after mitigation caps, with or without a shield. Shield protection matches eligible base/augment AC and individual recommended-level rounding. Legal shield benefits, custom content and class caps are preserved. Requires a rebuilt zone; no new rules, SQL or client files. Installed on LocalDev after native/regression validation. Player QA and main/production promotion pending. [Evidence](docs/combat/heroic-shield-ac/README.md)
 
-## December 3, 2026 · Item Attunement AA candidate
-
-Added a free-to-unlock General AA that permanently spends one unspent AA point per activation on the item training in the Power Source slot. The rate matches the current level's normal experience requirement for one focused AA point. One guarded statement checkpoints wallet, XP, expenditure and item progress together; failed/invalid training costs nothing and uncertain writes require reconnect. New signed client text and a zone build are required. Deployment and player QA are pending. [Implementation, verification and exact QA](docs/releases/item-attunement-20261203/README.md).
 
 ## November 30, 2026 · Raid instance difficulty
 

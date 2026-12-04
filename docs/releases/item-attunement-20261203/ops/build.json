@@ -1,0 +1,16 @@
+{
+  "binaries": {
+    "zone": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c"
+  },
+  "baseline": {
+    "zone": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9"
+  },
+  "full_build_receipt_sha256": "b6a8c7b85eb2cf9adda52e02d44fbe6811c32f7e536d1bc0a2a5769e6a08c03d",
+  "approved_patch": "e1fdd69714fc80a8a5ef39b72965669a23332c4a4cfe86f0d2f1b4616e3af5f7",
+  "retained_link_inputs": 142,
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  }
+}

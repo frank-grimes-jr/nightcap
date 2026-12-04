@@ -1,0 +1,15 @@
+{
+  "feature": "32521ee89",
+  "main": "1e39f8598",
+  "dev": "34758ca35",
+  "test": "260b60375dfa6abc26970f53f425ab3b9fc3bd0e",
+  "authorization": "Push to main and server after the AC and STR finishes.",
+  "dependency": "AC/STR main d1a5b3660 deployed and verified before promotion",
+  "dev_test_validation": "Policy regeneration, native conversion/catalog/client strings, actual item-award failure tests and earned hotkey dispatch passed; older dev/test baseline preserved without importing unrelated later main features",
+  "manual_qa": "Explicit checklist in README.md remains open; owner authorized live testing promotion",
+  "dev_test_full_cooldown_regression": {
+    "passed": 18,
+    "ordered_family_pairs_per_check": 46872,
+    "same_family_cases": 2416
+  }
+}

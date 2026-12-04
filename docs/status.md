@@ -1,3 +1,7 @@
+## December 3, 2026 · Item Attunement AA live for testing
+
+Deployed after the completed AC/STR release on main 1e39f8598. All twelve production workers map zone cc1dfc09 and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game 2026120301 is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
+
 ## December 4, 2026 · Heroic STR and shield AC live
 
 Main source 19e256a88 is deployed on OVH with 12 stable workers, zero restarts and open admission. LocalDev retains its separately built AC-only variant. No item, spell, AA or client data changes. [Verified production deployment](combat/heroic-shield-ac/production/production-verified.json) · [Player QA](combat/heroic-shield-ac/QA.md)
@@ -6,9 +10,6 @@ Main source 19e256a88 is deployed on OVH with 12 stable workers, zero restarts a
 
 Post-cap heroic STR AC and consistent shield/augment protection are on dev/test and installed on LocalDev, with 12 verified workers and unchanged caches/quests. Production and main are unchanged; owner in-game sign-off is open. [Evidence and exact checks](combat/heroic-shield-ac/README.md)
 
-## December 3, 2026 · Item Attunement AA candidate
-
-Implemented a General AA that converts one unspent point per use into Power Source item XP at the character's current focused-AA rate. Automated native, atomic SQL and full translation-unit checks cover the candidate; it is not installed or signed/published. Manual native client and combined-build balance QA remain open. [Release scope, pairing and player steps](releases/item-attunement-20261203/README.md).
 
 ## November 30, 2026 · Raid instance difficulty candidate
 

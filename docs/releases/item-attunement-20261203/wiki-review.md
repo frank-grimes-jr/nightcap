@@ -1,13 +1,12 @@
 # Wiki impact · December 3, 2026
 
-Candidate only. Gameplay deployment, signed client delivery and public wiki
-publication are separate and pending. No old approval is reused.
+Gameplay and signed client delivery are verified after AC/STR. Public wiki publication remains pending and owner QA stays open. No old approval is reused.
 
 The review covers all authored guides, Home/Features/commands, generated item and
 zone pages, catalog values, release labels and Recent changes. Four articles need
 changes: Item upgrades owns full conversion instructions; Multiclass owns AA
 discovery; Features links the new departure from Classic; Recent changes records
-the dated candidate. Every new section explicitly says **Not released**.
+the dated candidate. The four source sections now say **Live testing** with owner acceptance open. They remain unpublished.
 
 Home's existing goal paths remain correct and do not advertise a candidate. The
 existing `#itemxp` command is unchanged. No item/zone definition, acquisition path,
