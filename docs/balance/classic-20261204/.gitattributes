@@ -1,0 +1,4 @@
+# JSON evidence and manifests are hashed as bytes across Windows/Linux hosts.
+*.json -text
+*.jsonl -text
+*.gz -text
