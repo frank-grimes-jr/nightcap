@@ -1,6 +1,7 @@
 # Classic balance player checks
 
-Status: not yet installed for this pass. Run after the verified test installation.
+Status: installed and verified on LocalDev; player acceptance is open. Production
+deployment status is recorded separately in `release-status.json`.
 Use a test character or earned legal equipment; record level, classes, actual AA
 spend, gear quality, augments, HA/SD/hSTR, focuses and combat log.
 

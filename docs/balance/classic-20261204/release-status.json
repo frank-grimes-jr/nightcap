@@ -4,11 +4,11 @@
   "dev": "bcb580ff5",
   "test": "33fe068ce",
   "main": "pending validation",
-  "local_runtime": "v3 clean preflight in progress; v2 cache comparison passed all324798 records, but empty webhook schema/log guard required before installation",
-  "production_runtime": "v2 archive-backed isolated preflight in progress; v1 safely refused root headroom",
+  "local_runtime": "PASS: installed,12stable workers,open admission,zero errors; local/local-verified.json",
+  "production_runtime": "Preflight PASS; not activated, one player online at immediate readiness check",
   "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
-  "native": "1910 isolated processes verified; full AI encounter assessment in progress",
+  "native": "Final regression, component and encounter assessments complete; remaining build gaps in melee/RESULTS.md",
   "player_acceptance": "open; QA.md is the explicit test checklist",
   "wiki": "source prepared; public publication not performed",
-  "knowledge_boundary": "Classic balance source is on dev/test; main and active server deployment remain pending. Native regression evidence is automated validation, not player acceptance. Wiki source is prepared and unpublished."
+  "knowledge_boundary": "Classic balance is validated on dev/test and installed on LocalDev with12verified workers. Production rehearsal passed; main promotion/production activation pending. Player acceptance is open. Wiki source is prepared and unpublished."
 }

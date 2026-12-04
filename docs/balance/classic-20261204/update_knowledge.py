@@ -96,6 +96,9 @@ unrelated releases to pass a fixed threshold.\n\n'''+old.lstrip()
     for topic in ('balance','items','classic-equipment'):
         replacements={e['path']:e for e in entries}
         data['topics'][topic]=[replacements.get(e['path'],e) for e in data['topics'][topic]]
+    ops=[e for e in entries if '/local/' in e['path'] or '/release/' in e['path']]
+    paths={e['path'] for e in ops}
+    data['topics']['operations']=[e for e in data['topics']['operations'] if e['path'] not in paths]+ops
     data['observed_revisions']['classic_balance_20261204']=revision+'; '+boundary
     changes[target]=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
     plan=[dict(path=str(k),before=sha(k.read_bytes()),after=sha(v.encode())) for k,v in changes.items()]

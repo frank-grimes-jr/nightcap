@@ -1,0 +1,11 @@
+{
+  "players": 1,
+  "root_free": 1635573760,
+  "required_root": 1610612736,
+  "expiry_boundary": 0,
+  "expired_rows": "0",
+  "expired_corpses": "NULL\n",
+  "image": "sha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf",
+  "gateway_running": true,
+  "activation_requested": false
+}
