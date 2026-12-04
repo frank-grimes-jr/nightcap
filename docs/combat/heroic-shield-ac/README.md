@@ -1,3 +1,7 @@
+# Heroic STR and shield AC — production December 4, 2026
+
+Owner-authorized main/server promotion completed. Production is running zone `6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9` with 12 stable verified workers, zero restarts and open admission. Stopped backup, saved state, rules, caches, runtime files, client publication and unrelated services were preserved. See [production receipt](production/production-verified.json). Reconnect; no client download is required. Actual encounter acceptance remains open; deployment approval is not a claim of completed player QA.
+
 # Heroic STR and shield AC candidate — December 3, 2026
 
 This implements the historical THJ workbook reference of one hard AC per ten heroic STR at the default multiplier. It is not a claim that THJ's complete mitigation formula is known. The existing heroic multiplier and StrShieldAC data-bucket bonus are retained. For players with NightcapTHJBehaviors enabled, the cached contribution now applies once after caps, including without a shield and in the display/tuning paths. Previously it only extended the soft cap while shielded.
@@ -14,7 +18,7 @@ Validation passed: 7,544 actual-source fixture assertions and 1,264 reproduced s
 
 LocalDev uses the earlier bag-sort baseline `123252ca3d4bfe445f96adfe6646d60b4c6b64a8f4f7131b088999e7cefebc3a`. `--local-baseline` builds the same patch against that exact source, preserving its unrelated Raid behavior. Do not install the production-baseline binary on LocalDev as an incidental Raid update.
 
-In-game acceptance, main promotion and production activation remain pending. See [QA](QA.md). Current dev/test diverge from main; the candidate is built from current shipping source, not an old dev runtime. LocalDev activation completed with zero players, a stopped database backup, 12 zone workers and admission reopened. Only the LocalDev zone image changed; no database content migration was applied. Production is untouched.
+This section records the original candidate boundary; main and production were subsequently authorized and verified on December 4. In-game acceptance remains open. See [QA](QA.md). Current dev/test diverge from main; the candidate is built from current shipping source, not an old dev runtime. LocalDev activation completed with zero players, a stopped database backup, 12 zone workers and admission reopened. Only the LocalDev zone image changed; no database content migration was applied. Production is untouched.
 
 ## Review and limits
 
@@ -24,7 +28,7 @@ The Claude audit was rejected by automatic approval review because repository co
 
 ## Branch integration
 
-Feature source `887e0a811` was integrated as `52f3e65fd` on dev and merged as `54e0918bb` on test. Only documentation conflicts required adaptation; existing target content was retained. Extracted AC functions match the reviewed native candidate exactly. Main is unchanged. Main-based wiki tests passed 20/20; dev has a preexisting missing `stock-sympathetic` anchor (19/20). Global wiki refresh remains review-required; no publication was performed. Patch-file context whitespace is retained exactly for native reproducibility and excluded from source whitespace checks.
+Feature source `887e0a811` was integrated as `52f3e65fd` on dev and merged as `54e0918bb` on test. Only documentation conflicts required adaptation; existing target content was retained. Extracted AC functions match the reviewed native candidate exactly. Main promotion was subsequently authorized and completed on December 4. Main-based wiki tests passed 20/20; dev has a preexisting missing `stock-sympathetic` anchor (19/20). Global wiki refresh remains review-required; no publication was performed. Patch-file context whitespace is retained exactly for native reproducibility and excluded from source whitespace checks.
 
 ## LocalDev installation verified
 
