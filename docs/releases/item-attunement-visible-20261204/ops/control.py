@@ -15,8 +15,8 @@ HERE=Path(__file__).resolve().parent
 ROOT=Path(__file__).resolve().parents[4]
 PRIVATE=ROOT/'artifacts/item-attunement-visible-20261204'
 CLIENT=ROOT/'artifacts/item-attunement-20261203/client/signed'
-NAME='item-attunement-visible-20261204-v1'
-REMOTE='/opt/nightcap/releases/'+NAME
+NAME='item-attunement-visible-20261204-v2'
+REMOTE='/mnt/archive/nightcap-releases/'+NAME
 BASE_ZONE='a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2'
 SSH=['C:/Windows/System32/OpenSSH/ssh.exe','-i','C:/Users/verre/.ssh/nightcap_ovh',
      '-o','BatchMode=yes','-o','ConnectTimeout=15','-o','StrictHostKeyChecking=yes','ubuntu@135.148.47.202']
@@ -105,7 +105,12 @@ def stage():
     installer='''import hashlib,io,os,sys,tarfile
 from pathlib import Path
 os.umask(0o077);raw=sys.stdin.buffer.read();assert hashlib.sha256(raw).hexdigest()==pin
-folder=Path(destination);assert not folder.exists();folder.mkdir(mode=0o700)
+folder=Path(destination);archive=Path('/mnt/archive')
+assert archive.is_mount() and archive.stat().st_dev!=Path('/opt/nightcap').stat().st_dev
+assert folder.parent==Path('/mnt/archive/nightcap-releases') and folder.resolve()==folder
+folder.parent.mkdir(mode=0o700,exist_ok=True)
+assert folder.parent.stat().st_dev==archive.stat().st_dev
+assert not folder.exists();folder.mkdir(mode=0o700)
 with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as archive:
  members=archive.getmembers();assert len(members)==len(files) and {m.name for m in members}==set(files)
  for member in members:

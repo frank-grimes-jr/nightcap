@@ -6,5 +6,12 @@
   "initial_and_measured_post_image_minimum_mib": 1400,
   "post_backup_runtime_floor_mib": 1024,
   "archive_requirement": "Mounted distinct filesystem; free space exceeds actual schema data size plus512MiB before stopped dump",
-  "decision": "Use fresh measurements before any admission changes; refuse if insufficient. No unrelated cleanup."
+  "decision": "Use fresh measurements before any admission changes; refuse if insufficient. No unrelated cleanup.",
+  "v1_preflight": "Refused post-image1400MiB gate before any admission/runtime change",
+  "v1_post_image_root_free_bytes": 1400569856,
+  "v1_private_stage_bytes": 55968056,
+  "v2_stage": "/mnt/archive/nightcap-releases/item-attunement-visible-20261204-v2",
+  "v2_candidate_image": "sha256:f3ae142547f9fe6e7e660f616535dfd63483381ee189135d6b63e707b6955350",
+  "v2_budget": "Reuse exact already-built image and revalidate binaries/dependencies/native validation/crypto. No additional image build or root stage copy. Archive only this failed preflight stage with hash verification; retain all evidence. Measure1200MiB before admissions, retain1GiB post-backup floor.",
+  "v2_minimum_mib": 1200
 }

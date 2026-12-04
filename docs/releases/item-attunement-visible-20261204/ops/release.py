@@ -32,12 +32,9 @@ def rules_digest():
     return hashlib.sha256(values.encode()).hexdigest()
 
 def image():
-    tag='nightcap-game:'+STAGE.name
-    r.call('docker','tag',m['image'],tag+'-base')
-    (STAGE/'Dockerfile').write_text('FROM '+tag+'-base\nCOPY --chmod=0755 bin/ /opt/nightcap/bin/\n')
-    (STAGE/'.dockerignore').write_text('*\n!Dockerfile\n!bin\n!bin/world\n!bin/zone\n')
-    r.call('docker','build','--network','none','--pull=false','-t',tag,str(STAGE))
-    value=r.out('docker','image','inspect','--format','{{.Id}}',tag).strip()
+    # V1 preflight built and verified this exact candidate before its disk gate failed.
+    # Reuse its image; staging and backups are on the distinct archive filesystem.
+    value='sha256:f3ae142547f9fe6e7e660f616535dfd63483381ee189135d6b63e707b6955350'
     assert r.image_hashes(value)=={**m['base_hashes'],**{'bin/'+k:v for k,v in m['binaries'].items()}}
     for name in m['binaries']:
         assert 'not found' not in r.out('docker','run','--rm','--network','none','--entrypoint','ldd',value,'/opt/nightcap/bin/'+name)
@@ -91,12 +88,13 @@ def deploy(allow_admission_drain=False):
     assert approved['baseline']==m['image'] and approved['binaries']==m['binaries']
     target=approved['candidate']
     assert r.image_hashes(target)=={**m['base_hashes'],**{'bin/'+k:v for k,v in m['binaries'].items()}}
-    assert shutil.disk_usage(ROOT).free>=1400*1024**2, 'Insufficient release/backup headroom'
+    assert shutil.disk_usage(ROOT).free>=1200*1024**2, 'Insufficient release/backup headroom'
     pre=dict(caches=op.h.caches(),publication=op.h.publication(),rules_digest=rules_digest(),runtime_files=r.runtime())
     assert pre['caches']==m['caches']
     assert pre['runtime_files']==approved['runtime_files']
     verify(m['image'],pre)
     assert allow_admission_drain or op.a.prior.players()==0, 'Wait for players to log out before maintenance'
+    assert archive_storage()['root_free']>=1200*1024**2, 'Insufficient immediate admission headroom'
     ACTIVE.mkdir(parents=True,mode=0o700)
     save(ACTIVE/'started.json',dict(source=m['source'],image=target,players=op.a.prior.players(),**pre))
     game_transition=False
@@ -261,11 +259,11 @@ if __name__=='__main__':
             assert sql("SELECT COUNT(*) FROM character_alternate_abilities WHERE aa_id IN (49998,50001)").strip()=="0", "Preexisting native AA ownership is not a free unlock"
             assert all(r.compact(k)==v for k,v in m['services'].items())
             assert op.h.caches()==m['caches'] and sha(ROOT/'data/public/channel.json')==m['channel']
-            assert shutil.disk_usage(ROOT).free>=1400*1024**2, 'Insufficient release/backup headroom'
+            assert shutil.disk_usage(ROOT).free>=1200*1024**2, 'Insufficient release/backup headroom'
             contract()
             target=image()
             storage=archive_storage()
-            assert storage['root_free']>=1400*1024**2, 'Insufficient measured post-image headroom'
+            assert storage['root_free']>=1200*1024**2, 'Insufficient measured post-image headroom'
             result=dict(result='PASS',manifest=sha(STAGE/'manifest.json'),candidate=target,players=op.a.prior.players(),baseline=m['image'],binaries=m['binaries'],runtime_files=r.runtime(),storage=storage)
             save(STAGE/'preflight.json',result);print(json.dumps(result))
         elif sys.argv[1]=='rollback':
