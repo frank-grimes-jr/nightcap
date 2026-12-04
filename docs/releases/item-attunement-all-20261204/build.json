@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "base_zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1",
+  "zone": "17ee7fc27f42381aac901fb4d8c34ae390c795d1527d9b1a6dd807f0e2fcc21a",
+  "source_before": {
+    "common/item_xp_aa.h": "6e578f84ca659f6ae7377eb92a1cc05c4b40c088292c2e033784128121e6923c",
+    "common/item_xp_inventory.h": "66c779bb5b7be81ea6f43aab81ed1c62fae7420849294c8385f0151e057ec456",
+    "zone/advanced_loot_inventory.cpp": "154f0c5685590f279714a52a432ac8a3d0d846c23a49f35db104c198725b8aaf"
+  },
+  "source_after": {
+    "common/item_xp_aa.h": "0fa8228a208e0dd5a66e8145e3cea2f6f751a0a74bdd440c9d090576199392dd",
+    "common/item_xp_inventory.h": "a4f6fc4e9dbaabf4dc0e5305f54214911811e5f0fe5236009f71e6ff1ecccdf6",
+    "zone/advanced_loot_inventory.cpp": "5ef256eb6ff9b6c68bb142d8e182c20851a79266f87dbdc6222ce68797ac3696"
+  },
+  "retained_link_inputs": 142,
+  "total_link_inputs": 144,
+  "vfs_sha256": "db2d8d33578ce5971f3871e9eb30134526133a8649d0edb9cc5875b00ff91179",
+  "runtime_contract_header": "b7c3ba37592b16118a24a15fd70eb0039a6018a3a0457ea7cad603d8349e7b9d",
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  },
+  "scope": "Final unsigned full-wallet snapshot and spent-only feedback; two native units changed from shipping",
+  "incremental_parent_receipt_sha256": "affeed74c1dd1afe20799f0e165557ff55e360cf3b04b80adeb2ecabb04fd54c",
+  "full_receipt_sha256": "fe4593aa1cfd0598c1c6ef28896914469c7693bee41c513a956440747cf19150"
+}

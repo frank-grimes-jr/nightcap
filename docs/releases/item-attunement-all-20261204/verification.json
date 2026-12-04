@@ -1,0 +1,40 @@
+{
+  "intent": "One Item Attunement activation spends all available whole AA points on the Power Source item, without confirmation",
+  "owner_evidence": "AA list visibility confirmed on Palwar; new bulk activation acceptance pending",
+  "native_red": "Original3pointwallet left2; expected0 assertion failed",
+  "tests": {
+    "native_award_failure_and_bulk_boundaries": 1,
+    "conversion_catalog_sql_and_client_strings": 3,
+    "disposable_mariadb_native_sql": {
+      "tests": 1,
+      "named_cases": 9,
+      "player_data_used": false
+    },
+    "aa_cooldown_and_activation": 22,
+    "ordered_family_pairs_per_activation_and_catalog": 46872,
+    "same_family_rank_cases": 2416,
+    "pinned_original_rof2_general_listing": 1,
+    "rollout_windows": 32,
+    "rollout_linux": 32,
+    "publisher_windows": {
+      "passed": 15,
+      "posix_skipped": 5
+    },
+    "publisher_linux": 20,
+    "signed_launcher_policy": "PASS"
+  },
+  "build": "17ee7fc27 over exactly reproduced79fe4d56;142of144inputsretained; final unsigned snapshot source hashes checked",
+  "client": {
+    "release": 2026120401,
+    "channel": "0102cc8e0a8d9eee2e9e7881d50676b0d3f0c9a9480611429f81a0a3adb4da2c",
+    "previous": "341dd9960d15f5bd17205fcb544448111f39e5eb6b0170343c4217da9710a7e6",
+    "dbstr": "1fd3fb777006213f94ac59037068d1f2ec7ae4d51f8c0f99aec45dfd9425e93b",
+    "changed_lines": 1,
+    "unchanged_assets_and_urls": 149,
+    "signature": "Verified against shipped Ed25519 production trust",
+    "publication": "Pending paired rollout"
+  },
+  "review": "Independent reviewer verified native+SQL debit, unsigned wallet, counter/XP overflow, exact149retained client descriptors, existingAAownership preservation and final publication/ownership guards. No remaining rollout blocker.",
+  "whitespace_scope": "Exclude verbatim generated approved.patch context markers; preserve exact reviewed diff",
+  "player_qa": "Full EQ exit and launcher Play required for updated text; one click/no confirmation, wallet0, itemXP, failed-item nocharge, finaloverflow and relog remain open"
+}
