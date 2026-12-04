@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-04T16:07:45.079920+00:00",
+  "captured_utc": "2026-12-04T16:21:19.664656+00:00",
   "image": "sha256:5c1edd63cefc47568ef4a856a964630da7d47797ee735f159006bdb28d1a15f7",
   "services": {
     "game": {
@@ -86,6 +86,6 @@
     "/opt/nightcap/releases/classic-raid-augments-20261112-v2/rollout.py": "3aefe98ecbb5b492b455ed91ecae78b75129f2fa29c53b6e111dcc6f31651092"
   },
   "players": 1,
-  "free": 1634979840,
-  "archive_free": 24415444992
+  "free": 1456508928,
+  "archive_free": 24359440384
 }

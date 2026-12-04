@@ -43,6 +43,13 @@ Run `python -B docs/releases/item-attunement-visible-20261204/ops/control.py ACT
 `capture`, `stage`, `preflight --start`, poll `preflight`, then one
 `activate --start`, poll `status`, and finally `verify`.
 
+V1 preflight refused its measured disk gate after constructing the exact candidate
+image; it never changed admission or game services. V2 stages on the mounted
+archive, reuses that pinned image with complete binary/dependency/crypto checks,
+and measures 1200MiB root headroom before downtime plus a 1GiB post-backup floor.
+The failed private stage is archived with all file hashes retained. No global
+Docker pruning or unrelated file cleanup.
+
 Activation holds deployment/GM locks, closes admission, waits for players to drain,
 stops the whole runtime cleanly, takes a fresh verified archive backup, checks
 zero old/new owners while stopped, selects the candidate, verifies preserved state
