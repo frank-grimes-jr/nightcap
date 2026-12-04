@@ -30,6 +30,7 @@
 #include "nightcap_sympathetic.h"
 #include "nightcap_heroic_cast.h"
 
+#include <algorithm>
 #include <cstring>
 
 extern double frame_time;
@@ -555,7 +556,7 @@ void Client::OPCombatAbility(const CombatAbility_Struct *ca_atk)
 		CheckIncreaseSkill(EQ::skills::SkillFrenzy, GetTarget(), 10);
 		DoAnim(anim1HWeapon, 0, false);
 
-		if (GetClass() == Class::Berserker) {
+		if (IsMulticlassMember(Class::Berserker)) {
 			int chance = GetLevel() * 2 + GetSkill(EQ::skills::SkillFrenzy);
 
 			if (zone->random.Roll0(450) < chance) {
@@ -590,19 +591,15 @@ void Client::OPCombatAbility(const CombatAbility_Struct *ca_atk)
 		return;
 	}
 
-	const uint8 class_id = GetClass();
-
-	// Warrior, Ranger, Monk, Beastlord, and Berserker can kick always
+	// The current-level skill cap above and a qualifying held class are both required.
 	const uint32 allowed_kick_classes = RuleI(Combat, ExtraAllowedKickClassesBitmask);
-
-	const bool can_use_kick = (
-		class_id == Class::Warrior ||
-		class_id == Class::Ranger ||
-		class_id == Class::Monk ||
-		class_id == Class::Beastlord ||
-		class_id == Class::Berserker ||
-		allowed_kick_classes & GetPlayerClassBit(class_id)
-	);
+	const bool can_use_kick = std::any_of(held_classes.begin(), held_classes.end(),
+		[allowed_kick_classes](uint8 held_class) {
+			return held_class == Class::Warrior || held_class == Class::Ranger ||
+				held_class == Class::Monk || held_class == Class::Beastlord ||
+				held_class == Class::Berserker ||
+				(allowed_kick_classes & GetPlayerClassBit(held_class));
+		});
 
 	bool found_skill = false;
 
@@ -2240,7 +2237,7 @@ void Client::DoClassAttacks(Mob *ca_target, uint16 skill, bool IsRiposte)
 		ReuseTime = (FrenzyReuseTime - 1) / HasteMod;
 
 		// bards can do riposte frenzy for some reason
-		if (!IsRiposte && GetClass() == Class::Berserker) {
+		if (!IsRiposte && IsMulticlassMember(Class::Berserker)) {
 			int chance = GetLevel() * 2 + GetSkill(EQ::skills::SkillFrenzy);
 			if (zone->random.Roll0(450) < chance)
 				AtkRounds++;

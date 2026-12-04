@@ -47,9 +47,11 @@ template<class... T> std::string StringFormat(const char* s,T...) {return s;}
 enum { BashReuseTime=5,
  FrenzyReuseTime=10,KickReuseTime=10,BackstabReuseTime=10,
  animTailRake,anim1HWeapon,animKick,DMG_INVULNERABLE=-5 };
-#define RuleI(category,name) 0
+uint32 extra_kick_classes=0;
+bool extra_kick_cap=false;
+#define RuleI(category,name) extra_kick_classes
 #define RuleB(category,name) false
-uint32 GetPlayerClassBit(uint8 cls) {return 1u<<(cls-1);}
+uint32 GetPlayerClassBit(uint8 cls) {return cls>=1&&cls<=16?1u<<(cls-1):0;}
 int database;
 struct PersistentTimers {
  uint64 now=1000;
@@ -65,7 +67,8 @@ struct PersistentTimers {
   durations[timer]=duration;deadlines[timer]=now+duration;
  }
 };
-struct Zone {struct Random {bool Roll(int) {return false;} int Roll0(int) {return 450;} int Int(int,int) {return 0;}} random;} zone_value;
+int controlled_roll=450;
+struct Zone {struct Random {bool Roll(int) {return false;} int Roll0(int) {return controlled_roll;} int Int(int,int) {return 0;}} random;} zone_value;
 auto* zone=&zone_value;
 struct CombatAbility_Struct {uint32 m_target=44,m_atk=100,m_skill=0;};
 struct Mob {uint32 id=44;uint32 GetID() const {return id;}};
@@ -92,7 +95,8 @@ struct Client:Mob {
   int unlock=skill==SkillKick?1:skill==SkillRoundKick?5:skill==SkillTigerClaw?10:
    skill==SkillEagleStrike?20:skill==SkillDragonPunch?25:skill==SkillFlyingKick?30:0;
   if(cls==Class::Monk && unlock && at_level>=unlock)return 200;
-  if(cls==Class::Warrior && skill==SkillKick)return 200;
+  if(cls==Class::Warrior && skill==SkillKick && at_level>=1)return 200;
+  if(cls==Class::Paladin && skill==SkillKick && extra_kick_cap && at_level>=1)return 200;
   if(cls==Class::Paladin && skill==SkillBash)return 200;
   if(cls==Class::Berserker && skill==SkillFrenzy)return 200;
   if(cls==Class::Rogue && skill==SkillBackstab && at_level>=10)return 200;
@@ -317,6 +321,49 @@ int main(int argc,char** argv) {
    Client c;c.Packet(EQ::skills::SkillDragonPunch);c.Packet(EQ::skills::SkillRoundKick);
    check(c.attacks==std::vector<int>{EQ::skills::SkillDragonPunch,EQ::skills::SkillRoundKick},"Dragon Punch incorrectly blocks Round Kick");
   } else if(scenario=="packet-pairs")pairwise("packet");
+  else if(scenario=="held-kick") {
+   using namespace EQ::skills;
+   for(auto held:{std::vector<uint8>{Class::Warrior},std::vector<uint8>{Class::Paladin,Class::Warrior},
+                 std::vector<uint8>{Class::Wizard,Class::Paladin,Class::Warrior}}) {
+    Client c;c.held=held;c.class_id=held.front();c.Packet(SkillKick);
+    check(c.attacks==std::vector<int>{SkillKick},"trained held Warrior Kick silently rejected");
+    c.Packet(SkillKick);check(c.attacks.size()==1,"held Kick bypassed native shared cooldown");
+    c.p_timers.now+=100;c.held={Class::Paladin};c.class_id=Class::Paladin;c.Packet(SkillKick);
+    check(c.attacks.size()==1,"released Warrior retained Kick authorization");
+   }
+   Client no_cap;no_cap.class_id=Class::Paladin;no_cap.held={Class::Paladin,Class::Warrior};no_cap.level=0;
+   no_cap.Packet(SkillKick);check(no_cap.attacks.empty()&&no_cap.p_timers.deadlines.empty(),"future Kick cap accepted");
+  }
+  else if(scenario=="held-frenzy") {
+   using namespace EQ::skills;
+   for(bool packet:{false,true})for(int roll:{0,450})for(auto held:{std::vector<uint8>{Class::Berserker},
+       std::vector<uint8>{Class::Warrior,Class::Berserker},std::vector<uint8>{Class::Paladin,Class::Warrior,Class::Berserker}}) {
+    controlled_roll=roll;Client c;c.held=held;c.class_id=held.front();c.haste=100;
+    if(packet)c.Packet(SkillFrenzy);else c.DoClassAttacks(c.GetTarget(),SkillFrenzy,false);
+    const size_t expected=roll==0?3:1;
+    check(c.attacks.size()==expected,"held Berserker lost native Frenzy extra rounds");
+    if(packet)c.Packet(SkillFrenzy);else c.DoClassAttacks(c.GetTarget(),SkillFrenzy,false);
+    check(c.attacks.size()==expected,"Frenzy extra rounds bypassed shared cooldown");
+    c.DoClassAttacks(c.GetTarget(),SkillFrenzy,true);
+    check(c.attacks.size()==expected+1,"Frenzy riposte gained ordinary extra rounds");
+   }
+   Client absent;absent.class_id=Class::Warrior;absent.held={Class::Warrior};absent.Packet(SkillFrenzy);
+   check(absent.attacks.empty()&&absent.p_timers.deadlines.empty(),"Frenzy authorized without trained held skill");
+  }
+  else if(scenario=="held-kick-mask") {
+   using namespace EQ::skills;
+   extra_kick_classes=GetPlayerClassBit(Class::Paladin);
+   Client no_cap;no_cap.held={Class::Wizard,Class::Paladin};no_cap.class_id=Class::Wizard;no_cap.Packet(SkillKick);
+   check(no_cap.attacks.empty()&&no_cap.p_timers.deadlines.empty(),"extra class mask bypassed native skill cap");
+   extra_kick_cap=true;
+   Client allowed;allowed.held={Class::Wizard,Class::Paladin};allowed.class_id=Class::Wizard;allowed.Packet(SkillKick);
+   check(allowed.attacks==std::vector<int>{SkillKick},"extra mask did not recognize qualifying secondary class");
+   extra_kick_classes=0;
+   Client denied;denied.held={Class::Wizard,Class::Paladin};denied.class_id=Class::Wizard;denied.Packet(SkillKick);
+   check(denied.attacks.empty(),"trained cap alone bypassed qualifying class rule");
+   Client invalid;invalid.held={0,255,Class::Warrior};invalid.class_id=Class::Wizard;invalid.Packet(SkillKick);
+   check(invalid.attacks==std::vector<int>{SkillKick},"invalid held entries corrupted valid Warrior eligibility");
+  }
   else if(scenario=="class-pairs")pairwise("class");
   else if(scenario=="packet-same")same_skill("packet");
   else if(scenario=="class-same")same_skill("class");
@@ -397,6 +444,15 @@ class MonkCombatReuseTests(unittest.TestCase):
 
     def test_backstab_packet_uses_held_rogue_and_native_cooldown(self):
         self.run_scenario("held-rogue")
+
+    def test_kick_packet_uses_trained_held_class_and_preserves_cooldown(self):
+        self.run_scenario("held-kick")
+
+    def test_frenzy_rounds_use_held_berserker_without_changing_riposte(self):
+        self.run_scenario("held-frenzy")
+
+    def test_extra_kick_mask_requires_a_valid_held_class_and_skill_cap(self):
+        self.run_scenario("held-kick-mask")
 
     def test_all_six_packet_attacks_have_independent_cooldowns(self):
         self.run_scenario("packet-pairs")
