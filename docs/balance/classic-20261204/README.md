@@ -1,0 +1,73 @@
+# Classic balance pass · December 4, 2026
+
+Candidate in development. No test/main/production promotion has occurred for this pass.
+The owner authorized promotion and deployment after validation. That authorization
+does not establish player encounter acceptance.
+
+## Scope
+
+Improve earned Classic healing and physical progression together. Preserve custom
+item/spell/quest/encounter definitions, Greater Healing's strength, AA ranks and
+earned ownership. Newly authored stock resource/spell-stat amounts use multiples
+of five; percentage-derived combat output can remain fractional or irregular.
+
+The first Light Healing candidate raises its original direct-cast item-HA floor
+from 100% to 125%. Minor Healing remains 100%. Existing greater bonuses, level/item
+eligibility, crits and heroic WIS ordering remain. Procs, clicks, skills, periodic
+healing, other spell IDs and Greater Healing are unchanged by this code delta.
+The actual-method regression covers HA 0–750 and exclusion/preservation controls.
+
+Stock item policy is generated from fresh public production captures, pinned stock
+identity/numeric vectors and verified current acquisition. Full rows are guarded;
+only approved HP, mana, HA, SD and heroic STR fields may change. Existing custom
+focus/worn effects, weapon ratios, procs, sockets and restrictions are preserved.
+The current candidate and exclusions are recorded in `item-policy-summary.json`.
+Physical tuning is still being measured; do not treat intermediate candidates as
+the approved release.
+
+## Evidence and boundaries
+
+- `intent.json`: scope, authorization and preservation requirements.
+- `production.json.gz`, `equipment-paths.json.gz`: dated public content captures.
+- `equipment-paths-review.json`: current recipes, component routes and quest proofs;
+  unavailable ingredient paths are held rather than assumed reachable.
+- `profiles.py`, `profiles.json`, `creation.tsv`: conservative current drop routes,
+  real legal creation stats and actual selected AA costs. No optimal-build claim.
+- `augment_cases.py`: current raid hosts and unchanged released augments. Ordinary
+  duplicate augments use the actual DisableLore rule; raid chest placement remains
+  restricted. Native legality checks are mandatory.
+- `native/`: current-source diagnostic build and private empty-player fixture.
+- `melee/`: weapon/skill/proc channel measurements and full native AI adapters.
+- `migration.py`, `rehearse_items.py`: full-row forward/rollback SQL, idempotence,
+  missing-row and concurrent-drift transaction refusal in a separate items-only DB.
+
+The initial AC baseline was reproduced, then Item Attunement shipped concurrently.
+Final validation must use its successor zone
+`cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c`
+and preserve the matching client/world/runtime. Earlier 6652 build evidence is a
+predecessor control only. Final measurements use fresh processes per case pair;
+the first multi-case pressure matrix is preliminary evidence, not the promotion
+gate. Raw outputs and exact inputs are retained in task artifacts.
+
+Controlled incoming attacks do not model all NPC AI, bash, raid AEs, adds or room
+execution. Full native arena tests add real AI and combat dispatch but still lack
+human movement, complete zone scripts and player acceptance. Keep deaths, timeouts,
+resource exhaustion and unsuccessful casts in the results.
+
+## Rollout and documentation
+
+The feature must pass dev/test checks and LocalDev validation before the authorized
+main/production release. Dev/test have separate historical baselines; preserve
+their unrelated work and promote the scoped feature delta, not their entire tree.
+The production artifact must retain current main's deployed features.
+
+Item changes require guarded SQL and regenerated matching item caches; the healing
+code requires a rebuilt zone and supported runtime restart. There is no new rule
+or spell-data/client download in this candidate. Preserve the current signed client
+and other native binaries. Never restart production by killing a zone child.
+
+Wiki source, CHANGES/status and installed knowledge review remain part of this
+release. A repository wiki edit is not public publication.
+
+Exact player checks are in [QA.md](QA.md). Deployment receipts will record completed
+steps separately from those open acceptance checks.
