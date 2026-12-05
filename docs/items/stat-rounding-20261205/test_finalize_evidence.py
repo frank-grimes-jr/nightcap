@@ -10,6 +10,8 @@ import tarfile
 import unittest
 from unittest.mock import patch
 
+import verify_prepare_retry_v7 as retry
+
 SPEC = importlib.util.spec_from_file_location('finalize_evidence', Path(__file__).with_name('finalize_evidence.py'))
 m = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(m)
@@ -181,6 +183,79 @@ class BindingTests(unittest.TestCase):
             controlled_build_sha256=m.sha(folder/'controlled-build-result.json'))
         e['case_hashes']=m.archive_hashes(archive,set(matrix['cases'])|set(e['blaze']['cases']))
         m.validate_bindings(local,prod,matrix,e)
+
+
+class RetryTests(unittest.TestCase):
+    def fixture(self):
+        def raw(value):return json.dumps(value).encode()
+        def digest(value):return hashlib.sha256(value).hexdigest()
+        _,prod,status,*_=receipts()
+        files=dict(manifest=raw({'source_provenance':prod['source_provenance']}),
+            image_built=raw({'image':retry.IMAGE}),original_request=b'original',helper=b'helper',
+            failed_log=b'AssertionError: Insufficient measured database/archive headroom\n')
+        pins=dict(PIN=digest(files['manifest']),BUILT=digest(files['image_built']),
+                  REQUEST=digest(files['original_request']),HELPER=digest(files['helper']))
+        files['request']=raw(dict(unit=retry.UNIT,manifest_sha256=pins['PIN'],helper_sha256=pins['HELPER'],
+            reviewed_source=m.RETRY_SOURCE,failed_log_sha256=digest(files['failed_log'])))
+        files['started']=raw(dict(manifest=pins['PIN'],image_built=pins['BUILT'],original_request=pins['REQUEST'],
+            request_sha256=digest(files['request']),helper_sha256=pins['HELPER']))
+        files['prepared']=raw(dict(manifest=pins['PIN'],image=retry.IMAGE,rehearsal=prod['cache'],storage={'root_free':123}))
+        files['terminal']=raw(dict(status='PASS',prepared_sha256=digest(files['prepared']),manifest=pins['PIN'],image=retry.IMAGE))
+        prod.update(image=retry.IMAGE,manifest_sha256=pins['PIN'])
+        status.update(manifest_sha256=pins['PIN'],storage={'root_free':123},retry_verifier_sha256=m.RETRY_VERIFIER)
+        with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        return prod,status,files,pins
+
+    def validate(self,args):
+        prod,status,files,pins=args
+        with patch.multiple(retry,**pins),patch.object(m,'RETRY_HELPER',pins['HELPER']):
+            return m.validate_retry(prod,status,files,retry.verify)
+
+    def test_exact_retry_file_bytes_and_summary_pass(self):
+        args=self.fixture()
+        self.assertEqual(self.validate(args),args[1]['retry_resolution'])
+
+    def test_retry_summary_drift_or_status_only_proof_refused(self):
+        changes=[lambda x:x[1].update(retry_resolution={'status':'PASS'}),
+            lambda x:x[1].update(retry_verifier_sha256='0'*64),
+            lambda x:x[1]['retry_resolution'].update(prepared_sha256='0'*64),
+            lambda x:x[1]['storage'].update(root_free=999),
+            lambda x:x[0].update(image='wrong'),
+            lambda x:x[0].update(manifest_sha256='0'*64)]
+        for change in changes:
+            args=self.fixture();change(args)
+            with self.subTest(change=change),self.assertRaises(AssertionError):self.validate(args)
+
+    def test_every_retry_file_is_authenticated(self):
+        for key in self.fixture()[2]:
+            args=self.fixture()
+            if key in ('started','terminal'):
+                value=json.loads(args[2][key]);value['manifest']='wrong';args[2][key]=json.dumps(value).encode()
+            else:args[2][key]+=b' '
+            with self.subTest(key=key),self.assertRaises(AssertionError):self.validate(args)
+
+    def test_different_reviewed_source_even_with_consistent_chain_refused(self):
+        args=self.fixture();prod,status,files,pins=args
+        request=json.loads(files['request']);request['reviewed_source']='a'*40;files['request']=json.dumps(request).encode()
+        started=json.loads(files['started']);started['request_sha256']=hashlib.sha256(files['request']).hexdigest()
+        files['started']=json.dumps(started).encode()
+        with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        with self.assertRaises(AssertionError):self.validate(args)
+
+    def test_failed_or_missing_terminal_refused(self):
+        args=self.fixture();args[2].pop('terminal')
+        with self.assertRaises(AssertionError):self.validate(args)
+        args=self.fixture();terminal=json.loads(args[2]['terminal']);terminal['status']='FAIL';args[2]['terminal']=json.dumps(terminal).encode()
+        with self.assertRaises(AssertionError):self.validate(args)
+
+    def test_reviewed_retry_must_be_ancestor_of_verified_production_main(self):
+        root=Path('checkout');main='b'*40
+        with patch.object(m.subprocess,'run') as run:
+            run.return_value.returncode=0;m.require_retry_ancestor(root,main)
+            run.assert_called_once_with(['git','merge-base','--is-ancestor',m.RETRY_SOURCE,main],cwd=root,capture_output=True,timeout=30)
+            for code in (1,128):
+                run.return_value.returncode=code
+                with self.subTest(code=code),self.assertRaises(AssertionError):m.require_retry_ancestor(root,main)
 
 
 class EvidenceTests(unittest.TestCase):

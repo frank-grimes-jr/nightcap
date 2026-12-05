@@ -15,6 +15,12 @@ AA_SOURCE = '32313f239e7a385b71d6095b8b42b5d07689904a'
 AA_EVIDENCE = '7339d404990a5631cfc3f9787888570dc1be65ba'
 PACKAGING = '4c4e7ce1a5124e50bbb51ac1eb0ffa5f54934fbc'
 AA_ZONE = '1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef'
+RETRY_SOURCE = '69fcaa3667f4a22e9eba9a51f2900ed0c10dfdf8'
+RETRY_HELPER = '5e09a5fa62b11a1108530f870947e7a3daa83096b45e4483bd39daee79a81bde'
+RETRY_VERIFIER = '805f3544ca3e20b6296877eccbc56a2519358d30a73c04b60143d427dba5e3d5'
+RETRY_FILES = dict(manifest='manifest.json', image_built='image-built.json',
+    original_request='prepare-request.json', failed_log='prepare.log', helper='prepare_retry_v7_remote.py',
+    request='request.json', started='started.json', terminal='terminal.json', prepared='prepared.json')
 ROUNDING_HEADING = r'December 5, 2026 · Existing gear rounding[^\n]*'
 
 
@@ -276,6 +282,47 @@ def load_bindings(root, here, matrix):
         controlled_build_sha256=sha(folder/'controlled-build-result.json'))
 
 
+def validate_retry(prod, prepared, files, verifier):
+    """Require the exact completed retry, not a status-only preparation claim."""
+    resolution = verifier(files)
+    assert prepared['retry_verifier_sha256'] == RETRY_VERIFIER
+    assert prepared['retry_resolution'] == resolution
+    assert resolution['status'] == 'PASS' and resolution['reviewed_source'] == RETRY_SOURCE
+    assert resolution['hashes']['helper'] == RETRY_HELPER
+    assert resolution['manifest_sha256'] == prepared['manifest_sha256'] == prod['manifest_sha256']
+    assert resolution['prepared_sha256'] == hashlib.sha256(files['prepared']).hexdigest()
+    actual = json.loads(files['prepared'])
+    assert actual['manifest'] == resolution['manifest_sha256']
+    assert actual['image'] == resolution['image'] == prod['image']
+    assert actual['rehearsal'] == prepared['rehearsal'] == prod['cache']
+    assert actual['storage'] == prepared['storage']
+    assert json.loads(files['manifest'])['source_provenance'] == prepared['source_provenance'] == prod['source_provenance']
+    return resolution
+
+
+def require_retry_ancestor(root, main):
+    assert re.fullmatch('[0-9a-f]{40}', main)
+    result = subprocess.run(['git','merge-base','--is-ancestor',RETRY_SOURCE,main],
+                            cwd=root, capture_output=True, timeout=30)
+    assert result.returncode == 0, 'Reviewed preparation retry source is not an ancestor of verified production main'
+
+
+def load_retry(root, here, prod, prepared):
+    # Authenticate executable verifier bytes before importing it; all inputs are
+    # retained local files collected by the separate read-only status command.
+    assert sha(here/'verify_prepare_retry_v7.py') == RETRY_VERIFIER
+    import verify_prepare_retry_v7
+    folder = root/'artifacts/stat-rounding-20261205/production-v7-prepare-retry-proof'
+    files = {}
+    for key,name in RETRY_FILES.items():
+        path = folder/name
+        assert path.is_file() and not path.is_symlink(), 'Missing retry proof file: '+name
+        files[key] = path.read_bytes()
+    resolution = validate_retry(prod,prepared,files,verify_prepare_retry_v7.verify)
+    require_retry_ancestor(root,prod['main'])
+    return resolution
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Evidence assertions must remain enabled')
@@ -291,6 +338,7 @@ def main():
     controlled_build=matrix_path.with_name('controlled-build-result.json')
     validate_blaze(read(blaze_path),read(controlled_build),sha(matrix_path),sha(controlled_build))
     validate_bindings(local,prod,matrix,load_bindings(ROOT,HERE,matrix))
+    load_retry(ROOT,HERE,prod,prepared)
     refs = {name:subprocess.check_output(['git','rev-parse','origin/'+name], cwd=ROOT, text=True).strip()
             for name in ('dev', 'test')}
     updates = render(ROOT, HERE, local, prod, matrix, refs)
