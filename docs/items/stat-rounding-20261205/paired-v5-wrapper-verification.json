@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "tests": 7,
+  "seconds": 0.36,
+  "command": "python docs/items/stat-rounding-20261205/test_paired_binding_v5.py",
+  "py_compile": "PASS",
+  "production_attempt": "v5",
+  "validated_local_attempt": "v3",
+  "bound_ops_modified": false,
+  "runtime_or_database_actions": false,
+  "source_sha256": {
+    "stage_production_v5.py": "965d8fcdf90971c267bee893076088a5c662ea5b24b2870ccbc6843bb7ba59bf",
+    "prepare_status_v5.py": "c0e1b33ad33fba2f8dcb241e7ad0127a69954f95ce5101e2b017a665ae1dddf9",
+    "activate_production_v5.py": "ef0de91ac7cbda7de7fd1851c36cbd7e303c98b51df90bda3630714c64cad729",
+    "test_paired_binding_v5.py": "fb3e6fe4e6cc7474597c3b2f3bdb2b5239cb224a86646083c3a3f69f3f048475",
+    "package_paired_environment.py": "fc1c09a6cf809c88ef08932cb702075db38e7cb41f8be5f4953ec5b7ded92bf8"
+  }
+}

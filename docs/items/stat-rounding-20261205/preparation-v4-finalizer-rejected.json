@@ -1,0 +1,25 @@
+{
+  "status": "REJECTED: no preparation finalizer",
+  "source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "completed_rehearsal": {
+    "changed_items": 216965,
+    "unchanged_items": 107833,
+    "schema_checks": 51,
+    "content_checks": 671,
+    "dungeon_cache_guards": 441,
+    "lantern_cache_guards": 128,
+    "migrations": 4
+  },
+  "failure": "Final unchanged storage gate failed before prepared.json; no production activation.",
+  "missing_evidence": "The original Policy.verify before-state outside_records/outside_sha256 full-row fingerprint for unchanged item rows was held only in process memory, not persisted in baseline, preimages or rehearsal receipts.",
+  "limitation": "Retained cache bytes, FLOAT companions, contracts and changed-row preimages do not establish historical full-row equality for unused fields of unchanged database rows. A new current fingerprint cannot be substituted for the lost original.",
+  "decision": "Keep v4 immutable and unprepared. Use a fresh production v5 package and complete normal prepare after storage remediation; pair with LocalDev v3 and the same reviewed operator/native source.",
+  "functional_finalizer_created": false,
+  "runtime_or_database_actions": false,
+  "retained_evidence_sha256": {
+    "image-built.json": "209fcaac73eef4be88a09b4e2a4d22f84dbcdd1b31d93aa563a199830c775978",
+    "rehearsal.json": "81aa11bd87f5851b249a0aa9df23c645653294af8b820d95facea438c5774994",
+    "rehearsal-public-float.json": "0af1c76d04f936233fd85c11fb096573001f1d128c9e40ad680c7c0d39693012",
+    "prepare.log": "49f9a33630a3f169a871ff64d054371cfe748f34b79090be2e50d160d528cd5a"
+  }
+}
