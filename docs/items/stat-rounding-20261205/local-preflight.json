@@ -1,0 +1,61 @@
+{
+  "manifest": "235463626c10d004dce924c86165d51ff445ccf496fc490beab51b8e0d64c6cf",
+  "image": "sha256:fa851611730d1c888107b63fd0381283b02eaf7e7b9ab27972f3b2151061b060",
+  "items": {
+    "records": 324798,
+    "changed": 216965,
+    "outside_records": 107833,
+    "outside_sha256": "141ad3e771dea82ac291442440969915308edf90c0d8b3a5784ff427a3a3d62f"
+  },
+  "rehearsal": {
+    "records": 324798,
+    "changed": 216965,
+    "unchanged": 107833,
+    "items_sha256": "d43b07992b155657ab5296dce98c70796a8fac4d5bd927a8545c6ad0785b6d12",
+    "timings": [
+      {
+        "action": "forward",
+        "seconds": 246.35899999999674
+      },
+      {
+        "action": "forward",
+        "seconds": 223.25
+      },
+      {
+        "action": "rollback",
+        "seconds": 241.40599999999904
+      },
+      {
+        "action": "forward",
+        "seconds": 245.43800000000192
+      }
+    ],
+    "public_tables": [
+      "items",
+      "rule_sets",
+      "rule_values",
+      "variables",
+      "logsys_categories",
+      "content_flags",
+      "zone"
+    ],
+    "schema_only": [
+      "instance_list",
+      "discord_webhooks"
+    ],
+    "work": "E:\\EQ_Local_Dev\\artifacts\\stat-rounding-20261205\\runtime-local-v1\\rehearsal-release-local-v1",
+    "db_image": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab"
+  },
+  "storage": {
+    "root_free": 186579419136,
+    "archive_free": 186579419136,
+    "root_required": 2065301504,
+    "archive_required": 5182084420,
+    "shared_volume_required": 7247385924,
+    "public_database_bytes": 495779840,
+    "database_bytes": 815153152
+  },
+  "result": "PASS",
+  "stage": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-20261205\\artifacts\\stat-rounding-20261205\\release-local-v1",
+  "source": "94cd8a744f53f1da054db533fbe5ca5723380ed8"
+}

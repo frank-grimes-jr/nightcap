@@ -1,0 +1,11 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=loaded",
+    "ActiveState=active",
+    "SubState=running"
+  ],
+  "prepared": false,
+  "rehearsal": false
+}
