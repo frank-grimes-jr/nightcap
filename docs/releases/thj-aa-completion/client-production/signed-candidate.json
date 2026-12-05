@@ -1,0 +1,24 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "8275a51e3a9c9bd118c0ee228f445895ea03d2f007acfee59b451b3cf2b41549",
+    "spells_us.txt": "2204fa97fa2c5c0a294660b1ffe67e2355bd418874d1ba9a1d0f3ddf79d5bf98"
+  },
+  "assets_preserved": 148,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 2,
+  "channel_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "0102cc8e0a8d9eee2e9e7881d50676b0d3f0c9a9480611429f81a0a3adb4da2c",
+  "previous_release": 2026120401,
+  "release": 2026120501,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true,
+  "canonical_https_predecessor_matches_origin": true,
+  "local_publisher_recovery_and_closed_admission_controls": 22,
+  "public_inventory_files": 150,
+  "public_before_sha256": "0102cc8e0a8d9eee2e9e7881d50676b0d3f0c9a9480611429f81a0a3adb4da2c",
+  "expected_publisher_sha256": "291811c70ff9935eb79ca371f92b93e18d6c35ae3d5c92133b63be1467289b8e",
+  "external_publication": "pending"
+}

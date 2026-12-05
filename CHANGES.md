@@ -2,9 +2,11 @@
 
 Added Twin Grip, a level 50 Berserker passive that costs nine AA points and supports two two-handed melee weapons. The second weapon uses its own delay and the ordinary Dual Wield roll. RoF2 players equip it with `#twingrip`. Rogues can Backstab with any of the three two-handed melee types in a legal pair. Each strike uses one weapon and existing frontal AA checks. [Pairing and player QA](docs/combat/berserker-twin-grip/README.md)
 
-## December 5, 2026 · THJ alternate advancement candidate
+## December 5, 2026 · THJ alternate advancement deployed
 
-Added five abilities, restored combat lines and rank chains, corrected access for nineteen archived class masks, and enabled thirteen one-charge glyphs. The curated catalog now covers 2,111 ranks in 573 families. Thirty-four reward families use verified account, trial, faction, scroll or book requirements. Thirteen archive-only reward families await evidence of a THJ award route. Ancient Attunement continues to return players to the East Commonlands tunnel. Classic execute damage is bounded on ordinary targets and excludes protected encounters. RoF2 builds with over 100 eligible activated abilities retain independent server deadlines. This candidate pairs world, zone, quests, guarded content updates, caches and two client assets. Production and player acceptance are pending. [Scope, pairing and in-game QA](docs/releases/thj-aa-completion/README.md)
+Deployed main gameplay commit `32313f239` to OVH with matching quests, data, caches and signed RoF2 release `2026120501`. All twelve zone workers and the world passed verification. The stopped backup and closed-admission checks preserved AA ownership and progression. Fully exit EverQuest and press **Play** in the launcher for the new descriptions and spell data. [Production receipt](docs/releases/thj-aa-completion/ops/production-status.json)
+
+Added five abilities, restored combat lines and rank chains, corrected access for nineteen archived class masks, and enabled thirteen one-charge glyphs. The curated catalog now covers 2,111 ranks in 573 families. Thirty-four reward families use verified account, trial, faction, scroll or book requirements. Thirteen archive-only reward families await evidence of a THJ award route. Ancient Attunement continues to return players to the East Commonlands tunnel. Classic execute damage is bounded on ordinary targets and excludes protected encounters. RoF2 builds with over 100 eligible activated abilities retain independent server deadlines. Player and balance acceptance are pending. [In-game QA](docs/releases/thj-aa-completion/README.md)
 
 ## December 5, 2026 · Dev production prerequisite integration
 

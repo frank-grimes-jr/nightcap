@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "Offline source and retained package only; no runtime/DB/deployment actions",
+  "tests": 15,
+  "test_seconds": 1.782,
+  "files": {
+    "continue_local_v3.py": "fa27f8b6532dbb61ee718d250fa325abfb87d2eb83918164c6c654fd4619089e",
+    "verify_local_v3_continued.py": "791adfe873515feaf14795bdc811a08a07ad958f95e3b75fca0cb6254a19ec6c",
+    "test_continue_local_v3.py": "22e0d150a49cacc38615c9d3fd475dbf8b7cade038a212e7cd545a296032795d"
+  },
+  "package_manifest": "1513e7b416df2fe873cc08cad9ad4f4065340f72a5c4f719a07a3f719bc3f9d6",
+  "candidate_image": "sha256:1b7eb643fc8a02c180c0149e1dbc6b96b65e20a9f6dae10645d044f8c3172db2",
+  "checks": [
+    "exact receipt and immutable import pins",
+    "three-service eqemu-server selection only",
+    "retained atomic replacement with LF and CRLF",
+    "full after-item and outside hash gate",
+    "fresh saved-state/market/backup/expiry ordering",
+    "no migration apply call",
+    "pre-opening failure hold",
+    "post-opening failure avoids runtime stop",
+    "exclusive intent replay rejection",
+    "missing/failed/stale hold-resolution terminal rejection"
+  ],
+  "notes": [
+    "Initial atomic replacement test in sandbox C: temporary directory received WinError5; identical retained function passed using task-owned workspace temporary fixture.",
+    "Original held receipt and all immutable package source remain unchanged.",
+    "Human encounter acceptance remains open.",
+    "Operational continuation only; no player-facing gameplay behavior added."
+  ]
+}
