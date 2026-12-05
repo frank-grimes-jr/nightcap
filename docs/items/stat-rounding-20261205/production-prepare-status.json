@@ -2,10 +2,58 @@
   "unit": [
     "Result=success",
     "ExecMainStatus=0",
-    "LoadState=loaded",
-    "ActiveState=active",
-    "SubState=running"
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
   ],
-  "prepared": false,
-  "rehearsal": false
+  "prepared": true,
+  "rehearsal": {
+    "records": 324798,
+    "changed": 216965,
+    "unchanged": 107833,
+    "items_sha256": "eb4f1b47af37f91e9161612480ab400706c3a68d75e355f465a780022973edc0",
+    "timings": [
+      {
+        "action": "forward",
+        "seconds": 273.38756704190746
+      },
+      {
+        "action": "forward",
+        "seconds": 256.24979483289644
+      },
+      {
+        "action": "rollback",
+        "seconds": 271.4352049441077
+      },
+      {
+        "action": "forward",
+        "seconds": 271.41663331817836
+      }
+    ],
+    "public_tables": [
+      "items",
+      "rule_sets",
+      "rule_values",
+      "variables",
+      "logsys_categories",
+      "content_flags",
+      "zone"
+    ],
+    "schema_only": [
+      "instance_list",
+      "discord_webhooks"
+    ],
+    "work": "/mnt/archive/item-stat-rounding-20261205/runtime-v1/rehearsal-release-production-v1",
+    "db_image": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab"
+  },
+  "result": "PASS",
+  "storage": {
+    "root_free": 2478989312,
+    "archive_free": 21170311168,
+    "root_required": 2088402944,
+    "archive_required": 5288187204,
+    "shared_volume_required": null,
+    "public_database_bytes": 507330560,
+    "database_bytes": 875053056
+  }
 }

@@ -6,7 +6,7 @@ stored. This supersedes the earlier custom-stat exclusion for this scoped pass.
 It does not authorize changes to custom encounters, effects, acquisition or lore.
 
 Positive AC, HP, mana, Heal Amount, Spell Damage, seven ordinary attributes and
-all twelve heroic stats round upward to the next multiple of five. Zero and
+the twelve currently used heroic stats round upward to the next multiple of five. Zero and
 negative values stay. Weapon damage/delay, effects, sockets, percentage bonuses,
 item identities and every inventory-instance field stay. No missing stat is added.
 Existing native-boundary values such as 126/127 attributes are preserved rather
@@ -39,10 +39,25 @@ before any update; any late mismatch rolls back the whole transaction. Only the
 historical models and reviewed overlays. Standalone content regeneration must
 apply this final policy and use a fresh guarded release for live data.
 
-The current production Item Attunement all-points image and signed client remain
-authoritative. This is a data/cache release, not a binary rollback or client patch.
+The current production Item Attunement all-points source and signed client remain
+authoritative. The initial data-only release was held on test: compiled dungeon
+and Last Lantern reward checks also require matching rounded expectations.
+The corrected release must pair those native contracts with the item data while
+preserving the newer Item Attunement implementation and signed client.
 Native loadout tests, isolated migration/cache rehearsals and deployment receipts
 are separate evidence. Player acceptance remains open until observed in game.
+
+### Initial test hold
+
+The first test activation matched all approved item rows and the rehearsed cache,
+then failed before admission opened. All 51 schema checks passed; 58 of 671
+content checks rejected old custom-item stat literals. The other 613 content
+checks passed. Native dungeon access and Last Lantern also consume strict reward
+expectations, so changing only the Python verifier would leave gameplay broken.
+The v1 package and receipts remain immutable. Guarded inverse recovery restores
+the previous item definitions without restoring player snapshots. Native contract
+regeneration, regression tests and a paired release are required before promotion.
+See `contract-failure.json` and the eventual recovery/deployment receipts.
 
 ## Player QA
 

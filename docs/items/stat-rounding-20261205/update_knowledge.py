@@ -11,7 +11,9 @@ def main():
 
 The owner explicitly extended rounding to stock AND custom gear/augments, including
 already-equipped/stored copies. Positive AC/HP/mana/HA/SD, seven ordinary attributes
-and twelve heroics round upward to multiples of five. Zero/negative stats stay;
+and twelve currently used heroics round upward to multiples of five. The separate
+heroic-corruption field is zero across the eligible catalog; future introduction
+must extend the policy and typed-cache tests. Zero/negative stats stay;
 no new stats are invented. Native primary attributes use signed int8: preserve
 126/127 and separately flag preexisting out-of-range fields rather than wrap or
 reduce them. Damage/delay, effects, sockets, percentages, acquisition, encounters,

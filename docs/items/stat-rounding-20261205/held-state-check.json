@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "stopped": true,
+  "saved_state_matches_expected_boot": true,
+  "locked_configuration": true
+}
