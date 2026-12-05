@@ -104,6 +104,22 @@ int main(){try {
   }
  }
  require(sets==696,"class-set coverage changed");
+ // Twin Grip is a paid level-one rank for a primary or held Berserker.
+ auto& grip=zone->abilities[30205];grip.id=30205;grip.first_rank_id=49984;grip.classes=1u<<16;
+ AA::Rank grip_rank{49984,1,0,1,&grip,nullptr};grip_rank.cost=9;grip.first=&grip_rank;
+ for(int primary : {3,16}) {
+  Client starter;starter.level=1;starter.class_id=primary;starter.mask=1u<<primary;
+  starter.m_pp.aapoints=9;
+  if(primary==3)require(!starter.CanPurchaseAlternateAdvancementRank(&grip_rank,true,true),"missing Berserker class");
+  starter.mask|=1u<<16;
+  starter.m_pp.aapoints=8;
+  require(starter.CanUseAlternateAdvancementRank(&grip_rank),"Twin Grip hidden at level one");
+  require(!starter.CanPurchaseAlternateAdvancementRank(&grip_rank,true,true),"Twin Grip price bypass");
+  starter.m_pp.aapoints=9;
+  require(starter.CanPurchaseAlternateAdvancementRank(&grip_rank,true,true),"level-one Twin Grip purchase rejected");
+  starter.m_earned_aa_ranks[49984]={1,0};
+  require(!starter.CanPurchaseAlternateAdvancementRank(&grip_rank,true,true),"Twin Grip repeat purchase");
+ }
  Client c;c.mask=1u<<3;c.class_id=3;
  c.m_earned_aa_ranks[446]={3,0};require(c.ReprojectEarnedAAs(),"projection failed");
  require(c.aa_ranks.at(150).first==3,"owned rank lost");

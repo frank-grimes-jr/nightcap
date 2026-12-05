@@ -111,6 +111,14 @@ int main()
 		assert(p.attack_timer.ms==4000 && p.attack_dw_timer.ms==6000);
 	}
 	assert(accepted_rolls(p)==50);
+	p.level=1;
+	assert(p.HasBerserkerTwinGrip() && p.CanThisClassDualWield());
+	p.SetAttackTimer();
+	assert(p.attack_dw_timer.ms==6000 && accepted_rolls(p)==1);
+	off.required_level=2;
+	assert(!p.CanThisClassDualWield());
+	off.required_level=0;
+	p.level=50;
 	p.class_=3;
 	p.held3=Class::Berserker;
 	p.held2=9;
@@ -131,13 +139,13 @@ int main()
 	p.usable=0; disabled(); p.usable=1;
 	p.valid_aa=false; disabled(); p.valid_aa=true;
 	p.m_multiclass_state_valid=false; disabled(); p.m_multiclass_state_valid=true;
-	p.level=49; disabled(); p.level=50;
+	p.level=1; assert(p.CanThisClassDualWield());
 	for (auto* item : {&main,&off}) {
 		item->item.ItemType=0; disabled(); item->item.ItemType=4;
 		item->item.Deity=2; disabled(); item->item.Deity=0;
 		item->item.allowed=false; disabled(); item->item.allowed=true;
 		item->primary_slot=false; disabled(); item->primary_slot=true;
-		item->required_level=51; disabled(); item->required_level=0;
+		item->required_level=2; disabled(); item->required_level=0;
 	}
 	p.inv.slots[EQ::invslot::slotSecondary]=nullptr; disabled();
 	p.inv.slots[EQ::invslot::slotSecondary]=&off;

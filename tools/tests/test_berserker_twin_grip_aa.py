@@ -17,7 +17,7 @@ class TwinGripContent(unittest.TestCase):
         policy = json.loads((grip.ROOT / "config/aa-policy.json").read_bytes())
         legal = compile_policy(catalog, policy)
         extra = [r for r in legal if r["ability_id"] == grip.FAMILY]
-        self.assertEqual(extra, [dict(rank_id=49984, ability_id=30205, ordinal=1, level=50,
+        self.assertEqual(extra, [dict(rank_id=49984, ability_id=30205, ordinal=1, level=1,
                                       expansion=0, classes=32768, name="Twin Grip", prereqs={})])
         self.assertEqual([r for r in legal if r not in extra], compile_policy(before, previous_policy))
         catalog["aa_ability"].remove(grip.ABILITY)

@@ -8,14 +8,14 @@ from pathlib import Path
 from aa_tbs_policy import compile_policy, header
 from thj_aa_completion_pool import build as build_predecessor
 from thj_custom_aa import client_text
-from wpm_migration import migration
+from wpm_migration import migration, predicate
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT / "docs/releases/berserker-twin-grip"
 FIXTURE = "tools/fixtures/berserker-twin-grip-catalog.json.gz"
 FAMILY, RANK, SID = 30205, 49984, 50016
 NAME = "Twin Grip"
-LEVEL, COST = 50, 9
+LEVEL, COST = 1, 9
 TEXT = {SID: (NAME, "", "",
               "Wield a two-handed melee weapon in each hand. Equip your primary weapon first. "
               "Outside combat, use #twingrip to move the second weapon between your first "
@@ -40,18 +40,20 @@ def install_sql():
               dict(table="aa_ranks", key={"id": RANK}, before=[], after=[RANK_ROW])]
     for table in ("aa_rank_effects", "aa_rank_prereqs"):
         groups.append(dict(table=table, key={"rank_id": RANK}, before=[], after=[]))
-    guard = f"""
- IF EXISTS (SELECT 1 FROM aa_ability WHERE (first_rank_id={RANK} OR name='Twin Grip') AND id<>{FAMILY})
+    old_rank = dict(RANK_ROW, level_req=50)
+    guard = f""" IF EXISTS (SELECT 1 FROM aa_ability WHERE (first_rank_id={RANK} OR name='Twin Grip') AND id<>{FAMILY})
  OR EXISTS (SELECT 1 FROM aa_ranks WHERE (prev_id={RANK} OR next_id={RANK} OR
      {SID} IN (title_sid, desc_sid, upper_hotkey_sid, lower_hotkey_sid)) AND id<>{RANK})
  OR EXISTS (SELECT 1 FROM aa_rank_prereqs WHERE aa_id={FAMILY})
  THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Twin Grip identifiers already referenced'; END IF;
  IF EXISTS (SELECT 1 FROM character_alternate_abilities WHERE aa_id={RANK})
  AND (NOT EXISTS (SELECT 1 FROM aa_ability WHERE id={FAMILY}) OR NOT EXISTS (SELECT 1 FROM aa_ranks WHERE id={RANK}))
- THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Twin Grip has orphaned ownership'; END IF;"""
+ THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Twin Grip has orphaned ownership'; END IF;
+ UPDATE aa_ranks SET level_req={LEVEL} WHERE {predicate(old_rank)}
+ AND EXISTS (SELECT 1 FROM aa_ability WHERE {predicate(ABILITY)});"""
     name = "install_nightcap_twin_grip"
-    sql = migration(groups, name).replace("WPM", "Twin Grip")
-    return f"DROP PROCEDURE IF EXISTS {name};\n" + sql.replace(" START TRANSACTION;", " START TRANSACTION;" + guard)
+    sql = migration(groups, name, before_changes=guard).replace("WPM", "Twin Grip")
+    return f"DROP PROCEDURE IF EXISTS {name};\n" + sql
 
 
 def outputs():
