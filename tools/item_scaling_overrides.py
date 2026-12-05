@@ -63,6 +63,8 @@ def block(include_classic=True):
         # explicit current Classic balance. The loader has no model imports.
         from thj_stock_scaling import reviewed_bootstrap_sql
         lines.append(reviewed_bootstrap_sql())
+        from item_stat_rounding import bootstrap_sql
+        lines.append(bootstrap_sql())
     lines.append(END)
     return '\n'.join(lines)
 

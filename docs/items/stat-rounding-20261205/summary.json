@@ -1,0 +1,1635 @@
+{
+  "status": "candidate; not deployed",
+  "captured_utc": "2026-12-05T12:25:11.461860+00:00",
+  "image": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
+  "catalog_definitions": 269661,
+  "changed_definitions": 216965,
+  "field_counts": {
+    "aagi": 94902,
+    "ac": 144102,
+    "acha": 87431,
+    "adex": 92931,
+    "aint": 93570,
+    "asta": 103417,
+    "astr": 99458,
+    "awis": 99269,
+    "healamt": 105798,
+    "heroic_agi": 73004,
+    "heroic_cha": 69813,
+    "heroic_cr": 28804,
+    "heroic_dex": 68919,
+    "heroic_dr": 27822,
+    "heroic_fr": 28254,
+    "heroic_int": 68284,
+    "heroic_mr": 28324,
+    "heroic_pr": 27347,
+    "heroic_sta": 76626,
+    "heroic_str": 76995,
+    "heroic_wis": 71527,
+    "hp": 91305,
+    "mana": 81670,
+    "spelldmg": 114090
+  },
+  "preserved_native_boundaries": [
+    {
+      "id": 520571,
+      "field": "aint",
+      "value": 127
+    },
+    {
+      "id": 527326,
+      "field": "adex",
+      "value": 127
+    },
+    {
+      "id": 529273,
+      "field": "asta",
+      "value": 127
+    },
+    {
+      "id": 547404,
+      "field": "aagi",
+      "value": 127
+    },
+    {
+      "id": 547405,
+      "field": "asta",
+      "value": 127
+    },
+    {
+      "id": 547407,
+      "field": "acha",
+      "value": 127
+    },
+    {
+      "id": 695007,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695014,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695021,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695028,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695035,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695042,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695049,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695056,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695063,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695070,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 695077,
+      "field": "acha",
+      "value": 126
+    },
+    {
+      "id": 702547,
+      "field": "asta",
+      "value": 126
+    },
+    {
+      "id": 702580,
+      "field": "aint",
+      "value": 126
+    },
+    {
+      "id": 705865,
+      "field": "awis",
+      "value": 126
+    },
+    {
+      "id": 706614,
+      "field": "awis",
+      "value": 126
+    },
+    {
+      "id": 711521,
+      "field": "aagi",
+      "value": 126
+    },
+    {
+      "id": 720571,
+      "field": "adex",
+      "value": 126
+    },
+    {
+      "id": 729062,
+      "field": "adex",
+      "value": 126
+    },
+    {
+      "id": 729272,
+      "field": "aint",
+      "value": 126
+    }
+  ],
+  "preexisting_native_overflow": [
+    {
+      "id": 202593,
+      "field": "acha",
+      "value": 135
+    },
+    {
+      "id": 213555,
+      "field": "adex",
+      "value": 135
+    },
+    {
+      "id": 232801,
+      "field": "adex",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "adex",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "aagi",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "astr",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "awis",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "acha",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "asta",
+      "value": 135
+    },
+    {
+      "id": 255008,
+      "field": "aint",
+      "value": 135
+    },
+    {
+      "id": 402593,
+      "field": "acha",
+      "value": 165
+    },
+    {
+      "id": 413555,
+      "field": "adex",
+      "value": 165
+    },
+    {
+      "id": 432801,
+      "field": "adex",
+      "value": 165
+    },
+    {
+      "id": 434116,
+      "field": "acha",
+      "value": 132
+    },
+    {
+      "id": 455008,
+      "field": "adex",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "aagi",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "astr",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "awis",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "acha",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "asta",
+      "value": 165
+    },
+    {
+      "id": 455008,
+      "field": "aint",
+      "value": 165
+    },
+    {
+      "id": 462935,
+      "field": "aagi",
+      "value": 129
+    },
+    {
+      "id": 462936,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 462998,
+      "field": "acha",
+      "value": 140
+    },
+    {
+      "id": 462998,
+      "field": "aint",
+      "value": 150
+    },
+    {
+      "id": 502547,
+      "field": "astr",
+      "value": 129
+    },
+    {
+      "id": 502682,
+      "field": "aagi",
+      "value": 144
+    },
+    {
+      "id": 506542,
+      "field": "astr",
+      "value": 135
+    },
+    {
+      "id": 506614,
+      "field": "aint",
+      "value": 139
+    },
+    {
+      "id": 506758,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 506762,
+      "field": "aint",
+      "value": 132
+    },
+    {
+      "id": 506862,
+      "field": "aagi",
+      "value": 140
+    },
+    {
+      "id": 506866,
+      "field": "awis",
+      "value": 132
+    },
+    {
+      "id": 520969,
+      "field": "adex",
+      "value": 134
+    },
+    {
+      "id": 521367,
+      "field": "asta",
+      "value": 135
+    },
+    {
+      "id": 521369,
+      "field": "asta",
+      "value": 139
+    },
+    {
+      "id": 522471,
+      "field": "aagi",
+      "value": 135
+    },
+    {
+      "id": 522474,
+      "field": "acha",
+      "value": 139
+    },
+    {
+      "id": 522474,
+      "field": "aint",
+      "value": 152
+    },
+    {
+      "id": 522673,
+      "field": "acha",
+      "value": 149
+    },
+    {
+      "id": 522673,
+      "field": "asta",
+      "value": 149
+    },
+    {
+      "id": 522674,
+      "field": "astr",
+      "value": 129
+    },
+    {
+      "id": 527323,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 527722,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 527726,
+      "field": "adex",
+      "value": 134
+    },
+    {
+      "id": 527726,
+      "field": "aint",
+      "value": 137
+    },
+    {
+      "id": 528126,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 528128,
+      "field": "aagi",
+      "value": 129
+    },
+    {
+      "id": 528129,
+      "field": "adex",
+      "value": 139
+    },
+    {
+      "id": 528130,
+      "field": "aagi",
+      "value": 135
+    },
+    {
+      "id": 528527,
+      "field": "aint",
+      "value": 137
+    },
+    {
+      "id": 528529,
+      "field": "aagi",
+      "value": 130
+    },
+    {
+      "id": 528530,
+      "field": "aagi",
+      "value": 139
+    },
+    {
+      "id": 528530,
+      "field": "astr",
+      "value": 135
+    },
+    {
+      "id": 528531,
+      "field": "aint",
+      "value": 140
+    },
+    {
+      "id": 528532,
+      "field": "adex",
+      "value": 139
+    },
+    {
+      "id": 529472,
+      "field": "aint",
+      "value": 130
+    },
+    {
+      "id": 529473,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 547399,
+      "field": "astr",
+      "value": 135
+    },
+    {
+      "id": 547400,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 547401,
+      "field": "asta",
+      "value": 137
+    },
+    {
+      "id": 547406,
+      "field": "aagi",
+      "value": 129
+    },
+    {
+      "id": 602593,
+      "field": "acha",
+      "value": 200
+    },
+    {
+      "id": 613555,
+      "field": "adex",
+      "value": 200
+    },
+    {
+      "id": 632801,
+      "field": "adex",
+      "value": 200
+    },
+    {
+      "id": 634116,
+      "field": "acha",
+      "value": 160
+    },
+    {
+      "id": 634184,
+      "field": "asta",
+      "value": 140
+    },
+    {
+      "id": 654816,
+      "field": "asta",
+      "value": 152
+    },
+    {
+      "id": 654818,
+      "field": "aagi",
+      "value": 138
+    },
+    {
+      "id": 655008,
+      "field": "adex",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "aagi",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "astr",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "awis",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "acha",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "asta",
+      "value": 200
+    },
+    {
+      "id": 655008,
+      "field": "aint",
+      "value": 200
+    },
+    {
+      "id": 656116,
+      "field": "asta",
+      "value": 152
+    },
+    {
+      "id": 656118,
+      "field": "aagi",
+      "value": 138
+    },
+    {
+      "id": 662934,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 662935,
+      "field": "aagi",
+      "value": 156
+    },
+    {
+      "id": 662935,
+      "field": "asta",
+      "value": 152
+    },
+    {
+      "id": 662936,
+      "field": "astr",
+      "value": 158
+    },
+    {
+      "id": 662998,
+      "field": "adex",
+      "value": 150
+    },
+    {
+      "id": 662998,
+      "field": "acha",
+      "value": 170
+    },
+    {
+      "id": 662998,
+      "field": "aint",
+      "value": 182
+    },
+    {
+      "id": 663772,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 663772,
+      "field": "asta",
+      "value": 150
+    },
+    {
+      "id": 676168,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 676211,
+      "field": "aagi",
+      "value": 130
+    },
+    {
+      "id": 676515,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 676515,
+      "field": "aagi",
+      "value": 130
+    },
+    {
+      "id": 676515,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 676515,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 679815,
+      "field": "adex",
+      "value": 140
+    },
+    {
+      "id": 679853,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 693858,
+      "field": "acha",
+      "value": 134
+    },
+    {
+      "id": 699795,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 699795,
+      "field": "aagi",
+      "value": 130
+    },
+    {
+      "id": 699795,
+      "field": "astr",
+      "value": 130
+    },
+    {
+      "id": 699795,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 702547,
+      "field": "astr",
+      "value": 156
+    },
+    {
+      "id": 702549,
+      "field": "awis",
+      "value": 138
+    },
+    {
+      "id": 702549,
+      "field": "aint",
+      "value": 132
+    },
+    {
+      "id": 702583,
+      "field": "acha",
+      "value": 140
+    },
+    {
+      "id": 702587,
+      "field": "aint",
+      "value": 152
+    },
+    {
+      "id": 702653,
+      "field": "adex",
+      "value": 128
+    },
+    {
+      "id": 702653,
+      "field": "aint",
+      "value": 138
+    },
+    {
+      "id": 702658,
+      "field": "aagi",
+      "value": 128
+    },
+    {
+      "id": 702658,
+      "field": "acha",
+      "value": 146
+    },
+    {
+      "id": 702659,
+      "field": "aagi",
+      "value": 136
+    },
+    {
+      "id": 702659,
+      "field": "acha",
+      "value": 148
+    },
+    {
+      "id": 702664,
+      "field": "adex",
+      "value": 152
+    },
+    {
+      "id": 702664,
+      "field": "aint",
+      "value": 152
+    },
+    {
+      "id": 702682,
+      "field": "aagi",
+      "value": 174
+    },
+    {
+      "id": 702682,
+      "field": "astr",
+      "value": 134
+    },
+    {
+      "id": 702682,
+      "field": "acha",
+      "value": 138
+    },
+    {
+      "id": 702682,
+      "field": "asta",
+      "value": 134
+    },
+    {
+      "id": 702682,
+      "field": "aint",
+      "value": 150
+    },
+    {
+      "id": 705959,
+      "field": "aint",
+      "value": 130
+    },
+    {
+      "id": 706534,
+      "field": "aagi",
+      "value": 136
+    },
+    {
+      "id": 706534,
+      "field": "awis",
+      "value": 136
+    },
+    {
+      "id": 706539,
+      "field": "astr",
+      "value": 132
+    },
+    {
+      "id": 706539,
+      "field": "awis",
+      "value": 140
+    },
+    {
+      "id": 706541,
+      "field": "adex",
+      "value": 148
+    },
+    {
+      "id": 706542,
+      "field": "aagi",
+      "value": 144
+    },
+    {
+      "id": 706542,
+      "field": "astr",
+      "value": 164
+    },
+    {
+      "id": 706614,
+      "field": "aagi",
+      "value": 144
+    },
+    {
+      "id": 706614,
+      "field": "aint",
+      "value": 168
+    },
+    {
+      "id": 706758,
+      "field": "adex",
+      "value": 160
+    },
+    {
+      "id": 706758,
+      "field": "astr",
+      "value": 152
+    },
+    {
+      "id": 706758,
+      "field": "asta",
+      "value": 144
+    },
+    {
+      "id": 706762,
+      "field": "aint",
+      "value": 160
+    },
+    {
+      "id": 706765,
+      "field": "aagi",
+      "value": 128
+    },
+    {
+      "id": 706765,
+      "field": "awis",
+      "value": 136
+    },
+    {
+      "id": 706765,
+      "field": "aint",
+      "value": 128
+    },
+    {
+      "id": 706766,
+      "field": "aagi",
+      "value": 136
+    },
+    {
+      "id": 706766,
+      "field": "aint",
+      "value": 128
+    },
+    {
+      "id": 706857,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 706862,
+      "field": "aagi",
+      "value": 170
+    },
+    {
+      "id": 706862,
+      "field": "awis",
+      "value": 150
+    },
+    {
+      "id": 706865,
+      "field": "awis",
+      "value": 130
+    },
+    {
+      "id": 706865,
+      "field": "acha",
+      "value": 130
+    },
+    {
+      "id": 706865,
+      "field": "aint",
+      "value": 130
+    },
+    {
+      "id": 706866,
+      "field": "awis",
+      "value": 160
+    },
+    {
+      "id": 710291,
+      "field": "awis",
+      "value": 138
+    },
+    {
+      "id": 710291,
+      "field": "asta",
+      "value": 128
+    },
+    {
+      "id": 710294,
+      "field": "asta",
+      "value": 150
+    },
+    {
+      "id": 710794,
+      "field": "asta",
+      "value": 152
+    },
+    {
+      "id": 711221,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 711521,
+      "field": "adex",
+      "value": 140
+    },
+    {
+      "id": 711821,
+      "field": "aint",
+      "value": 140
+    },
+    {
+      "id": 711880,
+      "field": "aint",
+      "value": 140
+    },
+    {
+      "id": 720164,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 720165,
+      "field": "acha",
+      "value": 134
+    },
+    {
+      "id": 720166,
+      "field": "astr",
+      "value": 128
+    },
+    {
+      "id": 720166,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 720168,
+      "field": "adex",
+      "value": 138
+    },
+    {
+      "id": 720168,
+      "field": "aint",
+      "value": 132
+    },
+    {
+      "id": 720568,
+      "field": "adex",
+      "value": 144
+    },
+    {
+      "id": 720568,
+      "field": "awis",
+      "value": 128
+    },
+    {
+      "id": 720569,
+      "field": "aagi",
+      "value": 136
+    },
+    {
+      "id": 720570,
+      "field": "aint",
+      "value": 134
+    },
+    {
+      "id": 720571,
+      "field": "awis",
+      "value": 128
+    },
+    {
+      "id": 720571,
+      "field": "aint",
+      "value": 154
+    },
+    {
+      "id": 720572,
+      "field": "aint",
+      "value": 128
+    },
+    {
+      "id": 720573,
+      "field": "awis",
+      "value": 132
+    },
+    {
+      "id": 720573,
+      "field": "asta",
+      "value": 134
+    },
+    {
+      "id": 720967,
+      "field": "asta",
+      "value": 138
+    },
+    {
+      "id": 720968,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 720969,
+      "field": "adex",
+      "value": 162
+    },
+    {
+      "id": 720972,
+      "field": "aagi",
+      "value": 150
+    },
+    {
+      "id": 721367,
+      "field": "astr",
+      "value": 142
+    },
+    {
+      "id": 721367,
+      "field": "asta",
+      "value": 164
+    },
+    {
+      "id": 721368,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 721369,
+      "field": "asta",
+      "value": 168
+    },
+    {
+      "id": 721370,
+      "field": "aagi",
+      "value": 134
+    },
+    {
+      "id": 721371,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 721371,
+      "field": "aagi",
+      "value": 144
+    },
+    {
+      "id": 721371,
+      "field": "asta",
+      "value": 134
+    },
+    {
+      "id": 721372,
+      "field": "asta",
+      "value": 144
+    },
+    {
+      "id": 721372,
+      "field": "aint",
+      "value": 136
+    },
+    {
+      "id": 722062,
+      "field": "asta",
+      "value": 152
+    },
+    {
+      "id": 722063,
+      "field": "acha",
+      "value": 130
+    },
+    {
+      "id": 722268,
+      "field": "adex",
+      "value": 134
+    },
+    {
+      "id": 722269,
+      "field": "awis",
+      "value": 136
+    },
+    {
+      "id": 722269,
+      "field": "acha",
+      "value": 130
+    },
+    {
+      "id": 722270,
+      "field": "aagi",
+      "value": 132
+    },
+    {
+      "id": 722471,
+      "field": "aagi",
+      "value": 164
+    },
+    {
+      "id": 722472,
+      "field": "astr",
+      "value": 128
+    },
+    {
+      "id": 722472,
+      "field": "asta",
+      "value": 148
+    },
+    {
+      "id": 722473,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 722473,
+      "field": "aagi",
+      "value": 150
+    },
+    {
+      "id": 722474,
+      "field": "adex",
+      "value": 152
+    },
+    {
+      "id": 722474,
+      "field": "acha",
+      "value": 168
+    },
+    {
+      "id": 722474,
+      "field": "aint",
+      "value": 184
+    },
+    {
+      "id": 722672,
+      "field": "astr",
+      "value": 144
+    },
+    {
+      "id": 722673,
+      "field": "acha",
+      "value": 180
+    },
+    {
+      "id": 722673,
+      "field": "asta",
+      "value": 180
+    },
+    {
+      "id": 722674,
+      "field": "astr",
+      "value": 156
+    },
+    {
+      "id": 722675,
+      "field": "adex",
+      "value": 146
+    },
+    {
+      "id": 722675,
+      "field": "acha",
+      "value": 144
+    },
+    {
+      "id": 727323,
+      "field": "adex",
+      "value": 160
+    },
+    {
+      "id": 727323,
+      "field": "acha",
+      "value": 148
+    },
+    {
+      "id": 727324,
+      "field": "adex",
+      "value": 150
+    },
+    {
+      "id": 727325,
+      "field": "acha",
+      "value": 150
+    },
+    {
+      "id": 727326,
+      "field": "adex",
+      "value": 154
+    },
+    {
+      "id": 727326,
+      "field": "asta",
+      "value": 132
+    },
+    {
+      "id": 727722,
+      "field": "astr",
+      "value": 158
+    },
+    {
+      "id": 727723,
+      "field": "acha",
+      "value": 136
+    },
+    {
+      "id": 727724,
+      "field": "aint",
+      "value": 134
+    },
+    {
+      "id": 727725,
+      "field": "asta",
+      "value": 144
+    },
+    {
+      "id": 727726,
+      "field": "adex",
+      "value": 162
+    },
+    {
+      "id": 727726,
+      "field": "acha",
+      "value": 134
+    },
+    {
+      "id": 727726,
+      "field": "aint",
+      "value": 166
+    },
+    {
+      "id": 728126,
+      "field": "astr",
+      "value": 132
+    },
+    {
+      "id": 728126,
+      "field": "asta",
+      "value": 158
+    },
+    {
+      "id": 728127,
+      "field": "aagi",
+      "value": 146
+    },
+    {
+      "id": 728127,
+      "field": "asta",
+      "value": 150
+    },
+    {
+      "id": 728128,
+      "field": "aagi",
+      "value": 156
+    },
+    {
+      "id": 728128,
+      "field": "awis",
+      "value": 138
+    },
+    {
+      "id": 728128,
+      "field": "asta",
+      "value": 134
+    },
+    {
+      "id": 728129,
+      "field": "adex",
+      "value": 168
+    },
+    {
+      "id": 728130,
+      "field": "aagi",
+      "value": 164
+    },
+    {
+      "id": 728130,
+      "field": "acha",
+      "value": 132
+    },
+    {
+      "id": 728131,
+      "field": "astr",
+      "value": 128
+    },
+    {
+      "id": 728526,
+      "field": "aagi",
+      "value": 136
+    },
+    {
+      "id": 728526,
+      "field": "awis",
+      "value": 144
+    },
+    {
+      "id": 728527,
+      "field": "astr",
+      "value": 146
+    },
+    {
+      "id": 728527,
+      "field": "aint",
+      "value": 166
+    },
+    {
+      "id": 728529,
+      "field": "aagi",
+      "value": 158
+    },
+    {
+      "id": 728530,
+      "field": "aagi",
+      "value": 168
+    },
+    {
+      "id": 728530,
+      "field": "astr",
+      "value": 164
+    },
+    {
+      "id": 728530,
+      "field": "awis",
+      "value": 148
+    },
+    {
+      "id": 728531,
+      "field": "adex",
+      "value": 136
+    },
+    {
+      "id": 728531,
+      "field": "asta",
+      "value": 144
+    },
+    {
+      "id": 728531,
+      "field": "aint",
+      "value": 170
+    },
+    {
+      "id": 728532,
+      "field": "adex",
+      "value": 168
+    },
+    {
+      "id": 728532,
+      "field": "acha",
+      "value": 130
+    },
+    {
+      "id": 728861,
+      "field": "adex",
+      "value": 136
+    },
+    {
+      "id": 728862,
+      "field": "aagi",
+      "value": 144
+    },
+    {
+      "id": 728862,
+      "field": "aint",
+      "value": 146
+    },
+    {
+      "id": 729062,
+      "field": "awis",
+      "value": 152
+    },
+    {
+      "id": 729062,
+      "field": "asta",
+      "value": 128
+    },
+    {
+      "id": 729063,
+      "field": "asta",
+      "value": 146
+    },
+    {
+      "id": 729063,
+      "field": "aint",
+      "value": 146
+    },
+    {
+      "id": 729271,
+      "field": "adex",
+      "value": 130
+    },
+    {
+      "id": 729272,
+      "field": "astr",
+      "value": 136
+    },
+    {
+      "id": 729272,
+      "field": "awis",
+      "value": 144
+    },
+    {
+      "id": 729273,
+      "field": "adex",
+      "value": 128
+    },
+    {
+      "id": 729273,
+      "field": "aagi",
+      "value": 152
+    },
+    {
+      "id": 729273,
+      "field": "acha",
+      "value": 142
+    },
+    {
+      "id": 729273,
+      "field": "asta",
+      "value": 154
+    },
+    {
+      "id": 729470,
+      "field": "acha",
+      "value": 136
+    },
+    {
+      "id": 729471,
+      "field": "awis",
+      "value": 144
+    },
+    {
+      "id": 729472,
+      "field": "adex",
+      "value": 150
+    },
+    {
+      "id": 729472,
+      "field": "aint",
+      "value": 158
+    },
+    {
+      "id": 729473,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 729473,
+      "field": "aagi",
+      "value": 134
+    },
+    {
+      "id": 729473,
+      "field": "astr",
+      "value": 134
+    },
+    {
+      "id": 729473,
+      "field": "asta",
+      "value": 158
+    },
+    {
+      "id": 729474,
+      "field": "adex",
+      "value": 146
+    },
+    {
+      "id": 729474,
+      "field": "aagi",
+      "value": 140
+    },
+    {
+      "id": 747307,
+      "field": "acha",
+      "value": 132
+    },
+    {
+      "id": 747307,
+      "field": "asta",
+      "value": 130
+    },
+    {
+      "id": 747399,
+      "field": "aagi",
+      "value": 128
+    },
+    {
+      "id": 747399,
+      "field": "astr",
+      "value": 164
+    },
+    {
+      "id": 747399,
+      "field": "asta",
+      "value": 128
+    },
+    {
+      "id": 747400,
+      "field": "adex",
+      "value": 160
+    },
+    {
+      "id": 747400,
+      "field": "aagi",
+      "value": 128
+    },
+    {
+      "id": 747400,
+      "field": "awis",
+      "value": 128
+    },
+    {
+      "id": 747400,
+      "field": "aint",
+      "value": 134
+    },
+    {
+      "id": 747401,
+      "field": "adex",
+      "value": 128
+    },
+    {
+      "id": 747401,
+      "field": "aagi",
+      "value": 148
+    },
+    {
+      "id": 747401,
+      "field": "asta",
+      "value": 166
+    },
+    {
+      "id": 747402,
+      "field": "adex",
+      "value": 134
+    },
+    {
+      "id": 747402,
+      "field": "astr",
+      "value": 128
+    },
+    {
+      "id": 747402,
+      "field": "acha",
+      "value": 148
+    },
+    {
+      "id": 747402,
+      "field": "aint",
+      "value": 128
+    },
+    {
+      "id": 747403,
+      "field": "acha",
+      "value": 140
+    },
+    {
+      "id": 747403,
+      "field": "aint",
+      "value": 130
+    },
+    {
+      "id": 747404,
+      "field": "adex",
+      "value": 140
+    },
+    {
+      "id": 747404,
+      "field": "aagi",
+      "value": 154
+    },
+    {
+      "id": 747405,
+      "field": "aagi",
+      "value": 128
+    },
+    {
+      "id": 747405,
+      "field": "awis",
+      "value": 146
+    },
+    {
+      "id": 747405,
+      "field": "asta",
+      "value": 154
+    },
+    {
+      "id": 747406,
+      "field": "aagi",
+      "value": 156
+    },
+    {
+      "id": 747407,
+      "field": "adex",
+      "value": 132
+    },
+    {
+      "id": 747407,
+      "field": "acha",
+      "value": 154
+    },
+    {
+      "id": 747408,
+      "field": "adex",
+      "value": 128
+    },
+    {
+      "id": 747408,
+      "field": "acha",
+      "value": 128
+    },
+    {
+      "id": 747408,
+      "field": "asta",
+      "value": 142
+    },
+    {
+      "id": 747408,
+      "field": "aint",
+      "value": 132
+    }
+  ],
+  "source_sha256": "a38060c31e7f402f38e7894e6625de34221201d492f2aa566d17627f2e683aee",
+  "files": {
+    "forward.sql.gz": {
+      "sha256": "53133d1d50d64e2e6b713d99bdcc78edd3fb78425fa91a063e898e2f1e1f14a5",
+      "sql_sha256": "db1a3a8405369d283952ae46c070c020292adb2fda7393f06104c7296d342755",
+      "sql_bytes": 43926614
+    },
+    "rollback.sql.gz": {
+      "sha256": "c7200e1b77990d63f4790a9b0b55e1440943329877aa4508a7958ae47a8fc622",
+      "sql_sha256": "555685d7d4012bb03496f66c00500efefde92807e952796fa557e9a959d5ed2a",
+      "sql_bytes": 43562292
+    }
+  }
+}
