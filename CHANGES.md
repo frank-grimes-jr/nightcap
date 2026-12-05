@@ -1,3 +1,7 @@
+## December 5, 2026 · Dev production prerequisite integration
+
+Merged pinned production main1884c7694 into the rounding dev candidate, retaining dev-only capacity and rounding work. Removed duplicate AA auto-merge blocks and obsolete Hate B preview pages now supplied by the live catalog. Native source matches the pinned baseline apart from the two rounded guard headers. [Integration provenance and checks](docs/items/stat-rounding-20261205/dev-integration.md). This source integration does not deploy a runtime or publish the wiki.
+
 ## December 5, 2026 · Existing gear rounding candidate
 
 The first test attempt safely held before opening because compiled dungeon and Last Lantern reward guards still expected original custom stats. Deterministic generation now rounds only approved stat literals in those strict native guards. A paired zone/data release and full consumer rehearsal are required; the data-only attempt must not be replayed. Production is unchanged pending validation.

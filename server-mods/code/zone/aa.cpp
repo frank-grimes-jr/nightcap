@@ -1596,14 +1596,6 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 		Message(Chat::Red, "This ability has no available cooldown slot. Please report this to a GM.");
 		return;
 	}
-	if (ability->id == NightcapItemXPAA::Family && rank_id == NightcapItemXPAA::RankID) {
-		NightcapLoot::AttuneItem(this);
-		SendAlternateAdvancementTimer(ability->id, 0, time(nullptr));
-		return;
-	}
-	if (ability->id == NightcapImitateDeath::Family) {
-		p_timers.Clear(&database, pTimerAAStart + ability->id);
-	}
 	//check cooldown
 	if (ability->id == NightcapItemXPAA::Family && rank_id == NightcapItemXPAA::RankID) {
 		NightcapLoot::AttuneItem(this);
@@ -1636,7 +1628,7 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 	}
 
 	int timer_duration = rank->recast_time - GetAlternateAdvancementCooldownReduction(rank);
-	if (ability->id == NightcapImitateDeath::Family || timer_duration < 0) {
+	if (timer_duration < 0) {
 		timer_duration = 0;
 	}
 	if (ability->id == NightcapImitateDeath::Family) { timer_duration = 0; }
@@ -2082,13 +2074,6 @@ void Zone::LoadAlternateAdvancement() {
 	}
 	if (!NightcapItemXPAA::Install(aa_abilities, aa_ranks)) {
 		// A conflicting catalog cannot safely resolve an earned native rank.
-		aa_abilities.clear();
-		aa_ranks.clear();
-		LogError("Item Attunement AA allocation collision; refusing ambiguous AA catalog");
-		return;
-	}
-
-	if (!NightcapItemXPAA::Install(aa_abilities, aa_ranks)) {
 		aa_abilities.clear();
 		aa_ranks.clear();
 		LogError("Item Attunement AA allocation collision; refusing ambiguous AA catalog");

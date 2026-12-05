@@ -560,22 +560,6 @@ void completion_pulses() {
  Client c;own(c,258);c.PublishAACompletion(-1);
  check(c.actions.empty(),"invalid completion rank emitted unrelated cooldown pulse");
 }
-void item_attunement_activation() {
- add_rank(NightcapItemXPAA::Family,NightcapItemXPAA::RankID,1,8,0,0,0,65535);
- Client c;c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
- check(c.casts.empty(),"unearned Item Attunement activated");
- own(c,NightcapItemXPAA::RankID);
- c.SendAlternateAdvancementRank(NightcapItemXPAA::Family,1);
- check(c.catalog.back().spell_refresh==1,"Item Attunement Make Hotkey must be enabled");
- c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
- c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
- check(c.casts==std::vector<int>{NightcapItemXPAA::RankID,NightcapItemXPAA::RankID},"repeated conversion dispatch");
- check(c.actions.size()==2 && c.actions.back().begin==0 && c.actions.back().end==clock_now,"conversion ready packets");
- check(!c.p_timers.Get(pTimerAAStart+NightcapItemXPAA::Family),"conversion must not start a timer");
- c.valid=false;c.ActivateAlternateAdvancementAbility(NightcapItemXPAA::RankID,99);
- check(c.casts.size()==2,"invalid ownership activated conversion");
-}
-
 int main(int argc,char** argv) {
  try {
   check(argc==2,"scenario required");content();std::string s=argv[1];

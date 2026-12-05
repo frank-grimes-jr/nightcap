@@ -54,8 +54,6 @@ def catalog_articles():
             elif i['socket']:
                 body += '<p>Includes one type-22 augment socket. See <a href="zone-hunt.html#sockets">the augment guide</a>.</p>'
             body += f'<h2 id="source">Where to find it</h2><p>From the <a href="zone-{z["slug"]}.html">{e(z["name"])}</a> reward pool. This family rolls at {rate(z["slug"],i["kind"])} per eligible kill, followed by the quality roll. <strong>{QUALITIES[i["tier"]]}</strong> is {[60,30,8,2][i["tier"]]}% of successful family rolls, not of all kills. See the zone page for eligibility.</p>'
-            if i['kind'] == 'Augment':
-                body += '<p><strong>Not released:</strong> the <a href="zone-hunt.html#regular-combat-preview">November 6 augment eligibility candidate</a> broadens this augment family at the same rate.</p>'
             body += '<h2 id="quality">Quality family</h2><ul>'
             for sibling in rows:
                 if sibling['kind'] == i['kind']:
