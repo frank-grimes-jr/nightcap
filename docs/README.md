@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [THJ AA completion candidate, reward evidence, client pairing and in-game QA](releases/thj-aa-completion/README.md)
+
 - [Classic balance: rounded stats, healing/melee validation, deployment receipts and player QA](balance/classic-20261204/README.md)
 
 - [Item Attunement AA: verified production release and exact player QA](releases/item-attunement-20261203/README.md)

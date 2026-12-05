@@ -7,6 +7,8 @@
 #include <map>
 
 namespace NightcapPetArmor {
+inline constexpr uint32 DimensionalRingID = 990055;
+inline constexpr uint32 DimensionalArmoryRank = 16001;
 // Keep the first eight protocol indices and persisted native slot IDs stable.
 // Capacity counts occupied locations, not the number of available locations.
 inline constexpr std::array<int16, 22> Slots = {

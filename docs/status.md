@@ -1,3 +1,7 @@
+## December 5, 2026 · THJ AA completion candidate
+
+The December 5 candidate covers 2,111 ranks in 573 Nightcap families. It adds five abilities, expands combat chains, corrects class access and restores one-charge glyphs and corroborated grant routes. Thirteen archive-only rewards remain recorded for research. The paired release requires world, zone, quest Lua, AA/item/spell content, caches and both RoF2 text assets. Commonlands recall remains available. Production deployment and in-game acceptance are pending. [Scope and QA](releases/thj-aa-completion/README.md)
+
 ## December 4, 2026 · Item Attunement spends all points
 
 Deployed main346d31975 after the owner requested one-click full-wallet training with no confirmation. A single guarded item/profile update sets unspent AA points to zero and permanently accounts for every point. Invalid training costs nothing; valid final-tier excess is lost. The per-point XP price and existing free General rank stay. All12 workers run zone17ee7fc2 with stable identities and zero native, quest or database errors. Existing ownership/wallet/XP, fresh stopped backup, saved-state/market, rules, runtime files, caches and other services passed preservation checks. Signed game2026120401 changes one description line, retains149assets/URLs and verifies all150HTTPS files. Fully exit EQ and press Play for the updated text. Bulk player QA and public wiki publication remain open. [Evidence and exact QA](releases/item-attunement-all-20261204/README.md)

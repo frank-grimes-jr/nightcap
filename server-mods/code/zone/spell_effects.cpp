@@ -19,6 +19,7 @@
 
 #include "mob.h"
 #include "nightcap_sympathetic.h"
+#include "nightcap_aa_execute.h"
 #include "nightcap_heroic_cast.h"
 #include "nightcap_fixed_aa_duration.h"
 
@@ -308,6 +309,12 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 						}
 						else {
 							dmg = direct_damage(dmg);
+						}
+						if (spell_id == 32336 && caster->IsClient() && dmg < 0) {
+							dmg = -NightcapAAExecute::Damage(caster, this, -dmg);
+							if (!dmg) {
+								break;
+							}
 						}
 						caster->ResourceTap(-dmg, spell_id);
 					}
@@ -2875,8 +2882,7 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 			{
 				if (RuleB(Spells, NightcapTHJBehaviors) && caster && caster->IsClient() && NightcapTHJ::ManaBurn(spell_id)) {
 					const int64 spent = NightcapTHJ::PercentMana(caster->GetMaxMana(), NightcapTHJ::ResourcePercent(spell_id));
-					// Native4:1 damage calibration. SpellFinished owns the single debit.
-					Damage(caster, spent * 4, spell_id, spell.skill, false, buffslot, false);
+					Damage(caster, NightcapTHJ::ManaBurnDamage(spell_id, spent), spell_id, spell.skill, false, buffslot, false);
 					break;
 				}
 				int32 max_mana = spell.base_value[i];
@@ -3508,6 +3514,9 @@ int64 Mob::CalcSpellEffectValue(uint16 spell_id, int effect_id, int caster_level
 		return 0;
 
 	effect_value = CalcSpellEffectValue_formula(formula, base_value, max_value, caster_level, spell_id, ticsremaining);
+	if (IsClient() && NightcapTHJ::WarlordsTenacity(spell_id)) {
+		effect_value = NightcapTHJ::TenacityValue(effect_value, caster_level);
+	}
 
 	// this doesn't actually need to be a song to get mods, just the right skill
 	if (EQ::skills::IsBardInstrumentSkill(spells[spell_id].skill)

@@ -1,4 +1,6 @@
 #include "zone/earned_titles.h"
+#include "zone/advanced_loot_inventory.h"
+#include "common/aa_learning_items.h"
 #include "common/cairnwright.h"
 #include "zone/advanced_loot.h"
 /*	EQEMu: Everquest Server Emulator
@@ -47,6 +49,8 @@
 #include "common/skill_caps.h"
 #include "common/spdat.h"
 #include "common/strings.h"
+#include "common/say_link.h"
+#include <sstream>
 #include "common/zone_store.h"
 #include "zone/bot_command.h"
 #include "zone/cheat_manager.h"
@@ -1043,6 +1047,41 @@ bool Client::ExpendEarnedAACharge(uint32 first_rank_id)
 	return PersistEarnedAARemoval(first_rank_id, true);
 }
 
+bool Client::DeliverSingleChargeAA(AA::Rank *rank, const std::function<bool()> &deliver)
+{
+	if (!rank || !rank->base_ability || rank->base_ability->charges != 1 || rank->cost < 0 ||
+		!CanUseAlternateAdvancementRank(rank)) { return false; }
+	const uint32 first = rank->base_ability->first_rank_id;
+	const uint32 family = rank->base_ability->id;
+	const auto owned = m_earned_aa_ranks.find(first);
+	if (owned == m_earned_aa_ranks.end() || owned->second.first != rank->current_value ||
+		owned->second.second != 1) { return false; }
+	const auto original = owned->second;
+	const uint32 cost = rank->cost;
+	// An uncertain debit must never deliver a repeatable in-world effect.
+	if (!ExpendEarnedAACharge(first)) { return false; }
+	if (deliver()) {
+		CalcBonuses();
+		SendAlternateAdvancementPoints();
+		return true;
+	}
+	// Stacking, a rejected target or a missing pet can still reject delivery.
+	// Restore just this family, preserving any other changes made by spell events.
+	if (HasValidEarnedAAState() && !m_earned_aa_ranks.count(first) && !aa_ranks.count(family) &&
+		m_epp.expended_aa >= cost) {
+		auto earned = m_earned_aa_ranks;
+		auto usable = aa_ranks;
+		earned[first] = original;
+		if (CanUseAlternateAdvancementRank(rank)) { usable[family] = original; }
+		if (PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints(), m_epp.expended_aa - cost)) {
+			return false;
+		}
+	}
+	InvalidateEarnedAAState();
+	Message(Chat::Red, "Your glyph charge could not be restored. Please reconnect and contact a GM.");
+	return false;
+}
+
 bool Client::PersistEarnedAARemoval(uint32 first_rank_id, bool consume_charge)
 {
 	if (!m_earned_aa_valid) {
@@ -1103,6 +1142,12 @@ void Client::InvalidateMulticlassState()
 bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
 	const MulticlassReleaseState *release)
 {
+	return PersistEarnedAAState(std::move(earned), std::move(usable), wallet, expended, release, INVALID_INDEX);
+}
+
+bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
+	const MulticlassReleaseState *release, int16 study_slot)
+{
 	if (!m_earned_aa_valid) {
 		return false;
 	}
@@ -1147,6 +1192,19 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 			"AND ENGINE='InnoDB'"), false);
 		if (!engines.Success() || engines.RowCount() != 1 || Strings::ToUnsignedInt(engines.begin()[0]) != 4) { return false; }
 	}
+	const bool studying = study_slot != INVALID_INDEX;
+	bool consume_tome = false;
+	if (studying) {
+		const auto item = m_inv.GetItem(study_slot);
+		const auto tome = item ? NightcapAALearning::Find(item->GetID()) : nullptr;
+		if (!tome || item->GetEvolveUniqueID()) { return false; }
+		consume_tome = tome->Expendable();
+		auto engines = database.QueryDatabase(std::string(
+			"SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() "
+			"AND TABLE_NAME IN ('character_data','character_alternate_abilities','inventory') "
+			"AND ENGINE='InnoDB'"), false);
+		if (!engines.Success() || engines.RowCount() != 1 || Strings::ToUnsignedInt(engines.begin()[0]) != 3) { return false; }
+	}
 	auto transaction = database.QueryDatabase(std::string("SELECT @@in_transaction"), false);
 	if (!transaction.Success() || transaction.RowCount() != 1 ||
 		Strings::ToUnsignedInt(transaction.begin()[0]) != 0) {
@@ -1163,6 +1221,9 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 	auto failed = [&]() {
 		database.QueryDatabase(std::string("ROLLBACK"), false);
 		InvalidateEarnedAAState();
+		if (studying) {
+			QuarantineItemTransfer("Reconnect to reload your saved tome and AA ownership.");
+		}
 		LogError("AA ownership change not acknowledged for [{}]; reconnect before further AA mutations", CharacterID());
 		Message(Chat::Red, "The AA change could not be saved. Please reconnect before continuing.");
 		return false;
@@ -1173,6 +1234,7 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 		Strings::ToUnsignedInt(character.begin()[0]) != m_epp.expended_aa) {
 		return failed();
 	}
+	if (studying && !NightcapLoot::StudyLearningItem(this, study_slot)) { return failed(); }
 	if (release) {
 		auto classes = database.QueryDatabase(fmt::format(
 			"SELECT COALESCE(class2,0),COALESCE(class3,0) FROM character_multiclass WHERE character_id={} FOR UPDATE", CharacterID()), false);
@@ -1231,6 +1293,7 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 	auto points = database.QueryDatabase(fmt::format(
 		"UPDATE character_data SET aa_points={},aa_points_spent={},e_expended_aa_spent={} WHERE id={}",
 		wallet, spent, expended, CharacterID()), false);
+	// DBcore connects with CLIENT_FOUND_ROWS, including for zero-point scrolls.
 	if (!points.Success() || points.RowsAffected() != 1 ||
 		!database.QueryDatabase(std::string("COMMIT"), false).Success()) {
 		return failed();
@@ -1248,6 +1311,14 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 	m_epp.expended_aa = static_cast<uint32>(expended);
 	memset(m_pp.aa_array, 0, sizeof(m_pp.aa_array));
 	std::copy(profile.begin(), profile.end(), std::begin(m_pp.aa_array));
+	if (consume_tome) {
+		try {
+			DeleteItemInInventory(study_slot, 1, true, false);
+		} catch (...) {
+			QuarantineItemTransfer("Your ability was saved. Reconnect to reload your inventory.");
+			return false;
+		}
+	}
 	return true;
 }
 
@@ -9614,7 +9685,10 @@ uint32 Client::GetMoney(uint8 type, uint8 subtype) {
 }
 
 int Client::GetAccountAge() {
-	return (time(nullptr) - GetAccountCreation());
+	const auto created = GetAccountCreation();
+	const auto now = time(nullptr);
+	if (!created || now <= created) { return 0; }
+	return static_cast<int>(std::min<time_t>(now - created, std::numeric_limits<int>::max()));
 }
 
 void Client::CheckRegionTypeChanges()
@@ -12081,8 +12155,10 @@ uint16 Client::GetClassTrackingDistanceMultiplier(uint16 class_) {
 }
 
 bool Client::CanThisClassTrack() {
-	return (GetClassTrackingDistanceMultiplier(GetClass()) > 0) ? true : false;
+	return GetClassTrackingDistanceMultiplier(GetClass()) > 0 || GetAAByAAID(NightcapAwareness::Family) > 0;
 }
+
+#include "situational_awareness.inc"
 
 void Client::ReconnectUCS()
 {
@@ -12204,6 +12280,7 @@ void Client::Undye()
 
 void Client::SetTrackingID(uint32 entity_id)
 {
+	m_awareness_tracked = {};
 	if (!entity_id) {
 		TrackingID = 0;
 		return;

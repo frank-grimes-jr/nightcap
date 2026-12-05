@@ -428,7 +428,7 @@ const char *Lua_Client::AccountName() {
 
 int Lua_Client::GetAccountAge() {
 	Lua_Safe_Call_Int();
-	return time(nullptr) - self->GetAccountCreation();
+	return self->GetAccountAge();
 }
 
 int16 Lua_Client::Admin() {

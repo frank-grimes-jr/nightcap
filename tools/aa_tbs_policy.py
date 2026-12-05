@@ -26,7 +26,8 @@ def compile_policy(tables, config):
             continue
         max_ranks = config['rank_caps'].get(str(aid), config['default_max_ranks'])
         permitted = (aid > 0 and ability.get('category') not in (3, 4)
-                     and aid not in config['deferred_abilities'] and not ability.get('charges', 0)
+                     and aid not in config['deferred_abilities']
+                     and (not ability.get('charges', 0) or aid in config.get('charged_exceptions', []))
                      and (not ability.get('grant_only') or aid in config['grant_only_exceptions']))
         rid, ordinal, seen, inherited = ability['first_rank_id'], 0, set(), {}
         while rid in ranks:
@@ -44,7 +45,7 @@ def compile_policy(tables, config):
                 rank['expansion'] <= config['expansion_max'] or aid in config['later_exceptions'])
             if permitted:
                 candidates[aid, ordinal] = {'rank_id': rid, 'ability_id': aid, 'ordinal': ordinal,
-                    'level': 1, 'expansion': rank['expansion'],
+                    'level': config.get('minimum_levels', {}).get(str(aid), 1), 'expansion': rank['expansion'],
                     'classes': ability['classes'], 'name': ability.get('name', str(aid)),
                     'prereqs': dict(inherited)}
             rid = rank['next_id']

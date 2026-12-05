@@ -1,0 +1,15 @@
+{
+  "signed_baseline": 2026120401,
+  "unsigned_candidates": {
+    "dbstr_us.txt": {
+      "before_sha256": "1fd3fb777006213f94ac59037068d1f2ec7ae4d51f8c0f99aec45dfd9425e93b",
+      "bytes": 6368361,
+      "after_sha256": "8275a51e3a9c9bd118c0ee228f445895ea03d2f007acfee59b451b3cf2b41549"
+    },
+    "spells_us.txt": {
+      "before_sha256": "63067836b4b903dab1804d15bf1a1f73502ddc998a1a8ab9fdd5675b2780498b",
+      "bytes": 28163308,
+      "after_sha256": "2204fa97fa2c5c0a294660b1ffe67e2355bd418874d1ba9a1d0f3ddf79d5bf98"
+    }
+  }
+}
