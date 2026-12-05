@@ -60,7 +60,8 @@
     "docs/items/visible-ornaments/README.md; production catalog and player instructions",
     "docs/combat/heroic-shield-ac/production/production-verified.json; December 4 deployed, encounter acceptance open",
     "docs/balance/classic-20261204/README.md and QA.md; Live testing; player acceptance remains open.",
-    "docs/releases/thj-aa-completion/README.md and POOL.md; December 5 candidate, player testing pending"
+    "docs/releases/thj-aa-completion/README.md and POOL.md; December 5 candidate, player testing pending",
+    "docs/items/stat-rounding-20261205/README.md; Candidate; not yet deployed."
   ],
   "keywords": [
     "#sellall",

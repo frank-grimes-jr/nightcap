@@ -28,7 +28,16 @@ locks all targets before writes, changes only24fields, and rolls back atomically
 on drift, missing rows or mismatched afterimages. Native int8/int32 cache layouts
 must be proved from each environment's actual compiler source root/VFS and loader;
 a probe compiled against another checkout is not evidence. Preserve each active
-image/client, including the newer production Item Attunement all-points build.
+source/client, including the newer production Item Attunement all-points build.
+
+Custom item stats are also compiled into dungeon and Last Lantern reward guards.
+Regenerate both strict native catalogs and their SQL expectations from authored
+inputs through tools/item_stat_contracts.py; never just bless observed live rows
+or loosen the guards. Pair the rebuilt zone with its rounded data. Preparation
+must exercise all schema/content checks on the disposable rounded fixture and
+the candidate's compiled CacheMatches against the actual generated item cache.
+The first data-only activation failed safely on test because it omitted this
+consumer check; retain its hold/recovery receipts and never replay activation.
 
 Evidence and player QA: docs/items/stat-rounding-20261205/ in the item-stat-rounding-20261205
 worktree. Tests separate policy, MariaDB atomic failure, native loadout balance,
@@ -41,11 +50,41 @@ rewards; update values only after verified deployment and verify any publication
  if title in old:
   start=old.index(title);end=old.find('\n## ',start+len(title));old=old[:start]+(old[end+1:] if end>=0 else '')
  changes[path]=title+text+old.lstrip()
+ path=SKILL/'references/operations.md';old=path.read_text(encoding='utf8');ops_title='## Paired item rounding operations · December 5, 2026'
+ if ops_title in old:
+  start=old.index(ops_title);end=old.find('\n## ',start+len(ops_title));old=old[:start]+(old[end+1:] if end>=0 else '')
+ ops_text='''
+
+Item rounding requires paired strict Dungeon/Lantern native contracts and item
+data; unchanged cache geometry does not imply that an old zone accepts new stats.
+The corrected operator in docs/items/stat-rounding-20261205/ops/PAIRED-RELEASE.md
+runs all schema/content checks and compiled cache consumers on an isolated public
+fixture before activation. Ownership/progress tables are schema-only in fixtures.
+Never replay the held v1 activation or treat its hash/cache pass as runtime QA.
+MariaDB dumps shorten FLOAT coordinates. The public_float.py companion captures
+DOUBLE-promoted values under complete non-null unique keys, verifies unchanged
+source values, restores only the disposable fixture, and compares full promoted
+values. Ownership tables remain schema-only; original content tolerances stay.
+
+Delayed initial Docker health is handled by one Compose start followed by a
+bounded 600-second observation of the same image/container/generation, zero
+restarts/OOM/exit, preserved admission lock and complete native readiness. It
+does not retry startup or SQL. A healthy container alone is not release acceptance.
+Market rotation is anchored to the authenticated native world process start
+(unique executable/hash, PID and /proc start ticks), which must fall within the
+container's 600-second boot window. The original +1 epoch, 60-second rotation,
+price/offer/capacity checks remain; world/container identity is rechecked afterward.
+This avoids confusing time spent loading shared memory with a late world rotation.
+
+'''+boundary+'\n\n'
+ changes[path]=ops_title+ops_text+old.lstrip()
  path=SKILL/'references/sources.json';data=json.loads(path.read_bytes())
- files=['tools/item_stat_rounding.py','tools/rounded_item_migration.py','tools/item_scaling_overrides.py','tools/tests/test_item_stat_rounding.py','docs/items/stat-rounding-20261205/README.md','docs/items/stat-rounding-20261205/test_sql.py','docs/items/stat-rounding-20261205/sql-validation.json']
+ ops_files=['docs/items/stat-rounding-20261205/ops/'+f for f in ('PAIRED-RELEASE.md','paired_release.py','paired_runtime.py','world_start.py','public_float.py','test_public_float_db.py','test_paired_ops.py')]
+ files=['tools/item_stat_rounding.py','tools/rounded_item_migration.py','tools/item_scaling_overrides.py','tools/item_stat_contracts.py','tools/dungeon_refresh_contract.py','tools/last_lantern_content.py','server-mods/code/common/dungeon_contract.h','server-mods/code/common/last_lantern_catalog.h','tools/tests/test_item_stat_rounding.py','docs/items/stat-rounding-20261205/README.md','docs/items/stat-rounding-20261205/test_sql.py','docs/items/stat-rounding-20261205/sql-validation.json']+ops_files
  entries=[dict(root=ROOT.as_posix(),path=f,revision=revision,role=boundary,sha256=sha((ROOT/f).read_bytes())) for f in files]
  data['topics']['item-stat-rounding']=entries
  data['topics']['items']=[e for e in data['topics']['items'] if e['path'] not in files]+entries
+ data['topics']['operations']=[e for e in data['topics']['operations'] if e['path'] not in ops_files]+[e for e in entries if e['path'] in ops_files]
  data['observed_revisions']['item_stat_rounding_20261205']=revision+'; '+boundary
  changes[path]=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
  plan=[dict(path=str(k),before=sha(k.read_bytes()),after=sha(v.encode())) for k,v in changes.items()];pin=HERE/'skill-patch-plan.json'

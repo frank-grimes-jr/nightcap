@@ -70,7 +70,7 @@ See `contract-failure.json` and the eventual recovery/deployment receipts.
    remain. Move an item between bag and worn slot, camp/reconnect and inspect again.
 4. Verify damage/delay, focus and worn effects and percent bonuses are unchanged.
 5. Compare healing and survivability using the same buffs and AAs against Nagafen
-   in Nagafen's Lair (soldungb) and Cazic-Thule in Plane of Fear (fear).
+   in Nagafen's Lair (soldungb) and Cazic-Thule in Plane of Fear (fearplane).
    Greater Healing's formula remains unchanged; increased item stats can improve it.
    Record deaths, timeouts, mana use and crowd control, not just tooltip totals.
 

@@ -77,7 +77,8 @@
     "docs/balance/classic-20261204/README.md and QA.md; Live testing; player acceptance remains open.",
     "docs/releases/item-attunement-visible-20261204/README.md",
     "docs/releases/item-attunement-all-20261204/README.md",
-    "docs/releases/thj-aa-completion/README.md and POOL.md; December 5 candidate, player testing pending"
+    "docs/releases/thj-aa-completion/README.md and POOL.md; December 5 candidate, player testing pending",
+    "docs/items/stat-rounding-20261205/README.md; Candidate; not yet deployed."
   ],
   "keywords": [
     "custom features",

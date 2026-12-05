@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "image": "sha256:fa851611730d1c888107b63fd0381283b02eaf7e7b9ab27972f3b2151061b060",
+  "workers": 12,
+  "admission_open": true,
+  "item_state": "before",
+  "player_snapshots_restored": false
+}

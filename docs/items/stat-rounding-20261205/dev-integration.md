@@ -23,3 +23,41 @@ client, database, or public wiki is changed by this integration.
 Wiki source drift remains REVIEW REQUIRED against its historical October ledger;
 `dev-wiki-refresh.json` records the check, without advancing that ledger.
 Automated checks: 17 rounding/contract/dungeon-readiness/Lantern tests, 22 native AA tests, 15 wiki tests and the native socket compatibility fixture pass. `git diff --check` passes. The socket CLI cleanup encountered a Windows cwd lock; the unchanged fixture passed with retained build output. An overlapping wiki build invalidated the first run; its isolated rerun passes. No runtime or native full-tree build is claimed.
+
+
+## Follow-up integration of e49a47ba8
+
+The later merge starts from dev54480b479, retaining the intervening THJ AA
+completion and the older dev-only capacity work. Test starts from c0d9a46ec.
+Feature e49a47ba8 supplies the paired FLOAT-precise public fixture, exact startup
+and market timing, guarded wrappers and wiki projections. Its eight release-bound
+policy/generator/header/contract files must match on both integration branches.
+This supersedes the earlier two-header-only diff description for the complete dev
+tree: current dev also contains the separately integrated THJ AA candidate.
+The retained production/LocalDev paired binary proofs do not certify that whole
+combined dev tree or install the AA candidate.
+
+### Exact in-game QA spike — owner acceptance remains open
+
+1. On Palwar, record an existing worn item and an existing bag item before the
+   verified server update; reconnect afterward. Positive raw item AC, HP, mana,
+   healing/spell bonuses, ordinary attributes and approved heroics should be
+   rounded upward to multiples of five. Zero/negative values and native attribute
+   boundaries126/127 remain. Compare item definitions rather than scaled totals.
+2. Inspect socketed augments and the training item. Verify the same augments,
+   sockets, quantities, ownership and training progress remain; no replacement or
+   duplicate items should appear. Repeat after zoning and relogging.
+3. Compare focus/worn/click effects and weapon damage/delay with the recorded
+   pre-update values. They must be unchanged; normal focus stacking still applies.
+4. With the same equipment, buffs, AA allocation and combat sequence, compare
+   Nagafen in soldungb and Cazic-Thule in fearplane. Record survival, sustain,
+   incoming damage and kill time; increased gear stats must not be confused with
+   new spells, extra AA ranks or a different buff set. Preserve meaningful encounter
+   difficulty and report regressions rather than accepting a source test as QA.
+5. Check Greater Healing under the same spell/buff/AA conditions. Its formula is
+   unchanged; any output difference must be attributable to the changed equipped
+   item stats and existing caps/focus behavior. Do not expect an identical heal if
+   equipped Healing Amount changed.
+
+No main promotion, runtime operation, wiki publication or owner acceptance is
+implied by this dev/test integration.
