@@ -543,6 +543,7 @@ int32 Client::GetRawItemAC()
 		const EQ::ItemInstance* inst = m_inv[slot_id];
 		if (inst && inst->IsClassCommon()) {
 			if (slot_id == EQ::invslot::slotPowerSource && !(inst->GetItem()->Slots & (uint32{1} << EQ::invslot::slotPowerSource))) { continue; }
+			if (slot_id == EQ::invslot::slotSecondary && inst->GetItem()->IsType2HWeapon() && !IsBerserkerTwinGripEquipped()) { continue; }
 			Total += inst->GetItem()->AC;
 		}
 	}

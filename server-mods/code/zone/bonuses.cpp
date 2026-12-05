@@ -151,6 +151,8 @@ void Mob::CalcItemBonuses(StatBonuses* b) {
 		// Training never grants a second equipment slot, even if later disabled.
 		if (IsClient() && i == EQ::invslot::slotPowerSource && inst->GetItem() &&
 			!(inst->GetItem()->Slots & (uint32{1} << EQ::invslot::slotPowerSource))) { continue; }
+		if (IsClient() && i == EQ::invslot::slotSecondary && inst->GetItem()->IsType2HWeapon() &&
+			!CastToClient()->IsBerserkerTwinGripEquipped()) { continue; }
 
 		AddItemBonuses(inst, b, false, false, 0, (i == EQ::invslot::slotAmmo));
 
@@ -236,6 +238,8 @@ void Mob::CalcItemBonuses(StatBonuses* b) {
 			}
 			if (IsClient() && i == EQ::invslot::slotPowerSource && inst->GetItem() &&
 				!(inst->GetItem()->Slots & (uint32{1} << EQ::invslot::slotPowerSource))) { continue; }
+			if (IsClient() && i == EQ::invslot::slotSecondary && inst->GetItem()->IsType2HWeapon() &&
+				!CastToClient()->IsBerserkerTwinGripEquipped()) { continue; }
 
 			AdditiveWornBonuses(inst, b);
 		}

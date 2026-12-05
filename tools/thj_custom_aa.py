@@ -81,8 +81,8 @@ def install(data):
     return f"DROP PROCEDURE IF EXISTS {name};\n" + sql
 
 
-def client_text(raw):
-    expected = {(sid, kind): value.encode("ascii") for sid, values in TEXT.items()
+def client_text(raw, text=TEXT):
+    expected = {(sid, kind): value.encode("ascii") for sid, values in text.items()
                 for kind, value in enumerate(values, 1) if value}
     seen = set()
     for line in raw.splitlines():
