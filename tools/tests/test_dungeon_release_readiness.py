@@ -12,6 +12,7 @@ from dungeon_contract import predicate
 from chapterhouse_content import compile_rows as vigil_rows
 from warhelm_content import compile_rows as compact_rows
 from dungeon_refresh_contract import expedition_augments
+from item_stat_contracts import rounded_contract_item
 
 
 def expedition_rows():
@@ -27,7 +28,7 @@ def expedition_rows():
                 for field, value in release['after'].items():
                     if value != release['before'][field]:
                         row[field] = int(value) if field != 'lore' else value
-        result[prefix] = rows
+        result[prefix] = [rounded_contract_item(row) for row in rows]
     return result
 
 

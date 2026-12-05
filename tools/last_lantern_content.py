@@ -238,7 +238,9 @@ def native_catalog():
     fields = dict(ac='AC', hp='HP', mana='Mana', astr='AStr', asta='ASta', aagi='AAgi', adex='ADex',
                   aint='AInt', awis='AWis', mr='MR', fr='FR', cr='CR', pr='PR', dr='DR',
                   slots='Slots', classes='Classes', material='Material', color='Color', reqlevel='ReqLevel')
-    for item in compile_items():
+    from item_stat_contracts import rounded_contract_item
+    for authored in compile_items():
+        item = rounded_contract_item(authored)
         checks = [f'item.{native}=={item[field]}' + ('u' if field == 'color' else '') for field, native in fields.items()]
         checks += [f'item.AugSlotType[0]=={item["augslot1type"]}', '!item.NoDrop', 'item.NoTransfer',
                    'item.NoPet', 'item.NoRent', '!item.FreeTrade', 'item.FVNoDrop==1',
