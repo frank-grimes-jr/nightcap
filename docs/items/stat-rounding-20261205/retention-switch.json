@@ -1,0 +1,7 @@
+{
+  "result": "RETAINED",
+  "source": "/opt/nightcap/releases/last-lantern-20261107-v3",
+  "destination": "/mnt/archive/item-stat-rounding-20261205/retained/last-lantern-20261107-v3",
+  "inventory_sha256": "36b8902ef935a67f5f664b3c6d84866d8c04998866b60aaaa057698992b0cd3a",
+  "root_free": 2479210496
+}
