@@ -1,0 +1,107 @@
+"""Transfer pinned Twin Grip artifacts, observe captures, and submit one-shot release operations."""
+import argparse
+import base64
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+RELEASES = HERE.parents[1]
+STAGE = '/mnt/archive/nightcap-releases/berserker-twin-grip-20261205'
+SOURCE = 'de5575c38de9a032fe8c4d0783b19c923452765d'
+PROOF = 'ae21ed32b10527e1c61f07238d49f69d037718c66b91a9496751b8a1d72803cf'
+ZONE = '54b97db728d6a38b47424d429ecef431286a5c510f2f4c8414240b174510bbe9'
+spec = importlib.util.spec_from_file_location('transfer', RELEASES/'thj-aa-completion/ops/transport.py')
+transfer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(transfer)
+transfer.STAGE = STAGE
+
+
+def sha(file):
+    with file.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def stage(native):
+    files = {
+        'rollout.py': HERE/'rollout.py', 'probe.py': HERE/'probe.py',
+        'preservation.py': RELEASES.parent/'balance/classic-20261204/local/preservation.py',
+        'world_start.py': RELEASES/'thj-aa-completion/ops/world_start.py',
+        'aa-forward.sql': HERE.parent/'aa-forward.sql', 'bin/zone': native/'server/zone',
+        'native-proof.json': native/'main-binding.json',
+    }
+    pins = {name:sha(path) for name,path in files.items()}
+    assert pins['bin/zone']==ZONE and pins['native-proof.json']==PROOF
+    assert json.loads(files['native-proof.json'].read_bytes())['main_gameplay_source']==SOURCE
+    with tempfile.TemporaryDirectory() as temporary:
+        bundle = Path(temporary)/'bundle.json'
+        bundle.write_bytes((json.dumps(dict(source=SOURCE,files=pins),sort_keys=True,indent=2)+'\n').encode())
+        for name,path in files.items():
+            transfer.send(path,name,pins[name])
+        transfer.send(bundle,'bundle.json')
+
+
+REMOTE = """import json,subprocess,sys
+from pathlib import Path
+s=Path(sys.argv[1]);verb=sys.argv[2]
+actions=('prepare','activate','recover-closed')
+if verb=='status':
+ for action in actions:
+  unit='nightcap-twin-grip-20261205-'+action
+  log=s/(action+'.log')
+  if log.exists():
+   print(unit,subprocess.run(['systemctl','show',unit,'-p','ActiveState,Result,ExecMainStatus'],capture_output=True,text=True).stdout,log.read_text()[-2000:])
+ print(sorted(p.name for p in s.glob('*.json')))
+elif verb=='receipt':
+ print((s/'deployed.json').read_text())
+elif verb=='prepared':
+ print((s/'prepared.json').read_text())
+else:
+ assert verb in actions
+ log=s/(verb+'.log')
+ with log.open('x'): pass
+ subprocess.run(['systemd-run','--unit=nightcap-twin-grip-20261205-'+verb,'--property=WorkingDirectory='+str(s),'--property=StandardOutput=append:'+str(log),'--property=StandardError=append:'+str(log),'python3','-E','-B',str(s/'rollout.py'),verb],check=True)
+"""
+
+
+def action(verb):
+    subprocess.run([*transfer.SSH,shlex.join(['sudo','-n','python3','-B','-c',REMOTE,STAGE,verb])],check=True)
+
+
+def check_online():
+    files={n:base64.b64encode((HERE/n).read_bytes()).decode() for n in ('probe.py','rollout.py')}
+    code="""import sys,types,base64
+for name in ('probe','rollout'):
+ m=types.ModuleType(name);m.__file__=stage+'/'+name+'.py';sys.modules[name]=m
+ exec(base64.b64decode(files[name+'.py']),m.__dict__)
+import rollout as op
+op.r=op.module('runtime',op.RUNTIME)
+p=op.probe.capture();p['stable']=op.stable()
+print('Candidates and workers',list(p['twin_grip_counts'].values()),len(p['workers']),flush=True)
+print('Current compiled contracts',op.contract(),flush=True)
+op.aliases_clear()
+assert op.command_access('') and op.readiness(p,op.BASE,op.OLD_CHANNEL,command='')['workers']==p['workers']
+op.S=op.probe.ROUNDING;op.world=op.module('world',op.S/'world_start.py')
+assert op.world_anchor(p['services']['game'],p['binaries']['world'])['world_started']
+print('Read-only checks passed',flush=True)
+"""
+    payload='stage='+repr(STAGE)+'\nfiles='+repr(files)+'\n'+code
+    subprocess.run([*transfer.SSH,'sudo -n python3 -B -'],input=payload.encode(),check=True)
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=('check','stage','prepare','activate','recover-closed','status','prepared','receipt'))
+    parser.add_argument('--native',type=Path)
+    args=parser.parse_args()
+    if args.action=='stage':
+        if args.native is None:parser.error('stage needs --native pointing at the production-native build')
+        stage(args.native)
+    elif args.action=='check':
+        check_online()
+    else:
+        action(args.action)
