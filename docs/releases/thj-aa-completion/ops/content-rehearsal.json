@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "production_server": "10.11.19-MariaDB-ubu2204",
+  "clone_server": "10.11.19-MariaDB-ubu2204",
+  "production_read_only": true,
+  "assets": {
+    "custom-forward.sql": "c13a59681b810925b1198a17360581fecc1098309b32bd733c4853e121a68b79",
+    "pool-forward.sql": "66ac1555c4571510e30d91e5a4315ca6e4ebc28570a4231fdc2f20e4f3bfb896",
+    "pool-rollback-after-play.sql": "19a6a7e2e45cf75a61c9280f2fd8467da2656f0529fdb980cbd4ba85a23a5070",
+    "2026-12-05-dimensional-armory.sql": "e2c1e35f0921c4923b55e5a7f1cee0588270fa485ed522fe1d42bcac53077aee"
+  },
+  "ring_digest": "9c93369ea86f3d21811de5be9d69d2308aa573c73185a57267f5fb0bfb9aac78",
+  "before": {
+    "custom-forward.sql": {
+      "groups": 38,
+      "already_equal": 18,
+      "before_only": 20,
+      "after_only": 0
+    },
+    "pool-forward.sql": {
+      "groups": 253,
+      "already_equal": 0,
+      "before_only": 253,
+      "after_only": 0
+    }
+  },
+  "after": {
+    "custom-forward.sql": {
+      "groups": 38,
+      "already_equal": 18,
+      "before_only": 0,
+      "after_only": 20
+    },
+    "pool-forward.sql": {
+      "groups": 253,
+      "already_equal": 0,
+      "before_only": 0,
+      "after_only": 253
+    }
+  },
+  "after_play_rollback": {
+    "groups": 160,
+    "already_equal": 0,
+    "before_only": 0,
+    "after_only": 160
+  },
+  "before_rows": {
+    "aa_ability": 1572,
+    "aa_ranks": 6657,
+    "aa_rank_effects": 9875,
+    "aa_rank_prereqs": 2526,
+    "items": 0,
+    "spells_new": 2
+  },
+  "after_rows": {
+    "aa_ability": 1577,
+    "aa_ranks": 6680,
+    "aa_rank_effects": 9768,
+    "aa_rank_prereqs": 2514,
+    "items": 1,
+    "spells_new": 2
+  },
+  "captured_content_digests": {
+    "aa_ability": "88acdfec03c3dbf34ba441682efa4204c1ddadb26199a4b5bad7a2a81f9d5fe5",
+    "aa_ranks": "e4985aa589bbf19e22a559db8ffebef0937ebbfc8a6bded90396661342c36a9d",
+    "aa_rank_effects": "abbf3180334fac0e4e3f07247833976dd263c0b526a291a0f27ebf8bac82ef8c",
+    "aa_rank_prereqs": "91486d1b5deddc387342eed8e6f45e4c760ec78440aa3c2f23ee6afde6540843",
+    "items": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "spells_new": "9fc64b2ab90d2a03d0a5c9feefda8f72b04104d4859860fe49232912b71b9df1"
+  },
+  "before_scoped_digests": {
+    "aa_ability": "b393372f20da33dd26b3b272ed72380a1db80f4f9fe052177c7d4adbaa7aab30",
+    "aa_ranks": "f9180d93945d2382c900c3eb479bd565c8fc3c03ea51440c98d8b733ff8214fd",
+    "aa_rank_effects": "f3e63ca27b0d07adeba23fedad63078e074cc808f41a9efe7bffbcd1234b0221",
+    "aa_rank_prereqs": "9d1c176788c3a28c6864c59d9ff7b9686d7ac0cea0497b791156dcec6ac1b9a7",
+    "items": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "spells_new": "9fc64b2ab90d2a03d0a5c9feefda8f72b04104d4859860fe49232912b71b9df1"
+  },
+  "after_scoped_digests": {
+    "aa_ability": "eaffe0457fc787ea2e0c51e1987f07388d490b0b3d303468e68243d19bb03101",
+    "aa_ranks": "6d0ec0d92f4b14f5c620a6c970635be164e3b4b6f1c9123a10a370fc342e7b22",
+    "aa_rank_effects": "fba35e6f920378f153773992d000ba5336f136d56eedda8d710e6579b8540e42",
+    "aa_rank_prereqs": "e16444654590e6ab8c3e0c99639ea4eb55bb53f98bce6f706ca7be9c380db8c9",
+    "items": "9c93369ea86f3d21811de5be9d69d2308aa573c73185a57267f5fb0bfb9aac78",
+    "spells_new": "230ccd3322e845c1f76b2a3ad04131e928131151734244f0d201d1c85570182a"
+  },
+  "preopen_rollback_sha256": "025ba796185fed9876ad5b7ac8a89d784750dd44b40d599946c4299144680179",
+  "exact_preopen_rollback": true,
+  "after_content_digests": {
+    "aa_ability": "be37fe01fe51488feb4ae7a58457a7895fe386a04e94c49412e548f87388332e",
+    "aa_ranks": "14bf375bec1455861ae9f1794f0d40e4512faa09ba8b2742a82ad4bf1e53a086",
+    "aa_rank_effects": "6bd0a328ebf6db7ac5b7a41015bb8172ce84dfa71f1ca893728abe1e848b0200",
+    "aa_rank_prereqs": "8111d314403e15a7a7e6acacbf4dfddc20169092b5d43877e1add726c6a192b3",
+    "items": "9c93369ea86f3d21811de5be9d69d2308aa573c73185a57267f5fb0bfb9aac78",
+    "spells_new": "230ccd3322e845c1f76b2a3ad04131e928131151734244f0d201d1c85570182a"
+  },
+  "preserved_unrelated": true,
+  "ring_collision_verified": true,
+  "late_drift_rollback": true,
+  "rerun_idempotent": true,
+  "synthetic_ownership_unchanged": true,
+  "operator_open_gate_rejected": true,
+  "operator_player_progress_gate_rejected": true,
+  "operator_owned_ring_gate_rejected": true,
+  "operator_apply_resume_preopen_rollback_verified": true,
+  "isolated_container_removed": true
+}

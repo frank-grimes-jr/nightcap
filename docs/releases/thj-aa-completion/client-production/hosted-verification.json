@@ -1,0 +1,28 @@
+{
+  "changed_assets": 2,
+  "channel_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "existing_assets_preserved": 148,
+  "history_preserved": true,
+  "hosted": true,
+  "managed_files": 150,
+  "release": 2026120501,
+  "signature": "valid against shipped production key",
+  "verified_bytes": 300800321,
+  "verified_utc": "2026-12-05T16:56:09+00:00",
+  "predecessor_release": 2026120401,
+  "predecessor_sha256": "0102cc8e0a8d9eee2e9e7881d50676b0d3f0c9a9480611429f81a0a3adb4da2c",
+  "changed_asset_sha256": {
+    "dbstr_us.txt": "8275a51e3a9c9bd118c0ee228f445895ea03d2f007acfee59b451b3cf2b41549",
+    "spells_us.txt": "2204fa97fa2c5c0a294660b1ffe67e2355bd418874d1ba9a1d0f3ddf79d5bf98"
+  },
+  "public_control_sha256": {
+    "launcher-channel.json": "ed6f1fb889cb12ab82403c238a200fa2d644c2d3032b2e340ea29ffd37b603d7",
+    "nightcap-friends.zip": "bad2fd8d91c74c41e3be84c8e3a985159c1b2eb980c4fddce47780b2a310f452"
+  },
+  "starter_sha256": "4b3794eb6944979b0267316a9d88f2a91fed19453d4e25e14132b9ad7ebf1394",
+  "desktop_sha256": "e632198ccd12b080b4cc2469baf1ef33ef92e5d70db7ac91ade3079e539be195",
+  "desktop_release": 2026112202,
+  "desktop_version": "0.8.0",
+  "published_notes": true,
+  "in_game_acceptance": "pending"
+}

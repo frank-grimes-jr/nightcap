@@ -2,9 +2,11 @@
 
 The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; fresh paired zone/data rehearsals are running before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
 
-## December 5, 2026 · THJ AA completion candidate
+## December 5, 2026 · THJ AA completion live on OVH
 
-The December 5 candidate covers 2,111 ranks in 573 Nightcap families. It adds five abilities, expands combat chains, corrects class access and restores one-charge glyphs and corroborated grant routes. Thirteen archive-only rewards remain recorded for research. The paired release requires world, zone, quest Lua, AA/item/spell content, caches and both RoF2 text assets. Commonlands recall remains available. Production deployment and in-game acceptance are pending. [Scope and QA](releases/thj-aa-completion/README.md)
+OVH is open on main gameplay commit `32313f239`, paired with signed launcher release `2026120501`. The world and all twelve zone workers passed the release checks. The ring was the sole item added, and Volatile Mana Blaze accounted for the two spell-cache changes. Existing AA ownership and progression matched through reopening. Ancient Attunement retains its East Commonlands tunnel destination. [Production receipt](releases/thj-aa-completion/ops/production-status.json)
+
+The live catalog covers 2,111 ranks in 573 Nightcap families. Thirteen archive-only rewards remain documented pending evidence of their THJ acquisition routes. Fully exit EverQuest and press **Play** to obtain the paired files. Manual player and balance QA and public wiki publication remain open. [Scope and in-game checks](releases/thj-aa-completion/README.md)
 
 ## December 4, 2026 · Item Attunement spends all points
 
