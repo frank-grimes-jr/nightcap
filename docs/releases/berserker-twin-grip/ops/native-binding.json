@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "Isolated production-native build and provenance verification before Twin Grip activation",
+  "gameplay_source": "de5575c38de9a032fe8c4d0783b19c923452765d",
+  "baseline": {
+    "observed_utc": "2026-12-05T19:47:53.904939+00:00",
+    "rounding_source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+    "production_image": "sha256:cecb1364044201d147304b199f4c853057ebd218f3eaf8f5971a8cef751fb12d",
+    "reproduced_zone_sha256": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+    "rounding_deployed_receipt_sha256": "eeac2a899b2786b0f34f003e43922b9cce54f21d7a383caafc57734ddea1f458"
+  },
+  "candidate": {
+    "replacement": "bin/zone",
+    "zone_sha256": "54b97db728d6a38b47424d429ecef431286a5c510f2f4c8414240b174510bbe9",
+    "preserved_world_sha256": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "preserved_shared_memory_sha256": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "verification": {
+    "native_sources_bound_to_gameplay_source": 12,
+    "verified_baseline_link_inputs": 144,
+    "changed_link_inputs": 8,
+    "baseline_and_candidate_reproduced_byte_for_byte": true,
+    "dynamic_dependencies_checked": ["zone", "world", "shared_memory"],
+    "zone_startup_smoke": "Expected missing-configuration exit before database connection",
+    "level_one_build_receipt": "docs/combat/berserker-twin-grip/native-build.json"
+  },
+  "private_evidence_sha256": {
+    "fresh_ovh_capture": "7598f1e40587c9a37b57c6e63ee67396bb404bce96740c1c134d0acfc6ab0875",
+    "native_provenance": "c9a3123a87e66f9208fa2813a76619b05cca3e5ea1b45322ea356426a648e64b",
+    "main_binding": "ae21ed32b10527e1c61f07238d49f69d037718c66b91a9496751b8a1d72803cf"
+  }
+}

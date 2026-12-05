@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026120502,
+    "date": "2026-12-05",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Berserkers can spend 9 AA points on Twin Grip from level 1 to wield two two-handed melee weapons. Use #twingrip outside combat to equip the second weapon. Fully exit EverQuest and press Play to update the AA description."
+      }
+    ]
+  },
+  {
     "release": 2026120501,
     "date": "2026-12-05",
     "changes": [

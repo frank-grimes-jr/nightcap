@@ -1,0 +1,34 @@
+{
+  "changed_assets": 1,
+  "channel_sha256": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+  "existing_assets_preserved": 149,
+  "history_preserved": true,
+  "hosted": true,
+  "managed_files": 150,
+  "release": 2026120502,
+  "signature": "valid against shipped production key",
+  "verified_bytes": 300800935,
+  "public_control_sha256": {
+    "launcher-channel.json": "ed6f1fb889cb12ab82403c238a200fa2d644c2d3032b2e340ea29ffd37b603d7",
+    "nightcap-friends.zip": "bad2fd8d91c74c41e3be84c8e3a985159c1b2eb980c4fddce47780b2a310f452"
+  },
+  "desktop_url": "https://play.nightcapgame.org/launcher/2026112202/nightcap-desktop.exe",
+  "desktop_sha256": "e632198ccd12b080b4cc2469baf1ef33ef92e5d70db7ac91ade3079e539be195",
+  "launcher_channel_url": "https://play.nightcapgame.org/launcher-channel.json",
+  "friends_zip_url": "https://play.nightcapgame.org/nightcap-friends.zip",
+  "starter_sha256": "4b3794eb6944979b0267316a9d88f2a91fed19453d4e25e14132b9ad7ebf1394",
+  "desktop_release": 2026112202,
+  "desktop_version": "0.8.0",
+  "verified_utc": "2026-12-05T20:22:26+00:00",
+  "game_channel_url": "https://play.nightcapgame.org/channel.json",
+  "predecessor_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "changed_descriptor": {
+    "path": "dbstr_us.txt",
+    "sha256": "8a6b6635a32f4d7b8f5ee950d2ba6c4d164c25db7a4b91922a807f3830a3e95f",
+    "size": 6368975,
+    "url": "https://play.nightcapgame.org/release/2026120502/dbstr_us.txt",
+    "required": true
+  },
+  "launcher_notes_match_signed_history": true,
+  "in_game_acceptance": "pending"
+}

@@ -1,0 +1,37 @@
+{
+  "state": "Production gameplay deployed. Six player guides reviewed in source. Public wiki publication pending.",
+  "source_head": "de5575c38de9a032fe8c4d0783b19c923452765d",
+  "source_basis": "20261127-ascended-seven-v1 retained public source",
+  "reproduced_public_files": 631,
+  "changed_files": [
+    "combat.html",
+    "commands.html",
+    "equipment.html",
+    "features.html",
+    "multiclass.html",
+    "recent-changes.html",
+    "search-index.json"
+  ],
+  "wiki_tests": 24,
+  "inherited_failures": [
+    "test_public_language.PublicLanguageTests.test_no_public_development_labels",
+    "test_public_language.PublicLanguageTests.test_search_has_no_internal_release_status"
+  ],
+  "baseline_public_label_parity": true,
+  "node_checks": [
+    "search",
+    "equipment"
+  ],
+  "ledger_reviewed": "2026-10-24",
+  "ledger_result": "REVIEW REQUIRED",
+  "historical_drift_files": 3244,
+  "other_impact": "Home already leads to combat and equipment. Item identity, item stats, zone drops, catalog prices, and generated zone/item pages are unchanged. The separate public website was not updated.",
+  "integrated_main_tests": {
+    "tests": 74,
+    "skipped": 27,
+    "inherited_failures": [
+      "test_frozen_formula_and_fixture_inputs_match_review"
+    ],
+    "source_comparison": "All six frozen input blobs are identical in the previous main and de5575c38."
+  }
+}

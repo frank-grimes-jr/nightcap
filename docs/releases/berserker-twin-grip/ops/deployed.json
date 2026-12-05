@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-05T20:19:01.359075+00:00",
+  "source": "de5575c38de9a032fe8c4d0783b19c923452765d",
+  "image": "sha256:8c4dfe033d9d280028623080dee601e231876b658cd776f59e7ecd09eb1896c8",
+  "binaries": {
+    "zone": "54b97db728d6a38b47424d429ecef431286a5c510f2f4c8414240b174510bbe9",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "backup_sha256": "972d9b272d00282e45aef335375f24e367a0a7f8a6e33071f530c398796b7802",
+  "workers": 12,
+  "gateway_open": true,
+  "aa_family": 30205,
+  "aa_rank": 49984,
+  "level": 1,
+  "cost": 9,
+  "command_access": 0,
+  "signed_release": 2026120502,
+  "channel": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+  "caches": {
+    "items": "cdd4558b0a5ef7df19fd4c9208d274a6a32d850bffa15b79c5cb10c4799a1315",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "preserved_closed_state": "9ae24e2ae040369d88a9261b5a6be65f2d1699175bfeee455bce7ea521312829",
+  "manual_qa": "open",
+  "terminal_marker_sha256": "5bc020cd6ef4b50560940e522ff68ea67e32df4237becaf5bdd7659c32637d73",
+  "prepared_marker_sha256": "52f6e833f98fad15789b88852198c6ad542a414a594f27872cca9087987a2629",
+  "backup_gzip_verified": true,
+  "market_offer_count": 42
+}

@@ -1,0 +1,31 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "8a6b6635a32f4d7b8f5ee950d2ba6c4d164c25db7a4b91922a807f3830a3e95f"
+  },
+  "assets_preserved": 149,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 1,
+  "channel_sha256": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "previous_release": 2026120501,
+  "release": 2026120502,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true,
+  "independent_verification": {
+    "changed_assets": 1,
+    "channel_sha256": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": false,
+    "managed_files": 150,
+    "release": 2026120502,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 0
+  },
+  "pinned_predecessor_url": "https://play.nightcapgame.org/channel.json",
+  "baseline_release": 2026120501,
+  "patch_note": "Berserkers can spend 9 AA points on Twin Grip from level 1 to wield two two-handed melee weapons. Use #twingrip outside combat to equip the second weapon. Fully exit EverQuest and press Play to update the AA description."
+}

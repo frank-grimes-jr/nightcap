@@ -1,0 +1,20 @@
+{
+  "public_before_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "origin_verified_files": 150,
+  "publisher_tests": [
+    "Ran 22 tests in 0.301s",
+    "",
+    "OK"
+  ],
+  "exact_signed_rehearsal_and_replay": true,
+  "services_used_in_rehearsal": "synthetic",
+  "origin_untouched": true,
+  "stage": "/mnt/archive/nightcap-releases/berserker-twin-grip-20261205/client",
+  "private_stage_files": {
+    "publish.py": "99fb70665410d15e68be8d34fdef4d3f1828aa7bf59e4c5c47434a4106db7a4a",
+    "test_publish.py": "a30d2095500b295c2ceffa613198de63ca5650e5c923ada27dbd6c4ba4478981",
+    "channel.json": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+    "previous-channel.json": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+    "dbstr_us.txt": "8a6b6635a32f4d7b8f5ee950d2ba6c4d164c25db7a4b91922a807f3830a3e95f"
+  }
+}
