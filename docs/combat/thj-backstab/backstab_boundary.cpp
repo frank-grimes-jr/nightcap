@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <string>
 #include <vector>
 using int64=int64_t; using uint64=uint64_t; using int32=int32_t; using uint32=uint32_t;
@@ -144,7 +145,12 @@ public:
     int64 GetWeaponDamage(Mob*,const EQ::ItemInstance*,int64* =nullptr);int64 GetWeaponDamage(Mob*,const EQ::ItemData*){return 1;}
     int GetBaseSkillDamage(int,Mob* = nullptr);void RogueBackstab(Mob*,bool,int);
     void TryBackstab(Mob*,int);void DoSpecialAttackDamage(Mob*,int,int32,int32,int32,int);
+#ifdef WEIGHTED_BACKSTAB
+    void DoSpecialAttackDamageWithBase(Mob*,int,int32,int32,int32,int,bool,int=100);
+    void DoAttackWithWeaponModifiers(Mob*,DamageHitInfo&,void*,bool,bool,int);
+#else
     void DoSpecialAttackDamageWithBase(Mob*,int,int32,int32,int32,int,bool);
+#endif
     void DoMeleeSkillAttackDmg(Mob*,int32,int,int16,int16,bool,int);void SpellSkillAttack(Mob*,int);
 };
 class Client: public Mob {public:void OPCombatAbility(const CombatAbility_Struct*);};
@@ -154,6 +160,16 @@ void Mob::DoAttack(Mob*,DamageHitInfo& hit){
     last_base=static_cast<int>(hit.base_damage);last_skill=hit.skill;
     if(hit.damage_done>=0) hit.damage_done=miss?0:(m_specialattacks==eSpecialAttacks::ChaoticStab?50:hit.base_damage);
 }
+#ifdef WEIGHTED_BACKSTAB
+void Mob::DoAttackWithWeaponModifiers(Mob* target,DamageHitInfo& hit,void*,bool,bool,int backstab_percent){
+    DoAttack(target,hit);
+    if(hit.damage_done>0 && m_specialattacks==eSpecialAttacks::ChaoticStab){
+        int extra_mincap=0;
+        // NATIVE BACKSTAB FLOOR
+        hit.damage_done=extra_mincap;
+    }
+}
+#endif
 
 // NATIVE METHODS
 
@@ -172,7 +188,12 @@ void measure(const std::string& name){
         const bool ascended=name.find("ascended")!=std::string::npos;
         low=ascended?weapon(605401,42,0,1):weapon(5401,21,0,1); // Mithril Two-Handed Sword
         high=ascended?weapon(603616,48,0,1):weapon(3616,24,0,1); // Blackened Alloy Bastard Sword
-        low.data.Delay=40;high.data.Delay=39;
+        if(name.find("lance")!=std::string::npos)low=weapon(7517,24,0,35);
+        if(name.find("small_piercer")!=std::string::npos || name=="twin_grip_bane_target")low=weapon(91001,16,0,35);
+        if(name=="twin_grip_weak_piercer")low=weapon(91001,12,0,35);
+        if(name.find("maul")!=std::string::npos)high=weapon(91002,24,0,4);
+        if(name.find("chaotic")!=std::string::npos){player.behind=false;player.aabonuses.FrontalBackstabMinDmg=1;}
+        low.data.Delay=low.id==7517?32:40;high.data.Delay=39;
         low.data.Slots=high.data.Slots=1<<EQ::invslot::slotPrimary;
         if(name.find("swapped")!=std::string::npos)std::swap(main,off);
         if(name.find("lone")!=std::string::npos)off=nullptr;
@@ -199,6 +220,7 @@ void measure(const std::string& name){
     if(name=="none_magical"){target.special[SpecialAbility::MeleeImmunityExceptMagical]=true;}
     if(name=="magic_buff"){player.spellbonuses.MagicWeapon=1;target.special[SpecialAbility::MeleeImmunityExceptMagical]=true;}
     if(name.find("bane")!=std::string::npos){low.bane=16;}
+    if(name=="twin_grip_bane_target"){low.bane=0;high.bane=16;}
     if(name=="bane_mismatch")target.body=8;
     if(name=="bane_required" || name=="bane_missing")target.special[SpecialAbility::MeleeImmunityExceptBane]=true;
     if(name=="bane_missing")target.body=8;
@@ -266,6 +288,11 @@ int main(){
 #ifdef TWIN_GRIP
     for(auto name:{"twin_grip_swords","twin_grip_swords_swapped","twin_grip_lone_sword",
                    "twin_grip_ascended_swords","twin_grip_ascended_swords_swapped","twin_grip_ascended_lone_sword"})measure(name);
+#endif
+#ifdef WEIGHTED_BACKSTAB
+    for(auto name:{"twin_grip_lance","twin_grip_lance_swapped","twin_grip_small_piercer",
+                   "twin_grip_small_piercer_swapped","twin_grip_weak_piercer","twin_grip_bane_target",
+                   "twin_grip_maul","twin_grip_chaotic_lance","twin_grip_chaotic_maul","twin_grip_chaotic_sword"})measure(name);
 #endif
     for(auto scenario:{"standard","swapped","tie","only_main","only_off","slash_main","slash_off",
         "neither","empty","augmented","weapon_fallback","explicit_ignores_weapon_aug","required_level",

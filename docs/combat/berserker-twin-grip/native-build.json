@@ -20,8 +20,8 @@
     },
     "zone/attack.cpp": {
       "before": "c33e02371e0f493c5f7fd72bfefbdc42191ff33c8966e286b711679d1a4ff0d2",
-      "source": "87f139323be5e6964df6b939ea06c88fa0f19bd2f486b4cf7517c315db69b83a",
-      "compiled": "090a091b2e31ab133a9cb03dd535c295a0d47fa85fcfe7959a424dbf515c03f2"
+      "source": "160a8cd7a52ca5e11eb36173337a466ce90f75408d43d91693ecad033332a19d",
+      "compiled": "5a3f046065439afd7028f21d26cbe2225002d8013a11e9a7253c421f922d4432"
     },
     "zone/bonuses.cpp": {
       "before": "92dbad360624660d9cb871c57366f3d33ed68a67b167b6e79d0110ef4a977f0d",
@@ -53,29 +53,34 @@
       "source": "2bf250bc90ac955b5e19433fed7f0905f3de4cf962684bde8070eb7f2f970364",
       "compiled": "2bf250bc90ac955b5e19433fed7f0905f3de4cf962684bde8070eb7f2f970364"
     },
+    "zone/mob.h": {
+      "before": "a867de479a64ca1d93893a9f70ca0665550f4c7222a5ae4c8ac930b85a75e4b0",
+      "source": "b73ad27496398c91355b7042f2d60e1254f23c3414eafd26f06d8889ca6596be",
+      "compiled": "b73ad27496398c91355b7042f2d60e1254f23c3414eafd26f06d8889ca6596be"
+    },
     "zone/special_attacks.cpp": {
       "before": "85631c466cde748a84dd67644ae3461e2f990520531792ed16192c4ffe8f5c47",
-      "source": "79dac10a7bb21771df612d2eb22d3d5d76e1b799a92a12f707f62db0857ef6e4",
-      "compiled": "79dac10a7bb21771df612d2eb22d3d5d76e1b799a92a12f707f62db0857ef6e4"
+      "source": "074a98200ef53f32ae3326d634340190f446857b743ddb0f12c806b8b5e58f5f",
+      "compiled": "074a98200ef53f32ae3326d634340190f446857b743ddb0f12c806b8b5e58f5f"
     }
   },
   "build_container": "nightcap-qa-build-20261127",
   "environment": "Isolated build. Production, LocalDev and client QA were untouched.",
   "verified_artifacts": {
     "zone": {
-      "sha256": "76f47ddc7988157ea7f57084c7ad122a9d6cb24b7837016467c1eedc5e7cbf7a",
+      "sha256": "664c9b316d98049671a6b08c68eb749566ccc8e42035989a71a4dfa33f21adee",
       "ldd": "pass",
-      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server/zone"
+      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server-piercing/zone"
     },
     "world": {
       "sha256": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
       "ldd": "pass",
-      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server/world"
+      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server-piercing/world"
     },
     "shared_memory": {
       "sha256": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
       "ldd": "pass",
-      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server/shared_memory"
+      "host_path": "E:/EQ_Local_Dev/artifacts/berserker-twin-grip/server-piercing/shared_memory"
     }
   },
   "compiler": "Debian clang version 14.0.6",
@@ -84,18 +89,20 @@
     "zone/CMakeFiles/zone.dir/dungeon_service.cpp.o": "00d8cf84b7e23398d6107ae2dbf2a9374413f612e54ef7fe04637a8c029a4486",
     "zone/libgm_commands_zone.a": "9df6c063892879040d2278c50f071dc279027936bddb8978647cd731410fd60e",
     "zone/CMakeFiles/zone.dir/aa.cpp.o": "f03bb36a6800c2bbfaf984a4a436c2620b03a49439165987d69a17d0eddafe04",
-    "zone/CMakeFiles/zone.dir/attack.cpp.o": "b79b04eb9f2098dce38566d6210e6e721aefc905faadf28c91e2ac0d2ad84137",
+    "zone/CMakeFiles/zone.dir/attack.cpp.o": "c5470ab980f4987b624d75a199d6782f9093feb8970c8ef5002ee46f9dac3d16",
     "zone/CMakeFiles/zone.dir/bonuses.cpp.o": "03b5a722ef48f56c9750239c5440e02e21708d6fb9d2584c31aa5ad4bfc74ebd",
     "zone/CMakeFiles/zone.dir/client_mods.cpp.o": "19565de012ce4273c8bc41db774cfee22d7ff9fcb695feeebcd8e9910df005c6",
     "zone/CMakeFiles/zone.dir/inventory.cpp.o": "a6c6e3e5f8cb8d8c03927d6eb33e4bf274a159c7ca9ee706c8188a5e58ef3d80",
     "zone/CMakeFiles/zone.dir/mob.cpp.o": "22414eebbd522268a48d55fb8c41acb4db9d70c1a5d772c1d08ca684cd4f5088",
-    "zone/CMakeFiles/zone.dir/special_attacks.cpp.o": "7fa6f24eea1f3dcea58bcafded436e5c6f87d9eacc8a85b4b18eed93fd17524a"
+    "zone/CMakeFiles/zone.dir/special_attacks.cpp.o": "d844198828c1b08b285e2cf32f9881e5fe586d9e9b9db85d271a1566aab87f90"
   },
   "zone_startup_smoke": "PASS, rejected missing configuration in an empty game directory",
+  "variant": "Weighted Rogue Backstab: piercing 125 percent; Twin Grip slashing/blunt 75 percent",
   "linked_symbols": [
     "Client::HasBerserkerTwinGrip() const",
     "Client::MoveTwinGripWeapon(",
     "Client::ReconcileBerserkerTwinGrip(",
-    "Client::ToggleBerserkerTwinGrip()"
+    "Client::ToggleBerserkerTwinGrip()",
+    "Mob::DoAttackWithWeaponModifiers("
   ]
 }

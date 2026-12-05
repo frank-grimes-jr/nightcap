@@ -70,9 +70,13 @@ def run(args):
         fingerprints[name] = digest(data)
         text = data.decode()
         extracted.extend(method(text, signature) for signature in signatures)
-        if name == 'zone/attack.cpp' and 'void Mob::DoAttackWithBowOrigin(' in text:
-            extracted.append(method(text, 'void Mob::DoAttackWithBowOrigin('))
-            fixture = '#define BOW_ORIGIN 1\n' + fixture
+        if name == 'zone/attack.cpp':
+            if 'void Mob::DoAttackWithWeaponModifiers(' in text:
+                extracted.append(method(text, 'void Mob::DoAttackWithWeaponModifiers('))
+                fixture = '#define BOW_ORIGIN 2\n' + fixture
+            elif 'void Mob::DoAttackWithBowOrigin(' in text:
+                extracted.append(method(text, 'void Mob::DoAttackWithBowOrigin('))
+                fixture = '#define BOW_ORIGIN 1\n' + fixture
     for header in ('common/nightcap_melee.h', 'common/ruletypes.h'):
         fingerprints[header] = digest((args.source / header).read_bytes())
     aa, catalog_sha = aa_data()

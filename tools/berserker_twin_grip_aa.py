@@ -21,8 +21,10 @@ TEXT = {SID: (NAME, "", "",
               "Outside combat, use #twingrip to move the second weapon between your first "
               "inventory slot and your secondary slot. The destination must be empty. "
               "If you also have the Rogue class, you can Backstab with either weapon in the pair. "
-              "Each strike uses the stronger eligible weapon. Your usual frontal Backstab "
-              "requirements still apply.")}
+              "Each strike uses the stronger eligible weapon. One-handed and two-handed piercing "
+              "weapons deal 25 percent more Backstab damage. Two-handed slashing and blunt weapons "
+              "used with Twin Grip deal 25 percent less Backstab damage. Your usual frontal "
+              "Backstab requirements still apply.")}
 SIGNED_DBSTR = "8275a51e3a9c9bd118c0ee228f445895ea03d2f007acfee59b451b3cf2b41549"
 
 ABILITY = dict(id=FAMILY, name=NAME, category=-1, classes=1 << 15, races=65535,
