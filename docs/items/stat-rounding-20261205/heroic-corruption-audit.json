@@ -1,0 +1,4 @@
+{
+  "columns": "heroic_str\tsmallint(6)\tNO\t\t0\t\nheroic_int\tsmallint(6)\tNO\t\t0\t\nheroic_wis\tsmallint(6)\tNO\t\t0\t\nheroic_agi\tsmallint(6)\tNO\t\t0\t\nheroic_dex\tsmallint(6)\tNO\t\t0\t\nheroic_sta\tsmallint(6)\tNO\t\t0\t\nheroic_cha\tsmallint(6)\tNO\t\t0\t\nheroic_pr\tsmallint(6)\tNO\t\t0\t\nheroic_dr\tsmallint(6)\tNO\t\t0\t\nheroic_fr\tsmallint(6)\tNO\t\t0\t\nheroic_cr\tsmallint(6)\tNO\t\t0\t\nheroic_mr\tsmallint(6)\tNO\t\t0\t\nheroic_svcorrup\tsmallint(6)\tNO\t\t0",
+  "values": "269661\t0\t0"
+}

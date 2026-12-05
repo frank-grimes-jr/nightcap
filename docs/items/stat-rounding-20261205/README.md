@@ -13,6 +13,12 @@ Existing native-boundary values such as 126/127 attributes are preserved rather
 than overflowing their signed 8-bit storage. Preexisting invalid native values
 are separately listed; rounding neither amplifies nor silently repairs them.
 
+The separate heroic-corruption field was also checked: it is zero on all 269,661
+eligible definitions and therefore needs no change. The 24-field migration covers
+the twelve currently used primary/resistance heroic fields. Any future content
+introducing heroic corruption must explicitly extend the generation policy and
+its typed-cache tests; this release does not introduce that stat.
+
 The scope is all valid equippable item definitions and augments, regardless of
 quality, source audit inclusion or acquisition date. It includes definitions held
 for later expansions; it does not unlock them. Statless ornaments remain statless.
