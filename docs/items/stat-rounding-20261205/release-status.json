@@ -1,9 +1,9 @@
 {
-  "boundary": "Candidate on dev/test. Policy, synthetic SQL, 420 native cases and both full-cache forward/replay/rollback rehearsals passed. LocalDev v1 applied exact approved SQL/cache but safely held before opening: 58 compiled custom-item content checks retain old stat values. Native dungeon CatalogReady also consumes these checks, so a Python-only check update is insufficient. Guarded LocalDev recovery is running. Main and production are unchanged; native contract compatibility must be fixed before promotion. Player acceptance and wiki publication remain open.",
-  "feature": "ddf415b72",
-  "dev": "32e7dca9e",
-  "test": "1621c581a",
+  "boundary": "LocalDev v3 fully prepared; guarded activation is running. Production v4 completed all fixture checks but failed the final storage gate, so it is not prepared or activated. Its missing persisted original outside-row fingerprint prevents safely synthesizing a prepared receipt. Fresh production v5 uses unchanged reviewed operators/policy/binaries after verified retention restores headroom. Main remains unpromoted; player acceptance and public wiki publication remain open.",
+  "feature": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "dev": "0928c0e34a3e57717e5eecd54ee86b292eb4151d",
+  "test": "1cf7c50bfb0e87aa2c4122088994612e3b761132",
   "main": "not promoted",
-  "local_runtime": "v1 held before opening; guarded recovery running",
-  "production_runtime": "not installed"
+  "local_runtime": "v3 preparation PASS; activation running; no independent post-open acceptance yet",
+  "production_runtime": "v4 isolated fixture PASS but final storage hold; v5 fresh preparation pending; active runtime unchanged"
 }

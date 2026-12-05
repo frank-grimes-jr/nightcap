@@ -6,7 +6,7 @@ sys.path.insert(0,str(HERE/'ops'));import paired_package
 from rounded_item_migration import generate
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('environment',choices=('local','production'));p.add_argument('--source',required=True);p.add_argument('--attempt',choices=('v2','v3','v4'),default='v2');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('environment',choices=('local','production'));p.add_argument('--source',required=True);p.add_argument('--attempt',choices=('v2','v3','v4','v5'),default='v2');a=p.parse_args()
  art=ROOT/'artifacts/stat-rounding-20261205';env=a.environment
  version={'local':'v3','production':'v2'}[env]
  capture=art/(env+'-baseline-'+version+'.json');preimages=art/(env+'-preimages-'+version+'.json.gz')

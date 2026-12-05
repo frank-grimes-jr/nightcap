@@ -1,0 +1,122 @@
+{
+  "result": "PASS",
+  "source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "manifest_sha256": "1513e7b416df2fe873cc08cad9ad4f4065340f72a5c4f719a07a3f719bc3f9d6",
+  "image": "sha256:1b7eb643fc8a02c180c0149e1dbc6b96b65e20a9f6dae10645d044f8c3172db2",
+  "zone_sha256": "f323b1d66ed621a9ba6fe26a184a1d794dfea678892e4efcea6fe7e244a9d811",
+  "cache": {
+    "records": 324798,
+    "changed": 216965,
+    "unchanged": 107833,
+    "items_sha256": "d43b07992b155657ab5296dce98c70796a8fac4d5bd927a8545c6ad0785b6d12",
+    "native_contract": {
+      "status": "PASS",
+      "dungeon": 441,
+      "lantern": 128,
+      "item_size": 1332
+    },
+    "checks_before": {
+      "native_storage": {
+        "innodb_tables": 15,
+        "triggers": 0,
+        "minimum_group_concat": 4096
+      },
+      "schema": 51,
+      "content": 671,
+      "lantern": {
+        "items": 128,
+        "tasks": 16,
+        "task_activities": 64,
+        "npc_types": 19
+      }
+    },
+    "timings": [
+      {
+        "action": "forward",
+        "seconds": 309.0149999999994,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "forward",
+        "seconds": 251.0309999999954,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "rollback",
+        "seconds": 278.9059999999954,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "forward",
+        "seconds": 297.5630000000019,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      }
+    ]
+  },
+  "storage": {
+    "root_free": 175689625600,
+    "archive_free": 175689625600,
+    "root_required": 2917213832,
+    "archive_required": 6429486836,
+    "shared_volume_required": 9346700668,
+    "public_database_bytes": 774406144,
+    "database_bytes": 841089024
+  },
+  "scope": "Isolated preparation only; activation and independent verification are separate gates"
+}

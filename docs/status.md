@@ -1,10 +1,10 @@
+## December 5, 2026 · Existing gear rounding correction in validation
+
+The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; LocalDev v3 activation is running and is not yet independently verified. Production v5 fresh rehearsal is staging after verified retention restored root-disk headroom; production gameplay remains unchanged. Source integration does not claim deployment or player acceptance. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
+
 ## December 5, 2026 · THJ AA completion candidate
 
 The December 5 candidate covers 2,111 ranks in 573 Nightcap families. It adds five abilities, expands combat chains, corrects class access and restores one-charge glyphs and corroborated grant routes. Thirteen archive-only rewards remain recorded for research. The paired release requires world, zone, quest Lua, AA/item/spell content, caches and both RoF2 text assets. Commonlands recall remains available. Production deployment and in-game acceptance are pending. [Scope and QA](releases/thj-aa-completion/README.md)
-
-## December 5, 2026 · Existing gear rounding correction in validation
-
-The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery is in progress. Deterministic native guard correction and paired zone/data validation are required before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
 
 ## December 4, 2026 · Item Attunement spends all points
 
