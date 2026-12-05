@@ -31,19 +31,26 @@ def refresh(apply):
     rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     rows=state['topics']['thj-aa-completion']
     for row in rows:row['role']='December 5 AA implementation and QA. See the dated OVH release receipt for deployment.'
-    for name in ('coordinator.py','cache_verify.py','content_operator.py','content-rehearsal.json','quest-verification.json','production-status.json'):
-        file=OPS/name;path=file.relative_to(ROOT).as_posix()
+    reviewed=[OPS/name for name in ('coordinator.py','cache_verify.py','content_operator.py','content-rehearsal.json','quest-verification.json','production-status.json')]
+    if deployed:
+        reviewed.extend([OPS/'catalog-verified.json', OPS.parent/'client-production/hosted-verification.json'])
+    for file in reviewed:
+        path=file.relative_to(ROOT).as_posix()
         data=subprocess.check_output(['git','show',rev+':'+path],cwd=ROOT)
         current=file.read_bytes()
         assert current.replace(b'\r\n',b'\n')==data.replace(b'\r\n',b'\n')
         rows[:]=[r for r in rows if r['path']!=path]
         rows.append(dict(root=ROOT.as_posix(),path=path,revision=rev,role='December 5 AA production preparation and release evidence.',sha256=hashlib.sha256(current).hexdigest()))
     state['observed_revisions']['thj_aa_ovh_20261205']=rev
-    wiki_review=OPS.parent/'wiki-review.json'
-    wkpath=wiki_review.relative_to(ROOT).as_posix()
     wkrows=state['topics']['wiki']
-    wkrows[:]=[r for r in wkrows if r['path']!=wkpath]
-    wkrows.append(dict(root=ROOT.as_posix(),path=wkpath,revision=rev,role='Scoped AA wiki review against the actual public predecessor.',sha256=hashlib.sha256(wiki_review.read_bytes()).hexdigest()))
+    for name in (['wiki-review.json','wiki-source-verification.json'] if deployed else ['wiki-review.json']):
+        file=OPS.parent/name
+        wkpath=file.relative_to(ROOT).as_posix()
+        committed=subprocess.check_output(['git','show',rev+':'+wkpath],cwd=ROOT)
+        raw=file.read_bytes()
+        assert raw.replace(b'\r\n',b'\n')==committed.replace(b'\r\n',b'\n')
+        wkrows[:]=[r for r in wkrows if r['path']!=wkpath]
+        wkrows.append(dict(root=ROOT.as_posix(),path=wkpath,revision=rev,role='Reviewed THJ AA player guides and publication status.',sha256=hashlib.sha256(raw).hexdigest()))
     wktext=before[wiki].decode('utf-8-sig').replace('\r\n','\n')
     wkheading='## THJ AA player guide · December 5'
     if wktext.startswith(wkheading):wktext=wktext[wktext.index('\n## ',len(wkheading))+1:]

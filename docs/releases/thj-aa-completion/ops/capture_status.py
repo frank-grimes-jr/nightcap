@@ -30,11 +30,17 @@ if result['prepared']:
 if (stage/'deployed.json').exists():
  dep=read(stage/'deployed.json')
  assert active['image']==dep['image'] and gateway['running'] and result['public_client_sha256']==dep['channel_sha256']
- result.update(dep)
+ checks=read(stage/'cache-result.json')
+ assert checks['hashes']==dep['caches'] and active['health']=='healthy' and active['restarts']==0
+ result.update(dep,gameplay_activated=True,cache_comparison=checks['changes'])
+ verification=stage/'verify-v2.log'
+ if verification.is_file() and verification.stat().st_size:
+  assert json.loads(verification.read_text().strip().splitlines()[-1])==dep
+  result['post_open_verification_utc']=datetime.datetime.fromtimestamp(verification.stat().st_mtime,datetime.timezone.utc).isoformat()
 else:
  assert active['image']!=image['target']
  result['gameplay_activated']=False
- result['authorization_pending']='Paired RoF2 archive staging and launcher publication'
+ result['activation_started']=(stage/'started.json').exists()
 print(json.dumps(result))
 """
 
