@@ -31,7 +31,11 @@ def run(source):
     item = source/'common/item_instance.cpp'
     for name in ('GetItemWeaponDamage','GetItemBackstabDamage'):
         methods.append(method(item.read_text(), f'int EQ::ItemInstance::{name}('))
-    if 'BackstabPiercer(' in native:
+    selects_either_hand = 'BackstabWeaponInHand(' in native or 'BackstabPiercer(' in native
+    twin_grip = 'IsBerserkerTwinGripEquipped(' in native
+    if twin_grip:
+        stubs = '#define TWIN_GRIP 1\n' + stubs
+    if selects_either_hand:
         stubs = '#define STRONGER_HAND 1\n' + stubs
         methods.append(native[native.index('namespace {'):native.index('int Mob::GetBaseSkillDamage(')])
         mob = files['mob.cpp']
@@ -64,15 +68,15 @@ def run(source):
             subprocess.run(['c++','-std=c++17','-O2',str(temp/'test.cpp'),'-o',str(exe)],check=True)
         data=subprocess.check_output([str(exe)],text=True)
     rows=[json.loads(line) for line in data.splitlines()]
-    validate(rows,'BackstabPiercer(' in native)
+    validate(rows,selects_either_hand,twin_grip)
     inputs=[source/'zone'/name for name in files]+[item]
     return dict(source_sha256={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
                 samples=rows)
 
 
-def validate(rows, candidate):
+def validate(rows, candidate, twin_grip=False):
     by_name={r['case']:r for r in rows}
-    assert len(rows)==len(by_name)==57
+    assert len(rows)==len(by_name)==(63 if twin_grip else 57)
     # Fixed one-roll damage boundary passes the submitted native base to the damage sink.
     pairs={
         'standard':(42,108),'swapped':(108,108),'tie':(108,108),'only_main':(42,42),
@@ -91,6 +95,15 @@ def validate(rows, candidate):
         'spell_swapped':(37,37),'spell_empty':(37,37),'bot_primary':(18,18),'bot_only_off':(0,0),
         'npc_unarmed':(33,33),'resolved_zero':(0,0),'generic_zero':(42,108),'generic_fixed':(31,31),
     }
+    if twin_grip:
+        for prefix, expected_weapon, base in (('twin_grip_',3616,144),('twin_grip_ascended_',603616,288)):
+            for order in ('swords','swords_swapped'):
+                case = prefix + order
+                pairs[case] = (0,base)
+                assert by_name[case]['candidate_weapon']==expected_weapon and by_name[case]['hits_submitted']==1
+            lone = prefix + 'lone_sword'
+            pairs[lone] = (0,0)
+            assert by_name[lone]['candidate_weapon']==by_name[lone]['hits_submitted']==0
     assert pairs.keys()==by_name.keys()
     for name,(old,new) in pairs.items():
         r=by_name[name]

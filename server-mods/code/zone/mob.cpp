@@ -4660,13 +4660,23 @@ void Mob::Kill() {
 	Death(this, 0, SPELL_UNKNOWN, EQ::skills::SkillHandtoHand);
 }
 
+bool Client::IsBerserkerTwinGripEquipped() const
+{
+	return CanUseTwinGripWeapon(GetInv().GetItem(EQ::invslot::slotSecondary)) &&
+		CanUseTwinGripWeapon(GetInv().GetItem(EQ::invslot::slotPrimary)) && HasBerserkerTwinGrip();
+}
+
 bool Mob::CanThisClassDualWield(void) const {
 	if(!IsClient()) {
 		return(GetSkill(EQ::skills::SkillDualWield) > 0);
 	}
-	else if (CastToClient()->HasSkill(EQ::skills::SkillDualWield)) {
+	const auto* offhand = CastToClient()->GetInv().GetItem(EQ::invslot::slotSecondary);
+	if (offhand && offhand->GetItem() && offhand->GetItem()->IsType2HWeapon()) {
+		return CastToClient()->IsBerserkerTwinGripEquipped();
+	}
+	if (CastToClient()->HasSkill(EQ::skills::SkillDualWield)) {
 		const EQ::ItemInstance* pinst = CastToClient()->GetInv().GetItem(EQ::invslot::slotPrimary);
-		const EQ::ItemInstance* sinst = CastToClient()->GetInv().GetItem(EQ::invslot::slotSecondary);
+		const EQ::ItemInstance* sinst = offhand;
 
 		// 2HS, 2HB, or 2HP
 		if(pinst && pinst->IsWeapon()) {

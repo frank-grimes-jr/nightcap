@@ -21,10 +21,10 @@ template<class T>bool CanUseMonkCombatAbility(const T&,int,int){return false;}
 }
 namespace invslot {enum {slotShoulders=6,slotFeet=19,slotHands=12,slotPrimary=13,slotSecondary=14,slotRange=11};}
 namespace invaug {enum {SOCKET_BEGIN=0,SOCKET_END=5};}
-namespace item {enum {ItemType1HPiercing=2,ItemTypeShield=8};}
+namespace item {enum {ItemType1HPiercing=2,ItemTypeShield=8,ItemType2HPiercing=35};}
 namespace versions {enum ClientVersion {RoF2};}
-struct ItemData {int ItemType=2,Slots=0x6000,AC=0,Damage=0,BackstabDmg=0; struct {int Effect=0;}Focus;const char*Name="fixture";
-    bool IsType2HWeapon()const{return ItemType==1;}};
+struct ItemData {int ItemType=2,Slots=0x6000,AC=0,Damage=0,Delay=0,BackstabDmg=0; struct {int Effect=0;}Focus;const char*Name="fixture";
+    bool IsType2HWeapon()const{return ItemType==1 || ItemType==4 || ItemType==item::ItemType2HPiercing;}};
 struct ItemInstance {
     ItemData data{};
     int id=0,element=0,bane=0,req=0; bool magic=false,race_ok=true,gear_ok=true;
@@ -105,6 +105,12 @@ public:
     bool GetInvul()const{return invul;}bool GetSpecialAbility(int n)const{return special[n];}
     bool CanEquipItem(const EQ::ItemData* i)const{for(auto x:inv.slots)if(x&&x->GetItem()==i)return x->gear_ok && x->race_ok;return false;}
     bool CanThisClassDualWield()const;bool HasSkill(int)const{return dual;}
+    bool twin_grip=false;
+    bool IsBerserkerTwinGripEquipped()const {
+        auto* main=inv.GetItem(EQ::invslot::slotPrimary);
+        auto* off=inv.GetItem(EQ::invslot::slotSecondary);
+        return twin_grip && main && off && main->data.IsType2HWeapon() && off->data.IsType2HWeapon();
+    }
     Bonuses* GetItemBonusesPtr(){return &itembonuses;}Bonuses* GetSpellBonusesPtr(){return &spellbonuses;}
     int CalcRecommendedLevelBonus(int,int,int value)const{return value;}
     int GetHandToHandClass()const{return GetClass();}int GetHandToHandDamage()const{return 3;}
@@ -122,7 +128,7 @@ public:
     void Message(int,const char*){}void SendColoredText(int,int){}bool BehindMob(Mob*,int,int)const{return behind;}
     int GetX()const{return 0;}int GetY()const{return 0;}bool CanFacestab()const{return false;}
     bool CheckDoubleAttack(){++doubles;return double_ok;}void CheckIncreaseSkill(int,Mob*,int){++ups;}
-    void Attack(Mob*,int){++swings;}int GetSkillReuseTime(int)const{return 0;}int GetPlayerClassBit(int)const{return 0;}
+    void Attack(Mob*,int){++swings;}int GetSkillReuseTime(int)const{return 0;}static int GetPlayerClassBit(int id){return 1<<(id-1);}
     int MonkSpecialAttack(Mob*,int){return 0;}void DoAnim(int,int,bool){++animations;}
     int GetSpellFuriousBash(int)const{return 0;}int offense(int)const{return 200;}int GetTotalToHit(int,int)const{return 500;}
     void AddToHateList(Mob*,int64 h,int){hate+=static_cast<int>(h);}
@@ -160,6 +166,17 @@ void measure(const std::string& name){
     auto low=weapon(101,30,7),high=weapon(102,8,18),slash=weapon(103,80,70,0);
     auto socket=weapon(201,0,0);
     EQ::ItemInstance *main=&low,*off=&high;
+    if(name.rfind("twin_grip_",0)==0){
+        player.classes={Class::Berserker,3,Class::Rogue};player.twin_grip=true;
+        // Weapon rows from docs/balance/classic-20261204/production.json.gz.
+        const bool ascended=name.find("ascended")!=std::string::npos;
+        low=ascended?weapon(605401,42,0,1):weapon(5401,21,0,1); // Mithril Two-Handed Sword
+        high=ascended?weapon(603616,48,0,1):weapon(3616,24,0,1); // Blackened Alloy Bastard Sword
+        low.data.Delay=40;high.data.Delay=39;
+        low.data.Slots=high.data.Slots=1<<EQ::invslot::slotPrimary;
+        if(name.find("swapped")!=std::string::npos)std::swap(main,off);
+        if(name.find("lone")!=std::string::npos)off=nullptr;
+    }
     if(name=="swapped")std::swap(main,off);
     if(name=="tie")low.data.BackstabDmg=18;
     if(name=="only_main")off=nullptr;
@@ -246,6 +263,10 @@ void measure(const std::string& name){
              <<",\"element_rolls\":"<<zone->random.element_rolls<<",\"timer_starts\":"<<player.p_timers.starts<<"}\n";
 }
 int main(){
+#ifdef TWIN_GRIP
+    for(auto name:{"twin_grip_swords","twin_grip_swords_swapped","twin_grip_lone_sword",
+                   "twin_grip_ascended_swords","twin_grip_ascended_swords_swapped","twin_grip_ascended_lone_sword"})measure(name);
+#endif
     for(auto scenario:{"standard","swapped","tie","only_main","only_off","slash_main","slash_off",
         "neither","empty","augmented","weapon_fallback","explicit_ignores_weapon_aug","required_level",
         "class_lock","race_lock","no_dual_skill","offhand_slot_lock","twohanded_main","nonmagical_main","nonmagical_off","none_magical","magic_buff",

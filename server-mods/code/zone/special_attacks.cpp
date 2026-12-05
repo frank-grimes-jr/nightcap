@@ -37,10 +37,16 @@
 extern double frame_time;
 
 namespace {
-const EQ::ItemInstance* BackstabPiercer(Client& client, int slot)
+const EQ::ItemInstance* BackstabWeaponInHand(Client& client, int slot)
 {
 	const auto* inst = client.GetInv().GetItem(slot);
-	if (!inst || !inst->GetItem() || inst->GetItem()->ItemType != EQ::item::ItemType1HPiercing ||
+	if (!inst || !inst->GetItem()) {
+		return nullptr;
+	}
+	if (inst->GetItem()->IsType2HWeapon()) {
+		return client.IsMulticlassMember(Class::Rogue) && client.IsBerserkerTwinGripEquipped() ? inst : nullptr;
+	}
+	if (inst->GetItem()->ItemType != EQ::item::ItemType1HPiercing ||
 		!inst->IsEquipable(slot) || inst->GetItemRequiredLevel(true) > client.GetLevel() ||
 		!client.CanEquipItem(inst->GetItem())) {
 		return nullptr;
@@ -59,7 +65,7 @@ struct BackstabWeapon {
 
 BackstabWeapon BackstabCandidate(Client& client, Mob* target, int slot)
 {
-	const auto* item = BackstabPiercer(client, slot);
+	const auto* item = BackstabWeaponInHand(client, slot);
 	if (!item) {
 		return {};
 	}
@@ -812,8 +818,8 @@ void Mob::TryBackstab(Mob *other, int ReuseTime) {
 	//make sure we have a proper weapon if we are a client.
 	if (IsClient()) {
 		auto& client = *CastToClient();
-		if (!BackstabPiercer(client, EQ::invslot::slotPrimary) && !BackstabPiercer(client, EQ::invslot::slotSecondary)) {
-			Message(Chat::Red, "You need a one-handed piercing weapon in either hand to backstab.");
+		if (!BackstabWeaponInHand(client, EQ::invslot::slotPrimary) && !BackstabWeaponInHand(client, EQ::invslot::slotSecondary)) {
+			Message(Chat::Red, "Backstab requires a one-handed piercer or a pair of two-handed weapons wielded with Twin Grip.");
 			return;
 		}
 	}

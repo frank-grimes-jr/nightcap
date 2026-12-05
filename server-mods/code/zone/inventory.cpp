@@ -35,9 +35,160 @@
 #include "zone/zonedb.h"
 #include "zone/advanced_loot_inventory.h"
 #include "common/item_xp_eligibility.h"
+#include <iterator>
+#include <memory>
 
 extern WorldServer worldserver;
 extern QueryServ  *QServ;
+
+bool Client::CanUseTwinGripWeapon(const EQ::ItemInstance *inst) const
+{
+	if (!inst || !inst->IsClassCommon() || !inst->IsWeapon() || !inst->IsEquipable(EQ::invslot::slotPrimary)) {
+		return false;
+	}
+	const auto *item = inst->GetItem();
+	return item->IsType2HWeapon() && CanEquipItem(item) && GetLevel() >= inst->GetItemRequiredLevel(true) &&
+		(!item->Deity || (Deity::GetBitmask(GetDeity()) & item->Deity));
+}
+
+// RoF2 filters primary-only weapons before it sends an offhand drag. Move the
+// existing inventory row, preserving all saved metadata and applying equip binding
+// in the same write. The unique character/slot key protects an occupied destination.
+bool Client::MoveTwinGripWeapon(int16 from, int16 to, bool client_update)
+{
+	auto *inst = m_inv.GetItem(from);
+	const bool equip = to == EQ::invslot::slotSecondary;
+	const bool to_cursor = to == EQ::invslot::slotCursor;
+	const int queued = to_cursor ? m_inv.CursorSize() : 0;
+	const int db_slot = queued ? EQ::invbag::CURSOR_BAG_BEGIN + queued : to;
+	if (!inst || (!to_cursor && m_inv.GetItem(to)) || (queued && db_slot > EQ::invbag::CURSOR_BAG_END)) {
+		return false;
+	}
+	try {
+		// An evolving weapon also has a character-owned progress row. Moving
+		// its inventory slot and equipped flag must succeed together.
+		const bool evolving = inst->IsEvolving();
+		const auto evolution = evolving ? fmt::format(
+			"JOIN character_evolving_items e ON e.character_id=inventory.character_id "
+			"AND e.item_id=inventory.item_id AND e.id={} AND e.deleted_at IS NULL", inst->GetEvolveUniqueID()) : "";
+		const auto sql = fmt::format(
+			"UPDATE inventory {} SET slot_id={}, instnodrop=GREATEST(instnodrop,{}){} "
+			"WHERE inventory.character_id={} AND slot_id={} AND inventory.item_id={} AND guid={} AND charges={}",
+			evolution, db_slot, int(equip && inst->GetItem()->Attuneable),
+			evolving ? fmt::format(", e.equipped={}", int(equip)) : "", CharacterID(), from, inst->GetID(),
+			uint32(inst->GetSerialNumber()), inst->GetCharges() < 0 ? 32767 : inst->GetCharges());
+		const auto result = database.QueryDatabase(sql, false);
+		if (!result.Success() || !result.RowsAffected() || result.RowsAffected() > (evolving ? 2u : 1u)) {
+			QuarantineItemTransfer("Reconnect to reload your Twin Grip weapon before moving any items.");
+			return false;
+		}
+		if (equip) {
+			if (inst->GetItem()->Attuneable) { inst->SetAttuned(true); }
+			for (uint8 i = 0; i < EQ::invaug::SOCKET_COUNT; ++i) {
+				auto *aug = inst->GetAugment(i);
+				if (aug && aug->GetItem()->Attuneable) { aug->SetAttuned(true); }
+			}
+		}
+		const auto item_id = inst->GetID();
+		std::unique_ptr<EQ::ItemInstance> held(m_inv.PopItem(from));
+		if (to_cursor) {
+			held->SetEvolveEquipped(false);
+			m_inv.PushCursor(*held);
+		} else if (m_inv.PushItem(to, held.release()) != to) {
+			QuarantineItemTransfer("Reconnect to reload your saved weapon placement.");
+			return false;
+		}
+		if (client_update) {
+			DeleteItemInInventory(from, 0, true, false); // clear the now-empty source on RoF2
+			const auto placed_item = [&]() -> EQ::ItemInstance * {
+				if (!to_cursor) { return m_inv.GetItem(to); }
+				return m_inv.CursorEmpty() ? nullptr : *std::prev(m_inv.cursor_cend());
+			};
+			auto *moved = placed_item();
+			SendItemPacket(to, moved, queued ? ItemPacketLimbo : ItemPacketTrade);
+			SetMaterial(EQ::invslot::slotSecondary, item_id); // reads material from the slot after the move
+			SendWearChange(EQ::textures::weaponSecondary);
+			const auto item_event = equip ? EVENT_EQUIP_ITEM : EVENT_UNEQUIP_ITEM;
+			const auto player_event = equip ? EVENT_EQUIP_ITEM_CLIENT : EVENT_UNEQUIP_ITEM_CLIENT;
+			if (parse->ItemHasQuestSub(moved, item_event)) {
+				parse->EventItem(item_event, this, moved, nullptr, "", EQ::invslot::slotSecondary);
+			}
+			if (placed_item() == moved && parse->PlayerHasQuestSub(player_event)) {
+				std::vector<std::any> args = { moved };
+				parse->EventPlayer(player_event, this, fmt::format("1 {}", EQ::invslot::slotSecondary), item_id, &args);
+			}
+		}
+		CalcBonuses();
+		ApplyWeaponsStance();
+		SetAttackTimer();
+		return true;
+	} catch (...) {
+		QuarantineItemTransfer("Reconnect to reload your Twin Grip weapon before moving any items.");
+		return false;
+	}
+}
+
+void Client::ToggleBerserkerTwinGrip()
+{
+	if (!client_data_loaded || !m_pet_armor_transfer_valid || IsZoning() || IsDead() || IsEngaged() ||
+		GetAggroCount() || auto_attack || IsCasting() || IsAIControlled() || IsStunned() || IsMezzed() ||
+		IsFeared() || IsLooting() || GetTraderID() || GetCustomerID() || GetEngagedWithParcelMerchant() ||
+		(trade && trade->With()) || GetTradeskillObject() || IsTrader() || IsBuyer()) {
+		Message(Chat::Yellow, "Use Twin Grip when you are out of combat and finished casting, looting, or trading.");
+		return;
+	}
+	const auto secondary = EQ::invslot::slotSecondary;
+	const auto pack = EQ::invslot::GENERAL_BEGIN;
+	const auto *offhand = m_inv.GetItem(secondary);
+	if (offhand && offhand->GetItem()->IsType2HWeapon()) {
+		if (m_inv.GetItem(pack)) {
+			Message(Chat::Yellow, "Empty your first inventory slot to put away your offhand weapon.");
+		} else if (MoveTwinGripWeapon(secondary, pack, true)) {
+			Message(Chat::White, "You put your offhand weapon in your first inventory slot.");
+		}
+		return;
+	}
+	if (!HasBerserkerTwinGrip()) {
+		Message(Chat::Yellow, "You must train the Berserker Twin Grip AA first.");
+		return;
+	}
+	if (offhand || !CanUseTwinGripWeapon(m_inv.GetItem(EQ::invslot::slotPrimary)) ||
+		!CanUseTwinGripWeapon(m_inv.GetItem(pack))) {
+		Message(Chat::Yellow, "Equip a two-handed weapon in Primary, leave Secondary empty, and place another two-handed weapon you can wield in your first inventory slot.");
+		return;
+	}
+	if (MoveTwinGripWeapon(pack, secondary, true)) {
+		Message(Chat::White, "You wield a two-handed weapon in each hand.");
+	}
+}
+
+void Client::ReconcileBerserkerTwinGrip(bool client_update)
+{
+	const auto secondary = EQ::invslot::slotSecondary;
+	const auto *inst = m_inv.GetItem(secondary);
+	if (!inst || !inst->GetItem()->IsType2HWeapon() || IsBerserkerTwinGripEquipped()) { return; }
+	const auto to = m_inv.FindFreeSlotForTradeItem(inst);
+	if (!HasTwinGripRecoverySpace()) {
+		QuarantineItemTransfer("Your inventory and saved cursor are full. Ask a GM to make space for your offhand weapon.");
+		return;
+	}
+	if (!MoveTwinGripWeapon(secondary, to, client_update) && m_pet_armor_transfer_valid) {
+		QuarantineItemTransfer("Your offhand weapon could not be returned. Reconnect to reload your inventory.");
+	}
+}
+
+bool Client::HasTwinGripRecoverySpace()
+{
+	const auto *inst = m_inv.GetItem(EQ::invslot::slotSecondary);
+	if (!inst || !inst->GetItem()->IsType2HWeapon() || m_inv.FindFreeSlotForTradeItem(inst) != EQ::invslot::slotCursor) {
+		return true;
+	}
+	const auto queued = m_inv.CursorSize();
+	// SaveCursor reserves slotCursor for the first item. The remaining queue
+	// shares IDs with cursor-bag children. Never overwrite either kind of row.
+	const auto tail = EQ::invbag::CURSOR_BAG_BEGIN + queued;
+	return !queued || (tail <= EQ::invbag::CURSOR_BAG_END && !m_inv.GetItem(tail));
+}
 
 bool Client::AscendPaladinEpic()
 {
@@ -118,6 +269,12 @@ bool Client::TogglePaladinWeaponGrip(int32 slot_id)
 	}
 	const bool one_handed = inst->GetItem()->ItemType == EQ::item::ItemType2HSlash;
 	const auto destination_type = one_handed ? EQ::item::ItemType1HSlash : EQ::item::ItemType2HSlash;
+	if (one_handed && (slot_id == EQ::invslot::slotSecondary ||
+		(slot_id == EQ::invslot::slotPrimary && m_inv.GetItem(EQ::invslot::slotSecondary) &&
+		 m_inv.GetItem(EQ::invslot::slotSecondary)->GetItem()->IsType2HWeapon()))) {
+		Message(Chat::Yellow, "Put away your Twin Grip offhand before changing to a one-handed grip.");
+		return true;
+	}
 	if (!one_handed && (slot_id == EQ::invslot::slotSecondary ||
 		(slot_id == EQ::invslot::slotPrimary && m_inv.GetItem(EQ::invslot::slotSecondary)))) {
 		Message(Chat::Yellow, "Empty your offhand before changing an equipped weapon to 2HS.");
@@ -1334,6 +1491,7 @@ int16 Client::FindLootEquipSlot(const EQ::ItemInstance &inst)
 	// #1: Try to auto equip
 	if (CanEquipItem(inst.GetItem()) && inst.GetItem()->ReqLevel <= level && (!inst.GetItem()->Attuneable || inst.IsAttuned()) && inst.GetItem()->ItemType != EQ::item::ItemTypeAugmentation) {
 		for (int16 i = EQ::invslot::EQUIPMENT_BEGIN; i <= EQ::invslot::EQUIPMENT_END; i++) {
+			if (i == EQ::invslot::slotSecondary && inst.GetItem()->IsType2HWeapon()) { continue; }
 			if ((((uint64)1 << i) & GetInv().GetLookup()->PossessionsBitmask) == 0)
 				continue;
 
@@ -1918,6 +2076,27 @@ bool Client::SwapItem(MoveItem_Struct* move_in) {
 	uint32 dstitemid = 0;
 	EQ::ItemInstance* src_inst = m_inv.GetItem(src_slot_id);
 	EQ::ItemInstance* dst_inst = m_inv.GetItem(dst_slot_id);
+	// A drag may take a Twin Grip weapon out of Secondary. Equipping it uses
+	// the guarded command because the stock client cannot predict that move.
+	const auto primary = EQ::invslot::slotPrimary;
+	const auto secondary = EQ::invslot::slotSecondary;
+	if (src_slot_id == primary || src_slot_id == secondary || dst_slot_id == primary || dst_slot_id == secondary) {
+		const auto after = [&](int16 slot) {
+			return slot == src_slot_id ? dst_inst : slot == dst_slot_id ? src_inst : m_inv.GetItem(slot);
+		};
+		const auto *main = after(primary);
+		const auto *off = after(secondary);
+		if (off && off->GetItem()->IsType2HWeapon()) {
+			if (src_slot_id == secondary || dst_slot_id == secondary || !HasBerserkerTwinGrip() ||
+				!CanUseTwinGripWeapon(main) || !CanUseTwinGripWeapon(off)) {
+				Message(Chat::Yellow, "Use #twingrip to equip a second two-handed weapon. Remove it before changing to a single weapon.");
+				return false;
+			}
+		} else if (off && main && main->GetItem()->IsType2HWeapon()) {
+			Message(Chat::Yellow, "Empty Secondary before wielding a two-handed primary weapon.");
+			return false;
+		}
+	}
 	if (is_shared_bank(src_slot_check) != is_shared_bank(dst_slot_check)) {
 		const bool withdrawing = is_shared_bank(src_slot_check);
 		if (NightcapRaidAug::IncomingTrophies{}.Conflict(*this, withdrawing ? src_inst : dst_inst, withdrawing ? dst_inst : src_inst)) {
@@ -3086,7 +3265,11 @@ void Client::RemoveDuplicateLore()
 
 void Client::MoveSlotNotAllowed(bool client_update)
 {
+	ReconcileBerserkerTwinGrip(client_update);
 	for (auto slot_id = EQ::invslot::EQUIPMENT_BEGIN; slot_id <= EQ::invslot::EQUIPMENT_END; ++slot_id) {
+		// Reconciliation owns all two-handers in Secondary, including recovery
+		// when every carried and saved cursor slot is occupied.
+		if (slot_id == EQ::invslot::slotSecondary && m_inv[slot_id] && m_inv[slot_id]->GetItem()->IsType2HWeapon()) { continue; }
 		if(m_inv[slot_id] && !m_inv[slot_id]->IsSlotAllowed(slot_id)) {
 			auto inst = m_inv.PopItem(slot_id);
 			bool is_arrow = (inst->GetItem()->ItemType == EQ::item::ItemTypeArrow) ? true : false;
@@ -3288,6 +3471,14 @@ void Client::SetBandolier(const EQApplicationPacket *app)
 	// any items currently in the weapon slots to inventory.
 
 	BandolierSet_Struct *bss = (BandolierSet_Struct*)app->pBuffer;
+	if (bss->Number >= EQ::profile::BANDOLIERS_SIZE) { return; }
+	const auto *worn = m_inv.GetItem(EQ::invslot::slotSecondary);
+	const auto *requested = database.GetItem(m_pp.bandoliers[bss->Number].Items[bandolierSecondary].ID);
+	if ((worn && worn->GetItem()->IsType2HWeapon()) || (requested && requested->IsType2HWeapon())) {
+		Message(Chat::Yellow, "Use #twingrip for a two-handed offhand. Put it away before activating a bandolier.");
+		SendTopLevelInventory();
+		return;
+	}
 	LogInventory("Char: [{}] activating set [{}]", GetName(), bss->Number);
 	int16 slot = 0;
 	int16 WeaponSlot = 0;

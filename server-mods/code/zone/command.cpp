@@ -218,6 +218,10 @@ int command_init(void)
 		command_add("scribespells", "[Max level] [Min level] - Scribe all spells for you or your player target that are usable by them, up to level specified. (may freeze client for a few seconds)", AccountStatus::GMLeadAdmin, command_scribespells) ||
 		command_add("bazaar", "Post items, manage listings and collect sale proceeds in East Commonlands", AccountStatus::Player, command_bazaar) ||
 		command_add("sortbags", "Sort ordinary carried bags by category and name.", AccountStatus::Player, command_sort_bags) ||
+		command_add("twingrip", "Equip or remove your second two-handed weapon using the first inventory slot.", AccountStatus::Player, [](Client *c, const Seperator *sep) {
+			if (sep->argnum) { c->Message(Chat::White, "Usage: #twingrip"); return; }
+			c->ToggleBerserkerTwinGrip();
+		}) ||
 		command_add("sellall", "Sell carried loot (keeps containers, food, drink, and spell reagents; uses current resale rules)", AccountStatus::Player, command_sell_all) ||
 		command_add("sendzonespawns", "Refresh spawn list for all clients in zone", AccountStatus::GMLeadAdmin, command_sendzonespawns) ||
 		command_add("sensetrap", "Analog for ldon sense trap for the newer clients since we still don't have it working.", AccountStatus::Player, command_sensetrap) ||

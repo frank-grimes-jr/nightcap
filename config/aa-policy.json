@@ -1,5 +1,5 @@
 {
-  "id": "thj-aa-completion",
+  "id": "berserker-twin-grip",
   "native_ranks": [
     {
       "rank_id": 49998,
@@ -10,7 +10,7 @@
     }
   ],
   "expansion_max": 13,
-  "catalog": "tools/fixtures/thj-aa-completion-catalog.json.gz",
+  "catalog": "tools/fixtures/berserker-twin-grip-catalog.json.gz",
   "later_exceptions": [
     20,
     60,
@@ -166,7 +166,7 @@
     3522,
     8300
   ],
-  "notes": "THJ AA completion candidate. See docs/releases/thj-aa-completion.",
+  "notes": "THJ AA completion with the Classic Twin Grip candidate.",
   "default_max_ranks": 3,
   "rank_caps": {
     "1": 15,
@@ -732,7 +732,8 @@
     "30200": 1,
     "30201": 1,
     "30203": 1,
-    "30204": 3
+    "30204": 3,
+    "30205": 1
   },
   "prerequisite_waivers": {
     "13484": [
@@ -758,6 +759,7 @@
     7019
   ],
   "minimum_levels": {
-    "16001": 50
+    "16001": 50,
+    "30205": 50
   }
 }

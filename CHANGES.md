@@ -1,3 +1,7 @@
+## December 5, 2026 · Berserker Twin Grip candidate
+
+Added Twin Grip, a level 50 Berserker passive that costs nine AA points and supports two two-handed melee weapons. The second weapon uses its own delay and the ordinary Dual Wield roll. RoF2 players equip it with `#twingrip`. Rogues can Backstab with any of the three two-handed melee types in a legal pair. Each strike uses one weapon and existing frontal AA checks. [Pairing and player QA](docs/combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · THJ alternate advancement candidate
 
 Added five abilities, restored combat lines and rank chains, corrected access for nineteen archived class masks, and enabled thirteen one-charge glyphs. The curated catalog now covers 2,111 ranks in 573 families. Thirty-four reward families use verified account, trial, faction, scroll or book requirements. Thirteen archive-only reward families await evidence of a THJ award route. Ancient Attunement continues to return players to the East Commonlands tunnel. Classic execute damage is bounded on ordinary targets and excludes protected encounters. RoF2 builds with over 100 eligible activated abilities retain independent server deadlines. This candidate pairs world, zone, quests, guarded content updates, caches and two client assets. Production and player acceptance are pending. [Scope, pairing and in-game QA](docs/releases/thj-aa-completion/README.md)
