@@ -33,14 +33,21 @@
 
 #include <algorithm>
 #include <cstring>
+#include <limits>
 
 extern double frame_time;
 
 namespace {
-const EQ::ItemInstance* BackstabPiercer(Client& client, int slot)
+const EQ::ItemInstance* BackstabWeaponInHand(Client& client, int slot)
 {
 	const auto* inst = client.GetInv().GetItem(slot);
-	if (!inst || !inst->GetItem() || inst->GetItem()->ItemType != EQ::item::ItemType1HPiercing ||
+	if (!inst || !inst->GetItem()) {
+		return nullptr;
+	}
+	if (inst->GetItem()->IsType2HWeapon()) {
+		return client.IsMulticlassMember(Class::Rogue) && client.IsBerserkerTwinGripEquipped() ? inst : nullptr;
+	}
+	if (inst->GetItem()->ItemType != EQ::item::ItemType1HPiercing ||
 		!inst->IsEquipable(slot) || inst->GetItemRequiredLevel(true) > client.GetLevel() ||
 		!client.CanEquipItem(inst->GetItem())) {
 		return nullptr;
@@ -55,11 +62,17 @@ struct BackstabWeapon {
 	const EQ::ItemInstance* item = nullptr;
 	int base = 0;
 	bool elemental = false;
+
+	int DamagePercent() const
+	{
+		const auto type = item->GetItem()->ItemType;
+		return type == EQ::item::ItemType1HPiercing || type == EQ::item::ItemType2HPiercing ? 125 : 75;
+	}
 };
 
 BackstabWeapon BackstabCandidate(Client& client, Mob* target, int slot)
 {
-	const auto* item = BackstabPiercer(client, slot);
+	const auto* item = BackstabWeaponInHand(client, slot);
 	if (!item) {
 		return {};
 	}
@@ -100,7 +113,8 @@ BackstabWeapon SelectBackstabWeapon(Client& client, Mob* target)
 		return primary;
 	}
 	auto score = [target](const BackstabWeapon& weapon) {
-		return int64(201) * weapon.base + (weapon.elemental ? target->ExpectedElementalWeaponDamage(weapon.item) : 0);
+		const auto expected = int64(201) * weapon.base + (weapon.elemental ? target->ExpectedElementalWeaponDamage(weapon.item) : 0);
+		return expected * weapon.DamagePercent();
 	};
 	return score(secondary) > score(primary) ? secondary : primary;
 }
@@ -115,14 +129,21 @@ int ScaleBackstabDamage(Mob& attacker, int base, float skill_bonus)
 	return damage;
 }
 
-int PlayerBackstabDamage(Client& client, Mob* target)
+int PlayerBackstabDamage(Client& client, Mob* target, int& damage_percent)
 {
 	const auto weapon = SelectBackstabWeapon(client, target);
 	if (!weapon.item) {
 		return DMG_INVULNERABLE;
 	}
-	const int base = weapon.base + (weapon.elemental ? target->ResistElementalWeaponDmg(weapon.item) : 0);
-	return ScaleBackstabDamage(client, base, static_cast<float>(client.GetSkill(EQ::skills::SkillBackstab)) * 0.02f);
+	damage_percent = weapon.DamagePercent();
+	const int64 base = int64(weapon.base) + (weapon.elemental ? target->ResistElementalWeaponDmg(weapon.item) : 0);
+	// (2 + skill / 50) * weapon percent. Keep fractional damage until the final division.
+	int64 damage = base * (100 + client.GetSkill(EQ::skills::SkillBackstab)) * damage_percent / 5000;
+	const int skill_damage = client.GetSkillDmgAmt(EQ::skills::SkillBackstab);
+	if (RuleB(Character, ItemExtraSkillDamageCalcAsPercent) && skill_damage > 0) {
+		damage = std::min<int64>(damage, std::numeric_limits<int>::max()) * (skill_damage / 100);
+	}
+	return static_cast<int>(std::min<int64>(damage, std::numeric_limits<int>::max()));
 }
 }
 
@@ -263,7 +284,8 @@ int Mob::GetBaseSkillDamage(EQ::skills::SkillType skill, Mob *target)
 		}
 		case EQ::skills::SkillBackstab: {
 			if (IsClient()) {
-				return PlayerBackstabDamage(*CastToClient(), target);
+				int damage_percent = 100;
+				return PlayerBackstabDamage(*CastToClient(), target, damage_percent);
 			}
 			float skill_bonus = static_cast<float>(skill_level) * 0.02f;
 			base              = 3; // There seems to be a base 3 for NPCs or some how BS w/o weapon?
@@ -291,7 +313,7 @@ void Mob::DoSpecialAttackDamage(Mob *who, EQ::skills::SkillType skill, int32 bas
 }
 
 void Mob::DoSpecialAttackDamageWithBase(Mob *who, EQ::skills::SkillType skill, int32 base_damage, int32 min_damage,
-				int32 hate_override, int ReuseTime, bool resolved)
+				int32 hate_override, int ReuseTime, bool resolved, int backstab_percent)
 {
 	// this really should go through the same code as normal melee damage to
 	// pick up all the special behavior there
@@ -377,7 +399,7 @@ void Mob::DoSpecialAttackDamageWithBase(Mob *who, EQ::skills::SkillType skill, i
 		my_hit.hand = EQ::invslot::slotRange;
 	}
 
-	DoAttack(who, my_hit);
+	DoAttackWithWeaponModifiers(who, my_hit, nullptr, false, false, backstab_percent);
 
 	who->AddToHateList(this, hate, 0);
 	who->Damage(this, my_hit.damage_done, SPELL_UNKNOWN, skill, false);
@@ -812,8 +834,8 @@ void Mob::TryBackstab(Mob *other, int ReuseTime) {
 	//make sure we have a proper weapon if we are a client.
 	if (IsClient()) {
 		auto& client = *CastToClient();
-		if (!BackstabPiercer(client, EQ::invslot::slotPrimary) && !BackstabPiercer(client, EQ::invslot::slotSecondary)) {
-			Message(Chat::Red, "You need a one-handed piercing weapon in either hand to backstab.");
+		if (!BackstabWeaponInHand(client, EQ::invslot::slotPrimary) && !BackstabWeaponInHand(client, EQ::invslot::slotSecondary)) {
+			Message(Chat::Red, "Backstab requires a one-handed piercer or a pair of two-handed weapons wielded with Twin Grip.");
 			return;
 		}
 	}
@@ -924,12 +946,14 @@ void Mob::RogueBackstab(Mob* other, bool min_damage, int ReuseTime)
 		return;
 	}
 
-	int base_damage = GetBaseSkillDamage(EQ::skills::SkillBackstab, other);
+	int backstab_percent = 100;
+	int base_damage = IsClient() ? PlayerBackstabDamage(*CastToClient(), other, backstab_percent) :
+		GetBaseSkillDamage(EQ::skills::SkillBackstab, other);
 	if (IsClient() && base_damage == DMG_INVULNERABLE) {
 		return;
 	}
 
-	DoSpecialAttackDamageWithBase(other, EQ::skills::SkillBackstab, base_damage, 0, base_damage, ReuseTime, IsClient());
+	DoSpecialAttackDamageWithBase(other, EQ::skills::SkillBackstab, base_damage, 0, base_damage, ReuseTime, IsClient(), backstab_percent);
 	DoAnim(anim1HPiercing, 0, false);
 }
 
@@ -1211,7 +1235,7 @@ void Mob::DoArcheryAttackDmg(Mob *other, const EQ::ItemInstance *RangeWeapon, co
 		// RangedAttack supplies the validated arrow. At impact its launch IDs survive a gear swap.
 		// SkillAttack spells and scripted damage calls supply neither source.
 		const bool normal_bow = IsClient() && (AmmoItem || (range_id && ammo_id));
-		DoAttackWithBowOrigin(other, my_hit, nullptr, false, normal_bow);
+		DoAttackWithWeaponModifiers(other, my_hit, nullptr, false, normal_bow);
 		TotalDmg = my_hit.damage_done;
 	} else {
 		TotalDmg = DMG_INVULNERABLE;

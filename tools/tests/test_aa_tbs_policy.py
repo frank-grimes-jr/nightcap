@@ -57,7 +57,7 @@ class PolicyTests(unittest.TestCase):
     def test_only_explicit_level_exceptions_are_raised(self):
         self.assertGreater(len(self.rows), 1051)
         self.assertGreater(len({r['ability_id'] for r in self.rows}), 394)
-        self.assertEqual({(r['ability_id'], r['level']) for r in self.rows if r['level'] != 1}, {(16001, 50)})
+        self.assertEqual({(r['ability_id'], r['level']) for r in self.rows if r['level'] != 1}, {(16001, 50), (30205, 50)})
         # Content updates cannot silently restore character-level gating.
         high_levels = json.loads(json.dumps(self.catalog))
         for rank in high_levels['aa_ranks']:

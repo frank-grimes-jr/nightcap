@@ -31,7 +31,17 @@ def run(source):
     item = source/'common/item_instance.cpp'
     for name in ('GetItemWeaponDamage','GetItemBackstabDamage'):
         methods.append(method(item.read_text(), f'int EQ::ItemInstance::{name}('))
-    if 'BackstabPiercer(' in native:
+    selects_either_hand = 'BackstabWeaponInHand(' in native or 'BackstabPiercer(' in native
+    twin_grip = 'IsBerserkerTwinGripEquipped(' in native
+    weighted = 'DoAttackWithWeaponModifiers(' in native
+    if weighted:
+        attack = files['attack.cpp']
+        start = attack.index('extra_mincap = GetLevel() < 7')
+        end = attack.index('if (IsSpecialAttack(eSpecialAttacks::ChaoticStab))', start)
+        stubs = '#define WEIGHTED_BACKSTAB 1\n' + stubs.replace('// NATIVE BACKSTAB FLOOR',attack[start:end])
+    if twin_grip:
+        stubs = '#define TWIN_GRIP 1\n' + stubs
+    if selects_either_hand:
         stubs = '#define STRONGER_HAND 1\n' + stubs
         methods.append(native[native.index('namespace {'):native.index('int Mob::GetBaseSkillDamage(')])
         mob = files['mob.cpp']
@@ -64,15 +74,15 @@ def run(source):
             subprocess.run(['c++','-std=c++17','-O2',str(temp/'test.cpp'),'-o',str(exe)],check=True)
         data=subprocess.check_output([str(exe)],text=True)
     rows=[json.loads(line) for line in data.splitlines()]
-    validate(rows,'BackstabPiercer(' in native)
+    validate(rows,selects_either_hand,twin_grip,weighted)
     inputs=[source/'zone'/name for name in files]+[item]
     return dict(source_sha256={p.relative_to(source).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
                 samples=rows)
 
 
-def validate(rows, candidate):
+def validate(rows, candidate, twin_grip=False, weighted=False):
     by_name={r['case']:r for r in rows}
-    assert len(rows)==len(by_name)==57
+    assert len(rows)==len(by_name)
     # Fixed one-roll damage boundary passes the submitted native base to the damage sink.
     pairs={
         'standard':(42,108),'swapped':(108,108),'tie':(108,108),'only_main':(42,42),
@@ -91,6 +101,35 @@ def validate(rows, candidate):
         'spell_swapped':(37,37),'spell_empty':(37,37),'bot_primary':(18,18),'bot_only_off':(0,0),
         'npc_unarmed':(33,33),'resolved_zero':(0,0),'generic_zero':(42,108),'generic_fixed':(31,31),
     }
+    if twin_grip:
+        for prefix, expected_weapon, base in (('twin_grip_',3616,144),('twin_grip_ascended_',603616,288)):
+            for order in ('swords','swords_swapped'):
+                case = prefix + order
+                pairs[case] = (0,base)
+                assert by_name[case]['candidate_weapon']==expected_weapon and by_name[case]['hits_submitted']==1
+            lone = prefix + 'lone_sword'
+            pairs[lone] = (0,0)
+            assert by_name[lone]['candidate_weapon']==by_name[lone]['hits_submitted']==0
+    if weighted:
+        # Existing dagger-only cases use one bonus per physical hit. Explicit
+        # spell bases, bots/NPCs, and the separate Chaotic minimum use their own paths.
+        for name,(old,new) in pairs.items():
+            if name.startswith('twin_grip_'):
+                new = new * 75 // 100
+            elif name in ('chaotic','chaotic_double'):
+                new = 62 if name=='chaotic' else 62+135
+            elif not name.startswith(('spell_','bot_','npc_')) and name!='generic_fixed':
+                new = new * 125 // 100
+            pairs[name]=(old,new)
+        for name,weapon,base in (
+            ('twin_grip_lance',7517,180),('twin_grip_lance_swapped',7517,180),
+            ('twin_grip_small_piercer',91001,120),('twin_grip_small_piercer_swapped',91001,120),
+            ('twin_grip_weak_piercer',3616,108),('twin_grip_bane_target',3616,180),
+            ('twin_grip_maul',91002,108),('twin_grip_chaotic_lance',7517,62),
+            ('twin_grip_chaotic_maul',91002,37),('twin_grip_chaotic_sword',3616,37)
+        ):
+            pairs[name]=(0,base)
+            assert by_name[name]['candidate_weapon']==weapon and by_name[name]['hits_submitted']==1
     assert pairs.keys()==by_name.keys()
     for name,(old,new) in pairs.items():
         r=by_name[name]
@@ -111,7 +150,7 @@ def validate(rows, candidate):
     assert by_name['tie']['candidate_weapon']==101
     assert by_name['triple_success']['hits_submitted']==3
     assert by_name['triple_death1']['hits_submitted']==1 and by_name['triple_death2']['hits_submitted']==2
-    assert by_name['miss']['hits_submitted']==1 and by_name['chaotic']['last_base']==(108 if candidate else 42)
+    assert by_name['miss']['hits_submitted']==1 and by_name['chaotic']['last_base']==(135 if weighted else 108 if candidate else 42)
     if candidate:
         assert by_name['standard']['candidate_weapon']==by_name['swapped']['candidate_weapon']==102
         assert by_name['element_uprated_low_roll']['candidate_weapon']==101

@@ -1,3 +1,7 @@
+## December 5, 2026 · Berserker Twin Grip candidate
+
+Twin Grip is a one-rank Berserker AA candidate for level 50. A pure Berserker can roll offhand attacks, and a multiclass Rogue can Backstab with either two-handed weapon in a legal pair. The playtest gives piercing weapons 25% more Backstab base damage and two-handed blunt or slashing weapons 25% less. Native-client behavior and encounter balance await the matched in-game checks. [Pairing and player QA](combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Existing gear rounding correction in validation
 
 The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; LocalDev v3 activation is running and is not yet independently verified. Production v5 fresh rehearsal is staging after verified retention restored root-disk headroom; production gameplay remains unchanged. Source integration does not claim deployment or player acceptance. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)

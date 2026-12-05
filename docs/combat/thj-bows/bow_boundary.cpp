@@ -122,7 +122,10 @@ struct Mob {
     const DamageTable& GetDamageTable(bool)const; void ApplyDamageTable(DamageHitInfo&);
     int GetSkillDmgAmt(int); void SetHeroicDexBonuses(StatBonuses*);
     void DoAttack(Mob*,DamageHitInfo&,ExtraAttackOptions* = nullptr,bool=false);
-#ifdef BOW_ORIGIN
+#if defined(BOW_ORIGIN) && BOW_ORIGIN == 2
+    void DoAttackWithWeaponModifiers(Mob*,DamageHitInfo&,ExtraAttackOptions*,bool,bool,int=100);
+    void CommonOutgoingHitSuccess(Mob*,DamageHitInfo&,ExtraAttackOptions*,bool,int);
+#elif defined(BOW_ORIGIN)
     void DoAttackWithBowOrigin(Mob*,DamageHitInfo&,ExtraAttackOptions*,bool,bool);
     void CommonOutgoingHitSuccess(Mob*,DamageHitInfo&,ExtraAttackOptions*,bool);
 #else

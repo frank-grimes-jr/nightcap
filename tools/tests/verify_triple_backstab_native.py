@@ -17,9 +17,12 @@ STUBS = r'''
 #include <vector>
 namespace EQ {
 namespace invslot { constexpr int slotPrimary=0, slotSecondary=1; }
-namespace item { constexpr int ItemType1HPiercing=2; }
+namespace item { constexpr int ItemType1HPiercing=2, ItemType2HPiercing=35; }
 namespace skills { constexpr int SkillBackstab=8; }
-struct ItemData { int ItemType=2; };
+struct ItemData {
+ int ItemType=2;
+ bool IsType2HWeapon() const { return ItemType==1 || ItemType==4 || ItemType==item::ItemType2HPiercing; }
+};
 struct ItemInstance {
  ItemData item;
  const ItemData* GetItem() const { return &item; }
@@ -28,6 +31,7 @@ struct ItemInstance {
 };
 }
 namespace Chat { constexpr int Red=1, White=2; }
+namespace Class { constexpr int Rogue=9; }
 constexpr int BACKSTAB_WEAPON=1;
 enum class eSpecialAttacks { None, ChaoticStab };
 #define RuleI(group,key) 55
@@ -64,6 +68,9 @@ public:
  Mob* CastToClient() { return this; }
  bool CanEquipItem(const EQ::ItemData*) { return true; }
  bool CanThisClassDualWield() { return true; }
+ bool twin_grip=false, rogue=true;
+ bool IsMulticlassMember(int cls) const { return cls==Class::Rogue && rogue; }
+ bool IsBerserkerTwinGripEquipped() const { return twin_grip; }
  int GetLevel() const { return level; }
  Mob* CastToBot() { return this; }
  Inventory& GetInv() { return inventory; }
@@ -122,6 +129,16 @@ int main() {
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.TryBackstab(&t,10);assert(c.stabs==0 && c.swings==1);++cases; }
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.aabonuses.FrontalBackstabMinDmg=true;c.TryBackstab(&t,10);assert(c.stabs==1 && c.minimum_stabs==1);++cases; }
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.aabonuses.FrontalBackstabChance=100;c.TryBackstab(&t,10);assert(c.stabs==3);++cases; }
+#ifdef TWIN_GRIP
+ for(int primary : {1,4,35}) for(int secondary : {1,4,35}) for(bool legal : {false,true}) for(bool rogue : {false,true}) {
+  Mob c,t;c.twin_grip=legal;c.rogue=rogue;c.behind=false;
+  c.aabonuses.FrontalBackstabChance=100;
+  c.inventory.secondary=true;
+  c.inventory.weapon.item.ItemType=primary;
+  c.inventory.offhand.item.ItemType=secondary;
+  c.TryBackstab(&t,10);assert(c.stabs==(legal && rogue));++cases;
+ }
+#endif
  std::cout << "{\"native_backstab_cases\":" << cases << ",\"passed\":true}\n";
 }
 '''
@@ -133,7 +150,9 @@ def main():
     source = root / 'zone/special_attacks.cpp'
     text = source.read_text()
     body = method(text, 'void Mob::TryBackstab(')
-    if 'BackstabPiercer(' in body:
+    if 'BackstabWeaponInHand(' in body:
+        body = '#define TWIN_GRIP 1\n' + method(text, 'const EQ::ItemInstance* BackstabWeaponInHand(') + '\n' + body
+    elif 'BackstabPiercer(' in body:
         body = method(text, 'const EQ::ItemInstance* BackstabPiercer(') + '\n' + body
     harness = output / 'native.cpp'
     harness.write_text(STUBS + body + TESTS)

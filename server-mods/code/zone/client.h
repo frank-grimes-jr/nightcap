@@ -551,6 +551,8 @@ public:
 	bool PetArmorLoreConflict(const EQ::ItemData *item);
 	std::vector<uint8> GetMulticlassList() const; // base + class2 + class3 (nonzero, deduped)
 	bool IsMulticlassMember(uint8 class_id) const;// class_id is one of the held classes
+	bool HasBerserkerTwinGrip() const;
+	bool IsBerserkerTwinGripEquipped() const;
 	bool HasAnyCasterClass() const;               // any held class is an INT or WIS caster
 	uint8 GetSpellMinLevel(uint16 spell_id) const;   // lowest required level among held classes (255 if none can use it)
 	uint8 BestCasterClassFor(uint16 spell_id) const; // held class with the lowest required level (0 if none can use it)
@@ -1344,6 +1346,10 @@ public:
 	void RemoveNoRent(bool client_update = true);
 	void RemoveDuplicateLore();
 	void MoveSlotNotAllowed(bool client_update = true);
+	bool CanUseTwinGripWeapon(const EQ::ItemInstance *inst) const;
+	bool HasTwinGripRecoverySpace();
+	void ToggleBerserkerTwinGrip();
+	void ReconcileBerserkerTwinGrip(bool client_update = true);
 	virtual bool RangedAttack(Mob* other, bool CanDoubleAttack = false);
 	virtual void ThrowingAttack(Mob* other, bool CanDoubleAttack = false);
 	void DoClassAttacks(Mob *ca_target, uint16 skill = -1, bool IsRiposte=false);
@@ -2083,6 +2089,7 @@ public:
 		std::string return_source;
 	};
 private:
+	bool MoveTwinGripWeapon(int16 from, int16 to, bool client_update);
 	ExternalHandinMoneyReturned m_external_handin_money_returned = {};
 	std::vector<uint32_t>       m_external_handin_items_returned = {};
 public:
