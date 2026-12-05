@@ -1,5 +1,6 @@
 """Fresh AA-baseline public capture entrypoint. No lifecycle or database writes."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import capture as original
@@ -28,7 +29,9 @@ def run(stage, packaging_source):
     finally:
         original.Runtime = original_runtime
     assert len(observed) == 2 and observed[0] == observed[1], 'AA catalog changed across item capture'
-    proof = dict(provenance=pins.provenance(packaging_source), tables=observed[0])
+    proof = dict(provenance=pins.provenance(packaging_source), tables=observed[0],
+                 baseline_sha256=hashlib.sha256((stage/'baseline.json').read_bytes()).hexdigest(),
+                 preimages_sha256=hashlib.sha256((stage/'preimages.json.gz').read_bytes()).hexdigest())
     with (stage / 'aa-catalog.json').open('x', encoding='utf8') as stream:
         json.dump(proof, stream, indent=2); stream.write('\n')
     return dict(**summary, provenance=proof['provenance'], aa_catalog=observed[0])
