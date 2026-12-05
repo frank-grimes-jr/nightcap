@@ -1,3 +1,7 @@
+## December 5, 2026 · Existing gear rounding candidate
+
+Owner-approved extension covers positive AC, HP, mana, healing, spell damage, seven attributes and twelve heroics on stock/custom equippable gear and augments, including existing copies. Values round upward to multiples of five; zero, negative and native-boundary/legacy-overflow values are preserved. Weapon damage/delay, effects, percentages and inventory identity remain. Complete-row guarded migrations and native/cache validation are required before deployment. [Scope and evidence](docs/items/stat-rounding-20261205/README.md)
+
 ## December 4, 2026 · Item Attunement all-points candidate
 
 At the owner’s request, one activation spends the complete unspent AA wallet without confirmation. A single guarded item/profile update zeroes points and permanently accounts for the whole amount. Invalid items cost nothing; valid final-tier overflow is discarded. The known per-point XP rate and visible free General rank remain. A paired signed text-only candidate changes one description line and preserves149otherassets. Source/tests and exact player QA: [all-points release](docs/releases/item-attunement-all-20261204/README.md). Deployment remains pending.
