@@ -41,6 +41,8 @@ class TwinGripContent(unittest.TestCase):
         self.assertIn(b"Rogue class", output)
         self.assertIn(b"Backstab with either weapon in the pair", output)
         self.assertIn(b"Each strike uses the stronger eligible weapon", output)
+        self.assertIn(b"One-handed and two-handed piercing weapons deal 25 percent more Backstab damage", output)
+        self.assertIn(b"Two-handed slashing and blunt weapons used with Twin Grip deal 25 percent less Backstab damage", output)
         self.assertIn(b"frontal Backstab requirements still apply", output)
         self.assertEqual(client_text(output, grip.TEXT), output)
         for conflict in (raw + b"50016^1^Other\n", output + b"50016^1^Twin Grip\n"):

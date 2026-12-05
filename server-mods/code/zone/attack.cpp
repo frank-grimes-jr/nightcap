@@ -1540,10 +1540,10 @@ int64 Mob::DoDamageCaps(int64 base_damage)
 //SYNC WITH: tune.cpp, mob.h TuneDoAttack
 void Mob::DoAttack(Mob *other, DamageHitInfo &hit, ExtraAttackOptions *opts, bool FromRiposte)
 {
-	DoAttackWithBowOrigin(other, hit, opts, FromRiposte, false);
+	DoAttackWithWeaponModifiers(other, hit, opts, FromRiposte, false);
 }
 
-void Mob::DoAttackWithBowOrigin(Mob *other, DamageHitInfo &hit, ExtraAttackOptions *opts, bool FromRiposte, bool normal_bow)
+void Mob::DoAttackWithWeaponModifiers(Mob *other, DamageHitInfo &hit, ExtraAttackOptions *opts, bool FromRiposte, bool normal_bow, int backstab_percent)
 {
 	if (!other) {
 		return;
@@ -1608,7 +1608,7 @@ void Mob::DoAttackWithBowOrigin(Mob *other, DamageHitInfo &hit, ExtraAttackOptio
 			other->MeleeMitigation(this, hit, opts);
 			if (hit.damage_done > 0) {
 				ApplyDamageTable(hit);
-				CommonOutgoingHitSuccess(other, hit, opts, normal_bow);
+				CommonOutgoingHitSuccess(other, hit, opts, normal_bow, backstab_percent);
 			}
 			LogCombat("Final damage after all reductions: [{}]", hit.damage_done);
 		}
@@ -6514,7 +6514,7 @@ int32 Mob::RuneAbsorb(int64 damage, uint16 type)
 	return damage;
 }
 //SYNC WITH: tune.cpp, mob.h TuneCommonOutgoingHitSucces
-void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttackOptions *opts, bool normal_bow)
+void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttackOptions *opts, bool normal_bow, int backstab_percent)
 {
 	if (!defender)
 		return;
@@ -6566,6 +6566,7 @@ void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttac
 			extra_mincap = GetLevel() * 2;
 		else if (GetLevel() > 50)
 			extra_mincap = GetLevel() * 3 / 2;
+		extra_mincap = extra_mincap * backstab_percent / 100;
 		if (IsSpecialAttack(eSpecialAttacks::ChaoticStab)) {
 			hit.damage_done = extra_mincap;
 		}

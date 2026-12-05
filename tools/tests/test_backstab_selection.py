@@ -35,7 +35,7 @@ int main() {
  assert(rogue.Dispatch(37,true)==37 && rogue.selections==1);
 }
 ''')
-        self.assertIn("ReuseTime, IsClient())", function(source, "void Mob::RogueBackstab("))
+        self.assertIn("ReuseTime, IsClient(), backstab_percent)", function(source, "void Mob::RogueBackstab("))
         self.assertIn("ReuseTime, false)", legacy)
 
     def test_original_triple_backstab_class_level_front_and_target_death_controls(self):
