@@ -107,6 +107,7 @@ public:
  bool HasValidEarnedAAState() { return valid; }
  void InvalidateEarnedAAState() { valid=false; }
  bool ReprojectEarnedAAs();
+ void ReconcileBerserkerTwinGrip() {}
  std::vector<int> refresh;
  void SendAlternateAdvancementTable();
  void LoadMulticlassMask() { refresh.push_back(1); }

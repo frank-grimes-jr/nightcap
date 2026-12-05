@@ -27,7 +27,7 @@ namespace invslot {
 }
 namespace item {enum {ItemTypeShield=1,ItemType2HBlunt,ItemType2HSlash,
  ItemType2HPiercing,ItemType1HSlash,ItemEffectWorn};}
-struct ItemData {uint32 Slots=4;int AC=100,ItemType=0;};
+struct ItemData {uint32 Slots=4;int AC=100,ItemType=0;bool IsType2HWeapon()const{return ItemType==item::ItemType2HSlash;}};
 struct ItemInstance {
  ItemData definition;const ItemData* GetItem()const{return &definition;}
  bool IsClassCommon()const{return true;}int GetItemRequiredLevel(bool)const{return 1;}
@@ -62,6 +62,7 @@ struct Mob {
  void CalcItemBonuses(StatBonuses*);
 };
 struct Client:Mob {
+ bool twin_grip=false;bool IsBerserkerTwinGripEquipped()const{return twin_grip;}
  bool CanEquipItem(const EQ::ItemData*)const{return true;}
  Profile& GetPP(){return pp;}int LookupTributeItemID(int,int){return 0;}
  int32 GetRawItemAC();
@@ -83,6 +84,11 @@ int main() {
  // The suppression is client-specific and does not reinterpret NPC inventory.
  c.client=false;c.m_inv.slots[21]=&training;b={};c.CalcItemBonuses(&b);
  CHECK(b.normal==1025);CHECK(b.worn==1025);
+ c.client=true;c.m_inv.slots[21]=nullptr;
+ EQ::ItemInstance offhand;offhand.definition.ItemType=EQ::item::ItemType2HSlash;
+ c.m_inv.slots[EQ::invslot::slotSecondary]=&offhand;
+ b={};c.CalcItemBonuses(&b);CHECK(b.normal==25&&b.worn==25&&c.GetRawItemAC()==25);
+ c.twin_grip=true;b={};c.CalcItemBonuses(&b);CHECK(b.normal==125&&b.worn==125&&c.GetRawItemAC()==125);
 }
 ''')
 

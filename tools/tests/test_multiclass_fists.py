@@ -80,6 +80,7 @@ struct Mob {
  bool IsMulticlassMember(int id) const { return id==base || id==second || id==third; }
  bool IsWarriorClass() const { return base==Class::Monk || base==Class::Beastlord; }
  bool HasSkill(int) const { return dual; }
+ bool IsBerserkerTwinGripEquipped() const { return false; }
  const Inventory& GetInv() const { return inv; }
  uint8 GetHandToHandClass() const;
  bool CanThisClassDualWield() const;

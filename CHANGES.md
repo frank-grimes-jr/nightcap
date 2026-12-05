@@ -1,3 +1,7 @@
+## December 5, 2026 · Berserker Twin Grip candidate
+
+Twin Grip is available from level 1 for nine AA points and supports two two-handed melee weapons. The second weapon uses its own delay and the ordinary Dual Wield roll. RoF2 players equip it with `#twingrip`. Rogues can Backstab with any of the three two-handed melee types in a legal pair. One- and two-handed piercing grant 25% more Backstab base damage. Twin Grip slashing and blunt deal 25% less. Each strike chooses one weapon after these adjustments and uses the existing frontal checks. [Pairing and player QA](docs/combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Existing gear rounding deployed
 
 Positive AC, HP, mana, healing, spell damage, seven attributes and twelve heroics on stock/custom gear and augments round upward to multiples of five. Zero, negative, native-boundary and legacy-overflow values remain; weapon damage/delay, effects, percentages and inventory identity are preserved. The original data-only attempt safely held and was recovered; its activation must not be replayed. Exact dungeon and Last Lantern guards now pair the rounded data with matching zone binaries.
