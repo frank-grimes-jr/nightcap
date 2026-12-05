@@ -1,0 +1,81 @@
+{
+  "source_sha256": "1982fa8f15db17be97c107f186b519f06568f540905e41242ef0d4ada021335a",
+  "header_path": "/tmp/nightcap-raid-augments-shipping-20261112-v3/source/common/item_data.h",
+  "header_sha256": "706e4e78f0fd2c27c60bff860a264b294ad39a034975290de59c083aef822849",
+  "vfs_sha256": "db2d8d33578ce5971f3871e9eb30134526133a8649d0edb9cc5875b00ff91179",
+  "binary_sha256": "b39435235854554d0de75abb4ed91f0969ed8d440f6e6531e701382f8afdb8d0",
+  "layout_sha256": "240a189bf7b33c6e8da5de29ab185997810f2587bb272cd2699a92a9c9c23f76",
+  "shared_memory_sha256": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe",
+  "command": [
+    "/usr/bin/clang++",
+    "-DBOOST_BIND_GLOBAL_PLACEHOLDERS",
+    "-DCPPHTTPLIB_OPENSSL_SUPPORT",
+    "-DEMBPERL",
+    "-DEMBPERL_PLUGIN",
+    "-DENABLE_SECURITY",
+    "-DGLM_ENABLE_EXPERIMENTAL",
+    "-DGLM_FORCE_CTOR_INIT",
+    "-DGLM_FORCE_RADIANS",
+    "-DHAS_UNION_SEMUN",
+    "-DLUA_EQEMU",
+    "-DPERLBIND_NO_STRICT_SCALAR_TYPES",
+    "-DZONE",
+    "-I/tmp/nightcap-raid-augments-shipping-20261112-v3/source/zone/..",
+    "-I/tmp/nightcap-raid-augments-shipping-20261112-v3/source/common/../submodules/websocketpp",
+    "-I/tmp/nightcap-raid-augments-shipping-20261112-v3/source/libs/luabind",
+    "-I/home/eqemu/code/build/vcpkg_installed/x64-linux/include/luajit-2.1",
+    "-I/usr/lib/x86_64-linux-gnu/perl/5.36/CORE",
+    "-I/tmp/nightcap-raid-augments-shipping-20261112-v3/source/libs/perlbind/include",
+    "-isystem",
+    "/home/eqemu/code/build/vcpkg_installed/x64-linux/include",
+    "-isystem",
+    "/home/eqemu/code/build/vcpkg_installed/x64-linux/include/mysql",
+    "-isystem",
+    "/home/eqemu/code/build/vcpkg_installed/x64-linux/include/recastnavigation",
+    "-O2",
+    "-g0",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-Winvalid-pch",
+    "-ivfsoverlay",
+    "/tmp/item-attunement-all-final-20261204/after/vfs.json",
+    "-I/tmp/nightcap-raid-augments-shipping-20261112-v3/source",
+    "/tmp/nightcap-balance-classic-20261204/rounding-20261205/item_layout.cpp",
+    "-o",
+    "/tmp/nightcap-balance-classic-20261204/rounding-20261205/item_layout"
+  ],
+  "paired_zone_sha256": "17ee7fc27f42381aac901fb4d8c34ae390c795d1527d9b1a6dd807f0e2fcc21a",
+  "source_root": "/tmp/nightcap-raid-augments-shipping-20261112-v3/source",
+  "initial_layout_withdrawn": "Initial /home/eqemu/code base-header probe was not shipping; replaced with exact retained compile root and flags",
+  "fixture_cache_verification": {
+    "size": 436690028,
+    "slots": 1014768,
+    "capacity": 324798,
+    "used": 324798,
+    "checked_item_ids_and_fields": 124
+  },
+  "changed_link_inputs": [
+    {
+      "name": "aa.o",
+      "previous": [
+        "/tmp/item-attunement-after-ac-20261203-production/candidate/aa.o",
+        "ff79851f19795f49e13ca4e275ba3c7936d50e3bdc279df43e713a490dbe2751"
+      ],
+      "current": [
+        "/tmp/item-attunement-all-20261204/after/aa.o",
+        "587aaddc9f641ee90f21bfb912da636dd98473464111e3c50caf723d796f9688"
+      ]
+    },
+    {
+      "name": "advanced_loot_inventory.o",
+      "previous": [
+        "/tmp/item-attunement-after-ac-20261203-production/candidate/advanced_loot_inventory.o",
+        "fd9279e14c539041342d2da5de8831c479ae7d8e3c4de82f54ec7071751a55e6"
+      ],
+      "current": [
+        "/tmp/item-attunement-all-final-20261204/after/advanced_loot_inventory.o",
+        "66d5b0d3201fbe3f0320f184c122fc92d7423cc2f7530e19ef1b600f52e6bbef"
+      ]
+    }
+  ]
+}

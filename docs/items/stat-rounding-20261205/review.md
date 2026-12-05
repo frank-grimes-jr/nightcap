@@ -14,5 +14,5 @@ Production-scale migration duration and native/cache/loadout validation remain
 separate gates; this source review does not establish them.
 
 A headless Claude read-only review was attempted per workspace instructions but
-exited without a report. Independent Codex review completed through the existing
+could not connect to its API (FailedToOpenSocket). Independent Codex review completed through the existing
 review agent; no permission bypass was used.

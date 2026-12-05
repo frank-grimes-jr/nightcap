@@ -1,0 +1,9 @@
+{
+  "boundary": "Candidate on dev/test: policy, synthetic SQL and420native cases pass with remaining build limitations documented. Fresh production capture passed. LocalDev baseline needs an explicit historical-restart pin; full cache rehearsals and runtime deployment remain pending. Player acceptance and wiki publication remain open.",
+  "feature": "ddf415b72",
+  "dev": "32e7dca9e",
+  "test": "1621c581a",
+  "main": "not promoted",
+  "local_runtime": "not installed",
+  "production_runtime": "not installed"
+}
