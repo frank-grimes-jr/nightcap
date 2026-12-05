@@ -1,5 +1,7 @@
 ## December 5, 2026 · Existing gear rounding candidate
 
+The first test attempt safely held before opening because compiled dungeon and Last Lantern reward guards still expected original custom stats. Deterministic generation now rounds only approved stat literals in those strict native guards. A paired zone/data release and full consumer rehearsal are required; the data-only attempt must not be replayed. Production is unchanged pending validation.
+
 Owner-approved extension covers positive AC, HP, mana, healing, spell damage, seven attributes and twelve heroics on stock/custom equippable gear and augments, including existing copies. Values round upward to multiples of five; zero, negative and native-boundary/legacy-overflow values are preserved. Weapon damage/delay, effects, percentages and inventory identity remain. Complete-row guarded migrations and native/cache validation are required before deployment. [Scope and evidence](docs/items/stat-rounding-20261205/README.md)
 
 ## December 4, 2026 · Item Attunement spends all points

@@ -10,8 +10,35 @@ from pathlib import Path
 from dungeon_catalog import items
 from dungeon_contract import predicate, render_header
 from hate_keeper import refresh_contract
+from item_stat_contracts import rounded_contract_item
 
 ROOT=Path(__file__).resolve().parents[1]
+
+
+def rounded_item_contracts(contract, definitions):
+    """Replace exact authored item terms; all unrelated guards remain intact."""
+    for definition in definitions:
+        before=definition['values'];after=rounded_contract_item(before)
+        changes={k:v for k,v in after.items() if v!=before[k]}
+        if not changes:continue
+        matches=0
+        for check in contract['content']:
+            if not (check['label'].startswith('items/') or
+                    check['label'].startswith(('vigil/items/','compact/items/'))):continue
+            clauses=check['sql'].split(' OR ')
+            for i,clause in enumerate(clauses):
+                if not re.search(r'`id` <=> '+str(before['id'])+r'(?= AND |\))',clause):continue
+                for field,value in changes.items():
+                    old=predicate({field:before[field]})[1:-1]
+                    new=predicate({field:value})[1:-1]
+                    clause,count=re.subn(re.escape(old)+r'(?= AND |\))',lambda _:new,clause)
+                    assert count==1,(before['id'],field,'Rounding contract preimage drift')
+                clauses[i]=clause;matches+=1
+            check['sql']=' OR '.join(clauses)
+        # Some standard reward IDs are intentionally repeated in the exact
+        # Chapterhouse content contract; update every authored occurrence.
+        assert matches>=1,(before['id'],'Missing rounding contract')
+        definition['values']=after
 
 def expedition_augments(contract, custom):
     # Apply reviewed release deltas; never learn acceptance from mutable live rows.
@@ -89,6 +116,7 @@ def refresh():
     contract['schema']=[c for c in contract['schema'] if not c['label'].startswith('nightcap_ashen_')]
     contract['schema']+=json.loads((ashen/'schema-checks.json').read_text())
     expedition_augments(contract,custom)
+    rounded_item_contracts(contract,definitions+custom)
     path.write_text(json.dumps(contract,indent=2)+'\n',encoding='utf-8',newline='\n')
     (ROOT/'server-mods/code/common/dungeon_contract.h').write_text(
         render_header(contract['schema'],contract['content'],definitions+custom),encoding='utf-8',newline='\n')

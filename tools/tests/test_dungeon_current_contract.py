@@ -9,12 +9,13 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from dungeon_catalog import items
 from dungeon_contract import predicate, render_header
+from item_stat_contracts import rounded_contract_item
 
 class CurrentContract(unittest.TestCase):
     def test_runtime_item_predicates_match_current_compiler(self):
         contract=json.loads((ROOT/'docs/dungeons/runtime-contract.json').read_text())
         checks={c['label']:c for c in contract['content']}
-        rows=[r['values'] for r in items()]
+        rows=[rounded_contract_item(r['values']) for r in items()]
         for offset in range(0,len(rows),8):
             batch=rows[offset:offset+8]
             expected='SELECT COUNT(*) FROM `items` WHERE '+' OR '.join(predicate(r) for r in batch)

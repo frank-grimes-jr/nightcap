@@ -1,6 +1,6 @@
-## December 5, 2026 · Existing gear rounding on test branch
+## December 5, 2026 · Existing gear rounding correction in validation
 
-The expanded stock/custom24-field rounding candidate is on dev32e7dca9e and test1621c581a. Source and synthetic SQL checks pass; native/cache/runtime gates remain pending. Neither runtime is updated by this candidate yet. [Scope and exact player checks](items/stat-rounding-20261205/README.md)
+The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery is in progress. Deterministic native guard correction and paired zone/data validation are required before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
 
 ## December 4, 2026 · Item Attunement spends all points
 
