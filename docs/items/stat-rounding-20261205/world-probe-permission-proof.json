@@ -1,0 +1,17 @@
+{
+  "image": "sha256:1b7eb643fc8a02c180c0149e1dbc6b96b65e20a9f6dae10645d044f8c3172db2",
+  "probe_sha256": "31c9ce7a34846d98157fe9af6441d1c54a65a89ecd7cfdf336823af29583f80c",
+  "isolated": true,
+  "0": {
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 65, in <module>\n  File \"<string>\", line 34, in capture\n  File \"<string>\", line 29, in worlds\n  File \"/usr/lib/python3.11/pathlib.py\", line 1088, in readlink\n    return self._from_parts((os.readlink(self),))\n                             ^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/proc/1/exe'\n"
+  },
+  "1000:1000": {
+    "returncode": 0,
+    "stdout": "{\"pid\": 1, \"executable\": \"/usr/bin/python3.11\", \"sha256\": \"44e5a74ce34ac8837cfbaa6273a9a2cb7542d7d5495781cc4bf48e7de7abe8ed\", \"start_ticks\": 4407083, \"boot_epoch\": 1796448262, \"clock_ticks_per_second\": 100}\n",
+    "stderr": ""
+  },
+  "status": "ROOT_RED_RUNTIME_UID_GREEN",
+  "disposable_removed": true
+}

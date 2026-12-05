@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "cases": [
+    "forward",
+    "idempotent",
+    "protected fields",
+    "signed bounds and zero/negative",
+    "rollback",
+    "rollback idempotent",
+    "late untouched-field drift atomic refusal",
+    "missing row atomic refusal",
+    "post-write mismatch rolls back all",
+    "late engine constraint atomic rollback"
+  ],
+  "fixture": "synthetic networkless MariaDB",
+  "image": "7f22313fc130"
+}

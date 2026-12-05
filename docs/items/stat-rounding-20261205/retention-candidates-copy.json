@@ -1,0 +1,24 @@
+{
+  "result": "COPY VERIFIED",
+  "plan_sha256": "fe5b62d0652285a351d6fd62cd6ef289961388690cfb97492243e2d922543ddb",
+  "bytes": 2771710226,
+  "sources": [
+    "classic-focus-coverage-20261120-candidate",
+    "classic-focus-coverage-20261120-correction-candidate",
+    "classic-equipment-paths-20261121-candidate-v4",
+    "classic-defense-coverage-20261121-candidate",
+    "classic-equipment-paths-20261121-v1",
+    "classic-focus-coverage-20261120-v2"
+  ],
+  "root_free": 1530179584,
+  "archive_free": 15462449152,
+  "source_sizes": {
+    "classic-focus-coverage-20261120-candidate": 418799059,
+    "classic-focus-coverage-20261120-correction-candidate": 472201706,
+    "classic-equipment-paths-20261121-candidate-v4": 417390420,
+    "classic-defense-coverage-20261121-candidate": 418909657,
+    "classic-equipment-paths-20261121-v1": 505205251,
+    "classic-focus-coverage-20261120-v2": 539204133
+  },
+  "script_sha256": "d04a457193480492516848726e16c86a0d6d72957dcc9c9f725ec05a1fbb2d99"
+}

@@ -1,3 +1,9 @@
+## December 5, 2026 · Existing gear rounding candidate
+
+The first test attempt safely held before opening because compiled dungeon and Last Lantern reward guards still expected original custom stats. Deterministic generation now rounds only approved stat literals in those strict native guards. A paired zone/data release and full consumer rehearsal are required; the data-only attempt must not be replayed. Production is unchanged pending validation.
+
+Owner-approved extension covers positive AC, HP, mana, healing, spell damage, seven attributes and twelve heroics on stock/custom equippable gear and augments, including existing copies. Values round upward to multiples of five; zero, negative and native-boundary/legacy-overflow values are preserved. Weapon damage/delay, effects, percentages and inventory identity remain. Complete-row guarded migrations and native/cache validation are required before deployment. [Scope and evidence](docs/items/stat-rounding-20261205/README.md)
+
 ## December 5, 2026 · THJ alternate advancement deployed
 
 Deployed main gameplay commit `32313f239` to OVH with matching quests, data, caches and signed RoF2 release `2026120501`. All twelve zone workers and the world passed verification. The stopped backup and closed-admission checks preserved AA ownership and progression. Fully exit EverQuest and press **Play** in the launcher for the new descriptions and spell data. [Production receipt](docs/releases/thj-aa-completion/ops/production-status.json)

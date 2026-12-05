@@ -1,3 +1,7 @@
+## December 5, 2026 · Existing gear rounding correction in validation
+
+The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; fresh paired zone/data rehearsals are running before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
+
 ## December 5, 2026 · THJ AA completion live on OVH
 
 OVH is open on main gameplay commit `32313f239`, paired with signed launcher release `2026120501`. The world and all twelve zone workers passed the release checks. The ring was the sole item added, and Volatile Mana Blaze accounted for the two spell-cache changes. Existing AA ownership and progression matched through reopening. Ancient Attunement retains its East Commonlands tunnel destination. [Production receipt](releases/thj-aa-completion/ops/production-status.json)

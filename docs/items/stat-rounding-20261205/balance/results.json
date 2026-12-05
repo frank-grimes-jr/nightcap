@@ -1,0 +1,3027 @@
+{
+  "scope": {
+    "pressure_cases": 120,
+    "melee_cases": 50,
+    "full_cases": 40,
+    "tested_definitions": 123,
+    "catalog_sha256": "1ac07e89fe86af87d1855d6657ced0b0d03c8b86cbb36a88e3c7d1e2ca1017ca",
+    "scope": "Local-only observed worn item definitions on synthetic legal Human PAL/WAR; not actual player AA, creation or per-instance custom/attunement bonuses",
+    "observed_worn_slots": 21,
+    "training_only_power_source_slots_excluded": 1,
+    "observed_worn_with_instance_data": 2
+  },
+  "native_cases": 420,
+  "groups": [
+    {
+      "kind": "full",
+      "group": "observed-worn-pal-war-npc32040-heal15-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "timeout": 5
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 7412,
+        "median_player_hp": 4520,
+        "median_mana": 3023,
+        "stats": {
+          "hp": 5431,
+          "mana": 4035,
+          "ac_sum": 582,
+          "str": 302,
+          "sta": 285,
+          "agi": 145,
+          "dex": 140,
+          "wis": 198,
+          "int": 149,
+          "heal_amount": 209,
+          "spell_damage": 191,
+          "heroic_wis": 13,
+          "heroic_int": 5,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "timeout": 5
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 9236,
+        "median_player_hp": 3713,
+        "median_mana": 3608,
+        "stats": {
+          "hp": 5698,
+          "mana": 4311,
+          "ac_sum": 601,
+          "str": 340,
+          "sta": 325,
+          "agi": 175,
+          "dex": 160,
+          "wis": 230,
+          "int": 180,
+          "heal_amount": 220,
+          "spell_damage": 200,
+          "heroic_wis": 20,
+          "heroic_int": 10,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "observed-worn-pal-war-npc32040-heal17-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "timeout": 3,
+          "player_death": 2
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 13516,
+        "median_player_hp": 2029,
+        "median_mana": 3285,
+        "stats": {
+          "hp": 5431,
+          "mana": 4035,
+          "ac_sum": 582,
+          "str": 302,
+          "sta": 285,
+          "agi": 145,
+          "dex": 140,
+          "wis": 198,
+          "int": 149,
+          "heal_amount": 209,
+          "spell_damage": 191,
+          "heroic_wis": 13,
+          "heroic_int": 5,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "timeout": 5
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 9281,
+        "median_player_hp": 3605,
+        "median_mana": 3530,
+        "stats": {
+          "hp": 5698,
+          "mana": 4311,
+          "ac_sum": 601,
+          "str": 340,
+          "sta": 325,
+          "agi": 175,
+          "dex": 160,
+          "wis": 230,
+          "int": 180,
+          "heal_amount": 220,
+          "spell_damage": 200,
+          "heroic_wis": 20,
+          "heroic_int": 10,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "pal-war-npc32040-heal15-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "player_death": 2,
+          "timeout": 3
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 21416,
+        "median_player_hp": 666,
+        "median_mana": 2456,
+        "stats": {
+          "hp": 3074,
+          "mana": 3566,
+          "ac_sum": 511,
+          "str": 150,
+          "sta": 110,
+          "agi": 101,
+          "dex": 114,
+          "wis": 222,
+          "int": 191,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 32,
+          "heroic_int": 26,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "player_death": 2,
+          "timeout": 3
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 21020,
+        "median_player_hp": 747,
+        "median_mana": 2726,
+        "stats": {
+          "hp": 3135,
+          "mana": 3994,
+          "ac_sum": 519,
+          "str": 155,
+          "sta": 115,
+          "agi": 110,
+          "dex": 125,
+          "wis": 265,
+          "int": 220,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 50,
+          "heroic_int": 40,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "pal-war-npc32040-heal17-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "timeout": 2,
+          "player_death": 3
+        },
+        "median_seconds": 271.95,
+        "median_boss_hp": 23729,
+        "median_player_hp": -500,
+        "median_mana": 2542,
+        "stats": {
+          "hp": 3074,
+          "mana": 3566,
+          "ac_sum": 511,
+          "str": 150,
+          "sta": 110,
+          "agi": 101,
+          "dex": 114,
+          "wis": 222,
+          "int": 191,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 32,
+          "heroic_int": 26,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "timeout": 4,
+          "player_death": 1
+        },
+        "median_seconds": 300.0,
+        "median_boss_hp": 21654,
+        "median_player_hp": 1494,
+        "median_mana": 3200,
+        "stats": {
+          "hp": 3135,
+          "mana": 3994,
+          "ac_sum": 519,
+          "str": 155,
+          "sta": 115,
+          "agi": 110,
+          "dex": 125,
+          "wis": 265,
+          "int": 220,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 50,
+          "heroic_int": 40,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "war-clr-wiz-npc32040-heal17-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "timeout": 2,
+          "player_death": 3
+        },
+        "median_seconds": 96.2,
+        "median_boss_hp": 21193,
+        "median_player_hp": -500,
+        "median_mana": 3145,
+        "stats": {
+          "hp": 3337,
+          "mana": 3984,
+          "ac_sum": 463,
+          "str": 203,
+          "sta": 141,
+          "agi": 131,
+          "dex": 154,
+          "wis": 265,
+          "int": 250,
+          "heal_amount": 305,
+          "spell_damage": 315,
+          "heroic_wis": 42,
+          "heroic_int": 40,
+          "aa_spent": 200
+        }
+      },
+      "after": {
+        "outcomes": {
+          "timeout": 2,
+          "player_death": 2,
+          "npc_death": 1
+        },
+        "median_seconds": 262.7,
+        "median_boss_hp": 2565,
+        "median_player_hp": 1503,
+        "median_mana": 1591,
+        "stats": {
+          "hp": 3505,
+          "mana": 4267,
+          "ac_sum": 488,
+          "str": 220,
+          "sta": 155,
+          "agi": 150,
+          "dex": 180,
+          "wis": 315,
+          "int": 295,
+          "heal_amount": 305,
+          "spell_damage": 315,
+          "heroic_wis": 70,
+          "heroic_int": 65,
+          "aa_spent": 200
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "war-clr-wiz-npc32040-heal9-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "player_death": 2,
+          "npc_death": 3
+        },
+        "median_seconds": 151.7,
+        "median_boss_hp": -500,
+        "median_player_hp": 1744,
+        "median_mana": 1317,
+        "stats": {
+          "hp": 3337,
+          "mana": 3984,
+          "ac_sum": 463,
+          "str": 203,
+          "sta": 141,
+          "agi": 131,
+          "dex": 154,
+          "wis": 265,
+          "int": 250,
+          "heal_amount": 305,
+          "spell_damage": 315,
+          "heroic_wis": 42,
+          "heroic_int": 40,
+          "aa_spent": 200
+        }
+      },
+      "after": {
+        "outcomes": {
+          "npc_death": 5
+        },
+        "median_seconds": 159.45,
+        "median_boss_hp": -500,
+        "median_player_hp": 2537,
+        "median_mana": 1441,
+        "stats": {
+          "hp": 3505,
+          "mana": 4267,
+          "ac_sum": 488,
+          "str": 220,
+          "sta": 155,
+          "agi": 150,
+          "dex": 180,
+          "wis": 315,
+          "int": 295,
+          "heal_amount": 305,
+          "spell_damage": 315,
+          "heroic_wis": 70,
+          "heroic_int": 65,
+          "aa_spent": 200
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "war-pal-mnk-npc32040-heal15-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "npc_death": 5
+        },
+        "median_seconds": 37.0,
+        "median_boss_hp": -500,
+        "median_player_hp": 2523,
+        "median_mana": 3122,
+        "stats": {
+          "hp": 3129,
+          "mana": 3224,
+          "ac_sum": 511,
+          "str": 150,
+          "sta": 120,
+          "agi": 106,
+          "dex": 114,
+          "wis": 217,
+          "int": 191,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 32,
+          "heroic_int": 26,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "npc_death": 5
+        },
+        "median_seconds": 36.0,
+        "median_boss_hp": -500,
+        "median_player_hp": 2469,
+        "median_mana": 3358,
+        "stats": {
+          "hp": 3190,
+          "mana": 3462,
+          "ac_sum": 519,
+          "str": 155,
+          "sta": 125,
+          "agi": 115,
+          "dex": 125,
+          "wis": 260,
+          "int": 220,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 50,
+          "heroic_int": 40,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "full",
+      "group": "war-pal-mnk-npc32040-heal17-aa200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "npc_death": 5
+        },
+        "median_seconds": 37.95,
+        "median_boss_hp": -500,
+        "median_player_hp": 1923,
+        "median_mana": 3126,
+        "stats": {
+          "hp": 3129,
+          "mana": 3224,
+          "ac_sum": 511,
+          "str": 150,
+          "sta": 120,
+          "agi": 106,
+          "dex": 114,
+          "wis": 217,
+          "int": 191,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 32,
+          "heroic_int": 26,
+          "aa_spent": 198
+        }
+      },
+      "after": {
+        "outcomes": {
+          "npc_death": 5
+        },
+        "median_seconds": 35.55,
+        "median_boss_hp": -500,
+        "median_player_hp": 2125,
+        "median_mana": 3436,
+        "stats": {
+          "hp": 3190,
+          "mana": 3462,
+          "ac_sum": 519,
+          "str": 155,
+          "sta": 125,
+          "agi": 115,
+          "dex": 125,
+          "wis": 260,
+          "int": 220,
+          "heal_amount": 210,
+          "spell_damage": 190,
+          "heroic_wis": 50,
+          "heroic_int": 40,
+          "aa_spent": 198
+        }
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "observed-worn-raid-palwar-shield-aa0",
+      "seeds": 5,
+      "before": {
+        "median_dps": 67.575,
+        "heroic_str": 49,
+        "heroic_dex": 8,
+        "spent": 0,
+        "median_weapon_dps": 64.158
+      },
+      "after": {
+        "median_dps": 71.858,
+        "heroic_str": 55,
+        "heroic_dex": 10,
+        "spent": 0,
+        "median_weapon_dps": 68.292
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "observed-worn-raid-palwar-shield-aa1",
+      "seeds": 5,
+      "before": {
+        "median_dps": 63.967,
+        "heroic_str": 49,
+        "heroic_dex": 8,
+        "spent": 60,
+        "median_weapon_dps": 62.358
+      },
+      "after": {
+        "median_dps": 68.517,
+        "heroic_str": 55,
+        "heroic_dex": 10,
+        "spent": 60,
+        "median_weapon_dps": 66.833
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "ordinary-palwar-shield-aa0",
+      "seeds": 5,
+      "before": {
+        "median_dps": 8.55,
+        "heroic_str": 10,
+        "heroic_dex": 0,
+        "spent": 0,
+        "median_weapon_dps": 5.475
+      },
+      "after": {
+        "median_dps": 8.55,
+        "heroic_str": 10,
+        "heroic_dex": 0,
+        "spent": 0,
+        "median_weapon_dps": 5.475
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "ordinary-palwar-shield-aa1",
+      "seeds": 5,
+      "before": {
+        "median_dps": 8.908,
+        "heroic_str": 10,
+        "heroic_dex": 0,
+        "spent": 39,
+        "median_weapon_dps": 5.4
+      },
+      "after": {
+        "median_dps": 8.908,
+        "heroic_str": 10,
+        "heroic_dex": 0,
+        "spent": 39,
+        "median_weapon_dps": 5.4
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-palwar-shield-aa0",
+      "seeds": 5,
+      "before": {
+        "median_dps": 114.608,
+        "heroic_str": 125,
+        "heroic_dex": 35,
+        "spent": 0,
+        "median_weapon_dps": 74.917
+      },
+      "after": {
+        "median_dps": 124.392,
+        "heroic_str": 135,
+        "heroic_dex": 55,
+        "spent": 0,
+        "median_weapon_dps": 87.308
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-palwar-shield-aa1",
+      "seeds": 5,
+      "before": {
+        "median_dps": 131.583,
+        "heroic_str": 125,
+        "heroic_dex": 35,
+        "spent": 60,
+        "median_weapon_dps": 94.75
+      },
+      "after": {
+        "median_dps": 138.883,
+        "heroic_str": 135,
+        "heroic_dex": 55,
+        "spent": 60,
+        "median_weapon_dps": 99.542
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-rogue_war-piercing-aa0",
+      "seeds": 5,
+      "before": {
+        "median_dps": 197.85,
+        "heroic_str": 115,
+        "heroic_dex": 41,
+        "spent": 0,
+        "median_weapon_dps": 175.658
+      },
+      "after": {
+        "median_dps": 210.233,
+        "heroic_str": 125,
+        "heroic_dex": 60,
+        "spent": 0,
+        "median_weapon_dps": 187.875
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-rogue_war-piercing-aa1",
+      "seeds": 5,
+      "before": {
+        "median_dps": 262.217,
+        "heroic_str": 115,
+        "heroic_dex": 41,
+        "spent": 126,
+        "median_weapon_dps": 198.392
+      },
+      "after": {
+        "median_dps": 276.433,
+        "heroic_str": 125,
+        "heroic_dex": 60,
+        "spent": 126,
+        "median_weapon_dps": 221.092
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-war_monk-dual-aa0",
+      "seeds": 5,
+      "before": {
+        "median_dps": 293.358,
+        "heroic_str": 115,
+        "heroic_dex": 41,
+        "spent": 0,
+        "median_weapon_dps": 164.692
+      },
+      "after": {
+        "median_dps": 311.55,
+        "heroic_str": 125,
+        "heroic_dex": 60,
+        "spent": 0,
+        "median_weapon_dps": 182.7
+      }
+    },
+    {
+      "kind": "melee",
+      "group": "raid-war_monk-dual-aa1",
+      "seeds": 5,
+      "before": {
+        "median_dps": 1744.383,
+        "heroic_str": 115,
+        "heroic_dex": 41,
+        "spent": 88,
+        "median_weapon_dps": 204.383
+      },
+      "after": {
+        "median_dps": 1716.783,
+        "heroic_str": 125,
+        "heroic_dex": 60,
+        "spent": 88,
+        "median_weapon_dps": 214.942
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "aug-healing-1-raid-palwar-aa0-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 191,
+            "cha": 139,
+            "dex": 275,
+            "heal_amount": 598,
+            "heroic_int": 29,
+            "heroic_str": 134,
+            "heroic_wis": 41,
+            "int": 208,
+            "mitigation_ac": 701,
+            "spell_damage": 455,
+            "sta": 403,
+            "str": 489,
+            "wis": 253
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 598,
+          "healing_sample": 2616,
+          "hp": 6410,
+          "mana": 5756,
+          "mana_cost_sample": 115,
+          "spell_damage": 455
+        },
+        "spent": 0,
+        "median_damage": 5850,
+        "median_hp_end": 5766,
+        "median_mana_end": 5521,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 258,
+            "cha": 203,
+            "dex": 353,
+            "heal_amount": 600,
+            "heroic_int": 80,
+            "heroic_str": 180,
+            "heroic_wis": 100,
+            "int": 280,
+            "mitigation_ac": 718,
+            "spell_damage": 455,
+            "sta": 475,
+            "str": 553,
+            "wis": 335
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 13,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 8,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 600,
+          "healing_sample": 2772,
+          "hp": 7160,
+          "mana": 6810,
+          "mana_cost_sample": 115,
+          "spell_damage": 455
+        },
+        "spent": 0,
+        "median_damage": 4973,
+        "median_hp_end": 6290,
+        "median_mana_end": 6732,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "aug-healing-1-raid-palwar-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 191,
+            "cha": 139,
+            "dex": 275,
+            "heal_amount": 598,
+            "heroic_int": 29,
+            "heroic_str": 134,
+            "heroic_wis": 41,
+            "int": 208,
+            "mitigation_ac": 701,
+            "spell_damage": 455,
+            "sta": 403,
+            "str": 489,
+            "wis": 253
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 598,
+          "healing_sample": 858,
+          "hp": 6410,
+          "mana": 5756,
+          "mana_cost_sample": 28,
+          "spell_damage": 455
+        },
+        "spent": 0,
+        "median_damage": 6056,
+        "median_hp_end": 5121,
+        "median_mana_end": 5721,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 258,
+            "cha": 203,
+            "dex": 353,
+            "heal_amount": 600,
+            "heroic_int": 80,
+            "heroic_str": 180,
+            "heroic_wis": 100,
+            "int": 280,
+            "mitigation_ac": 718,
+            "spell_damage": 455,
+            "sta": 475,
+            "str": 553,
+            "wis": 335
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 13,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 8,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 600,
+          "healing_sample": 910,
+          "hp": 7160,
+          "mana": 6810,
+          "mana_cost_sample": 28,
+          "spell_damage": 455
+        },
+        "spent": 0,
+        "median_damage": 5219,
+        "median_hp_end": 5932,
+        "median_mana_end": 6806,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "aug-healing-1-raid-palwar-aa1-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 191,
+            "cha": 139,
+            "dex": 275,
+            "heal_amount": 598,
+            "heroic_int": 29,
+            "heroic_str": 134,
+            "heroic_wis": 41,
+            "int": 208,
+            "mitigation_ac": 733,
+            "spell_damage": 455,
+            "sta": 403,
+            "str": 489,
+            "wis": 253
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 598,
+          "healing_sample": 2718,
+          "hp": 7179,
+          "mana": 5756,
+          "mana_cost_sample": 115,
+          "spell_damage": 455
+        },
+        "spent": 131,
+        "median_damage": 5203,
+        "median_hp_end": 6058,
+        "median_mana_end": 5621,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 258,
+            "cha": 203,
+            "dex": 353,
+            "heal_amount": 600,
+            "heroic_int": 80,
+            "heroic_str": 180,
+            "heroic_wis": 100,
+            "int": 280,
+            "mitigation_ac": 750,
+            "spell_damage": 455,
+            "sta": 475,
+            "str": 553,
+            "wis": 335
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 13,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 8,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 600,
+          "healing_sample": 2879,
+          "hp": 8019,
+          "mana": 6810,
+          "mana_cost_sample": 115,
+          "spell_damage": 455
+        },
+        "spent": 131,
+        "median_damage": 3997,
+        "median_hp_end": 6662,
+        "median_mana_end": 6810,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "aug-healing-1-raid-palwar-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 191,
+            "cha": 139,
+            "dex": 275,
+            "heal_amount": 598,
+            "heroic_int": 29,
+            "heroic_str": 134,
+            "heroic_wis": 41,
+            "int": 208,
+            "mitigation_ac": 733,
+            "spell_damage": 455,
+            "sta": 403,
+            "str": 489,
+            "wis": 253
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 598,
+          "healing_sample": 877,
+          "hp": 7179,
+          "mana": 5756,
+          "mana_cost_sample": 28,
+          "spell_damage": 455
+        },
+        "spent": 131,
+        "median_damage": 5240,
+        "median_hp_end": 6158,
+        "median_mana_end": 5733,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 258,
+            "cha": 203,
+            "dex": 353,
+            "heal_amount": 600,
+            "heroic_int": 80,
+            "heroic_str": 180,
+            "heroic_wis": 100,
+            "int": 280,
+            "mitigation_ac": 750,
+            "spell_damage": 455,
+            "sta": 475,
+            "str": 553,
+            "wis": 335
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 13,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 8,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 600,
+          "healing_sample": 930,
+          "hp": 8019,
+          "mana": 6810,
+          "mana_cost_sample": 28,
+          "spell_damage": 455
+        },
+        "spent": 131,
+        "median_damage": 3997,
+        "median_hp_end": 6475,
+        "median_mana_end": 6810,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "observed-worn-raid-palwar-aa0-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 145,
+            "cha": 100,
+            "dex": 140,
+            "heal_amount": 209,
+            "heroic_int": 5,
+            "heroic_str": 49,
+            "heroic_wis": 13,
+            "int": 149,
+            "mitigation_ac": 552,
+            "spell_damage": 191,
+            "sta": 285,
+            "str": 302,
+            "wis": 198
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 209,
+          "healing_sample": 1165,
+          "hp": 4938,
+          "mana": 4035,
+          "mana_cost_sample": 104,
+          "spell_damage": 191
+        },
+        "spent": 0,
+        "median_damage": 6999,
+        "median_hp_end": 3942,
+        "median_mana_end": 3587,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 175,
+            "cha": 120,
+            "dex": 160,
+            "heal_amount": 220,
+            "heroic_int": 10,
+            "heroic_str": 55,
+            "heroic_wis": 20,
+            "int": 180,
+            "mitigation_ac": 572,
+            "spell_damage": 200,
+            "sta": 325,
+            "str": 340,
+            "wis": 230
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 220,
+          "healing_sample": 1213,
+          "hp": 5180,
+          "mana": 4311,
+          "mana_cost_sample": 104,
+          "spell_damage": 200
+        },
+        "spent": 0,
+        "median_damage": 6986,
+        "median_hp_end": 4413,
+        "median_mana_end": 3863,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "observed-worn-raid-palwar-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 145,
+            "cha": 100,
+            "dex": 140,
+            "heal_amount": 209,
+            "heroic_int": 5,
+            "heroic_str": 49,
+            "heroic_wis": 13,
+            "int": 149,
+            "mitigation_ac": 552,
+            "spell_damage": 191,
+            "sta": 285,
+            "str": 302,
+            "wis": 198
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 209,
+          "healing_sample": 343,
+          "hp": 4938,
+          "mana": 4035,
+          "mana_cost_sample": 26,
+          "spell_damage": 191
+        },
+        "spent": 0,
+        "median_damage": 6032,
+        "median_hp_end": 3838,
+        "median_mana_end": 3769,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 175,
+            "cha": 120,
+            "dex": 160,
+            "heal_amount": 220,
+            "heroic_int": 10,
+            "heroic_str": 55,
+            "heroic_wis": 20,
+            "int": 180,
+            "mitigation_ac": 572,
+            "spell_damage": 200,
+            "sta": 325,
+            "str": 340,
+            "wis": 230
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 220,
+          "healing_sample": 360,
+          "hp": 5180,
+          "mana": 4311,
+          "mana_cost_sample": 26,
+          "spell_damage": 200
+        },
+        "spent": 0,
+        "median_damage": 6508,
+        "median_hp_end": 3993,
+        "median_mana_end": 4019,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "observed-worn-raid-palwar-aa1-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 145,
+            "cha": 100,
+            "dex": 140,
+            "heal_amount": 209,
+            "heroic_int": 5,
+            "heroic_str": 49,
+            "heroic_wis": 13,
+            "int": 149,
+            "mitigation_ac": 584,
+            "spell_damage": 191,
+            "sta": 285,
+            "str": 302,
+            "wis": 198
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 209,
+          "healing_sample": 1265,
+          "hp": 5530,
+          "mana": 4035,
+          "mana_cost_sample": 104,
+          "spell_damage": 191
+        },
+        "spent": 131,
+        "median_damage": 5169,
+        "median_hp_end": 4318,
+        "median_mana_end": 3792,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 175,
+            "cha": 120,
+            "dex": 160,
+            "heal_amount": 220,
+            "heroic_int": 10,
+            "heroic_str": 55,
+            "heroic_wis": 20,
+            "int": 180,
+            "mitigation_ac": 604,
+            "spell_damage": 200,
+            "sta": 325,
+            "str": 340,
+            "wis": 230
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 220,
+          "healing_sample": 1313,
+          "hp": 5801,
+          "mana": 4311,
+          "mana_cost_sample": 104,
+          "spell_damage": 200
+        },
+        "spent": 131,
+        "median_damage": 5109,
+        "median_hp_end": 4751,
+        "median_mana_end": 4065,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "observed-worn-raid-palwar-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 145,
+            "cha": 100,
+            "dex": 140,
+            "heal_amount": 209,
+            "heroic_int": 5,
+            "heroic_str": 49,
+            "heroic_wis": 13,
+            "int": 149,
+            "mitigation_ac": 584,
+            "spell_damage": 191,
+            "sta": 285,
+            "str": 302,
+            "wis": 198
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 209,
+          "healing_sample": 361,
+          "hp": 5530,
+          "mana": 4035,
+          "mana_cost_sample": 26,
+          "spell_damage": 191
+        },
+        "spent": 131,
+        "median_damage": 5438,
+        "median_hp_end": 4170,
+        "median_mana_end": 3870,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 175,
+            "cha": 120,
+            "dex": 160,
+            "heal_amount": 220,
+            "heroic_int": 10,
+            "heroic_str": 55,
+            "heroic_wis": 20,
+            "int": 180,
+            "mitigation_ac": 604,
+            "spell_damage": 200,
+            "sta": 325,
+            "str": 340,
+            "wis": 230
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 3,
+            "mana_regen_item": 3,
+            "parry": 0
+          },
+          "heal_amount": 220,
+          "healing_sample": 378,
+          "hp": 5801,
+          "mana": 4311,
+          "mana_cost_sample": 26,
+          "spell_damage": 200
+        },
+        "spent": 131,
+        "median_damage": 5261,
+        "median_hp_end": 4467,
+        "median_mana_end": 4169,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "ordinary-palwar-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 78,
+            "cha": 76,
+            "dex": 88,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 81,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 119,
+            "str": 105,
+            "wis": 95
+          },
+          "cast_ms": 2000,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 109,
+          "hp": 848,
+          "mana": 477,
+          "mana_cost_sample": 28,
+          "spell_damage": 15
+        },
+        "spent": 0,
+        "median_damage": 544,
+        "median_hp_end": 653,
+        "median_mana_end": 421,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 80,
+            "cha": 76,
+            "dex": 90,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 85,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 120,
+            "str": 105,
+            "wis": 100
+          },
+          "cast_ms": 2000,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 109,
+          "hp": 850,
+          "mana": 485,
+          "mana_cost_sample": 28,
+          "spell_damage": 15
+        },
+        "spent": 0,
+        "median_damage": 544,
+        "median_hp_end": 659,
+        "median_mana_end": 429,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "ordinary-palwar-aa0-spell200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 78,
+            "cha": 76,
+            "dex": 88,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 81,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 119,
+            "str": 105,
+            "wis": 95
+          },
+          "cast_ms": 1500,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 49,
+          "hp": 848,
+          "mana": 477,
+          "mana_cost_sample": 10,
+          "spell_damage": 15
+        },
+        "spent": 0,
+        "median_damage": 549,
+        "median_hp_end": 657,
+        "median_mana_end": 427,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 80,
+            "cha": 76,
+            "dex": 90,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 85,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 120,
+            "str": 105,
+            "wis": 100
+          },
+          "cast_ms": 1500,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 49,
+          "hp": 850,
+          "mana": 485,
+          "mana_cost_sample": 10,
+          "spell_damage": 15
+        },
+        "spent": 0,
+        "median_damage": 562,
+        "median_hp_end": 673,
+        "median_mana_end": 435,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "ordinary-palwar-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 78,
+            "cha": 76,
+            "dex": 88,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 81,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 119,
+            "str": 105,
+            "wis": 95
+          },
+          "cast_ms": 2000,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 109,
+          "hp": 932,
+          "mana": 477,
+          "mana_cost_sample": 28,
+          "spell_damage": 15
+        },
+        "spent": 39,
+        "median_damage": 507,
+        "median_hp_end": 722,
+        "median_mana_end": 421,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 80,
+            "cha": 76,
+            "dex": 90,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 85,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 120,
+            "str": 105,
+            "wis": 100
+          },
+          "cast_ms": 2000,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 109,
+          "hp": 935,
+          "mana": 485,
+          "mana_cost_sample": 28,
+          "spell_damage": 15
+        },
+        "spent": 39,
+        "median_damage": 504,
+        "median_hp_end": 721,
+        "median_mana_end": 429,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "ordinary-palwar-aa1-spell200",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 78,
+            "cha": 76,
+            "dex": 88,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 81,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 119,
+            "str": 105,
+            "wis": 95
+          },
+          "cast_ms": 1500,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 49,
+          "hp": 932,
+          "mana": 477,
+          "mana_cost_sample": 10,
+          "spell_damage": 15
+        },
+        "spent": 39,
+        "median_damage": 495,
+        "median_hp_end": 731,
+        "median_mana_end": 437,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 80,
+            "cha": 76,
+            "dex": 90,
+            "heal_amount": 25,
+            "heroic_int": 0,
+            "heroic_str": 10,
+            "heroic_wis": 0,
+            "int": 85,
+            "mitigation_ac": 179,
+            "spell_damage": 15,
+            "sta": 120,
+            "str": 105,
+            "wis": 100
+          },
+          "cast_ms": 1500,
+          "channeling": 100,
+          "defensive": {
+            "block": 0,
+            "dodge": 0,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 4,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 0
+          },
+          "heal_amount": 25,
+          "healing_sample": 49,
+          "hp": 935,
+          "mana": 485,
+          "mana_cost_sample": 10,
+          "spell_damage": 15
+        },
+        "spent": 39,
+        "median_damage": 493,
+        "median_hp_end": 709,
+        "median_mana_end": 455,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "pre_raid-palwar-aa0-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 94,
+            "cha": 107,
+            "dex": 96,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 98,
+            "mitigation_ac": 387,
+            "spell_damage": 40,
+            "sta": 114,
+            "str": 131,
+            "wis": 103
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 490,
+          "hp": 2575,
+          "mana": 1671,
+          "mana_cost_sample": 104,
+          "spell_damage": 40
+        },
+        "spent": 0,
+        "median_damage": 2919,
+        "median_hp_end": 2231,
+        "median_mana_end": 1151,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 100,
+            "cha": 115,
+            "dex": 100,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 105,
+            "mitigation_ac": 418,
+            "spell_damage": 40,
+            "sta": 120,
+            "str": 135,
+            "wis": 110
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 490,
+          "hp": 2605,
+          "mana": 1752,
+          "mana_cost_sample": 104,
+          "spell_damage": 40
+        },
+        "spent": 0,
+        "median_damage": 2878,
+        "median_hp_end": 2178,
+        "median_mana_end": 1232,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "pre_raid-palwar-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 94,
+            "cha": 107,
+            "dex": 96,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 98,
+            "mitigation_ac": 387,
+            "spell_damage": 40,
+            "sta": 114,
+            "str": 131,
+            "wis": 103
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 115,
+          "hp": 2575,
+          "mana": 1671,
+          "mana_cost_sample": 26,
+          "spell_damage": 40
+        },
+        "spent": 0,
+        "median_damage": 2473,
+        "median_hp_end": 1981,
+        "median_mana_end": 1307,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 100,
+            "cha": 115,
+            "dex": 100,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 105,
+            "mitigation_ac": 418,
+            "spell_damage": 40,
+            "sta": 120,
+            "str": 135,
+            "wis": 110
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 115,
+          "hp": 2605,
+          "mana": 1752,
+          "mana_cost_sample": 26,
+          "spell_damage": 40
+        },
+        "spent": 0,
+        "median_damage": 2465,
+        "median_hp_end": 1915,
+        "median_mana_end": 1388,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "pre_raid-palwar-aa1-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 94,
+            "cha": 107,
+            "dex": 96,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 98,
+            "mitigation_ac": 387,
+            "spell_damage": 40,
+            "sta": 114,
+            "str": 131,
+            "wis": 103
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 588,
+          "hp": 2884,
+          "mana": 1671,
+          "mana_cost_sample": 104,
+          "spell_damage": 40
+        },
+        "spent": 131,
+        "median_damage": 2270,
+        "median_hp_end": 2496,
+        "median_mana_end": 1359,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 100,
+            "cha": 115,
+            "dex": 100,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 105,
+            "mitigation_ac": 418,
+            "spell_damage": 40,
+            "sta": 120,
+            "str": 135,
+            "wis": 110
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 588,
+          "hp": 2917,
+          "mana": 1752,
+          "mana_cost_sample": 104,
+          "spell_damage": 40
+        },
+        "spent": 131,
+        "median_damage": 2121,
+        "median_hp_end": 2533,
+        "median_mana_end": 1544,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "pre_raid-palwar-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 94,
+            "cha": 107,
+            "dex": 96,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 98,
+            "mitigation_ac": 387,
+            "spell_damage": 40,
+            "sta": 114,
+            "str": 131,
+            "wis": 103
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 133,
+          "hp": 2884,
+          "mana": 1671,
+          "mana_cost_sample": 26,
+          "spell_damage": 40
+        },
+        "spent": 131,
+        "median_damage": 2191,
+        "median_hp_end": 2218,
+        "median_mana_end": 1463,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 100,
+            "cha": 115,
+            "dex": 100,
+            "heal_amount": 40,
+            "heroic_int": 0,
+            "heroic_str": 20,
+            "heroic_wis": 0,
+            "int": 105,
+            "mitigation_ac": 418,
+            "spell_damage": 40,
+            "sta": 120,
+            "str": 135,
+            "wis": 110
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 8,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 7,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 0,
+            "mana_regen_item": 0,
+            "parry": 8
+          },
+          "heal_amount": 40,
+          "healing_sample": 133,
+          "hp": 2917,
+          "mana": 1752,
+          "mana_cost_sample": 26,
+          "spell_damage": 40
+        },
+        "spent": 131,
+        "median_damage": 1956,
+        "median_hp_end": 2302,
+        "median_mana_end": 1570,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-cleric_war-aa0-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 127,
+            "cha": 58,
+            "dex": 165,
+            "heal_amount": 325,
+            "heroic_int": 27,
+            "heroic_str": 113,
+            "heroic_wis": 49,
+            "int": 198,
+            "mitigation_ac": 638,
+            "spell_damage": 255,
+            "sta": 363,
+            "str": 401,
+            "wis": 335
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 1651,
+          "hp": 5450,
+          "mana": 5040,
+          "mana_cost_sample": 102,
+          "spell_damage": 255
+        },
+        "spent": 0,
+        "median_damage": 6788,
+        "median_hp_end": 4841,
+        "median_mana_end": 4757,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 150,
+            "cha": 70,
+            "dex": 190,
+            "heal_amount": 325,
+            "heroic_int": 45,
+            "heroic_str": 120,
+            "heroic_wis": 75,
+            "int": 230,
+            "mitigation_ac": 651,
+            "spell_damage": 255,
+            "sta": 390,
+            "str": 415,
+            "wis": 375
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 11,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 7,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 1692,
+          "hp": 5735,
+          "mana": 5525,
+          "mana_cost_sample": 102,
+          "spell_damage": 255
+        },
+        "spent": 0,
+        "median_damage": 6352,
+        "median_hp_end": 4567,
+        "median_mana_end": 5373,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-cleric_war-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 127,
+            "cha": 58,
+            "dex": 165,
+            "heal_amount": 325,
+            "heroic_int": 27,
+            "heroic_str": 113,
+            "heroic_wis": 49,
+            "int": 198,
+            "mitigation_ac": 638,
+            "spell_damage": 255,
+            "sta": 363,
+            "str": 401,
+            "wis": 335
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 510,
+          "hp": 5450,
+          "mana": 5040,
+          "mana_cost_sample": 25,
+          "spell_damage": 255
+        },
+        "spent": 0,
+        "median_damage": 6671,
+        "median_hp_end": 4149,
+        "median_mana_end": 4915,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 150,
+            "cha": 70,
+            "dex": 190,
+            "heal_amount": 325,
+            "heroic_int": 45,
+            "heroic_str": 120,
+            "heroic_wis": 75,
+            "int": 230,
+            "mitigation_ac": 651,
+            "spell_damage": 255,
+            "sta": 390,
+            "str": 415,
+            "wis": 375
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 11,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 7,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 523,
+          "hp": 5735,
+          "mana": 5525,
+          "mana_cost_sample": 25,
+          "spell_damage": 255
+        },
+        "spent": 0,
+        "median_damage": 6470,
+        "median_hp_end": 4287,
+        "median_mana_end": 5468,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-cleric_war-aa1-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 127,
+            "cha": 58,
+            "dex": 165,
+            "heal_amount": 325,
+            "heroic_int": 27,
+            "heroic_str": 113,
+            "heroic_wis": 49,
+            "int": 198,
+            "mitigation_ac": 670,
+            "spell_damage": 255,
+            "sta": 363,
+            "str": 401,
+            "wis": 335
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 1753,
+          "hp": 6104,
+          "mana": 5040,
+          "mana_cost_sample": 102,
+          "spell_damage": 255
+        },
+        "spent": 131,
+        "median_damage": 5372,
+        "median_hp_end": 5472,
+        "median_mana_end": 4849,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 150,
+            "cha": 70,
+            "dex": 190,
+            "heal_amount": 325,
+            "heroic_int": 45,
+            "heroic_str": 120,
+            "heroic_wis": 75,
+            "int": 230,
+            "mitigation_ac": 682,
+            "spell_damage": 255,
+            "sta": 390,
+            "str": 415,
+            "wis": 375
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 11,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 7,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 1797,
+          "hp": 6423,
+          "mana": 5525,
+          "mana_cost_sample": 102,
+          "spell_damage": 255
+        },
+        "spent": 131,
+        "median_damage": 5195,
+        "median_hp_end": 5172,
+        "median_mana_end": 5454,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-cleric_war-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 127,
+            "cha": 58,
+            "dex": 165,
+            "heal_amount": 325,
+            "heroic_int": 27,
+            "heroic_str": 113,
+            "heroic_wis": 49,
+            "int": 198,
+            "mitigation_ac": 670,
+            "spell_damage": 255,
+            "sta": 363,
+            "str": 401,
+            "wis": 335
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 529,
+          "hp": 6104,
+          "mana": 5040,
+          "mana_cost_sample": 25,
+          "spell_damage": 255
+        },
+        "spent": 131,
+        "median_damage": 5362,
+        "median_hp_end": 4827,
+        "median_mana_end": 5005,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 150,
+            "cha": 70,
+            "dex": 190,
+            "heal_amount": 325,
+            "heroic_int": 45,
+            "heroic_str": 120,
+            "heroic_wis": 75,
+            "int": 230,
+            "mitigation_ac": 682,
+            "spell_damage": 255,
+            "sta": 390,
+            "str": 415,
+            "wis": 375
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 11,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 7,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 325,
+          "healing_sample": 542,
+          "hp": 6423,
+          "mana": 5525,
+          "mana_cost_sample": 25,
+          "spell_damage": 255
+        },
+        "spent": 131,
+        "median_damage": 5239,
+        "median_hp_end": 4889,
+        "median_mana_end": 5521,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-palwar-aa0-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 148,
+            "cha": 96,
+            "dex": 232,
+            "heal_amount": 235,
+            "heroic_int": 20,
+            "heroic_str": 125,
+            "heroic_wis": 28,
+            "int": 163,
+            "mitigation_ac": 660,
+            "spell_damage": 180,
+            "sta": 358,
+            "str": 446,
+            "wis": 204
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 1204,
+          "hp": 5205,
+          "mana": 3807,
+          "mana_cost_sample": 115,
+          "spell_damage": 180
+        },
+        "spent": 0,
+        "median_damage": 6545,
+        "median_hp_end": 4281,
+        "median_mana_end": 3457,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 170,
+            "cha": 115,
+            "dex": 265,
+            "heal_amount": 235,
+            "heroic_int": 35,
+            "heroic_str": 135,
+            "heroic_wis": 50,
+            "int": 190,
+            "mitigation_ac": 668,
+            "spell_damage": 180,
+            "sta": 385,
+            "str": 465,
+            "wis": 240
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 6,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 1230,
+          "hp": 5485,
+          "mana": 4230,
+          "mana_cost_sample": 115,
+          "spell_damage": 180
+        },
+        "spent": 0,
+        "median_damage": 6455,
+        "median_hp_end": 4508,
+        "median_mana_end": 3908,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-palwar-aa0-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 148,
+            "cha": 96,
+            "dex": 232,
+            "heal_amount": 235,
+            "heroic_int": 20,
+            "heroic_str": 125,
+            "heroic_wis": 28,
+            "int": 163,
+            "mitigation_ac": 660,
+            "spell_damage": 180,
+            "sta": 358,
+            "str": 446,
+            "wis": 204
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 368,
+          "hp": 5205,
+          "mana": 3807,
+          "mana_cost_sample": 28,
+          "spell_damage": 180
+        },
+        "spent": 0,
+        "median_damage": 6627,
+        "median_hp_end": 3979,
+        "median_mana_end": 3530,
+        "median_failed_casts": 0
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 170,
+            "cha": 115,
+            "dex": 265,
+            "heal_amount": 235,
+            "heroic_int": 35,
+            "heroic_str": 135,
+            "heroic_wis": 50,
+            "int": 190,
+            "mitigation_ac": 668,
+            "spell_damage": 180,
+            "sta": 385,
+            "str": 465,
+            "wis": 240
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 6,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 375,
+          "hp": 5485,
+          "mana": 4230,
+          "mana_cost_sample": 28,
+          "spell_damage": 180
+        },
+        "spent": 0,
+        "median_damage": 6403,
+        "median_hp_end": 4287,
+        "median_mana_end": 4010,
+        "median_failed_casts": 1
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-palwar-aa1-spell15",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 148,
+            "cha": 96,
+            "dex": 232,
+            "heal_amount": 235,
+            "heroic_int": 20,
+            "heroic_str": 125,
+            "heroic_wis": 28,
+            "int": 163,
+            "mitigation_ac": 692,
+            "spell_damage": 180,
+            "sta": 358,
+            "str": 446,
+            "wis": 204
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 1305,
+          "hp": 5829,
+          "mana": 3807,
+          "mana_cost_sample": 115,
+          "spell_damage": 180
+        },
+        "spent": 131,
+        "median_damage": 5024,
+        "median_hp_end": 4990,
+        "median_mana_end": 3577,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 170,
+            "cha": 115,
+            "dex": 265,
+            "heal_amount": 235,
+            "heroic_int": 35,
+            "heroic_str": 135,
+            "heroic_wis": 50,
+            "int": 190,
+            "mitigation_ac": 700,
+            "spell_damage": 180,
+            "sta": 385,
+            "str": 465,
+            "wis": 240
+          },
+          "cast_ms": 3000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 6,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 1333,
+          "hp": 6143,
+          "mana": 4230,
+          "mana_cost_sample": 115,
+          "spell_damage": 180
+        },
+        "spent": 131,
+        "median_damage": 4946,
+        "median_hp_end": 5423,
+        "median_mana_end": 4005,
+        "median_failed_casts": 0
+      }
+    },
+    {
+      "kind": "pressure",
+      "group": "raid-palwar-aa1-spell17",
+      "seeds": 5,
+      "before": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 148,
+            "cha": 96,
+            "dex": 232,
+            "heal_amount": 235,
+            "heroic_int": 20,
+            "heroic_str": 125,
+            "heroic_wis": 28,
+            "int": 163,
+            "mitigation_ac": 692,
+            "spell_damage": 180,
+            "sta": 358,
+            "str": 446,
+            "wis": 204
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 9,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 5,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 386,
+          "hp": 5829,
+          "mana": 3807,
+          "mana_cost_sample": 28,
+          "spell_damage": 180
+        },
+        "spent": 131,
+        "median_damage": 5451,
+        "median_hp_end": 4443,
+        "median_mana_end": 3686,
+        "median_failed_casts": 1
+      },
+      "after": {
+        "outcomes": {
+          "duration": 5
+        },
+        "metrics": {
+          "attributes": {
+            "agi": 170,
+            "cha": 115,
+            "dex": 265,
+            "heal_amount": 235,
+            "heroic_int": 35,
+            "heroic_str": 135,
+            "heroic_wis": 50,
+            "int": 190,
+            "mitigation_ac": 700,
+            "spell_damage": 180,
+            "sta": 385,
+            "str": 465,
+            "wis": 240
+          },
+          "cast_ms": 2000,
+          "channeling": 200,
+          "defensive": {
+            "block": 0,
+            "dodge": 10,
+            "hp_regen_cap": 30,
+            "hp_regen_combat": 10,
+            "hp_regen_item": 0,
+            "mana_regen_cap": 15,
+            "mana_regen_combat": 6,
+            "mana_regen_item": 4,
+            "parry": 0
+          },
+          "heal_amount": 235,
+          "healing_sample": 394,
+          "hp": 6143,
+          "mana": 4230,
+          "mana_cost_sample": 28,
+          "spell_damage": 180
+        },
+        "spent": 131,
+        "median_damage": 5218,
+        "median_hp_end": 4635,
+        "median_mana_end": 4178,
+        "median_failed_casts": 0
+      }
+    }
+  ],
+  "receipts": {
+    "before": {
+      "arm": "before",
+      "case_count": 210,
+      "binaries": {
+        "pressure": "a214dee8715cdcf6fcf28b616725abc4b0880ababba346368325dabf4e6fb2ca",
+        "melee": "a214dee8715cdcf6fcf28b616725abc4b0880ababba346368325dabf4e6fb2ca",
+        "full": "df3b65737de644a269de16dbc6cf9fe4dd1e486e2b962d974d707facf032da20"
+      },
+      "input_sha256": "f078575c154276df3bddd31e3627d3c743f9ae16aabe962dda3c6ed7bd3cbb97",
+      "loader_sha256": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe",
+      "caches": {
+        "items": "562326a252ccfa4d1c1f30b07b76dfd9af79524cd2e49c018e8e4863311c7c5a",
+        "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35",
+        "items.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spells.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "seconds": 118.01,
+      "scope": "Same compiled Classic combat code and same cases; actual native item cache loaded from current captured versus rounded item fields; not player acceptance or current whole-binary reproduction"
+    },
+    "after": {
+      "arm": "after",
+      "case_count": 210,
+      "binaries": {
+        "pressure": "a214dee8715cdcf6fcf28b616725abc4b0880ababba346368325dabf4e6fb2ca",
+        "melee": "a214dee8715cdcf6fcf28b616725abc4b0880ababba346368325dabf4e6fb2ca",
+        "full": "df3b65737de644a269de16dbc6cf9fe4dd1e486e2b962d974d707facf032da20"
+      },
+      "input_sha256": "f078575c154276df3bddd31e3627d3c743f9ae16aabe962dda3c6ed7bd3cbb97",
+      "loader_sha256": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe",
+      "caches": {
+        "items": "d2052bc854f1c63ab70f863bfcb1f2eafb003bbd3e5444e0ae02b49447e4958e",
+        "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35",
+        "items.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spells.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "seconds": 118.28,
+      "scope": "Same compiled Classic combat code and same cases; actual native item cache loaded from current captured versus rounded item fields; not player acceptance or current whole-binary reproduction"
+    }
+  },
+  "raw_summary_sha256": {
+    "before": "28faa96a623a92eaf1ab8d2e6ee0ba05ac8c786eab1cd73a902cd165132d12d0",
+    "after": "40578d498e5d910ae16087ab6a7737950dee27d7666312cb4abaeb95711574bc"
+  }
+}

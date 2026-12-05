@@ -1,0 +1,150 @@
+{
+  "size": 1332,
+  "ID": 440,
+  "fields": {
+    "ac": {
+      "offset": 516,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "hp": {
+      "offset": 508,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "mana": {
+      "offset": 512,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "healamt": {
+      "offset": 980,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "spelldmg": {
+      "offset": 984,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "astr": {
+      "offset": 499,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "asta": {
+      "offset": 500,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "aagi": {
+      "offset": 501,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "adex": {
+      "offset": 502,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "awis": {
+      "offset": 505,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "aint": {
+      "offset": 504,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "acha": {
+      "offset": 503,
+      "format": "b",
+      "size": 1,
+      "signed": true
+    },
+    "heroic_str": {
+      "offset": 928,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_sta": {
+      "offset": 948,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_agi": {
+      "offset": 940,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_dex": {
+      "offset": 944,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_wis": {
+      "offset": 936,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_int": {
+      "offset": 932,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_cha": {
+      "offset": 952,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_mr": {
+      "offset": 956,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_fr": {
+      "offset": 960,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_cr": {
+      "offset": 964,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_dr": {
+      "offset": 968,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    },
+    "heroic_pr": {
+      "offset": 972,
+      "format": "i",
+      "size": 4,
+      "signed": true
+    }
+  }
+}

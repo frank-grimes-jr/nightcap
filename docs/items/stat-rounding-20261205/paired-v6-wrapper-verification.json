@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "Offline production-v6 wrappers only; no runtime commands, SQL, deployment, or balance claim",
+  "tests": 14,
+  "test_seconds": 0.076,
+  "files": {
+    "stage_production_v6.py": "c6c4aaa78b77f66863398211bc0e4b65c95f459b13c6ae4b7fefc81723a2fe1d",
+    "prepare_status_v6.py": "55b1bd33a967ef220a892e018574532ba167b695f2c3511d7d39db712c3bf27a",
+    "activate_production_v6.py": "7bfca95ce92b8fb1e5e93fb6031f8d9c6677303576c404afc583bf8056797f9d",
+    "paired_binding_v6.py": "da8e4271a6bf9094a3fcb3b15302f8792fbee5a447c80ce3d3902bf44975b2bb",
+    "test_paired_binding_v6.py": "487bac815524a1b25d735adcf5cda82719655a7c01934478dce181e9a8d6fd01"
+  },
+  "rounding_delta_source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "aa_baseline_image": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+  "candidate_zone": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+  "checks": [
+    "AA image/world/zone/loader/caches/channel pins",
+    "AA captured catalog provenance and completeness",
+    "same reviewed e49 local/prod/verified delta",
+    "local release.py equals production release_core.py",
+    "six shared runtime files byte-identical by manifest pins",
+    "same after contract and generated native headers",
+    "rounding delta and packaging source ancestors of origin/main",
+    "capture source ancestor of packaging source",
+    "remote preflight uses release_core API and AA-preserving Runtime",
+    "one-shot release.py wrapper activation and verify",
+    "AA preservation evidence only collected after wrapper verify succeeds"
+  ],
+  "player_facing_impact": "None from wrappers; gameplay acceptance and current-AA balance remain separate."
+}

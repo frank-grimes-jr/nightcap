@@ -1,0 +1,3149 @@
+{
+  "direct": [
+    {
+      "profile": "aug-palwar",
+      "before": {
+        "hp": 6485,
+        "mana": 5927,
+        "heal_amount": 598,
+        "spell_damage": 455,
+        "heroic_int": 29,
+        "heroic_wis": 41,
+        "aa_spent": 200
+      },
+      "after": {
+        "hp": 7235,
+        "mana": 6976,
+        "heal_amount": 600,
+        "spell_damage": 455,
+        "heroic_int": 80,
+        "heroic_wis": 100,
+        "aa_spent": 200
+      },
+      "spells_before": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 2513.0,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            3000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 466.0,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            2000
+          ],
+          "samples": 10000
+        }
+      ],
+      "spells_after": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 2520.0,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            3000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 468.0,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            2000
+          ],
+          "samples": 10000
+        }
+      ]
+    },
+    {
+      "profile": "aug-palwarwiz",
+      "before": {
+        "hp": 6485,
+        "mana": 5927,
+        "heal_amount": 598,
+        "spell_damage": 455,
+        "heroic_int": 29,
+        "heroic_wis": 41,
+        "aa_spent": 200
+      },
+      "after": {
+        "hp": 7235,
+        "mana": 6976,
+        "heal_amount": 600,
+        "spell_damage": 455,
+        "heroic_int": 80,
+        "heroic_wis": 100,
+        "aa_spent": 200
+      },
+      "spells_before": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 2513.0,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            3000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 466.0,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            2000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 732,
+          "name": "Ice Comet",
+          "mean": 962.3902,
+          "raw_cast_ms": 5000,
+          "raw_mana": 203,
+          "effective_cast_ms": [
+            5000
+          ],
+          "samples": 10000
+        }
+      ],
+      "spells_after": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 2520.0,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            3000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 468.0,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            2000
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 732,
+          "name": "Ice Comet",
+          "mean": 962.3902,
+          "raw_cast_ms": 5000,
+          "raw_mana": 203,
+          "effective_cast_ms": [
+            5000
+          ],
+          "samples": 10000
+        }
+      ]
+    },
+    {
+      "profile": "war-clr-wiz",
+      "before": {
+        "hp": 3130,
+        "mana": 3984,
+        "heal_amount": 305,
+        "spell_damage": 315,
+        "heroic_int": 40,
+        "heroic_wis": 42,
+        "aa_spent": 200
+      },
+      "after": {
+        "hp": 3280,
+        "mana": 4267,
+        "heal_amount": 305,
+        "spell_damage": 315,
+        "heroic_int": 65,
+        "heroic_wis": 70,
+        "aa_spent": 200
+      },
+      "spells_before": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 1751.9834,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            2550
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 325.1832,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            1700
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 9,
+          "name": "Superior Healing",
+          "mean": 3004.41,
+          "raw_cast_ms": 3500,
+          "raw_mana": 185,
+          "effective_cast_ms": [
+            2975
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 732,
+          "name": "Ice Comet",
+          "mean": 1709.6691,
+          "raw_cast_ms": 5000,
+          "raw_mana": 203,
+          "effective_cast_ms": [
+            4250
+          ],
+          "samples": 10000
+        }
+      ],
+      "spells_after": [
+        {
+          "spell_id": 15,
+          "name": "Greater Healing",
+          "mean": 1751.9834,
+          "raw_cast_ms": 3000,
+          "raw_mana": 115,
+          "effective_cast_ms": [
+            2550
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 17,
+          "name": "Light Healing",
+          "mean": 325.1832,
+          "raw_cast_ms": 2000,
+          "raw_mana": 28,
+          "effective_cast_ms": [
+            1700
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 9,
+          "name": "Superior Healing",
+          "mean": 3004.41,
+          "raw_cast_ms": 3500,
+          "raw_mana": 185,
+          "effective_cast_ms": [
+            2975
+          ],
+          "samples": 10000
+        },
+        {
+          "spell_id": 732,
+          "name": "Ice Comet",
+          "mean": 1709.6691,
+          "raw_cast_ms": 5000,
+          "raw_mana": 203,
+          "effective_cast_ms": [
+            4250
+          ],
+          "samples": 10000
+        }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "case": "before-aug-palwar-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 12070
+      },
+      "healing_by_spell": {
+        "65535": 11600
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6174,
+            "mana": 5927,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5038,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 16800,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 4373,
+          "mana": 5537,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 20367,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.74072265625,
+          -1395.009033203125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1983,
+          "facing": true,
+          "heading": 383.5565490722656,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4373,
+        "player_mana": 5537,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwar-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 14612
+      },
+      "healing_by_spell": {
+        "65535": 11600
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6231,
+            "mana": 5927,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5095,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 19300,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 4041,
+          "mana": 5532,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 17825,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.6005859375,
+          -1395.00732421875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1083,
+          "facing": true,
+          "heading": 383.5687561035156,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4041,
+        "player_mana": 5532,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwar-sustain-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 10681
+      },
+      "healing_by_spell": {
+        "65535": 11600
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6248,
+            "mana": 5927,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5112,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 16800,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 3180,
+          "mana": 5532,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 21756,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1181640625,
+          -1395.362060546875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 2083,
+          "facing": true,
+          "heading": 251.00636291503906,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3180,
+        "player_mana": 5532,
+        "player_position": [
+          -871.9539184570312,
+          -1381.0360107421875,
+          100.20780944824219
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 6401,
+        "732": 5196
+      },
+      "healing_by_spell": {
+        "65535": 11600
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6242,
+            "mana": 5927,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5106,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 11200,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 3510,
+          "mana": 4670,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 20840,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1648559570312,
+          -1394.9761962890625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1083,
+          "facing": true,
+          "heading": 395.3433837890625,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3510,
+        "player_mana": 4670,
+        "player_position": [
+          -845.2684326171875,
+          -1398.7298583984375,
+          101.40094757080078
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-blaze-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 8150,
+        "732": 6495
+      },
+      "healing_by_spell": {
+        "65535": 7848
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 4223,
+          "mana": 4378,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 17792,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.18017578125,
+          -1395.002197265625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1983,
+          "facing": true,
+          "heading": 383.6083984375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4223,
+        "player_mana": 4378,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 6819,
+        "732": 4447
+      },
+      "healing_by_spell": {
+        "65535": 14216
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6322,
+            "mana": 5730,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5186,
+            "mana": 5730,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 10650,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 5230,
+          "mana": 4723,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 21171,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1689453125,
+          -1394.990478515625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1183,
+          "facing": true,
+          "heading": 402.20025634765625,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 5230,
+        "player_mana": 4723,
+        "player_position": [
+          -851.5975341796875,
+          -1399.5352783203125,
+          102.09905242919922
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-blaze-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 7940,
+        "732": 11366
+      },
+      "healing_by_spell": {
+        "65535": 7848
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 15,
+          "hp": 3040,
+          "mana": 3795,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 13131,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.150146484375,
+          -1395.0018310546875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 15,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 983,
+          "facing": true,
+          "heading": 383.61029052734375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3040,
+        "player_mana": 3795,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-sustain-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 10265,
+        "732": 11909
+      },
+      "healing_by_spell": {
+        "65535": 11600
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 5895,
+            "mana": 5754,
+            "max_hp": 7485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 4759,
+            "mana": 5754,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 19300,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 3640,
+          "mana": 3701,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 10263,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1356201171875,
+          -1394.9473876953125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1883,
+          "facing": true,
+          "heading": 311.503662109375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3640,
+        "player_mana": 3701,
+        "player_position": [
+          -858.100341796875,
+          -1378.9871826171875,
+          98.06330871582031
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-aug-palwarwiz-blaze-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 8392,
+        "732": 7263
+      },
+      "healing_by_spell": {
+        "65535": 7848
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 6485,
+            "mana": 5927,
+            "max_hp": 6485
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 3043,
+          "mana": 4189,
+          "max_hp": 6485
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 16782,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.110107421875,
+          -1395.0013427734375,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1083,
+          "facing": true,
+          "heading": 383.61419677734375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3043,
+        "player_mana": 4189,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1878,
+        "732": 16008
+      },
+      "healing_by_spell": {
+        "65535": 13207
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 3562,
+            "mana": 3984,
+            "max_hp": 4130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 2426,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 2550,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [
+            {
+              "hits": 0,
+              "melee_rune": 0,
+              "slot": 0,
+              "spell": 981,
+              "ticks": 0
+            }
+          ],
+          "casting": 0,
+          "hp": 694,
+          "mana": 2199,
+          "max_hp": 3130
+        },
+        "feared": true,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 14551,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.0750732421875,
+          -1395.0018310546875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": true,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 0,
+          "facing": false,
+          "heading": 0.009999999776482582,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 694,
+        "player_mana": 2199,
+        "player_position": [
+          -860.4280395507812,
+          -1398.6614990234375,
+          104.5083236694336
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-blaze-1",
+      "result": "player_death",
+      "elapsed_ms": 68450,
+      "damage_by_spell": {
+        "65535": 1141,
+        "732": 10436
+      },
+      "healing_by_spell": {
+        "65535": 5005
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 15,
+          "hp": -500,
+          "mana": 2754,
+          "max_hp": 3130
+        },
+        "feared": false,
+        "ms": 68450,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 20676,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.06005859375,
+          -1395.000732421875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 15,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 2050,
+          "facing": true,
+          "heading": 384.6587219238281,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": -500,
+        "player_mana": 2754,
+        "player_position": [
+          -860.67822265625,
+          -1395.132568359375,
+          104.83257293701172
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1810,
+        "732": 18009
+      },
+      "healing_by_spell": {
+        "65535": 16588
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 2846,
+            "mana": 3825,
+            "max_hp": 4130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 1710,
+            "mana": 3825,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 8350,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 1978,
+          "mana": 1735,
+          "max_hp": 3130
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 12618,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.0623779296875,
+          -1394.975341796875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 750,
+          "facing": true,
+          "heading": 432.63494873046875,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 1978,
+        "player_mana": 1735,
+        "player_position": [
+          -839.119384765625,
+          -1416.924072265625,
+          100.79412841796875
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-blaze-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1751,
+        "732": 13755
+      },
+      "healing_by_spell": {
+        "65535": 10843
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 15,
+          "hp": 945,
+          "mana": 1841,
+          "max_hp": 3130
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 16931,
+        "npc_mana": 0,
+        "npc_position": [
+          -870.9707641601562,
+          -1394.992919921875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 15,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 300,
+          "facing": true,
+          "heading": 63.40571594238281,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 945,
+        "player_mana": 1841,
+        "player_position": [
+          -880.6149291992188,
+          -1404.763916015625,
+          96.96461486816406
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-sustain-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1472,
+        "732": 8617
+      },
+      "healing_by_spell": {
+        "65535": 15077
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 3630,
+            "mana": 3825,
+            "max_hp": 4130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 2494,
+            "mana": 3825,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 5850,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 2240,
+          "mana": 2057,
+          "max_hp": 3130
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 22348,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.090087890625,
+          -1395.002197265625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1600,
+          "facing": true,
+          "heading": 355.255859375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 2240,
+        "player_mana": 2057,
+        "player_position": [
+          -845.476806640625,
+          -1385.6966552734375,
+          101.39362335205078
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "before-war-clr-wiz-blaze-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1995,
+        "732": 10353
+      },
+      "healing_by_spell": {
+        "65535": 12320
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3130,
+            "mana": 3984,
+            "max_hp": 3130
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 2514,
+          "mana": 2426,
+          "max_hp": 3130
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 20089,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.0850830078125,
+          -1395.0020751953125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1250,
+          "facing": true,
+          "heading": 383.6082458496094,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 2514,
+        "player_mana": 2426,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwar-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 17068
+      },
+      "healing_by_spell": {
+        "65535": 12224
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6639,
+            "mana": 6976,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5503,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 15050,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 3983,
+          "mana": 6600,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 15369,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.6005859375,
+          -1395.00732421875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 2183,
+          "facing": true,
+          "heading": 383.5687561035156,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3983,
+        "player_mana": 6600,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwar-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 15990
+      },
+      "healing_by_spell": {
+        "65535": 9452
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6870,
+            "mana": 6976,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5734,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 25350,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [
+            {
+              "hits": 0,
+              "melee_rune": 0,
+              "slot": 0,
+              "spell": 981,
+              "ticks": 0
+            }
+          ],
+          "casting": 0,
+          "hp": 3618,
+          "mana": 6727,
+          "max_hp": 7235
+        },
+        "feared": true,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 16447,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.550537109375,
+          -1395.0067138671875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": true,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 0,
+          "facing": false,
+          "heading": 337.588623046875,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3618,
+        "player_mana": 6727,
+        "player_position": [
+          -895.3773193359375,
+          -1416.8184814453125,
+          95.25138092041016
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwar-sustain-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 14464
+      },
+      "healing_by_spell": {
+        "65535": 12224
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6830,
+            "mana": 6976,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5694,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 16800,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 4995,
+          "mana": 6620,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 17973,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.5304565429688,
+          -1395.0050048828125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1883,
+          "facing": true,
+          "heading": 389.8111572265625,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4995,
+        "player_mana": 6620,
+        "player_position": [
+          -839.9083862304688,
+          -1397.41259765625,
+          99.24935913085938
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 12195,
+        "732": 9488
+      },
+      "healing_by_spell": {
+        "65535": 12224
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6882,
+            "mana": 6604,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5746,
+            "mana": 6604,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 17750,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 5601,
+          "mana": 4313,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 10754,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.230224609375,
+          -1395.0028076171875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 2183,
+          "facing": true,
+          "heading": 383.6026916503906,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 5601,
+        "player_mana": 4313,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-blaze-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 11464,
+        "732": 11979
+      },
+      "healing_by_spell": {
+        "65535": 5544
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 4952,
+          "mana": 4939,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 8994,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.18017578125,
+          -1395.002197265625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1633,
+          "facing": true,
+          "heading": 383.607421875,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4952,
+        "player_mana": 4939,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 13325,
+        "732": 12117
+      },
+      "healing_by_spell": {
+        "65535": 12224
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6199,
+            "mana": 6593,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5063,
+            "mana": 6593,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 17200,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [
+            {
+              "hits": 0,
+              "melee_rune": 0,
+              "slot": 0,
+              "spell": 981,
+              "ticks": 1
+            }
+          ],
+          "casting": 0,
+          "hp": 4900,
+          "mana": 4993,
+          "max_hp": 7235
+        },
+        "feared": true,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 6995,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.270263671875,
+          -1395.0032958984375,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": true,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 0,
+          "facing": false,
+          "heading": 179.87127685546875,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4900,
+        "player_mana": 4993,
+        "player_position": [
+          -841.1612548828125,
+          -1409.7320556640625,
+          97.88325500488281
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-blaze-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 11930,
+        "732": 11857
+      },
+      "healing_by_spell": {
+        "65535": 8316
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 4376,
+          "mana": 4651,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 8650,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.190185546875,
+          -1395.0023193359375,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 883,
+          "facing": true,
+          "heading": 383.607421875,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 4376,
+        "player_mana": 4651,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-sustain-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 9969,
+        "732": 9121
+      },
+      "healing_by_spell": {
+        "65535": 9452
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 6740,
+            "mana": 6812,
+            "max_hp": 8235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 5604,
+            "mana": 6812,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 18750,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 5553,
+          "mana": 4859,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 13347,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1203002929688,
+          -1394.96142578125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1083,
+          "facing": true,
+          "heading": 459.2330322265625,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 5553,
+        "player_mana": 4859,
+        "player_position": [
+          -857.5462646484375,
+          -1413.115234375,
+          96.5757827758789
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-aug-palwarwiz-blaze-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 12347,
+        "732": 11434
+      },
+      "healing_by_spell": {
+        "65535": 5544
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 7235,
+            "mana": 6976,
+            "max_hp": 7235
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 15,
+          "hp": 3938,
+          "mana": 4803,
+          "max_hp": 7235
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 8656,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.171630859375,
+          -1394.9921875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 15,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1483,
+          "facing": true,
+          "heading": 500.3019104003906,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3938,
+        "player_mana": 4803,
+        "player_position": [
+          -870.04638671875,
+          -1403.1201171875,
+          88.71875
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-sustain-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 2332,
+        "732": 15142
+      },
+      "healing_by_spell": {
+        "65535": 14170
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 3712,
+            "mana": 4267,
+            "max_hp": 4280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 2576,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 2550,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 2562,
+          "mana": 2273,
+          "max_hp": 3280
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 14963,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.090087890625,
+          -1395.002197265625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1250,
+          "facing": true,
+          "heading": 383.6072692871094,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 2562,
+        "player_mana": 2273,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-blaze-1",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 2527,
+        "732": 18692
+      },
+      "healing_by_spell": {
+        "65535": 11015
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 1261,
+          "mana": 2007,
+          "max_hp": 3280
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 11218,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.1201171875,
+          -1395.000732421875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1600,
+          "facing": true,
+          "heading": 384.6528015136719,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 1261,
+        "player_mana": 2007,
+        "player_position": [
+          -860.67822265625,
+          -1395.132568359375,
+          104.83257293701172
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-sustain-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 2154,
+        "732": 18440
+      },
+      "healing_by_spell": {
+        "65535": 17191
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 3005,
+            "mana": 4108,
+            "max_hp": 4280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 1869,
+            "mana": 4108,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 8350,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 2897,
+          "mana": 2076,
+          "max_hp": 3280
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 11843,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.0582275390625,
+          -1394.9781494140625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1750,
+          "facing": true,
+          "heading": 432.6351318359375,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 2897,
+        "player_mana": 2076,
+        "player_position": [
+          -839.119384765625,
+          -1416.924072265625,
+          100.79412841796875
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-blaze-2",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 2252,
+        "732": 18142
+      },
+      "healing_by_spell": {
+        "65535": 13291
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 0,
+          "hp": 3280,
+          "mana": 2023,
+          "max_hp": 3280
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 12043,
+        "npc_mana": 0,
+        "npc_position": [
+          -870.9658203125,
+          -1394.9923095703125,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 0,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1050,
+          "facing": true,
+          "heading": 123.07192993164062,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 3280,
+        "player_mana": 2023,
+        "player_position": [
+          -906.9366455078125,
+          -1397.1170654296875,
+          96.41143035888672
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-sustain-3",
+      "result": "player_death",
+      "elapsed_ms": 36300,
+      "damage_by_spell": {
+        "65535": 794,
+        "732": 1991
+      },
+      "healing_by_spell": {
+        "65535": 2727
+      },
+      "aa": [
+        {
+          "ability_id": 300,
+          "after": {
+            "buffs": [
+              {
+                "hits": 0,
+                "melee_rune": 0,
+                "slot": 0,
+                "spell": 5938,
+                "ticks": 11
+              }
+            ],
+            "casting": 0,
+            "hp": 3193,
+            "mana": 4113,
+            "max_hp": 4280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 2057,
+            "mana": 4113,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 9,
+          "effective_recast_seconds": 3600,
+          "legacy_cooldown_group": 4,
+          "ms": 11200,
+          "rank_id": 1332,
+          "raw_duration": 11,
+          "short_buff_box": 0,
+          "spell": 5938,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 6,
+          "timer_after": 3600,
+          "timer_before": 0,
+          "timer_id": 1048876
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [
+            {
+              "hits": 0,
+              "melee_rune": 0,
+              "slot": 0,
+              "spell": 5938,
+              "ticks": 6
+            }
+          ],
+          "casting": 15,
+          "hp": -500,
+          "mana": 3987,
+          "max_hp": 4280
+        },
+        "feared": false,
+        "ms": 36300,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 29330,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.030029296875,
+          -1395.000732421875,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 15,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 1300,
+          "facing": true,
+          "heading": 383.6190490722656,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": -500,
+        "player_mana": 3987,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    },
+    {
+      "case": "after-war-clr-wiz-blaze-3",
+      "result": "timeout",
+      "elapsed_ms": 120000,
+      "damage_by_spell": {
+        "65535": 1815,
+        "732": 25708
+      },
+      "healing_by_spell": {
+        "65535": 10106
+      },
+      "aa": [
+        {
+          "ability_id": 625,
+          "after": {
+            "buffs": [],
+            "casting": 11070,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "before": {
+            "buffs": [],
+            "casting": 0,
+            "hp": 3280,
+            "mana": 4267,
+            "max_hp": 3280
+          },
+          "buff_level_restrictions": true,
+          "duration_formula": 4,
+          "effective_recast_seconds": 3060,
+          "legacy_cooldown_group": 7,
+          "ms": 50,
+          "rank_id": 4917,
+          "raw_duration": 10,
+          "short_buff_box": 0,
+          "spell": 11070,
+          "spell_minimum_level": 254,
+          "started": true,
+          "target_type": 5,
+          "timer_after": 0,
+          "timer_before": 0,
+          "timer_id": 1049201
+        }
+      ],
+      "final": {
+        "aa_state": {
+          "buffs": [],
+          "casting": 732,
+          "hp": 2289,
+          "mana": 2007,
+          "max_hp": 3280
+        },
+        "feared": false,
+        "ms": 120000,
+        "npc_casting": 0,
+        "npc_engaged": true,
+        "npc_hp": 4914,
+        "npc_mana": 0,
+        "npc_position": [
+          -871.10009765625,
+          -1395.00244140625,
+          104.97999572753906
+        ],
+        "npc_target": 1,
+        "player_ai": false,
+        "player_autoattack": true,
+        "player_casting": 732,
+        "player_combat": {
+          "attack_enabled": true,
+          "attack_remaining": 750,
+          "facing": true,
+          "heading": 383.60626220703125,
+          "los": true,
+          "melee_disabled": false,
+          "range": true,
+          "ranged_enabled": true,
+          "ranged_remaining": 0,
+          "target": 2
+        },
+        "player_hp": 2289,
+        "player_mana": 2007,
+        "player_position": [
+          -861.0,
+          -1395.0,
+          104.87999725341797
+        ],
+        "stunned": false
+      }
+    }
+  ]
+}

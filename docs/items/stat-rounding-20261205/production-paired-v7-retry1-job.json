@@ -1,0 +1,12 @@
+{
+  "status": "isolated retry started; verify separately",
+  "request": {
+    "manifest_sha256": "8fc3ca8c6cdd9959ec25354d7a6e0a04b6f607e9ae14008b554912baead16b29",
+    "helper_sha256": "5e09a5fa62b11a1108530f870947e7a3daa83096b45e4483bd39daee79a81bde",
+    "failed_log_sha256": "e5837b99b5c567e4eabb4065c9c69a998cbcc3512df34dd7bec8a92a2979e2f2",
+    "main": "7339d404990a5631cfc3f9787888570dc1be65ba",
+    "unit": "nightcap-item-rounding-20261205-prepare-v7-retry1",
+    "reviewed_source": "69fcaa3667f4a22e9eba9a51f2900ed0c10dfdf8"
+  },
+  "support": "/mnt/archive/item-stat-rounding-20261205/prepare-v7-retry1"
+}

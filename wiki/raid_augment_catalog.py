@@ -1,5 +1,6 @@
 """Generate the live Classic raid trophy item pages and zone links from the drop catalog."""
 import html
+import hashlib
 import json
 from pathlib import Path
 
@@ -18,9 +19,29 @@ EFFECTS = {963213:'A direct hostile hit that leaves you alive below 35% HP grant
     963214:'A direct melee, ranged or gem-cast spell hit restores up to 90 missing HP.',
     963215:'Spend 10% of maximum mana or endurance in combat to recover 1% of that pool, up to 50 points.'}
 
+ROUND_FIELDS=set(('ac hp mana healamt spelldmg astr asta aagi adex awis aint acha '
+ 'heroic_str heroic_sta heroic_agi heroic_dex heroic_wis heroic_int heroic_cha '
+ 'heroic_mr heroic_fr heroic_cr heroic_dr heroic_pr').split())
+
+def verified_stats(path,catalog,config_bytes):
+ """Optional deployed public projection, never a gameplay-config rewrite."""
+ if not path.exists():return {}
+ data=json.loads(path.read_bytes());rows=data['items']
+ assert data['config_sha256']==hashlib.sha256(config_bytes).hexdigest(),'Raid source changed; review public projection'
+ assert set(rows)=={str(item['id']) for item in catalog},'Raid public ID drift'
+ for item in catalog:
+  stats=rows[str(item['id'])]
+  assert set(stats)==set(item['stats']) & ROUND_FIELDS,'Raid public stat scope drift'
+  assert all(type(value) is int for value in stats.values()),'Invalid raid public stat'
+ return rows
+
 def add_raid_rewards(articles):
     root=Path(__file__).resolve().parent
-    catalog=json.loads((root.parent/'config/classic-raid-augments.json').read_bytes())
+    config_bytes=(root.parent/'config/classic-raid-augments.json').read_bytes()
+    catalog=json.loads(config_bytes)
+    projection_path=root/'raid-augment-stats.json'
+    projected=verified_stats(projection_path,catalog,config_bytes)
+    metadata=json.loads(projection_path.read_bytes()) if projection_path.exists() else {}
     pages={a['slug']:a for a in articles}
     links={}
     for item in catalog:
@@ -32,13 +53,13 @@ def add_raid_rewards(articles):
         chance=sources[0][2]
         link=f'<a href="item-{ident}.html">{name}</a>'
         links.setdefault(zone,[]).append(f'<li>{link} · {source} · {chance}%</li>')
-        stats=item['stats']
+        stats={**item['stats'],**projected.get(str(ident),{})}
         benefit=', '.join(f'+{v} '+STATS.get(k,k.replace("heroic_","heroic ").upper()) for k,v in stats.items()) if stats else EFFECTS[ident]
         body=f'<p>{benefit}</p><p>Level 50 · individually LORE · type-22 chest socket.</p><p>{source} · {chance}% per eligible corpse in <a href="{page["slug"]}.html">{html.escape(page["title"])}</a>.</p>'
         if ident in EFFECTS: body+='<p>The three planar capstones share 90 to 91 seconds of reuse across swaps, zoning and relogging.</p>'
         if ident==963203:body+='<p>Master Yael’s public spawn route still needs confirmation.</p>'
         body+='<p><a href="classic-raid-augments.html">All Classic raid augments</a></p>'
-        articles.append(dict(slug=f'item-{ident}',title=item['name'],summary=f'Level-50 chest augment from {source}.',body=body,category='Equipment',status='Live testing',updated='2026-11-12',sources=['config/classic-raid-augments.json']))
+        articles.append(dict(slug=f'item-{ident}',title=item['name'],summary=f'Level-50 chest augment from {source}.',body=body,category='Equipment',status='Live testing',updated=metadata.get('updated','2026-11-12'),sources=['config/classic-raid-augments.json']+([metadata['source']] if metadata else [])))
     for zone,items in links.items():
         pages['zone-'+zone]['body']+='<h2 id="raid-augments">Raid boss augments</h2><ul>'+''.join(items)+'</ul>'
     pages['zone-hateplaneb']['body']+='<p>Credited managed Hate raids can earn the <a href="zone-hateplane.html#raid-augments">Hate boss augments</a>.</p>'

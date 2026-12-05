@@ -1,0 +1,9 @@
+{
+  "boundary": "LocalDev paired rounding continuation-v2 completed and reopened after full closed/open verification; independent verification is running. Forty current-AA native cases passed with no confirmed rounding-specific formula regression. Production v7 built the authenticated AA-preserving candidate, then stopped at the post-build disk-space reserve gate before any fixture or activation. Verified retention and a fresh full preparation are pending. Main promotion, production installation, player acceptance and public wiki publication remain pending.",
+  "feature": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "dev": "8f52d49f526a6aa1783d644da8e1903757b96388",
+  "test": "7d1dca1eebbd95730dc5b1c797f9b718d39a7b55",
+  "main": "not promoted",
+  "local_runtime": "paired candidate reopened; continuation-v2 PASS; independent verification running",
+  "production_runtime": "AA baseline remains live; v7 candidate image built, post-build storage gate held before fixture; no activation"
+}
