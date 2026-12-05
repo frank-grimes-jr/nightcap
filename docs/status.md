@@ -1,6 +1,6 @@
 ## December 5, 2026 · Existing gear rounding correction in validation
 
-The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery is in progress. Deterministic native guard correction and paired zone/data validation are required before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
+The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; fresh paired zone/data rehearsals are running before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
 
 ## December 5, 2026 · THJ AA completion candidate
 
