@@ -60,6 +60,20 @@ def rehearse(container, schema_file):
     sql(install_sql())
     sql(f"INSERT INTO character_alternate_abilities VALUES (1,{RANK},1,0)")
     sql(install_sql())
+    saved_ownership = sql("SELECT * FROM character_alternate_abilities ORDER BY id,aa_id").stdout
+    assert sql(f"SELECT level_req,cost FROM aa_ranks WHERE id={RANK}").stdout.strip() == "1\t9"
+    sql(f"UPDATE aa_ranks SET level_req=50 WHERE id={RANK}")
+    sql(f"INSERT INTO aa_rank_prereqs (rank_id,aa_id,points) VALUES ({RANK},26,1)")
+    refuses("preimage drift")
+    assert sql(f"SELECT level_req FROM aa_ranks WHERE id={RANK}").stdout.strip() == "50"
+    sql(f"DELETE FROM aa_rank_prereqs WHERE rank_id={RANK}")
+    sql(f"UPDATE aa_ranks SET cost=10 WHERE id={RANK}")
+    refuses("preimage drift")
+    assert sql(f"SELECT level_req,cost FROM aa_ranks WHERE id={RANK}").stdout.strip() == "50\t10"
+    sql(f"UPDATE aa_ranks SET cost=9 WHERE id={RANK}")
+    sql(install_sql())
+    sql(install_sql())
+    assert sql("SELECT * FROM character_alternate_abilities ORDER BY id,aa_id").stdout == saved_ownership
     for table, row in (("aa_ability", ABILITY), ("aa_ranks", RANK_ROW)):
         assert sql("SELECT " + equal_group(table, {"id": row["id"]}, [row])).stdout.strip() == "1"
     sql(f"UPDATE aa_ranks SET cost=10 WHERE id={RANK}")
@@ -70,7 +84,8 @@ def rehearse(container, schema_file):
     return {"status": "passed", "image": thj.IMAGE, "engine": sql("SELECT VERSION()").stdout.strip(),
             "covered": ["full predecessor catalog", "orphaned ownership", "foreign chain",
                         "late child drift with atomic rollback", "installation", "replay after ownership",
-                        "price drift refusal", "unrelated tables and synthetic ownership preserved"]}
+                        "owned level-50 to level-1 upgrade and replay", "atomic rollback of level change",
+                        "price drift refusal on old and new ranks", "unrelated tables and synthetic ownership preserved"]}
 
 
 if __name__ == "__main__":
