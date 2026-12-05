@@ -1,11 +1,16 @@
 """Offline release-evidence gates; never reads or writes runtime receipts."""
 import copy
 import importlib.util
+import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
+
+import verify_prepare_retry_v7 as retry
 
 SPEC = importlib.util.spec_from_file_location('finalize_evidence', Path(__file__).with_name('finalize_evidence.py'))
 m = importlib.util.module_from_spec(SPEC)
@@ -44,7 +49,229 @@ def receipts():
     return local, prod, prepared, matrix, build, 'd'*64
 
 
+def bound_receipts():
+    local,prod,_,matrix,_,_=receipts()
+    local['manifest_sha256']='8'*64
+    local['binaries']={'zone':'local-zone','world':'local-world','shared_memory':'local-loader'}
+    lm={'source':m.DELTA,'baseline':{'binaries':dict(local['binaries'])},'binaries':{'zone':'local-zone'}}
+    baseline=dict(image=m.aa_baseline.IMAGE,restarts=0,binaries=dict(m.aa_baseline.BINARIES),
+        cache=dict(m.aa_baseline.CACHE),runtime=dict(m.aa_baseline.RUNTIME),
+        publication={'channels':{'channel.json':m.aa_baseline.CHANNEL}})
+    pm=dict(source=m.DELTA,baseline=baseline,binaries={'zone':'paired-zone'},
+        source_provenance=copy.deepcopy(prod['source_provenance']),
+        files={'native_world_probe.py':'a'*64,'baseline-capture.json':'1'*64,'preimages.json.gz':'2'*64})
+    prod['binaries']=dict(baseline['binaries'],**pm['binaries'])
+    aa=dict(baseline_sha256='1'*64,preimages_sha256='2'*64,
+        provenance=m.aa_baseline.provenance(prod['source_provenance']['capture_source']),
+        tables={name:{'row_count':1,'rows_sha256':'b'*64,'schema_sha256':'c'*64} for name in ('aa_ability','aa_ranks','aa_rank_effects','aa_rank_prereqs')})
+    prod['aa_catalog_preservation']=dict(status='PASS',manifest_sha256=prod['manifest_sha256'],tables=copy.deepcopy(aa['tables']))
+    selected={'builds':[dict(profile=p,classes=classes,level=50,aa_budget=200) for p,classes in (
+        ('aug-palwar',[3,1]),('aug-palwarwiz',[3,1,12]),('war-clr-wiz',[1,2,12]))]}
+    analysis=dict(encounters=[{'case':case} for case in matrix['cases'] if not case.endswith('-direct')],
+        direct=[dict(profile=b['profile'],spells_before=[dict(spell_id=15,raw_cast_ms=100,raw_mana=50,mean=600)],
+            spells_after=[dict(spell_id=15,raw_cast_ms=100,raw_mana=50,mean=610)]) for b in selected['builds']])
+    matrix['analysis_sha256']='7'*64
+    matrix['case_hashes']={case:{'input_sha256':hashlib.sha256((case+'input').encode()).hexdigest(),
+                               'output_sha256':hashlib.sha256((case+'output').encode()).hexdigest()} for case in matrix['cases']}
+    controlled=dict(status='PASS',wrong_directory_refused=True,baseline_zone=m.AA_ZONE,diagnostic_zone='9'*64)
+    rows=[]
+    for arm in ('before','after'):
+        for profile in ('aug-palwarwiz','war-clr-wiz'):
+            case=arm+'-'+profile+'-mana-blaze';mana=1000 if arm=='before' else 1200
+            rows.append(dict(case=case,profile=profile,aa_spent=200,max_mana=mana,mana_spent=mana*40//100,
+                damage=(mana*40//100)*48//10,begin_ms=0,landing_ms=1000,raw_cast_ms=1000,
+                input_sha256=hashlib.sha256((case+'input').encode()).hexdigest(),
+                output_sha256=hashlib.sha256((case+'output').encode()).hexdigest()))
+    blaze=dict(status='PASS',complete=True,native_damage_landed=True,count=4,expected_count=4,
+        cases=[row['case'] for row in rows],rows=rows,matrix_receipt_sha256='3'*64,
+        controlled_build_receipt_sha256='4'*64,baseline_zone=m.AA_ZONE,diagnostic_zone_sha256='9'*64)
+    hashes=copy.deepcopy(matrix['case_hashes'])
+    hashes.update({row['case']:{key:row[key] for key in ('input_sha256','output_sha256')} for row in rows})
+    resolution={key:local[key] for key in ('native_user_probe_sha256','native_user_probe_source',
+        'continuation_v2_manifest_sha256','continuation_v2_terminal_sha256','continuation_v2_helper_sha256')}
+    evidence=dict(local_manifest=lm,local_manifest_sha256=local['manifest_sha256'],production_manifest=pm,
+        production_manifest_sha256=prod['manifest_sha256'],native_user_probe_sha256='a'*64,
+        local_resolution=resolution,aa_catalog=aa,selected=selected,selected_sha256=matrix['selected_input_sha256'],
+        analysis=analysis,analysis_sha256='7'*64,matrix_sha256='3'*64,controlled_build=controlled,
+        controlled_build_sha256='4'*64,blaze=blaze,case_hashes=hashes)
+    return local,prod,matrix,evidence
+
+
+class BindingTests(unittest.TestCase):
+    def test_exact_artifact_bindings(self):
+        m.validate_bindings(*bound_receipts())
+
+    def test_rejects_changed_runtime_probe_or_native_binaries(self):
+        mutations=[(0,lambda r:r.update(native_user_probe_sha256='9'*64)),
+                   (0,lambda r:r.update(continuation_v2_terminal_sha256='9'*64)),
+                   (1,lambda r:r['binaries'].update(world='wrong')),
+                   (1,lambda r:r['binaries'].update(shared_memory='wrong')),
+                   (3,lambda r:r.update(native_user_probe_sha256='9'*64))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_status_only_aa_proof_or_catalog_drift(self):
+        mutations=[(1,lambda r:r.update(aa_catalog_preservation={'status':'PASS'})),
+                   (1,lambda r:r['aa_catalog_preservation'].update(manifest_sha256='9'*64)),
+                   (1,lambda r:r['aa_catalog_preservation']['tables']['aa_ranks'].update(row_count=2)),
+                   (3,lambda r:r['aa_catalog'].update(preimages_sha256='9'*64))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_unbound_matrix_inputs_analysis_or_archive(self):
+        mutations=[(2,lambda r:r.update(selected_input_sha256='9'*64)),
+                   (2,lambda r:r.update(analysis_sha256='9'*64)),
+                   (2,lambda r:r['case_hashes'][r['cases'][0]].update(output_sha256='9'*64)),
+                   (3,lambda r:r['selected']['builds'][0].update(profile='unexpected')),
+                   (3,lambda r:r['analysis']['direct'][0]['spells_after'][0].update(mean=1))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_unlanded_or_unbound_controlled_blaze(self):
+        mutations=[lambda r:r['blaze'].update(native_damage_landed=False),
+                   lambda r:r['blaze'].update(matrix_receipt_sha256='9'*64),
+                   lambda r:r['blaze'].update(controlled_build_receipt_sha256='9'*64),
+                   lambda r:r['controlled_build'].update(wrong_directory_refused=False),
+                   lambda r:r['blaze']['rows'][0].update(damage=1),
+                   lambda r:r['blaze']['rows'][0].update(mana_spent=1),
+                   lambda r:r['blaze']['rows'][0].update(output_sha256='9'*64),
+                   lambda r:r['blaze']['rows'].pop()]
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                args=list(bound_receipts());mutate(args[3])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_archive_hashes_actual_members_and_refuses_missing_duplicate_or_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'results.tar.gz'
+            def write(mode):
+                with tarfile.open(path,'w:gz') as tar:
+                    for name in ('results/case.input.json','results/case.json'):
+                        if mode=='missing' and name.endswith('.input.json'):continue
+                        data=name.encode();member=tarfile.TarInfo(name);member.size=len(data)
+                        if mode=='link':member.type=tarfile.SYMTYPE;member.linkname='/private';member.size=0
+                        tar.addfile(member,io.BytesIO(data) if member.isfile() else None)
+                    if mode=='duplicate':tar.addfile(member,io.BytesIO(data))
+            write('valid');actual=m.archive_hashes(path,{'case'})
+            self.assertEqual(actual['case']['output_sha256'],hashlib.sha256(b'results/case.json').hexdigest())
+            for mode in ('missing','duplicate','link'):
+                write(mode)
+                with self.subTest(mode=mode),self.assertRaises(AssertionError):m.archive_hashes(path,{'case'})
+
+    def test_completed_public_native_export_when_available(self):
+        # Runtime summaries here remain synthetic. This checks only the real
+        # exported native schemas/hashes against the finalizer, not deployment.
+        folder=Path(__file__).parent/'balance/current-aa'
+        archive=m.ROOT/'artifacts/stat-rounding-20261205/balance/current-aa/native-results.tar.gz'
+        if not (folder/'export-result.json').exists() or not archive.exists():
+            self.skipTest('Completed public native export not available')
+        exported=m.read(folder/'export-result.json')
+        self.assertEqual(m.sha(archive),exported['archive_sha256'])
+        self.assertEqual(archive.stat().st_size,exported['archive_bytes'])
+        for name,pin in exported['files'].items():self.assertEqual(m.sha(folder/name),pin)
+        local,prod,_,e=bound_receipts();matrix=m.read(folder/'matrix-result.json')
+        e.update(selected=m.read(folder/'selected.json'),selected_sha256=m.sha(folder/'selected.json'),
+            analysis=m.read(folder/'analysis.json'),analysis_sha256=m.sha(folder/'analysis.json'),
+            matrix_sha256=m.sha(folder/'matrix-result.json'),blaze=m.read(folder/'mana-blaze-result.json'),
+            controlled_build=m.read(folder/'controlled-build-result.json'),
+            controlled_build_sha256=m.sha(folder/'controlled-build-result.json'))
+        e['case_hashes']=m.archive_hashes(archive,set(matrix['cases'])|set(e['blaze']['cases']))
+        m.validate_bindings(local,prod,matrix,e)
+
+
+class RetryTests(unittest.TestCase):
+    def fixture(self):
+        def raw(value):return json.dumps(value).encode()
+        def digest(value):return hashlib.sha256(value).hexdigest()
+        _,prod,status,*_=receipts()
+        files=dict(manifest=raw({'source_provenance':prod['source_provenance']}),
+            image_built=raw({'image':retry.IMAGE}),original_request=b'original',helper=b'helper',
+            failed_log=b'AssertionError: Insufficient measured database/archive headroom\n')
+        pins=dict(PIN=digest(files['manifest']),BUILT=digest(files['image_built']),
+                  REQUEST=digest(files['original_request']),HELPER=digest(files['helper']))
+        files['request']=raw(dict(unit=retry.UNIT,manifest_sha256=pins['PIN'],helper_sha256=pins['HELPER'],
+            reviewed_source=m.RETRY_SOURCE,failed_log_sha256=digest(files['failed_log'])))
+        files['started']=raw(dict(manifest=pins['PIN'],image_built=pins['BUILT'],original_request=pins['REQUEST'],
+            request_sha256=digest(files['request']),helper_sha256=pins['HELPER']))
+        files['prepared']=raw(dict(manifest=pins['PIN'],image=retry.IMAGE,rehearsal=prod['cache'],storage={'root_free':123}))
+        files['terminal']=raw(dict(status='PASS',prepared_sha256=digest(files['prepared']),manifest=pins['PIN'],image=retry.IMAGE))
+        prod.update(image=retry.IMAGE,manifest_sha256=pins['PIN'])
+        status.update(manifest_sha256=pins['PIN'],storage={'root_free':123},retry_verifier_sha256=m.RETRY_VERIFIER)
+        with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        return prod,status,files,pins
+
+    def validate(self,args):
+        prod,status,files,pins=args
+        with patch.multiple(retry,**pins),patch.object(m,'RETRY_HELPER',pins['HELPER']):
+            return m.validate_retry(prod,status,files,retry.verify)
+
+    def test_exact_retry_file_bytes_and_summary_pass(self):
+        args=self.fixture()
+        self.assertEqual(self.validate(args),args[1]['retry_resolution'])
+
+    def test_retry_summary_drift_or_status_only_proof_refused(self):
+        changes=[lambda x:x[1].update(retry_resolution={'status':'PASS'}),
+            lambda x:x[1].update(retry_verifier_sha256='0'*64),
+            lambda x:x[1]['retry_resolution'].update(prepared_sha256='0'*64),
+            lambda x:x[1]['storage'].update(root_free=999),
+            lambda x:x[0].update(image='wrong'),
+            lambda x:x[0].update(manifest_sha256='0'*64)]
+        for change in changes:
+            args=self.fixture();change(args)
+            with self.subTest(change=change),self.assertRaises(AssertionError):self.validate(args)
+
+    def test_every_retry_file_is_authenticated(self):
+        for key in self.fixture()[2]:
+            args=self.fixture()
+            if key in ('started','terminal'):
+                value=json.loads(args[2][key]);value['manifest']='wrong';args[2][key]=json.dumps(value).encode()
+            else:args[2][key]+=b' '
+            with self.subTest(key=key),self.assertRaises(AssertionError):self.validate(args)
+
+    def test_different_reviewed_source_even_with_consistent_chain_refused(self):
+        args=self.fixture();prod,status,files,pins=args
+        request=json.loads(files['request']);request['reviewed_source']='a'*40;files['request']=json.dumps(request).encode()
+        started=json.loads(files['started']);started['request_sha256']=hashlib.sha256(files['request']).hexdigest()
+        files['started']=json.dumps(started).encode()
+        with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        with self.assertRaises(AssertionError):self.validate(args)
+
+    def test_failed_or_missing_terminal_refused(self):
+        args=self.fixture();args[2].pop('terminal')
+        with self.assertRaises(AssertionError):self.validate(args)
+        args=self.fixture();terminal=json.loads(args[2]['terminal']);terminal['status']='FAIL';args[2]['terminal']=json.dumps(terminal).encode()
+        with self.assertRaises(AssertionError):self.validate(args)
+
+    def test_reviewed_retry_must_be_ancestor_of_verified_production_main(self):
+        root=Path('checkout');main='b'*40
+        with patch.object(m.subprocess,'run') as run:
+            run.return_value.returncode=0;m.require_retry_ancestor(root,main)
+            run.assert_called_once_with(['git','merge-base','--is-ancestor',m.RETRY_SOURCE,main],cwd=root,capture_output=True,timeout=30)
+            for code in (1,128):
+                run.return_value.returncode=code
+                with self.subTest(code=code),self.assertRaises(AssertionError):m.require_retry_ancestor(root,main)
+
+
 class EvidenceTests(unittest.TestCase):
+    def test_controlled_blaze_requires_complete_landed_bound_pairs(self):
+        cases=[arm+'-'+profile+'-mana-blaze' for arm in ('before','after') for profile in ('aug-palwarwiz','war-clr-wiz')]
+        result=dict(status='PASS',complete=True,native_damage_landed=True,cases=cases,count=4,expected_count=4,
+                    matrix_receipt_sha256='a'*64,controlled_build_receipt_sha256='b'*64,
+                    baseline_zone=m.AA_ZONE,diagnostic_zone_sha256='c'*64)
+        build=dict(status='PASS',baseline_zone=m.AA_ZONE,diagnostic_zone='c'*64)
+        m.validate_blaze(result,build,'a'*64,'b'*64)
+        for key,value in [('native_damage_landed',False),('complete',False),('matrix_receipt_sha256','d'*64),
+                          ('controlled_build_receipt_sha256','d'*64),('diagnostic_zone_sha256','d'*64),('count',3),
+                          ('cases',[cases[0]]*4)]:
+            changed=copy.deepcopy(result);changed[key]=value
+            with self.subTest(key=key),self.assertRaises(AssertionError):m.validate_blaze(changed,build,'a'*64,'b'*64)
+
     def test_valid_separate_environment_receipts(self):
         m.validate(*receipts())
 

@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tarfile
+
+import aa_baseline
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -12,6 +15,12 @@ AA_SOURCE = '32313f239e7a385b71d6095b8b42b5d07689904a'
 AA_EVIDENCE = '7339d404990a5631cfc3f9787888570dc1be65ba'
 PACKAGING = '4c4e7ce1a5124e50bbb51ac1eb0ffa5f54934fbc'
 AA_ZONE = '1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef'
+RETRY_SOURCE = '69fcaa3667f4a22e9eba9a51f2900ed0c10dfdf8'
+RETRY_HELPER = '5e09a5fa62b11a1108530f870947e7a3daa83096b45e4483bd39daee79a81bde'
+RETRY_VERIFIER = '805f3544ca3e20b6296877eccbc56a2519358d30a73c04b60143d427dba5e3d5'
+RETRY_FILES = dict(manifest='manifest.json', image_built='image-built.json',
+    original_request='prepare-request.json', failed_log='prepare.log', helper='prepare_retry_v7_remote.py',
+    request='request.json', started='started.json', terminal='terminal.json', prepared='prepared.json')
 ROUNDING_HEADING = r'December 5, 2026 · Existing gear rounding[^\n]*'
 
 
@@ -91,13 +100,16 @@ def render(root, here, local, prod, matrix, refs):
         'post-open verification. Both runtimes have 12 verified workers, open admission and '
         'zero checked native/quest/database errors. The 420 pre-AA combat cases are historical '
         f'evidence; a separate {count}-case current-AA matrix completed against the AA shipping '
-        'baseline, with outcomes and limitations retained in its report. Production preserves '
+        'baseline, with outcomes and limitations retained in its report. Four additional controlled '
+        'Mana Blaze cases verify native landing and resource scaling; interrupted raid casts '
+        'are retained separately. Production preserves '
         'the current AA world, loader, client and character data. Player acceptance and public '
         'wiki publication remain open.')
     evidence = (
         'See `local-verified.json`, `ops/production-verified.json`, '
         '`production-paired-v7-prepare-status.json` and '
-        '`balance/current-aa/matrix-result.json` / `balance/current-aa/RESULTS.md`. '
+        '`balance/current-aa/matrix-result.json`, `balance/current-aa/mana-blaze-result.json` '
+        'and `balance/current-aa/RESULTS.md`. '
         'Each environment changed 216,965 definitions. LocalDev verified 324,798 cache records '
         '(107,833 unchanged); production verified 324,799 (107,834 unchanged), retaining the '
         'additional AA-release item. These are separate environment receipts, not identical '
@@ -109,7 +121,7 @@ def render(root, here, local, prod, matrix, refs):
     status = read(here/'release-status.json')
     status.update(boundary=boundary, feature=DELTA, dev=refs['dev'], test=refs['test'], main=prod['main'],
                   source_provenance=prod['source_provenance'], historical_native_cases=420,
-                  current_aa_native_cases=count,
+                  current_aa_native_cases=count, current_aa_controlled_landings=4,
                   local_cache=dict(records=324798, changed=216965, unchanged=107833),
                   production_cache=dict(records=324799, changed=216965, unchanged=107834),
                   local_runtime='verified PASS; 12 workers; admission open',
@@ -136,12 +148,179 @@ def render(root, here, local, prod, matrix, refs):
         ' [Scope and player checks](items/stat-rounding-20261205/README.md).')
     path = root/'docs/milestones/phase-20261205-item-stat-rounding-report.md'
     text = path.read_text(encoding='utf8').replace('The candidate changes216965of269661',
-        'The release changes 216,965 of 269,661').replace(
+        'The release changes 216,965 definitions among 269,661 eligible LocalDev definitions '
+        '(269,662 on production, including the unchanged AA ring)').replace(
         'Runtime verification is a separate gate. Source is on dev/test;\nmain and runtime deployment status live in the release-status record.',
         'Independent runtime verification passed; exact source roles and runtime receipts remain in the release-status record.')
     updates[path] = section(text, 'Completed release evidence',
         '## Completed release evidence\n\n'+boundary+'\n\n'+evidence+'\n\n'+provenance, append=True)
     return updates
+
+
+def validate_blaze(result, build, matrix_sha, build_sha):
+    assert result['status']=='PASS' and result['complete'] is True and result['native_damage_landed'] is True
+    expected={arm+'-'+profile+'-mana-blaze' for arm in ('before','after') for profile in ('aug-palwarwiz','war-clr-wiz')}
+    assert len(result['cases'])==result['count']==result['expected_count']==4 and set(result['cases'])==expected
+    assert result['matrix_receipt_sha256']==matrix_sha and result['controlled_build_receipt_sha256']==build_sha
+    assert build['status']=='PASS' and result['baseline_zone']==build['baseline_zone']==AA_ZONE
+    assert result['diagnostic_zone_sha256']==build['diagnostic_zone']
+
+
+def validate_bindings(local, prod, matrix, evidence):
+    """Bind successful summaries to authenticated packages and real public artifacts."""
+    pm, lm = evidence['production_manifest'], evidence['local_manifest']
+    assert local['manifest_sha256'] == evidence['local_manifest_sha256']
+    assert prod['manifest_sha256'] == evidence['production_manifest_sha256']
+    assert local['source'] == lm['source'] == pm['source'] == DELTA
+    assert pm['source_provenance'] == prod['source_provenance']
+    aa_baseline.validate(pm['baseline'])
+    assert local['binaries'] == dict(lm['baseline']['binaries'], **lm['binaries'])
+    assert prod['binaries'] == dict(pm['baseline']['binaries'], **pm['binaries'])
+    for name in ('world', 'shared_memory'):
+        assert prod['binaries'][name] == aa_baseline.BINARIES[name]
+    assert local['native_user_probe_sha256'] == pm['files']['native_world_probe.py'] == evidence['native_user_probe_sha256']
+    resolution = evidence['local_resolution']
+    assert set(resolution) == {'native_user_probe_sha256','native_user_probe_source',
+        'continuation_v2_manifest_sha256','continuation_v2_terminal_sha256','continuation_v2_helper_sha256'}
+    for key, value in resolution.items():
+        assert local[key] == value, 'Unbound LocalDev hold resolution: '+key
+    aa = evidence['aa_catalog']
+    assert aa['baseline_sha256'] == pm['files']['baseline-capture.json']
+    assert aa['preimages_sha256'] == pm['files']['preimages.json.gz']
+    assert aa['provenance'] == aa_baseline.provenance(pm['source_provenance']['capture_source'])
+    assert set(aa['tables']) == {'aa_ability','aa_ranks','aa_rank_effects','aa_rank_prereqs'}
+    assert prod['aa_catalog_preservation'] == dict(status='PASS',
+        manifest_sha256=evidence['production_manifest_sha256'], tables=aa['tables'])
+    assert matrix['selected_input_sha256'] == evidence['selected_sha256']
+    assert matrix['analysis_sha256'] == evidence['analysis_sha256']
+    selected = evidence['selected']['builds']
+    assert len(selected) == 3 and len({b['profile'] for b in selected}) == 3
+    expected = set()
+    for b in selected:
+        assert b['level'] == 50 and b['aa_budget'] == 200
+        expected.add(b['profile']+'-direct')
+        for mode in (('sustain','blaze') if 12 in b['classes'] else ('sustain',)):
+            expected.update(b['profile']+'-'+mode+'-'+str(seed) for seed in (1,2,3))
+    assert set(matrix['cases']) == {arm+'-'+case for arm in ('before','after') for case in expected}
+    assert set(matrix['case_hashes']) == set(matrix['cases'])
+    for name in matrix['cases']:
+        assert matrix['case_hashes'][name] == evidence['case_hashes'][name], 'Archived matrix case drift: '+name
+    analysis = evidence['analysis']
+    assert len(analysis['encounters']) == 30 and len(analysis['direct']) == 3
+    assert {r['case'] for r in analysis['encounters']} == {c for c in matrix['cases'] if not c.endswith('-direct')}
+    assert {r['profile'] for r in analysis['direct']} == {b['profile'] for b in selected}
+    for pair in analysis['direct']:
+        left, right = pair['spells_before'], pair['spells_after']
+        assert len(left) == len(right) and any(x['spell_id'] == 15 for x in left)
+        for a, b in zip(left, right):
+            assert a['spell_id'] == b['spell_id'] and a['raw_cast_ms'] == b['raw_cast_ms'] and a['raw_mana'] == b['raw_mana']
+            assert b['mean'] >= a['mean'], 'Direct healing/spell mean decreased'
+    blaze, controlled = evidence['blaze'], evidence['controlled_build']
+    validate_blaze(blaze, controlled, evidence['matrix_sha256'], evidence['controlled_build_sha256'])
+    assert controlled['wrong_directory_refused'] is True
+    assert len(blaze['rows']) == 4 and {row['case'] for row in blaze['rows']} == set(blaze['cases'])
+    wizards = {b['profile'] for b in selected if 12 in b['classes']}
+    assert len(wizards) == 2
+    assert set(blaze['cases']) == {arm+'-'+profile+'-mana-blaze' for arm in ('before','after') for profile in wizards}
+    for row in blaze['rows']:
+        assert row['profile'] in wizards and row['aa_spent'] == 200
+        assert row['mana_spent'] == row['max_mana']*40//100 > 0
+        assert row['damage'] == row['mana_spent']*48//10 > 0
+        assert row['landing_ms'] > row['begin_ms']
+        assert {k:row[k] for k in ('input_sha256','output_sha256')} == evidence['case_hashes'][row['case']]
+    for profile in wizards:
+        a, b = (next(r for r in blaze['rows'] if r['case'] == arm+'-'+profile+'-mana-blaze') for arm in ('before','after'))
+        assert a['raw_cast_ms'] == b['raw_cast_ms'] and b['damage'] >= a['damage']
+
+
+def archive_hashes(archive, cases):
+    wanted = {'results/'+case+suffix:(case,key) for case in cases
+              for suffix,key in (('.input.json','input_sha256'),('.json','output_sha256'))}
+    hashes, seen = {case:{} for case in cases}, set()
+    with tarfile.open(archive,'r:gz') as tar:
+        for member in tar:
+            parts = Path(member.name).parts
+            assert parts and parts[0] == 'results' and '..' not in parts and not Path(member.name).is_absolute()
+            if member.isdir():continue
+            assert member.isfile() and member.name not in seen
+            seen.add(member.name)
+            if member.name in wanted:
+                case,key = wanted[member.name]
+                with tar.extractfile(member) as stream:hashes[case][key] = hashlib.file_digest(stream,'sha256').hexdigest()
+    assert set(wanted) <= seen and all(set(row) == {'input_sha256','output_sha256'} for row in hashes.values())
+    return hashes
+
+
+def load_bindings(root, here, matrix):
+    """No runtime calls: authenticate immutable files, hold receipts and exported traces."""
+    import paired_binding_v7
+    import verify_local_v3_continued_v2
+    art = root/'artifacts/stat-rounding-20261205'
+    production, local = art/'release-production-v7', art/'release-local-v3'
+    pm, _, aa = paired_binding_v7.package(production)
+    lm = paired_binding_v7.manifest_files(local)
+    folder = here/'balance/current-aa'
+    exported = read(folder/'export-result.json')
+    expected_files = {'matrix-result.json','mana-blaze-result.json','build-result.json','controlled-build-result.json',
+        'analysis.json','selected.json','baseline-caches.json','before-caches.json','after-caches.json'}
+    assert exported['status'] == 'PASS' and exported['public_synthetic_only'] is True
+    assert set(exported['files']) == expected_files
+    for name, pin in exported['files'].items():
+        assert sha(folder/name) == pin, 'Exported artifact drift: '+name
+    archive = art/'balance/current-aa/native-results.tar.gz'
+    assert archive.stat().st_size == exported['archive_bytes'] and sha(archive) == exported['archive_sha256']
+    blaze = read(folder/'mana-blaze-result.json')
+    hashes = archive_hashes(archive, set(matrix['cases']) | set(blaze['cases']))
+    return dict(production_manifest=pm, production_manifest_sha256=sha(production/'manifest.json'), aa_catalog=aa,
+        local_manifest=lm, local_manifest_sha256=sha(local/'manifest.json'),
+        local_resolution=verify_local_v3_continued_v2.resolution_gate(local),
+        native_user_probe_sha256=sha(here/'native_world_probe.py'),
+        selected=read(folder/'selected.json'), selected_sha256=sha(folder/'selected.json'),
+        analysis=read(folder/'analysis.json'), analysis_sha256=sha(folder/'analysis.json'),
+        matrix_sha256=sha(folder/'matrix-result.json'), case_hashes=hashes, blaze=blaze,
+        controlled_build=read(folder/'controlled-build-result.json'),
+        controlled_build_sha256=sha(folder/'controlled-build-result.json'))
+
+
+def validate_retry(prod, prepared, files, verifier):
+    """Require the exact completed retry, not a status-only preparation claim."""
+    resolution = verifier(files)
+    assert prepared['retry_verifier_sha256'] == RETRY_VERIFIER
+    assert prepared['retry_resolution'] == resolution
+    assert resolution['status'] == 'PASS' and resolution['reviewed_source'] == RETRY_SOURCE
+    assert resolution['hashes']['helper'] == RETRY_HELPER
+    assert resolution['manifest_sha256'] == prepared['manifest_sha256'] == prod['manifest_sha256']
+    assert resolution['prepared_sha256'] == hashlib.sha256(files['prepared']).hexdigest()
+    actual = json.loads(files['prepared'])
+    assert actual['manifest'] == resolution['manifest_sha256']
+    assert actual['image'] == resolution['image'] == prod['image']
+    assert actual['rehearsal'] == prepared['rehearsal'] == prod['cache']
+    assert actual['storage'] == prepared['storage']
+    assert json.loads(files['manifest'])['source_provenance'] == prepared['source_provenance'] == prod['source_provenance']
+    return resolution
+
+
+def require_retry_ancestor(root, main):
+    assert re.fullmatch('[0-9a-f]{40}', main)
+    result = subprocess.run(['git','merge-base','--is-ancestor',RETRY_SOURCE,main],
+                            cwd=root, capture_output=True, timeout=30)
+    assert result.returncode == 0, 'Reviewed preparation retry source is not an ancestor of verified production main'
+
+
+def load_retry(root, here, prod, prepared):
+    # Authenticate executable verifier bytes before importing it; all inputs are
+    # retained local files collected by the separate read-only status command.
+    assert sha(here/'verify_prepare_retry_v7.py') == RETRY_VERIFIER
+    import verify_prepare_retry_v7
+    folder = root/'artifacts/stat-rounding-20261205/production-v7-prepare-retry-proof'
+    files = {}
+    for key,name in RETRY_FILES.items():
+        path = folder/name
+        assert path.is_file() and not path.is_symlink(), 'Missing retry proof file: '+name
+        files[key] = path.read_bytes()
+    resolution = validate_retry(prod,prepared,files,verify_prepare_retry_v7.verify)
+    require_retry_ancestor(root,prod['main'])
+    return resolution
 
 
 def main():
@@ -155,6 +334,11 @@ def main():
     matrix, build = read(matrix_path), read(build_path)
     assert matrix_path.with_name('RESULTS.md').is_file(), 'Current-AA outcome/limitation report missing'
     validate(local, prod, prepared, matrix, build, sha(build_path))
+    blaze_path=matrix_path.with_name('mana-blaze-result.json')
+    controlled_build=matrix_path.with_name('controlled-build-result.json')
+    validate_blaze(read(blaze_path),read(controlled_build),sha(matrix_path),sha(controlled_build))
+    validate_bindings(local,prod,matrix,load_bindings(ROOT,HERE,matrix))
+    load_retry(ROOT,HERE,prod,prepared)
     refs = {name:subprocess.check_output(['git','rev-parse','origin/'+name], cwd=ROOT, text=True).strip()
             for name in ('dev', 'test')}
     updates = render(ROOT, HERE, local, prod, matrix, refs)

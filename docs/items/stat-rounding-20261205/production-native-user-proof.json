@@ -1,0 +1,12 @@
+{
+  "captured_utc": "2026-12-05T17:53:24.269230+00:00",
+  "container": "00646a287110e6532e7e21f6a422d0c870dde842cfe8c4f8a5f75113b1fc9f77",
+  "image": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+  "image_ref": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+  "user": "1000:1000",
+  "started": "2026-12-05T16:50:23.503561266Z",
+  "running": true,
+  "restarts": 0,
+  "oom": false,
+  "health": "healthy"
+}

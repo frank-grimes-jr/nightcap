@@ -143,6 +143,7 @@ class WrapperTests(unittest.TestCase):
             local['manifest_sha256']=binding.sha(lp/'manifest.json');(here/'local-verified.json').write_text(json.dumps(local))
             with patch.object(op,'ROOT',root),patch.object(op,'HERE',here),patch.object(binding,'package',return_value=(m,b,a)),\
                  patch.object(binding,'manifest_files',return_value=lm),patch.object(binding,'sources',return_value='e'*40),\
+                 patch.object(op,'local_retry',return_value=({'status':'PASS'},b'# pure verifier')) ,\
                  patch.object(op,'remote',side_effect=RuntimeError('transport sentinel')) as remote:
                 with self.assertRaisesRegex(RuntimeError,'transport sentinel'):op.start()
                 code=remote.call_args.args[0];compile(code,'remote-start','exec')
@@ -153,6 +154,9 @@ class WrapperTests(unittest.TestCase):
                 self.assertIn('rt.assert_open_zero();rt.check_locks();rt.storage()',code)
                 self.assertIn('rt.snapshot()',code)
                 self.assertIn(binding.sha(pp/'manifest.json'),code)
+                self.assertLess(code.index('retry_resolution=retry_ns'),code.index("release.save('activation-request.json'"))
+                self.assertLess(code.index('retry_resolution=retry_ns'),code.index('systemd-run'))
+                self.assertIn('retry_resolution=retry_resolution',code)
     def test_stage_and_status_remote_programs_compile_without_checkout_imports(self):
         m,*_=fixture()
         for name in ('stage_production_v7.py','prepare_status_v7.py'):
@@ -170,6 +174,7 @@ class WrapperTests(unittest.TestCase):
             root=Path(folder);here=root/'evidence';here.mkdir();package=root/'artifacts/stat-rounding-20261205/release-production-v7';package.mkdir(parents=True)
             (package/'manifest.json').write_text(json.dumps(m))
             with patch.object(op,'ROOT',root),patch.object(op,'HERE',here),patch.object(binding,'package',return_value=(m,b,a)),\
+                 patch.object(binding,'sources',return_value='e'*40),patch.object(op,'local_retry',return_value=({'status':'PASS'},b'# pure verifier')),\
                  patch.object(op,'remote',side_effect=RuntimeError('transport sentinel')) as remote:
                 with self.assertRaisesRegex(RuntimeError,'transport sentinel'):op.collect()
                 code=remote.call_args.args[0];compile(code,'remote-collect','exec')
@@ -179,6 +184,54 @@ class WrapperTests(unittest.TestCase):
                 self.assertIn('source_provenance=',code);self.assertIn('source_semantics=',code)
                 self.assertIn('aa_catalog_preservation=aa',code)
                 self.assertIn('current-AA balance evidence is recorded separately',code)
+                self.assertLess(code.index('retry_resolution=retry_ns'),code.index("str(p/'release.py'),'verify'"))
+                self.assertIn("activation_request['retry_resolution']==retry_resolution",code)
+                self.assertIn('retry_resolution=retry_resolution',code)
+
+
+class RetryBindingTests(unittest.TestCase):
+    def test_local_retry_requires_exact_files_status_and_main_binding(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);here=root/'evidence';here.mkdir()
+            proofdir=root/'artifacts/stat-rounding-20261205/production-v7-prepare-retry-proof';proofdir.mkdir(parents=True)
+            names=['manifest.json','image-built.json','prepare-request.json','prepare.log','prepare_retry_v7_remote.py','request.json','started.json','terminal.json','prepared.json']
+            for name in names:(proofdir/name).write_bytes(name.encode())
+            source=b'# reviewed verifier\n';(here/'verify_prepare_retry_v7.py').write_bytes(source)
+            resolution=dict(status='PASS',manifest_sha256='a'*64,reviewed_source='69fcaa3667f4a22e9eba9a51f2900ed0c10dfdf8')
+            status=dict(result='PASS',prepared=True,retry_verifier_sha256=hashlib.sha256(source).hexdigest(),retry_resolution=resolution,manifest_sha256='a'*64)
+            path=here/'production-paired-v7-prepare-status.json';path.write_text(json.dumps(status))
+            with patch.object(op,'ROOT',root),patch.object(op,'HERE',here),patch.object(op.retry_proof,'verify',return_value=resolution) as verify,patch.object(op.subprocess,'check_output',return_value=source),patch.object(op.subprocess,'run') as run:
+                self.assertEqual(op.local_retry('b'*40),(resolution,source))
+                self.assertEqual(len(verify.call_args.args[0]),9)
+                self.assertEqual(run.call_args.args[0][-2:],[resolution['reviewed_source'],'b'*40])
+                self.assertTrue(run.call_args.kwargs['check'])
+                status['prepared']=False;path.write_text(json.dumps(status))
+                with self.assertRaises(AssertionError):op.local_retry('b'*40)
+                status['prepared']=True;path.write_text(json.dumps(status))
+                with patch.object(op.subprocess,'check_output',return_value=b'drift'):
+                    with self.assertRaises(AssertionError):op.local_retry('b'*40)
+                with patch.object(op.subprocess,'run',side_effect=subprocess.CalledProcessError(1,['git'])):
+                    with self.assertRaises(subprocess.CalledProcessError):op.local_retry('b'*40)
+                with patch.object(op.retry_proof,'verify',side_effect=AssertionError('tampered prepared')):
+                    with self.assertRaises(AssertionError):op.local_retry('b'*40)
+
+    def test_remote_rejects_running_retry_or_changed_resolution(self):
+        for running,drift in [(True,False),(False,True),(False,False)]:
+            resolution={'status':'PASS'}
+            source=b"UNIT='retry1'\ndef verify(files):return {'status':'PASS'}\n"
+            if drift:source=source.replace(b"'PASS'",b"'FAIL'")
+            class FakePath:
+                parent=None
+                def __truediv__(self,name):return self
+                def read_bytes(self):return b'receipt'
+            path=FakePath();path.parent=path
+            env=dict(p=path,subprocess=subprocess)
+            with patch.object(subprocess,'check_output',return_value='active' if running else 'inactive'):
+                if running or drift:
+                    with self.assertRaises(AssertionError):exec(op.retry_auth_code(resolution,source),env)
+                else:
+                    exec(op.retry_auth_code(resolution,source),env)
+                    self.assertEqual(env['retry_resolution'],resolution)
 
 
 if __name__=='__main__':unittest.main()

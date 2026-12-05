@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Offline continuation/probe tests, exact retained package validation, read-only stopped-container inspection, and one disposable permission fixture. No live lifecycle or SQL mutation performed.",
+  "continuation_tests": 9,
+  "continuation_test_seconds": 5.741,
+  "probe_tests": 7,
+  "probe_test_seconds": 0.208,
+  "compile_and_diff_checks": "PASS",
+  "immutable_manifest_sha256": "1513e7b416df2fe873cc08cad9ad4f4065340f72a5c4f719a07a3f719bc3f9d6",
+  "files": {
+    "continue_local_v3_v2.py": "997c498a396ef8a198552c8fa4c71d72b5b640a7baf90ce0e002bbedd6c4578b",
+    "verify_local_v3_continued_v2.py": "6c445c56551995b32db08bf2295e6dfd7ba941ba2d9f75aed1127900fec525a1",
+    "test_continue_local_v3_v2.py": "396cfda52be086690b618eb0eea529607b4ed9ffce9b1ac7eaa13e59122bb0e7",
+    "native_world_probe.py": "a7c9e0e5219e9697da33c8917d9fc98af043ec23f2e61ad52c6b26450e14ae4e"
+  },
+  "diagnosis": {
+    "failed_generation": "f6096418ef2b6a7d109844cf7e3d487a704767445aacd28686eeaa370114f7f8",
+    "started": "2026-12-05T17:25:21.138149447Z",
+    "finished": "2026-12-05T17:29:48.431442982Z",
+    "exit_code": 0,
+    "restart_count": 0,
+    "oom_killed": false,
+    "configured_user": "1000:1000",
+    "historical_log_sha256": "bdf970528a60e7926b892726d2737722b07c1e3875f3e6168a9cfb88cf378c1c",
+    "original_stderr": "Captured by subprocess but omitted by original exception logging; cannot recover the discarded stderr.",
+    "reproduction": "world-probe-permission-proof.json: verbatim capture under UID0 fails PermissionError /proc/1/exe; configured UID1000 passes PID/start/hash checks. Read-only rootfs, network none, no mounts, disposable removed.",
+    "prior_market_epoch": 59,
+    "current_stopped_market_epoch": 60,
+    "current_stopped_market_rotation": "2026-12-05 17:26:09",
+    "prior_attempt_boundary": "Prior attempt remains failed before opening; its exact native world-start receipt was not produced. New attempt must prove one fresh 60-to-61 rotation with the original native anchor and 60-second market gate."
+  },
+  "preserved": [
+    "Both original failed receipts and all immutable package code",
+    "Applied item definitions and outside full-row hashes",
+    "Current saved player state; no snapshot restore",
+    "Selected candidate image; no image selection replay",
+    "Original world_start.py process/hash/start/generation checks",
+    "Original native market checks and timing window"
+  ],
+  "wiki_impact": "Operational probe UID correction only; no new player-facing gameplay behavior or acceptance claim."
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "/mnt/archive/item-stat-rounding-20261205/release-production-v7",
+  "unit": "nightcap-item-rounding-20261205-prepare-v7",
+  "manifest": "8fc3ca8c6cdd9959ec25354d7a6e0a04b6f607e9ae14008b554912baead16b29",
+  "status": "isolated rehearsal started; verify separately",
+  "start_helper_sha256": "434759fa591e4237761d65d5313d6c1be3c2e8104bc15c00b155b3337e749543",
+  "transport_receipts": {
+    "production-v7-resumed-transport.json": "6d5e13fbfe25c357c2abf54899c77ffdfe1e6f9dc28876fb272ab2af3e0d3387",
+    "production-v7-zone-transport.json": "8f89f3f392068c84042c61f4e6e0d0eb8829eb8f99f02d4c884111efbc83193f"
+  }
+}
