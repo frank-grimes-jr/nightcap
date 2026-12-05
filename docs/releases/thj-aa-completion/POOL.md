@@ -26,6 +26,8 @@ The [coverage ledger](coverage.csv) reconciles all 2,085 archived rank records a
 
 Nineteen families gain additional classes while retaining earlier class access. Druid gains Pet Discipline, Suspended Minion, Persistent Minion, Pet Affinity, Companion's Alacrity, Summon Companion, Companion's Durability and Companion's Agility. Bard gains Pet Affinity, Ingenuity and Extended Ingenuity. Warrior gains Fearless. Rogue gains Strikethrough. Warrior, Monk and Berserker gain Steadfast Will. Paladin, Ranger, Shadow Knight, Monk, Bard, Rogue and Beastlord gain Veteran's Wrath. Beastlord gains Twincast and Group Shrink. Necromancer, Wizard, Magician and Enchanter gain Twinproc. Necromancer and Beastlord gain Second Wind Ward. Berserker gains Subtle Blows. Enchanter Pet Discipline and Wizard Destructive Fury use existing class-specific identities.
 
+Pet AAs need a suitable pet. Druid's first class spell for a registered persistent pet is spell 1475 at level 55 in the original pet spell catalog. At Classic level 50, verify suspend, recall and zoning persistence with an eligible existing item summon or a held pet class. Charmed and swarm creatures continue to use their separate lifecycle. A pure Druid without an eligible persistent summon is a negative control for suspension.
+
 ## Combat calibration for Classic
 
 THJ's archive gives dated rank counts, costs and some effect values. The following values are Nightcap balance decisions.

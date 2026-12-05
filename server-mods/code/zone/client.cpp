@@ -1060,6 +1060,7 @@ bool Client::DeliverSingleChargeAA(AA::Rank *rank, const std::function<bool()> &
 	const uint32 cost = rank->cost;
 	// An uncertain debit must never deliver a repeatable in-world effect.
 	if (!ExpendEarnedAACharge(first)) { return false; }
+	const uint32 reserved_wallet = GetAAPoints();
 	if (deliver()) {
 		CalcBonuses();
 		SendAlternateAdvancementPoints();
@@ -1073,7 +1074,8 @@ bool Client::DeliverSingleChargeAA(AA::Rank *rank, const std::function<bool()> &
 		auto usable = aa_ranks;
 		earned[first] = original;
 		if (CanUseAlternateAdvancementRank(rank)) { usable[family] = original; }
-		if (PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints(), m_epp.expended_aa - cost)) {
+		if (PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints(), m_epp.expended_aa - cost,
+			nullptr, INVALID_INDEX, reserved_wallet)) {
 			return false;
 		}
 	}
@@ -1146,7 +1148,7 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 }
 
 bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
-	const MulticlassReleaseState *release, int16 study_slot)
+	const MulticlassReleaseState *release, int16 study_slot, int64 reserved_wallet)
 {
 	if (!m_earned_aa_valid) {
 		return false;
@@ -1233,6 +1235,14 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 	if (!character.Success() || character.RowCount() != 1 ||
 		Strings::ToUnsignedInt(character.begin()[0]) != m_epp.expended_aa) {
 		return failed();
+	}
+	if (reserved_wallet >= 0) {
+		// The character row is already locked. Keep an intervening session gain
+		// whether it was saved or is still in memory, and reject external drift.
+		auto stored = database.QueryDatabase(fmt::format("SELECT aa_points FROM character_data WHERE id={}", CharacterID()), false);
+		if (!stored.Success() || stored.RowCount() != 1) { return failed(); }
+		const auto saved_wallet = Strings::ToUnsignedInt(stored.begin()[0]);
+		if (saved_wallet != static_cast<uint32>(reserved_wallet) && saved_wallet != wallet) { return failed(); }
 	}
 	if (studying && !NightcapLoot::StudyLearningItem(this, study_slot)) { return failed(); }
 	if (release) {

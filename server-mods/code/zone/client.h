@@ -2619,7 +2619,7 @@ private:
 	bool PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
 		const MulticlassReleaseState *release = nullptr);
 	bool PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
-		const MulticlassReleaseState *release, int16 study_slot);
+		const MulticlassReleaseState *release, int16 study_slot, int64 reserved_wallet = -1);
 	bool FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost, bool send_message, int16 study_slot);
 	bool m_multiclass_state_valid = true;
 	EarnedAAState m_earned_aa_ranks;

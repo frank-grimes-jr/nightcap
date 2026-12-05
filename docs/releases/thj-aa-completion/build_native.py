@@ -55,7 +55,7 @@ def source_inputs(root):
     return source
 
 
-def stage(inputs):
+def stage(inputs, refresh=False):
     receipt = SHIPPING / "native-build.json.gz"
     assert pin(receipt) == RECEIPT_SHA
     shipping = json.loads(gzip.decompress(receipt.read_bytes()))
@@ -130,6 +130,11 @@ def stage(inputs):
         }
     if conflicts:
         raise ValueError(f"Unresolved retained sources in {merge_dir}: {', '.join(conflicts)}")
+    if refresh:
+        # A file could have changed while an earlier compiler was reading headers.
+        # At a quiescent feature freeze, invalidate every dependent object.
+        for name in reviewed:
+            (source / name).touch()
     manifest_path.write_text(json.dumps(reviewed, indent=2, sort_keys=True) + "\n")
     print(f"Staged {len(reviewed)} source changes on shipping zone {shipping['zone']}", flush=True)
 
@@ -209,6 +214,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("stage", "build", "receipt", "syntax"))
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--refresh", action="store_true", help="Invalidate built objects for all staged inputs at a source freeze.")
     args = parser.parse_args()
     if not 1 <= args.jobs <= 16:
         raise ValueError("Choose between 1 and 16 build jobs.")
@@ -220,7 +226,10 @@ def main():
         actual = {name: row["feature_sha256"] for name, row in report["input_manifest"].items()}
         if report["status"] != "PASS" or report["base_ref"] != BASE_REF or actual != expected:
             raise RuntimeError("Native build does not match the current checkout. Stage and build again.")
-        Path(__file__).with_name("native-build.json").write_bytes(contents)
+        report["verified_checkout_ref"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip()
+        Path(__file__).with_name("native-build.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
         return
     if args.phase == "stage":
         payload = json.dumps({"script": Path(__file__).read_text(encoding="utf8"), "sources": source_inputs(root)})
@@ -228,7 +237,8 @@ def main():
             "import json,sys;from pathlib import Path;"
             f"s=Path({STAGE.as_posix()!r});s.mkdir(exist_ok=True);"
             "data=json.load(sys.stdin);p=s/'builder.py';p.write_text(data['script']);"
-            "ns={'__name__':'builder'};exec(compile(data['script'],str(p),'exec'),ns);ns['stage'](data['sources'])"
+            "ns={'__name__':'builder'};exec(compile(data['script'],str(p),'exec'),ns);"
+            f"ns['stage'](data['sources'],refresh={args.refresh!r})"
         )
         subprocess.run(["docker", "exec", "-i", CONTAINER, "python3", "-c", bootstrap],
                        input=payload.encode("utf8"), check=True)

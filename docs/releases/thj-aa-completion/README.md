@@ -25,6 +25,8 @@ The [seeded balance rehearsal](balance.md) compares 384 pairs of combat windows 
 | Fourteen veteran milestones | Nightcap’s existing global-player veteran route uses the account creation time and Dragons of Norrath availability. The candidate checks the original year 1–14 milestones independently and retries missing earned grants. Missing and future creation times earn zero years. |
 | Eight Enchanter families and three ranks of Gnome Tinkering Mastery | The actual scroll/book click verifies item, character, level, ownership and cost. The original merchant listings, crafting recipes and Rylin’s hand-in supply the items. [Item IDs, merchants, levels and QA](../thj-aa-completion-20261205/aa-learning-items.md) |
 
+The [expendable glyph guide](glyphs.md) lists the thirteen purchased charges, completion and interruption behavior, and the recovery boundary if a worker exits during delivery. [Read-only LocalDev preflight](local-content-preflight.json) records the AA transaction groups, installer digests, ring ID and aggregate Hunter ownership check.
+
 The following **13 archive-only families** await corroboration of their THJ award route. A retail quest, item or class restriction by itself cannot identify how THJ granted its version.
 
 | Archived family | What remains unverified |
@@ -60,3 +62,5 @@ Automated coverage includes a real MariaDB feed and rollback, ring custody, orig
 The wiki source labels these features as candidates in the progression, pets, equipment, commands, features and change-log articles. The homepage’s existing progression link is applicable. The player catalog indexes zone drops and encounter listings, so these AA and summoned-item changes add no zone-drop page.
 
 The wiki build produced 624 pages and its 20 article/refresh tests passed. The working-tree refresh check also flagged historical changes since the October 24 ledger. This review covers the AA candidate. The broader source ledger retains its original review date.
+
+The private release-source review ran locally. Headless Claude review of that material was unavailable under the workspace sharing permissions.

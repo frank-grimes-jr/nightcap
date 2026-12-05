@@ -4,6 +4,7 @@
   "checks": [
     {
       "file": "custom-forward.sql",
+      "sql_sha256": "c13a59681b810925b1198a17360581fecc1098309b32bd733c4853e121a68b79",
       "groups": 38,
       "before": 20,
       "after": 18,
@@ -11,6 +12,7 @@
     },
     {
       "file": "pool-forward.sql",
+      "sql_sha256": "66ac1555c4571510e30d91e5a4315ca6e4ebc28570a4231fdc2f20e4f3bfb896",
       "groups": 253,
       "before": 253,
       "after": 0,

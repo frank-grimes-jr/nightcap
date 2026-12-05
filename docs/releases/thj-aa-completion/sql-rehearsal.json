@@ -43,6 +43,7 @@
   "late_drift_transaction_rollback": true,
   "legacy_hunter_guard": true,
   "mystical_attuning_orphan_guard": true,
+  "old_zone_rollback_replay": true,
   "saved_fixture_unchanged": true,
   "published": false,
   "scope": "Four captured AA tables, two spell field preimages, two synthetic ownership rows. No game service or player data.",
