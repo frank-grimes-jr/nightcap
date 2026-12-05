@@ -1,9 +1,9 @@
 {
-  "boundary": "LocalDev v3 fully prepared; guarded activation is running. Production v4 completed all fixture checks but failed the final storage gate, so it is not prepared or activated. Its missing persisted original outside-row fingerprint prevents safely synthesizing a prepared receipt. Fresh production v5 uses unchanged reviewed operators/policy/binaries after verified retention restores headroom. Main remains unpromoted; player acceptance and public wiki publication remain open.",
+  "boundary": "LocalDev v3 isolated preparation and live guarded SQL passed, then held stopped/locked before image selection because the selector assumed one Compose image. Reviewed service-specific post-SQL continuation is being tested. Production v4 fixture passed but final storage gate failed; v5 aborted before any mutation after detecting the concurrent THJ AA deployment. Production remains on the new AA image b92fdb4f; fresh AA-baseline capture, native contract build, layout/cache proof and supplementary native balance validation are in progress. Original420 native cases are historical pre-AA rounding evidence. Main rounding promotion, player acceptance and wiki publication remain pending.",
   "feature": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
-  "dev": "0928c0e34a3e57717e5eecd54ee86b292eb4151d",
-  "test": "1cf7c50bfb0e87aa2c4122088994612e3b761132",
+  "dev": "8f52d49f526a6aa1783d644da8e1903757b96388",
+  "test": "7d1dca1eebbd95730dc5b1c797f9b718d39a7b55",
   "main": "not promoted",
-  "local_runtime": "v3 preparation PASS; activation running; no independent post-open acceptance yet",
-  "production_runtime": "v4 isolated fixture PASS but final storage hold; v5 fresh preparation pending; active runtime unchanged"
+  "local_runtime": "v3 SQL afterimage verified; stopped/locked before image selection; continuation pending",
+  "production_runtime": "new THJ AA baseline b92fdb4f and signed2026120501 preserved; rounding not installed"
 }
