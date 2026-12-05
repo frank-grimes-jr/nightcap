@@ -33,11 +33,15 @@ int main() {
         cast_gate = native.body(cast, 'if (slot == CastingSlot::Item || slot == CastingSlot::PotionBelt)')
         verify = native.body(source, 'void Client::Handle_OP_ItemVerifyRequest(')
         verify_gate = native.body(verify, 'if (slot_id < 0 || slot_id > 32767)')
+        ring_id = next(line for line in (native.CODE/'zone/pet_armor.h').read_text().splitlines()
+                       if line.startswith('inline constexpr uint32 DimensionalRingID ='))
         self.compile_run(r'''
 #include "common/paladin_weapon_grip.h"
+#include "common/aa_learning_items.h"
 #include <cassert>
 #include <cstdint>
 using uint64=uint64_t;using uint32=uint32_t;using int16=int16_t;
+namespace NightcapPetArmor { ''' + ring_id + r''' }
 namespace EQ { namespace invslot { constexpr int slotPowerSource=21; } }
 namespace Chat { enum { Yellow }; }
 enum class CastingSlot {Gem,Item,PotionBelt};

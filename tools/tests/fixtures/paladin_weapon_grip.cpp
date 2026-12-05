@@ -16,7 +16,9 @@ namespace textures { constexpr int weaponPrimary=7; }
 }
 namespace Chat { enum { Yellow, Green }; }
 enum { ItemPacketTrade };
-struct ItemData { int ItemType=1; unsigned AugRestrict=0; const char *Name="SoulFire"; };
+struct ItemData { int ItemType=1; unsigned AugRestrict=0; const char *Name="SoulFire";
+ bool IsType2HWeapon() const { return ItemType == EQ::item::ItemType2HSlash; }
+};
 struct Item {
  unsigned id=5504, guid=9, color=7, ornament=3;
  int charges=5; bool attuned=true, evolving=false, scaling=false;
@@ -96,6 +98,10 @@ int main() {
  }
  Item sword,offhand; Client c;c.m_inv.slots[13]=&sword;c.m_inv.slots[14]=&offhand;
  database={};database.observed=&sword;
+ assert(c.TogglePaladinWeaponGrip(13) && database.queries==0); // put Twin Grip offhand away first
+ database.observed=&offhand;
+ assert(c.TogglePaladinWeaponGrip(14) && database.queries==0); // offhand itself must remain 2H
+ offhand.data.ItemType=0;database.observed=&sword;
  assert(c.TogglePaladinWeaponGrip(13)); // 2HS to 1HS can coexist with offhand
  database={};database.observed=&sword;database.expected=sword.metadata;
  assert(c.TogglePaladinWeaponGrip(13) && database.queries==0 && sword.data.ItemType==0);
