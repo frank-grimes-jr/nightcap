@@ -1,0 +1,11 @@
+{
+  "pressure_cases": 120,
+  "melee_cases": 50,
+  "full_cases": 40,
+  "tested_definitions": 123,
+  "catalog_sha256": "1ac07e89fe86af87d1855d6657ced0b0d03c8b86cbb36a88e3c7d1e2ca1017ca",
+  "scope": "Local-only observed worn item definitions on synthetic legal Human PAL/WAR; not actual player AA, creation or per-instance custom/attunement bonuses",
+  "observed_worn_slots": 21,
+  "training_only_power_source_slots_excluded": 1,
+  "observed_worn_with_instance_data": 2
+}

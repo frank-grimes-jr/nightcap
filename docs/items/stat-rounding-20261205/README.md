@@ -48,7 +48,8 @@ are separate evidence. Player acceptance remains open until observed in game.
 3. Verify the same augments, charges, attunement/training progress and item quality
    remain. Move an item between bag and worn slot, camp/reconnect and inspect again.
 4. Verify damage/delay, focus and worn effects and percent bonuses are unchanged.
-5. Compare healing and survivability using the same buffs, AAs and encounter.
+5. Compare healing and survivability using the same buffs and AAs against Nagafen
+   in Nagafen's Lair (soldungb) and Cazic-Thule in Plane of Fear (fear).
    Greater Healing's formula remains unchanged; increased item stats can improve it.
    Record deaths, timeouts, mana use and crowd control, not just tooltip totals.
 

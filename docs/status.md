@@ -1,3 +1,7 @@
+## December 5, 2026 · Existing gear rounding on test branch
+
+The expanded stock/custom24-field rounding candidate is on dev32e7dca9e and test1621c581a. Source and synthetic SQL checks pass; native/cache/runtime gates remain pending. Neither runtime is updated by this candidate yet. [Scope and exact player checks](items/stat-rounding-20261205/README.md)
+
 ## December 4, 2026 · Item Attunement all-points candidate
 
 At the owner’s request, one activation spends the complete unspent AA wallet without confirmation. A single guarded item/profile update zeroes points and permanently accounts for the whole amount. Invalid items cost nothing; valid final-tier overflow is discarded. The known per-point XP rate and visible free General rank remain. A paired signed text-only candidate changes one description line and preserves149otherassets. Source/tests and exact player QA: [all-points release](releases/item-attunement-all-20261204/README.md). Deployment remains pending.
