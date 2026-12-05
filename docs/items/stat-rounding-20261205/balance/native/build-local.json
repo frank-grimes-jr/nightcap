@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "target": "local",
+  "baseline": {
+    "zone": "9010d5d28ea8a40fa41cba130c3b12efc49225c947d22907a47d869ddead447e"
+  },
+  "binaries": {
+    "zone": "f323b1d66ed621a9ba6fe26a184a1d794dfea678892e4efcea6fe7e244a9d811"
+  },
+  "runtime_contract_sha256": "ec3f6bd66931010ffd042b94a131976880846c873ab51c2e0c76e06bced63bd4",
+  "last_lantern_catalog_sha256": "ea9a6b8f0745c51d566f0ff953d280dc14e684aec07207ad4afc398a76a1eb73",
+  "headers": {
+    "dungeon_contract.h": "c4ddbefc09a0a4d2d58d74e193a7fc26351f889c850abacb272577f14593f899",
+    "last_lantern_catalog.h": "20c4c64403f9642b4c64a63c03739228a0c4b53dc994687ed4a4bc1c58fe3b76"
+  },
+  "retained_inputs": 143,
+  "vfs_sha256": "8b2e3aebe586aec9c8de7e497f47c25a01c637c5dda880145ab3888194e88716",
+  "cache_validator_sha256": "f00ae80ebd72ab83f488732fa83de6e0969d94bad6a9e575dde85bd8d468ac23",
+  "baseline_cache_validator_sha256": "d9c6fc16e63c848601f5af8971756f93a086e15b2201937f12ba98f0482626b0",
+  "tests": {
+    "items": 569,
+    "changed": 516,
+    "negative_mutations": 15776
+  },
+  "source_sha256": "ebb52c2a8456f8de8db55b6abb790ec2bee296d5c4d3f499f8d0e776f1018d27",
+  "scope": "Isolated candidate build only; no installation or player acceptance",
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  },
+  "before_runtime_contract_sha256": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6",
+  "before_last_lantern_catalog_sha256": "9387ed5e4dd3915d8919e679de5a74f6f869ec91ef50c638fc553aae689530dc",
+  "shared_memory_sha256": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe",
+  "item_data_header_sha256": "706e4e78f0fd2c27c60bff860a264b294ad39a034975290de59c083aef822849",
+  "receipt_completion_source_sha256": "e50735af1044c2f6f31e8554f38fa97b16f6d5049cbbbe78f7a9b50b68515aa5",
+  "regression_source_sha256": "d966b0deae97534fd7e990285da2358d266284c7f9c7c61bac46fbcac7819510",
+  "validator_source_sha256": "a01fbc9c2693c5b6ddc107c1f0f04f14f83b50bd2b4fc4e5e742ac6e0bbdff5e",
+  "full_receipt_sha256": "c8997e218162941f6be2ef4596adae430658e70751bfaebdf3266371181667d1"
+}

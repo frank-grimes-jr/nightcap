@@ -1,7 +1,7 @@
 {
   "status": "PASS offline; native artifacts and expanded isolated rehearsal remain separate gates",
   "date": "2026-12-05",
-  "tests": 12,
+  "tests": 27,
   "command": "python docs/items/stat-rounding-20261205/ops/test_paired_ops.py",
   "real_contract_projection": {
     "unchanged_schema_checks": 51,
@@ -17,7 +17,7 @@
     "lantern_definitions": 128,
     "network": "none"
   },
-  "elapsed_seconds": 79.37,
+  "elapsed_seconds": 53.008,
   "unchanged_v1_offline_tests_previously_passed": 21,
   "native_storage_gate": {
     "required_innodb_tables": 15,
@@ -30,5 +30,44 @@
     "lantern_controls_and_storage_guards_preserved": true,
     "aa_catalog_and_storage_guards_preserved": true,
     "native_library_validation": "ldd argv and established start.validate_native() entrypoint"
+  },
+  "startup_regression": {
+    "targeted_command": "python docs/items/stat-rounding-20261205/ops/test_paired_ops.py StartupTests PairLifecycleTests",
+    "tests": 12,
+    "new_startup_tests": 8,
+    "elapsed_seconds": 0.513,
+    "status": "PASS",
+    "original_v1_unchanged": true,
+    "runtime_restart_or_sql_replay_in_readiness_wait": false,
+    "total_deadline_seconds": 600,
+    "all_startup_transports_use_remaining_deadline": true,
+    "embedded_native_probe_syntax": "PASS"
+  },
+  "startup_source_sha256": {
+    "paired_runtime.py": "a4842cda6dcbd418326ffeb54bf5e01e8311993c136b87bfb6559e1912d657f1",
+    "test_paired_ops.py": "c813aa2ce26772366b40f909696f6f8da22d4067c11a42c659a42792f08da90b",
+    "PAIRED-RELEASE.md": "eaa79b843c27990001d915d67a2aa0a1102f1f6f37b37dc8e7677110694038f3"
+  },
+  "world_market_regression": {
+    "tests": 7,
+    "targeted_combined_tests": 19,
+    "targeted_seconds": 0.651,
+    "status": "PASS",
+    "world_start_container_window_seconds": 600,
+    "unchanged_market_rotation_window_seconds": 60,
+    "required_epoch_increment": 1,
+    "checks": [
+      "unique PID and exact executable",
+      "pinned mapped world SHA256",
+      "proc btime + start_ticks/CLK_TCK",
+      "stable container and world before/after",
+      "one epoch and exact multipliers",
+      "offer integrity and capacities"
+    ],
+    "original_verifier_sha256": "1abee96bb2461c43064dded0b47a76998fd30e1a05c1df2fe55d034185cb6eb0"
+  },
+  "world_market_source_sha256": {
+    "world_start.py": "ebbedd1c11552890c30927a037b6a0f21f148ad9d26be3651ef0d2188246c598",
+    "paired_package.py": "afdef6de5773c730d153940dba9c6b76c8f7d8ad0e94234fcbe30403928f951f"
   }
 }

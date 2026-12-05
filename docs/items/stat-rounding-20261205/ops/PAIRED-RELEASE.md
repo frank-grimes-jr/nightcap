@@ -127,6 +127,27 @@ so the authorized image-reference change does not relax other publication
 checks. Saved-state expiry, market rotation, config metadata, stable workers and
 before-opening receipts retain their previous safeguards.
 
+Startup uses one Compose invocation and a 600-second readiness deadline, with
+startup-only Compose/inspect/gateway/probe transports bounded by its remaining
+time. A
+transient Compose unhealthy result may complete only if the same fresh container
+generation stays running with zero restarts, no OOM/exit, the exact selected
+image/reference and closed admissions. Docker health, the full native worker
+roster, listeners, world player count and LocalDev world lock must become ready.
+The locked boot config is reverified throughout. There is no restart or SQL
+replay in this wait. A startup-ready receipt records the original Compose return
+code and the verified generation; all later cache/content/saved-state checks
+remain required.
+
+Market rotation is anchored to the unique native world process start, proved
+from its exact executable path and binary hash plus `/proc` boot time, start
+ticks and clock frequency. The world must start within 600 seconds of the
+pinned container generation. The original market verifier still requires
+exactly one epoch and rotation within **60 seconds of world start**, with all
+price, offer and capacity checks unchanged. The operator captures both times
+and the PID/tick proof in `market-world-start.json` (with a recovery prefix
+when applicable), and verifies the same container and world again afterward.
+
 Before-opening recovery takes a new backup, applies the guarded inverse, selects
 the original image/reference, and verifies the **before** contract/cache. It
 leaves admission closed. Recovery is forbidden after opening was attempted.
@@ -142,9 +163,11 @@ python docs/items/stat-rounding-20261205/ops/test_ops.py
 python docs/items/stat-rounding-20261205/ops/test_paired_ops.py
 ```
 
-The original suite has 21 tests. The paired suite adds 12 tests covering the real
+The original suite has 21 tests. The paired suite adds 27 tests covering the real
 58/613/51 authored projection, protected fields, unchanged counts, exact Lantern
 delta, complete public fixture boundaries, candidate image selection order,
-failed consumer checks, and paired inverse recovery. Native build completion,
+failed consumer checks, paired inverse recovery, delayed startup readiness and
+fail-closed handling of OOM/exit/restart/image/generation/lock drift, native
+world start evidence, and the unchanged market rotation/epoch/content gates. Native build completion,
 full expanded fixture preparation, activation and owner gameplay acceptance are
 separate evidence and must not be inferred from these tests.

@@ -52,7 +52,7 @@ def package(destination,capture,preimages,forward,rollback,layout,layout_proof,
     # with no side effects while the actual paired CLI imports paired_runtime.
     files['runtime.py'] = b'from data_runtime import *\n'
     files['release.py'] = (HERE/'paired_release.py').read_bytes()
-    for name in ('paired_runtime.py','contract_pair.py','lantern_contract.py'):
+    for name in ('paired_runtime.py','contract_pair.py','lantern_contract.py','world_start.py'):
         files[name] = (HERE/name).read_bytes()
     for name,path in {'preimages.json.gz':preimages,'forward.sql.gz':forward,'rollback.sql.gz':rollback,
         'layout.json':layout,'layout-provenance.json':layout_proof,'runtime-contract-before.json':before_contract,
