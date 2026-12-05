@@ -1,0 +1,19 @@
+# Twin Grip production release
+
+Gameplay source `de5575c38` promotes the level 1 Berserker AA from tested revision `ff152259f`. The integration uses production main `9f7604567`, including the rounded item contracts. The [playtest guide](../../combat/berserker-twin-grip/README.md) includes the equipment, class-release and combat checks.
+
+## Verified on December 5, 2026
+
+OVH reopened on the rounded-items baseline with 12 zone workers running the Twin Grip zone. The production check verified the level 1 rank, its 9-point price, player access to `#twingrip`, the saved-state checks and the signed game channel. Fully exit EverQuest and press **Play** to receive release `2026120502`. The player equipment and encounter checks remain open.
+
+[Server receipt](ops/deployed.json) · [Native build verification](ops/native-binding.json) · [Public client verification](ops/client-public.json) · [Rollout and recovery procedure](ops/README.md)
+
+## Server and client pairing
+
+The change pairs the zone executable with [family 30205 and rank 49984](aa-forward.sql) and RoF2 description ID 50016. The AA costs 9 points and requires Berserker in a held class slot. The signed client changes `dbstr_us.txt`. The zone registers `#twingrip` at player access. The predecessor world, shared-memory loader, item cache and spell cache are compatible with this zone.
+
+## Recovery after use
+
+Keep the grip-aware zone available while characters own the rank or have a two-handed weapon in Secondary. A player can remove the offhand out of combat by emptying the first general inventory slot and typing `#twingrip`. Refunds and class release use the server's inventory reconciliation and require room to return the same item instance. Verify the item's inventory location, augments and evolving-item state, and verify the wallet and ownership together.
+
+If production needs repair after admission opens, take a fresh inventory of owners and equipped offhands. Use a paired forward repair that preserves activity since deployment. The stopped backup is release evidence. Any plan to retire the AA must account for every affected offhand and earned point before selecting an older binary.

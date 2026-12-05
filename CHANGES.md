@@ -1,6 +1,6 @@
-## December 5, 2026 · Berserker Twin Grip candidate
+## December 5, 2026 · Berserker Twin Grip deployed
 
-Twin Grip is available from level 1 for nine AA points and supports two two-handed melee weapons. The second weapon uses its own delay and the ordinary Dual Wield roll. RoF2 players equip it with `#twingrip`. Rogues can Backstab with any of the three two-handed melee types in a legal pair. One- and two-handed piercing grant 25% more Backstab base damage. Twin Grip slashing and blunt deal 25% less. Each strike chooses one weapon after these adjustments and uses the existing frontal checks. [Pairing and player QA](docs/combat/berserker-twin-grip/README.md)
+Deployed gameplay commit `de5575c38` to OVH with signed game release `2026120502`. A character with Berserker in any class slot can spend 9 AA points at level 1 to wield two eligible two-handed melee weapons. Type `#twingrip` out of combat to equip or remove the second weapon using the first general inventory slot. For Rogue Backstab, one- and two-handed piercers gain 25% base damage. Two-handed slashing and blunt weapons in a legal pair deal 25% less. Existing frontal Backstab AAs determine eligibility. Fully exit EverQuest and press **Play** in the launcher for the updated AA description. [Release verification and recovery](docs/releases/berserker-twin-grip/README.md) · [In-game QA](docs/combat/berserker-twin-grip/README.md)
 
 ## December 5, 2026 · Existing gear rounding candidate
 

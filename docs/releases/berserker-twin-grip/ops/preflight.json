@@ -1,0 +1,27 @@
+{
+  "source": "de5575c38de9a032fe8c4d0783b19c923452765d",
+  "baseline": "sha256:cecb1364044201d147304b199f4c853057ebd218f3eaf8f5971a8cef751fb12d",
+  "target": "sha256:8c4dfe033d9d280028623080dee601e231876b658cd776f59e7ecd09eb1896c8",
+  "zone": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+  "bundle": "7b7e34a33188321f0767e349c6a754bf32edfa8b5fb522c1eb9170ff02a2af72",
+  "marker_sha256": "52f6e833f98fad15789b88852198c6ad542a414a594f27872cca9087987a2629",
+  "contract": {
+    "schema": 51,
+    "content": 671,
+    "lantern": {
+      "items": 128,
+      "tasks": 16,
+      "task_activities": 64,
+      "npc_types": 19
+    }
+  },
+  "workers": 15,
+  "players": 0,
+  "channel": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "caches": {
+    "items": "cdd4558b0a5ef7df19fd4c9208d274a6a32d850bffa15b79c5cb10c4799a1315",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "admission_open": true,
+  "native_proof": "ae21ed32b10527e1c61f07238d49f69d037718c66b91a9496751b8a1d72803cf"
+}

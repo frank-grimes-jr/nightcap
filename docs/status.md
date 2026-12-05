@@ -1,6 +1,6 @@
-## December 5, 2026 · Berserker Twin Grip candidate
+## December 5, 2026 · Berserker Twin Grip deployed
 
-Twin Grip is a one-rank Berserker AA candidate available from level 1 for 9 AA points. A pure Berserker can roll offhand attacks, and a multiclass Rogue can Backstab with either two-handed weapon in a legal pair. The playtest gives piercing weapons 25% more Backstab base damage and two-handed blunt or slashing weapons 25% less. Native-client behavior and encounter balance await the matched in-game checks. [Pairing and player QA](combat/berserker-twin-grip/README.md)
+OVH reopened with all 12 zone workers on the Twin Grip build from gameplay commit `de5575c38`. The live catalog contains family 30205 and rank 49984 at level 1 for 9 AA points. The server verified saved player state before reopening, and the signed launcher serves game release `2026120502`. Player equip, zoning, refund and encounter balance QA remain open. [Live receipts](releases/berserker-twin-grip/README.md) · [Player checks](combat/berserker-twin-grip/README.md)
 
 ## December 5, 2026 · Existing gear rounding correction in validation
 
