@@ -10,6 +10,7 @@ from pathlib import Path
 import data_runtime as previous
 import isolated
 import lantern_contract as lantern
+import world_start
 from content import cache_check, read, sha
 
 # All data-bearing tables below contain public content/configuration. Tables
@@ -39,6 +40,44 @@ def dungeon_storage(sql):
     assert sql('SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema=DATABASE() AND event_object_table IN ('+names+');') == '0'
     assert int(sql('SELECT @@GLOBAL.group_concat_max_len;')) >= 4096
     return {'innodb_tables':15,'triggers':0,'minimum_group_concat':4096}
+
+
+def wait_startup(state, guard, ready, expected_image, expected_ref, previous_started,
+                 deadline, clock=time.monotonic, pause=time.sleep):
+    """Observe a single fresh boot; never create/restart a container or relax gates."""
+    generation = None
+    polls = 0
+    def budget():
+        remaining = deadline-clock()
+        if remaining <= 0: raise TimeoutError('Startup readiness deadline expired')
+        return remaining
+    while clock() < deadline:
+        current = state()
+        native = current['State']
+        assert current['Image'] == expected_image and current['Config']['Image'] == expected_ref, 'Startup image drift'
+        assert native['Running'] and not native['Restarting'] and not native['OOMKilled'], 'Startup exited, restarted or OOMed'
+        assert native['ExitCode'] == 0 and current['RestartCount'] == 0, 'Startup exit/restart detected'
+        assert native['StartedAt'] != previous_started, 'Previous stopped generation did not start'
+        identity = current['Id'], native['StartedAt']
+        if generation is None: generation = identity
+        assert generation == identity, 'Startup generation changed'
+        guard(current, budget())
+        health = native['Health']['Status']
+        assert health in ('starting','unhealthy','healthy'), 'Unexpected health state'
+        polls += 1
+        if health == 'healthy' and ready(current, budget()):
+            final = state()
+            assert (final['Id'],final['State']['StartedAt']) == generation
+            assert final['Image'] == expected_image and final['Config']['Image'] == expected_ref
+            assert final['RestartCount'] == 0 and final['State']['Running'] and final['State']['ExitCode'] == 0
+            assert not final['State']['Restarting'] and not final['State']['OOMKilled']
+            assert final['State']['Health']['Status'] == 'healthy'
+            guard(final, budget())
+            assert clock() <= deadline, 'Startup readiness deadline expired'
+            return dict(container=generation[0],started=generation[1],polls=polls)
+        remaining = deadline-clock()
+        if remaining > 0: pause(min(5,remaining))
+    raise TimeoutError('Startup readiness deadline expired; no restart or SQL replay attempted')
 
 
 class Runtime(previous.Runtime):
@@ -147,6 +186,127 @@ class Runtime(previous.Runtime):
             self.save(receipt,dict(image=target,before_sha256=hashlib.sha256(old).hexdigest(),after_sha256=hashlib.sha256(expected).hexdigest()))
         else:
             self.r.select(target)
+        self.selected_image = target
+
+    def startup_output(self, args, deadline):
+        remaining=deadline-time.monotonic()
+        if remaining <= 0: raise TimeoutError('Startup transport deadline expired')
+        return subprocess.check_output(['docker',*args],cwd=self.root,stderr=subprocess.STDOUT,
+                                       timeout=min(30,remaining))
+
+    def startup_state(self, deadline, service=None):
+        cid=self.startup_output(['compose','ps','-aq',service or self.service],deadline).decode().strip()
+        assert cid and '\n' not in cid
+        return json.loads(self.startup_output(['inspect',cid],deadline))[0]
+
+    def startup_compose(self, deadline):
+        remaining=deadline-time.monotonic()
+        if remaining <= 0: raise TimeoutError('Startup transport deadline expired')
+        subprocess.run(['docker','compose','up','-d','--no-deps','--wait','--wait-timeout','300',self.service],
+            cwd=self.root,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=min(330,remaining))
+
+    def startup_guard(self, current, remaining):
+        if self.local:
+            subprocess.run(['docker','exec','--user','0',current['Id'],'python3','-c',
+                (self.stage/'boot_config.py').read_text(),'verify',json.dumps(self.startup_lock)],
+                cwd=self.root,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=min(30,remaining))
+        else:
+            assert not self.startup_state(time.monotonic()+remaining,'gateway')['State']['Running'], 'Startup admission opened'
+            assert sha(self.root/'private/eqemu_config.json') == self.m['baseline']['config_sha256']
+
+    def startup_ready(self, current, remaining):
+        # Reuse the reviewed read-only world protocol. Only socket refusal/timeouts
+        # mean pending readiness; malformed responses, player presence or lost lock fail.
+        world = (self.stage/'world_count.py').read_text()
+        assert world.count("method = 'EQW::GetPlayerCount'") == 1
+        code = r'''import contextlib,io,json,socket,sys
+from pathlib import Path
+sys.path.insert(0,"/opt/nightcap")
+import start
+expected={'world':1,'zone':12,'ucs':1,'loginserver':1}
+counts={}
+for proc in Path('/proc').glob('[0-9]*'):
+ try:
+  exe=(proc/'exe').readlink()
+  if exe.parent==Path('/opt/nightcap/bin') and exe.name in expected:
+   counts[exe.name]=counts.get(exe.name,0)+1
+ except (FileNotFoundError,ProcessLookupError):pass
+assert all(count<=expected[name] for name,count in counts.items()), 'Duplicate native workers'
+ready=counts==expected
+if ready:
+ try:start.health()
+ except (ConnectionRefusedError,TimeoutError):ready=False
+ except RuntimeError as exc:
+  if str(exc)!='native listeners not ready':raise
+  ready=False
+if ready:
+ try:
+  for method in (['GetPlayerCount','IsLocked'] if sys.argv[2]=='local' else ['GetPlayerCount']):
+   output=io.StringIO()
+   code=sys.argv[1].replace("method = 'EQW::GetPlayerCount'","method = 'EQW::"+method+"'")
+   with contextlib.redirect_stdout(output):exec(compile(code,'world_count.py','exec'),{})
+   value=json.loads(output.getvalue())
+   assert value==0 if method=='GetPlayerCount' else value in (True,1)
+ except (ConnectionRefusedError,TimeoutError):ready=False
+print(json.dumps({'ready':ready,'counts':counts}))
+'''
+        result=subprocess.run(['docker','exec',current['Id'],'python3','-c',code,world,self.m['environment']],
+            cwd=self.root,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=min(30,remaining))
+        return json.loads(result.stdout)['ready']
+
+    def start(self):
+        self.assert_stopped()
+        assert self.selected_image in {self.m['baseline']['image'],self.candidate}
+        recovery=(self.stage/'recovery-started.json').exists()
+        self.startup_lock=read(self.stage/('recovery-locked-boot.json' if recovery else 'locked-boot.json'))
+        self.ensure_locked_boot(self.startup_lock)
+        previous_started=self.state()['State']['StartedAt']
+        started=time.monotonic()
+        deadline=started+600
+        compose_error=None
+        try:
+            self.startup_compose(deadline)
+        except subprocess.CalledProcessError as error:
+            # Compose can fail immediately on health=unhealthy while the same
+            # supervised boot is still progressing. Inspection below decides.
+            assert error.returncode > 0
+            compose_error=error.returncode
+        expected_ref=(self.m['baseline_image_ref'] if self.selected_image==self.m['baseline']['image']
+                      else self.selected_image)
+        result=wait_startup(lambda:self.startup_state(deadline),self.startup_guard,self.startup_ready,self.selected_image,
+            expected_ref,previous_started,deadline)
+        result.update(compose_returncode=compose_error or 0,seconds=time.monotonic()-started,image=self.selected_image)
+        self.save(('recovery-' if recovery else '')+'startup-ready.json',result)
+
+    def world_start_evidence(self, container):
+        result=subprocess.run(['docker','exec','--user','0',container,'python3','-c',
+            (self.stage/'world_start.py').read_text()],cwd=self.root,check=True,
+            stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
+        return json.loads(result.stdout)
+
+    def verify_market(self, before, started):
+        recovery=(self.stage/'recovery-started.json').exists()
+        prefix='recovery-' if recovery else ''
+        boot=read(self.stage/(prefix+'startup-ready.json'))
+        expected_ref=(self.m['baseline_image_ref'] if self.selected_image==self.m['baseline']['image']
+                      else self.selected_image)
+        def identity():
+            current=self.state();native=current['State']
+            assert current['Id']==boot['container'] and current['Image']==boot['image']==self.selected_image
+            assert current['Config']['Image']==expected_ref and native['StartedAt']==boot['started']==started
+            assert current['RestartCount']==0 and native['Running'] and native['ExitCode']==0
+            assert not native['Restarting'] and not native['OOMKilled'] and native['Health']['Status']=='healthy'
+            return current['Id']
+        container=identity()
+        evidence=self.world_start_evidence(container)
+        anchored=world_start.anchor(started,evidence,self.m['baseline']['binaries']['world'])
+        self.save(prefix+'market-world-start.json',dict(container=container,image=self.selected_image,**anchored))
+        # The existing one-epoch, 60-second rotation window, offer, price and
+        # capacity guards are unchanged; only their authenticated boot anchor changes.
+        result=previous.keep.verify_market(before,anchored['world_started'])
+        assert identity()==container and self.world_start_evidence(container)==evidence, 'World changed during market verification'
+        result['world_start']=anchored
+        return result
 
     def contract(self, state='before', sql=None):
         assert state in ('before','after')
