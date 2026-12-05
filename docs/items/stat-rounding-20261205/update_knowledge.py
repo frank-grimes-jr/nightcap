@@ -40,7 +40,7 @@ inputs through tools/item_stat_contracts.py; never just bless observed live rows
 or loosen the guards. Pair the rebuilt zone with its rounded data. Preparation
 must exercise all schema/content checks on the disposable rounded fixture and
 the candidate's compiled CacheMatches against the actual generated item cache.
-The first data-only activation failed safely on test because it omitted this
+The first data-only activation failed safely on LocalDev because it omitted this
 consumer check; retain its hold/recovery receipts and never replay activation.
 
 Evidence and player QA: docs/items/stat-rounding-20261205/ in the item-stat-rounding-20261205
@@ -100,17 +100,49 @@ Market rotation is anchored to the authenticated native world process start
 container's 600-second boot window. The original +1 epoch, 60-second rotation,
 price/offer/capacity checks remain; world/container identity is rechecked afterward.
 This avoids confusing time spent loading shared memory with a late world rotation.
+The native process probe must run as the authenticated container user 1000:1000.
+Root without ptrace capability cannot read that user's /proc executable links;
+this was reproduced in an isolated read-only, no-network candidate container.
+native_world_probe.py preserves the pinned capture code and native hash/PID/start
+checks, verifies user/container/generation before and after, and reports bounded
+stderr. The v7 AA wrapper and LocalDev continuation-v2 share this exact helper;
+production promotion requires its hash to match the independently verified local
+receipt. The continuation resolves both retained failures without replaying SQL,
+reselecting the image, restoring player snapshots, or rewriting failed receipts.
 
 '''+boundary+'\n\n'
  changes[path]=ops_title+ops_text+old.lstrip()
+ path=SKILL/'references/balance.md';old=path.read_text(encoding='utf8');balance_title='## Existing equipment rounding · December 5, 2026'
+ if balance_title in old:
+  start=old.index(balance_title);end=old.find('\n## ',start+len(balance_title));old=old[:start]+(old[end+1:] if end>=0 else '')
+ balance_text='''
+
+Rounding changes shared item definitions, including existing stock/custom worn,
+bagged and augmented copies. Combat and spell formulas, Greater Healing base
+strength, casts and AA ranks remain unchanged. Evaluate the rounded loadouts with
+the actual shipping AA native base; the original 420 cases predate that release.
+Current evidence is docs/items/stat-rounding-20261205/balance/current-aa/.
+Separate direct healing, raid windows, Tenacity activation and controlled Mana
+Blaze landings. Raid cast starts that interrupt are not landed-damage evidence.
+Respect the recorded sample/controller limitations and actual legal AA spend;
+native measurements and deployment verification do not establish player acceptance.
+
+'''+boundary+'\n\n'
+ changes[path]=balance_title+balance_text+old.lstrip()
  path=SKILL/'references/sources.json';data=json.loads(path.read_bytes())
  ops_files=['docs/items/stat-rounding-20261205/ops/'+f for f in ('PAIRED-RELEASE.md','paired_release.py','paired_runtime.py','world_start.py','public_float.py','test_public_float_db.py','test_paired_ops.py')]
  ops_files += ['docs/items/stat-rounding-20261205/'+f for f in ('retention_candidates_remote.py','test_retention_candidates.py','retention-candidates-verified.json','preparation-v4-finalizer-rejected.json')]
+ ops_files += ['docs/items/stat-rounding-20261205/'+f for f in ('aa_baseline.py','aa_catalog.py','aa_catalog_check.py','aa_preserving_runtime.py','package_production_aa.py','release_aa.py','native_world_probe.py','test_native_world_probe.py','world-probe-permission-proof.json','continue_local_v3_v2.py','verify_local_v3_continued_v2.py','test_continue_local_v3_v2.py','paired_binding_v7.py','test_paired_binding_v7.py','AA-BASELINE.md')]
+ ops_files += ['docs/items/stat-rounding-20261205/ops/'+f for f in ('content.py','contract_pair.py','lantern_contract.py','paired_package.py')]
+ ops_files += ['docs/items/stat-rounding-20261205/'+f for f in ('capture_aa.py','capture_production_aa.py','activate_production_v7.py','build_production_aa_v7.py','local-verified.json','ops/production-verified.json','release-status.json','finalize_evidence.py','test_finalize_evidence.py')]
+ balance_files=['docs/items/stat-rounding-20261205/balance/current-aa/'+f for f in ('RESULTS.md','matrix-result.json','build-result.json','analyze.py','analysis.json','selected.json','mana-blaze-result.json','controlled-build-result.json','controlled.py','export-result.json')]
  files=['tools/item_stat_rounding.py','tools/rounded_item_migration.py','tools/item_scaling_overrides.py','tools/item_stat_contracts.py','tools/dungeon_refresh_contract.py','tools/last_lantern_content.py','server-mods/code/common/dungeon_contract.h','server-mods/code/common/last_lantern_catalog.h','tools/tests/test_item_stat_rounding.py','docs/items/stat-rounding-20261205/README.md','docs/items/stat-rounding-20261205/test_sql.py','docs/items/stat-rounding-20261205/sql-validation.json']+ops_files
+ files+=['docs/dungeons/runtime-contract.json']+balance_files
  entries=[dict(root=ROOT.as_posix(),path=f,revision=revision,role=boundary,sha256=sha((ROOT/f).read_bytes())) for f in files]
  data['topics']['item-stat-rounding']=entries
  data['topics']['items']=[e for e in data['topics']['items'] if e['path'] not in files]+entries
  data['topics']['operations']=[e for e in data['topics']['operations'] if e['path'] not in ops_files]+[e for e in entries if e['path'] in ops_files]
+ data['topics']['balance']=[e for e in data['topics']['balance'] if e['path'] not in balance_files]+[e for e in entries if e['path'] in balance_files]
  data['observed_revisions']['item_stat_rounding_20261205']=revision+'; '+boundary
  changes[path]=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
  plan=[dict(path=str(k),before=sha(k.read_bytes()),after=sha(v.encode())) for k,v in changes.items()];pin=HERE/'skill-patch-plan.json'

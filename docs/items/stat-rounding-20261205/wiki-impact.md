@@ -40,9 +40,14 @@ build/refresh and final deployment/publication verification remain separate gate
 The historical global source-review ledger is not advanced by this scoped review.
 Neither public publication nor owner gameplay acceptance is claimed.
 
-Freshness audit against production-v3 preimages: all519 overlapping public IDs
+Freshness audit against the retained pre-AA production preimages: all519 overlapping public IDs
 match the pinned initial snapshot on all24 before-fields, with zero differences.
 The remaining7 public IDs are unchanged by policy: 940224, 940520, 963208, 963213, 963214, 963215, 964057.
-Fresh preimage SHA256: `1f62b47f12a802c52baf70021eed1378ddebba6b158ce2a451bc66c63df37b25`.
+Retained preimage SHA256: `1f62b47f12a802c52baf70021eed1378ddebba6b158ce2a451bc66c63df37b25`.
+The later December 5 AA capture has preimage SHA256
+`94d0efdaa10865611d27d0031866934de640eb233ff139a104b29593eeb5d347`.
+Its 216,965 target rows and column definitions are identical to the retained
+pre-AA target projection. The added, unchanged AA ring is outside this public
+catalog overlap. Preserve the latest main branch's live AA articles and labels.
 
 Validation: all7 targeted projection tests and15 existing wiki tests pass.

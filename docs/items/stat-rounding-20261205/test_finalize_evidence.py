@@ -1,9 +1,12 @@
 """Offline release-evidence gates; never reads or writes runtime receipts."""
 import copy
 import importlib.util
+import hashlib
+import io
 import json
 from pathlib import Path
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
 
@@ -44,7 +47,156 @@ def receipts():
     return local, prod, prepared, matrix, build, 'd'*64
 
 
+def bound_receipts():
+    local,prod,_,matrix,_,_=receipts()
+    local['manifest_sha256']='8'*64
+    local['binaries']={'zone':'local-zone','world':'local-world','shared_memory':'local-loader'}
+    lm={'source':m.DELTA,'baseline':{'binaries':dict(local['binaries'])},'binaries':{'zone':'local-zone'}}
+    baseline=dict(image=m.aa_baseline.IMAGE,restarts=0,binaries=dict(m.aa_baseline.BINARIES),
+        cache=dict(m.aa_baseline.CACHE),runtime=dict(m.aa_baseline.RUNTIME),
+        publication={'channels':{'channel.json':m.aa_baseline.CHANNEL}})
+    pm=dict(source=m.DELTA,baseline=baseline,binaries={'zone':'paired-zone'},
+        source_provenance=copy.deepcopy(prod['source_provenance']),
+        files={'native_world_probe.py':'a'*64,'baseline-capture.json':'1'*64,'preimages.json.gz':'2'*64})
+    prod['binaries']=dict(baseline['binaries'],**pm['binaries'])
+    aa=dict(baseline_sha256='1'*64,preimages_sha256='2'*64,
+        provenance=m.aa_baseline.provenance(prod['source_provenance']['capture_source']),
+        tables={name:{'row_count':1,'rows_sha256':'b'*64,'schema_sha256':'c'*64} for name in ('aa_ability','aa_ranks','aa_rank_effects','aa_rank_prereqs')})
+    prod['aa_catalog_preservation']=dict(status='PASS',manifest_sha256=prod['manifest_sha256'],tables=copy.deepcopy(aa['tables']))
+    selected={'builds':[dict(profile=p,classes=classes,level=50,aa_budget=200) for p,classes in (
+        ('aug-palwar',[3,1]),('aug-palwarwiz',[3,1,12]),('war-clr-wiz',[1,2,12]))]}
+    analysis=dict(encounters=[{'case':case} for case in matrix['cases'] if not case.endswith('-direct')],
+        direct=[dict(profile=b['profile'],spells_before=[dict(spell_id=15,raw_cast_ms=100,raw_mana=50,mean=600)],
+            spells_after=[dict(spell_id=15,raw_cast_ms=100,raw_mana=50,mean=610)]) for b in selected['builds']])
+    matrix['analysis_sha256']='7'*64
+    matrix['case_hashes']={case:{'input_sha256':hashlib.sha256((case+'input').encode()).hexdigest(),
+                               'output_sha256':hashlib.sha256((case+'output').encode()).hexdigest()} for case in matrix['cases']}
+    controlled=dict(status='PASS',wrong_directory_refused=True,baseline_zone=m.AA_ZONE,diagnostic_zone='9'*64)
+    rows=[]
+    for arm in ('before','after'):
+        for profile in ('aug-palwarwiz','war-clr-wiz'):
+            case=arm+'-'+profile+'-mana-blaze';mana=1000 if arm=='before' else 1200
+            rows.append(dict(case=case,profile=profile,aa_spent=200,max_mana=mana,mana_spent=mana*40//100,
+                damage=(mana*40//100)*48//10,begin_ms=0,landing_ms=1000,raw_cast_ms=1000,
+                input_sha256=hashlib.sha256((case+'input').encode()).hexdigest(),
+                output_sha256=hashlib.sha256((case+'output').encode()).hexdigest()))
+    blaze=dict(status='PASS',complete=True,native_damage_landed=True,count=4,expected_count=4,
+        cases=[row['case'] for row in rows],rows=rows,matrix_receipt_sha256='3'*64,
+        controlled_build_receipt_sha256='4'*64,baseline_zone=m.AA_ZONE,diagnostic_zone_sha256='9'*64)
+    hashes=copy.deepcopy(matrix['case_hashes'])
+    hashes.update({row['case']:{key:row[key] for key in ('input_sha256','output_sha256')} for row in rows})
+    resolution={key:local[key] for key in ('native_user_probe_sha256','native_user_probe_source',
+        'continuation_v2_manifest_sha256','continuation_v2_terminal_sha256','continuation_v2_helper_sha256')}
+    evidence=dict(local_manifest=lm,local_manifest_sha256=local['manifest_sha256'],production_manifest=pm,
+        production_manifest_sha256=prod['manifest_sha256'],native_user_probe_sha256='a'*64,
+        local_resolution=resolution,aa_catalog=aa,selected=selected,selected_sha256=matrix['selected_input_sha256'],
+        analysis=analysis,analysis_sha256='7'*64,matrix_sha256='3'*64,controlled_build=controlled,
+        controlled_build_sha256='4'*64,blaze=blaze,case_hashes=hashes)
+    return local,prod,matrix,evidence
+
+
+class BindingTests(unittest.TestCase):
+    def test_exact_artifact_bindings(self):
+        m.validate_bindings(*bound_receipts())
+
+    def test_rejects_changed_runtime_probe_or_native_binaries(self):
+        mutations=[(0,lambda r:r.update(native_user_probe_sha256='9'*64)),
+                   (0,lambda r:r.update(continuation_v2_terminal_sha256='9'*64)),
+                   (1,lambda r:r['binaries'].update(world='wrong')),
+                   (1,lambda r:r['binaries'].update(shared_memory='wrong')),
+                   (3,lambda r:r.update(native_user_probe_sha256='9'*64))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_status_only_aa_proof_or_catalog_drift(self):
+        mutations=[(1,lambda r:r.update(aa_catalog_preservation={'status':'PASS'})),
+                   (1,lambda r:r['aa_catalog_preservation'].update(manifest_sha256='9'*64)),
+                   (1,lambda r:r['aa_catalog_preservation']['tables']['aa_ranks'].update(row_count=2)),
+                   (3,lambda r:r['aa_catalog'].update(preimages_sha256='9'*64))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_unbound_matrix_inputs_analysis_or_archive(self):
+        mutations=[(2,lambda r:r.update(selected_input_sha256='9'*64)),
+                   (2,lambda r:r.update(analysis_sha256='9'*64)),
+                   (2,lambda r:r['case_hashes'][r['cases'][0]].update(output_sha256='9'*64)),
+                   (3,lambda r:r['selected']['builds'][0].update(profile='unexpected')),
+                   (3,lambda r:r['analysis']['direct'][0]['spells_after'][0].update(mean=1))]
+        for index,mutate in mutations:
+            with self.subTest(index=index,mutate=mutate):
+                args=list(bound_receipts());mutate(args[index])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_rejects_unlanded_or_unbound_controlled_blaze(self):
+        mutations=[lambda r:r['blaze'].update(native_damage_landed=False),
+                   lambda r:r['blaze'].update(matrix_receipt_sha256='9'*64),
+                   lambda r:r['blaze'].update(controlled_build_receipt_sha256='9'*64),
+                   lambda r:r['controlled_build'].update(wrong_directory_refused=False),
+                   lambda r:r['blaze']['rows'][0].update(damage=1),
+                   lambda r:r['blaze']['rows'][0].update(mana_spent=1),
+                   lambda r:r['blaze']['rows'][0].update(output_sha256='9'*64),
+                   lambda r:r['blaze']['rows'].pop()]
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                args=list(bound_receipts());mutate(args[3])
+                with self.assertRaises(AssertionError):m.validate_bindings(*args)
+
+    def test_archive_hashes_actual_members_and_refuses_missing_duplicate_or_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'results.tar.gz'
+            def write(mode):
+                with tarfile.open(path,'w:gz') as tar:
+                    for name in ('results/case.input.json','results/case.json'):
+                        if mode=='missing' and name.endswith('.input.json'):continue
+                        data=name.encode();member=tarfile.TarInfo(name);member.size=len(data)
+                        if mode=='link':member.type=tarfile.SYMTYPE;member.linkname='/private';member.size=0
+                        tar.addfile(member,io.BytesIO(data) if member.isfile() else None)
+                    if mode=='duplicate':tar.addfile(member,io.BytesIO(data))
+            write('valid');actual=m.archive_hashes(path,{'case'})
+            self.assertEqual(actual['case']['output_sha256'],hashlib.sha256(b'results/case.json').hexdigest())
+            for mode in ('missing','duplicate','link'):
+                write(mode)
+                with self.subTest(mode=mode),self.assertRaises(AssertionError):m.archive_hashes(path,{'case'})
+
+    def test_completed_public_native_export_when_available(self):
+        # Runtime summaries here remain synthetic. This checks only the real
+        # exported native schemas/hashes against the finalizer, not deployment.
+        folder=Path(__file__).parent/'balance/current-aa'
+        archive=m.ROOT/'artifacts/stat-rounding-20261205/balance/current-aa/native-results.tar.gz'
+        if not (folder/'export-result.json').exists() or not archive.exists():
+            self.skipTest('Completed public native export not available')
+        exported=m.read(folder/'export-result.json')
+        self.assertEqual(m.sha(archive),exported['archive_sha256'])
+        self.assertEqual(archive.stat().st_size,exported['archive_bytes'])
+        for name,pin in exported['files'].items():self.assertEqual(m.sha(folder/name),pin)
+        local,prod,_,e=bound_receipts();matrix=m.read(folder/'matrix-result.json')
+        e.update(selected=m.read(folder/'selected.json'),selected_sha256=m.sha(folder/'selected.json'),
+            analysis=m.read(folder/'analysis.json'),analysis_sha256=m.sha(folder/'analysis.json'),
+            matrix_sha256=m.sha(folder/'matrix-result.json'),blaze=m.read(folder/'mana-blaze-result.json'),
+            controlled_build=m.read(folder/'controlled-build-result.json'),
+            controlled_build_sha256=m.sha(folder/'controlled-build-result.json'))
+        e['case_hashes']=m.archive_hashes(archive,set(matrix['cases'])|set(e['blaze']['cases']))
+        m.validate_bindings(local,prod,matrix,e)
+
+
 class EvidenceTests(unittest.TestCase):
+    def test_controlled_blaze_requires_complete_landed_bound_pairs(self):
+        cases=[arm+'-'+profile+'-mana-blaze' for arm in ('before','after') for profile in ('aug-palwarwiz','war-clr-wiz')]
+        result=dict(status='PASS',complete=True,native_damage_landed=True,cases=cases,count=4,expected_count=4,
+                    matrix_receipt_sha256='a'*64,controlled_build_receipt_sha256='b'*64,
+                    baseline_zone=m.AA_ZONE,diagnostic_zone_sha256='c'*64)
+        build=dict(status='PASS',baseline_zone=m.AA_ZONE,diagnostic_zone='c'*64)
+        m.validate_blaze(result,build,'a'*64,'b'*64)
+        for key,value in [('native_damage_landed',False),('complete',False),('matrix_receipt_sha256','d'*64),
+                          ('controlled_build_receipt_sha256','d'*64),('diagnostic_zone_sha256','d'*64),('count',3),
+                          ('cases',[cases[0]]*4)]:
+            changed=copy.deepcopy(result);changed[key]=value
+            with self.subTest(key=key),self.assertRaises(AssertionError):m.validate_blaze(changed,build,'a'*64,'b'*64)
+
     def test_valid_separate_environment_receipts(self):
         m.validate(*receipts())
 
