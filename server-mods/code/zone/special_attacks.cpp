@@ -17,6 +17,7 @@
 	*/
 
 #include "mob.h"
+#include "nightcap_aa_execute.h"
 
 #include "common/rulesys.h"
 #include "common/combat_ability_timer.h"
@@ -2554,7 +2555,8 @@ int Mob::TryHeadShot(Mob *defender, EQ::skills::SkillType skillInUse)
 		(defender->GetBodyType() == BodyType::Humanoid || !RuleB(Combat, HeadshotOnlyHumanoids)) &&
 		!defender->GetSpecialAbility(SpecialAbility::HeadshotImmunity)
 	) {
-		uint32 HeadShot_Dmg = aabonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG] + spellbonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG];
+		uint32 HeadShot_Dmg = NightcapAAExecute::Damage(this, defender, aabonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG]) +
+			spellbonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.HeadShot[SBIndex::FINISHING_EFFECT_DMG];
 		uint8 HeadShot_Level = 0; // Get Highest Headshot Level
 		HeadShot_Level = std::max({aabonuses.HSLevel[SBIndex::FINISHING_EFFECT_LEVEL_MAX], spellbonuses.HSLevel[SBIndex::FINISHING_EFFECT_LEVEL_MAX], itembonuses.HSLevel[SBIndex::FINISHING_EFFECT_LEVEL_MAX]});
 
@@ -2583,10 +2585,12 @@ int Mob::TryHeadShot(Mob *defender, EQ::skills::SkillType skillInUse)
 
 int Mob::TryAssassinate(Mob *defender, EQ::skills::SkillType skillInUse)
 {
+	const bool base_level = GetLevel() >= RuleI(Combat, AssassinateLevelRequirement);
 	if (
 		defender &&
 		!defender->IsOfClientBot() &&
-		GetLevel() >= RuleI(Combat, AssassinateLevelRequirement) &&
+		(base_level ||
+			(IsClient() && aabonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG] > 0)) &&
 		(skillInUse == EQ::skills::SkillBackstab || skillInUse == EQ::skills::SkillThrowing) &&
 		(defender->GetBodyType() == BodyType::Humanoid || !RuleB(Combat, AssassinateOnlyHumanoids)) &&
 		!defender->GetSpecialAbility(SpecialAbility::AssassinateImmunity)
@@ -2610,8 +2614,10 @@ int Mob::TryAssassinate(Mob *defender, EQ::skills::SkillType skillInUse)
 
 		chance += aabonuses.Assassinate[SBIndex::FINISHING_EFFECT_PROC_CHANCE] + spellbonuses.Assassinate[SBIndex::FINISHING_EFFECT_PROC_CHANCE] + itembonuses.Assassinate[SBIndex::FINISHING_EFFECT_PROC_CHANCE];
 
-		uint32 Assassinate_Dmg =
-				   aabonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG] + spellbonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG];
+		uint32 Assassinate_Dmg = NightcapAAExecute::Damage(this, defender, aabonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG]);
+		if (base_level) {
+			Assassinate_Dmg += spellbonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.Assassinate[SBIndex::FINISHING_EFFECT_DMG];
+		}
 
 		uint8 Assassinate_Level = 0; // Get Highest Headshot Level
 		Assassinate_Level = std::max(

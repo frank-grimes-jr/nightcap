@@ -81,6 +81,7 @@ int command_init(void)
 
 	if (
 		command_add("titles", "[page] - View earned titles and their requirements.", AccountStatus::Player, command_titles) ||
+		command_add("awareness", "[page] or target <map number> - Use Situational Awareness.", AccountStatus::Player, command_awareness) ||
 		command_add("itemxp", "View training progress for the item in your Power Source slot.", AccountStatus::Player, command_itemxp) ||
 		command_add("factions", "[page] [name] or target - View your faction standings, values and bars.", AccountStatus::Player, command_factions) ||
 		command_add("nightcappet", "Manage your pet armor.", AccountStatus::Player, command_nightcappet) ||
@@ -772,6 +773,18 @@ void command_apply_shared_memory(Client *c, const Seperator *sep) {
 }
 
 #include "faction_standing.inc"
+void command_awareness(Client* c, const Seperator* sep)
+{
+	if (!sep->argnum) {
+		c->OpenAwarenessMap(1);
+	} else if (sep->argnum == 1 && Strings::IsNumber(sep->arg[1])) {
+		c->OpenAwarenessMap(Strings::ToUnsignedInt(sep->arg[1]));
+	} else if (sep->argnum == 2 && !strcasecmp(sep->arg[1], "target") && Strings::IsNumber(sep->arg[2])) {
+		c->SelectAwarenessContact(Strings::ToUnsignedInt(sep->arg[2]));
+	} else {
+		c->Message(Chat::White, "Use #awareness [page] or #awareness target <map number>.");
+	}
+}
 #include "bot_command.h"
 // Function delegate to support the command interface for Bots with the client.
 void command_bot(Client *c, const Seperator *sep)

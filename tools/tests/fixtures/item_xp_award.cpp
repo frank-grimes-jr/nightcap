@@ -4,6 +4,7 @@
 #include "common/item_xp_metadata.h"
 #include "common/item_xp_inventory.h"
 #include "common/item_xp_aa.h"
+#include "common/consume_item.h"
 #include "common/paladin_weapon_grip.h"
 #include "common/advanced_loot_policy.h"
 #include <array>
@@ -19,7 +20,7 @@ bool enabled=true;
 #define RuleB(category,rule) enabled
 #define RuleI(category,rule) points_per_level
 int points_per_level=20;
-constexpr int INVALID_INDEX=-1,invWhereWorn=1,invWhereSharedBank=8,ItemPacketTrade=1;
+constexpr int INVALID_INDEX=-1,invWhereWorn=1,invWhereSharedBank=8,ItemPacketTrade=1,ItemPacketLimbo=2;
 namespace Chat {enum {Yellow,Green,Red};}
 namespace Strings {
 std::vector<std::string> Split(const std::string& s,const std::string& delimiter) {
@@ -29,7 +30,9 @@ std::vector<std::string> Split(const std::string& s,const std::string& delimiter
 }
 }
 namespace EQ {
-namespace invslot {constexpr int16 slotPowerSource=21,EQUIPMENT_BEGIN=0,EQUIPMENT_END=22;}
+namespace versions {enum class ClientVersion {RoF,RoF2};}
+namespace invslot {constexpr int16 slotPowerSource=21,slotCursor=33,EQUIPMENT_BEGIN=0,EQUIPMENT_END=22;}
+namespace invbag {constexpr int16 CURSOR_BAG_BEGIN=400,CURSOR_BAG_END=409,CURSOR_BAG_COUNT=10,SLOT_COUNT=10;}
 namespace invaug {constexpr uint8 SOCKET_COUNT=6;}
 struct ItemData {
  uint32 ID=1001,Slots=4,AugType=0,Color=7,AugRestrict=0;int LoreGroup=0;
@@ -43,12 +46,16 @@ struct ItemInstance {
  const ItemData* GetItem()const{return &definition;}uint32 GetID()const{return definition.ID;}
  bool IsEvolving()const{return evolving;}uint32 GetEvolveUniqueID()const{return 0;}
  bool IsScaling()const{return scaling;}bool IsStackable()const{return definition.Stackable;}
+ bool IsClassCommon()const{return true;}bool IsClassBag()const{return false;}
+ const ItemInstance* GetItem(uint8)const{return nullptr;}
  ItemInstance* GetAugment(uint8 i)const{return aug[i];}
  uint32 GetAugmentItemID(uint8 i)const{return aug[i]?aug[i]->GetID():0;}
  uint32 GetColor()const{return color;}void SetColor(uint32 value){color=value;}
  uint32 GetSerialNumber()const{return 42;}int GetCharges()const{return charges;}
- bool IsAttuned()const{return bound;}uint32 GetOrnamentationIcon()const{return 72;}
- uint32 GetOrnamentationIDFile()const{return 73;}int GetOrnamentHeroModel()const{return -7;}
+ bool ornamented=true;
+ bool IsAttuned()const{return bound;}void SetAttuned(bool value){bound=value;}
+ uint32 GetOrnamentationIcon()const{return ornamented?72:0;}
+ uint32 GetOrnamentationIDFile()const{return ornamented?73:0;}int GetOrnamentHeroModel()const{return ornamented?-7:0;}
  std::string GetCustomDataString()const;
  void SetCustomDataString(const std::string&);
  void SetCustomData(const std::string&,const std::string&);
@@ -72,7 +79,7 @@ struct Database {
  const EQ::ItemData* GetItem(uint32 id){auto it=items.find(id);return it==items.end()?nullptr:&it->second;}
  Reply QueryDatabase(const std::string& query,bool retry){
   CHECK(!retry);++queries;Reply r;
-  if(query.find("UPDATE ")==0){
+  if(query.find("UPDATE ")==0 || query.find("BEGIN NOT ATOMIC")==0){
    CHECK(observed&&observed->GetID()==expected_id&&observed->GetCustomDataString()==expected_data);
    ++updates;sql=query;committed=true;
    if(paid){CHECK(query.find("JOIN character_data")!=std::string::npos);r.affected=2;}
@@ -90,12 +97,15 @@ struct Database {
 } database;
 struct Inventory {
  std::map<int16,EQ::ItemInstance> slots;bool fail_put=false,other_lore=false;int puts=0;
- EQ::ItemInstance* GetItem(int16 slot){auto it=slots.find(slot);return it==slots.end()?nullptr:&it->second;}
+ std::vector<EQ::ItemInstance*> cursor;
+ auto cursor_cbegin()const{return cursor.cbegin();}auto cursor_cend()const{return cursor.cend();}
+ EQ::ItemInstance* GetItem(int16 slot){if(slot==33)return cursor.empty()?nullptr:cursor.front();auto it=slots.find(slot);return it==slots.end()?nullptr:&it->second;}
  int16 PutItem(int16 slot,const EQ::ItemInstance& item){CHECK(database.committed);++puts;if(fail_put)return -1;slots[slot]=item;return slot;}
  int HasItemByLoreGroup(int,uint8){return other_lore?23:INVALID_INDEX;}
 };
 struct Client {
  Inventory inventory;bool connected=true,loaded=true,dead=false,lore=false,pet_lore=false,bad_augment=false,packet_failure=false;
+ EQ::versions::ClientVersion ClientVersion()const{return EQ::versions::ClientVersion::RoF2;}
  uint8 level=10;int quarantines=0,packets=0,bonuses=0,messages=0;
  struct PP {uint32 aapoints=3,aapoints_spent=10,expAA=123,exp=456;} pp;
  struct EPP {uint32 expended_aa=2;} epp;
@@ -105,6 +115,13 @@ struct Client {
  void SendAlternateAdvancementStats(){CHECK(database.committed);++aa_packets;}
  void SendAlternateAdvancementPoints(){CHECK(database.committed);++aa_packets;}
  bool IsUnconscious(){return unconscious;} bool IsCasting(){return casting;}
+ bool IsZoning(){return false;}bool IsAIControlled(){return false;}
+ bool IsLooting(){return false;}bool GetMerchantSessionEntityID(){return false;}bool GetTradeskillObject(){return false;}
+ struct Trade {bool With(){return false;}};Trade* trade=nullptr;
+ void DeleteItemInInventory(int16 slot,int quantity,bool send,bool save){
+  CHECK(database.committed&&slot==33&&!quantity&&send&&!save&&!inventory.cursor.empty());
+  inventory.cursor.erase(inventory.cursor.begin());
+ }
  uint32 GetEXPForLevel(int l){return static_cast<uint32>((l-1)*1000);}
  bool Connected(){return connected;}bool ClientDataLoaded(){return loaded;}bool IsDead(){return dead;}
  uint8 GetLevel(){return level;}uint32 CharacterID(){return 7;}Inventory& GetInv(){return inventory;}
@@ -222,4 +239,28 @@ int main() {
   if(blocked==4)c.valid_aa=false;if(blocked==5)points_per_level=0;
   prepare(c);AttuneItem(&c);CHECK(!database.updates&&c.saves==0);}
  std::puts("actual award, failure, publication, metadata and lore cases passed");
+ // Invoke the AA's native entrypoint with target, donor and advisory UI state.
+ for(int blocked=0;blocked<9;++blocked){
+  auto c=seed();auto* target=c.inventory.GetItem(21);target->bound=false;
+  EQ::ItemInstance donor;donor.ornamented=false;donor.bound=true;
+  if(blocked==1)donor.definition.ID=1002;
+  if(blocked==2)donor.ornamented=true;
+  if(blocked==3)target->definition=database.items[601001];
+  if(blocked==4)c.casting=true;
+  if(blocked==5)enabled=false;
+  if(blocked==6)donor.aug[0]=&donor;
+  if(blocked==7)donor.SetCustomData("unknown","1");
+  if(blocked!=8)c.inventory.cursor.push_back(&donor);
+  prepare(c);auto result=ConsumeTrainingCopy(&c);
+  if(blocked){CHECK(result==TransferResult::Declined&&!database.updates&&!c.inventory.puts);}
+  else{
+   CHECK(result==TransferResult::Delivered&&database.updates==1&&c.inventory.cursor.empty());
+   CHECK(c.inventory.GetItem(21)->IsAttuned()&&c.pp.aapoints==3&&c.aa_packets==0);
+   CHECK(ReadMetadata(c.inventory.GetItem(21)->GetCustomDataString(),1001,0).progress==40000000);
+   CHECK(database.sql.find("BEGIN NOT ATOMIC")==0&&database.sql.find("instnodrop=1")!=std::string::npos);
+  }
+ }
+ {auto c=seed();EQ::ItemInstance donor;donor.ornamented=false;c.inventory.cursor.push_back(&donor);
+  prepare(c);database.failure=6;CHECK(ConsumeTrainingCopy(&c)==TransferResult::Uncertain);
+  CHECK(c.inventory.cursor.size()==1&&!c.inventory.puts&&c.quarantines==1);}
 }

@@ -1,6 +1,8 @@
 #include "zone/client.h"
 #include "zone/npc.h"
 #include "zone/entity.h"
+#include "common/say_link.h"
+#include <algorithm>
 #include <iterator>
 
 namespace {
@@ -24,6 +26,87 @@ bool Client::LoadPetArmor()
 	}
 	m_pet_armor_loaded = true;
 	return true;
+}
+
+bool Client::CanAccessDimensionalArmory()
+{
+	if (!Connected() || !client_data_loaded || !m_multiclass_state_valid || !HasValidEarnedAAState() ||
+		!m_pet_armor_transfer_valid || !m_pet_state_valid || IsZoning()) {
+		return false;
+	}
+	if (GetLevel() < 50 || !GetAA(NightcapPetArmor::DimensionalArmoryRank) ||
+		(GetClass() != Class::Magician && GetClass2() != Class::Magician && GetClass3() != Class::Magician)) {
+		Message(Chat::Yellow, "A level 50 Magician with Dimensional Armory must open the ring.");
+		return false;
+	}
+	if (IsDead() || IsEngaged() || GetAggroCount() > 0 || auto_attack || IsCasting() ||
+		IsStunned() || IsMezzed() || IsFeared() || IsAIControlled() || (trade && trade->With()) ||
+		GetTradeskillObject() || IsLooting() || GetMerchantSessionEntityID() || IsTrader() || IsBuyer()) {
+		Message(Chat::Yellow, "Finish combat or trading and close any loot or crafting window before using the armory.");
+		return false;
+	}
+	return true;
+}
+
+bool Client::SummonDimensionalArmoryRing()
+{
+	if (!CanAccessDimensionalArmory()) { return false; }
+	if (m_inv.HasItem(NightcapPetArmor::DimensionalRingID, 0, invWhereWorn | invWherePersonal | invWhereBank | invWhereCursor) != INVALID_INDEX) {
+		Message(Chat::Yellow, "You already own a Dimensional Armory Ring.");
+		return false;
+	}
+	if (!m_inv.CursorEmpty()) {
+		Message(Chat::Yellow, "Empty your cursor to receive your Dimensional Armory Ring.");
+		return false;
+	}
+	return SummonItem(NightcapPetArmor::DimensionalRingID);
+}
+
+void Client::OpenDimensionalArmory(int16 ring_slot)
+{
+	const auto ring = m_inv.GetItem(ring_slot);
+	if (!ring || ring->GetID() != NightcapPetArmor::DimensionalRingID ||
+		!m_inv.SupportsClickCasting(ring_slot) || !CanAccessDimensionalArmory()) { return; }
+	if (!LoadPetArmor()) {
+		Message(Chat::Red, "Your dimensional armory could not be loaded.");
+		return;
+	}
+	const auto &equipment = m_pet_armor[Class::Magician];
+	const auto count = std::count_if(equipment.begin(), equipment.end(), [](const auto &entry) { return bool(entry.instance); });
+	Message(Chat::White, "Dimensional Armory (%u/%u). Select a slot to store the item on your cursor or retrieve its contents.",
+		static_cast<unsigned>(count), NightcapPetArmor::Capacity(Class::Magician));
+	// Link commands identify a fixed slot and direction. They never refer to a selected pet or another owner.
+	std::string row;
+	for (size_t i = 0; i < equipment.size(); ++i) {
+		const auto &stored = equipment[i].instance;
+		const auto link = Saylink::Silent(fmt::format("#nightcappet armory {} {}", stored ? "remove" : "equip", i),
+			NightcapPetArmor::Names[i]);
+		if (!row.empty()) { row += "   "; }
+		row += fmt::format("{}: {}", link, stored ? stored->GetItem()->Name : "Empty");
+		if (i % 3 == 2 || i + 1 == equipment.size()) {
+			Message(Chat::White, "%s", row.c_str());
+			row.clear();
+		}
+	}
+}
+
+void Client::UseDimensionalArmorySlot(const Seperator *sep)
+{
+	const std::string index = sep->arg[3];
+	const std::string action = sep->arg[2];
+	if ((action != "equip" && action != "remove") || index.empty() || index.size() > 2 ||
+		index.find_first_not_of("0123456789") != std::string::npos) { return; }
+	const auto slot = Strings::ToUnsignedInt(index);
+	if (slot >= NightcapPetArmor::Slots.size() || !CanAccessDimensionalArmory()) { return; }
+	if (m_inv.HasItem(NightcapPetArmor::DimensionalRingID, 0, invWhereWorn | invWherePersonal) == INVALID_INDEX) {
+		Message(Chat::Yellow, "Carry your Dimensional Armory Ring to manage its contents.");
+		return;
+	}
+	if (!LoadPetArmor()) {
+		Message(Chat::Red, "Your dimensional armory could not be loaded.");
+		return;
+	}
+	ManagePetArmorSlot(action, Class::Magician, static_cast<uint8>(slot), true);
 }
 
 NPC *Client::GetArmorPet(uint8 pet_class)
@@ -141,6 +224,10 @@ void Client::SendPetManagement()
 void Client::HandlePetArmor(const Seperator *sep)
 {
 	if (!sep || !zone || !Connected()) { return; }
+	if (sep->argnum == 3 && !strcmp(sep->arg[1], "armory")) {
+		UseDimensionalArmorySlot(sep);
+		return;
+	}
 	if (sep->argnum == 1 && !strcmp(sep->arg[1], "manage")) {
 		if (m_pet_management_enabled && !m_pet_armor_view_timer.Check()) { return; }
 		m_pet_armor_view_timer.Start(3000);
@@ -196,6 +283,11 @@ void Client::HandlePetArmor(const Seperator *sep)
 		SendPetArmor();
 		return;
 	}
+	ManagePetArmorSlot(action, static_cast<uint8>(pet_class), static_cast<uint8>(index), false);
+}
+
+void Client::ManagePetArmorSlot(const std::string &action, uint8 pet_class, uint8 index, bool dimensional_armory)
+{
 	const auto pet = GetArmorPet(pet_class);
 	auto &stored = m_pet_armor[pet_class][index];
 	if (action == "inspect") {
@@ -221,7 +313,7 @@ void Client::HandlePetArmor(const Seperator *sep)
 			NightcapPetArmor::Capacity(pet_class));
 		return;
 	}
-	if (equip ? (!pet || stored.instance || queue != 1 || !NightcapPetArmor::Allowed(cursor, index)) :
+	if (equip ? ((!pet && !dimensional_armory) || stored.instance || queue != 1 || !NightcapPetArmor::Allowed(cursor, index)) :
 		(!stored.instance || cursor || queue != 0)) {
 		Message(Chat::Red, equip ? "Place one compatible armor item on your cursor and select an empty slot on an active pet." :
 			"Empty your cursor before removing an equipped item.");
@@ -257,7 +349,13 @@ void Client::HandlePetArmor(const Seperator *sep)
 		SendItemPacket(EQ::invslot::slotCursor, moved.instance.get(), ItemPacketLimbo);
 	}
 	ApplyPetArmor();
-	SendPetArmor();
+	if (m_pet_armor_ui_enabled) { SendPetArmor(); }
+	if (dimensional_armory) {
+		const auto &item = equip ? stored.instance : moved.instance;
+		Message(Chat::Green, "%s %s your dimensional armory (%s).",
+			item->GetItem()->Name,
+			equip ? "entered" : "left", NightcapPetArmor::Names[index]);
+	}
 }
 
 void NPC::SetNightcapPetArmor(uint8 index, const std::shared_ptr<EQ::ItemInstance> &inst, bool reserve_hand)

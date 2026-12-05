@@ -38,12 +38,14 @@ FIXTURE = r'''
 #include "common/quick_buff.h"
 #include "common/imitate_death.h"
 #include "common/item_xp_aa.h"
+#include "common/aa_clock_projection.h"
 using uint8=uint8_t;using uint16=uint16_t;using uint32=uint32_t;using int64=int64_t;
 /* TIMER_DECLARATIONS */
 uint32 clock_now=100000;
 #define time(unused) clock_now
 #define safe_delete(p) delete p
 namespace EQ {namespace spells {enum class CastingSlot {AltAbility};}}
+namespace EQ {namespace versions {enum class ClientVersion {RoF2};}}
 namespace Chat {enum {Red,White,SpellFailure};}
 namespace Class {enum {Warrior=1,Cleric=2,Monk=7,Bard=8};}
 namespace SpellEffect {enum {HastenedAASkill=264};}
@@ -92,7 +94,11 @@ struct PTimerList {
  }
 };
 struct Client;
-namespace NightcapLoot {void AttuneItem(Client*);}
+namespace NightcapLoot {
+ enum class TransferResult { Declined, Delivered, Uncertain };
+ void AttuneItem(Client*);
+ TransferResult ConsumeTrainingCopy(Client*);
+}
 namespace AA {
 struct Ability {
  int id=0,charges=0,type=0,category=0,grant_only=0,reset_on_death=0;
@@ -140,6 +146,8 @@ struct Client {
  int primary=Class::Warrior,appearance=eaStanding,reduction=0,rejected=0,casting_spell_aa_id=0;
  uint32 tmHidden=0,m_nightcap_ui_generation=1;
  uint32 CharacterID() const {return 1;} int GetID() const {return 1;}
+ EQ::versions::ClientVersion ClientVersion() const {return EQ::versions::ClientVersion::RoF2;}
+ NightcapAAClock::Projection m_aa_clock_projection;
  uint32 GetClassMask() const {return held;}
  bool HasValidEarnedAAState() const {return valid;}
  bool CanUseAlternateAdvancementRank(AA::Rank* rank) const {
@@ -177,6 +185,7 @@ struct Client {
  void ActivateAlternateAdvancementAbility(int,int);
  void PressAA(int);
  void CastQuickBuff(int rank) {casts.push_back(rank);}
+ bool SummonDimensionalArmoryRing() {if (cast_ok) casts.push_back(16001); return cast_ok;}
  void SendAlternateAdvancementRank(int,int);
  void SendAlternateAdvancementTimer(int,int,int);
  void SendAlternateAdvancementTimers();
@@ -188,11 +197,17 @@ struct Client {
  void ResetAlternateAdvancementTimers();
  void ResetOnDeathAlternateAdvancement();
  int GetAlternateAdvancementTimerSlot(int);
+ void SendAlternateAdvancementClockRanks(int);
+ void RetryAlternateAdvancementClocks();
  Client* CastToClient() {return this;}
  void ExpendAlternateAdvancementCharge(int) {}
  void PublishAACompletion(int);
 };
 namespace NightcapLoot {void AttuneItem(Client* c) {c->casts.push_back(NightcapItemXPAA::RankID);}}
+namespace NightcapLoot {TransferResult ConsumeTrainingCopy(Client* c) {
+ if (!c->cast_ok) return TransferResult::Declined;
+ c->casts.push_back(17785); return TransferResult::Delivered;
+}}
 void check(bool ok,const std::string& why) {if(!ok)throw std::runtime_error(why);}
 std::vector<int> family_representatives;
 void add_rank(int aid,int rid,int ordinal,int spell,int group,int seconds,int expansion,uint32 raw_classes) {
@@ -245,7 +260,14 @@ void all_pairs(bool table) {
  for(int first:family_representatives)for(int second:family_representatives) {
   if(first==second)continue;Client c;own(c,first);own(c,second);++cases;
   bool passed=false;
-  if(table)passed=wire_group(c,first)!=wire_group(c,second);
+  if(table) {
+   const int left=wire_group(c,first),right=wire_group(c,second);
+   if(left==NightcapAAClock::Unassigned && right==NightcapAAClock::Unassigned){
+    c.ActivateAlternateAdvancementAbility(first,1);
+    passed=c.casts.size()==1 && wire_group(c,second)==NightcapAAClock::Unassigned &&
+     (wire_group(c,first)<NightcapAAClock::Capacity || !zone->GetAlternateAdvancementRank(first)->recast_time);
+   }else passed=left!=right;
+  }
   else {
    c.ActivateAlternateAdvancementAbility(first,1);check(c.casts.size()==1,"first pair ability not usable");
    c.ActivateAlternateAdvancementAbility(second,1);passed=c.casts.size()==2;
@@ -548,17 +570,66 @@ void imitate_death() {
 }
 void completion_pulses() {
  for(const auto& row:zone->aa_ranks_values) {
-  Client c;own(c,row.first);const int slot=wire_group(c,row.first);
+  Client c;own(c,row.first);
   c.ActivateAlternateAdvancementAbility(row.first,1);
+  const int slot=wire_group(c,row.first);
   check(c.actions.size()==1 && c.actions.back().ability==slot &&
    c.actions.back().begin==0 && c.actions.back().end==(row.second.base_ability->id==420?clock_now:0),
    "successful rank "+std::to_string(row.first)+" did not start its catalog slot");
   c.actions.clear();c.PublishAACompletion(0);
+  if(row.second.base_ability->id==16001 || row.second.base_ability->id==17785) {
+   check(c.actions.empty(),"inventory-only AA acquired a stale spell completion");
+   continue;
+  }
   check(c.actions.size()==1 && c.actions.back().ability==slot,
    "native completion fallback lost casting AA family");
  }
  Client c;own(c,258);c.PublishAACompletion(-1);
  check(c.actions.empty(),"invalid completion rank emitted unrelated cooldown pulse");
+}
+void overflow_clocks() {
+ // Put real, legal active rank identities in one synthetic mask. Exercise
+ // saturation regardless of which historical database the suite compares.
+ std::vector<int> ids;
+ for(const int rid:family_representatives){
+  auto* rank=zone->GetAlternateAdvancementRank(rid);
+  if(!rank->recast_time || rank->base_ability->id==16001 || rank->base_ability->id==17785)continue;
+  rank->base_ability->classes=1u<<Class::Warrior;rank->recast_time=300;
+  ids.push_back(rid);
+ }
+ check(ids.size()>102,"overflow fixture needs at least103 legal families");
+ auto* first=zone->GetAlternateAdvancementRank(ids[0]);first->recast_time=1;
+ Client c;for(const int rid:ids)own(c,rid);
+ c.PublishPurchase(zone->GetAlternateAdvancementRank(ids[0]));
+ check(c.actions.empty() && wire_group(c,ids[0])==NightcapAAClock::Unassigned,"idle purchase borrowed a physical clock");
+ std::set<int> used;
+ for(int i=0;i<100;++i){
+  c.ActivateAlternateAdvancementAbility(ids[i],1);
+  const int slot=wire_group(c,ids[i]);
+  check(slot>=0 && slot<100 && used.insert(slot).second,"clock missing or aliased at physical capacity");
+  check(c.actions.size()==static_cast<size_t>(i+1) && c.actions.back().ability==slot,"cast started the wrong physical clock");
+ }
+ check(wire_group(c,ids[100])==NightcapAAClock::Unassigned,"idle ability borrowed a running clock");
+ c.ActivateAlternateAdvancementAbility(ids[100],1);c.ActivateAlternateAdvancementAbility(ids[101],1);
+ check(c.casts.size()==102 && c.actions.size()==100,"display saturation blocked a valid action or overwrote a running clock");
+ c.ActivateAlternateAdvancementAbility(ids[100],1);
+ check(c.casts.size()==102 && c.m_aa_clock_projection.pending.size()==2,"saturation bypassed the independent authoritative deadline");
+ ++clock_now;c.actions.clear();c.RetryAlternateAdvancementClocks();
+ check(wire_group(c,ids[0])==NightcapAAClock::Unassigned && c.actions.size()==1 && c.actions.back().ability==0,
+  "expiry must detach the old catalog row before assigning its slot to a waiting family");
+ check(c.m_aa_clock_projection.pending.size()==1,"a running wait was dropped during promotion");
+ c.ResetAlternateAdvancementTimer(ids[1]);c.RetryAlternateAdvancementClocks();
+ check(c.m_aa_clock_projection.pending.empty() && wire_group(c,ids[1])==NightcapAAClock::Unassigned,
+  "manual reset did not immediately release capacity");
+ check(wire_group(c,ids[102])==NightcapAAClock::Unassigned,"unrelated idle rank acquired a running slot");
+ Client relog;for(const int rid:ids)own(relog,rid);relog.p_timers.Restore(c.p_timers);relog.SendAlternateAdvancementTimers();
+ std::set<int> restored;
+ for(int i=2;i<=101;++i)check(restored.insert(wire_group(relog,ids[i])).second && wire_group(relog,ids[i])<100,
+  "relogin lost an independent running clock");
+ check(relog.p_timers.GetRemainingTime(pTimerAAStart+zone->GetAlternateAdvancementRank(ids[101])->base_ability->id)==299,
+  "relogin changed the saved deadline");
+ c.held=1u<<Class::Monk;
+ check(c.GetAlternateAdvancementTimerSlot(first->base_ability->id)<0,"class removal kept an excluded hotkey usable");
 }
 int main(int argc,char** argv) {
  try {
@@ -582,6 +653,7 @@ int main(int argc,char** argv) {
   else if(s=="class-remap")class_remap();
   else if(s=="focused-resend")focused_resend();
   else if(s=="completion-pulses")completion_pulses();
+  else if(s=="overflow-clocks")overflow_clocks();
   else if(s=="quick-buff")quick_buff_activation();
   else if(s=="item-attunement")item_attunement_activation();
   else if(s=="imitate-death")imitate_death();
@@ -635,6 +707,8 @@ class AACooldownIdentityTests(unittest.TestCase):
         aa = (SOURCE / "zone/aa.cpp").read_text(encoding="utf-8")
         methods = "\n".join(function(aa, signature) for signature in (
             "int Client::GetAlternateAdvancementTimerSlot(",
+            "void Client::SendAlternateAdvancementClockRanks(",
+            "void Client::RetryAlternateAdvancementClocks(",
             "void Client::ActivateAlternateAdvancementAbility(",
             "void Client::SendAlternateAdvancementRank(",
             "void Client::SendAlternateAdvancementTimer(",
@@ -656,6 +730,8 @@ class AACooldownIdentityTests(unittest.TestCase):
         completion = function(completion, "if (slot == CastingSlot::AltAbility)")
         methods += "\nvoid Client::PublishAACompletion(int aa_id) {\n"
         methods += "using CastingSlot=EQ::spells::CastingSlot;auto slot=CastingSlot::AltAbility;\n"
+        methods += "auto* resolved=zone->GetAlternateAdvancementRank(aa_id ? aa_id : casting_spell_aa_id);\n"
+        methods += "const int spell_id=resolved ? resolved->spell : 0; const bool single_charge=resolved && resolved->base_ability->charges==1;\n"
         methods += completion + "\n}\n"
         packet = (SOURCE / "zone/client_packet.cpp").read_text(encoding="utf-8")
         activate = function(packet, "if (action->action == aaActionActivate)")
@@ -704,6 +780,7 @@ class AACooldownIdentityTests(unittest.TestCase):
     def test_class_slot_remap_preserves_family_deadlines(self): self.scenario("class-remap")
     def test_resend_focus_changes_preserve_stored_remaining_time(self): self.scenario("focused-resend")
     def test_native_successful_completion_pulses_target_catalog_slots(self): self.scenario("completion-pulses")
+    def test_overflow_keeps_active_clocks_and_unblocks_idle_buttons(self): self.scenario("overflow-clocks")
     def test_quick_buff_earned_activation_and_native_hotkey_catalog(self): self.scenario("quick-buff")
     def test_item_attunement_ownership_hotkey_and_repeat_use(self): self.scenario("item-attunement")
     def test_imitate_death_immediate_reuse_stale_waits_and_guards(self): self.scenario("imitate-death")

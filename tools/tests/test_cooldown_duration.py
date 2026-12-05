@@ -45,7 +45,7 @@ namespace EQ {namespace invaug {enum {SOCKET_BEGIN=0,SOCKET_END=5};}
  namespace spells {enum class CastingSlot {Gem0=0,MaxGems=12,Item=13,AltAbility=14,Discipline=15};}
 }
 namespace Class {enum {Monk=7,Bard=8};}
-namespace AA {struct Ability {int id=0;};struct Rank {Ability* base_ability=nullptr;uint32 spell_type=1;};}
+namespace AA {struct Ability {int id=0,charges=0;};struct Rank {Ability* base_ability=nullptr;uint32 spell_type=1;int spell=0;};}
 using EQ::spells::CastingSlot;
 namespace Chat {enum {Red,LightBlue,SpellFailure,White};}
 namespace fmt {template<class... T> std::string format(const char* message,T...) {return message;}}
@@ -694,7 +694,7 @@ class CooldownDurationTests(unittest.TestCase):
         methods += "\nvoid Client::PrepareSpellRecast(int spell_id) {\n" + prepare + "\n}\n"
         spell_finished = function(spells, "bool Mob::SpellFinished(")
         custom = function(spell_finished, "if(IsClient() && !isproc && !IsFromTriggeredSpell(slot, inventory_slot))")
-        methods += "\nvoid Client::FinishCustom(int spell_id,bool isproc,CastingSlot slot,uint32 inventory_slot,uint32 timer,uint32 timer_duration) {uint32 aa_id=0;\n" + custom + "\n}\n"
+        methods += "\nvoid Client::FinishCustom(int spell_id,bool isproc,CastingSlot slot,uint32 inventory_slot,uint32 timer,uint32 timer_duration) {uint32 aa_id=0;bool single_charge=false;\n" + custom + "\n}\n"
         complete = function(spells, "void Mob::CastedSpellFinished(")
         marker = "if (spells[spell_id].timer_id > 0 && slot < CastingSlot::MaxGems)"
         for name in ("FinishBard", "FinishOrdinary"):

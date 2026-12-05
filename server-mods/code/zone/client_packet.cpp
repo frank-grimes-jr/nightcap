@@ -8,6 +8,7 @@
 #include "common/item_upgrade_policy.h"
 #include "common/paladin_weapon_grip.h"
 #include "zone/advanced_loot_inventory.h"
+#include "common/aa_learning_items.h"
 /*	EQEMu: Everquest Server Emulator
 Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
 
@@ -4456,6 +4457,16 @@ void Client::Handle_OP_CastSpell(const EQApplicationPacket *app)
 			SendSpellBarEnable(castspell->spell_id);
 			return;
 		}
+		if ((grip_item && NightcapAALearning::Find(grip_item->GetID())) ||
+			(!grip_item && castspell->spell_id == NightcapAALearning::LearnAbilitySpell)) {
+			SendSpellBarEnable(castspell->spell_id);
+			return;
+		}
+		if (grip_item && grip_item->GetID() == NightcapPetArmor::DimensionalRingID) {
+			// RoF2 already opened the armory in ItemVerifyRequest.
+			SendSpellBarEnable(castspell->spell_id);
+			return;
+		}
 		if (grip_item && NightcapPaladinGrip::Supported(grip_item->GetID())) {
 			// RoF2 follows ItemVerifyReply with CastSpell. Conversion already ran
 			// in ItemVerifyRequest; never toggle twice or cast the click token/heal.
@@ -5062,7 +5073,8 @@ void Client::Handle_OP_ClientUpdate(const EQApplicationPacket *app) {
 		m_Proximity = glm::vec3(cx, cy, cz);
 	}
 
-	if (RuleB(Skills, TrackingAutoRefreshSkillUps) && IsTracking() && ((m_Position.x != cx) || (m_Position.y != cy))) {
+	if (RuleB(Skills, TrackingAutoRefreshSkillUps) && IsTracking() &&
+		(!m_awareness_tracked.id || NativeTrackingRange() > 0) && ((m_Position.x != cx) || (m_Position.y != cy))) {
 		if (zone->random.Real(0, 100) < 70)//should be good
 			CheckIncreaseSkill(EQ::skills::SkillTracking, nullptr, -20);
 	}
@@ -9505,6 +9517,11 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 		return;
 	}
 	if (TogglePaladinWeaponGrip(slot_id)) { return; }
+	if (TryLearnAAFromItem(static_cast<int16>(slot_id))) { return; }
+	if (training_item && training_item->GetID() == NightcapPetArmor::DimensionalRingID) {
+		OpenDimensionalArmory(static_cast<int16>(slot_id));
+		return;
+	}
 
 	const EQ::ItemInstance* inst = m_inv[slot_id];
 	if (!inst) {
@@ -15386,12 +15403,16 @@ void Client::Handle_OP_Track(const EQApplicationPacket *app)
 		return;
 	}
 
-	if (GetSkill(EQ::skills::SkillTracking) == 0)
-		SetSkill(EQ::skills::SkillTracking, 1);
-	else
-		CheckIncreaseSkill(EQ::skills::SkillTracking, nullptr, 15);
+	if (GetClassTrackingDistanceMultiplier(GetClass()) > 0) {
+		if (GetSkill(EQ::skills::SkillTracking) == 0)
+			SetSkill(EQ::skills::SkillTracking, 1);
+		else
+			CheckIncreaseSkill(EQ::skills::SkillTracking, nullptr, 15);
+	}
 
-	if (!entity_list.MakeTrackPacket(this))
+	const bool sent = GetAAByAAID(NightcapAwareness::Family) ?
+		SendAwarenessTrackingList() : entity_list.MakeTrackPacket(this);
+	if (!sent)
 		LogError("Unable to generate OP_Track packet requested by client");
 
 	return;
@@ -15410,6 +15431,22 @@ void Client::Handle_OP_TrackTarget(const EQApplicationPacket *app)
 
 	auto *t = (TrackTarget_Struct*) app->pBuffer;
 
+	if (t->EntityID > UINT16_MAX) {
+		return;
+	}
+	if (t->EntityID && GetAAByAAID(NightcapAwareness::Family)) {
+		auto* target = entity_list.GetMob(t->EntityID);
+		const bool in_native_range = WithinNativeTrack(target, NativeTrackingRange());
+		if (!in_native_range && !CanSenseNPC(target, AwarenessRange())) {
+			SetTrackingID(0);
+			return;
+		}
+		SetTrackingID(t->EntityID);
+		if (!in_native_range) {
+			m_awareness_tracked = {target->GetID(), target->GetNPCTypeID(), target->GetSpawnTimeStamp()};
+		}
+		return;
+	}
 	SetTrackingID(t->EntityID);
 }
 

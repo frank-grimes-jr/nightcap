@@ -11,6 +11,9 @@ namespace NightcapLoot {
 enum class ClaimStatus { Available, Claimed, Unavailable };
 enum class Destination { Inventory, Cursor, InventoryOrCursor };
 std::string NewDropID();
+// Called inside the AA ownership transaction. The inventory preimage must match
+// even for reusable books, which stay in the character's inventory.
+bool StudyLearningItem(Client *client, int16_t slot);
 bool ValidDropID(const std::string &id);
 ClaimStatus ReadClaim(const std::string &id);
 
@@ -32,6 +35,7 @@ TransferResult ConvertOrnament(Client *client);
 bool CanTrainItem(Client *client, const EQ::ItemInstance *item);
 TransferResult AwardItemExperience(Client *client, uint64_t full_combat_experience);
 void AttuneItem(Client *client);
+TransferResult ConsumeTrainingCopy(Client *client);
 // After a completed swap, resend items whose client copy no longer matches its slot:
 // stats stripped inside the Power Source slot, full stats everywhere else.
 void RefreshTrainingDisplay(Client *client, int16_t from_slot, int16_t to_slot);

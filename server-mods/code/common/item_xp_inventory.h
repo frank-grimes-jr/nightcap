@@ -6,7 +6,7 @@ namespace NightcapItemXP {
 // regenerated at login, so compare every persisted instance field except GUID;
 // leave the saved GUID and other instance fields untouched. The caller may
 // change default color with the tier while retaining explicit player dye.
-inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row after)
+inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row after, bool inherit_binding = false)
 {
 	using namespace NightcapBazaar;
 	if (before.size() != Columns().size() || after.size() != before.size()) { return {}; }
@@ -20,10 +20,13 @@ inline std::string UpdateSQL(NightcapBazaar::Row before, NightcapBazaar::Row aft
 		if (!character || character > UINT32_MAX || !ValidItem(before, static_cast<uint32_t>(character)) ||
 			!ValidItem(after, static_cast<uint32_t>(character))) { return {}; }
 		for (size_t i = 0; i < before.size(); ++i) {
+			if (i == 11 && inherit_binding && before[i] == "0" && after[i] == "1") { continue; }
 			if (i != 2 && i != 4 && i != 12 && before[i] != after[i]) { return {}; }
 		}
 		if (before[2] == after[2] && before[12] == after[12]) { return {}; }
-		std::string sql = "UPDATE inventory SET item_id=" + after[2] + ",color=" + after[4] + ",custom_data=X'" + after[12] + "' WHERE ";
+		std::string sql = "UPDATE inventory SET item_id=" + after[2] + ",color=" + after[4] + ",custom_data=X'" + after[12] + "'";
+		if (before[11] != after[11]) { sql += ",instnodrop=1"; }
+		sql += " WHERE ";
 		for (size_t i = 0; i < before.size() - 1; ++i) {
 			if (i) { sql += " AND "; }
 			sql += i == 12 ? "BINARY COALESCE(custom_data,'')=X'" + before[i] + "'"

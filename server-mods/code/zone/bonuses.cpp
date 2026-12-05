@@ -18,6 +18,7 @@
 */
 
 #include "common/classes.h"
+#include "common/aa_availability.h"
 #include "common/data_verification.h"
 #include "common/item_instance.h"
 #include "common/nightcap_melee.h"
@@ -655,7 +656,11 @@ void Mob::CalcAABonuses(StatBonuses *newbon)
 {
 	memset(newbon, 0, sizeof(StatBonuses)); // start fresh
 
+	const int combat_fury = IsClient() ? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetClassMask(), aa_ranks) : 0;
 	for (const auto &aa : aa_ranks) {
+		if (combat_fury && NightcapAAAvailability::IsCombatFury(aa.first) && aa.first != combat_fury) {
+			continue;
+		}
 		auto ability_rank = zone->GetAlternateAdvancementAbilityAndRank(aa.first, aa.second.first);
 		auto ability = ability_rank.first;
 		auto rank = ability_rank.second;

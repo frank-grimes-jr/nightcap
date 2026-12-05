@@ -1,5 +1,6 @@
 #include "common/visible_ornaments.h"
 #include "zone/advanced_loot_inventory.h"
+#include "common/aa_learning_items.h"
 #include "zone/client.h"
 #include "zone/command.h"
 #include "zone/zonedb.h"
@@ -13,6 +14,7 @@
 #include "common/item_xp_metadata.h"
 #include "common/item_xp_inventory.h"
 #include "common/item_xp_aa.h"
+#include "common/consume_item.h"
 #include "common/paladin_weapon_grip.h"
 #include "common/last_lantern_inventory.h"
 #include <algorithm>
@@ -204,6 +206,27 @@ bool ValidDropID(const std::string &id)
 }
 
 std::string NewDropID() { return Strings::ToLower(EQ::Util::UUID::Generate().ToString()); }
+
+bool StudyLearningItem(Client *client, int16_t slot)
+{
+	const auto *item = client->GetInv().GetItem(slot);
+	const auto *tome = item ? NightcapAALearning::Find(item->GetID()) : nullptr;
+	if (!tome || !client->GetInv().SupportsClickCasting(slot)) { return false; }
+	const auto where = fmt::format("character_id={} AND slot_id={}", client->CharacterID(), slot);
+	auto locked = database.QueryDatabase(fmt::format("SELECT {} FROM inventory WHERE {} FOR UPDATE",
+		InventoryRepository::ColumnsRaw(), where), false);
+	if (!locked.Success() || locked.RowCount() != 1 ||
+		!SameItem(ReadRow(*locked.begin()), FromItem(client->CharacterID(), slot, *item))) {
+		return false;
+	}
+	if (!tome->Expendable()) { return true; }
+	const auto count = item->GetCharges();
+	if (count < 1 || (count > 1 && !item->IsStackable())) { return false; }
+	const auto sql = count == 1 ? fmt::format("DELETE FROM inventory WHERE {}", where)
+		: fmt::format("UPDATE inventory SET charges={} WHERE {}", count - 1, where);
+	auto consumed = database.QueryDatabase(sql, false);
+	return consumed.Success() && consumed.RowsAffected() == 1;
+}
 
 ClaimStatus ReadClaim(const std::string &id)
 {
@@ -508,9 +531,31 @@ static bool TrainingLoreConflict(Client *c, const EQ::ItemInstance *source, cons
 	return false;
 }
 
-static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32_t aa_points)
+static std::string TrainingFeedSQL(Client *c, const NightcapBazaar::Row &before, const NightcapBazaar::Row &after)
 {
-	if (!c || !c->Connected() || !c->ClientDataLoaded() || c->IsDead() || !experience) { return TransferResult::Declined; }
+	auto &inventory = c->GetInv();
+	NightcapBazaar::Rows queue;
+	for (auto it = inventory.cursor_cbegin(); it != inventory.cursor_cend(); ++it) {
+		if (!*it || queue.size() >= EQ::invbag::CURSOR_BAG_COUNT) { return {}; }
+		const auto slot = queue.empty() ? EQ::invslot::slotCursor :
+			static_cast<int16>(EQ::invbag::CURSOR_BAG_BEGIN + queue.size());
+		if ((*it)->IsClassBag()) {
+			// Cursor child rows overlap the limbo range. Emptying an ambiguous
+			// loaded bag onto the cursor would need a separate custody transfer.
+			for (uint8 i = 0; i < EQ::invbag::SLOT_COUNT; ++i) { if ((*it)->GetItem(i)) { return {}; } }
+		}
+		auto row = Values(FromItem(c->CharacterID(), slot, **it));
+		row[12] = Hex((*it)->GetCustomDataString());
+		queue.push_back(std::move(row));
+	}
+	return NightcapItemXP::FeedSQL(before, after, std::move(queue),
+		{EQ::invslot::slotCursor, EQ::invbag::CURSOR_BAG_BEGIN, EQ::invbag::CURSOR_BAG_END});
+}
+
+static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32_t aa_points,
+	const EQ::ItemInstance *donor = nullptr)
+{
+	if (!c || !c->Connected() || !c->ClientDataLoaded() || c->IsDead() || (!experience && !donor)) { return TransferResult::Declined; }
 	const bool spend_aa = aa_points != 0;
 	if (spend_aa && (!c->HasValidEarnedAAState() || c->GetPP().aapoints != aa_points ||
 		aa_points > UINT32_MAX - c->GetPP().aapoints_spent ||
@@ -521,7 +566,8 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32
 	using namespace NightcapItemXP;
 	const auto tier = static_cast<uint8_t>(Tier(item->GetID()));
 	const auto metadata = ReadMetadata(item->GetCustomDataString(), item->GetID(), tier);
-	const auto progress = Advance(tier, metadata.progress, Award(experience, c->GetLevel()));
+	const auto progress = donor ? FeedProgress(tier, metadata.progress, static_cast<uint8_t>(Tier(donor->GetID())))
+		: Advance(tier, metadata.progress, Award(experience, c->GetLevel()));
 	if (!progress.valid || (progress.tier == tier && progress.progress == metadata.progress)) { return TransferResult::Declined; }
 	auto uncertain = [&]() {
 		c->QuarantineItemTransfer("Your item's training progress could not be confirmed. Reconnect to reload your inventory.");
@@ -534,6 +580,7 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32
 		if (target->ID != item->GetID() && TrainingLoreConflict(c, item, target)) { return TransferResult::Declined; }
 		EQ::ItemInstance replacement(*item);
 		*const_cast<EQ::ItemData *>(replacement.GetItem()) = *target;
+		if (donor && donor->IsAttuned()) { replacement.SetAttuned(true); }
 		if (!item->GetColor() || item->GetColor() == item->GetItem()->Color) { replacement.SetColor(target->Color); }
 		replacement.DeleteCustomData(Key);
 		const auto after_data = WriteMetadata(metadata, target->ID, progress.progress);
@@ -555,12 +602,13 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32
 		const auto wallet = aa_points;
 		const auto spent = spend_aa ? c->GetPP().aapoints_spent : 0;
 		const auto expended = spend_aa ? c->GetEPP().expended_aa : 0;
-		const auto sql = spend_aa ? NightcapItemXP::PaidUpdateSQL(before, after, wallet, spent, expended,
+		const auto sql = donor ? TrainingFeedSQL(c, before, after)
+			: spend_aa ? NightcapItemXP::PaidUpdateSQL(before, after, wallet, spent, expended,
 			c->GetPP().expAA, c->GetPP().exp)
 			: NightcapItemXP::UpdateSQL(before, after);
 		if (sql.empty()) { return TransferResult::Declined; }
-		// A single InnoDB statement commits progress and identity together. No
-		// retries, delete/summon window, independent side table or stale GUID key.
+		// The feed's compound statement commits the cursor and target in one
+		// transaction. Combat and AA training still use a single UPDATE.
 		const std::string tables = spend_aa ? "IN ('inventory','character_data')" : "='inventory'";
 		auto engine = database.QueryDatabase("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME " + tables + " AND ENGINE='InnoDB'", false);
 		auto triggers = database.QueryDatabase("SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND EVENT_OBJECT_TABLE " + tables, false);
@@ -570,13 +618,21 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32
 			!transaction.Success() || transaction.RowCount() != 1 || !transaction.begin()[0] || !transaction.begin()[1] ||
 			atoi(transaction.begin()[0]) != 0 || atoi(transaction.begin()[1]) != 1) { return TransferResult::Declined; }
 		const auto updated = database.QueryDatabase(sql, false);
-		if (!updated.Success() || updated.RowsAffected() != (spend_aa ? 2 : 1)) { return uncertain(); }
+		if (!updated.Success() || (!donor && updated.RowsAffected() != (spend_aa ? 2 : 1))) { return uncertain(); }
 		if (spend_aa) {
 			c->GetPP().aapoints = 0;
 			c->GetPP().aapoints_spent = spent + wallet;
 			c->GetEPP().expended_aa = expended + wallet;
 		}
 		const auto old_id = item->GetID();
+		if (donor) {
+			c->DeleteItemInInventory(EQ::invslot::slotCursor, 0, true, false);
+			if (c->ClientVersion() >= EQ::versions::ClientVersion::RoF) {
+				if (const auto next = c->GetInv().GetItem(EQ::invslot::slotCursor)) {
+					c->SendItemPacket(EQ::invslot::slotCursor, next, ItemPacketLimbo);
+				}
+			}
+		}
 		if (c->GetInv().PutItem(slot, replacement) != slot) { return uncertain(); }
 		if (old_id != target->ID) {
 			c->SendItemPacket(slot, c->GetInv().GetItem(slot), ItemPacketTrade);
@@ -695,6 +751,30 @@ static bool PlainUpgradeItem(const EQ::ItemInstance *item)
 	for (uint8 i = 0; i < EQ::invaug::SOCKET_COUNT; ++i) { if (item->GetAugmentItemID(i)) { return false; } }
 	for (uint8 i = 0; i < EQ::invbag::SLOT_COUNT; ++i) { if (item->GetItem(i)) { return false; } }
 	return true;
+}
+
+TransferResult ConsumeTrainingCopy(Client *c)
+{
+	if (!c || !c->Connected() || !c->ClientDataLoaded()) { return TransferResult::Declined; }
+	if (c->IsDead() || c->IsUnconscious() || c->IsCasting() || c->IsZoning() || c->IsAIControlled() ||
+		(c->trade && c->trade->With()) || c->GetTradeskillObject() || c->IsLooting() || c->GetMerchantSessionEntityID() ||
+		!c->HasValidEarnedAAState()) {
+		c->Message(Chat::Red, "You cannot consume an item right now.");
+		return TransferResult::Declined;
+	}
+	const auto donor = c->GetInv().GetItem(EQ::invslot::slotCursor);
+	const auto target = c->GetInv().GetItem(EQ::invslot::slotPowerSource);
+	using namespace NightcapItemXP;
+	if (!CanTrainItem(c, target) || Tier(target->GetID()) == 3 || !CanTrainItem(c, donor) || !PlainUpgradeItem(donor) ||
+		FeedFamily(donor->GetID(), static_cast<uint8_t>(Tier(donor->GetID()))) !=
+		FeedFamily(target->GetID(), static_cast<uint8_t>(Tier(target->GetID())))) {
+		c->Message(Chat::Red, "Hold an unmodified copy of your Power Source training item on your cursor. Any quality of the same item works.");
+		return TransferResult::Declined;
+	}
+	const auto result = ApplyItemExperience(c, 0, 0, donor);
+	if (result == TransferResult::Delivered) { c->Message(Chat::Green, "Your Power Source item absorbed the copy."); }
+	if (result == TransferResult::Declined) { c->Message(Chat::Red, "Your Power Source item could not absorb that copy."); }
+	return result;
 }
 
 static TransferResult ForgeItemsImpl(Client *c, const std::vector<ForgeInput> &inputs, const std::string &request_id, int16 container_slot)
