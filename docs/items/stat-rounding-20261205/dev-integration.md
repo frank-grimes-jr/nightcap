@@ -124,3 +124,11 @@ current runtime evidence as separate scopes.
 Dev checks:18 v7 bindings,20 finalizer (one public native-archive fixture skipped
 because integration worktrees do not contain retained artifacts),3 retry-proof
 and7 retry checks. No pinned hash was relaxed or recomputed for line endings.
+
+
+Concurrent dev4a7855d0/test167a33e2 Twin Grip and weapon-specific Backstab source
+was merged without conflicts before push. Its source, AA policy, guide text and
+separate QA remain intact. The rounding native proofs do not certify this new
+combined dev tree or imply that Twin Grip is installed on production. Follow
+`docs/combat/berserker-twin-grip/README.md` for its separate in-game QA; keep the
+rounding comparison's AA allocation and weapon behavior fixed.
