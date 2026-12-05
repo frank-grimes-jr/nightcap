@@ -23,6 +23,7 @@ import lantern_contract
 import item_stat_rounding
 import package as base
 import world_start
+import public_float
 
 
 class ContractTests(unittest.TestCase):
@@ -319,11 +320,48 @@ class WorldStartTests(unittest.TestCase):
                 with self.assertRaises(AssertionError):rt.verify_market(['original'],self.container)
 
 
+class PublicFloatTests(unittest.TestCase):
+    def metadata(self,rows=None,nullable='NO',prefix=None):
+        def query(sql):
+            if 'information_schema.COLUMNS' in sql:
+                return '\n'.join(json.dumps(row) for row in [('id','int',nullable),('value','float','YES')])
+            if 'information_schema.STATISTICS' in sql:return json.dumps(['id','id',prefix])
+            return '\n'.join(json.dumps(row) for row in (rows if rows is not None else [['31','0.10000000149011612']]))
+        return query
+
+    def test_identifier_and_unsafe_unique_keys_rejected(self):
+        with self.assertRaises(AssertionError):public_float.quoted('items;DELETE')
+        for query in (self.metadata(nullable='YES'),self.metadata(prefix=2)):
+            with self.assertRaises(AssertionError):public_float.schema(query,'items')
+        self.assertEqual(public_float.schema(self.metadata(),'items')['keys'],['id'])
+
+    def test_schema_only_overlap_never_captured(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp)/'capture'
+            with self.assertRaises(AssertionError):public_float.capture(self.metadata(),('inventory',),('inventory',),target)
+            self.assertFalse(target.exists())
+
+    def test_duplicate_keys_and_malformed_numeric_values_rejected(self):
+        meta=public_float.schema(self.metadata(),'items')
+        for rows in ([['31','1'],['31','2']],[['31','1;DROP TABLE items']],[['not-hex','1']]):
+            with self.subTest(rows=rows),self.assertRaises(AssertionError):public_float.values(self.metadata(rows),meta)
+        self.assertEqual(public_float.values(self.metadata([['31',None]]),meta),[['31',None]])
+
+    def test_source_drift_aborts_before_clone_writes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory=Path(temp)/'capture'
+            manifest=public_float.capture(self.metadata(),('items',),(),directory)
+            called=[]
+            with self.assertRaisesRegex(AssertionError,'source drift'):
+                public_float.restore_verified(self.metadata([['31','0.2']]),lambda sql:called.append(sql),manifest,directory)
+            self.assertEqual(called,[])
+
+
 class FixtureTests(unittest.TestCase):
     def test_expanded_fixture_has_schema_only_ownership_tables(self):
         with tempfile.TemporaryDirectory() as temp:
             stage=Path(temp)/'stage';files=base.payloads();files['data_runtime.py']=files['runtime.py']
-            for name in ('paired_runtime.py','lantern_contract.py','world_start.py'):files[name]=(HERE/name).read_bytes()
+            for name in ('paired_runtime.py','lantern_contract.py','world_start.py','public_float.py'):files[name]=(HERE/name).read_bytes()
             base.write_files(stage,files)
             code="""import sys,subprocess
 sys.dont_write_bytecode=True;sys.path.insert(0,sys.argv[1])

@@ -6,7 +6,7 @@ sys.path.insert(0,str(HERE/'ops'));import paired_package
 from rounded_item_migration import generate
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('environment',choices=('local','production'));p.add_argument('--source',required=True);p.add_argument('--attempt',choices=('v2','v3'),default='v2');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('environment',choices=('local','production'));p.add_argument('--source',required=True);p.add_argument('--attempt',choices=('v2','v3','v4'),default='v2');a=p.parse_args()
  art=ROOT/'artifacts/stat-rounding-20261205';env=a.environment
  version={'local':'v3','production':'v2'}[env]
  capture=art/(env+'-baseline-'+version+'.json');preimages=art/(env+'-preimages-'+version+'.json.gz')
@@ -14,9 +14,9 @@ def main():
  for name in ('tools/item_stat_rounding.py','tools/rounded_item_migration.py','tools/item_stat_contracts.py','server-mods/code/common/dungeon_contract.h','server-mods/code/common/last_lantern_catalog.h','docs/dungeons/runtime-contract.json'):
   committed=subprocess.check_output(['git','show',a.source+':'+name],cwd=ROOT).decode().replace('\r\n','\n')
   assert committed==(ROOT/name).read_text(encoding='utf8'),name
- for name in ('paired_package.py','paired_runtime.py','paired_release.py','contract_pair.py','lantern_contract.py','world_start.py'):
+ for name in ('paired_package.py','paired_runtime.py','paired_release.py','contract_pair.py','lantern_contract.py','world_start.py','public_float.py'):
   rel='docs/items/stat-rounding-20261205/ops/'+name
-  assert subprocess.check_output(['git','show',a.source+':'+rel],cwd=ROOT).decode().replace('\r\n','\n')==(ROOT/rel).read_text(),rel
+  assert subprocess.check_output(['git','show',a.source+':'+rel],cwd=ROOT).decode().replace('\r\n','\n')==(ROOT/rel).read_text(encoding='utf8'),rel
  sql={}
  for reverse,action in ((False,'forward'),(True,'rollback')):
   path=art/('paired-'+env+'-'+action+'.sql.gz');raw=gzip.compress(generate(data,reverse).encode(),mtime=0)
