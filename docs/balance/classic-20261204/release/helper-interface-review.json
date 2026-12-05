@@ -1,0 +1,26 @@
+{
+  "digest": {
+    "signature": "(table, where='1=1', database='peq')",
+    "source": "def digest(table,where='1=1',database='peq'):\n    columns=[l.split('\\t')[0] for l in sql('SHOW COLUMNS FROM `'+table+'`;',database).splitlines()]\n    assert columns and all(re.fullmatch('[A-Za-z0-9_]+',c) for c in columns)\n    rows=sorted(sql('SELECT SHA2(JSON_ARRAY('+','.join('`'+c+'`' for c in columns)+'),256) FROM `'+table+'` WHERE '+where+';',database).splitlines())\n    return {'rows':len(rows),'sha256':hashlib.sha256('\\n'.join(rows).encode()).hexdigest()}\n"
+  },
+  "running": {
+    "signature": "(image, binaries, expected_restarts=0)",
+    "source": "def running(image,binaries,expected_restarts=0):\n    i=state('game');assert i['Image']==image and i['RestartCount']==expected_restarts and i['State']['Running'] and not i['State'].get('OOMKilled') and i['State']['Health']['Status']=='healthy'\n    code=\"from pathlib import Path;import hashlib,json;r=[]\\nfor p in Path('/proc').iterdir():\\n if p.name.isdigit():\\n  try:\\n   e=p/'exe';n=e.resolve().name\\n   if n in {'world','zone','ucs','loginserver'}:r.append([n,hashlib.sha256(e.read_bytes()).hexdigest()])\\n  except (FileNotFoundError,PermissionError):pass\\nprint(json.dumps(r))\"\n    rows=json.loads(out('docker','exec',i['Id'],'python3','-c',code))\n    assert sum(n=='zone' for n,h in rows)==12\n    assert all(sum(n==k for n,h in rows)==1 for k in ('world','ucs','loginserver'))\n    assert all(binaries[n]==h for n,h in rows)\n    logs=out('docker','compose','logs','--no-color','--since',i['State']['StartedAt'],'game')\n    patterns={'native':r'Segmentation fault|core dumped|a native process exited','quest':r\"Can't locate object method|Undefined subroutine|Perl runtime error\",'database':r'Unknown column|SQL syntax'}\n    errors={n:len(re.findall(p,logs,re.I)) for n,p in patterns.items()};assert not any(errors.values()),errors\n    return {'image_id':image,'started_at':i['State']['StartedAt'],'restart_count':i['RestartCount'],'processes':rows,'errors':errors}\n"
+  },
+  "runtime": {
+    "signature": "()",
+    "source": "def runtime():\n    base=ROOT/'data/server'\n    return {p.relative_to(base).as_posix():sha(p) for d in ('quests','plugins','lua_modules') for p in (base/d).rglob('*') if p.is_file() and p.suffix in ('.pl','.lua','.json')}\n"
+  },
+  "sql": {
+    "signature": "(statement, db='peq')",
+    "source": "def sql(statement, db='peq'):\n    return a.sql(statement, db)\n"
+  },
+  "saved": {
+    "signature": "()",
+    "source": "def saved():return {k:v for k,v in base.saved_state().items() if k not in NEW_TABLES}\n"
+  },
+  "boot_state": {
+    "signature": "(before)",
+    "source": "def boot_state(before):\n    # Model the exact retained world TTL deletion. Reject other cleanup candidates\n    # and near-boundary timestamps rather than broadly ignoring cache/instance drift.\n    assert sql(\"SELECT rule_value FROM rule_values WHERE ruleset_id=1 AND rule_name='Zone:StateSaveClearDays';\").strip()=='7'\n    invalid=sql(\"SELECT zone_id,instance_id FROM zone_state_spawns GROUP BY zone_id,instance_id HAVING COUNT(*)=SUM(CASE WHEN hp=0 AND mana=0 AND endurance=0 AND (loot_data IS NULL OR loot_data='') AND (entity_variables IS NULL OR entity_variables='') AND (buffs IS NULL OR buffs='') THEN 1 ELSE 0 END);\")\n    assert not invalid.strip(),'Invalid saved-state groups require explicit audit before boot'\n    cutoff=int(sql('SELECT UNIX_TIMESTAMP(NOW() - INTERVAL 7 DAY);'))\n    assert sql(f'SELECT COUNT(*) FROM zone_state_spawns WHERE UNIX_TIMESTAMP(created_at) BETWEEN {cutoff} AND {cutoff+600};').strip()=='0'\n    where=f'WHERE UNIX_TIMESTAMP(created_at)<{cutoff}'\n    assert sql('SELECT COUNT(*) FROM zone_state_spawns '+where+' AND is_corpse<>0;').strip()=='0','Expired corpse cache requires explicit audit'\n    expired=zone_rows(where)\n    retained=zone_rows(f'WHERE UNIX_TIMESTAMP(created_at)>={cutoff} OR created_at IS NULL')\n    assert row_fingerprint(sorted(expired+retained))==before['zone_state_spawns']\n    expected={**before,'zone_state_spawns':row_fingerprint(retained)}\n    save('native-expiry.json',{'cutoff_epoch':cutoff,'expired_noncorpse_rows':len(expired),\n         'expired_hashes':expired,'native_rule_days':7,'boundary_window_seconds':600})\n    save('expected-boot-state.json',expected)\n    return expected\n"
+  }
+}

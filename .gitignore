@@ -1,3 +1,4 @@
+artifacts/character-stats/
 /artifacts/item-attunement-20261203/
 CLAUDE.local.md
 
@@ -23,6 +24,8 @@ deploy/production/native-bin/
 # Python test/generator bytecode
 __pycache__/
 /artifacts/augment-audit/
+/artifacts/augment-audit-release/
+/docs/releases/augment-audit-20261106/*-private.json
 /docs/audits/augments-20261106/production.json
 /artifacts/tmp/
 /artifacts/icon-sheets.png
@@ -41,6 +44,46 @@ artifacts/aggro-zone-cleanup/
 /artifacts/paladin-grip-release-20261028/
 /work/keyless-wiki/
 /.local/cast-bar/
+artifacts/augment-display-env/
+artifacts/augment-item-window/
+artifacts/character-stats-font/
+artifacts/character-stats-shield-block/
+
+# Last Lantern local signed/runtime artifacts (keys remain outside this checkout)
+/artifacts/last-lantern-20261107/
+/eq-launcher/cmd/last-lantern-sign/
+
+# Captured public combat snapshot is reproducible; commit its fingerprint only.
+docs/adventure-journal/release-20261107/balance/public-content.json.gz
+docs/adventure-journal/release-20261107/balance/*-result.json
+docs/adventure-journal/release-20261107/balance/*-catalog.log
+docs/adventure-journal/release-20261107/balance/*-summary.json
+docs/adventure-journal/release-20261107/balance/*.log
+eq-launcher/cmd/last-lantern-verify/
+# Private production probes, captures, error diagnostics and upload payloads.
+/artifacts/augment-icons-20261112/
+
+# Quick Buff private build/signing/runtime artifacts
+/artifacts/quick-buff-20261112/
+/eq-launcher/cmd/quick-buff-sign/
+/eq-launcher/cmd/quick-buff-verify/
+
+# Private Imitate Death build, staging and publication payloads.
+/artifacts/imitate-death-20261112/
+
+# Private DoT build, staging, diagnostics and authenticated wiki source.
+/artifacts/dot-no-initial-damage-20261112/
+/artifacts/titles-wiki-20261112/
+
+# Generated Inventory combat-stat release artifacts.
+/artifacts/heroic-stats/
+/artifacts/titles-live-20261114/
+# Local native analysis dependencies, client/wiki builds and skill validation copies.
+/artifacts/item-name-colors/
+/docs/releases/item-name-colors-20261121/skill-update/
+/eq-launcher/cmd/item-colors-sign/
+/eq-launcher/cmd/item-colors-verify/
+
 /artifacts/item-attunement-visible-20261204/
 
 /artifacts/item-attunement-all-20261204/

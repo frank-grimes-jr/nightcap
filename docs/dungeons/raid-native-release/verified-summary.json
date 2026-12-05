@@ -1,0 +1,16 @@
+{
+  "source": "ad375c13e8a060253d2ea3661c07a5f3c076f59d",
+  "verified_utc": "2026-12-03T02:12:04.986194+00:00",
+  "workers": 12,
+  "gateway_open": true,
+  "health": "healthy",
+  "restarts": 0,
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "zone_sha256": "656b744914f1c19837476667685de3678d0952e98ee16ba131a744039c1f8189",
+  "matching_worker_hashes": 12,
+  "original_receipt_sha256": "908065d90c657e71cb607e55c8e609e1316070f8508a32cc702c403b7d7d3d16"
+}

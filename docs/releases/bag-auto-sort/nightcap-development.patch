@@ -1,0 +1,83 @@
+--- a/references/sources.json
++++ b/references/sources.json
+@@ -364,7 +364,7 @@
+       {
+         "root": "C:/nightcap-development-mmo/zone-studies/lantern-scarp/build",
+         "path": "unity/Assets/Editor/ScarpStudy.cs",
+-        "role": "Build Lantern’s scene, calibrate collision, audit routes and package both zones",
++        "role": "Build Lanternâ€™s scene, calibrate collision, audit routes and package both zones",
+         "revision": "Lantern Scarp linked Windows study 2026-11-26, planning ca231540",
+         "sha256": "d140b6d48fae48e86e035b395108e7dd97b910b390dd47b04bdcd71cedf8a8ae"
+       },
+@@ -23748,6 +23748,50 @@
+         "revision": "Local trailers and owner-directed Lantern music revision 2026-11-27",
+         "sha256": "360fb4094b7e2c924081aca2bf2f1932725f6cbd9133a3cf9fa5683864b96b54"
+       }
++    ],
++    "bag-sorting": [
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "server-mods/code/zone/bag_sort.h",
++        "role": "Category and capacity planner",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "da9004a0ab003baac793ed6befe181304747ce0ed2bd346b371388d36205bce3"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "server-mods/code/zone/bag_sort_storage.h",
++        "role": "Inventory SQL generation",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "ea186080057851293f854ac90ee47b571f7340afb8e8fe8b1c0dfb7cb9d565b3"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "server-mods/code/zone/gm_commands/sort_bags.cpp",
++        "role": "Player command and transactional moves",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "b06841c21cc64387de08ba17c4f3bacbdd72788c56e92be5027478142d7b59ce"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "tools/tests/bag_sort_fixture.cpp",
++        "role": "Planner verification",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "ab9575289389bca492536a31a8f32aa70cb76f75631e5b0068982b53a4ce57aa"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "tools/tests/test_bag_sort_storage.py",
++        "role": "MariaDB regression test",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "29789ccd2a356a5d8ebf8bc005a5f2e4def1f9c5c519b46d08b15578523276fd"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/bag-auto-sort",
++        "path": "docs/releases/bag-auto-sort/README.md",
++        "role": "Status and player QA",
++        "revision": "15c9fabb7c00d0bdc6d77284246459ab9c1edbfc",
++        "sha256": "90dedae163ff2a2e919241077f748b3edce2c60faf3d6ddee13875895b5e850b"
++      }
+     ]
+   }
+ }
+--- a/references/items.md
++++ b/references/items.md
+@@ -1,4 +1,8 @@
+ # Items, loot, forging and economy
++
++## Bag sorting candidate for player QA
++
++`#sortbags` groups contents of ordinary carried bags by category and name, subject to bag size. Query topic `bag-sorting` for reviewed implementation and regression fixtures. Slot-only InnoDB updates commit before publishing inventory changes. The zone binary must be rebuilt. Automated planner and MariaDB checks passed November 29, 2026. Server deployment and player acceptance are pending. See `docs/releases/bag-auto-sort/README.md`.
+ 
+ ## Classic equipment paths Â· November21 deployed
+ 
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -21,6 +21,7 @@
+ | AA availability, prerequisites and unchanged rank policy | [Multiclass and progression](references/multiclass.md) / `aa-availability` |
+ | Quick Buff AA hotkey | [Multiclass and progression](references/multiclass.md) / `quick-buff` |
+ | Tradeskills, loot tiers, augments, upgrades, trade/LORE, sell-all | [Items and economy](references/items.md) / `items` |
++| Carried bag sorting and item-move persistence | [Items and economy](references/items.md) / `bag-sorting` |
+ | Visible equipment ornaments, artisan conversion and world drops | [Items and economy](references/items.md) / `visible-ornaments` |
+ | Classic stock focus coverage and healing/mana category validation | [Items and economy](references/items.md) / `classic-focus` |
+ | Broad Classic stock focus/defensive gear, stacking and regeneration coverage | [Items and economy](references/items.md) / `classic-defense` |

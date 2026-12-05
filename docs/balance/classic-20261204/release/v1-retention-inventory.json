@@ -1,0 +1,63 @@
+{
+  "source": "/opt/nightcap/releases/classic-balance-20261204-v1",
+  "files": [
+    {
+      "path": "bin/zone",
+      "bytes": 53498456,
+      "sha256": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+    },
+    {
+      "path": "build.json",
+      "bytes": 761,
+      "sha256": "848cd3f00f83cc023a7f29d68de103140c8cb0b1461aac0faea13d106af83226"
+    },
+    {
+      "path": "content.py",
+      "bytes": 4482,
+      "sha256": "8acee198ca5f25fcb9ccad60ee3d5cb37a02cf38b2d7d5417e9158ab245861ad"
+    },
+    {
+      "path": "forward.sql",
+      "bytes": 644240,
+      "sha256": "1799474c528b92241cf769927b715f5c5197b395a5b0411ef83fffe796e865dd"
+    },
+    {
+      "path": "item-policy.json",
+      "bytes": 36957397,
+      "sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 6791,
+      "sha256": "d67e9e64b180a2ef512cfe4ec1f059d218c5fc0ad1ba5cd9403e129eeeb44fe1"
+    },
+    {
+      "path": "migration.json",
+      "bytes": 352,
+      "sha256": "2eb035b99668ff127aa76a31e0effac84c42c8baf523ada01568fa97218faf6a"
+    },
+    {
+      "path": "preflight.log",
+      "bytes": 455,
+      "sha256": "33dcb8eccaa6f7950997ea6ae3135e2e61c86a8d241d1e36b663a5c7f2aa801d"
+    },
+    {
+      "path": "release.py",
+      "bytes": 19666,
+      "sha256": "81bad7b024c1b22e6baa27ae425162538764c91e185cf93bdfb0aaf7ead5a213"
+    },
+    {
+      "path": "rollback.sql",
+      "bytes": 640635,
+      "sha256": "c6b2d3b8903c465b548b8b9fb304a992c8d3afe6beeb63d7943bea4b9868e35d"
+    },
+    {
+      "path": "runtime-contract.json",
+      "bytes": 2445426,
+      "sha256": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6"
+    }
+  ],
+  "total_bytes": 94218661,
+  "activation_exists": false,
+  "preflight_receipt_exists": false
+}

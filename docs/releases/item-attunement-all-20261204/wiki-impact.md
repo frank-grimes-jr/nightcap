@@ -8,5 +8,8 @@ Home goal paths, commands, item/zone catalogs, rates, numeric upgrade costs and
 other guides retain their mechanics. Preserve existing Classic/Raid content and
 historical source-refresh backlog. No public wiki publication is implied.
 
-Source article changes and current-source checks follow the verified rollout;
-owner bulk-training QA remains separate from the confirmed prior visibility.
+Four source articles now describe the full-wallet activation and client refresh.
+All20 current-source wiki/refresh tests and Node search pass. Owner bulk-training
+QA remains separate from the confirmed prior visibility. No public publication.
+
+The per-point price, eligible families, tier curve and combat values are unchanged. Bulk normalization applies once to the same total normal XP, with bounded integer rounding and final-quality saturation. This adds no free points or new item tiers.

@@ -11,5 +11,6 @@
     "search-index.json"
   ],
   "unchanged": 626,
-  "publication": "not_published"
+  "publication": "not_published",
+  "gameplay": "production/client verified; owner QA open"
 }

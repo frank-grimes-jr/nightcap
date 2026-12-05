@@ -1,6 +1,6 @@
 # Classic raid augment implementation
 
-Feature candidate for Classic level 50. The 16 single-quality definitions occupy IDs 963200–963215. Public loot uses the version-zero boss identity in its source zone, a player-entitled corpse and one roll per life. Managed loot requires Raid mode, the canonical objective spawn, and at least one eligible credited member. The existing corpse envelope retains the staged loot. Grind, unrelated instances, summoned pets and restored corpses do not roll. Hate B uses its existing managed objective routing.
+Live for Classic level-50 player testing. [Production verification and owner QA](../../releases/classic-raid-augments-20261112/QA.md). The 16 single-quality definitions occupy IDs 963200–963215. Public loot uses the version-zero boss identity in its source zone, a player-entitled corpse and one roll per life. Managed loot requires Raid mode, the canonical objective spawn, and at least one eligible credited member. The existing corpse envelope retains the staged loot. Grind, unrelated instances, summoned pets and restored corpses do not roll. Hate B uses its existing managed objective routing.
 
 ## Test installation and recovery
 
@@ -15,6 +15,10 @@ The November 12 live catalog probe found Lord Nagafen 32040 at 6461, Lady Vox 73
 ## Verification
 
 All three native binaries compiled and linked against a retained local Nightcap development tree. The final native receipt records 30 normalized source inputs, the retained spell-effect difference and SHA-256 for each binary. The effective item-cache check passed for all 16 raid IDs and an ordinary suppressed LORE control. The MariaDB rehearsal passed fresh install, identical replay, partial installation and both name and otherwise-unexpected proc-field drift rejection. Twenty-seven focused and related tests passed, including exhaustive whole-percent loot outcomes and credited Raid staging. See [verification](verification.json) and [build inputs](native-build.json).
+
+The wiki builds 607 pages, with all 16 names and five guide links checked. Twenty-two wiki/refresh/augment tests passed. A separate frozen Build Lab test reports a pre-existing effects.cpp fingerprint mismatch on the branch base, and the whole-wiki reviewed-source ledger also reports historical drift. Neither ledger was advanced. The usual upkeep for a restored discipline buff counts toward Prism after a fresh direct cast because persisted buffs omit cast origin. See the candidate balance evidence and open owner QA below.
+
+### Historical scoped dev checks
 
 The scoped dev integration compiled world, zone and shared_memory over the retained November 6 dev source. All 30 feature inputs matched the checkout and all three executables resolved their dynamic libraries. The full encounter matrix used the production-source candidate identified above. [Scoped dev build receipt](dev-native-build.json).
 
@@ -37,4 +41,4 @@ The fight timestamps exposed a capstone reuse as short as 89.10 seconds. After c
 
 ## Source and player documentation
 
-The item and source table is in `config/classic-raid-augments.json`. `tools/classic_raid_augments.py` produces the SQL and native source map. The spell/attack and inventory hooks use `common/raid_augment.h`, `zone/raid_augment.h` and `zone/raid_augment.inc`. The candidate wiki page gives each source, slot and stat. Current public catalog, rates, Build Lab and launcher release labels continue to reflect their deployed versions.
+The item and source table is in `config/classic-raid-augments.json`. `tools/classic_raid_augments.py` produces the SQL and native source map. The spell/attack and inventory hooks use `common/raid_augment.h`, `zone/raid_augment.h` and `zone/raid_augment.inc`. The player guide and generated item pages give each source, slot and benefit. The rates are independent of Hunt family rolls.

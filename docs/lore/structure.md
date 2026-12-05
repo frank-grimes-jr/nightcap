@@ -21,12 +21,26 @@ personal chapters. [Quest scope](../quests/camil-chapterhouse/SPEC.md).
 
 ## Wayfarer's Oath
 
-October 1, 2026 candidate: the Ancient Chronicler records a character's journeys
-and forges them into Wayfarer's Oath, an Epic 0.5 charm with five earned
-archetype attunements. This is local gameplay flavor, not a new claim about
-EverQuest canon. No class ancestry or exclusive deity allegiance is implied.
-Extended lore and bespoke wave trials remain undesigned; current scope is in
-`docs/adventure-journal/SPEC.md`.
+The owner approved **The Last Lantern** and its main/server release on November7.
+Its implemented candidate follows the lost company through Classic endgame to50.
+Mera Vell keeps Captain Selene Marris's seal; Oren Lanternwright repairs the
+player's earned armor; Tovin returned with gaps in his account. The private
+expeditions are company memories reconstructed through the journal, so living
+companions can remain in the shared Commonlands camp while their past is replayed.
+Selene left the crates and returned for people. The Hollow Witness carried the
+ledger and sold their names to buy himself another morning. Restoring those
+voices leads to an inscription choice and the campfire ledger bearing every name.
+These are original Nightcap characters and events, not new EverQuest canon.
+
+Native dialogue now preserves each encounter's enemy name and gives the records
+Selene, Tovin and Mera's voices. Mera's satchel and the company roster have their
+own carriers and accounts. Eight useful armor pieces share a coordinated palette;
+the charm retains its five earned choices and shared ten-minute recovery. The
+player's memorial inscription persists separately as flavor, never quest authority.
+[Campaign](../adventure-journal/CAMPAIGN.md),
+[implementation/release boundaries](../adventure-journal/release-20261107/README.md).
+Full journey, rendered scenes and encounter balance remain unaccepted until dated
+player QA. Do not describe this candidate as deployed without its activation receipt.
 
 ## East Commonlands tunnel residents
 

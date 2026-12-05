@@ -1,0 +1,11 @@
+{
+  "status": "installed_and_verified",
+  "reference_files": 4,
+  "source_entries_unchanged": 48,
+  "preserved_other_topics": true,
+  "runtime": "production79fe4d56verified",
+  "player_acceptance": "OPEN",
+  "public_wiki": "Not published",
+  "skill_frontmatter": "Unchanged; creator validator previously unavailable due to missing host PyYAML; routing and all affected fingerprints verified",
+  "whitespace_check": "PASS excluding verbatim installed-skill.patch context markers and retained historical approved.patch"
+}

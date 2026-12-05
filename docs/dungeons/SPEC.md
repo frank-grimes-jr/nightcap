@@ -4,8 +4,8 @@ Accepted October 16, 2026. Candidate feature; no production activation.
 
 The existing seven Keepers offer Raid and Grind. Both have guaranteed required
 bosses, version-zero geometry, a fixed mode, at most six characters, and a
-12-hour wall-clock lifetime. Raid has 135% native HP and 115% outgoing damage;
-defeated spawns never return. Its final boss unlocks after the mini-bosses.
+12-hour wall-clock lifetime. Raid uses native HP and outgoing damage.
+Defeated Raid spawns never return. Its final boss unlocks after the mini-bosses.
 Grind retains normal combat stats and respawn timers.
 
 Every character needs proximity/party credit for every objective in this run.

@@ -14,5 +14,12 @@ Production-scale migration duration and native/cache/loadout validation remain
 separate gates; this source review does not establish them.
 
 A headless Claude read-only review was attempted per workspace instructions but
-exited without a report. Independent Codex review completed through the existing
+could not connect to its API (FailedToOpenSocket). Independent Codex review completed through the existing
 review agent; no permission bypass was used.
+
+Final operator review passed with 21 offline tests. The one-shot activation
+wrappers additionally bind LocalDev's verified receipt, both immutable packages,
+the test-branch policy and production's main ancestry. The remote production
+manifest must match the locally reviewed hash and its prepared receipt before
+activation intent. Four binding tests pass; independent final wrapper review of
+90fa1f0c6 found no remaining issues.

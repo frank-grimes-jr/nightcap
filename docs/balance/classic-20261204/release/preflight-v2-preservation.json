@@ -1,0 +1,9 @@
+{
+  "root_free": 1445462016,
+  "archive_free": 24670740480,
+  "activation_required_bytes": 1610612736,
+  "services_preserved": true,
+  "activation_exists": false,
+  "fixture_containers": [],
+  "fixture_networks": []
+}

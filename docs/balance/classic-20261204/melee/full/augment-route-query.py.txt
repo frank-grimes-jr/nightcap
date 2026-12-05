@@ -1,0 +1,24 @@
+
+import base64,gzip,json,importlib.util,datetime
+from pathlib import Path
+p=Path('/opt/nightcap/releases/stock-worn-atk-20261113-v1/release.py')
+s=importlib.util.spec_from_file_location('stock',p);o=importlib.util.module_from_spec(s);s.loader.exec_module(o);o.initialize()
+def rows(q):return [json.loads(x) for x in o.op.sql(q).splitlines()]
+def table(t,where='1'):
+ cols=[x.split('\t')[0] for x in o.op.sql('SHOW COLUMNS FROM `'+t+'`').splitlines()]
+ pairs=','.join(repr(c)+',`'+c+'`' for c in cols)
+ return rows('SELECT JSON_OBJECT('+pairs+') FROM `'+t+'` WHERE '+where)
+pairs=["'zone',z.short_name","'zoneid',z.zoneidnumber","'npc',n.id","'npc_name',n.name","'npc_level',n.level","'item',i.id","'item_name',i.Name","'chance',l.chance","'probability',t.probability","'lt_multiplier',t.multiplier","'ld_multiplier',l.multiplier","'spawn_chance',e.chance","'condition',s._condition","'condition_value',s.cond_value","'npc_min_level',l.npc_min_level","'npc_max_level',l.npc_max_level","'trivial_min_level',l.trivial_min_level","'trivial_max_level',l.trivial_max_level"]
+for alias in ('s','e','lt','ld','l'):
+ for f in ('min_expansion','max_expansion','content_flags','content_flags_disabled'):
+  pairs.append(repr(alias+'_'+f)+','+alias+'.'+f)
+routes=rows('SELECT DISTINCT JSON_OBJECT('+','.join(pairs)+''') FROM zone z
+JOIN spawn2 s ON s.zone=z.short_name AND s.version=z.version
+JOIN spawnentry e ON e.spawngroupID=s.spawngroupID JOIN npc_types n ON n.id=e.npcID
+JOIN loottable lt ON lt.id=n.loottable_id JOIN loottable_entries t ON t.loottable_id=lt.id
+JOIN lootdrop ld ON ld.id=t.lootdrop_id JOIN lootdrop_entries l ON l.lootdrop_id=ld.id
+JOIN items i ON i.id=l.item_id WHERE z.expansion=0 AND z.version=0 AND n.id<900000
+AND i.id IN (51904,80382,11602) AND NOT EXISTS(SELECT 1 FROM spawn2_disabled sd WHERE sd.spawn2_id=s.id AND sd.instance_id=0 AND sd.disabled<>0)''')
+
+out=dict(captured_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),routes=routes,zones=table('zone','expansion=0 AND version=0'),content_flags=table('content_flags'))
+print(base64.b64encode(gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0)).decode())

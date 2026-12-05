@@ -61,6 +61,7 @@ uint64_t Now() { return 10; }
 uint32_t delay=0;
 uint32_t RespawnDelay(uint32_t) { return delay; }
 bool Managed() { return managed; }
+namespace Lantern { bool owned=false; }
 namespace Highkeep { bool rescue=false; bool Active() { return rescue; } }
 '''+function+r'''
 int main() {
@@ -94,6 +95,7 @@ int main() {
  current.dungeon=FindDungeon(6);current.mode=Mode::Raid;Highkeep::rescue=true;
  for (auto spawn:{10156u,10109u,10210u,10132u}) {id=6051;assert(!SelectSpawn(spawn,id));}
  Highkeep::rescue=false;id=6051;assert(SelectSpawn(10156,id));
+ Lantern::owned=true;assert(!SelectSpawn(10156,id));Lantern::owned=false;
  managed=false;id=73092;assert(SelectSpawn(679,id) && id==73092);
 }
 ''')
@@ -113,7 +115,9 @@ int main() {
         attack=native.body((ROOT/'server-mods/code/zone/attack.cpp').read_text(),'bool NPC::Death(')
         self.assertLess(attack.index('NightcapDungeon::BeforeDeath'),attack.index('entity_list.QueueClients(killer_mob, app'))
         self.assertLess(attack.index('CheckTrivialMinMaxLevelDrop'),attack.index('NightcapHunt::Award'))
-        self.assertLess(attack.index('NightcapHunt::Award'),attack.index('NightcapDungeon::PrepareLoot'))
+        # November6 expedition cleanup must run before the Hunt augment award,
+        # otherwise that cleanup removes the newly awarded guard/add augment.
+        self.assertLess(attack.index('NightcapDungeon::PrepareLoot'),attack.index('NightcapHunt::Award'))
         self.assertLess(attack.index('NightcapDungeon::PrepareLoot'),attack.index('corpse = new Corpse'))
 
     def test_keeper_has_no_chat_based_transfer_acknowledgement(self):

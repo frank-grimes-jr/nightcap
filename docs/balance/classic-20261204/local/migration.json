@@ -1,0 +1,16 @@
+{
+  "status": "generated; not applied",
+  "policy_sha256": "758bbb1beb354de7fd72e34ef752d6245af28dde4b4d08c5aca1c965283989ed",
+  "definitions": 2614,
+  "files": {
+    "forward.sql": "2b34e5c859852283a7310bbf953f2d0215b2970d3c473c2f729bf1bec9681666",
+    "rollback.sql": "aed0c0407eecdabf81a6cdbe1eb177076ac9cd2a623383a73fb4c963fe5b1f38"
+  },
+  "environment": "local",
+  "source_policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "local_capture_sha256": "9c106415d718f0927fb92c790ea010b55a85e77f2695cfc72d398ce59cee2e8a",
+  "preserved_click_difference_ids": [
+    610215,
+    610338
+  ]
+}

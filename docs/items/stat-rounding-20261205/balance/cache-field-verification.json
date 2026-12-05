@@ -1,0 +1,9 @@
+{
+  "arm": "after",
+  "items": 123,
+  "fields_checked": 2952,
+  "cache_sha256": "d2052bc854f1c63ab70f863bfcb1f2eafb003bbd3e5444e0ae02b49447e4958e",
+  "input_sha256": "f078575c154276df3bddd31e3627d3c743f9ae16aabe962dda3c6ed7bd3cbb97",
+  "layout_sha256": "240a189bf7b33c6e8da5de29ab185997810f2587bb272cd2699a92a9c9c23f76",
+  "source_sha256": "a03a93e92b0d61b03ad53d53b5c651578cbd5122ff27156f50923287289a5773"
+}

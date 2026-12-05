@@ -1,0 +1,3775 @@
+{
+  "scope": "Candidate automated evidence; no deployment/player acceptance",
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "components": [
+    {
+      "case": "developing-palwar-shield-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 13.13,
+      "heroic_str": 15,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-palwar-shield-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 11.45,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-palwar-shield-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 14.36,
+      "heroic_str": 15,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-palwar-shield-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 12.57,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-palwar-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 10.09,
+      "heroic_str": 15,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-palwar-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.36,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-palwar-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 10.34,
+      "heroic_str": 15,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-palwar-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.57,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-ranger_war-bow-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 2.35,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-ranger_war-bow-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 2.35,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-ranger_war-bow-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 9.05,
+      "heroic_str": 20,
+      "aa_spent": 92
+    },
+    {
+      "case": "developing-ranger_war-bow-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 9.05,
+      "heroic_str": 0,
+      "aa_spent": 92
+    },
+    {
+      "case": "developing-rogue_war-piercing-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 27.77,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-rogue_war-piercing-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 22.55,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-rogue_war-piercing-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 39.55,
+      "heroic_str": 20,
+      "aa_spent": 99
+    },
+    {
+      "case": "developing-rogue_war-piercing-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 32.95,
+      "heroic_str": 0,
+      "aa_spent": 99
+    },
+    {
+      "case": "developing-war_berserker-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 17.86,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_berserker-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 11.01,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_berserker-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 18.59,
+      "heroic_str": 20,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-war_berserker-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 12.62,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "developing-war_monk-dual-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 60.13,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_monk-dual-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 49.24,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_monk-dual-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1123.22,
+      "heroic_str": 20,
+      "aa_spent": 88
+    },
+    {
+      "case": "developing-war_monk-dual-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1094.7,
+      "heroic_str": 0,
+      "aa_spent": 88
+    },
+    {
+      "case": "developing-war_monk-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 61.35,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_monk-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 50.64,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "developing-war_monk-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1135.46,
+      "heroic_str": 20,
+      "aa_spent": 88
+    },
+    {
+      "case": "developing-war_monk-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1113.59,
+      "heroic_str": 0,
+      "aa_spent": 88
+    },
+    {
+      "case": "ordinary-palwar-shield-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 8.87,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-palwar-shield-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.08,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-palwar-shield-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 9.11,
+      "heroic_str": 10,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-palwar-shield-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.31,
+      "heroic_str": 0,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-palwar-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 8.05,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-palwar-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 6.9,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-palwar-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 8.04,
+      "heroic_str": 10,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-palwar-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 6.88,
+      "heroic_str": 0,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-ranger_war-bow-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 2.72,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-ranger_war-bow-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 2.72,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-ranger_war-bow-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 8.75,
+      "heroic_str": 10,
+      "aa_spent": 40
+    },
+    {
+      "case": "ordinary-ranger_war-bow-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.75,
+      "heroic_str": 0,
+      "aa_spent": 40
+    },
+    {
+      "case": "ordinary-rogue_war-piercing-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 11.47,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-rogue_war-piercing-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 9.76,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-rogue_war-piercing-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 14.29,
+      "heroic_str": 10,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-rogue_war-piercing-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 12.86,
+      "heroic_str": 0,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-war_berserker-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 12.26,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_berserker-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 9.68,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_berserker-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 12.4,
+      "heroic_str": 10,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-war_berserker-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 9.68,
+      "heroic_str": 0,
+      "aa_spent": 39
+    },
+    {
+      "case": "ordinary-war_monk-dual-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 17.63,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_monk-dual-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 15.05,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_monk-dual-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 506.31,
+      "heroic_str": 10,
+      "aa_spent": 40
+    },
+    {
+      "case": "ordinary-war_monk-dual-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 515.77,
+      "heroic_str": 0,
+      "aa_spent": 40
+    },
+    {
+      "case": "ordinary-war_monk-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 18.15,
+      "heroic_str": 10,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_monk-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 17.22,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "ordinary-war_monk-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 509.36,
+      "heroic_str": 10,
+      "aa_spent": 40
+    },
+    {
+      "case": "ordinary-war_monk-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 491.06,
+      "heroic_str": 0,
+      "aa_spent": 40
+    },
+    {
+      "case": "pre_raid-palwar-shield-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 34.14,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-palwar-shield-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 29.22,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-palwar-shield-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 35.49,
+      "heroic_str": 20,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-palwar-shield-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 30.39,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-palwar-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 14.97,
+      "heroic_str": 20,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-palwar-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 11.65,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-palwar-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 16.21,
+      "heroic_str": 20,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-palwar-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 12.64,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-ranger_war-bow-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 3.1,
+      "heroic_str": 30,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-ranger_war-bow-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 3.1,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-ranger_war-bow-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 8.37,
+      "heroic_str": 30,
+      "aa_spent": 92
+    },
+    {
+      "case": "pre_raid-ranger_war-bow-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 8.37,
+      "heroic_str": 0,
+      "aa_spent": 92
+    },
+    {
+      "case": "pre_raid-rogue_war-piercing-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 50.44,
+      "heroic_str": 30,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-rogue_war-piercing-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 38.88,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-rogue_war-piercing-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 77.13,
+      "heroic_str": 30,
+      "aa_spent": 126
+    },
+    {
+      "case": "pre_raid-rogue_war-piercing-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 62.46,
+      "heroic_str": 0,
+      "aa_spent": 126
+    },
+    {
+      "case": "pre_raid-war_berserker-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 26.31,
+      "heroic_str": 30,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_berserker-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 14.65,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_berserker-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 26.84,
+      "heroic_str": 30,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-war_berserker-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 16.69,
+      "heroic_str": 0,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid-war_monk-dual-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 88.47,
+      "heroic_str": 30,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_monk-dual-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 70.25,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_monk-dual-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1165.74,
+      "heroic_str": 30,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid-war_monk-dual-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1125.88,
+      "heroic_str": 0,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid-war_monk-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 84.68,
+      "heroic_str": 30,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_monk-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 68.31,
+      "heroic_str": 0,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid-war_monk-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1146.05,
+      "heroic_str": 30,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid-war_monk-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1086.54,
+      "heroic_str": 0,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid_ascended-palwar-shield-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 50.38,
+      "heroic_str": 33,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-palwar-shield-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 42.23,
+      "heroic_str": 12,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-palwar-shield-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 55.89,
+      "heroic_str": 33,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-palwar-shield-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 46.79,
+      "heroic_str": 12,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-palwar-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 32.88,
+      "heroic_str": 33,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-palwar-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 26.17,
+      "heroic_str": 12,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-palwar-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 36.64,
+      "heroic_str": 33,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-palwar-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 29.26,
+      "heroic_str": 12,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-ranger_war-bow-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 7.25,
+      "heroic_str": 83,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-ranger_war-bow-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 7.25,
+      "heroic_str": 39,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-ranger_war-bow-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 17.66,
+      "heroic_str": 83,
+      "aa_spent": 92
+    },
+    {
+      "case": "pre_raid_ascended-ranger_war-bow-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 17.66,
+      "heroic_str": 39,
+      "aa_spent": 92
+    },
+    {
+      "case": "pre_raid_ascended-rogue_war-piercing-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 133.44,
+      "heroic_str": 81,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-rogue_war-piercing-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 96.86,
+      "heroic_str": 37,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-rogue_war-piercing-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 164.23,
+      "heroic_str": 81,
+      "aa_spent": 126
+    },
+    {
+      "case": "pre_raid_ascended-rogue_war-piercing-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 122.95,
+      "heroic_str": 37,
+      "aa_spent": 126
+    },
+    {
+      "case": "pre_raid_ascended-war_berserker-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 71.16,
+      "heroic_str": 81,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_berserker-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 48.1,
+      "heroic_str": 37,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_berserker-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 81.33,
+      "heroic_str": 81,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-war_berserker-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 50.35,
+      "heroic_str": 37,
+      "aa_spent": 60
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-dual-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 173.8,
+      "heroic_str": 81,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-dual-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 130.54,
+      "heroic_str": 37,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-dual-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1261.03,
+      "heroic_str": 81,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-dual-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1201.89,
+      "heroic_str": 37,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 146.61,
+      "heroic_str": 79,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 114.67,
+      "heroic_str": 35,
+      "aa_spent": 0
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1251.0,
+      "heroic_str": 79,
+      "aa_spent": 88
+    },
+    {
+      "case": "pre_raid_ascended-war_monk-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1180.22,
+      "heroic_str": 35,
+      "aa_spent": 88
+    },
+    {
+      "case": "raid-palwar-shield-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 117.15,
+      "heroic_str": 125,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-palwar-shield-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 86.18,
+      "heroic_str": 64,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-palwar-shield-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 123.51,
+      "heroic_str": 125,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-palwar-shield-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 90.25,
+      "heroic_str": 64,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-palwar-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 94.7,
+      "heroic_str": 117,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-palwar-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 63.68,
+      "heroic_str": 58,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-palwar-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 111.14,
+      "heroic_str": 117,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-palwar-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 75.0,
+      "heroic_str": 58,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-ranger_war-bow-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 12.66,
+      "heroic_str": 119,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-ranger_war-bow-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 12.66,
+      "heroic_str": 60,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-ranger_war-bow-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 27.91,
+      "heroic_str": 119,
+      "aa_spent": 92
+    },
+    {
+      "case": "raid-ranger_war-bow-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 27.91,
+      "heroic_str": 60,
+      "aa_spent": 92
+    },
+    {
+      "case": "raid-rogue_war-piercing-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 205.97,
+      "heroic_str": 115,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-rogue_war-piercing-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 133.43,
+      "heroic_str": 53,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-rogue_war-piercing-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 259.9,
+      "heroic_str": 115,
+      "aa_spent": 126
+    },
+    {
+      "case": "raid-rogue_war-piercing-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 176.89,
+      "heroic_str": 53,
+      "aa_spent": 126
+    },
+    {
+      "case": "raid-war_berserker-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 139.03,
+      "heroic_str": 117,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_berserker-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 87.23,
+      "heroic_str": 55,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_berserker-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 171.06,
+      "heroic_str": 117,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-war_berserker-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 101.13,
+      "heroic_str": 55,
+      "aa_spent": 60
+    },
+    {
+      "case": "raid-war_monk-dual-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 289.53,
+      "heroic_str": 115,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_monk-dual-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 208.04,
+      "heroic_str": 53,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_monk-dual-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1736.48,
+      "heroic_str": 115,
+      "aa_spent": 88
+    },
+    {
+      "case": "raid-war_monk-dual-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1610.26,
+      "heroic_str": 53,
+      "aa_spent": 88
+    },
+    {
+      "case": "raid-war_monk-twohand-aa0",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 261.4,
+      "heroic_str": 117,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_monk-twohand-aa0",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 195.36,
+      "heroic_str": 55,
+      "aa_spent": 0
+    },
+    {
+      "case": "raid-war_monk-twohand-aa1",
+      "stage": "after",
+      "n": 5,
+      "mean_dps": 1697.6,
+      "heroic_str": 117,
+      "aa_spent": 88
+    },
+    {
+      "case": "raid-war_monk-twohand-aa1",
+      "stage": "before",
+      "n": 5,
+      "mean_dps": 1602.11,
+      "heroic_str": 55,
+      "aa_spent": 88
+    }
+  ],
+  "encounters": {
+    "full-final": {
+      "rows": 640,
+      "groups": [
+        {
+          "case": "pal-war-npc32040-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 98.05,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 80.85,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "timeout": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 201.85,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 39.65,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 33.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "timeout": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 277.5,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 105.45,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "timeout": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 133.65,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 108.9,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 52.8,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 31.35,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 151.8,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 103.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 66.5,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 40.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 178.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 103.1,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 36.5,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 26.15,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 72.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 62.1,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 247.05,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 149.45,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 48.8,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "timeout": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 137.25,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 41.55,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 35.15,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 96.2,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 56.65,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal9-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 107.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal9-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 74.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal9-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "npc_death": 3
+          },
+          "win_seconds_median": 161.55,
+          "all_terminal_seconds_median": 151.7,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc32040-heal9-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 155.4,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 128.7,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 42.9,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 51.15,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal9-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 218.85,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal9-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 94.05,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal9-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 184.8,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc71065-heal9-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 171.6,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 125.7,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 36.1,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 76.85,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 79.5,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal9-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 123.6,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal9-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 62.1,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal9-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 213.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc72003-heal9-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 170.95,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "npc_death": 2
+          },
+          "win_seconds_median": 173.775,
+          "all_terminal_seconds_median": 45.75,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 36.6,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": 99.6,
+          "all_terminal_seconds_median": 109.7,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 97.6,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal9-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": 94.325,
+          "all_terminal_seconds_median": 88.65,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal9-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": 104.925,
+          "all_terminal_seconds_median": 87.75,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal9-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 94.7,
+          "all_terminal_seconds_median": 94.7,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-clr-wiz-npc76007-heal9-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 99.05,
+          "all_terminal_seconds_median": 99.05,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "timeout": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 223.85,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 41.05,
+          "all_terminal_seconds_median": 41.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 43.0,
+          "all_terminal_seconds_median": 43.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 48.1,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 44.4,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 58.9,
+          "all_terminal_seconds_median": 58.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "npc_death": 2
+          },
+          "win_seconds_median": 35.05,
+          "all_terminal_seconds_median": 54.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 211.2,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 55.9,
+          "all_terminal_seconds_median": 55.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 66.15,
+          "all_terminal_seconds_median": 66.15,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 69.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 37.95,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 1,
+            "npc_death": 4
+          },
+          "win_seconds_median": 100.925,
+          "all_terminal_seconds_median": 90.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "npc_death": 1
+          },
+          "win_seconds_median": 110.95,
+          "all_terminal_seconds_median": 87.45,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 146.55,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 128.8,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 1,
+            "npc_death": 4
+          },
+          "win_seconds_median": 63.975,
+          "all_terminal_seconds_median": 65.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": 64.225,
+          "all_terminal_seconds_median": 68.3,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 90.75,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 50.25,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": 79.3,
+          "all_terminal_seconds_median": 89.1,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 66.45,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 268.4,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 27.65,
+          "all_terminal_seconds_median": 27.65,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 30.4,
+          "all_terminal_seconds_median": 30.4,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 1,
+            "player_death": 4
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 67.1,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 70.15,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 27.65,
+          "all_terminal_seconds_median": 27.65,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 30.4,
+          "all_terminal_seconds_median": 30.4,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 255.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 86.95,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 88.85,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 40.45,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 28.25,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 149.85,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 38.85,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 150.15,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 99.0,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 275.55,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 36.3,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 34.65,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 161.7,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 47.85,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 49.6,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 45.55,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 102.8,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 244.05,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 39.25,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 36.35,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 63.25,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 44.9,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 3,
+            "timeout": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 286.7,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 192.15,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 1,
+            "player_death": 4
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 280.6,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa0",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 100.65,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa0",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 51.85,
+          "aa_spent": [
+            0
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 97.6,
+          "aa_spent": [
+            199
+          ]
+        }
+      ],
+      "scope": "Fixed-controller pre-boss native arena; not full-room or human QA"
+    },
+    "full-focused-v2": {
+      "rows": 240,
+      "groups": [
+        {
+          "case": "pal-war-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "timeout": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 271.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 44.4,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 3,
+            "player_death": 2
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 59.4,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 187.5,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 80.6,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 76.7,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 62.75,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "pal-war-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 94.55,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 37.0,
+          "all_terminal_seconds_median": 37.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 40.05,
+          "all_terminal_seconds_median": 40.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 37.95,
+          "all_terminal_seconds_median": 37.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "npc_death": 3
+          },
+          "win_seconds_median": 46.25,
+          "all_terminal_seconds_median": 47.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 1,
+            "npc_death": 4
+          },
+          "win_seconds_median": 58.825,
+          "all_terminal_seconds_median": 57.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": 75.9,
+          "all_terminal_seconds_median": 71.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 1,
+            "npc_death": 4
+          },
+          "win_seconds_median": 84.975,
+          "all_terminal_seconds_median": 84.0,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 51.15,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 48.05,
+          "all_terminal_seconds_median": 48.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": 58.925,
+          "all_terminal_seconds_median": 52.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "npc_death": 3
+          },
+          "win_seconds_median": 51.0,
+          "all_terminal_seconds_median": 51.25,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 1,
+            "player_death": 4
+          },
+          "win_seconds_median": 65.95,
+          "all_terminal_seconds_median": 59.35,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 24.95,
+          "all_terminal_seconds_median": 24.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 27.95,
+          "all_terminal_seconds_median": 27.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 24.95,
+          "all_terminal_seconds_median": 24.95,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-mnk-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 27.9,
+          "all_terminal_seconds_median": 27.9,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 2,
+            "timeout": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 205.35,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 64.75,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 40.7,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 280.5,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 189.75,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 67.65,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 145.15,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 99.65,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 120.45,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 50.7,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 2,
+            "player_death": 3
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 292.8,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 4,
+            "player_death": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            199
+          ]
+        },
+        {
+          "case": "war-pal-rog-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 61.0,
+          "aa_spent": [
+            199
+          ]
+        }
+      ],
+      "scope": "Fixed-controller pre-boss native arena; not full-room or human QA"
+    },
+    "full-augment-v2": {
+      "rows": 20,
+      "groups": [
+        {
+          "case": "later-augment-stress-war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 35.1,
+          "all_terminal_seconds_median": 35.1,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "later-augment-stress-war-pal-mnk-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 34.05,
+          "all_terminal_seconds_median": 34.05,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "later-augment-stress-war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 35.1,
+          "all_terminal_seconds_median": 35.1,
+          "aa_spent": [
+            198
+          ]
+        },
+        {
+          "case": "later-augment-stress-war-pal-mnk-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "npc_death": 5
+          },
+          "win_seconds_median": 34.05,
+          "all_terminal_seconds_median": 34.05,
+          "aa_spent": [
+            198
+          ]
+        }
+      ],
+      "scope": "Fixed-controller pre-boss native arena; not full-room or human QA"
+    },
+    "full-frontal-priority": {
+      "rows": 80,
+      "groups": [
+        {
+          "case": "frontal-priority-war-pal-rog-npc32040-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc32040-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 207.2,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc32040-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 4,
+            "timeout": 1
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 120.25,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc32040-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 42.25,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc71065-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc71065-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 179.85,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc71065-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 125.4,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc71065-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 56.1,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc72003-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 47.35,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc72003-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 94.25,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc72003-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 92.65,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc72003-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 49.6,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc76007-heal15-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc76007-heal15-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "timeout": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc76007-heal17-aa200",
+          "stage": "after",
+          "n": 5,
+          "outcomes": {
+            "player_death": 1,
+            "timeout": 4
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 300.0,
+          "aa_spent": [
+            200
+          ]
+        },
+        {
+          "case": "frontal-priority-war-pal-rog-npc76007-heal17-aa200",
+          "stage": "before",
+          "n": 5,
+          "outcomes": {
+            "player_death": 5
+          },
+          "win_seconds_median": null,
+          "all_terminal_seconds_median": 57.95,
+          "aa_spent": [
+            200
+          ]
+        }
+      ],
+      "scope": "Fixed-controller pre-boss native arena; not full-room or human QA"
+    }
+  },
+  "source_hashes": {
+    "frenzy_control.py": "39a71df5cf1018a28a192adb84017bb63d7be138277185648dbcede744700090",
+    "kick_control.py": "f781cfb7638e1af9c26b2828db46a481b71c4862778761d54bc6ce5206fb0d1e",
+    "make_input.py": "1ca67a213614749ff89a918f4bf5ef371862604998bb3718756d952b622ace2b",
+    "melee_probe.inc": "c434bd9cd79de71ea1c772f6e61683aa0c700a5eca23aef9f6dc5ecd441da08e",
+    "run.py": "87accfac5d59e16648a0d219aa5735f53e8eeeba16cc402e7a45529719909d8c",
+    "stage.py": "107aaf982e1c333cf3508798e40bee66432851cb00643469052b93714faef70d",
+    "strength_options.py": "3d1111550751a082d8e38762c8b88ba4137eb6e766ca867caa625dd36962124b",
+    "full\\adapter.py": "f93391d5eba45fdd6808dd6e3dad5d199ba192887d7d2399ee41e01b91e2fc25",
+    "full\\augment_stress.py": "ee30cd1b5762923c8b7a547170eae696c57a312c77ab905d32f130dc1ae61af1",
+    "full\\build.py": "72ec32d6f2022330eb803a94f5d737b1c291dc8a564def6f987e85cd51a8e7f2",
+    "full\\capture_augments.py": "55e493a03309865707923f1ac8d60ebaa8d5926b4f3943db6f5a6b7be7161bb0",
+    "full\\diagnose.py": "e248315a50f9d6b9e3815bae8663cd7a495d27a35aeae5a1964ab4dde223e441",
+    "full\\frontal_cases.py": "d82d492acda6d46a2612730e23b911fc2bba1075803c58d4b6d11b89d3d2431c",
+    "full\\make_cases.py": "5b4fe860c17a2113f310382ee93f0e0b3c5db2eb14a6fbef56384a4e849694f8",
+    "full\\pair.py": "18041b8f5dec921ce186878250aaa0ff1abdc9430b0a2d9faf27d5e29f6b4d61",
+    "full\\run.py": "45d60f5dd8e959bb18cad057b54f14f89ecb4819e5fe099266a5bc7ba22d166d",
+    "full\\stage.py": "c08d0183ca421b1cf8509ac76a16273a77ba501aabbb7fc22a3d49ad306c0015",
+    "full\\summarize.py": "22cfc04ba26be73cc0fdd1d686d7b311e3368b6997a2a826408b6059953e83c9"
+  }
+}

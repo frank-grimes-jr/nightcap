@@ -1,0 +1,29 @@
+{
+  "source": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
+  "image": "sha256:5c1edd63cefc47568ef4a856a964630da7d47797ee735f159006bdb28d1a15f7",
+  "workers": 12,
+  "rules_digest": "05571d65ec104c30273398c357f6944db48a9806db543681607aa780c761f653",
+  "backup": "7a00f7765bd5d688ba23d07dfacb18bf6b042bdfcb9eb76ae069bf42a0239c0e",
+  "gateway_open": true,
+  "binaries": {
+    "zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+  },
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "item_cache": {
+    "records": 324798,
+    "changed": 2614,
+    "unchanged": 322184,
+    "items_sha256": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546"
+  },
+  "aa_ownership": {
+    "rows": 454,
+    "sha256": "931d2dc93a38fd00ecb7db540bfbf7f606fdf63af20bd2ba27325c053ab765f6"
+  },
+  "result": "PASS",
+  "player_qa": "open",
+  "main": "b644a62fcef57946bc8284e735e6ef57c8f90b7c"
+}

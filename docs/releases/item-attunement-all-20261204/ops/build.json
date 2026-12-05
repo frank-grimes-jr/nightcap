@@ -1,0 +1,10 @@
+{
+  "binaries": {
+    "zone": "17ee7fc27f42381aac901fb4d8c34ae390c795d1527d9b1a6dd807f0e2fcc21a"
+  },
+  "baseline": {
+    "zone": "79fe4d565e32c1ab4fbc62012b8473c9285100d4e9ae71b5c4c482fb198f58b1"
+  },
+  "full_build_receipt_sha256": "fe4593aa1cfd0598c1c6ef28896914469c7693bee41c513a956440747cf19150",
+  "retained_link_inputs": 142
+}

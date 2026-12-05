@@ -1,77 +1,155 @@
-## December 4, 2026 · Item Attunement all-points candidate
+## December 5, 2026 · Existing gear rounding correction in validation
 
-At the owner’s request, one activation spends the complete unspent AA wallet without confirmation. A single guarded item/profile update zeroes points and permanently accounts for the whole amount. Invalid items cost nothing; valid final-tier overflow is discarded. The known per-point XP rate and visible free General rank remain. A paired signed text-only candidate changes one description line and preserves149otherassets. Source/tests and exact player QA: [all-points release](releases/item-attunement-all-20261204/README.md). Deployment remains pending.
+The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery is in progress. Deterministic native guard correction and paired zone/data validation are required before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
 
-## December 4, 2026 · Item Attunement RoF2 visibility correction candidate
+## December 4, 2026 · Item Attunement spends all points
 
-The owner found the deployed AA missing on Palwar. RoF2 never enumerates the original rank50001, and type3 selects Class. The correction uses visible rank49998 and type1 General, preserving family, signed strings, free unlock and conversion behavior. Native red/green, exact current-binary reproduction, all22 cooldown checks and28 rollout checks on both hosts pass. Deployment and visible player QA are pending. [Evidence and exact QA](releases/item-attunement-visible-20261204/README.md)
+Deployed main346d31975 after the owner requested one-click full-wallet training with no confirmation. A single guarded item/profile update sets unspent AA points to zero and permanently accounts for every point. Invalid training costs nothing; valid final-tier excess is lost. The per-point XP price and existing free General rank stay. All12 workers run zone17ee7fc2 with stable identities and zero native, quest or database errors. Existing ownership/wallet/XP, fresh stopped backup, saved-state/market, rules, runtime files, caches and other services passed preservation checks. Signed game2026120401 changes one description line, retains149assets/URLs and verifies all150HTTPS files. Fully exit EQ and press Play for the updated text. Bulk player QA and public wiki publication remain open. [Evidence and exact QA](releases/item-attunement-all-20261204/README.md)
 
-## December 3, 2026 · Item Attunement AA candidate
+## December 4, 2026 · Item Attunement RoF2 visibility corrected
 
-Implemented a General AA that converts one unspent point per use into Power Source item XP at the character's current focused-AA rate. Automated native, atomic SQL and full translation-unit checks cover the candidate; it is not installed or signed/published. Manual native client and combined-build balance QA remain open. [Release scope, pairing and player steps](releases/item-attunement-20261203/README.md).
+Corrected the owner-reported missing entry on Palwar: RoF2 never enumerates old rank50001, and type3 selects Class. Rank49998/type1 now selects General, retaining family, signed strings, free unlock and one-point conversion. Main5c382efc is deployed over the current Classic build; all12 mapped workers run zone79fe4d56 with stable identities and zero native, quest or database errors. Fresh stopped backup, saved-state/market, rules, runtime files, caches, other binaries/services and signed channel are preserved. Native red/green,22 cooldown checks and29 Windows+29 Linux rollout checks pass. Reconnect and reset AA filters; owner visible purchase/training QA remains open. The public wiki is unchanged. [Evidence and exact QA](releases/item-attunement-visible-20261204/README.md)
+
+## December 4, 2026 · Classic balance live for testing
+
+Main PR548 is deployed on LocalDev and production with twelve stable workers each, open admission and zero native, quest or database errors. Rounded stats cover 702 stock families; Light Healing scales better and held-class Kick/Frenzy are corrected. Greater Healing, custom definitions, ownership, client pairing and untouched cache records are preserved. Player acceptance and remaining build gaps are explicit. [Status and receipts](balance/classic-20261204/release-status.json) · [Player checks](balance/classic-20261204/QA.md) · [Measured limitations](balance/classic-20261204/melee/RESULTS.md)
+
+## December 3, 2026 · Item Attunement AA live for testing
+
+Deployed after the completed AC/STR release on main 1e39f8598. All twelve production workers map zone cc1dfc09 and stayed stable across fifteen seconds; native, quest and database errors are zero. A fresh stopped backup, saved-state/market, rules, quests, caches, other binaries and unrelated services passed preservation checks. Signed game 2026120301 is published with all 150 HTTPS files verified, including 149 retained assets. Fully exit EQ and use normal launcher Play. Owner in-game and balance acceptance remain open; the public wiki is unchanged.
+
+## December 4, 2026 · Heroic STR and shield AC live
+
+Main source 19e256a88 is deployed on OVH with 12 stable workers, zero restarts and open admission. LocalDev retains its separately built AC-only variant. No item, spell, AA or client data changes. [Verified production deployment](combat/heroic-shield-ac/production/production-verified.json) · [Player QA](combat/heroic-shield-ac/QA.md)
 
 ## December 3, 2026 · Heroic STR and shield AC candidate
 
 Post-cap heroic STR AC and consistent shield/augment protection are on dev/test and installed on LocalDev, with 12 verified workers and unchanged caches/quests. Production and main are unchanged; owner in-game sign-off is open. [Evidence and exact checks](combat/heroic-shield-ac/README.md)
 
-## November 27, 2026 · Universal 7% Ascended ordinary drops
 
-The tested update gives all eligible ordinary equipment and bags the same 7% Ascended chance per drop. The native test covers every outcome for five representative item types. [Release and player checks](releases/ascended-seven-20261127/README.md)
+## December 2, 2026 · Raid instance difficulty live on OVH
 
-## November 25, 2026 · Sympathetic inventory sources candidate
+All 12 workers ran the native-health and native-damage Raid build. The December 4 AC release carried it forward. In-game QA remains open. [Verification and player checks](dungeons/raid-native-difficulty.md)
 
-Four extra Ascended sources and inventory clicks are prepared, not deployed or player accepted. [Scope and QA](items/sympathetic-clicks/inventory-sources-20261125.md).
+## November 29, 2026 · Player bag sorting candidate
 
-## November 21, 2026 · Equipment ornaments in development
+The player command `#sortbags` groups items across ordinary carried bags by category and name. Full bags and mixed capacities are supported. Moves keep existing item instances and commit together. Deployment and in-game QA are pending. [Verification and player checks](releases/bag-auto-sort/README.md)
 
-The feature candidate adds cosmetic sockets, a single-donor exchange beside the East Commonlands Epic Forgemaster and a shared worldwide ornament roll. The local catalog resolves 14,691 designs. Production activation and owner RoF2 acceptance remain open. [Catalog, pairing and in-game QA](items/visible-ornaments/README.md).
+## November 27, 2026 · Universal 7% Ascended ordinary drops live
 
-## Classic equipment paths — candidate (2026-11-21)
+All eligible ordinary equipment and bags now have a 7% Ascended chance per fresh drop. OVH reopened with 12 healthy zone workers. Production rules and the tested native binary were verified after startup. [Live receipt](releases/ascended-seven-20261127/ops/production-verified.json) [Release and player checks](releases/ascended-seven-20261127/README.md)
 
-New worktree feature/classic-equipment-paths contains149families/596definitions plus the narrowly scoped Temple of Solusek Ro access correction. All636native pairs and content checks pass against current shipping04fcbf33. Guarded rehearsal and atomic drift tests pass; no gameplay activation or new wiki publication yet. Custom augments and existing healing strength remain unchanged. Exact QA: [Classic equipment paths](releases/classic-equipment-paths-20261121/QA.md). The prior classic-defense-coverage deployment remains the live baseline.
+## November 27, 2026 · Classic fixes live for in-game QA
 
+The production gateway reopened with all 12 zone workers healthy after [main PR 539](https://github.com/frank-grimes-jr/nightcap/pull/539). Plane of Fear Cazic is level 55 with 24,000 HP. This initial deployment raised ordinary armor and shields to 4%. Fully exit RoF2 and use the Nightcap launcher to receive the Power Source display fix in game release `2026112701`. Look for **Ancient Attunement** in General after logging in. LocalDev verified the missing Recall rank persisted across two Cairnwright logins. The owner kept the class-17 Hailstone preview update privately staged. The public preview can still hide that entry. The full encounter and visible item and hotbar checks are open for players. [Production verification](releases/classic-qa-20261127/ops/production-verified.json) · [In-game QA](releases/classic-qa-20261127/QA.md)
 
-## November 21, 2026 · Broad Classic focus and defense
+## November 25, 2026 · Classic sympathetic inventory clicks live for player QA
 
-119 stock families / 476 definitions gain 84 casting-focus and 40 worn-effect additions, with five overlaps. Empty fields only; existing stats/effects/custom content and healing strength preserved. Native 188 pressure / 259 defense pairs and guarded SQL/cache rehearsal pass. Content-only release retains current production binaries, spell cache and signed client; older unrelated dev source is preserved. Exact in-game QA: docs/releases/classic-defense-coverage-20261121/QA.md. Player acceptance OPEN; deployment requires a recorded activation receipt.
+Right-click any of six Ascended Classic items from inventory. Healing I comes from Moonstone Ring, White Gold Necklace and Jagged Band. Strike I comes from Runed Lava Pendant, Ring of Xorbb and Djarn's Amethyst Ring. Main PR 534 reached production with six changed item definitions and 12 healthy workers. Reconnect and test a loose item and a bagged item. The [public Equipment guide](https://wiki.nightcapgame.org/equipment.html#stock-sympathetic) is published. Player acceptance remains open. [Production verification](releases/sympathetic-inventory-20261125/production-verified.json).
 
-## November20,2026 · Classic focus coverage and mana correction
+## Dwarf Cairnwright in the opt-in Hailstone client (2026-11-22)
 
-Add existing haste/healing/mana focuses to19stock families/76definitions. Reject healing slots only during mana focus lookup; healing evaluation, ranks and custom content remain unchanged. Native source retains the already-live five-line instant-DoT guard absent from dev, so the tested translation unit exactly matches the shipping baseline plus this correction. Full native build,144paired category scenarios,260paired pressure cases and paired SQL/cache rehearsal pass. Test QA: docs/items/classic-focus-coverage/README.md; authorization and release evidence are alongside it. Player acceptance remains OPEN.
+LocalDev authenticated a new Dwarf Cairnwright, saved class 17 through camp and relog, and resolved Strike Cairn and Sound the Seam from the spell gems. A separate Warrior added and released Cairnwright through the Ancient Chronicler across fresh logins. The production zone and gateway are running. Windows launcher 0.8.0 offers **Play Hailstone preview** in signed desktop release `2026112202`. The primary game asset channel is `2026112201`. The public launcher, desktop and matching source passed HTTPS verification against the release digests. The player guide and wiki have been published. Live QA confirmed Dwarf class-17 creation, both saved spell gems, cairn placement and the Sound the Seam validation messages on Testern. Clear-seam resolution, relog and the Chronicler remain open on live. [Acceptance and player test steps](qa/cairnwright-hailstone/README.md)
+
+## Native target and item windows in production (2026-11-22)
+
+Signed launcher release `2026112201` delivers NPC level and class, per-slot worn comparison and private item notes. The public envelope and all four client files passed HTTPS verification. The Combat and Equipment guides are in wiki release `20261122-native-qol-v1`. In-game QA is open. [Release and QA](releases/native-client-qol-20261122/README.md)
+
+## Cairnwright creation on LocalDev (2026-11-22)
+
+LocalDev now runs the Cairnwright world and eight matching zone workers. Admissions are open. Startup loaded the creation data, and the processes mapped the verified item and spell caches.
+
+The QA client displays the seventeenth button. After the owner clicked it, the client submitted Warrior at both name approval and creation. Local PEQ now contains the Dwarf/Brell creation combination and class content. The owner test for creating and reloading a primary Cairnwright remains open. [Local client and database evidence](qa/cairnwright-creation-20261121.md#november-22-localdev-character-creation)
+
+## Cairnwright server and guides deployed (2026-11-21)
+
+Main includes PR533. The production world and 12 zone workers run the Cairnwright candidate. The Ancient Chronicler can grant and release the discipline in slots two and three. The official wiki and private player guide describe the level-one spells. Launcher release 2026112101 lacks the paired client update. The native starting-class button and player acceptance remain open. [Deployment and testing](releases/cairnwright-20261121/README.md)
+
+## Classic equipment paths — deployed (2026-11-21)
+
+Main PR523 / 688932e2 is deployed as classic-equipment-paths-20261121-v1 after the ornament rollout. All 636 native pairs pass on reproduced shipping bceda35d. Production rehearsal and activation changed 596 item definitions, preserved 324200 other cache records including all ornaments, and corrected Temple of Solusek Ro access. Fresh stopped backup, saved-state/market preservation, 12 healthy workers, zero errors/restarts and reopened access verified. Existing healing strength, custom augments, ornament runtime and client2026112101 remain unchanged; reconnect. Wiki v4 is prepared over the published ornament wiki but is not published. Manual player QA remains open. [Release evidence](releases/classic-equipment-paths-20261121/README.md) · [QA](releases/classic-equipment-paths-20261121/QA.md).
+
+## November 21, 2026 · Equipment ornaments live
+
+Main PR526 adds cosmetic sockets, a single-donor exchange beside the East Commonlands Epic Forgemaster and a shared worldwide ornament roll. The production rehearsal added 14,768 statless designs and preserved all 310,028 previous cache records. The server and public wiki are live. All twelve zone workers passed runtime checks. Owner RoF2 visual QA remains open. [Catalog, pairing and in-game QA](items/visible-ornaments/README.md).
+
+## November 21, 2026 · Item-name colors published
+
+Main PR 517 (`c65d6adc`), signed client `2026112101` / proxy `0.13.7-dev` and wiki `20261121-item-name-colors-v1` are published and verified. Usable inspection names, Advanced loot and Bazaar seller text use Regular green, Polished blue, Exalted purple and Ascended orange. Equipment warnings remain. All 148 signed descriptors/history verify; 146 unrelated assets and five service identities stay unchanged. All 631 wiki files and private 404s verify; 627 outputs preserved. Fully exit EQ and use launcher Play. Native chat/merchant/buyer lists and tooltips remain outside this release; in-game visual acceptance is OPEN. [Evidence and QA](releases/item-name-colors-20261121/README.md).
+
+## November 21, 2026 · AA purchase responsiveness deployed
+
+Main PR515/faaae0f9 is deployed on all12zone workers with access open. Each purchase avoids the100-slot reset sweep; active deadlines, ownership and costs remain unchanged. Exact shipping reproduction/full native build,21cooldown tests,49native-client checks,5adjacent tests and10Windows/Linux rollout fault tests pass. Fresh stopped backup, saved-state/market, runtime-file, cache/client/service checks pass. Official wiki20261121-aa-purchase-latency-v1 verifies all631files. Owner visible-freeze acceptance remains OPEN. No client download; reconnect after maintenance. [Evidence and exact QA](releases/aa-purchase-latency-20261121/README.md).
+
+## November 21, 2026 · Broad Classic focus and defense deployed
+
+119 stock families / 476 definitions now provide 84 casting-focus and 40 defensive worn additions, with five overlaps. Dev/test/main, zero-player production activation, all twelve workers verified. Official wiki release 20261121-classic-defense-v1 is published and all 631 public files are verified. Native 188 pressure pairs / 259 defensive pairs and full SQL/cache rehearsal pass. Healing strength and custom content are preserved; player encounter acceptance remains OPEN. [Evidence](items/classic-defense-coverage/README.md) · [Exact QA](releases/classic-defense-coverage-20261121/QA.md).
+
+## November 20, 2026 · Classic stock focus coverage deployed
+
+19 stock families / 76 definitions now provide broader haste, healing and mana-preservation coverage. The mana-only correction removes unintended savings without reducing healing strength. Dev/test/main, zero-player production deployment and all twelve workers verified; the official wiki is published. Native 144 paired category and 260 paired pressure comparisons pass. Visible player acceptance remains OPEN. [Audit, evidence and QA](items/classic-focus-coverage/README.md).
 
 # Current Nightcap status
 
-## November 20, 2026 · AA availability candidate
+## November 20, 2026 · AA availability deployed
 
-Mastery of the Past access fix passes native purchase/packet tests and a full shipping build. Existing 489 families / 1,845 ranks remain unchanged. Candidate pending promotion/deployment; visible player acceptance is open. [Audit and QA](audits/aa-availability-20261120/README.md).
+Mastery of the Past access fix passes native purchase/packet tests and a full shipping build. Existing 489 families / 1,845 ranks remain unchanged. Dev/test/main promotion and zero-player production deployment passed; all12workers and the public wiki verified. Visible player acceptance is open. [Audit and QA](audits/aa-availability-20261120/README.md).
 
-## Post-combat recovery · test candidate
+## November 20, 2026 · Fast direct healing
 
-Remove normal and raid recovery delays and raise the eligible HP and mana fast-regen floors by 10%, rounded to whole points. [Installation and QA](combat/post-combat-regen/README.md).
+Minor Healing and Light Healing now receive a flat Heal Amount floor on original casts. Greater Healing, Healing, custom spells and Paladin healing procs are unchanged. Sympathetic caps and worn-heal precedence are preserved. Test/main promotion and production deployment passed; all12workers and the public wiki verified. Controlled native pressure/proc tests pass; real-player encounter acceptance remains open. [Evidence and player QA](combat/fast-healing/README.md).
+
+## November 20, 2026 · Guise ALL/ALL correction
+
+All four Guise qualities are ALL/ALL on production. The rebuilt cache verified four class-only changes and 310024 identical records; all twelve zone workers and the open gateway passed verification. Dark Elf right-click settings are retained. Native player acceptance and Guise guide publication remain open. [Receipt](items/guise-all-classes/production-verified.json). [Migration and player checks](items/guise-all-classes/README.md).
+
+## November 20, 2026 · Inventory scrollbars removed
+
+Main PR492 and signed client2026112001 remove both main Inventory scrollbars. The existing layout, equipment and separate Stats scrolling remain. Signature and served XML/DLL/catalog verify; all 147 other assets and five running services are preserved. The matching wiki is published with rollback rehearsed. Fully exit EQ and use launcher Play. Native visual QA remains pending. [Evidence and exact QA](releases/inventory-no-scrollbars-20261120/README.md).
+
+## November 14, 2026 · Classic augment stacking validation
+
+Measured full Classic loadouts on the shipping runtime. Corrected RoF2 insert and swap socket validation. The gameplay release is live on all 12 production workers. [Measurements and client QA](items/classic-augment-stacking/README.md).
+
+## November 14, 2026 · Automatic title follow-up
+
+Automatic milestone/login awards, native title alerts plus chat, and equivalent suffix choices are active on all twelve open production workers, main PR486/33a7f38a. The current rest world/rules, caches, client and stable awards are preserved. The public Titles guide is published and verified; native player UI acceptance remains open. [Release and exact native QA](titles/automatic-suffix-20261114/README.md).
+
+## November 14, 2026 · Post-combat recovery live
+
+Remove normal and raid recovery delays and raise the eligible HP and mana fast-regen floors by 10%, rounded to whole points. Both test encounters passed and all 12 production workers verified the matching release. [Deployment receipt](combat/post-combat-regen/production-verified.json). [Installation and QA](combat/post-combat-regen/README.md).
 
 ## November 14, 2026 · Classic raid worn and focus effects
 
-Six stock reward families gain class-appropriate focus or worn effects across four qualities. [Effects, audit and player QA](items/classic-raid-focus/README.md).
+Six stock reward families gain class-appropriate focus or worn effects across four qualities. [Effects, audit and player QA](items/classic-raid-focus/README.md). Production verified all 24 changes and 12 workers. [Release](releases/classic-raid-focus-20261114/README.md).
 
-## November 14, 2026 · Guise of the Deceiver
+## November 14, 2026 · Earned titles activation
 
-The Lower Guk assassin quest adds a 20% bonus drop. Production activation and in-game acceptance are pending. [Local verification and player QA](items/ghoul-assassin-guise.md).
+Active and verified on all twelve open production workers, main PR475/b824e0d2. Catalog1 is enabled and `#titles` is public. Signed client2026111301 and the completed prismatic baseline are preserved. Palwar’s logged Nagafen victory received named-only credit. The later automatic follow-up above checks this credit on login without #titles. The current public guide is published and verified. Native visible picker/nameplate/notification acceptance remains OPEN. [Evidence, incident resolution and exact player QA](titles/deployment-20261114/README.md).
 
 ## November 14, 2026 · Tunnel augment distiller
 
-Della’s Jewelcrafting Supplies in East Commonlands gains a permanent Perfected Augmentation Distiller in slot 105. The RoF2 Remove action returns the augment to the cursor and keeps the equipment. Merchant reload only. Production activation and player QA are pending. [Stock migration and in-game checks](items/tunnel-distiller/README.md).
+Della’s Jewelcrafting Supplies in East Commonlands stocks the Perfected Augmentation Distiller in slot 105. The RoF2 Remove action returns the augment to the cursor and keeps the equipment. Production slot 105 verified November 14. All 104 prior rows, 12 workers and five services were preserved. East Commonlands was unloaded and loads the new stock on entry. Native player QA remains open. [Deployment receipt](items/tunnel-distiller/production.json). [Stock migration and in-game checks](items/tunnel-distiller/README.md).
+
+## November 14, 2026 · Guise of the Deceiver
+
+OVH installed the Lower Guk assassin’s 20% bonus drop at 3:55 p.m. Eastern. The production-container Lua checks passed and Lower Guk was unloaded. Fresh assassins roll the bonus after the next zone boot. [Deployment receipt](releases/ghoul-assassin-guise-20261114/verified.json) · [Player QA](items/ghoul-assassin-guise.md).
 
 ## November 14, 2026 · Classic Prismatic augments
 
-Three craftable Prismatic scales and rounded stats on nine Classic stock augment families. [Recipes, stats and player QA](items/classic-prismatic/README.md).
+Three craftable Prismatic scales and rounded stats on nine Classic stock augment families. [Recipes, stats and player QA](items/classic-prismatic/README.md). Production verified all 12 workers and the rebuilt item cache. [Release](releases/classic-prismatic-20261114/README.md).
 
 ## November 14, 2026 · Rage and Bloodlust duration
 
-Rank-one Rage of Rallos Zek and Bloodlust use 12- and 24-second timers measured from application. Check the buff at early, middle and late tick offsets, with duration focus and after zoning. [Player QA](combat/thj-aa-duration/QA.md).
+Rank-one Rage of Rallos Zek and Bloodlust use 12- and 24-second timers measured from application. Check the buff at early, middle and late tick offsets, with duration focus and after zoning. [Player QA](combat/thj-aa-duration/QA.md). Production verified all twelve workers after reopening. [Release evidence](releases/fixed-aa-duration-20261114/README.md).
 
 ## November 14, 2026 · Heroic INT and WIS on spell effects
 
-Spell gem casts and activated AA spells retain the heroic multiplier on eligible direct damage and healing. A proc or combat skill previously received that multiplier independently, even when the same spell was already being cast. The correction keeps the separate item bonuses. [Measurements and player checks](combat/thj-heroic-casts/QA.md).
+Spell gem casts and activated AA spells retain the heroic multiplier on eligible direct damage and healing. A proc or combat skill previously received that multiplier independently, even when the same spell was already being cast. The correction keeps the separate item bonuses. All twelve OVH zone workers passed after deployment. [Production verification](releases/heroic-cast-sources-20261114/ops/production-verified.json). [Measurements and player checks](combat/thj-heroic-casts/QA.md).
+
+## November 13, 2026 · Bow scaling and Backstab selection live on production
+
+Normal player bow hits scale with heroic DEX alongside the existing flat bonus and earned AAs. Eligible held Rangers now get the stationary-target bow benefit at the normal level threshold. Backstab chooses the stronger eligible one-hand piercer, accounts for target immunities, and honors Rogue held in any class slot. Twelve production zone workers verified, with open admissions and unchanged signed client 2026111301, item and spell caches. In-game player QA remains open. The official wiki now documents both changes. All 631 files matched the approved release over HTTPS. [Public verification](releases/thj-combat-20261113/wiki/public-verification.json). [Release, validation and recovery](releases/thj-combat-20261113/README.md).
 
 ## November 13, 2026 · Backstab weapon selection
 
@@ -81,29 +159,221 @@ Player Backstab compares eligible equipped one-hand piercers. A stronger seconda
 
 Ordinary player bow attacks gain a heroic DEX percentage alongside the existing flat ranged bonus. The calibration follows the documented 100, 200, 250 and 300 heroic DEX examples and continues the last slope beyond 300. Paired normal-arrow tests with and without Archery Mastery and Bow Mastery found the missing multiplier. A separate level-51 check confirmed the stationary-target bonus now recognizes held Ranger. [Bow QA and expected behavior](combat/thj-bows/QA.md).
 
+## November 13, 2026 · Classic sympathetic clicks live on production
+
+Ascended Runed Lava Pendant (Solusek’s Eye) grants Strike I and Ascended Moonstone Ring (Lower Guk) grants Healing I. A fully qualifying original spell can add 5% of its largest resolved direct HP component, rounded down and capped at 48. The ring retains Extended Range II. OVH reopened with 12 verified zone workers and signed client 2026111301. Players should exit EverQuest and select Play in the Nightcap launcher. In-game acceptance and full-encounter balance remain open. [Release verification](releases/sympathetic-clicks-20261113/README.md).
+
 ## November 13, 2026 · Classic sympathetic clicks installed on local test
 
 Two earned Ascended jewelry clicks grant rank I self buffs. Runed Lava Pendant supplies Strike and Moonstone Ring supplies Healing. Other stock tiers, drop tables and the Ring’s Extended Range II remain intact. The expansion catalog carries previously released ranks forward and requires an explicit entry for a higher rank. All eight test zone workers loaded the paired zone and caches. First-minute progression healing rose 4% on both dragons; the full-fight 3–5% target and owner RoF2 QA remain open. [Item sources, era review and in-game QA](items/sympathetic-clicks/README.md).
 
-## November 13, 2026 · Stock worn ATK test candidate
+## November 13, 2026 · Stock worn ATK live on production
 
-135 stock families receive reviewed ATK values across their three upgrades in the candidate. Six conflicting or exceptional observations retain the existing values. The 250 base cap and custom content remain in force. A 926-row isolated migration, rollback and native cap checks passed. See the [item list and in-game checks](items/stock-worn-atk/README.md).
+OVH now serves the updated Polished, Exalted and Ascended tiers for 135 stock gear families. The 405 changes affected only worn ATK. The other 309,611 cached items were byte-identical. All 12 zone workers passed startup checks and admissions reopened. The 250 base worn cap and signed client 2026111202 remain current. Player item-window and encounter checks are open. [Production verification](releases/stock-worn-atk-20261113/README.md) · [Equipment guide](https://wiki.nightcapgame.org/equipment.html#stock-worn-atk).
+
+## November 13, 2026 · Stock worn ATK installed on local test
+
+Local test now serves all 405 approved tier values across 135 stock families. Its legacy ATK generator left 371 rows to update and 34 already correct. All eight zones mapped the verified cache. Tests covered RoF2 item packets, native equip/remove/re-equip, recommended levels, the 250 cap and melee mitigation. Six held families keep their earlier values. The subsequent OVH deployment is recorded above. See the [item list and in-game checks](items/stock-worn-atk/README.md).
+
+## November 12, 2026 · Classic raid augments live for player QA
+
+Test PR 433 and main PR 435 are merged. OVH admissions reopened after installing all 16 trophies. Twelve zone workers run the Inventory-compatible raid build, signed client 2026111202 remains current, and the stopped backup was independently verified. The public raid guide and all 16 item pages are published. Real chest/LORE, capstone swaps, home-zone encounters and Yael’s public acquisition remain open. [Live verification](releases/classic-raid-augments-20261112/deployed.json) · [Player QA](releases/classic-raid-augments-20261112/QA.md).
 
 ## November 12, 2026 · Classic raid augment candidate
 
-Sixteen individually LORE chest augments use independent boss rolls and a shared 90-second capstone cooldown. Across 1,278 local encounter runs, the 138 comparable three-kill screens in the original matrix gave no median speed improvement above 5%. Public Yael acquisition and RoF2 player acceptance remain open. [Evidence and exact QA](items/classic-raid-augments/README.md).
+Sixteen individually LORE chest augments use independent boss rolls and a shared 90-second capstone cooldown. Source candidate for Classic raid progression. Across 1,278 local encounter runs, the 138 comparable three-kill screens in the original matrix gave no median speed improvement above 5%. Public Yael acquisition and RoF2 player acceptance remain open. [Evidence and exact QA](items/classic-raid-augments/README.md).
 
-## November 6 — Zone augment audit candidate; not deployed
+## November12 — Inventory combat summary published for live testing
 
-Fresh production audit covers 58 augment families, 232 definitions and all
-configured zones. Candidate fixes guard/any-NPC eligibility, High Keep scripted
-cleanup and Hate B augment identity; adds balanced secondary choices and replaces
-all glove/default icons with reviewed exotic stock gems. Classic rates stay 1.5%;
-the two managed expedition families move to 1.5%. Only Cazic-Thule/Hate B enable;
-six access-check pools remain off. [Full list, verification, reload/recovery and
-exact in-game QA](audits/augments-20261106/README.md). No production content writes,
-deployment, wiki publication or gameplay acceptance. Existing live release below
-is unchanged.
+PR434/ab2e8d87, zoneb737e641 and signed2026111202/proxy0.13.6 are deployed;
+admissions open. Main Inventory shows AC/MIT/AVD/ATK/DMG/HEAL and green current,
+white actual caps, gold heroics. MIT/AVD are server combat ratings; heroics are
+already included in current values/caps. No balance or player-state repair.
+
+All12workers, stopped backup/save-state/market/preservation checks and required
+native/fault suites pass.148canonical HTTPS client assets/signature/pair and
+614public wiki hashes/security/private denials verify;145other client descriptors
+and609wiki outputs preserved. Fully exit EQ/use normal launcher Play. Native
+visual, gear/buff/shield and lifecycle owner QA remains OPEN.
+[Observed release and exact QA](releases/heroic-stats-inventory-20261112/README.md).
+
+## 2026-11-12 — Player DoT initial damage removed (deployed for live QA)
+
+Player instant DoTs now skip only their negative one-time landing damage,
+including direct-damage scaling and resource taps. Instant casting, normal ticks,
+positive one-time heals, debuffs, ordinary nukes and non-player behavior remain.
+Main gameplay PR426/a97c55d0 and source8a351145 deploy zone7b61b5ac on all12workers,
+preserving the intervening Imitate Death fix, Quick Buff, native pair, quests,
+caches and client2026111201. No client download or SQL/rule/schema change.
+The fresh production audit distinguishes986initial-hit definitions from2643
+without; this is not the legal player pool. Eleven focused spell/timing tests,
+15Linux release-fault tests, shipping reproduction and full-TU compile/link pass.
+Stopped backup, exact saved-state/market checks and independent healthy/native
+verification pass; player access is open and no player snapshot was restored.
+Wiki20261112-dot-ticks-v2 verifies613HTTPS files/headers and five private denials,
+retaining609outputs and all services/config/downloads. Historical global wiki
+source drift and the pre-existing Build Lab pin failure remain flagged. Owner
+in-game/balance acceptance is OPEN. Exact proof and arena/spell QA:
+docs/balance/dot-initial-damage-20261112/.
+
+## Earned titles - November 12 candidate
+
+77 cosmetic titles and wiki requirements are implemented on feature/earned-titles. Storage installs disabled; no production changes or public publication. Native compilation, policy and storage results are recorded separately in docs/titles/. Main PR428 is merged. The owner-authorized Titles wiki preview is published in 20261112-earned-titles-v1: all614HTTPS hashes/headers verify, with rollback/private-download/service preservation. Source/evidence: docs/titles/wiki-release/. Native server activation and normal-player QA remain pending; titles are Not released.
+
+## 2026-11-12 — Imitate Death zero cooldown deployed for live QA
+
+Owner explicitly requested live implementation. Main PR425/1d763739 and zone
+7bb5bd17 are deployed; all 12 workers and the unchanged world/shared-memory pair
+verify, with player admissions reopened. Family420 has no authoritative reuse,
+including old saved waits. Earned Monk access, native casting and existing effects
+remain; basic Feign Death and unrelated timers stay unchanged. RoF2's nominal
+one-second display enables Make Hotkey while reset packets keep actual reuse zero.
+No client download is needed; relog to refresh AA state. Current shipping binary
+reproduced before the one-TU change, with 2857 source files/840 dependencies and
+146 retained link inputs verified. Stopped full backup, normal saved-state/market
+and service/content/cache/client preservation pass; no player snapshot restored.
+Wiki20261112-imitate-death-v1 publishes Combat/Change Log/search with 610 of 613
+files retained. Public HTTPS verification is recorded separately. Native in-game
+hotkey/aggro and combined-build balance acceptance remain OPEN. Exact proof,
+transport recovery and player QA: `docs/releases/imitate-death-20261112/`.
+
+## 2026-11-12 — Quick Buff Make Hotkey correction (deployed for live QA)
+
+Owner testing found the AA-window Make Hotkey control disabled on earned rank3. Follow-up PR423/60d51362 is deployed with zone3eeb72c9; admissions restored after guarded backup/restart and native/saved-state checks. RoF2 requires positive presentation reuse; family48 now advertises1 while authoritative reuse stays0 and every own timer packet explicitly resets readiness. No client asset/counter, ownership, mana, content, rule or cache change. Exact native gate/receiver36checks, identity17tests and rollout9fault tests pass. Generic detail may show nominal1second. Wiki20261112-quick-buff-v2 verifies613public files/headers with610retained and five private denials; all five services stay unchanged during publication. Visible creation, repeated activation and balance QA remain OPEN. Evidence: docs/releases/quick-buff-20261112/hotkey-fix/.
+
+
+## November12 — Initial Quick Buff paired release (superseded by hotkey correction above)
+
+Main PR422/a2ae50f0 and the guarded paired release are live; admissions open.
+Quick Buff instantly casts eligible memorized buffs for50%maximum mana once,
+with no reuse and normal self/group/pet delivery. Existing earned ranks remain;
+passive buff haste is replaced. The initial zone1fe268a1 release preserved the
+current augment-icon world/shared pair and newer Hate source. Full build, native
+regressions,28Linux publication/operator fault checks, stopped backup and normal
+boot/market/data preservation pass. Signed2026111201 verifies all148HTTPS assets;
+wiki20261112-quick-buff-v1 publishes six changed outputs with607retained. No
+player snapshot restore. Fully exit EverQuest, press launcher Play, select Quick
+Buff in the AA window and choose Make Hotkey. Visible hotkey/delivery, group/pet
+and combined-balance acceptance remain OPEN.
+[Release, recovery and exact QA](releases/quick-buff-20261112/README.md).
+
+## November 12 — Augment icons repaired and fix deployed
+
+Main PR420/1568fb71 and the matched native world/zone/shared_memory pair are
+deployed; access is open. Stat augments preserve host icons and existing cosmetic
+transformations. Five confirmed Palwar icon overrides were repaired with all
+augments and every other field preserved across205inventory rows; unrelated
+inventory is unchanged. Fresh stopped backup, native/boot/market checks and
+independent running identity verification pass. No client update is required.
+Wiki20261112-augment-icons-v1 verifies all613public hashes;607files retained.
+Owner visual/gameplay acceptance stays open. [Evidence and exact QA](items/augment-icons-20261112/README.md).
+
+## November7 — The Last Lantern deployed for live QA
+
+Main8d75f8da contains the campaign; the paired OVH runtime is healthy with
+admissions open. Twelve chapters per playthrough use16Tasks/64activities, eight
+private memories, recurring companions, eight useful coordinated armor pieces,
+four fits, earned40/46/50 refits, the oath charm and memorial/title.
+Native Tasks authorize progress; stable receipts and atomic refits preserve
+complete item instances. All309,871old cached items and unrelated spell records
+are preserved;128armor afterimages and the129new items verify. Thirteen compiled
+controls, real MariaDB/24DBI checks,53quest assertions and32native combat runs pass.
+Signed2026110701 is published: all148HTTPS assets, signature, preserved38older
+notes and current proxy/catalog pair verify. Wiki20261107-last-lantern-v2 has613
+files, retaining unrelated current content; the private guide's journal-only
+correction preserves its four assets/access rules. Fully exit the game, press
+launcher Play, and hail the Ancient Chronicler in East Commonlands at level20.
+Normal-player paths, scene/pathing/brand, group/pet/SSF, armor rendering and full
+combined-balance acceptance remain OPEN. No stale player snapshot was restored.
+[Deployment, forward recovery and exact QA](adventure-journal/release-20261107/README.md).
+
+## November7 — Advanced loot repair published for live QA
+
+Owner-approved main PR418/af4170d8 and signed2026110605/proxy0.13.5 are published.
+Filters/skin reload auto-open, off-page growth, typed Search,32px icons and main
+Inspect are repaired. Signature/all148HTTPS assets and actual runtime pair pass;
+145other descriptors/URLs/history remain. All five services are unchanged, with
+no server restart, SQL/cache/player or installed-client write. Fully exit EQ and
+use launcher Play. Wiki510public files/security/private denials and rollback
+verify,507files preserved. Native visual/gameplay acceptance remains pending.
+[Release, recovery and exact QA](releases/advanced-loot-bugs-20261106/README.md).
+
+## November6 — Instance Keeper Raid/Grind repair deployed for live QA
+
+Owner-approved main PR415/44a8247d is deployed on OVH; player access is open.
+Zoneb3ec16082368e0d1 preserves the current automatic Stats/#augstats command archive,
+signed client and world/shared_memory pair. All12zone hashes,51schema/671content
+checks, all441actual live item-cache guards, unchanged content/rules/cache/commands
+and104saved-state table boot model verify.
+Fresh stopped backup integrity and one expected market rotation passed. No SQL,
+cache regeneration, client update or player/run snapshot restore. Owner entry,
+complete-run and balance acceptance remain open. Public wiki repair note/guide
+verifies all510HTTPS files,507preserved, with rollback/private-route safeguards.
+[Release, recovery and exact QA](dungeons/readiness-20261106/README.md).
+
+## November6 — single Shield Block display published
+
+Owner requests one plain Shield Block total. Published2026110604 removes the
+redundant augment row, retains normal font and includes augment bonuses in the
+same total. Signature/148descriptors/served XML+pair and147retained hashes verify; wiki510files
+and unchanged services pass. Native/DLL/runtime unchanged; no restart. [QA and evidence](releases/character-stats-shield-block-20261106/README.md).
+
+## November6 — Stats function reported; font correction published
+
+Owner confirms Stats functions. Smaller added rows are corrected to the native
+font/row height; Hunt aug block names the portion already included in total block.
+Signed2026110603 is published/verified: Inventory XML only;147assets and proxy0.13.4
+retained. All148HTTPS hashes/signature/pair verify, wiki510files/private guards pass.
+Native runtime/services were not restarted.
+Revised font/scroll/resize QA remains open. [Details](releases/character-stats-font-20261106/README.md).
+
+## November6 — automatic equipped Stats deployed; owner QA open
+
+Main PR410/313d497c is deployed on OVH with access reopened. Inventory Stats has
+server-backed totals/caps, Shield Block, strongest Hunt contribution, relative
+Dodge, item focus potential and worn Faerune. Refresh is silent and automatic.
+#augstats remains a diagnostic fallback. No gameplay power, loot, player-data,
+cache, rule or command-setting change. Native zone ea6ad532 retains compatible
+world/shared_memory. Stopped backup, saved-state/content/native checks passed.
+
+Signed2026110602/proxy0.13.4 is published:148hosted assets/signature/pair verified;
+only DLL/catalog/Inventory XML changed,145other descriptors/URLs preserved.
+Fully EXIT EQ/use launcher Play; relog alone cannot replace the loaded DLL.
+Wiki20261106-character-stats-v1 passed510-file/rollback/private-download/service
+checks. [Details and exact Palwar/The Hole QA](releases/character-stats-window-20261106/README.md).
+Native pixels, scrolling, actual live refresh and owner gameplay acceptance remain
+open. Automated native fixtures and delivery checks are separate from acceptance.
+
+## November6 follow-up — augment descriptions/totals live; owner QA open
+
+Main PR408/3343d6c8 is deployed on OVH; access is open. The self-only #augstats
+report shows actual equipped Shield Block, Shielding and other combat totals,
+current caps/headroom and stacking. No item power, drops or cache changes.
+Signed client2026110601/proxy0.13.3 is published: all148HTTPS assets/signature/pair
+verified;146unrelated assets preserved. Fully EXIT EQ/use launcher Play for
+normal item Description text showing +1% Polished/Exalted and +2% Ascension Hunt
+shield block, worn-socket/shield requirements and strongest-only stacking.
+
+Wiki20261106-augment-description-v1 passed510-file publication, private-download/
+service preservation and rollback checks. [Details and exact native QA](releases/augment-item-window-20261106/README.md).
+Native visible/gameplay acceptance remains open; isolated native text checks
+and delivery verification are separate from owner acceptance.
+
+## November 6 — Augments deployed; live QA open
+
+Owner-approved augment-only main PR #406 is deployed on OVH; player access is open.
+All 232 item updates, zone 48/186 enables, matching native image and shared cache
+passed verification. All 309,639 unrelated cache definitions were preserved.
+Fifty Classic pools and both expeditions now use 1.5% augment rolls for any
+unowned killable NPC, including guards and scripted adds; six dormant pools stay
+disabled. Gear eligibility remains separate. Accepted exotic icons use stock
+client assets: no download required, fully relog before testing.
+
+Wiki release `20261106-augment-audit-v2` passed full 510-file public verification
+and rollback rehearsal. [Full augment list](https://wiki.nightcapgame.org/augment-audit.html),
+[release receipts and live QA steps](releases/augment-audit-20261106/README.md).
+Artwork accepted; gameplay/balance acceptance remains open. Separate capacity
+configuration was excluded. Existing world/shared_memory and signed client retained.
 
 ## Power Source training display — November 4, deployed
 
@@ -1345,16 +1615,13 @@ verify; only the pet UI changed from 2026100103. Production services and other
 assets are preserved. Close the game and click Play in the normal launcher to
 apply it. Existing saved window sizes remain; resize down if needed. Rendered
 acceptance remains open in the [repair report](releases/pet-window-layout-20261001.md).
-## Adventure Journal / Epic 0.5 candidate
+## Adventure Journal / Epic0.5 — current Last Lantern release
 
-The [Adventure Journal](adventure-journal/README.md) adds eight native tasks and
-one archetype charm through the EC Chronicler. Guardian, Striker, Arcanist,
-Warden and Binder are earned independently of primary class, with one durable
-shared cooldown and hub-only attunement changes. The release gate starts
-disabled. Content, quest, native-function and disposable database checks are
-recorded with the candidate; client spells are staged separately. Native client
-and balance acceptance remain open in the [exact QA route](adventure-journal/QA.md).
-This entry does not record a production deployment.
+The original eight-task foundation is superseded by the November7 installed
+[Last Lantern campaign](adventure-journal/release-20261107/README.md). Use its
+paired operator and [normal-player QA](adventure-journal/release-20261107/CAMPAIGN-QA.md),
+including the level50 continuation and earned outfit; do not install the old
+prototype migration independently. Deployment is verified; player acceptance is open.
 
 ## Character-selection crash repair deployed for owner QA
 
@@ -1693,7 +1960,7 @@ This source promotion does not deploy a client or enable the default preview.
 | AA XP | Minimum level 1 survives matching world startup | Actual XP award/allocation and persistence |
 | Waypoints | Marker discovery quest and relocated PoK travel service | Discovery, recall, safe arrivals and Explorer completion |
 
-[Exact live QA checklist](releases/live-qa-20260915/QA.md) Â·
+[Exact live QA checklist](releases/live-qa-20260915/QA.md) ·
 [Deployment and rollback](releases/live-qa-20260915/README.md).
 The server release entered dev/test in PR #49. The owner subsequently authorized
 all gameplay to move to main for live testing; [promotion record](releases/main-live-qa-20260915.md).

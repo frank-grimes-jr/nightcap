@@ -1,0 +1,294 @@
+{
+  "full-final-v3-analysis.json": {
+    "passed": true,
+    "mode": "full-final-v3",
+    "pressure_pairs_per_code": 400,
+    "exact_same_gear_unchanged_spell_cells": {
+      "200": 80,
+      "12": 20,
+      "15": 300
+    },
+    "offense_code_controls": 140,
+    "outcomes": {
+      "baseline": {
+        "before": {
+          "duration": 400
+        },
+        "after": {
+          "duration": 400
+        }
+      },
+      "candidate": {
+        "before": {
+          "duration": 400
+        },
+        "after": {
+          "duration": 400
+        }
+      }
+    },
+    "input_sha256": "adacc393284c0a33f6296ff1187e6d6aa63854e78fa3b29acc6b1a47efec615d",
+    "limits": "Controlled primary-hand NPC pressure with real cast completion and combat regen, not full NPC AI/bash/raid encounters. Effective healing depends on damage and fight length; increased healing amount alone is not increased survival. Owner gameplay acceptance open."
+  },
+  "augment-final-v3-analysis.json": {
+    "passed": true,
+    "mode": "augment-final-v3",
+    "pressure_pairs_per_code": 480,
+    "exact_same_gear_unchanged_spell_cells": {
+      "15": 480
+    },
+    "offense_code_controls": 0,
+    "outcomes": {
+      "baseline": {
+        "before": {
+          "duration": 471,
+          "player_death": 9
+        },
+        "after": {
+          "duration": 480
+        }
+      },
+      "candidate": {
+        "before": {
+          "duration": 475,
+          "player_death": 5
+        },
+        "after": {
+          "duration": 480
+        }
+      }
+    },
+    "input_sha256": "88416b9a10f0b19cc7defbb26eb0e98d63649d4b5df3fa228cf53aad4b430cfe",
+    "limits": "Controlled primary-hand NPC pressure with real cast completion and combat regen, not full NPC AI/bash/raid encounters. Effective healing depends on damage and fight length; increased healing amount alone is not increased survival. Owner gameplay acceptance open."
+  },
+  "controls-final-v3-analysis.json": {
+    "passed": true,
+    "same_gear_cells": 6,
+    "unchanged_nonLight_spells": 18,
+    "unchanged_Paladin_proc_cells": 36,
+    "controls": "native completed-cast sympathetic once-only5% capped48, duplicate slot receipt maximum, overheal2, worn precedence, six proc ranks, native750+Hunt headroom cap",
+    "gear_cells": [
+      {
+        "id": "aug-plain-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "before",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 96,
+        "spell_damage": 82
+      },
+      {
+        "id": "aug-plain-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "after",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 235,
+        "spell_damage": 180
+      },
+      {
+        "id": "aug-healing-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "before",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 459,
+        "spell_damage": 357
+      },
+      {
+        "id": "aug-healing-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "after",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 598,
+        "spell_damage": 455
+      },
+      {
+        "id": "aug-dodging-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "before",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 379,
+        "spell_damage": 357
+      },
+      {
+        "id": "aug-dodging-1-raid-palwar-aa0-spell17-seed1",
+        "gear": "after",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 518,
+        "spell_damage": 455
+      }
+    ],
+    "limits": "Synthetic5000stat chest clones test engine caps only; not obtainable gear. This is formula/delivery validation, not encounters."
+  },
+  "controls-final-v3-headroom-analysis.json": {
+    "passed": true,
+    "same_gear_cells": 4,
+    "unchanged_nonLight_spells": 12,
+    "unchanged_Paladin_proc_cells": 24,
+    "controls": "native completed-cast sympathetic once-only5% capped48, duplicate slot receipt maximum, overheal2, worn precedence, six proc ranks, native750+Hunt headroom cap",
+    "gear_cells": [
+      {
+        "id": "hunt-healing_headroom",
+        "gear": "before",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 780,
+          "heal_headroom": 30,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 144,
+        "spell_damage": 82
+      },
+      {
+        "id": "hunt-healing_headroom",
+        "gear": "after",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 780,
+          "heal_headroom": 30,
+          "spell_damage": 750,
+          "spell_headroom": 0
+        },
+        "heal_amount": 283,
+        "spell_damage": 180
+      },
+      {
+        "id": "hunt-spell_headroom",
+        "gear": "before",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 780,
+          "spell_headroom": 30
+        },
+        "heal_amount": 96,
+        "spell_damage": 130
+      },
+      {
+        "id": "hunt-spell_headroom",
+        "gear": "after",
+        "caps": {
+          "base_heal_cap": 750,
+          "base_spell_cap": 750,
+          "heal": 750,
+          "heal_headroom": 0,
+          "spell_damage": 780,
+          "spell_headroom": 30
+        },
+        "heal_amount": 235,
+        "spell_damage": 228
+      }
+    ],
+    "limits": "Synthetic5000stat chest clones test engine caps only; not obtainable gear. This is formula/delivery validation, not encounters."
+  },
+  "final-evidence-verification.json": {
+    "passed": true,
+    "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+    "verified": [
+      {
+        "mode": "full",
+        "tag": "final-v3",
+        "code": "baseline",
+        "pairs": 470,
+        "receipt_sha256": "bd74b49794a220b2057e311d3ba30d14ab3c1540386fd70d7ed7dc7796dbfc71"
+      },
+      {
+        "mode": "full",
+        "tag": "final-v3",
+        "code": "candidate",
+        "pairs": 470,
+        "receipt_sha256": "a2ab48cce072a28a2af84bbe692c505747bcd30520f450d826ce57e922b94efc"
+      },
+      {
+        "mode": "augment",
+        "tag": "final-v3",
+        "code": "baseline",
+        "pairs": 480,
+        "receipt_sha256": "f44ad9e2499539385219a9de4c65a859ca0940557ab692b647977b4ed0a3b467"
+      },
+      {
+        "mode": "augment",
+        "tag": "final-v3",
+        "code": "candidate",
+        "pairs": 480,
+        "receipt_sha256": "1ca903fe6e79312b51e99796aab419f483a615fbecf65fab703d886ecd3e99ca"
+      },
+      {
+        "mode": "controls",
+        "tag": "final-v3",
+        "code": "baseline",
+        "pairs": 3,
+        "receipt_sha256": "15051601f7c7b3ad093c6670bba295678f0c8bfa9f1876ba651e4545ef919e83"
+      },
+      {
+        "mode": "controls",
+        "tag": "final-v3",
+        "code": "candidate",
+        "pairs": 3,
+        "receipt_sha256": "956f35efb6458e8001173de2879d0b9e866549f111eadf344310556532e1c3d7"
+      },
+      {
+        "mode": "controls",
+        "tag": "final-v3-headroom",
+        "code": "baseline",
+        "pairs": 2,
+        "receipt_sha256": "a4dcc3fe56f6a76ce7b0fe0dcde358d9e19511b0abec7223049c9b6cac81d964"
+      },
+      {
+        "mode": "controls",
+        "tag": "final-v3-headroom",
+        "code": "candidate",
+        "pairs": 2,
+        "receipt_sha256": "3595f7b08499d172c4e9529d3032047c4c37f1d04ca45d01c75cf624460ae223"
+      }
+    ],
+    "fixture_rows": {
+      "account": 0,
+      "character_data": 0,
+      "character_alternate_abilities": 0,
+      "timers": 0
+    },
+    "deployment": "not performed by diagnostic workflow",
+    "owner_gameplay_acceptance": "open"
+  }
+}

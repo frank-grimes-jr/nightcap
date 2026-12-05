@@ -1,3 +1,4 @@
+#include "zone/earned_titles.h"
 #include "command.h"
 
 #include "common/data_bucket.h"
@@ -79,10 +80,12 @@ int command_init(void)
 	}
 
 	if (
+		command_add("titles", "[page] - View earned titles and their requirements.", AccountStatus::Player, command_titles) ||
 		command_add("itemxp", "View training progress for the item in your Power Source slot.", AccountStatus::Player, command_itemxp) ||
 		command_add("factions", "[page] [name] or target - View your faction standings, values and bars.", AccountStatus::Player, command_factions) ||
 		command_add("nightcappet", "Manage your pet armor.", AccountStatus::Player, command_nightcappet) ||
 		command_add("nightcapui", "Refresh your class display.", AccountStatus::Player, command_nightcapui) ||
+		command_add("augstats", "Show equipped combat bonuses and augment stacking.", AccountStatus::Player, command_augstats) ||
 		command_add("aaexp", "[0-100|off] - Set the %% of combat XP routed to AA (the client hides this toggle below level 51)", AccountStatus::Player, command_aa_exp) ||
 		command_add("advloot", "Advanced loot window protocol", AccountStatus::Player, command_advloot) ||
 		command_add("zoneforge", "Combine three identical zone rewards into the next quality.", AccountStatus::Player, command_zoneforge) ||
@@ -213,6 +216,7 @@ int command_init(void)
 		command_add("scribespell", "[Spell ID] - Scribe a spell by ID to your or your target's spell book.", AccountStatus::GMCoder, command_scribespell) ||
 		command_add("scribespells", "[Max level] [Min level] - Scribe all spells for you or your player target that are usable by them, up to level specified. (may freeze client for a few seconds)", AccountStatus::GMLeadAdmin, command_scribespells) ||
 		command_add("bazaar", "Post items, manage listings and collect sale proceeds in East Commonlands", AccountStatus::Player, command_bazaar) ||
+		command_add("sortbags", "Sort ordinary carried bags by category and name.", AccountStatus::Player, command_sort_bags) ||
 		command_add("sellall", "Sell carried loot (keeps containers, food, drink, and spell reagents; uses current resale rules)", AccountStatus::Player, command_sell_all) ||
 		command_add("sendzonespawns", "Refresh spawn list for all clients in zone", AccountStatus::GMLeadAdmin, command_sendzonespawns) ||
 		command_add("sensetrap", "Analog for ldon sense trap for the newer clients since we still don't have it working.", AccountStatus::Player, command_sensetrap) ||
@@ -498,6 +502,16 @@ int command_realdispatch(Client *c, std::string message, bool ignore_status)
 			c->Message(Chat::White, "Your status is not high enough to use this subcommand.");
 			return -1;
 		}
+	}
+
+	// A bounded, self-only presentation poll must not fire quest command events
+	// or generate a persistent GM-command record on periodic refresh. Permission
+	// and subcommand access checks above still apply; all other commands retain
+	// their existing callbacks/audit behavior.
+	if (current_command->function == command_nightcapui && sep.argnum == 1 &&
+		(!strcmp(sep.arg[1], "stats") || !strcmp(sep.arg[1], "inventory"))) {
+		current_command->function(c, &sep);
+		return 0;
 	}
 
 	if (current_command->admin >= COMMANDS_LOGGING_MIN_STATUS) {
@@ -788,4 +802,10 @@ void command_bot(Client *c, const Seperator *sep)
 	} else {
 		c->Message(Chat::Red, "Bots are disabled on this server.");
 	}
+}
+
+void command_titles(Client *c, const Seperator *sep)
+{
+	if (sep->argnum>1 || (sep->argnum==1 && !sep->IsNumber(1))) { c->Message(Chat::White,"Usage: #titles [page]"); return; }
+	NightcapTitles::Show(c,sep->argnum ? Strings::ToUnsignedInt(sep->arg[1]) : 1);
 }

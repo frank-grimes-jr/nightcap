@@ -1,0 +1,8 @@
+{
+  "result": "REVIEW REQUIRED",
+  "source_ref": "346d319757445143db13a00346661277b4241327",
+  "include_worktree": true,
+  "full_output": "artifacts/item-attunement-all-20261204/wiki-refresh.json",
+  "full_output_sha256": "f82facd609632bcf4e2d4279a9624238de0aed07075c553bcc65b5fddb8c506c",
+  "scope": "Reviewed all authored guides, Home/Features/commands, generated item/zone catalogs, values and release labels for all-points activation. Four affected source sections updated; historical October24 backlog remains review-required. Public site not published."
+}

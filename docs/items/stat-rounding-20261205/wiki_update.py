@@ -26,9 +26,9 @@ def main():
   path.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  if a.deployed:
   path=ROOT/'wiki/catalog.json';d=json.loads(path.read_bytes());rows={r['id']:policy.apply(r) for r in json.loads(gzip.decompress((HERE/'catalog.json.gz').read_bytes()))['items']}
-  mapping={'AC':'ac','HP':'hp','Mana':'mana','Healing Amount':'healamt','Spell Damage':'spelldmg'}
+  mapping={'Armor class':'ac','AC':'ac','HP':'hp','Mana':'mana','Healing Amount':'healamt','Spell Damage':'spelldmg'}
   for label,field in [('STR','astr'),('STA','asta'),('AGI','aagi'),('DEX','adex'),('WIS','awis'),('INT','aint'),('CHA','acha')]:mapping[label]=field;mapping['Heroic '+label]='heroic_'+label.lower()
-  for label in ('MR','FR','CR','DR','PR'):mapping['Heroic '+label]='heroic_'+label.lower()
+  for key,field in [('magic','mr'),('fire','fr'),('cold','cr'),('disease','dr'),('poison','pr')]:mapping['Heroic '+key+' resist']='heroic_'+field
   for r in d['items']+d.get('chapterhouse',{}).get('items',[]):
    if r['id'] not in rows:continue
    after=rows[r['id']]

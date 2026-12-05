@@ -1,3 +1,5 @@
+#include "zone/earned_titles.h"
+#include "common/cairnwright.h"
 #include "zone/advanced_loot.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.org)
@@ -2308,13 +2310,14 @@ void Client::SetSkill(EQ::skills::SkillType skillid, uint16 value) {
 		return;
 	m_pp.skills[skillid] = value; // We need to be able to #setskill 254 and 255 to reset skills
 
-	database.SaveCharacterSkill(CharacterID(), skillid, value);
+	const bool skill_saved = database.SaveCharacterSkill(CharacterID(), skillid, value);
 	auto outapp = new EQApplicationPacket(OP_SkillUpdate, sizeof(SkillUpdate_Struct));
 	SkillUpdate_Struct* skill = (SkillUpdate_Struct*)outapp->pBuffer;
 	skill->skillId=skillid;
 	skill->value=value;
 	QueuePacket(outapp);
 	safe_delete(outapp);
+	if (skill_saved) { NightcapTitles::CheckSkill(this, static_cast<unsigned>(skillid)); }
 }
 
 // Commands, quests and native AA controls share eligibility and percentage
@@ -3491,11 +3494,34 @@ bool Client::HasSkill(EQ::skills::SkillType skill_id) const
 	return GetSkill(skill_id) > 0 && CanHaveSkill(skill_id);
 }
 
+void Client::ScribeCairnwrightSpells()
+{
+	if (!m_multiclass_state_valid || !IsMulticlassMember(Cairnwright::ClassId)) {
+		return;
+	}
+	for (auto spell_id : {Cairnwright::StrikeCairn, Cairnwright::SoundTheSeam}) {
+		if (!IsValidSpell(spell_id) || HasSpellScribed(spell_id)) {
+			continue;
+		}
+		// Preserve every occupied slot, including a spell missing from this cache.
+		int slot = 0;
+		while (slot < EQ::spells::SPELLBOOK_SIZE && m_pp.spell_book[slot] != UINT32_MAX) {
+			++slot;
+		}
+		if (slot == EQ::spells::SPELLBOOK_SIZE) {
+			Message(Chat::Yellow, "Your spellbook is full. Free a slot and re-enter the zone to learn your Cairnwright spells.");
+			return;
+		}
+		ScribeSpell(spell_id, slot);
+	}
+}
+
 uint32 Client::ReconcileMulticlassSkills()
 {
 	const auto previous_class2 = GetClass2();
 	const auto previous_class3 = GetClass3();
 	LoadMulticlassMask();
+	ScribeCairnwrightSpells();
 
 	const auto held_classes = GetMulticlassList();
 	std::vector<EQ::skills::NativeSkillSeedCandidate> candidates;
@@ -11036,6 +11062,8 @@ void Client::Fling(float value, float target_x, float target_y, float target_z, 
 
 std::vector<int> Client::GetLearnableDisciplines(uint8 min_level, uint8 max_level) {
 	std::vector<int> learnable_disciplines;
+	// Only stock primary disciplines have entries in the RoF2 spell table.
+	if (!m_pp.class_ || m_pp.class_ > 16) { return learnable_disciplines; }
 	for (uint16 spell_id = 0; spell_id < SPDAT_RECORDS; ++spell_id) {
 		bool learnable = true;
 		if (!IsValidSpell(spell_id)) {
@@ -11105,6 +11133,20 @@ std::vector<int> Client::GetMemmedSpells() {
 
 std::vector<int> Client::GetScribeableSpells(uint8 min_level, uint8 max_level) {
 	std::vector<int> scribeable_spells;
+	if (m_pp.class_ == Cairnwright::ClassId) {
+		// Both starting spells are unranked, level one and granted on entry.
+		// Use the same quest restrictions when a caller enumerates the book.
+		if (min_level > 1) { return scribeable_spells; }
+		for (auto id : {Cairnwright::StrikeCairn, Cairnwright::SoundTheSeam}) {
+			if (IsValidSpell(id) && !HasSpellScribed(id) &&
+				(!RuleB(Spells, EnableSpellGlobals) || SpellGlobalCheck(id, CharacterID())) &&
+				(!RuleB(Spells, EnableSpellBuckets) || SpellBucketCheck(id, CharacterID()))) {
+				scribeable_spells.push_back(id);
+			}
+		}
+		return scribeable_spells;
+	}
+	if (!m_pp.class_ || m_pp.class_ > 16) { return scribeable_spells; }
 	std::unordered_map<uint32, std::vector<uint16>> spell_group_cache = LoadSpellGroupCache(min_level, max_level);
 
 	for (uint16 spell_id = 0; spell_id < SPDAT_RECORDS; ++spell_id) {

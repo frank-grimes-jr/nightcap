@@ -1,0 +1,34 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive"
+  ],
+  "receipt": {
+    "result": "PASS",
+    "manifest": "3885a0d378649fac27e2e2f487455d68e56f6795e4c4726f10e0c7a8224ed009",
+    "baseline": "sha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf",
+    "candidate": "sha256:5c1edd63cefc47568ef4a856a964630da7d47797ee735f159006bdb28d1a15f7",
+    "binaries": {
+      "zone": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+    },
+    "rehearsal": {
+      "records": 324798,
+      "changed": 2614,
+      "unchanged": 322184,
+      "items_sha256": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546"
+    },
+    "headroom": {
+      "required": {
+        "root": 1368454920,
+        "archive": 3039239560
+      },
+      "root_free": 1625800704,
+      "archive_free": 25912037376,
+      "clone_estimate": 507330560
+    }
+  },
+  "log_tail": "ts_def.lua\": \"ad7c19492688e299c2eb0beffac5b86cf7e0eee678c9a997ddff6f8a09e534d6\", \"lua_modules/thread_manager.lua\": \"129e2dabd0f0216c47e5eede3d2b06199e5f09c345e9557965f611ac8d0ed0c6\", \"lua_modules/json.lua\": \"da3904215827ebd8ccfb073e340392d2a7302b132d6cb239492a22a49b78adc5\", \"lua_modules/ellipse_box.lua\": \"d8ed456fa809333fbd617685ddbeda08f09759e3f769121d7d616a6e1df0b52d\", \"lua_modules/directional.lua\": \"14fbc3c8544b827bb2bc9a642b9870c8e8c8d66ba51ff43ece82aa7c3c2d1ac5\", \"lua_modules/general_ext.lua\": \"4d3e617564c5874166f19ee8fae5a1f21e82a12942b75f3b2102e9054276c89a\", \"lua_modules/mob_ext.lua\": \"956af71c99a138845e15b4cc701594e4b7a7bfbdc8ec422ce1b9f27506bcbb85\", \"lua_modules/npc_ext.lua\": \"692a11850700541b375ca5d39cfcb45a49113c16bb6624ee4c378b263ee897e8\", \"lua_modules/instance_requests.lua\": \"7cb053d7215e227209edfe856432b0042305f6a077d86fd59014d8cbd3d55b2b\", \"lua_modules/string_ext.lua\": \"76da71e5faaf109beaa2d109598c3254eeb56e7c07e0b25da22754048c94a660\", \"lua_modules/mpg_helper.lua\": \"2684e23218e88f0d74577fc685eeb98fb8f552e846ca2725206cad6d0cfb240a\", \"lua_modules/entity_list_ext.lua\": \"c529332da741fbd66639c566dbeadd52f13ab98b459accca701e8cafba9ad566\", \"lua_modules/command.lua\": \"fb7c357935c64aa4cba304e22a4e0fff17f66ac06f0c702c47bb738d3dcd0681\", \"lua_modules/nightcap_dungeons.lua\": \"7bded6e8ad4dae6ecac00aadb17ab9f01bc1957f566981f6f1d168937c435636\", \"lua_modules/items.lua\": \"7bfcd2948fa69535a070333840e86875c4eb0755a047e77302ca336e7fce1f9a\", \"lua_modules/aa_box.lua\": \"93485c42cdc4cacb97aac1c91af12cb760dad51410fe02f40c4ff256dc7adf21\", \"lua_modules/constants/instance_versions.lua\": \"c4aedc1aeaa006e40a82fb4f166cc995ba3477ddf5c92519d4e38f7637a1a639\", \"lua_modules/commands/time_left.lua\": \"05e8a194a3ac4eeebe39996f6f29b2cf6e45700f441dd219f057e8fe49a0c015\", \"lua_modules/commands/hotzone.lua\": \"444e970b559d4c910e3e4548d8aca49ba48ac292fab4b58d80d0bda7dedb03d5\", \"lua_modules/commands/endurance.lua\": \"9c67c2f5c36c43218f199e6aa9819bd572048bc4d7f11b7144ed32d58156f7f3\", \"lua_modules/commands/don.lua\": \"f73daedadedf0264befb32251589c0dcdc861ef7a6a367a715e6ad6d9cf939c1\", \"lua_modules/commands/lockouts.lua\": \"a6151e422445f141abaa7086729ece0eaebf714bfe59ff09643c267ed7151bb3\"}, \"rehearsal\": {\"records\": 324798, \"changed\": 2614, \"unchanged\": 322184, \"items_sha256\": \"539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546\"}, \"headroom\": {\"required\": {\"root\": 1368454920, \"archive\": 3039239560}, \"root_free\": 1625800704, \"archive_free\": 25912037376, \"clone_estimate\": 507330560}}\n",
+  "activation_exists": false
+}

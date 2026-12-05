@@ -1,0 +1,68 @@
+{
+  "production": {
+    "status": "PASS",
+    "target": "production",
+    "base_zone": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+    "zone": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+    "source_before": {
+      "common/item_xp_aa.h": null,
+      "common/item_xp_inventory.h": "3eff5c7627a70738438c31fa558be7464f08b804f96f684b1ba4c561af51727e",
+      "common/nightcap_aa_policy.h": "bed1570a57a2dc61f3a90b280cd0635a57e23419f8c78552c3221f3e8ac3e400",
+      "zone/aa.cpp": "ed5c561db40e81ef6126bc9a6fbbe6434401c2199ca2567c3acabc133fa07532",
+      "zone/advanced_loot_inventory.cpp": "fea1c8fa368fad1134ab93558fe58cdae51f1a5e27e92545bef071d1513cd716",
+      "zone/advanced_loot_inventory.h": "f3da731f4a383e1b873bd9187ea877db0750786c1836e476a99400cbd498d7a3"
+    },
+    "source_after": {
+      "common/item_xp_aa.h": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393",
+      "common/item_xp_inventory.h": "66c779bb5b7be81ea6f43aab81ed1c62fae7420849294c8385f0151e057ec456",
+      "common/nightcap_aa_policy.h": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061",
+      "zone/aa.cpp": "e34b3be8b0b1ae1a6db861ea35683e7a2c9af740bec84b7e2ae529e79e61ed57",
+      "zone/advanced_loot_inventory.cpp": "154f0c5685590f279714a52a432ac8a3d0d846c23a49f35db104c198725b8aaf",
+      "zone/advanced_loot_inventory.h": "263d54fbd24f823e107d442c83231b9ca87406532273a73f565099b94a425ede"
+    },
+    "approved_patch": "e1fdd69714fc80a8a5ef39b72965669a23332c4a4cfe86f0d2f1b4616e3af5f7",
+    "retained_link_inputs": 142,
+    "total_link_inputs": 144,
+    "vfs_sha256": "15b750ffd7a8bfe2d258079eccf1de3c5e37906276837dfb3dc91f78b5879225",
+    "smoke": {
+      "exit_code": 1,
+      "reached": "configuration load",
+      "missing_config_rejected": true
+    },
+    "scope": "Linked candidate only; no installation or runtime changes",
+    "full_receipt_sha256": "b6a8c7b85eb2cf9adda52e02d44fbe6811c32f7e536d1bc0a2a5769e6a08c03d"
+  },
+  "local": {
+    "status": "PASS",
+    "target": "local",
+    "base_zone": "a2653757a57698e1bdbbd140d75afab879a6fa6a02c5ffad8347ad01547c0dc1",
+    "zone": "f75098f92af58cddba8330830f50a4e5e72b19b7510dae10de85f48124c051fe",
+    "source_before": {
+      "common/item_xp_aa.h": null,
+      "common/item_xp_inventory.h": "3eff5c7627a70738438c31fa558be7464f08b804f96f684b1ba4c561af51727e",
+      "common/nightcap_aa_policy.h": "bed1570a57a2dc61f3a90b280cd0635a57e23419f8c78552c3221f3e8ac3e400",
+      "zone/aa.cpp": "ed5c561db40e81ef6126bc9a6fbbe6434401c2199ca2567c3acabc133fa07532",
+      "zone/advanced_loot_inventory.cpp": "fea1c8fa368fad1134ab93558fe58cdae51f1a5e27e92545bef071d1513cd716",
+      "zone/advanced_loot_inventory.h": "f3da731f4a383e1b873bd9187ea877db0750786c1836e476a99400cbd498d7a3"
+    },
+    "source_after": {
+      "common/item_xp_aa.h": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393",
+      "common/item_xp_inventory.h": "66c779bb5b7be81ea6f43aab81ed1c62fae7420849294c8385f0151e057ec456",
+      "common/nightcap_aa_policy.h": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061",
+      "zone/aa.cpp": "e34b3be8b0b1ae1a6db861ea35683e7a2c9af740bec84b7e2ae529e79e61ed57",
+      "zone/advanced_loot_inventory.cpp": "154f0c5685590f279714a52a432ac8a3d0d846c23a49f35db104c198725b8aaf",
+      "zone/advanced_loot_inventory.h": "263d54fbd24f823e107d442c83231b9ca87406532273a73f565099b94a425ede"
+    },
+    "approved_patch": "e1fdd69714fc80a8a5ef39b72965669a23332c4a4cfe86f0d2f1b4616e3af5f7",
+    "retained_link_inputs": 142,
+    "total_link_inputs": 144,
+    "vfs_sha256": "27f314054d519e5bef178dee2759fb20d9437c599442765a8c058604190956c6",
+    "smoke": {
+      "exit_code": 1,
+      "reached": "configuration load",
+      "missing_config_rejected": true
+    },
+    "scope": "Linked candidate only; no installation or runtime changes",
+    "full_receipt_sha256": "34d512a54e602442ba429b475490b0642958b3267343e4c3377e8969d9a93310"
+  }
+}

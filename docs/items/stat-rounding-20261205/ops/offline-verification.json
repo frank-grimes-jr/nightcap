@@ -1,0 +1,32 @@
+{
+  "status": "PASS; staged only, no activation",
+  "date": "2026-12-05",
+  "command": "python docs/items/stat-rounding-20261205/ops/test_ops.py",
+  "tests": 21,
+  "external_transports_during_packaged_import_smoke": "disabled",
+  "syntax_check": "python -m compileall -q docs/items/stat-rounding-20261205/ops",
+  "whitespace_check": "git diff --check -- docs/items/stat-rounding-20261205/ops",
+  "independent_review": {
+    "status": "reviewer approved for isolated rehearsal after fixes",
+    "fixed": [
+      "LocalDev recovery after original config restoration but before opening",
+      "Production current-generation Lua/native/database log patterns on stdout and stderr",
+      "Production private and mounted config identity before maintenance",
+      "Durable POSIX receipt parent-directory fsync"
+    ],
+    "headless_claude_opus": "Read-only review attempted; API unavailable (FailedToOpenSocket)",
+    "additional_fixes": [
+      "Explicit reviewed historical LocalDev restart counter 1; new increments rejected and controlled boots require zero",
+      "Verified in-container GNU timeout wraps MariaDB for both isolated and stopped SQL, bounding DB session across stdin streaming",
+      "Prepared generation and restart counter rechecked after admission drain",
+      "LocalDev root/archive reserves summed when sharing one volume"
+    ],
+    "remaining_caveat": "Externally observe full-scale timings and never replay an uncertain transition"
+  },
+  "not_claimed": [
+    "Fresh environment read-only capture completion",
+    "Full public-content isolated migration/native-cache rehearsal completion",
+    "LocalDev or production activation",
+    "Owner gameplay acceptance"
+  ]
+}

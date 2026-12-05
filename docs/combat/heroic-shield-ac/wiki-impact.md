@@ -1,3 +1,7 @@
+## December 4 deployment review
+
+The four task-owned sections now describe deployed behavior, while retaining open gameplay testing. Home, Commands, Launcher, multiclass/pets, acquisition and numeric item/zone catalogs have no changed instructions or values. Public publication remains pending; this request authorizes main/server deployment only. Historical source drift remains review-required. The earlier candidate review below is retained as dated evidence.
+
 # Heroic STR and shield AC wiki impact
 
 Reviewed December 3, 2026 against the current heroic-shield-ac worktree, including uncommitted source. This is a candidate, not a deployment or public publication receipt. Owner gameplay acceptance is OPEN.
@@ -22,3 +26,5 @@ The repository mirror is not the current public publication source. The installe
 `python -B wiki/check_refresh.py --repo . --ref HEAD --include-worktree` returned **REVIEW REQUIRED** (exit 1). Full report: [wiki-refresh.txt](wiki-refresh.txt). The ledger's reviewed date remains October 24; this is historical and current source drift, not a successful global refresh. Do not advance it to conceal unrelated review work.
 
 `python -B -m unittest test_wiki test_refresh` from `wiki/` passed all 20 tests (57.371 seconds). The negative-ref fixture emitted its expected `fatal: Needed a single revision` diagnostic while the suite passed. These checks validate the repository candidate only, not public output, live gameplay, a current public-source rebase or owner encounter acceptance.
+
+December 4 final repository validation: all 20 wiki/refresh tests pass after the deployed sections were updated. Current-source refresh remains REVIEW REQUIRED; production/wiki-refresh.txt retains the report. Public publication was not performed.

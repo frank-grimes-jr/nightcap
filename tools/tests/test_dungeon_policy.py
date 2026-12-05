@@ -4,6 +4,49 @@ import unittest
 import test_free_trade as native
 
 class DungeonPolicy(unittest.TestCase):
+    def test_raid_combat_uses_native_stats(self):
+        zone = native.CODE / "zone"
+        hp = native.body((zone / "mob.cpp").read_text(encoding="utf-8"), "int64 Mob::CalcMaxHP(")
+        set_hp = native.body((zone / "spells.cpp").read_text(encoding="utf-8"), "void Mob::SetHP(")
+        common_damage = native.body((zone / "attack.cpp").read_text(encoding="utf-8"), "void Mob::CommonDamage(")
+        self.assertNotIn("NightcapDungeon::", common_damage)
+        restore = native.body((zone / "zone_save_state.cpp").read_text(encoding="utf-8"), "inline void LoadNPCState(")
+        self.assertIn("n->SetHP(s.hp)", restore)
+        native.FreeTradeTests.compile_run(self, r'''
+#include <cassert>
+#include <cstdint>
+using int64 = int64_t;
+struct Bonus { int HP = 0, PercentMaxHPChange = 0, FlatMaxHPChange = 0; };
+struct Mob {
+    int64 base_hp = 1000, max_hp = 0, current_hp = 0;
+    Bonus itembonuses, spellbonuses, aabonuses;
+    struct {
+        bool InCombat() const { return false; }
+        void ProcessHPEvent(int64, int64) {}
+    } m_combat_record;
+    int64 CalcMaxHP();
+    void SetHP(int64);
+};
+#ifdef _MSC_VER
+// Native HP formulas truncate fractional bonuses to the integer HP type.
+#pragma warning(push)
+#pragma warning(disable: 4244)
+#endif
+''' + hp + '\n#ifdef _MSC_VER\n#pragma warning(pop)\n#endif\n' + set_hp + r'''
+int main() {
+    Mob npc;
+    assert(npc.CalcMaxHP() == 1000);
+    npc.SetHP(1350);
+    assert(npc.current_hp == 1000);
+    npc.SetHP(780);
+    assert(npc.current_hp == 780);
+    npc.itembonuses.HP = 200;
+    npc.spellbonuses.PercentMaxHPChange = 2500;
+    npc.aabonuses.FlatMaxHPChange = 50;
+    assert(npc.CalcMaxHP() == 1550);
+}
+''')
+
     def test_native_policy(self):
         native.FreeTradeTests.compile_run(self, r'''
 #include "common/dungeon_policy.h"
@@ -11,10 +54,6 @@ class DungeonPolicy(unittest.TestCase):
 #include <set>
 int main() {
     using namespace NightcapDungeon;
-    assert(Scale(1000,135)==1350 && Scale(100,115)==115);
-    assert(Scale(-5,115)==-5 && Scale(0,135)==0);
-    assert(Scale(INT64_MAX,135)==INT64_MAX);
-    assert(Scale(1,0)==0 && Scale(1000000000000000000LL,135)==1350000000000000000LL);
     assert(SharedItem(0,0,Quality(3))==0 && BossItem(0,0,Quality(3))==0);
     assert(Roll(1,1,1,0)==0);
     for (unsigned r=0;r<10000;++r) {

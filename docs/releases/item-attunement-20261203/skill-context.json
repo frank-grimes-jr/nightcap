@@ -1,0 +1,88 @@
+{
+  "audited_at": "2026-10-12",
+  "scope": "Reviewed local files; not runtime or player QA evidence",
+  "topics": {
+    "item-attunement": [
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\common\\item_xp_aa.h",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\common\\item_xp_inventory.h",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\common\\nightcap_aa_policy.h",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\zone\\aa.cpp",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\zone\\advanced_loot_inventory.cpp",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\server-mods\\code\\zone\\advanced_loot_inventory.h",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\config\\aa-policy.json",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\aa_tbs_policy.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\item_xp_aa_client.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\tests\\test_item_xp_aa.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\tests\\test_item_xp_aa_database.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\tests\\test_item_xp_native.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\tests\\fixtures\\item_xp_award.cpp",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\tools\\tests\\test_aa_cooldown_identity.py",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\docs\\releases\\item-attunement-20261203\\README.md",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      },
+      {
+        "path": "E:\\EQ_Local_Dev\\_worktrees\\aa-item-experience\\docs\\releases\\item-attunement-20261203\\build.json",
+        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
+        "state": "unchanged"
+      }
+    ]
+  }
+}

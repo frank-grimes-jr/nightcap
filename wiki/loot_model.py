@@ -31,7 +31,8 @@ def quality_outputs(item, items, chances):
         probability = max(0, upper - min(10000, max(0, used))) / 10000
         used += chance
         if probability and item['id'] + offset in items:
-            result[item['id'] + offset] = probability
+            target = item['id'] + offset
+            result[target] = result.get(target, 0) + probability
             result[item['id']] -= probability
     result[item['id']] = round(result[item['id']], 12)
     return {key: value for key, value in result.items() if value > 0}

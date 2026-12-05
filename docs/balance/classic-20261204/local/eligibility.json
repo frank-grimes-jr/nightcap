@@ -1,0 +1,15 @@
+{
+  "captured_utc": "2026-12-04T14:10:11.213080+00:00",
+  "environment": "local",
+  "image": "sha256:0d0cec8f788b7415f47efe2cd48faa08fef0b29b6c42de6ba292f306b6ff3202",
+  "image_ref": "nightcap-local:heroic-shield-ac-20261203",
+  "running": true,
+  "health": "healthy",
+  "policy_sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a",
+  "definitions": 2614,
+  "mismatch_ids": [
+    610215,
+    610338
+  ],
+  "first_error": "Full item before drift: 610215"
+}
