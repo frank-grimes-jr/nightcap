@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-05T16:22:07.754279+00:00",
+  "captured_utc": "2026-12-05T16:38:51.568239+00:00",
   "source": "32313f239e7a385b71d6095b8b42b5d07689904a",
   "candidate_image": {
     "base": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
@@ -33,10 +33,19 @@
     "destination": "ecommons"
   },
   "staged_inputs_sha256": "5ba9d74884bf1b2d74ef633977a7cc7a331862b90ee116106fb38ef9e119f6e6",
-  "prepared": false,
+  "prepared": true,
   "actor": "OVH production",
   "manual_player_qa": "pending",
   "wiki_publication": "pending",
+  "preflight": {
+    "input_hash": "5ba9d74884bf1b2d74ef633977a7cc7a331862b90ee116106fb38ef9e119f6e6",
+    "target": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+    "caches": {
+      "items": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546",
+      "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+    },
+    "players_at_preflight": 0
+  },
   "gameplay_activated": false,
   "authorization_pending": "Paired RoF2 archive staging and launcher publication"
 }

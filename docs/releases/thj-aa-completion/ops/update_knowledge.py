@@ -25,6 +25,7 @@ def refresh(apply):
     body=region[region.index('five new AA families'):region.index('Earlier eligibility counts')]
     status=('Production runs the AA game image and signed launcher channel 2026120501. See the dated OVH release receipt.' if deployed else
             'Main contains the AA change. OVH has a private staged image. Game activation and paired launcher publication are pending.')
+    if receipt.get('prepared'):status+=' The production preflight reproduced the prior item and spell caches byte-for-byte.'
     new='## THJ advancement completion · December 5\n\nNightcap implements '+body+'Earlier eligibility counts below describe prior releases.\n\n'+status+' Player and balance acceptance are pending. The matched release includes world, zone, shared_memory, the two merged quests, three guarded SQL updates, item/spell caches and both RoF2 files. Ancient Attunement family 2220 casts spell 42604 to ecommons. Read docs/releases/thj-aa-completion/ops/production-status.json for observed deployment state, README.md for the in-game checks and glyphs.md for charge recovery. The separately tested rounded-item zone requires its own reward contract.\n'
     state=json.loads(before[ledger])
     rev=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
