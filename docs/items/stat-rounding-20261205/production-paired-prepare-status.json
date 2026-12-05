@@ -1,0 +1,12 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "prepared": false,
+  "rehearsal": false,
+  "log_tail": "Traceback (most recent call last):\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v2/release.py\", line 212, in <module>\n    print(json.dumps(prepare(rt, policy, m)))\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v2/release.py\", line 89, in prepare\n    rt.storage()\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v2/paired_runtime.py\", line 341, in storage\n    result = super().storage()\n             ^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v2/data_runtime.py\", line 340, in storage\n    combined = space_gate(root_free, archive_free, root_need, archive_need, shared)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v2/data_runtime.py\", line 37, in space_gate\n    assert root_free >= root_need and archive_free >= archive_need, 'Insufficient measured database/archive headroom'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Insufficient measured database/archive headroom\n"
+}

@@ -1,0 +1,12 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "prepared": false,
+  "rehearsal": false,
+  "log_tail": "Traceback (most recent call last):\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v3/release.py\", line 212, in <module>\n    print(json.dumps(prepare(rt, policy, m)))\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v3/release.py\", line 96, in prepare\n    rehearsal = rt.rehearsal(policy)\n                ^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v3/paired_runtime.py\", line 368, in rehearsal\n    before_checks = self.contract('before',fixture.query)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v3/paired_runtime.py\", line 323, in contract\n    assert not mismatches, 'Contract drift: '+','.join(mismatches[:12])\n           ^^^^^^^^^^^^^^\nAssertionError: Contract drift: nightcap_dungeon_spawns/0,nightcap_dungeon_spawns/8,nightcap_dungeon_spawns/16,nightcap_dungeon_spawns/24,nightcap_dungeon_spawns/32,nightcap_dungeon_spawns/40,nightcap_dungeon_spawns/48,nightcap_dungeon_spawns/56,nightcap_dungeon_spawns/64,nightcap_dungeon_spawns/72,nightcap_dungeon_spawns/80,nightcap_dungeon_spawns/88\n"
+}
