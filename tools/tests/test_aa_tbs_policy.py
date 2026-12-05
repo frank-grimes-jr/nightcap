@@ -54,10 +54,10 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cycle'):
             policy.compile_policy(tables, self.config)
 
-    def test_entire_legal_pool_available_at_creation(self):
+    def test_only_explicit_level_exceptions_are_raised(self):
         self.assertGreater(len(self.rows), 1051)
         self.assertGreater(len({r['ability_id'] for r in self.rows}), 394)
-        self.assertEqual({r['level'] for r in self.rows}, {1})
+        self.assertEqual({(r['ability_id'], r['level']) for r in self.rows if r['level'] != 1}, {(16001, 50)})
         # Content updates cannot silently restore character-level gating.
         high_levels = json.loads(json.dumps(self.catalog))
         for rank in high_levels['aa_ranks']:
@@ -75,10 +75,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(old), 941)
         self.assertTrue({r['rank_id'] for r in old if r['ability_id'] not in RETIRED} <= {r['rank_id'] for r in self.rows})
         self.assertFalse(set(RETIRED) & {r['ability_id'] for r in self.rows})
-        # Abundant Healing's native focus limits still need reconciliation.
-        # Dance/Hastened Blades now have reviewed finite duration handling.
-        for aid in (516,):
-            self.assertFalse(any(a == aid for a,_ in self.by_key))
+        self.assertIn((516, 5), self.by_key)
         for aid in (359,541):
             self.assertIn((aid,3),self.by_key)
         self.assertIn((75,9), self.by_key)
@@ -86,7 +83,7 @@ class PolicyTests(unittest.TestCase):
         self.assertIn((281,9), self.by_key)
 
     def test_thj_pet_depths_and_shared_defenses(self):
-        expected = {267:7, 249:8, 60:6, 207:6, 174:6, 792:6, 241:1,
+        expected = {267:11, 249:11, 60:6, 207:6, 174:6, 792:6, 241:1,
                     1205:4, 398:6, 1041:2, 385:1, 1259:1, 33:18, 34:18}
         for aid, count in expected.items():
             self.assertEqual(sorted(n for a,n in self.by_key if a == aid), list(range(1,count+1)), aid)

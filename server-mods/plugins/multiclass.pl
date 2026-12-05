@@ -143,6 +143,13 @@ sub mc_apply_class {
     # Skills are never written by quest code. The C++ lifecycle reconciler owns
     # value-1 native unlocks after the canonical skill_caps baseline is restored.
     $client->ReconcileMulticlassSkills();
+    # Reconciliation reloads the saved class slots and sends the new AA table.
+    # Grant the level-50 Magician rank while that class is already active.
+    if ($class_id == 13 && $client->GetLevel() >= 50 && !$client->GetAAByAAID(16001)) {
+        unless ($client->GrantAlternateAdvancementAbility(16001, 1)) {
+            $client->Message(13, 'Your class has been saved. Reconnect to retry the Dimensional Armory grant.');
+        }
+    }
 
     return (1, "The $MC_CLASS_NAMES{$class_id} discipline awakens within you - " .
                "$MC_FLAVOR{$class_id}. Visit your class merchant near the PoK arrival point " .

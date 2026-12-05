@@ -42,6 +42,7 @@ namespace EQ
 #include "zone/pet_armor.h"
 #include "zone/living_economy.h"
 #include "common/bazaar_escrow.h"
+#include "common/aa_clock_projection.h"
 #include "zone/aggromanager.h"
 #include "zone/bot_structs.h"
 #include "zone/cheat_manager.h"
@@ -76,10 +77,12 @@ namespace EQ
 #include "common/repositories/player_titlesets_repository.h"
 #include "common/repositories/trader_repository.h"
 #include "common/seperator.h"
+#include "common/situational_awareness.h"
 #include "common/timer.h"
 #include "common/zone_store.h"
 
 #include <cfloat>
+#include <functional>
 #include <map>
 #include <set>
 #include <algorithm>
@@ -260,6 +263,9 @@ public:
 	~Client();
 	void ClearFeignMemoryOnDeparture();
 
+	bool SummonDimensionalArmoryRing();
+	void OpenDimensionalArmory(int16 ring_slot);
+	bool TryLearnAAFromItem(int16 slot);
 	void ReconnectUCS();
 	void RecordStats();
 
@@ -488,6 +494,7 @@ public:
 	bool SaveAA();
 	bool RemoveExpendedAA(int aa_id);
 	bool ExpendEarnedAACharge(uint32 first_rank_id);
+	bool DeliverSingleChargeAA(AA::Rank *rank, const std::function<bool()> &deliver);
 
 	inline bool ClientDataLoaded() const { return client_data_loaded; }
 	inline bool Connected() const { return (client_state == CLIENT_CONNECTED); }
@@ -1080,6 +1087,13 @@ public:
 	uint16 GetClassTrackingDistanceMultiplier(uint16 class_);
 
 	bool CanThisClassTrack();
+	float AwarenessRange();
+	float NativeTrackingRange();
+	bool WithinNativeTrack(Mob* mob, float radius);
+	bool CanSenseNPC(Mob* mob, float radius);
+	bool SendAwarenessTrackingList();
+	void OpenAwarenessMap(uint32 page);
+	void SelectAwarenessContact(uint32 slot);
 
 	// defer save used when bulk saving
 	void UnscribeSpell(int slot, bool update_client = true, bool defer_save = false);
@@ -1157,6 +1171,8 @@ public:
 	bool m_quick_buff_active = false;
 	void SendAlternateAdvancementPoints();
 	int GetAlternateAdvancementTimerSlot(int family_id);
+	void SendAlternateAdvancementClockRanks(int family_id);
+	void RetryAlternateAdvancementClocks();
 	void SendAlternateAdvancementTimer(int family_id, int begin, int end);
 	void SendAlternateAdvancementTimers();
 	void SendAlternateAdvancementTimers(int purchased_family);
@@ -2206,6 +2222,8 @@ private:
 	uint16 controlling_boat_id;
 	uint16 controlled_mob_id;
 	uint16 TrackingID;
+	NightcapAwareness::Selection m_awareness_selection;
+	NightcapAwareness::Contact m_awareness_tracked;
 	bool   trader;
 	uint16 trader_id;
 	uint16 customer_id;
@@ -2413,12 +2431,16 @@ private:
 	bool m_pet_armor_transfer_valid = true;
 	bool m_pet_armor_ui_enabled = false;
 	uint32 m_pet_armor_nonce = 0;
+	bool CanAccessDimensionalArmory();
+	void UseDimensionalArmorySlot(const Seperator *sep);
+	void ManagePetArmorSlot(const std::string &action, uint8 pet_class, uint8 index, bool dimensional_armory);
 	Timer m_pet_armor_apply_timer{1000};
 	Timer m_pet_armor_view_timer{3000};
 	bool m_nightcap_ui_enabled = false;
 	bool m_nightcap_aa_recommendations_enabled = false;
 	std::string m_nightcap_aa_recommendations_cache;
 	uint32 m_nightcap_ui_generation = 0;
+	NightcapAAClock::Projection m_aa_clock_projection;
 	Timer m_nightcap_ui_refresh_timer{3000};
 	uint8 m_class2;
 	uint8 m_class3;
@@ -2596,6 +2618,9 @@ private:
 	void SendLoadedAlternateAdvancementTable();
 	bool PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
 		const MulticlassReleaseState *release = nullptr);
+	bool PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,
+		const MulticlassReleaseState *release, int16 study_slot, int64 reserved_wallet = -1);
+	bool FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost, bool send_message, int16 study_slot);
 	bool m_multiclass_state_valid = true;
 	EarnedAAState m_earned_aa_ranks;
 	bool m_earned_aa_valid = true;

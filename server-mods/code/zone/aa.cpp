@@ -3,6 +3,7 @@
 #include "../common/quick_buff.h"
 #include "../common/item_xp_aa.h"
 #include "zone/advanced_loot_inventory.h"
+#include "common/aa_learning_items.h"
 #include "../common/imitate_death.h"
 /*	EQEMu: Everquest Server Emulator
 Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
@@ -1111,6 +1112,8 @@ void Client::RefreshNightcapUI() {
 }
 
 void Client::SendLoadedAlternateAdvancementTable() {
+	// A full catalog replaces any earlier held-class or reloaded rank mapping.
+	m_aa_clock_projection = {};
 	SendClearPlayerAA();
 	// Versioned presentation snapshot; never changes AA eligibility or ownership.
 	if (m_nightcap_ui_enabled) {
@@ -1164,6 +1167,11 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 
 	// Keep the shared rank catalog intact; prerequisites depend on held classes.
 	auto prerequisites = rank->prereqs;
+	if (ability->id == 341 && prerequisites.count(30)) {
+		const auto points = prerequisites.at(30);
+		prerequisites.erase(30);
+		prerequisites[NightcapAAAvailability::CombatFuryFamily(GetClassMask(), aa_ranks)] = points;
+	}
 	for (auto it = prerequisites.begin(); it != prerequisites.end();) {
 		if (NightcapAAAvailability::WaivesPrerequisite(ability->id, it->first, GetClassMask())) {
 			it = prerequisites.erase(it);
@@ -1287,8 +1295,8 @@ void Client::SendAlternateAdvancementPoints() {
 	safe_delete(outapp);
 }
 
-// RoF2 stores exactly 100 AA clocks. Allocate from the full held-class catalog,
-// not purchased/visible ranks: buying an AA must never renumber an active clock.
+// RoF2 stores 100 AA clocks. Small catalogs have a stable held-class mapping.
+// Large catalogs use one slot per running family for as long as it needs it.
 int Client::GetAlternateAdvancementTimerSlot(int family_id) {
 	if (!zone || family_id < 0 || family_id >= 0x100000) { return -1; }
 	std::set<int> families;
@@ -1302,9 +1310,46 @@ int Client::GetAlternateAdvancementTimerSlot(int family_id) {
 		}
 		families.insert(ability->id);
 	}
-	if (families.size() > 100) { return -1; } // fail closed; never alias or index native memory
 	const auto found = families.find(family_id);
-	return found == families.end() ? -1 : static_cast<int>(std::distance(families.begin(), found));
+	if (found == families.end()) { return -1; }
+	if (families.size() > NightcapAAClock::Capacity) {
+		// Earlier wire formats have no tested representation for an idle
+		// unassigned hotkey. Do not send the internal marker to those clients.
+		return ClientVersion() == EQ::versions::ClientVersion::RoF2 ? m_aa_clock_projection.Slot(family_id) : -1;
+	}
+	return static_cast<int>(std::distance(families.begin(), found));
+}
+
+void Client::SendAlternateAdvancementClockRanks(int family_id)
+{
+	const auto owned = aa_ranks.find(family_id);
+	const int level = owned == aa_ranks.end() ? 0 : owned->second.first;
+	SendAlternateAdvancementRank(family_id, level ? level : 1);
+	if (level) {
+		const auto pair = zone->GetAlternateAdvancementAbilityAndRank(family_id, level);
+		if (pair.first && level < pair.first->GetMaxLevel(this)) {
+			SendAlternateAdvancementRank(family_id, level + 1);
+		}
+	}
+}
+
+void Client::RetryAlternateAdvancementClocks()
+{
+	const uint32 now = static_cast<uint32>(time(nullptr));
+	if (now < m_aa_clock_projection.retry_at) { return; }
+	std::set<int> waiting;
+	waiting.swap(m_aa_clock_projection.pending);
+	m_aa_clock_projection.retry_at = 0;
+	for (const int family : waiting) {
+		const auto owned = aa_ranks.find(family);
+		if (owned == aa_ranks.end()) { continue; }
+		const auto remaining = p_timers.GetRemainingTime(pTimerAAStart + family);
+		const auto pair = zone->GetAlternateAdvancementAbilityAndRank(family, owned->second.first);
+		if (remaining && pair.second && CanUseAlternateAdvancementRank(pair.second)) {
+			const int duration = pair.second->recast_time - GetAlternateAdvancementCooldownReduction(pair.second);
+			SendAlternateAdvancementTimer(family, now + remaining - duration, now);
+		}
+	}
 }
 
 // The public argument is a stable AA family ID. Only this boundary uses a wire slot.
@@ -1314,8 +1359,24 @@ void Client::SendAlternateAdvancementTimer(int family_id, int begin, int end) {
 		begin = 0;
 		end = time(nullptr);
 	}
-	const int slot = GetAlternateAdvancementTimerSlot(family_id);
+	int slot = GetAlternateAdvancementTimerSlot(family_id);
 	if (slot < 0) { return; }
+	if (!begin && end) {
+		m_aa_clock_projection.pending.erase(family_id);
+		m_aa_clock_projection.retry_at = m_aa_clock_projection.pending.empty() ? 0 : time(nullptr);
+		if (slot == NightcapAAClock::Unassigned) { return; } // published without a physical clock
+	} else if (slot == NightcapAAClock::Unassigned) {
+		const auto assigned = m_aa_clock_projection.Assign(family_id, time(nullptr), [this](int id) {
+			return p_timers.GetRemainingTime(pTimerAAStart + id);
+		});
+		if (assigned.slot == NightcapAAClock::Unassigned) { return; }
+		m_aa_clock_projection.pending.erase(family_id);
+		if (m_aa_clock_projection.pending.empty()) { m_aa_clock_projection.retry_at = 0; }
+		slot = assigned.slot;
+		// Detach the old rank before binding the new one and writing its clock.
+		if (assigned.displaced) { SendAlternateAdvancementClockRanks(assigned.displaced); }
+		SendAlternateAdvancementClockRanks(family_id);
+	}
 	auto outapp = new EQApplicationPacket(OP_AAAction, sizeof(UseAA_Struct));
 	auto *timer = reinterpret_cast<UseAA_Struct *>(outapp->pBuffer);
 	timer->ability = slot;
@@ -1335,12 +1396,14 @@ void Client::SendAlternateAdvancementTimers(int purchased_family) {
 	// not change the held-class slot map. Each OP_AAAction rebuilds RoF2's AA
 	// window, so avoid a hundred redundant rebuilds on every purchase.
 	if (purchased_family < 0) {
+		m_aa_clock_projection.pending.clear();
+		m_aa_clock_projection.retry_at = 0;
 		// (0,0) STARTS a native cooldown; (0,now) is the reset packet.
 		auto outapp = new EQApplicationPacket(OP_AAAction, sizeof(UseAA_Struct));
 		auto *timer = reinterpret_cast<UseAA_Struct *>(outapp->pBuffer);
 		timer->begin = 0;
 		timer->end = now;
-		for (int slot = 0; slot < 100; ++slot) {
+		for (int slot = 0; slot < NightcapAAClock::Capacity; ++slot) {
 			timer->ability = slot;
 			QueuePacket(outapp);
 		}
@@ -1398,6 +1461,7 @@ void Client::ResetOnDeathAlternateAdvancement() {
 		auto pair = zone->GetAlternateAdvancementAbilityAndRank(aa.first, aa.second.first);
 		if (pair.first && pair.second && pair.first->reset_on_death) {
 			p_timers.Clear(&database, pTimerAAStart + pair.first->id);
+			if (!m_aa_clock_projection.pending.empty()) { m_aa_clock_projection.retry_at = time(nullptr); }
 		}
 	}
 }
@@ -1417,6 +1481,41 @@ void Client::PurchaseAlternateAdvancementRank(int rank_id) {
 	}
 
 	FinishAlternateAdvancementPurchase(rank, false, true);
+}
+
+bool Client::TryLearnAAFromItem(int16 slot)
+{
+	const auto *instance = m_inv.GetItem(slot);
+	const auto *tome = instance ? NightcapAALearning::Find(instance->GetID()) : nullptr;
+	if (!tome) { return false; }
+	if (!Connected() || !client_data_loaded || !m_multiclass_state_valid || !HasValidEarnedAAState() ||
+		!m_pet_armor_transfer_valid || IsZoning() || !m_inv.SupportsClickCasting(slot) ||
+		IsDead() || IsCasting() || IsStunned() || IsMezzed() || IsFeared() || IsAIControlled() ||
+		(trade && trade->With()) || GetTradeskillObject() || IsLooting() || GetMerchantSessionEntityID() ||
+		IsTrader() || IsBuyer()) {
+		Message(Chat::Yellow, "You cannot study that item right now.");
+		return true;
+	}
+	const auto *item = instance->GetItem();
+	const int click_type = tome->Expendable() ? EQ::item::ItemEffectExpendable : EQ::item::ItemEffectClick;
+	if (!item || item->ScriptFileID != tome->script || item->Click.Effect != NightcapAALearning::LearnAbilitySpell ||
+		item->Click.Type != click_type || item->CastTime != 0 || GetLevel() < item->ReqLevel ||
+		GetLevel() < item->Click.Level2 || !(GetEquipClassBitmask() & item->Classes) ||
+		!(GetPlayerRaceBit(GetBaseRace()) & item->Races)) {
+		Message(Chat::Yellow, "You do not meet this item's study requirements.");
+		return true;
+	}
+	auto [ability, rank] = zone->GetAlternateAdvancementAbilityAndRank(tome->family, tome->ordinal);
+	if (!ability || !ability->grant_only || !rank || rank->base_ability != ability ||
+		GetEarnedAACount(ability->first_rank_id) != tome->ordinal - 1 ||
+		GetAA(rank->id) != tome->ordinal - 1 || !CanPurchaseAlternateAdvancementRank(rank, true, false)) {
+		Message(Chat::Yellow, "Check your previous rank, class eligibility and available AA points before studying this item.");
+		return true;
+	}
+	if (!FinishAlternateAdvancementPurchase(rank, false, true, slot)) {
+		Message(Chat::Red, "The ability could not be learned. Check your saved rank and item before trying again.");
+	}
+	return true;
 }
 
 bool Client::GrantAlternateAdvancementAbility(int aa_id, int points, bool ignore_cost) {
@@ -1448,7 +1547,7 @@ bool Client::GrantAlternateAdvancementAbility(int aa_id, int points, bool ignore
 	return ret;
 }
 
-bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost, bool send_message) {
+bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost, bool send_message, int16 study_slot) {
 	// Callers retain their purchase/grant eligibility rules (including explicit
 	// grant unlock levels). Never publish a new rank or spend session points
 	// before canonical ownership and character counters commit together.
@@ -1468,7 +1567,7 @@ bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost
 	auto usable = aa_ranks;
 	earned[rank_id] = {rank->current_value, ability->charges};
 	usable[ability->id] = earned[rank_id];
-	if (!PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints() - cost, m_epp.expended_aa)) {
+	if (!PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints() - cost, m_epp.expended_aa, nullptr, study_slot)) {
 		return false;
 	}
 	if (send_message) {
@@ -1534,6 +1633,11 @@ bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost
 		}
 	}
 	return true;
+}
+
+bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost, bool send_message)
+{
+	return FinishAlternateAdvancementPurchase(rank, ignore_cost, send_message, INVALID_INDEX);
 }
 
 //need to rewrite this
@@ -1654,6 +1758,24 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 			MessageString(Chat::SpellFailure, STAND_TO_CAST);
 			return;
 		}
+	}
+
+	// These two inventory actions use a valid presentation spell in the AA
+	// window. Complete the authoritative operation before starting its clock.
+	const bool consume_item = ability->id == 17785 && rank_id == 17785;
+	const bool summon_armory = ability->id == 16001 && rank_id == 16001;
+	if (consume_item || summon_armory) {
+		if (IsCasting() || !DoCastingChecksOnCaster(rank->spell, EQ::spells::CastingSlot::AltAbility)) {
+			return;
+		}
+		const bool applied = consume_item
+			? NightcapLoot::ConsumeTrainingCopy(this) == NightcapLoot::TransferResult::Delivered
+			: SummonDimensionalArmoryRing();
+		if (applied) {
+			p_timers.Start(pTimerAAStart + ability->id, timer_duration);
+			SendAlternateAdvancementTimer(ability->id, 0, 0);
+		}
+		return;
 	}
 
 	if (use_toggle_passive_hotkey) {
@@ -1906,7 +2028,7 @@ bool Mob::CanUseAlternateAdvancementRank(AA::Rank *rank)
 
 	if (IsClient()) {
 		const auto required = NightcapAA::RequiredLevel(rank->id, a->id, rank->current_value, rank->expansion);
-		if (!required) { return false; }
+		if (!required || GetLevel() < required) { return false; }
 	}
 
 	uint32 class_mask = IsClient() ? CastToClient()->GetClassMask() : (1 << GetClass());
@@ -2048,7 +2170,9 @@ bool Mob::CanPurchaseAlternateAdvancementRank(AA::Rank *rank, bool check_price, 
 		if (IsClient() && NightcapAAAvailability::WaivesPrerequisite(a->id, prereq.first, CastToClient()->GetClassMask())) {
 			continue;
 		}
-		AA::Ability *prereq_ability = zone->GetAlternateAdvancementAbility(prereq.first);
+		const int family = IsClient() && a->id == 341 && prereq.first == 30
+			? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetClassMask(), aa_ranks) : prereq.first;
+		AA::Ability *prereq_ability = zone->GetAlternateAdvancementAbility(family);
 
 		if (!prereq_ability || GetAA(prereq_ability->first_rank_id) < prereq.second) {
 			return false;

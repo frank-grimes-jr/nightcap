@@ -13,11 +13,28 @@ inline int ResourcePercent(uint16_t spell) {
 	case 8450: return 10;
 	case 8451: return 20;
 	case 8452: return 30;
-	case 11068: return 40;
+	case 11068:
+	case 11069:
+	case 11070: return 40;
 	default: return 0;
 	}
 }
 inline bool ManaBurn(uint16_t spell) { return spell != 2775 && ResourcePercent(spell) != 0; }
+// Keep the original 10:11:12 progression of the three Volatile mana ceilings
+// as damage per mana when the released percent-of-pool policy is in effect.
+inline int64_t ManaBurnDamage(uint16_t spell, int64_t spent) {
+	const int tenths = spell == 11070 ? 48 : spell == 11069 ? 44 : 40;
+	return spent * tenths / 10;
+}
+inline bool WarlordsTenacity(uint16_t spell) {
+	return (spell >= 4925 && spell <= 4927) || (spell >= 5936 && spell <= 5938);
+}
+inline int TenacityValue(int value, int level) {
+	if (!value) { return 0; }
+	const auto magnitude = std::abs(static_cast<int64_t>(value));
+	const auto amount = std::max<int64_t>(1, magnitude * std::clamp(level, 1, 50) / 250);
+	return static_cast<int>(value < 0 ? -amount : amount);
+}
 inline int32_t PercentMana(int64_t maximum, int percent) {
 	if (maximum <= 0 || percent <= 0 || percent > 100) { return 0; }
 	maximum = std::min<int64_t>(maximum, std::numeric_limits<int32_t>::max());

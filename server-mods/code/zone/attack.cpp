@@ -40,6 +40,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 #include "zone/water_map.h"
 #include "zone/worldserver.h"
 #include "zone/zone.h"
+#include "nightcap_aa_execute.h"
 
 extern QueryServ* QServ;
 extern WorldServer worldserver;
@@ -5654,7 +5655,7 @@ void Mob::TryCriticalHit(Mob *defender, DamageHitInfo &hit, ExtraAttackOptions *
 					if (zone->random.Int(1, 1000) < chance) {
 						// step 3a: check assassinate
 						int assassinate_damage = TryAssassinate(defender, hit.skill); // I don't think this is right
-						if (assassinate_damage) {
+						if (assassinate_damage > hit.damage_done * 2) {
 							hit.damage_done = assassinate_damage;
 							return;
 						}
@@ -5751,7 +5752,8 @@ bool Mob::TryFinishingBlow(Mob *defender, int64 &damage)
 
 	if (defender && !defender->IsClient() && defender->GetHPRatio() < hp_limit) {
 		uint32 finishing_blow_damage =
-				   aabonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG] + spellbonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG];
+			NightcapAAExecute::Damage(this, defender, aabonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG]) +
+			spellbonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG] + itembonuses.FinishingBlow[SBIndex::FINISHING_EFFECT_DMG];
 
 		uint32 finishing_blow_level = 0;
 		finishing_blow_level = aabonuses.FinishingBlowLvl[SBIndex::FINISHING_EFFECT_LEVEL_MAX];
@@ -5774,7 +5776,7 @@ bool Mob::TryFinishingBlow(Mob *defender, int64 &damage)
 				!RuleB(Combat, FinishingBlowOnlyWhenFleeing)
 			) &&
 			finishing_blow_level &&
-			finishing_blow_damage &&
+			finishing_blow_damage && finishing_blow_damage > damage &&
 			defender->GetLevel() <= finishing_blow_level &&
 			proc_chance >= zone->random.Int(1, 1000)
 		) {
@@ -5845,7 +5847,10 @@ void Mob::DoRiposte(Mob *defender)
 	if (DoubleRipChance && zone->random.Roll(DoubleRipChance)) {
 		LogCombat("Preforming a return SPECIAL ATTACK ([{}] percent chance)", DoubleRipChance);
 
-		if (defender->HasCombatClass(Class::Monk))
+		// A Warrior/Monk or Paladin/Monk can earn Return Bash. Resolve
+		// its selected Bash through the ordinary bash attack path.
+		if (defender->HasCombatClass(Class::Monk) &&
+			defender->aabonuses.GiveDoubleRiposte[SBIndex::DOUBLE_RIPOSTE_SKILL] != EQ::skills::SkillBash)
 			defender->MonkSpecialAttack(this, defender->aabonuses.GiveDoubleRiposte[SBIndex::DOUBLE_RIPOSTE_SKILL]);
 		else if (defender->IsClient()) // so yeah, even if you don't have the skill you can still do the attack :P (and we don't crash anymore)
 			defender->CastToClient()->DoClassAttacks(this, defender->aabonuses.GiveDoubleRiposte[SBIndex::DOUBLE_RIPOSTE_SKILL], true);
@@ -6535,7 +6540,7 @@ void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttac
 		int bonus = aabonuses.ArcheryDamageModifier + itembonuses.ArcheryDamageModifier + spellbonuses.ArcheryDamageModifier;
 		hit.damage_done += hit.damage_done * bonus / 100;
 		int headshot = TryHeadShot(defender, hit.skill);
-		if (headshot > 0) {
+		if (headshot > 0 && headshot > hit.damage_done) {
 			hit.damage_done = headshot;
 		}
 		else if (GetLevel() >= RuleI(Combat, ArcheryBonusLevelRequirement) &&
@@ -6564,7 +6569,7 @@ void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttac
 		else {
 			int ass = TryAssassinate(defender, hit.skill);
 
-			if (ass > 0) {
+			if (ass > 0 && ass > hit.damage_done) {
 				hit.damage_done = ass;
 			}
 		}

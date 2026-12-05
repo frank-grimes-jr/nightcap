@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "image": "mariadb@sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+  "server": "10.11.19-MariaDB-ubu2204",
+  "before": {
+    "aa_ability": {
+      "rows": 1572,
+      "sha256": "bf67aaf17cef9e828571ebb7c295c82bf635f398b679ba22f9d1a69240a883ee"
+    },
+    "aa_ranks": {
+      "rows": 6657,
+      "sha256": "0e8b5fe8c20e536a19549aff4924155045ed060fdb1a67826d79d294a2b6452c"
+    },
+    "aa_rank_effects": {
+      "rows": 9875,
+      "sha256": "b372b39893e01a7e174d1861fc09999015408cf462b9b493df75118002b26a73"
+    },
+    "aa_rank_prereqs": {
+      "rows": 2526,
+      "sha256": "32a404f45484f556d194862fe092dbc623e126040d4122e4513ad7326d4e1c57"
+    }
+  },
+  "after": {
+    "aa_ability": {
+      "rows": 1577,
+      "sha256": "1416b8ca22dca67859f61361fcccce98de03e32023c4d861fb0ebb06aceca8dc"
+    },
+    "aa_ranks": {
+      "rows": 6680,
+      "sha256": "4e70ad8fd703f624c02b825c1e3e79f241a1d16b8593c8cd5f495c75561235da"
+    },
+    "aa_rank_effects": {
+      "rows": 9768,
+      "sha256": "d62a3399efab2c8468ead39f4a3cf1b0484a44cb259d077625156cc7936ff85a"
+    },
+    "aa_rank_prereqs": {
+      "rows": 2514,
+      "sha256": "46327d4ac685c2081964d95996d5adb1496287591a1dc6f381048403dda07ead"
+    }
+  },
+  "full_aa_tables_verified": true,
+  "custom_and_pool_replay": true,
+  "late_drift_transaction_rollback": true,
+  "legacy_hunter_guard": true,
+  "mystical_attuning_orphan_guard": true,
+  "old_zone_rollback_replay": true,
+  "saved_fixture_unchanged": true,
+  "published": false,
+  "scope": "Four captured AA tables, two spell field preimages, two synthetic ownership rows. No game service or player data.",
+  "disposable_container_stopped": true
+}

@@ -2570,7 +2570,7 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 		}
 		if (NightcapTHJ::ManaBurn(spell_id)) {
 			if (!spell_target) { return false; }
-			for (const uint16 burn : {8450, 8451, 8452, 11068}) {
+			for (const uint16 burn : {8450, 8451, 8452, 11068, 11069, 11070}) {
 				if (spell_target->FindBuff(burn)) {
 					Message(Chat::SpellFailure, "That target is still protected from Mana Burn.");
 					return false;
@@ -2739,6 +2739,18 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 	//
 
 	NightcapHeroicCast::Targets original_targets(this, spell_id, heroic_spell);
+	AA::Rank *single_charge = nullptr;
+	if (CastAction == SingleTarget && IsClient() && !isproc && slot == CastingSlot::AltAbility &&
+		!IsFromTriggeredSpell(slot, inventory_slot) &&
+		(spells[spell_id].target_type == ST_Self || spells[spell_id].target_type == ST_Pet)) {
+		auto *rank = zone->GetAlternateAdvancementRank(aa_id ? aa_id : casting_spell_aa_id);
+		if (rank && rank->base_ability && rank->base_ability->charges == 1 && rank->spell == spell_id) {
+			single_charge = rank;
+		}
+	}
+	const auto deliver_single = [&](const auto &apply) {
+		return single_charge ? CastToClient()->DeliverSingleChargeAA(single_charge, apply) : apply();
+	};
 	switch(CastAction)
 	{
 		default:
@@ -2760,7 +2772,7 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 			}
 			if (!isproc && IsClient() && spells[spell_id].target_type == ST_Pet &&
 				IsBeneficialSpell(spell_id) && IsBuffSpell(spell_id)) {
-				if (!SpellOnOwnedPets(spell_id, this, false, resist_adjust, level_override)) { return false; }
+				if (!deliver_single([&] { return SpellOnOwnedPets(spell_id, this, false, resist_adjust, level_override); })) { return false; }
 			} else if (isproc) {
 				SpellOnTarget(spell_id, spell_target, 0, true, resist_adjust, true, level_override);
 			} else {
@@ -2769,10 +2781,12 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 						return false;
 				}
 
-				else if (!Cast::Deliver(CastAction == SingleTarget ? sympathetic : nullptr, [&] {
-					return SpellOnTarget(spell_id, spell_target, 0, true, resist_adjust, false, level_override);
+				else if (!deliver_single([&] {
+					return Cast::Deliver(CastAction == SingleTarget ? sympathetic : nullptr, [&] {
+						return SpellOnTarget(spell_id, spell_target, 0, true, resist_adjust, false, level_override);
+					});
 				})) {
-					if(thj_resource || (IsBuffSpell(spell_id) && IsBeneficialSpell(spell_id))) {
+					if(single_charge || thj_resource || (IsBuffSpell(spell_id) && IsBeneficialSpell(spell_id))) {
 						return false;
 					}
 				}
@@ -2992,11 +3006,12 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 			if (aa_id) {
 				AA::Rank *rank = zone->GetAlternateAdvancementRank(aa_id);
 				//handle expendable AA's
-				if (rank && rank->base_ability) {
+				if (!single_charge && rank && rank->base_ability &&
+					(!rank->base_ability->charges || rank->spell == spell_id)) {
 					ExpendAlternateAdvancementCharge(rank->base_ability->id);
 				}
 				//set AA recast timer
-				if (rank && rank->base_ability) {
+				if (rank && rank->base_ability && (!rank->base_ability->charges || rank->spell == spell_id)) {
 					CastToClient()->SendAlternateAdvancementTimer(rank->base_ability->id, 0, 0);
 				}
 			}

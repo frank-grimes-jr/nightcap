@@ -63,6 +63,7 @@ bool Client::Process() {
 	bool ret = true;
 
 	if (Connected() || IsLD()) {
+		if (client_data_loaded && m_aa_clock_projection.retry_at && !IsLD()) { RetryAlternateAdvancementClocks(); }
 		if (client_data_loaded && m_pet_armor_apply_timer.Check()) { RefreshClassPets(); ApplyPetArmor(); }
 		// try to send all packets that weren't sent before
 		if (!IsLD() && zoneinpacket_timer.Check()) {
@@ -2135,9 +2136,11 @@ void Client::DoTracking()
 
 	auto *m = entity_list.GetMob(TrackingID);
 
-	if (!m || m->IsCorpse()) {
+	if (!m || m->IsCorpse() || (m_awareness_tracked.id == TrackingID &&
+		(!CanSenseNPC(m, AwarenessRange()) || m->GetNPCTypeID() != m_awareness_tracked.npc_type ||
+		 m->GetSpawnTimeStamp() != m_awareness_tracked.spawned))) {
 		MessageString(Chat::Skills, TRACK_LOST_TARGET);
-		TrackingID = 0;
+		SetTrackingID(0);
 		return;
 	}
 

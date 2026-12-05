@@ -1,4 +1,5 @@
 #include "common/visible_ornaments.h"
+#include "common/aa_clock_projection.h"
 /*	EQEMu: Everquest Server Emulator
 
 	Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
@@ -3472,7 +3473,8 @@ namespace RoF2
 
 		// the structs::SendAA_Struct includes enough space for 1 prereq which is the min even if it has no prereqs
 		auto prereq_size = emu->total_prereqs > 1 ? (emu->total_prereqs - 1) * 8 : 0;
-		auto outapp = new EQApplicationPacket(OP_SendAATable, sizeof(structs::SendAA_Struct) + emu->total_effects * sizeof(structs::AA_Ability) + prereq_size);
+		const bool has_clock = emu->spell_type != NightcapAAClock::Unassigned;
+		auto outapp = new EQApplicationPacket(OP_SendAATable, sizeof(structs::SendAA_Struct) + emu->total_effects * sizeof(structs::AA_Ability) + prereq_size - (has_clock ? 0 : sizeof(int32)));
 		inapp->SetReadPosition(sizeof(AARankInfo_Struct)+emu->total_effects * sizeof(AARankEffect_Struct));
 
 
@@ -3510,8 +3512,8 @@ namespace RoF2
 
 		outapp->WriteSInt32(emu->type);
 		outapp->WriteSInt32(emu->spell);
-		outapp->WriteSInt32(1);
-		outapp->WriteSInt32(emu->spell_type);
+		outapp->WriteSInt32(has_clock ? 1 : 0);
+		if (has_clock) { outapp->WriteSInt32(emu->spell_type); }
 		outapp->WriteSInt32(emu->spell_refresh);
 		outapp->WriteSInt32(emu->classes);
 		outapp->WriteSInt32(emu->max_level);
@@ -4069,7 +4071,7 @@ namespace RoF2
 
 		int EntryCount = in->size / sizeof(Track_Struct);
 
-		if (EntryCount == 0 || ((in->size % sizeof(Track_Struct))) != 0)
+		if (((in->size % sizeof(Track_Struct))) != 0)
 		{
 			LogNetcode("[STRUCTS] Wrong size on outbound [{}]: Got [{}], expected multiple of [{}]", opcodes->EmuToName(in->GetOpcode()), in->size, sizeof(Track_Struct));
 			delete in;

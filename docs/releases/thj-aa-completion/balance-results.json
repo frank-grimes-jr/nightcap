@@ -1,0 +1,517 @@
+{
+  "seeds": [
+    1729,
+    1760
+  ],
+  "seconds": 24,
+  "paired_trials": 384,
+  "protected_boss": "Lord Nagafen melee control, level 55",
+  "encounters": [
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Base",
+      "line": "Volatile Mana Blaze",
+      "before_rank": 0,
+      "after_rank": 0,
+      "spent": [
+        0,
+        0
+      ],
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          1276.38,
+          1276.38
+        ],
+        "mana": [
+          2662,
+          2662
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-mnk",
+      "gear": "Base",
+      "line": "Warlord Tenacity",
+      "before_rank": 0,
+      "after_rank": 0,
+      "spent": [
+        0,
+        0
+      ],
+      "additional_cap": 0,
+      "heal": 0,
+      "periodic_debt": 0,
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          1034.66,
+          1034.66
+        ],
+        "mana": [
+          2385,
+          2385
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Base",
+      "line": "Volatile Mana Blaze + Warlord Tenacity",
+      "before_ranks": [
+        0,
+        0
+      ],
+      "after_ranks": [
+        0,
+        0
+      ],
+      "spent": [
+        0,
+        0
+      ],
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          1328.5,
+          1328.5
+        ],
+        "mana": [
+          2662,
+          2662
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Polished",
+      "line": "Volatile Mana Blaze",
+      "before_rank": 1,
+      "after_rank": 1,
+      "spent": [
+        47,
+        47
+      ],
+      "measured": {
+        "damage": [
+          5300,
+          5300
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          2022.38,
+          2022.38
+        ],
+        "mana": [
+          1989,
+          1989
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-mnk",
+      "gear": "Polished",
+      "line": "Warlord Tenacity",
+      "before_rank": 0,
+      "after_rank": 1,
+      "spent": [
+        0,
+        3
+      ],
+      "additional_cap": 100,
+      "heal": 113,
+      "periodic_debt": -13,
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          113
+        ],
+        "hp": [
+          1805.97,
+          1879.97
+        ],
+        "mana": [
+          2930,
+          2930
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Polished",
+      "line": "Volatile Mana Blaze + Warlord Tenacity",
+      "before_ranks": [
+        1,
+        0
+      ],
+      "after_ranks": [
+        1,
+        1
+      ],
+      "spent": [
+        47,
+        50
+      ],
+      "measured": {
+        "damage": [
+          5300,
+          5300
+        ],
+        "healing": [
+          0,
+          113
+        ],
+        "hp": [
+          2002.56,
+          2076.56
+        ],
+        "mana": [
+          1989,
+          1989
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Exalted",
+      "line": "Volatile Mana Blaze",
+      "before_rank": 1,
+      "after_rank": 2,
+      "spent": [
+        47,
+        56
+      ],
+      "measured": {
+        "damage": [
+          6248,
+          6872
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          2636.22,
+          2636.22
+        ],
+        "mana": [
+          2345,
+          2345
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-mnk",
+      "gear": "Exalted",
+      "line": "Warlord Tenacity",
+      "before_rank": 0,
+      "after_rank": 3,
+      "spent": [
+        0,
+        18
+      ],
+      "additional_cap": 300,
+      "heal": 340,
+      "periodic_debt": -40,
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          335.31
+        ],
+        "hp": [
+          2312.69,
+          2528
+        ],
+        "mana": [
+          3405,
+          3405
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Exalted",
+      "line": "Volatile Mana Blaze + Warlord Tenacity",
+      "before_ranks": [
+        1,
+        0
+      ],
+      "after_ranks": [
+        2,
+        3
+      ],
+      "spent": [
+        47,
+        74
+      ],
+      "measured": {
+        "damage": [
+          6248,
+          6872
+        ],
+        "healing": [
+          0,
+          335.94
+        ],
+        "hp": [
+          2610.59,
+          2826.53
+        ],
+        "mana": [
+          2345,
+          2345
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Ascended",
+      "line": "Volatile Mana Blaze",
+      "before_rank": 1,
+      "after_rank": 3,
+      "spent": [
+        47,
+        65
+      ],
+      "measured": {
+        "damage": [
+          7528,
+          9033
+        ],
+        "healing": [
+          0,
+          0
+        ],
+        "hp": [
+          3884.97,
+          3884.97
+        ],
+        "mana": [
+          2825,
+          2825
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-mnk",
+      "gear": "Ascended",
+      "line": "Warlord Tenacity",
+      "before_rank": 0,
+      "after_rank": 6,
+      "spent": [
+        0,
+        36
+      ],
+      "additional_cap": 1000,
+      "heal": 1136,
+      "periodic_debt": -136,
+      "measured": {
+        "damage": [
+          0,
+          0
+        ],
+        "healing": [
+          0,
+          610.84
+        ],
+        "hp": [
+          3555.72,
+          3758.56
+        ],
+        "mana": [
+          4099,
+          4099
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    },
+    {
+      "profile": "war-clr-wiz",
+      "gear": "Ascended",
+      "line": "Volatile Mana Blaze + Warlord Tenacity",
+      "before_ranks": [
+        1,
+        0
+      ],
+      "after_ranks": [
+        3,
+        6
+      ],
+      "spent": [
+        47,
+        101
+      ],
+      "measured": {
+        "damage": [
+          7528,
+          9033
+        ],
+        "healing": [
+          0,
+          609.56
+        ],
+        "hp": [
+          3934.56,
+          4136.12
+        ],
+        "mana": [
+          2825,
+          2825
+        ],
+        "survivors": [
+          32,
+          32
+        ]
+      }
+    }
+  ],
+  "headshot": [
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 10,
+      "rank": 1,
+      "spent": 7,
+      "target": "ordinary",
+      "additional_damage_per_qualifying_proc": 5
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 10,
+      "rank": 1,
+      "spent": 7,
+      "target": "rare",
+      "additional_damage_per_qualifying_proc": 0
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 10,
+      "rank": 1,
+      "spent": 7,
+      "target": "raid",
+      "additional_damage_per_qualifying_proc": 0
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 35,
+      "rank": 3,
+      "spent": 17,
+      "target": "ordinary",
+      "additional_damage_per_qualifying_proc": 60
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 35,
+      "rank": 3,
+      "spent": 17,
+      "target": "rare",
+      "additional_damage_per_qualifying_proc": 0
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 35,
+      "rank": 3,
+      "spent": 17,
+      "target": "raid",
+      "additional_damage_per_qualifying_proc": 0
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 50,
+      "rank": 7,
+      "spent": 37,
+      "target": "ordinary",
+      "additional_damage_per_qualifying_proc": 80
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 50,
+      "rank": 7,
+      "spent": 37,
+      "target": "rare",
+      "additional_damage_per_qualifying_proc": 0
+    },
+    {
+      "profile": "RNG/ROG/CLR",
+      "level": 50,
+      "rank": 7,
+      "spent": 37,
+      "target": "raid",
+      "additional_damage_per_qualifying_proc": 0
+    }
+  ]
+}

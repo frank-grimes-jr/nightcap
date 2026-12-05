@@ -285,29 +285,34 @@ function event_say(e)
     return 0
 end
 
---[[ the main key is the ID of the AA
---   the first set is the age required in seconds
---   the second is if to ignore the age and grant anyways live test server style
---   the third is enabled
---]]
-vet_aa = {
-    [481]  = { 31536000, true, true}, -- Lesson of the Devote 1 yr
-    [482]  = { 63072000, true, true}, -- Infusion of the Faithful 2 yr
-    [483]  = { 94608000, true, true}, -- Chaotic Jester 3 yr
-    [484]  = {126144000, true, true}, -- Expedient Recovery 4 yr
-    [485]  = {157680000, true, true}, -- Steadfast Servant 5 yr
-    [486]  = {189216000, true, true}, -- Staunch Recovery 6 yr
-    [487]  = {220752000, true, true}, -- Intensity of the Resolute 7 yr
-    [511]  = {252288000, true, true}, -- Throne of Heroes 8 yr
-    [2000] = {283824000, true, true}, -- Armor of Experience 9 yr
-    [8081] = {315360000, true, true}, -- Summon Resupply Agent 10 yr
-    [8130] = {346896000, true, true}, -- Summon Clockwork Banker 11 yr
-    [453]  = {378432000, true, true}, -- Summon Permutation Peddler 12 yr
-    [182]  = {409968000, true, true}, -- Summon Personal Tribute Master 13 yr
-    [600]  = {441504000, true, true}, -- Blessing of the Devoted 14 yr
+-- Veteran rewards unlock with Dragons of Norrath and the original account-age milestones.
+local veteran_reward_years = {
+    [481] = 1, [482] = 2, [483] = 3, [484] = 4, [485] = 5, [486] = 6, [487] = 7,
+    [511] = 8, [2000] = 9, [8081] = 10, [8130] = 11, [453] = 12, [182] = 13, [600] = 14,
 }
 
+local function grant_dimensional_armory(client)
+    if client:GetLevel() >= 50 and
+       (client:GetClass() == 13 or client:GetClass2() == 13 or client:GetClass3() == 13) and
+       client:GetAAByAAID(16001) == 0 then
+        client:GrantAlternateAdvancementAbility(16001, 1)
+    end
+end
 
+-- The original six MPG trials persist one bit per win before granting 466.
+-- A character whose earlier grant failed can recover exactly those earned ranks.
+local function restore_mpg_trial_ranks(client)
+    if not eq.is_omens_of_war_enabled() then return end
+    local flags = tonumber(eq.get_qglobals(client)["mpg_group_trials"])
+    if not flags or flags < 1 or flags > 63 or flags ~= math.floor(flags) then return end
+    local earned = 0
+    for _, flag in ipairs({1, 2, 4, 8, 16, 32}) do
+        if bit.band(flags, flag) ~= 0 then earned = earned + 1 end
+    end
+    if client:GetAAByAAID(466) < earned then
+        client:GrantAlternateAdvancementAbility(466, earned)
+    end
+end
 
 function event_connect(e)
     -- A previous connection may have set pok_attuned before the grant succeeded.
@@ -320,6 +325,11 @@ function event_connect(e)
     local c3 = e.self:GetClass3()
     show_class_summary(e.self, c2, c3)
 
+    if e.self:GetAAByAAID(17785) == 0 then
+        e.self:GrantAlternateAdvancementAbility(17785, 1)
+    end
+    grant_dimensional_armory(e.self)
+    restore_mpg_trial_ranks(e.self)
     grant_veteran_aa(e)
     don.fix_invalid_faction_state(e.self)
 end
@@ -330,8 +340,8 @@ function grant_veteran_aa(e)
 	end
 
     local age = e.self:GetAccountAge();
-    for aa, v in pairs(vet_aa) do
-        if v[3] and (v[2] or age >= v[1]) then
+    for aa, years in pairs(veteran_reward_years) do
+        if age >= years * 365 * 24 * 60 * 60 and e.self:GetAAByAAID(aa) == 0 then
             e.self:GrantAlternateAdvancementAbility(aa, 1)
         end
     end
@@ -419,6 +429,7 @@ end
 ]]--
 
 function event_level_up(e)
+  if e.self:GetLevel() >= 50 then grant_dimensional_armory(e.self) end
   if e.self:GetLevel() == 5 then
     eq.popup("", "<c \"#F0F000\">Welcome to level 5.</c><br><br>You have just been granted a new ability called '<c \"#F0F000\">Origin</c>' which allows you to teleport back to your starting city.<br><br>Open the Alternate Advancement window by pressing the '<c \"#F0F000\">V</c>' key, look in the '<c \"#F0F000\">General' tab</c>, and find the '<c \"#F0F000\">Origin</c>' ability and select it.<br><br>Now press the '<c \"#F0F000\">Hotkey</c>' button to create a hotkey you can place on your hot bar.");
   end

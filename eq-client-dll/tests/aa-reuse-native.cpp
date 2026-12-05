@@ -146,6 +146,9 @@ int main(int argc,char** argv) {
     if(reproduce)Expect(second_ready,"Rampage must not start Purify Body cooldown through raw shared group1");
     Group(second,&independent_group,1,1800,233);
     Expect(ready(manager,character,second,&remaining,&total)!=0,"projected unrelated slot remains ready");
+    Group(second,nullptr,0,1800,233);
+    Expect(ready(manager,character,second,&remaining,&total)!=0,"a rank with no assigned clock stays ready");
+    Group(second,&independent_group,1,1800,233);
     send(2,2000000,2000000);
     Expect(!ready(manager,character,second,&remaining,&total) && remaining==1800,"second projected AA owns its own duration");
     native_clock+=601;

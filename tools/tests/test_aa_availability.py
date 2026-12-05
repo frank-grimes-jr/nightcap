@@ -52,8 +52,8 @@ int bits(unsigned value) {int n=0;while(value){n+=value&1;value>>=1;}return n;}
 
 
 class AAAvailability(unittest.TestCase):
-    def test_no_rank_identity_or_cap_changes(self):
-        config = json.loads((ROOT / 'config/aa-policy.json').read_text(encoding='utf-8'))
+    def test_precompletion_release_rank_identity(self):
+        config = json.loads((ROOT / 'docs/releases/thj-aa-completion/policy-before.json').read_text(encoding='utf-8'))
         tables = json.loads(gzip.decompress((ROOT / config['catalog']).read_bytes()))
         rows = compile_policy(tables, config)
         identities = [(r['rank_id'], r['ability_id'], r['ordinal']) for r in rows]
@@ -127,6 +127,20 @@ int main(){try {
  // Unrelated prerequisites stay mandatory, even on the corrected family.
  ranks[0].prereqs[999999]=1;Client missing;missing.mask=1u<<3;
  require(!missing.CanPurchaseAlternateAdvancementRank(&ranks[0],true,true),"missing prerequisite bypassed");
+ auto& wrath=zone->abilities[341];wrath.id=341;wrath.classes=49629u<<1;wrath.first_rank_id=1050;
+ AA::Rank first_wrath{1050,1,8,1,&wrath};first_wrath.prereqs[30]=6;wrath.first=&first_wrath;
+ AA::Rank fury[3];
+ const int family[]={30,310,311}, first_ids[]={113,937,940}, class_masks[]={49365,256,8};
+ for(int i=0;i<3;++i){auto& a=zone->abilities[family[i]];a.id=family[i];a.classes=class_masks[i]<<1;
+  a.first_rank_id=first_ids[i];a.first=&fury[i];fury[i].id=first_ids[i];fury[i].current_value=1;fury[i].base_ability=&a;}
+ for(unsigned raw=1;raw<65536;++raw){if(bits(raw)>3)continue;
+  for(int i=0;i<3;++i){Client chr;chr.mask=raw<<1;
+   require(!chr.CanPurchaseAlternateAdvancementRank(&first_wrath,true,true),"Veteran's Wrath missing prerequisite");
+   chr.aa_ranks[family[i]]={5,0};
+   require(!chr.CanPurchaseAlternateAdvancementRank(&first_wrath,true,true),"five ranks satisfied six");
+   chr.aa_ranks[family[i]]={6,0};
+   require(chr.CanPurchaseAlternateAdvancementRank(&first_wrath,true,true)==bool(raw&class_masks[i]),
+    "Veteran's Wrath used a Combat Fury rank outside held classes");}}
  std::cout<<"purchase_cases="<<cases<<" class_sets="<<sets<<" ownership_projection=passed\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what();return 1;}}
@@ -162,6 +176,14 @@ int main(){try {
  Client c;c.held=1u<<3;c.primary=3;c.SendAlternateAdvancementRank(150,1);
  require(c.catalog[0].total_prereqs==1&&c.wire==std::vector<int>{999999,2},"unrelated wire prerequisite stripped");
  require(first.prereqs.size()==2,"filter mutated shared prerequisite map");
+ add_rank(341,1050,1,-1,0,0,8,49629);
+ zone->aa_ranks_values[1050].prereqs={{30,6}};
+ for(auto expected : {std::pair<int,int>{4,311}, {9,310}, {1,30}}){
+  Client only;only.held=1u<<expected.first;only.primary=expected.first;only.SendAlternateAdvancementRank(341,1);
+  require(only.wire==std::vector<int>{expected.second,6},"wrong class-specific prerequisite in packet");}
+ Client mixed;mixed.held=(1u<<1)|(1u<<9);mixed.primary=1;mixed.aa_ranks[30]={3,0};mixed.aa_ranks[310]={6,0};
+ mixed.SendAlternateAdvancementRank(341,1);require(mixed.wire==std::vector<int>{310,6},"missed owned higher alternate");
+ require(zone->aa_ranks_values[1050].prereqs==std::map<int,int>{{30,6}},"mutated Veteran's Wrath prerequisite");
  std::cout<<"packet_cases="<<cases<<" shared_catalog=preserved\n";return 0;
 }catch(const std::exception& e){std::cerr<<e.what();return 1;}}
 ''')

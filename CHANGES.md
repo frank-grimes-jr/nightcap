@@ -1,3 +1,7 @@
+## December 5, 2026 · THJ alternate advancement candidate
+
+Added five abilities, restored combat lines and rank chains, corrected access for nineteen archived class masks, and enabled thirteen one-charge glyphs. The curated catalog now covers 2,111 ranks in 573 families. Thirty-four reward families use verified account, trial, faction, scroll or book requirements. Thirteen archive-only reward families await evidence of a THJ award route. Ancient Attunement continues to return players to the East Commonlands tunnel. Classic execute damage is bounded on ordinary targets and excludes protected encounters. RoF2 builds with over 100 eligible activated abilities retain independent server deadlines. This candidate pairs world, zone, quests, guarded content updates, caches and two client assets. Production and player acceptance are pending. [Scope, pairing and in-game QA](docs/releases/thj-aa-completion/README.md)
+
 ## December 5, 2026 · Dev production prerequisite integration
 
 Merged pinned production main1884c7694 into the rounding dev candidate, retaining dev-only capacity and rounding work. Removed duplicate AA auto-merge blocks and obsolete Hate B preview pages now supplied by the live catalog. Native source matches the pinned baseline apart from the two rounded guard headers. [Integration provenance and checks](docs/items/stat-rounding-20261205/dev-integration.md). This source integration does not deploy a runtime or publish the wiki.
