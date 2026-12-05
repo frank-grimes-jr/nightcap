@@ -1,0 +1,10 @@
+{
+  "status": "HELD BEFORE IMAGE SELECTION",
+  "stage": "release-local-v3",
+  "sql_applied": true,
+  "opening_attempted": false,
+  "cause": "Image selector counted all three Compose service images instead of selecting eqemu-server only.",
+  "manifest_sha256": "1513e7b416df2fe873cc08cad9ad4f4065340f72a5c4f719a07a3f719bc3f9d6",
+  "held_sha256": "1978c68301373455e0e3665944b155b89ee35450d04a849fc7a4612325d6457a",
+  "continuation": "New reviewed post-SQL-only continuation pending; no SQL replay or old player snapshot restoration."
+}

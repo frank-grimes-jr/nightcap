@@ -1,0 +1,18 @@
+{
+  "reviewed_source": "dd2451465d77d4bbe5ee2718e69226b0778fa900",
+  "working_tree_included": true,
+  "repository_guides": ["commands", "equipment", "features", "multiclass", "pets", "recent-changes"],
+  "article_comparison": "All six repository articles match their reviewed AA sections and retain their earlier content and sources.",
+  "built_html_pages": 624,
+  "python_guide_and_refresh_tests": {"passed": 20, "failed": 0},
+  "node_search_checks": 6,
+  "checked_rendered_guidance": ["Muramite Proving Grounds", "Rylin Coil", "Glyph of Indeterminable Reward", "launcher refresh", "East Commonlands tunnel"],
+  "source_refresh": {
+    "reviewed_since": "2026-10-24",
+    "result": "REVIEW REQUIRED",
+    "changed_source_paths": 2953,
+    "sorted_path_list_sha256": "69f0fb2cb0470f4e5ac8cdec12a0e373833928c7016016c4b92a8197a36509dd"
+  },
+  "public_wiki": "The publication package remains staged. See wiki-review.json for its predecessor, scope, hashes and inherited language-test results.",
+  "player_qa": "Open"
+}

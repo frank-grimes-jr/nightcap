@@ -1,0 +1,28 @@
+{
+  "candidates": {
+    "global_player.lua": "9ce21e9e78b1df796aaf992e730c2e4252fcf5e83fb8f5914ac7978089a154f6",
+    "multiclass.pl": "f0ef6b8831e495653f22bf6d1d3d4bd79a0d43443a3d6c336ae4d2a2f0f811ba"
+  },
+  "checks": {
+    "test_thj_aa_grants.lua": {
+      "passed": true,
+      "output": ""
+    },
+    "test_recall_login.lua": {
+      "passed": true,
+      "output": ""
+    },
+    "multiclass syntax": {
+      "passed": true,
+      "output": "perl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the system default locale (\"English_United States.1252\").\r\nE:\\EQ_Local_Dev\\_worktrees\\thj-aa-completion\\artifacts\\thj-aa-completion\\production-quests\\after\\multiclass.pl syntax OK"
+    },
+    "release": {
+      "passed": true,
+      "output": "ok 1 - Invalid slot refused\r\nok 2 - Invalid slot refused\r\nok 3 - Invalid slot refused\r\nok 4 - Invalid slot refused\r\nok 5 - Invalid slot refused\r\nok 6 - Invalid slot refused\r\nok 7 - Invalid slot refused\r\nok 8 - Invalid values never invoke native release\r\nok 9 - Missing native binding fails closed\r\nok 10 - Native success reports the selected class and eligible refund\r\nok 11 - Success performs exactly one native release\r\nok 12 - Native rejection is not reported as success\r\nok 13 - Native exception is not reported as success\r\nok 14 - Empty slot is refused\r\nok 15 - Empty slot does not invoke native release\r\n1..15\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the system default locale (\"English_United States.1252\")."
+    },
+    "adoption": {
+      "passed": true,
+      "output": "ok 1 - level-50 Mage receives rank immediately with prior slot 0\r\nok 2 - repeated adoption does not grant again\r\nok 3 - level-50 Mage receives rank immediately with prior slot 17\r\nok 4 - repeated adoption does not grant again\r\nok 5 - under-level or other class receives no grant\r\nok 6 - under-level or other class receives no grant\r\nok 7 - failed grant preserves adopted class and explains retry\r\n1..7\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the system default locale (\"English_United States.1252\")."
+    }
+  }
+}

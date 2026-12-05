@@ -1,0 +1,6 @@
+{
+  "custom-forward.sql": "c13a59681b810925b1198a17360581fecc1098309b32bd733c4853e121a68b79",
+  "pool-forward.sql": "66ac1555c4571510e30d91e5a4315ca6e4ebc28570a4231fdc2f20e4f3bfb896",
+  "pool-rollback-after-play.sql": "19a6a7e2e45cf75a61c9280f2fd8467da2656f0529fdb980cbd4ba85a23a5070",
+  "2026-12-05-dimensional-armory.sql": "e2c1e35f0921c4923b55e5a7f1cee0588270fa485ed522fe1d42bcac53077aee"
+}

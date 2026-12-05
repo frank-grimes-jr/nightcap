@@ -1,0 +1,28 @@
+{
+  "source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+  "public_predecessor": "20261127-ascended-seven-v1",
+  "files_reproduced": 631,
+  "origin_manifest_sha256": "20a767b3addefe2640e31349447e36e68dd4db583a6dfaf1b6a73bb3b6cb8c90",
+  "python_tests": 24,
+  "inherited_python_failures": [
+    "test_public_language.PublicLanguageTests.test_no_public_development_labels",
+    "test_public_language.PublicLanguageTests.test_search_has_no_internal_release_status"
+  ],
+  "comparison": "Every public development label matches the existing page and search entry.",
+  "candidate_files": 631,
+  "changed": [
+    "commands.html",
+    "equipment.html",
+    "features.html",
+    "multiclass.html",
+    "pets.html",
+    "recent-changes.html",
+    "search-index.json"
+  ],
+  "candidate_manifest_sha256": "0610a804f874786cfde887b1ef2ec5a20d4293f08204816232487d66252d641c",
+  "candidate_package_sha256": "b9d50ac7ac7d61744286bae75aa6dddcb43fddd7c1417537de42c520d5433dac",
+  "publication": "Prepared only. The main and server promotion covers gameplay.",
+  "review": "Home already links to progression. The AA purchases, grants and summoned ring add no zone drop or catalog value.",
+  "other_source_drift": "October 24 review ledger retains its original revision.",
+  "player_qa": "Open"
+}

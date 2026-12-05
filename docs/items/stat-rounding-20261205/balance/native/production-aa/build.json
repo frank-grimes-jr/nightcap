@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "target": "production-aa",
+  "baseline": {
+    "zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "binaries": {
+    "zone": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c"
+  },
+  "runtime_contract_sha256": "ec3f6bd66931010ffd042b94a131976880846c873ab51c2e0c76e06bced63bd4",
+  "before_runtime_contract_sha256": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6",
+  "last_lantern_catalog_sha256": "ea9a6b8f0745c51d566f0ff953d280dc14e684aec07207ad4afc398a76a1eb73",
+  "before_last_lantern_catalog_sha256": "9387ed5e4dd3915d8919e679de5a74f6f869ec91ef50c638fc553aae689530dc",
+  "headers": {
+    "dungeon_contract.h": "c4ddbefc09a0a4d2d58d74e193a7fc26351f889c850abacb272577f14593f899",
+    "last_lantern_catalog.h": "20c4c64403f9642b4c64a63c03739228a0c4b53dc994687ed4a4bc1c58fe3b76"
+  },
+  "retained_inputs": 143,
+  "cache_validator_sha256": "f00ae80ebd72ab83f488732fa83de6e0969d94bad6a9e575dde85bd8d468ac23",
+  "baseline_cache_validator_sha256": "d9c6fc16e63c848601f5af8971756f93a086e15b2201937f12ba98f0482626b0",
+  "shared_memory_sha256": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+  "item_data_header_sha256": "706e4e78f0fd2c27c60bff860a264b294ad39a034975290de59c083aef822849",
+  "item_layout_sha256": "240a189bf7b33c6e8da5de29ab185997810f2587bb272cd2699a92a9c9c23f76",
+  "layout_probe_sha256": "702c38fe130b5b69651f644a605d4de79fc670cfd100505eacbcfc69cb1652a2",
+  "baseline_inputs_sha256": "8e29201d48d514f868a2d84f88732d1f815e90d6da95178b58318be3f8a2129c",
+  "source_sha256": "2c3b60da10b60d20226f263a9ce6adf398eb37069eaddd3219ae066afcb501ca",
+  "vfs_sha256": "e5e1f25968d9f2810705e612b8e4179c9a23c6b23c7d3c55770db6321aedeb43",
+  "regression_source_sha256": "d966b0deae97534fd7e990285da2358d266284c7f9c7c61bac46fbcac7819510",
+  "validator_source_sha256": "a01fbc9c2693c5b6ddc107c1f0f04f14f83b50bd2b4fc4e5e742ac6e0bbdff5e",
+  "tests": {
+    "items": 569,
+    "changed": 516,
+    "negative_mutations": 15776
+  },
+  "smoke": {
+    "missing_config_rejected": true,
+    "database_connection_attempted": false
+  },
+  "scope": "New AA shipping baseline; only exact rounded contract consumer rebuilt. No installation.",
+  "source_immutability": "PASS",
+  "layout_receipt_sha256": "760de9aa9092d923768cc342c8044e5a3b442f8dc0749258abdf2abd66d540a7",
+  "finalization_source_sha256": "b0f975fed342039789762b449e23ef6f5d4b90ee167f9c0bbfaf4cd1ed5aa997",
+  "shipping_receipt_sha256": "d084f62e9009e3348a9a6bd1d8a590f29f1fdf6d4393d9be373f661d23af5ef2",
+  "released_main_reference": "7339d404990a5631cfc3f9787888570dc1be65ba",
+  "shipping_image": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+  "receipt_before_schema_correction_sha256": "3ffcb082882b67dd1b9c0639a8f4bf34fa5d3e7f48ce60ade90e8343e8461545",
+  "preserved_binaries": {
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "full_receipt_sha256": "96bc5b32bd3f7c99e973aaf2f90e887deac3ad5903fc0cd96007f182d2014ff2"
+}

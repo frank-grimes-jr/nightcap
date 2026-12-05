@@ -1,0 +1,106 @@
+{
+  "captured_utc": "2026-12-05T16:54:31.511668+00:00",
+  "source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+  "candidate_image": {
+    "base": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
+    "target": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+    "binaries": {
+      "zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+      "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+      "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+    }
+  },
+  "active_game": {
+    "image": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+    "running": true,
+    "health": "healthy",
+    "started": "2026-12-05T16:50:23.503561266Z",
+    "restarts": 0
+  },
+  "access_gateway": {
+    "image": "sha256:2f3b9fc4d88afbb9612f7e1bb1202a31c6e975b1df4a76337cc280ac431ca36d",
+    "running": true,
+    "health": null,
+    "started": "2026-12-05T16:52:04.535465236Z",
+    "restarts": 0
+  },
+  "public_client_release": 2026120501,
+  "public_client_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "recall": {
+    "family": 2220,
+    "rank": 22200,
+    "spell": 42604,
+    "destination": "ecommons",
+    "origin_family": 331
+  },
+  "staged_inputs_sha256": "5ba9d74884bf1b2d74ef633977a7cc7a331862b90ee116106fb38ef9e119f6e6",
+  "prepared": true,
+  "actor": "OVH production",
+  "manual_player_qa": "pending",
+  "wiki_publication": "pending",
+  "preflight": {
+    "input_hash": "5ba9d74884bf1b2d74ef633977a7cc7a331862b90ee116106fb38ef9e119f6e6",
+    "target": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+    "caches": {
+      "items": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546",
+      "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+    },
+    "players_at_preflight": 0
+  },
+  "utc": "2026-12-05T16:52:31.859523+00:00",
+  "image": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+  "binaries": {
+    "zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "channel_sha256": "d0ee777df25d13b3226b17e385473739d11e5dd401076f1cffae763f2ad756ac",
+  "signed_release": 2026120501,
+  "workers": 12,
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "caches": {
+    "items": "6956c15594c8ce80c4f22d04fe0dc33591ed81dde10e31fa412262fe6b1ae932",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "backup_sha256": "76b415a06d0cdb8a1226e6f39c369bef9c3f0892b71875b0e940c0e45cdc068a",
+  "unchanged_closed_player_state": true,
+  "gateway_open": true,
+  "market_epoch_before": "157",
+  "market_epoch_after": "158",
+  "quests": {
+    "quests/global/global_player.lua": "9ce21e9e78b1df796aaf992e730c2e4252fcf5e83fb8f5914ac7978089a154f6",
+    "plugins/multiclass.pl": "f0ef6b8831e495653f22bf6d1d3d4bd79a0d43443a3d6c336ae4d2a2f0f811ba"
+  },
+  "gameplay_activated": true,
+  "cache_comparison": {
+    "items": {
+      "before_records": 324798,
+      "after_records": 324799,
+      "added": [
+        990055
+      ],
+      "unchanged": 324798,
+      "before": "539319edff484832e210cd69a80c11b07f2dc0b4c2dd6bc6885de9abdd02a546",
+      "after": "6956c15594c8ce80c4f22d04fe0dc33591ed81dde10e31fa412262fe6b1ae932"
+    },
+    "spells": {
+      "records": 99002,
+      "changed": [
+        11069,
+        11070
+      ],
+      "changed_field": "buff_duration_formula",
+      "before_formula": 3,
+      "after_formula": 4,
+      "duration_ticks": 10,
+      "unchanged": 99000,
+      "before": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35",
+      "after": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+    }
+  },
+  "post_open_verification_utc": "2026-12-05T16:53:47.917270+00:00"
+}
