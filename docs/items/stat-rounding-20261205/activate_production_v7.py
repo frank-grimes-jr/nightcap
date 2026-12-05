@@ -1,10 +1,38 @@
 """One-shot authorized production activation and separate read-only evidence."""
-import argparse,json,subprocess,sys,hashlib
+import argparse,base64,json,subprocess,sys,hashlib
 from pathlib import Path
 import paired_binding_v7 as binding
+import verify_prepare_retry_v7 as retry_proof
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/'docs/balance/classic-20261204/release'));from activate_job import remote
 STAGE='/mnt/archive/item-stat-rounding-20261205/release-production-v7';UNIT='nightcap-item-rounding-20261205-activate-v7'
+
+def local_retry(main):
+ status=json.loads((HERE/'production-paired-v7-prepare-status.json').read_bytes())
+ assert status['result']=='PASS' and status['prepared'] is True
+ source=(HERE/'verify_prepare_retry_v7.py').read_bytes()
+ assert status['retry_verifier_sha256']==hashlib.sha256(source).hexdigest()
+ names=dict(manifest='manifest.json',image_built='image-built.json',original_request='prepare-request.json',failed_log='prepare.log',helper='prepare_retry_v7_remote.py',request='request.json',started='started.json',terminal='terminal.json',prepared='prepared.json')
+ folder=ROOT/'artifacts/stat-rounding-20261205/production-v7-prepare-retry-proof'
+ files={key:(folder/name).read_bytes() for key,name in names.items()}
+ resolution=retry_proof.verify(files)
+ assert resolution==status['retry_resolution'] and resolution['manifest_sha256']==status['manifest_sha256']
+ assert resolution['reviewed_source']=='69fcaa3667f4a22e9eba9a51f2900ed0c10dfdf8'
+ subprocess.run(['git','merge-base','--is-ancestor',resolution['reviewed_source'],main],cwd=ROOT,check=True)
+ committed=subprocess.check_output(['git','show',main+':docs/items/stat-rounding-20261205/verify_prepare_retry_v7.py'],cwd=ROOT)
+ assert committed.replace(b'\r\n',b'\n')==source.replace(b'\r\n',b'\n'),'Retry verifier must match main'
+ return resolution,source
+
+def retry_auth_code(resolution,source):
+ return f'''import base64
+retry_ns={{}};exec(compile(base64.b64decode({base64.b64encode(source).decode()!r}),'verify_prepare_retry_v7.py','exec'),retry_ns)
+retry_support=p.parent/'prepare-v7-retry1'
+retry_state=subprocess.check_output(['systemctl','show',retry_ns['UNIT'],'--property=ActiveState','--value'],text=True).strip()
+assert retry_state not in ('active','activating','deactivating'), 'Preparation retry still running'
+retry_paths=dict(manifest=p/'manifest.json',image_built=p/'image-built.json',original_request=p/'prepare-request.json',failed_log=p/'prepare.log',helper=retry_support/'prepare_retry_v7_remote.py',request=retry_support/'request.json',started=retry_support/'started.json',terminal=retry_support/'terminal.json',prepared=p/'prepared.json')
+retry_resolution=retry_ns['verify']({{key:path.read_bytes() for key,path in retry_paths.items()}})
+assert retry_resolution=={resolution!r}, 'Retry resolution drift'
+'''
 def start():
  local=json.loads((HERE/'local-verified.json').read_bytes());assert local['result']=='PASS' and local['workers']==12 and local['admission_open']
  assert not (HERE/'paired-v7-activation-job.json').exists(),'Existing intent; inspect status, never replay'
@@ -16,6 +44,7 @@ def start():
  source=production_manifest['source']
  binding.local_binding(local,local_manifest,production_manifest,production_build,hashlib.sha256(local_manifest_path.read_bytes()).hexdigest())
  main=binding.sources(production_manifest,ROOT)
+ retry_resolution,retry_source=local_retry(main)
  code=f'''import sys,json,subprocess,hashlib
 from pathlib import Path
 p=Path({STAGE!r});sys.path.insert(0,str(p))
@@ -23,6 +52,7 @@ assert hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest()=={expected_m
 manifest=json.loads((p/'manifest.json').read_bytes())
 for name,pin in manifest['files'].items():
  assert Path(name).name==name and (p/name).is_file() and not (p/name).is_symlink() and hashlib.sha256((p/name).read_bytes()).hexdigest()==pin
+{retry_auth_code(retry_resolution,retry_source)}
 import release_core as release
 from aa_preserving_runtime import Runtime
 m=release.manifest();assert m['source']=={source!r};pre=json.loads((p/'prepared.json').read_bytes());assert pre['manifest']==hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest()=={expected_manifest!r}
@@ -31,7 +61,7 @@ assert subprocess.check_output(['systemctl','show',{UNIT!r},'--property=LoadStat
 assert m['source_provenance']=={production_manifest['source_provenance']!r}
 rt=Runtime(p,m,release.save);rt.assert_open_zero();rt.check_locks();rt.storage()
 current=rt.snapshot();rt.compare(current,pre['baseline']);assert current['started']==pre['baseline']['started'] and current['workers']==pre['baseline']['workers']
-release.save('activation-request.json',dict(unit={UNIT!r},main={main!r},source=m['source'],source_provenance=m['source_provenance'],manifest=pre['manifest'],local_verified_sha256={hashlib.sha256((HERE/'local-verified.json').read_bytes()).hexdigest()!r}))
+release.save('activation-request.json',dict(unit={UNIT!r},main={main!r},source=m['source'],source_provenance=m['source_provenance'],manifest=pre['manifest'],local_verified_sha256={hashlib.sha256((HERE/'local-verified.json').read_bytes()).hexdigest()!r},retry_resolution=retry_resolution,retry_verifier_sha256={hashlib.sha256(retry_source).hexdigest()!r}))
 subprocess.run(['systemd-run','--unit='+{UNIT!r},'--collect','--property=WorkingDirectory='+str(p),'--property=StandardOutput=append:'+str(p/'activation.log'),'--property=StandardError=append:'+str(p/'activation.log'),'python3',str(p/'release.py'),'activate'],check=True,stdout=subprocess.DEVNULL)
 print(json.dumps(dict(unit={UNIT!r},main={main!r},source=m['source'],source_provenance=m['source_provenance'],status='started; verify separately')))
 '''
@@ -56,9 +86,14 @@ def collect():
  package=ROOT/'artifacts/stat-rounding-20261205/release-production-v7'
  expected_manifest=binding.sha(package/'manifest.json')
  reviewed,_,_=binding.package(package)
+ main=binding.sources(reviewed,ROOT)
+ retry_resolution,retry_source=local_retry(main)
  code=f'''import json,subprocess,hashlib
 from pathlib import Path
 p=Path({STAGE!r});assert hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest()=={expected_manifest!r};assert (p/'deployed.json').exists() and not (p/'held.json').exists()
+{retry_auth_code(retry_resolution,retry_source)}
+activation_request=json.loads((p/'activation-request.json').read_bytes())
+assert activation_request['retry_resolution']==retry_resolution and activation_request['retry_verifier_sha256']=={hashlib.sha256(retry_source).hexdigest()!r}
 state=subprocess.check_output(['systemctl','show',{UNIT!r},'--property=ActiveState','--value'],text=True).strip();assert state not in ('active','activating','deactivating')
 r=subprocess.run(['python3',str(p/'release.py'),'verify'],capture_output=True,text=True,timeout=900)
 if r.returncode:raise RuntimeError(r.stderr[-2400:])
@@ -68,10 +103,11 @@ import sys;sys.path.insert(0,str(p))
 from aa_catalog_check import check
 aa=check(p,{expected_manifest!r});assert aa['status']=='PASS'
 assert pre['manifest']=={expected_manifest!r}
-d.update(result='PASS',workers=12,gateway_open=True,errors=dict(native=0,quest=0,database=0),binaries={{**m['baseline']['binaries'],**m['binaries']}},cache=pre['rehearsal'],main=json.loads((p/'activation-request.json').read_bytes())['main'],manifest_sha256=hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest(),contract_sha256=m['files']['runtime-contract-after.json'],player_qa='open',source_provenance=m['source_provenance'],source_semantics=m['source_semantics'],aa_catalog_preservation=aa,balance_scope='Deployment and preservation only; current-AA balance evidence is recorded separately')
+d.update(result='PASS',workers=12,gateway_open=True,errors=dict(native=0,quest=0,database=0),binaries={{**m['baseline']['binaries'],**m['binaries']}},cache=pre['rehearsal'],main=activation_request['main'],manifest_sha256=hashlib.sha256((p/'manifest.json').read_bytes()).hexdigest(),contract_sha256=m['files']['runtime-contract-after.json'],player_qa='open',source_provenance=m['source_provenance'],source_semantics=m['source_semantics'],aa_catalog_preservation=aa,retry_resolution=retry_resolution,retry_verifier_sha256={hashlib.sha256(retry_source).hexdigest()!r},balance_scope='Deployment and preservation only; current-AA balance evidence is recorded separately')
 print(json.dumps(d))
 '''
  d=remote(code)
+ subprocess.run(['git','merge-base','--is-ancestor',retry_resolution['reviewed_source'],d['main']],cwd=ROOT,check=True)
  with (HERE/'ops/production-verified.json').open('x',encoding='utf8') as f:json.dump(d,f,indent=2);f.write('\n')
  return {k:v for k,v in d.items() if k!='cache'}
 if __name__=='__main__':

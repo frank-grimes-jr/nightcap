@@ -104,3 +104,23 @@ AA allocation, survival, sustain and encounter timing.
 Integration checks cover v7 bindings, AA catalog/snapshot preservation, native-user
 probe and both-hold continuation resolution. Eight core sources and the entire
 original ops directory remain equal to reviewed package source e49a.
+
+
+## Final source and retry evidence integration
+
+Feature8ff0c022f6ff4f5d7d1e9f9700f182d93d1dac3b records actual independent
+LocalDev PASS, 40 current-AA native cases, authenticated full-rehearsal retry
+proof and activation gates, and the retained-public-base wiki helper. This
+supersedes the preceding pending LocalDev/matrix note. Production's fresh
+rehearsal remains in progress (first forward began18:54UTC); production rounding
+and owner gameplay acceptance are not claimed. Public wiki preparation remains
+receipt-gated and unpublished.
+
+The original Palwar/bag/augment/training/focus/weapon/Greater Healing and
+Nagafen-soldungb/Cazic-fearplane QA spike remains required with matched buffs/AAs;
+the AA ownership/glyph checks remain required too. Preserve current source and
+current runtime evidence as separate scopes.
+
+Dev checks:18 v7 bindings,20 finalizer (one public native-archive fixture skipped
+because integration worktrees do not contain retained artifacts),3 retry-proof
+and7 retry checks. No pinned hash was relaxed or recomputed for line endings.

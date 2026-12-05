@@ -1,0 +1,13 @@
+{
+  "result": "RETAINED",
+  "plan_sha256": "81d34f80acbe1b94ee62d289dee45ccbbac4ac1e894e3be99ccfb00c8d84293e",
+  "sources": [
+    "classic-equipment-paths-20261121-candidate-v3",
+    "guise-all-classes-20261120-v1",
+    "hailstone-preview-20261122"
+  ],
+  "root_free": 4220346368,
+  "archive_free": 10766827520,
+  "script_sha256": "d04a457193480492516848726e16c86a0d6d72957dcc9c9f725ec05a1fbb2d99",
+  "driver_sha256": "ce7c34b35f06bbc5f7e72be5c2e392a4f8caa10d01f26df93706fd86c79c912c"
+}

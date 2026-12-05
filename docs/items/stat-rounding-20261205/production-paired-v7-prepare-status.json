@@ -1,0 +1,20 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "prepared": false,
+  "rehearsal": false,
+  "manifest_sha256": "8fc3ca8c6cdd9959ec25354d7a6e0a04b6f607e9ae14008b554912baead16b29",
+  "source_provenance": {
+    "rounding_delta_source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+    "baseline_source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+    "baseline_evidence_source": "7339d404990a5631cfc3f9787888570dc1be65ba",
+    "packaging_source": "4c4e7ce1a5124e50bbb51ac1eb0ffa5f54934fbc",
+    "capture_source": "8e89fae1461d3ce3c098671d1792ce06d53e75a4"
+  },
+  "log_tail": "Traceback (most recent call last):\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/release.py\", line 27, in <module>\n    if __name__ == '__main__': main()\n                               ^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/release.py\", line 22, in main\n    runpy.run_path(str(stage/'release_core.py'), run_name='__main__')\n  File \"<frozen runpy>\", line 286, in run_path\n  File \"<frozen runpy>\", line 98, in _run_module_code\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/release_core.py\", line 212, in <module>\n    print(json.dumps(prepare(rt, policy, m)))\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/release_core.py\", line 95, in prepare\n    image = rt.image()\n            ^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/paired_runtime.py\", line 161, in image\n    self.storage()\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/paired_runtime.py\", line 349, in storage\n    combined = previous.space_gate(result['root_free'],result['archive_free'],root_need,archive_need,shared)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/archive/item-stat-rounding-20261205/release-production-v7/data_runtime.py\", line 37, in space_gate\n    assert root_free >= root_need and archive_free >= archive_need, 'Insufficient measured database/archive headroom'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Insufficient measured database/archive headroom\n"
+}

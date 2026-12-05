@@ -1,0 +1,26 @@
+{
+  "equal": true,
+  "actual": {
+    "aa_ability": {
+      "schema_sha256": "51544350242a21ab931a5cfdffbbe244dfe606ede7968b3b0ea1c21ba5940ea6",
+      "row_count": 1577,
+      "rows_sha256": "400d93fd620dabfb1c3188165dd512902b77bec318f7523e54f092977c21b125"
+    },
+    "aa_ranks": {
+      "schema_sha256": "54d937e08ee462d1032285f7f9b2fe2a598b509eb2ead41fd36ea40644347ea2",
+      "row_count": 6680,
+      "rows_sha256": "1204fe90789dd0d4e1f7c28944142d369f9b5c6314262b163b32e8c329b19964"
+    },
+    "aa_rank_effects": {
+      "schema_sha256": "444c6038bf3cd1a2c7d9803e3010e9a1d25edb52add16f96066ddd9a67dcc8d9",
+      "row_count": 9768,
+      "rows_sha256": "f643234bcdc64c746893821bf78a6be8e78f1846bd4770fea9cc8dfae0babfa9"
+    },
+    "aa_rank_prereqs": {
+      "schema_sha256": "7ab114187f848be16085e9441bc0f1b201208e2c03a9248bf8af0c4e23fe14f3",
+      "row_count": 2514,
+      "rows_sha256": "02af69e073280ef992bed4c9f767e51cbca61ea1d43b3111ce780502f123bc5d"
+    }
+  },
+  "callback": "Same .strip() as production Ops.sql; raw SQL rows and schemas unchanged"
+}
