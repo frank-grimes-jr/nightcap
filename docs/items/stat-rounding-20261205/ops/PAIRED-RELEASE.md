@@ -93,6 +93,16 @@ control tables. Ownership/run/task-progress/bank/pet/parcel/corpse tables are
 **schema-only and verified empty**. The full allowlists are recorded in the
 rehearsal receipt and declared in `paired_runtime.py`; no player rows are cloned.
 
+Text dumps can shorten native FLOAT values enough to fail unchanged content
+contracts. The failed local v2/production v3 fixture attempts demonstrated this
+before any item migration. `public_float.py` now captures DOUBLE-promoted text
+companions for only the public allowlist (17 tables / 96 FLOAT fields in the
+retained schema). It requires a complete non-null primary or unique key,
+rechecks the source after dumping, restores precise values only in the labelled
+disposable clone, and requires exact key/value digest equality. Ownership
+tables remain schema-only. Companions and hashes are retained with rehearsal
+evidence; contract predicates and tolerances are unchanged.
+
 Preparation performs these checks before issuing `prepared.json`:
 
 1. Before-state full item hashes, all outside item definitions, all 51 schema
@@ -163,7 +173,7 @@ python docs/items/stat-rounding-20261205/ops/test_ops.py
 python docs/items/stat-rounding-20261205/ops/test_paired_ops.py
 ```
 
-The original suite has 21 tests. The paired suite adds 27 tests covering the real
+The original suite has 21 tests. The paired suite adds 31 tests covering the real
 58/613/51 authored projection, protected fields, unchanged counts, exact Lantern
 delta, complete public fixture boundaries, candidate image selection order,
 failed consumer checks, paired inverse recovery, delayed startup readiness and
@@ -171,3 +181,11 @@ fail-closed handling of OOM/exit/restart/image/generation/lock drift, native
 world start evidence, and the unchanged market rotation/epoch/content gates. Native build completion,
 full expanded fixture preparation, activation and owner gameplay acceptance are
 separate evidence and must not be inferred from these tests.
+
+The separate `test_public_float_db.py` regression creates a fresh labelled
+MariaDB container with no network or ports and tmpfs-only data. A plain dump
+fails the original coordinate predicate; precision restoration passes it and
+reproduces all three complete synthetic table checksums. Composite numeric and
+quoted text keys, a non-primary unique ID, NULLs, source drift and unsafe
+nullable keys are covered. Only that test container is removed afterward.
+`public-float-db-verification.json` retains the exact image and helper hashes.

@@ -1,5 +1,5 @@
 """One-shot reopening of verified v1 inverse recovery; no item/player writes."""
-import copy,json,sys,hashlib
+import copy,json,sys,hashlib,subprocess
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 stage=ROOT/'artifacts/stat-rounding-20261205/release-local-v1'
@@ -23,6 +23,9 @@ def main():
   rt.assert_closed()
   current=release.verify(rt,policy,'before',prepared,closed=True)
   assert receipt['image']==m['baseline']['image']
+  def world_identity():
+   return json.loads(subprocess.check_output(['docker','exec','-i',rt.state()['Id'],'python3','-'],input=(HERE/'world_boot_time.py').read_bytes(),timeout=30))
+  assert world_identity()==receipt['world'],'Recovered native world generation changed'
   assert rt.saved()==expected
   release.save('recovery-reopen-request.json',dict(image=m['baseline']['image'],started=current['started']))
   try:
@@ -34,6 +37,7 @@ def main():
    expected_prepared=copy.deepcopy(prepared);expected_prepared['baseline']['restarts']=0
    final=release.verify(rt,policy,'before',expected_prepared)
    assert final['started']==current['started']
+   assert world_identity()==receipt['world']
    rt.assert_open()
    result=dict(result='PASS',image=m['baseline']['image'],workers=12,admission_open=True,item_state='before',player_snapshots_restored=False)
    release.save('recovery-reopened.json',result)

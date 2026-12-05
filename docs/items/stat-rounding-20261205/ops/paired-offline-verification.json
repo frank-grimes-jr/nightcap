@@ -1,7 +1,7 @@
 {
   "status": "PASS offline; native artifacts and expanded isolated rehearsal remain separate gates",
   "date": "2026-12-05",
-  "tests": 27,
+  "tests": 31,
   "command": "python docs/items/stat-rounding-20261205/ops/test_paired_ops.py",
   "real_contract_projection": {
     "unchanged_schema_checks": 51,
@@ -11,13 +11,11 @@
     "source": "pinned before stat values and authored candidate contract, not observed mutable afterimages"
   },
   "original_v1_stages_modified": false,
-  "runtime_or_database_actions_performed_by_this_agent": false,
   "native_validator_required_in_prepare": {
     "dungeon_definitions": 441,
     "lantern_definitions": 128,
     "network": "none"
   },
-  "elapsed_seconds": 53.008,
   "unchanged_v1_offline_tests_previously_passed": 21,
   "native_storage_gate": {
     "required_innodb_tables": 15,
@@ -44,9 +42,9 @@
     "embedded_native_probe_syntax": "PASS"
   },
   "startup_source_sha256": {
-    "paired_runtime.py": "a4842cda6dcbd418326ffeb54bf5e01e8311993c136b87bfb6559e1912d657f1",
-    "test_paired_ops.py": "c813aa2ce26772366b40f909696f6f8da22d4067c11a42c659a42792f08da90b",
-    "PAIRED-RELEASE.md": "eaa79b843c27990001d915d67a2aa0a1102f1f6f37b37dc8e7677110694038f3"
+    "paired_runtime.py": "1c29a871818efa1e07b60feba6110aa7fd19ef51f11f7b521013f26a0857452a",
+    "test_paired_ops.py": "d3648e2e5648d5181b08ce88542d3df859de8ce76be2ac12729f8b95b41e3e41",
+    "PAIRED-RELEASE.md": "c1dbc4c7860429063be13fef6c7af55bfcab87e78f44d2589f6192e3dc49fa22"
   },
   "world_market_regression": {
     "tests": 7,
@@ -68,6 +66,34 @@
   },
   "world_market_source_sha256": {
     "world_start.py": "ebbedd1c11552890c30927a037b6a0f21f148ad9d26be3651ef0d2188246c598",
-    "paired_package.py": "afdef6de5773c730d153940dba9c6b76c8f7d8ad0e94234fcbe30403928f951f"
+    "paired_package.py": "89f6d775319599859710f46557e2b1a148f333c479f3a5a16d6ed5e6f4cf0fb0"
+  },
+  "latest_full_suite_verification": {
+    "status": "PASS",
+    "tests": 31,
+    "reported_by": "parent release agent",
+    "wrapper_tests": 7,
+    "wrapper_status": "PASS"
+  },
+  "active_runtime_or_existing_database_mutations_performed_by_this_agent": false,
+  "public_float_regression": {
+    "status": "PASS",
+    "offline_targeted_tests": 5,
+    "offline_seconds": 0.338,
+    "real_mariadb_proof": "public-float-db-verification.json",
+    "synthetic_tables": 3,
+    "plain_dump_contract": "FAIL as expected",
+    "precise_roundtrip_contract": "PASS",
+    "complete_table_checksums": "MATCH",
+    "retained_public_float_tables": 17,
+    "retained_public_float_fields": 96,
+    "ownership_rows_captured": false,
+    "contract_tolerances_changed": false,
+    "test_scope": "new no-network/no-port MariaDB container, tmpfs data, exact labelled container removed"
+  },
+  "public_float_source_sha256": {
+    "public_float.py": "ea1f26ca15ea57a10f70556bd422d7bc61ef7c840f27b043971160ff746c1cd3",
+    "test_public_float_db.py": "c3a6ddaebafbb310623e59b9463b4ec4487a2017b28a2f95691ab1f080de50d1",
+    "public-float-db-verification.json": "fb42d676bfc5601a02d36b2b51a15e433f70828cfba8ff7b8a8021479ba7565e"
   }
 }

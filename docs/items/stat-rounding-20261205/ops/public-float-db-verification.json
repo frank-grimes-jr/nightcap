@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "image": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+  "container_isolation": "network none, no ports, read-only root, tmpfs data",
+  "plain_dump_contract": "FAIL as expected",
+  "restored_contract": "PASS",
+  "full_table_checksums": [
+    {
+      "table": "items",
+      "checksum": "998104622"
+    },
+    {
+      "table": "nightcap_dungeon_spawns",
+      "checksum": "3787969102"
+    },
+    {
+      "table": "text_keys",
+      "checksum": "1279507103"
+    }
+  ],
+  "concurrent_source_drift": "rejected",
+  "nullable_unique_key": "rejected",
+  "precision": [
+    {
+      "table": "items",
+      "rows": 2,
+      "fields": [
+        "sellrate"
+      ],
+      "keys": [
+        "id"
+      ],
+      "sha256": "68550790fcdd621a61c9e8d2ac390a848ed187395b33f8397b4535d258f0d4be"
+    },
+    {
+      "table": "nightcap_dungeon_spawns",
+      "rows": 2,
+      "fields": [
+        "x",
+        "y",
+        "z",
+        "heading"
+      ],
+      "keys": [
+        "zone_id",
+        "spawn_id"
+      ],
+      "sha256": "f1a3579c3dd775cdac4f82aa609332beb76778c2c88306fd1f59515a16957353"
+    },
+    {
+      "table": "text_keys",
+      "rows": 2,
+      "fields": [
+        "fval"
+      ],
+      "keys": [
+        "part",
+        "sequence"
+      ],
+      "sha256": "d715a5b6d982a2f577fc81ee9a671c834c07361b325e19a3129ecc8bd8eed91e"
+    }
+  ],
+  "original_dump_coordinate_example": {
+    "x": "587.943",
+    "y": "1092.43",
+    "z": "-98.2163"
+  },
+  "public_float_sha256": "ea1f26ca15ea57a10f70556bd422d7bc61ef7c840f27b043971160ff746c1cd3"
+}

@@ -11,6 +11,7 @@ import data_runtime as previous
 import isolated
 import lantern_contract as lantern
 import world_start
+import public_float
 from content import cache_check, read, sha
 
 # All data-bearing tables below contain public content/configuration. Tables
@@ -363,7 +364,11 @@ print(json.dumps({'ready':ready,'counts':counts}))
             fixture.start()
             timeout = self.sql_timeout(fixture.container_id)
             self.sql_timeout(self.database_id())
+            precision_dir=work/'public-float-precision'
+            precision=public_float.capture(self.sql,PUBLIC_TABLES,SCHEMA_ONLY,precision_dir)
             fixture.copy_public()
+            float_proof=public_float.restore_verified(self.sql,fixture.query,precision,precision_dir)
+            self.save('rehearsal-public-float.json',dict(tables=float_proof,directory=str(precision_dir)))
             before = policy.verify(fixture.query,'before')
             before_checks = self.contract('before',fixture.query)
             timings = []
@@ -398,7 +403,7 @@ print(json.dumps({'ready':ready,'counts':counts}))
             native = json.loads(checked.stdout)
             assert native['dungeon'] == 441 and native['lantern'] == 128 and native['status'] == 'PASS'
             result.update(image=self.candidate,native_contract=native,checks_before=before_checks,timings=timings,
-                          public_tables=PUBLIC_TABLES,schema_only=SCHEMA_ONLY,work=str(work),db_image=db_image)
+                          public_tables=PUBLIC_TABLES,schema_only=SCHEMA_ONLY,public_float=float_proof,work=str(work),db_image=db_image)
             self.save('rehearsal.json',result)
             return result
         finally:
