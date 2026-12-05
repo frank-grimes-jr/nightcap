@@ -1,0 +1,37 @@
+{
+  "status": "INSTALLED_AND_VALIDATED",
+  "reviewed_revision": "b4ab2ad9c8e614f222defc423f1f07e240e31e26",
+  "references": [
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\items.md",
+      "before": "fcc15678971cd2779e990ebf04b6087522b70848ef517f7d65c2616aa5022967",
+      "after": "cdda298b22b9c1a5ec65df452309d5749d39e396a7a8e33250db20a35d84e7a9"
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\operations.md",
+      "before": "6a5960e1949f6cd246f786a4534e5937cd2afea8735fb6379ed9925af32543ee",
+      "after": "cf8f60076526a03a74c6c2a9df2daece4b2223f1acf3a8bb49373fa09ebb5809"
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\balance.md",
+      "before": "61ebf8ae8d93fc32dfb9bcdc94b719d7891cae141ada77b7913ae91126fcf7b2",
+      "after": "713bfb72bbcc54fde2c37b482fe56e3db4ca98cd66c23840c3c8cffe6f615c97"
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\wiki.md",
+      "before": "fc43c2d63fc99c24858041b0b8b6e0d24a29197b22688bab4fd6fee4e5f34438",
+      "after": "8df749a435b526d16b8a6d752ac2592cf11e68fc976517fb3fa5ddbccb1ff608"
+    },
+    {
+      "path": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\sources.json",
+      "before": "bebdc660a0060541099483605db0017bf4eff23a4a35c901874e47c34d43a0f5",
+      "after": "533d8d72c0678831dd7d4c656cd679302b38f76ca4f87e40fb34186c666dc11d"
+    }
+  ],
+  "fingerprint_topic": "item-stat-rounding",
+  "reviewed_files": 90,
+  "drift": [],
+  "metadata_validator": "uv run --offline --with pyyaml python E:/CodexData/home/skills/.system/skill-creator/scripts/quick_validate.py C:/Users/verre/.codex/skills/nightcap-development",
+  "publication": "Wiki package built only; no static publication",
+  "player_acceptance": "OPEN"
+}

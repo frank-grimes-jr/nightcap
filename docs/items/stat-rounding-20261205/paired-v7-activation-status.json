@@ -1,0 +1,28 @@
+{
+  "unit": [
+    "Result=success",
+    "ExecMainStatus=0",
+    "LoadState=not-found",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "receipts": [
+    "activation-request.json",
+    "activation-started.json",
+    "admission-drained.json",
+    "stopped.json",
+    "backup.json",
+    "sql-started.json",
+    "sql-applied.json",
+    "verified-closed.json",
+    "opening.json",
+    "deployed.json"
+  ],
+  "deployed": {
+    "image": "sha256:cecb1364044201d147304b199f4c853057ebd218f3eaf8f5971a8cef751fb12d",
+    "source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+    "backup": "dcc0c6f12406f3e66e06d3d5e0320eee5fecafbf5fac6933fd4d1b31d3f543e0",
+    "definitions": 216965,
+    "player_qa": "open"
+  }
+}

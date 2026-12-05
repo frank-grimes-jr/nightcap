@@ -2,9 +2,9 @@
 
 OVH reopened with all 12 zone workers on the Twin Grip build from gameplay commit `de5575c38`. The live catalog contains family 30205 and rank 49984 at level 1 for 9 AA points. The server verified saved player state before reopening, and the signed launcher serves game release `2026120502`. Player equip, zoning, refund and encounter balance QA remain open. [Live receipts](releases/berserker-twin-grip/README.md) · [Player checks](combat/berserker-twin-grip/README.md)
 
-## December 5, 2026 · Existing gear rounding correction in validation
+## December 5, 2026 · Existing gear rounding deployed
 
-The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; fresh paired zone/data rehearsals are running before main/production promotion. Production remains unchanged. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
+Deployed to LocalDev and production after paired native reward-contract tests, forward/replay/rollback rehearsals, full typed-cache/content checks and independent post-open verification. Both runtimes have 12 verified workers, open admission and zero checked native/quest/database errors. The 420 pre-AA combat cases are historical evidence; a separate 36-case current-AA matrix completed against the AA shipping baseline, with outcomes and limitations retained in its report. Four additional controlled Mana Blaze cases verify native landing and resource scaling; interrupted raid casts are retained separately. Production preserves the current AA world, loader, client and character data. Player acceptance and public wiki publication remain open. [Scope and player checks](items/stat-rounding-20261205/README.md).
 
 ## December 5, 2026 · THJ AA completion live on OVH
 

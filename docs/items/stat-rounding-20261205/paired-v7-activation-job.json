@@ -1,0 +1,13 @@
+{
+  "unit": "nightcap-item-rounding-20261205-activate-v7",
+  "main": "9f7604567f430d4efd6965e7f96828ce7dc7661a",
+  "source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+  "source_provenance": {
+    "rounding_delta_source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+    "baseline_source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+    "baseline_evidence_source": "7339d404990a5631cfc3f9787888570dc1be65ba",
+    "packaging_source": "4c4e7ce1a5124e50bbb51ac1eb0ffa5f54934fbc",
+    "capture_source": "8e89fae1461d3ce3c098671d1792ce06d53e75a4"
+  },
+  "status": "started; verify separately"
+}

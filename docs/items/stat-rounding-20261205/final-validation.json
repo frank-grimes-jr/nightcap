@@ -1,0 +1,24 @@
+{
+  "status": "PASS_WITH_SEPARATE_WIKI_GATES",
+  "evidence_tests": {
+    "combined_run": 60,
+    "combined_failures": 0,
+    "final_finalizer_run": 27,
+    "final_finalizer_failures": 0,
+    "note": "Finalizer gained five proof-binding cases after the combined run; these passed in its separate final run."
+  },
+  "repository_wiki": {
+    "command": "python -B -m unittest test_wiki test_update test_refresh",
+    "tests": 28,
+    "skipped": 8,
+    "failures": 0
+  },
+  "runtime": {
+    "local": "local-verified.json",
+    "production": "ops/production-verified.json",
+    "independent_verifier_source": "ae9cb0ef6fbb5ac6a6b5365f4c177ccf89080af9"
+  },
+  "player_acceptance": "OPEN",
+  "public_wiki_publication": "NOT_PUBLISHED",
+  "refresh_ledger": "REVIEW REQUIRED; historical October24 backlog retained"
+}
