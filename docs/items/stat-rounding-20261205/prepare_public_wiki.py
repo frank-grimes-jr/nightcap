@@ -25,6 +25,8 @@ RENDERER_BEFORE='b2e58ba0bb0046d816129861ef8e16d3b6a7154ed60f9fe1cc580fd3e3dae55
 RENDERER_AFTER='4c448550181b96a0ef8eebc91939575ab34095943378a5c697ede1077f887757'
 LABEL='<strong>Live testing; player acceptance remains open.</strong> '
 SLUGS=('equipment','features','recent-changes')
+LONG_SENTENCE='Positive AC, HP, mana, healing amount, spell damage, ordinary attributes and heroic stats round upward to multiples of five on stock and custom equipment and augments.'
+SHORT_SENTENCES='Positive AC, HP, mana, healing amount, spell damage, ordinary attributes and heroic stats round upward to multiples of five. This covers stock and custom equipment and augments.'
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -74,8 +76,58 @@ def public_article(article):
     end=body.find('<h2',1);end=len(body) if end<0 else end
     section,tail=body[:end],body[end:]
     assert section.count(LABEL)==1
+    if LONG_SENTENCE in section:
+        assert section.count(LONG_SENTENCE)==1
+        section=section.replace(LONG_SENTENCE,SHORT_SENTENCES,1)
     value['body']=section.replace(LABEL,'',1)+tail
     return value
+
+
+def verify_numeric_projection(before,after,approved,native=False):
+    """Independently preserve every non-stat field and exact reachable membership."""
+    import copy
+    restored=copy.deepcopy(after)
+    def group(old,new):
+        assert set(new)==set(old)
+        assert [item['id'] for item in new['items']]==[item['id'] for item in old['items']]
+        for original,item in zip(old['items'],new['items']):
+            assert set(item)==set(original)
+            expected=approved[item['id']]
+            if native:
+                for field in wiki_update.policy.FIELDS & item.keys():
+                    assert item[field]==expected[field], (item['id'],field)
+                    item[field]=original[field]
+            else:
+                assert set(item.get('stats',{}))==set(original.get('stats',{}))
+                for label in item.get('stats',{}):
+                    field=wiki_update.stat_field(label)
+                    if field:
+                        assert field in wiki_update.policy.FIELDS and item['stats'][label]==expected[field], (item['id'],field)
+                        item['stats'][label]=original['stats'][label]
+            assert item==original,'Non-stat item data changed'
+        assert new['updated']=='2026-12-05'
+        assert new['sources']==list(dict.fromkeys(old['sources']+[wiki_update.SOURCE]))
+        new['updated']=old['updated'];new['sources']=old['sources']
+        if 'chapterhouse' in old:group(old['chapterhouse'],new['chapterhouse'])
+        assert new==old,'Non-stat catalog data changed'
+    group(before,restored)
+
+
+def update_numeric_fixture(destination,approved):
+    """Advance exactly two numeric pins only after complete protected-data proof."""
+    relative=Path('docs/releases/wiki-simple-ste-20261113/public-contract.json')
+    original=json.loads((BASE/relative).read_bytes())
+    current=json.loads((destination/relative).read_bytes())
+    assert current==original,'Fixture changed before scoped numeric update'
+    assert set(current['inputs'])=={'catalog.json','last-lantern-catalog.json','build-lab-data.json'}
+    for name,native in (('catalog.json',False),('last-lantern-catalog.json',True)):
+        assert sha(BASE/'wiki'/name)==original['inputs'][name]
+        verify_numeric_projection(json.loads((BASE/'wiki'/name).read_bytes()),
+                                  json.loads((destination/'wiki'/name).read_bytes()),approved,native)
+        current['inputs'][name]=sha(destination/'wiki'/name)
+    assert sha(destination/'wiki/build-lab-data.json')==original['inputs']['build-lab-data.json']
+    (destination/relative).write_text(json.dumps(current,indent=2)+'\n',encoding='utf8')
+    return relative.as_posix()
 
 
 def receipt_gate(path):
@@ -138,10 +190,12 @@ def prepare(destination):
         path=wiki/'articles'/(slug+'.json')
         value=public_article(json.loads(path.read_bytes()))
         path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    fixture_path=update_numeric_fixture(destination,wiki_update.approved_rows())
     after=source_inventory(destination)
     allowed={'wiki/catalog.json','wiki/last-lantern-catalog.json','wiki/raid-augment-stats.json','wiki/raid_augment_catalog.py'}
     allowed|={'wiki/articles/'+slug+'.json' for slug in SLUGS}
     allowed|={'wiki/articles/item-'+str(i)+'.json' for i in range(961020,961024)}
+    allowed.add(fixture_path)
     changed={name for name in rows.keys()|after.keys() if rows.get(name)!=after.get(name)}
     assert changed==allowed, 'Unreviewed source change: '+str(changed^allowed)
     run(sys.executable,'-B','build.py')

@@ -21,6 +21,12 @@ RETRY_VERIFIER = '805f3544ca3e20b6296877eccbc56a2519358d30a73c04b60143d427dba5e3
 RETRY_FILES = dict(manifest='manifest.json', image_built='image-built.json',
     original_request='prepare-request.json', failed_log='prepare.log', helper='prepare_retry_v7_remote.py',
     request='request.json', started='started.json', terminal='terminal.json', prepared='prepared.json')
+ADAPTER_PATH = 'docs/items/stat-rounding-20261205/verify_rounded_production_v1.py'
+HISTORICAL_PATH = '/opt/nightcap/releases/augment-audit-20261106-v1/rollout.py'
+HISTORICAL_FILES = {'rollout.py':'74405efab6770a17e0b00eb368a39cfa974036e5186df12258ee52c5a8b4aeb1',
+    'manifest.json':'9bcb69acbef62ecaecbe6f4983a26621f68eb3dc8f17ef1566aeda30d662bc95',
+    'item-preimages.json':'aab03552de59cb5d3ac884a864b2c539d6ae6eefbc90f35fed408a01aa8318e4',
+    'zone-preimages.json':'32735e67b1ab8ed970dc3871ca80614e81b89fd71be8091c340a02b64ec73803'}
 ROUNDING_HEADING = r'December 5, 2026 · Existing gear rounding[^\n]*'
 
 
@@ -43,6 +49,65 @@ def section(text, pattern, replacement, *, append=False):
     following = re.search(r'^## ', text[found.end():], re.M)
     end = found.end()+following.start() if following else len(text)
     return text[:found.start()]+replacement.rstrip()+ ('\n\n'+text[end:] if end < len(text) else '\n')
+
+
+def reviewed_replacement(text, before, after):
+    """Replace one reviewed passage, or accept its exact already-finalized form."""
+    if before in text:
+        assert text.count(before) == 1, 'Ambiguous superseded evidence passage'
+        return text.replace(before,after,1)
+    assert text.count(after) == 1, 'Reviewed evidence passage changed; inspect before finalizing'
+    return text
+
+
+def finalized_readme(text):
+    text = reviewed_replacement(text, 'Candidate; not deployed.',
+        'Installed and independently verified on LocalDev and production. Player acceptance remains open.')
+    text = reviewed_replacement(text,
+        'authoritative. The initial data-only release was held on test: compiled dungeon\n'
+        'and Last Lantern reward checks also require matching rounded expectations.\n'
+        'The corrected release must pair those native contracts with the item data while\n'
+        'preserving the newer AA implementation and signed client.',
+        'authoritative. The initial data-only activation held safely on LocalDev because\n'
+        'compiled dungeon and Last Lantern reward checks require matching rounded\n'
+        'expectations. The completed release pairs those native contracts with the item\n'
+        'data and preserves the newer production AA implementation and signed client.')
+    text = reviewed_replacement(text,'### Initial test hold','### Initial LocalDev hold')
+    text = reviewed_replacement(text,'The first test activation matched','The first LocalDev activation matched')
+    return reviewed_replacement(text,
+        'The v1 package and receipts remain immutable. Guarded inverse recovery restores\n'
+        'the previous item definitions without restoring player snapshots. Native contract\n'
+        'regeneration, regression tests and a paired release are required before promotion.\n'
+        'See `contract-failure.json` and the eventual recovery/deployment receipts.',
+        'The v1 package and receipts remain immutable. Guarded inverse recovery restored\n'
+        'the previous item definitions without restoring player snapshots. The subsequent\n'
+        'paired release regenerated the strict native contracts, passed their regression\n'
+        'tests and completed independent runtime verification. See `contract-failure.json`,\n'
+        '`local-verified.json`, `ops/production-verified.json` and `RUNTIME-RELEASE.md`.')
+
+
+def finalized_milestone(text):
+    text = reviewed_replacement(text,'The candidate changes216965of269661\neligible definitions.',
+        'The release changes 216,965 definitions among 269,661 eligible LocalDev\n'
+        'definitions (269,662 on production, including the unchanged AA ring).')
+    return reviewed_replacement(text,
+        'Validation completed: six policy tests; ten synthetic MariaDB migration, rollback\n'
+        'and atomic-failure cases; stock/bootstrap regressions; independent source review;\n'
+        'fifteen wiki checks; 420 native cases; and separate LocalDev/production full-cache\n'
+        'forward/replay/rollback rehearsals. Each cache checks 324,798 records, with 216,965\n'
+        'changed and 107,833 unchanged. Runtime verification is a separate gate. Source is on dev/test;\n'
+        'main and runtime deployment status live in the release-status record.',
+        'Validation completed: policy and stock/bootstrap regressions; ten synthetic MariaDB\n'
+        'migration, rollback and atomic-failure cases; independent source review; and wiki\n'
+        'projection checks. The 420 pre-AA native cases remain historical; a separate\n'
+        '36-case current-AA matrix and four controlled Mana Blaze landings retain their\n'
+        'outcomes and limitations in\n'
+        '`docs/items/stat-rounding-20261205/balance/current-aa/RESULTS.md`.\n\n'
+        'Both environments completed isolated forward/replay/rollback/forward rehearsals\n'
+        'and independent runtime verification. Each changed 216,965 definitions. LocalDev\n'
+        'verified 324,798 cache records (107,833 unchanged); production verified 324,799\n'
+        '(107,834 unchanged), including the additional unchanged AA ring. Exact source\n'
+        'roles and environment-specific receipts remain in the release-status record.')
 
 
 def validate(local, prod, prepared, matrix, build, build_sha):
@@ -128,8 +193,7 @@ def render(root, here, local, prod, matrix, refs):
                   production_runtime='verified PASS on retained AA baseline; 12 workers; gateway open')
     updates[here/'release-status.json'] = json.dumps(status, indent=2)+'\n'
     path = here/'README.md'
-    text = path.read_text(encoding='utf8').replace('Candidate; not deployed.',
-        'Installed and independently verified on LocalDev and production. Player acceptance remains open.')
+    text = finalized_readme(path.read_text(encoding='utf8'))
     updates[path] = section(text, 'Completed release evidence',
         '## Completed release evidence\n\n'+boundary+'\n\n'+evidence+'\n\n'+provenance, append=True)
     path = root/'CHANGES.md'
@@ -147,11 +211,7 @@ def render(root, here, local, prod, matrix, refs):
         '## December 5, 2026 · Existing gear rounding deployed\n\n'+boundary+
         ' [Scope and player checks](items/stat-rounding-20261205/README.md).')
     path = root/'docs/milestones/phase-20261205-item-stat-rounding-report.md'
-    text = path.read_text(encoding='utf8').replace('The candidate changes216965of269661',
-        'The release changes 216,965 definitions among 269,661 eligible LocalDev definitions '
-        '(269,662 on production, including the unchanged AA ring)').replace(
-        'Runtime verification is a separate gate. Source is on dev/test;\nmain and runtime deployment status live in the release-status record.',
-        'Independent runtime verification passed; exact source roles and runtime receipts remain in the release-status record.')
+    text = finalized_milestone(path.read_text(encoding='utf8'))
     updates[path] = section(text, 'Completed release evidence',
         '## Completed release evidence\n\n'+boundary+'\n\n'+evidence+'\n\n'+provenance, append=True)
     return updates
@@ -287,6 +347,8 @@ def validate_retry(prod, prepared, files, verifier):
     resolution = verifier(files)
     assert prepared['retry_verifier_sha256'] == RETRY_VERIFIER
     assert prepared['retry_resolution'] == resolution
+    assert prod['retry_verifier_sha256'] == RETRY_VERIFIER
+    assert prod['retry_resolution'] == resolution
     assert resolution['status'] == 'PASS' and resolution['reviewed_source'] == RETRY_SOURCE
     assert resolution['hashes']['helper'] == RETRY_HELPER
     assert resolution['manifest_sha256'] == prepared['manifest_sha256'] == prod['manifest_sha256']
@@ -323,6 +385,46 @@ def load_retry(root, here, prod, prepared):
     return resolution
 
 
+def validate_independent(prod, manifest, retry, source, committed):
+    proof = prod['independent_verification']
+    assert re.fullmatch('[0-9a-f]{40}',prod['verification_source'])
+    assert source == committed, 'Independent verifier differs from its recorded source revision'
+    assert proof['adapter_sha256'] == hashlib.sha256(source).hexdigest()
+    assert proof['status'] == 'PASS' and proof['workers'] == prod['workers'] == 12
+    assert proof['manifest_sha256'] == prod['manifest_sha256'] == retry['manifest_sha256']
+    assert prod['source'] == manifest['source'] == DELTA
+    assert proof['prepared_sha256'] == retry['prepared_sha256']
+    assert re.fullmatch('[0-9a-f]{64}',proof['deployed_sha256'])
+    assert proof['policy_sha256'] == manifest['files']['item_stat_rounding.py']
+    assert proof['preimages_sha256'] == manifest['files']['preimages.json.gz']
+    assert manifest['helpers'][HISTORICAL_PATH] == HISTORICAL_FILES['rollout.py']
+    assert proof['historical_sources'] == HISTORICAL_FILES
+    historic = proof['historical_guard']
+    assert {k:historic[k] for k in ('items','zones','changed_items','changed_stat_fields')} == dict(
+        items=232,zones=56,changed_items=230,changed_stat_fields=839)
+    assert re.fullmatch('[0-9a-f]{64}',historic['projection_sha256'])
+    checks = proof['contracts']
+    assert checks == prod['cache']['timings'][-1]['checks']
+    assert checks['schema'] == 51 and checks['content'] == 671
+    assert checks['native_storage'] == dict(innodb_tables=15,triggers=0,minimum_group_concat=4096)
+    assert checks['lantern'] == dict(items=128,tasks=16,task_activities=64,npc_types=19)
+    assert proof['aa_catalog_preservation'] == prod['aa_catalog_preservation']
+    assert isinstance(proof['started'],str) and proof['started']
+    assert proof['scope'] == 'Read-only exact after-state verification; no lifecycle action'
+    assert proof['original_failure'] == dict(path=HISTORICAL_PATH,function='owned(True)',
+        message='Exact augment/config preimage or afterimage drift')
+
+
+def load_independent(root, prod, manifest, retry):
+    revision = prod['verification_source']
+    assert re.fullmatch('[0-9a-f]{40}',revision)
+    path = root/ADAPTER_PATH
+    assert path.is_file() and not path.is_symlink()
+    source = path.read_bytes()
+    committed = subprocess.check_output(['git','show',revision+':'+ADAPTER_PATH],cwd=root,timeout=30)
+    validate_independent(prod,manifest,retry,source,committed)
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Evidence assertions must remain enabled')
@@ -337,8 +439,10 @@ def main():
     blaze_path=matrix_path.with_name('mana-blaze-result.json')
     controlled_build=matrix_path.with_name('controlled-build-result.json')
     validate_blaze(read(blaze_path),read(controlled_build),sha(matrix_path),sha(controlled_build))
-    validate_bindings(local,prod,matrix,load_bindings(ROOT,HERE,matrix))
-    load_retry(ROOT,HERE,prod,prepared)
+    bindings = load_bindings(ROOT,HERE,matrix)
+    validate_bindings(local,prod,matrix,bindings)
+    retry = load_retry(ROOT,HERE,prod,prepared)
+    load_independent(ROOT,prod,bindings['production_manifest'],retry)
     refs = {name:subprocess.check_output(['git','rev-parse','origin/'+name], cwd=ROOT, text=True).strip()
             for name in ('dev', 'test')}
     updates = render(ROOT, HERE, local, prod, matrix, refs)

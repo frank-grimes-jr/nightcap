@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "observed_date": "2026-12-05",
+  "scope": "Offline transport and image-reuse regression tests; not production execution or player acceptance",
+  "suites": [
+    {
+      "source": "test_resume_stage_v7.py",
+      "tests": 6,
+      "exit_code": 0,
+      "environment": "Windows workspace Python",
+      "coverage": "Executed exact-prefix checks; inspected generated locking, exclusive-creation, offset, no-prepare and zone-exclusion guards"
+    },
+    {
+      "source": "test_zone_delta_v7.py",
+      "source_sha256": "829a5f0c5dc4c4d20da96428bd9dc6d3a3d9f0229de3362b699eb4828350bc08",
+      "tests": 5,
+      "exit_code": 0,
+      "environment": "Isolated Linux compiler container; real temporary filesystem; mocked Docker and systemd",
+      "coverage": "Successful exclusive placement; corrupt payload; corrupt reconstructed hash; existing zone preservation; loaded prepare unit refusal"
+    },
+    {
+      "source": "test_prepare_retry_v7.py",
+      "tests": 7,
+      "exit_code": 0,
+      "environment": "Windows workspace Python; mocked Docker command results",
+      "coverage": "Exact image acceptance; untouched-binary hash refusal; ancestry refusal; missing-library refusal; unchanged storage gate refusal; lock held during preparation and released on success/failure; executable authenticated before import"
+    }
+  ],
+  "real_offline_reconstruction": {
+    "baseline_sha256": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+    "candidate_sha256": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+    "reconstructed_sha256": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+    "delta_sha256": "673f954ff9bd3cc810ecd8b29fdf87001854ffb979af100d1056754813277f11",
+    "delta_bytes": 8382538
+  }
+}

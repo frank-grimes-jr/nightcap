@@ -1,0 +1,20 @@
+{
+  "source": "9bcbc1bff5d9d5e3dbc987fbf750f50713fbda6c",
+  "baseline_dev": "0c2362e4a9a2b9d57b03f161f65623ff14a074b1",
+  "scope": "Postdeployment documentation, independent verification support and wiki evidence; no runtime action or gameplay delta from dev",
+  "tests": 58,
+  "passed": 56,
+  "skipped": [
+    "Completed public native export not available",
+    "Private exact captured fixtures not present"
+  ],
+  "failures": 0,
+  "archive_boundary": "The original source worktree ran the retained-archive cases; integration worktrees lack those private archives. These two skips are not new native measurements.",
+  "newline_provenance": {
+    "policy": "tools/item_stat_rounding.py materialized as exact committed LF blob; raw policy hash remains enforced",
+    "renderer": "wiki/raid_augment_catalog.py materialized as exact reviewed CRLF artifact, SHA256 4c448550181b96a0ef8eebc91939575ab34095943378a5c697ede1077f887757; normalized bytes equal source commit blob",
+    "committed_changes": "None; newline materialization changes no indexed source and no hash guard was relaxed"
+  },
+  "conflicts": "Preserved current Twin Grip and dev-only sections; updated only named rounding release sections and their wiki references",
+  "qa": "Follow README.md player checks: inspect existing Palwar equipment/augments and rounded totals, exercise fast heals and Greater Healing, verify proc/sustain behavior and dungeon entry; player acceptance remains open. No native matrix rerun or new deployment claimed."
+}
