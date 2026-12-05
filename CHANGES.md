@@ -2,6 +2,12 @@
 
 Twin Grip is available from level 1 for nine AA points and supports two two-handed melee weapons. The second weapon uses its own delay and the ordinary Dual Wield roll. RoF2 players equip it with `#twingrip`. Rogues can Backstab with any of the three two-handed melee types in a legal pair. One- and two-handed piercing grant 25% more Backstab base damage. Twin Grip slashing and blunt deal 25% less. Each strike chooses one weapon after these adjustments and uses the existing frontal checks. [Pairing and player QA](docs/combat/berserker-twin-grip/README.md)
 
+## December 5, 2026 · Existing gear rounding deployed
+
+Positive AC, HP, mana, healing, spell damage, seven attributes and twelve heroics on stock/custom gear and augments round upward to multiples of five. Zero, negative, native-boundary and legacy-overflow values remain; weapon damage/delay, effects, percentages and inventory identity are preserved. The original data-only attempt safely held and was recovered; its activation must not be replayed. Exact dungeon and Last Lantern guards now pair the rounded data with matching zone binaries.
+
+Deployed to LocalDev and production after paired native reward-contract tests, forward/replay/rollback rehearsals, full typed-cache/content checks and independent post-open verification. Both runtimes have 12 verified workers, open admission and zero checked native/quest/database errors. The 420 pre-AA combat cases are historical evidence; a separate 36-case current-AA matrix completed against the AA shipping baseline, with outcomes and limitations retained in its report. Four additional controlled Mana Blaze cases verify native landing and resource scaling; interrupted raid casts are retained separately. Production preserves the current AA world, loader, client and character data. Player acceptance and public wiki publication remain open. [Scope and evidence](docs/items/stat-rounding-20261205/README.md).
+
 ## December 5, 2026 · THJ alternate advancement deployed
 
 Deployed main gameplay commit `32313f239` to OVH with matching quests, data, caches and signed RoF2 release `2026120501`. All twelve zone workers and the world passed verification. The stopped backup and closed-admission checks preserved AA ownership and progression. Fully exit EverQuest and press **Play** in the launcher for the new descriptions and spell data. [Production receipt](docs/releases/thj-aa-completion/ops/production-status.json)

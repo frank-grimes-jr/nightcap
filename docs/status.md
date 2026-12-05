@@ -2,9 +2,9 @@
 
 Twin Grip is a one-rank Berserker AA candidate available from level 1 for 9 AA points. A pure Berserker can roll offhand attacks, and a multiclass Rogue can Backstab with either two-handed weapon in a legal pair. The playtest gives piercing weapons 25% more Backstab base damage and two-handed blunt or slashing weapons 25% less. Native-client behavior and encounter balance await the matched in-game checks. [Pairing and player QA](combat/berserker-twin-grip/README.md)
 
-## December 5, 2026 · Existing gear rounding correction in validation
+## December 5, 2026 · Existing gear rounding deployed
 
-The expanded stock/custom 24-field policy passed source, synthetic SQL, 420 native combat cases and both cache rehearsals. Its first test activation safely held before opening on compiled custom-reward checks; guarded inverse recovery completed and the original test runtime is healthy/open. Deterministic native guards are built and verified; LocalDev v3 activation is running and is not yet independently verified. Production v5 fresh rehearsal is staging after verified retention restored root-disk headroom; production gameplay remains unchanged. Source integration does not claim deployment or player acceptance. [Scope, failure evidence and player checks](items/stat-rounding-20261205/README.md)
+Deployed to LocalDev and production after paired native reward-contract tests, forward/replay/rollback rehearsals, full typed-cache/content checks and independent post-open verification. Both runtimes have 12 verified workers, open admission and zero checked native/quest/database errors. The 420 pre-AA combat cases are historical evidence; a separate 36-case current-AA matrix completed against the AA shipping baseline, with outcomes and limitations retained in its report. Four additional controlled Mana Blaze cases verify native landing and resource scaling; interrupted raid casts are retained separately. Production preserves the current AA world, loader, client and character data. Player acceptance and public wiki publication remain open. [Scope and player checks](items/stat-rounding-20261205/README.md).
 
 ## December 5, 2026 · THJ AA completion live on OVH
 

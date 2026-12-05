@@ -1,9 +1,29 @@
 {
-  "boundary": "LocalDev paired rounding continuation-v2 completed and reopened after full closed/open verification; independent verification is running. Forty current-AA native cases passed with no confirmed rounding-specific formula regression. Production v7 built the authenticated AA-preserving candidate, then stopped at the post-build disk-space reserve gate before any fixture or activation. Verified retention and a fresh full preparation are pending. Main promotion, production installation, player acceptance and public wiki publication remain pending.",
+  "boundary": "Deployed to LocalDev and production after paired native reward-contract tests, forward/replay/rollback rehearsals, full typed-cache/content checks and independent post-open verification. Both runtimes have 12 verified workers, open admission and zero checked native/quest/database errors. The 420 pre-AA combat cases are historical evidence; a separate 36-case current-AA matrix completed against the AA shipping baseline, with outcomes and limitations retained in its report. Four additional controlled Mana Blaze cases verify native landing and resource scaling; interrupted raid casts are retained separately. Production preserves the current AA world, loader, client and character data. Player acceptance and public wiki publication remain open.",
   "feature": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
-  "dev": "8f52d49f526a6aa1783d644da8e1903757b96388",
-  "test": "7d1dca1eebbd95730dc5b1c797f9b718d39a7b55",
-  "main": "not promoted",
-  "local_runtime": "paired candidate reopened; continuation-v2 PASS; independent verification running",
-  "production_runtime": "AA baseline remains live; v7 candidate image built, post-build storage gate held before fixture; no activation"
+  "dev": "0c2362e4a9a2b9d57b03f161f65623ff14a074b1",
+  "test": "ff152259fb142224cd3ea54a95980adc718e45e7",
+  "main": "9f7604567f430d4efd6965e7f96828ce7dc7661a",
+  "local_runtime": "verified PASS; 12 workers; admission open",
+  "production_runtime": "verified PASS on retained AA baseline; 12 workers; gateway open",
+  "source_provenance": {
+    "rounding_delta_source": "e49a47ba8f0f845341b23c0a5698176b244cb93b",
+    "baseline_source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+    "baseline_evidence_source": "7339d404990a5631cfc3f9787888570dc1be65ba",
+    "packaging_source": "4c4e7ce1a5124e50bbb51ac1eb0ffa5f54934fbc",
+    "capture_source": "8e89fae1461d3ce3c098671d1792ce06d53e75a4"
+  },
+  "historical_native_cases": 420,
+  "current_aa_native_cases": 36,
+  "current_aa_controlled_landings": 4,
+  "local_cache": {
+    "records": 324798,
+    "changed": 216965,
+    "unchanged": 107833
+  },
+  "production_cache": {
+    "records": 324799,
+    "changed": 216965,
+    "unchanged": 107834
+  }
 }

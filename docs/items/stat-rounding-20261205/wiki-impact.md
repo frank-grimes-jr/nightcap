@@ -1,6 +1,6 @@
 # Wiki impact · Existing equipment rounding
 
-Candidate article sections cover Equipment, Features and Recent changes. Only
+Repository article sections cover Equipment, Features and Recent changes. Only
 `wiki_update.py --deployed`, after the release-specific verified production receipt,
 may refresh public values. It pins the exact approved public item snapshot and
 rounding policy hashes; plans every catalog update before writing any article.
@@ -24,12 +24,11 @@ class/AC, Mana/mana, ordinary and heroic attributes, and heroic resistance label
 Normal resistances, weapon damage/delay, percentage bonuses and other values stay.
 The updater preserves recipes, sockets, reachable fits/grades, source routes,
 training rules and public links, and refuses missing snapshot IDs. Repeated
-refreshes are idempotent. No public catalog files were refreshed during this audit.
+refreshes are idempotent. Repository catalog projections were refreshed after independent production verification; this is not static public wiki publication.
 
 Build Lab reads Hunt catalog values when rebuilt; its scheduling and combat model
 remain diagnostic. Loot Finder uses its separate normal production public
-projection, which must be recaptured after verified deployment, never replaced
-with this candidate snapshot. Home navigation, commands, adventures, travel and
+projection. Its existing timer captured the rounded production values at 19:51 UTC on December 5; all 19 displayed fields match six sampled items. See `loot-public-after.json`. The five heroic resistance fields are outside the existing Loot Finder UI. This projection was not replaced with a candidate snapshot. Home navigation, commands, adventures, travel and
 encounter behavior need no mechanical change. Combat formulas and Greater Healing
 are unchanged; equipment totals can increase.
 
@@ -51,3 +50,21 @@ pre-AA target projection. The added, unchanged AA ring is outside this public
 catalog overlap. Preserve the latest main branch's live AA articles and labels.
 
 Validation: all7 targeted projection tests and15 existing wiki tests pass.
+
+## Completed package review
+
+The separate public-source candidate v2 reproduces the retained 631-file AA base
+before applying rounding. Its 12 source changes include two numeric fixture pins,
+advanced only after complete approved-stat and protected-data comparison. It
+builds 631 public files; 525 outputs change through item/catalog pages, search
+and the three guides. Node search and eight helper tests pass. The 24 site tests
+retain exactly two inherited combat-language failures and the unchanged existing
+label inventory; the new prose and numeric tests pass. These are not 24 passing
+tests. See `wiki-review-final.json` for hashes and retained v1 failure scope.
+
+Repository wiki checks: 28 tests, zero failures, eight platform/environment skips.
+The October24 global source ledger remains REVIEW REQUIRED at source
+`8aabeee320c0d6f7ce27cadd4606ab3135e0f89f`, including worktree changes; its full
+report is `wiki-refresh-final.txt`. No unrelated ledger entries were advanced.
+The static public wiki remains the independently verified November27 release.
+The new package is BUILT_NOT_PUBLISHED. Player acceptance remains open.
