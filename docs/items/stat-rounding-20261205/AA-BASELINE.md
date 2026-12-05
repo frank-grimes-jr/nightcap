@@ -38,10 +38,18 @@ to rounding. This wrapper performs no preparation, activation, or publication.
 The versioned package retains the original release CLI byte-for-byte as
 `release_core.py`. Its thin `release.py` authenticates packaged files, then runs
 that original CLI with `aa_preserving_runtime.Runtime`. This subclass overrides
-only initialization (proof authentication) and `snapshot` (original snapshot,
+initialization (proof authentication) and `snapshot` (original snapshot,
 then public AA catalog equality, returning the original snapshot unchanged).
 Thus pre-maintenance, closed-before-open and post-open snapshot boundaries
 automatically enforce AA preservation through the original failure/hold paths.
+
+The v7 adapter also delegates `world_start_evidence` to the authenticated
+`native_world_probe.py`. The unchanged probe runs as the configured native
+UID/GID 1000:1000 because container root lacks permission to inspect the native
+process executable. Exact healthy container generation, image and user are
+checked before and after; probe bytes and returned world hash remain pinned.
+Market timing, epoch, price and offer guards are unchanged. The earlier v6
+package is retained intact and must not be restaged as the corrected package.
 
 For independent verification, the caller authenticates the final manifest and runs
 `python3 aa_catalog_check.py --manifest-sha256 REVIEWED_DIGEST` at preflight,
@@ -53,7 +61,7 @@ activation replay. These external gates supplement the original ownership,
 saved-state, market, cache, config and runtime guards; they do not replace them.
 
 Offline validation: seven capture/pin tests, four package-proof/checker tests,
-and three snapshot/closed-hold/unchanged-CLI dispatch tests.
+and four snapshot/native-probe/closed-hold/unchanged-CLI dispatch tests.
 Real MariaDB syntax, fresh capture, native build, full rehearsal, activation and
 player QA remain separate evidence. No new gameplay or wiki-visible behavior is
 introduced by these wrappers; retain the latest AA published/candidate labels

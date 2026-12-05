@@ -1,6 +1,7 @@
 """Add public AA preservation to every original snapshot, without changing it."""
 import hashlib
 import aa_catalog
+import native_world_probe
 from aa_catalog_check import authenticate
 from paired_runtime import Runtime as OriginalRuntime
 
@@ -16,3 +17,6 @@ class Runtime(OriginalRuntime):
         value = super().snapshot()
         aa_catalog.verify(self.sql, self.aa_expected)
         return value
+
+    def world_start_evidence(self, container):
+        return native_world_probe.capture(self, container)

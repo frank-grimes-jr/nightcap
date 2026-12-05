@@ -34,6 +34,16 @@ class SnapshotTests(existing.PairLifecycleTests):
             self.assertEqual(result['image'],'unchanged')
             verify.assert_called_once_with(self.rt.sql,self.rt.aa_expected)
 
+    def test_native_probe_override_delegates_without_changing_evidence(self):
+        module=runtime_class();self.rt.__class__=module.Runtime
+        evidence={'pid':123,'unchanged':'native evidence'}
+        with patch.object(module.native_world_probe,'capture',return_value=evidence) as capture:
+            self.assertIs(self.rt.world_start_evidence('container'),evidence)
+            capture.assert_called_once_with(self.rt,'container')
+        with patch.object(module.native_world_probe,'capture',side_effect=AssertionError('generation drift')):
+            with self.assertRaisesRegex(AssertionError,'generation drift'):
+                self.rt.world_start_evidence('container')
+
     def test_closed_aa_drift_holds_before_open(self):
         module=runtime_class()
         self.rt.__class__=module.Runtime
@@ -71,7 +81,7 @@ class SnapshotTests(existing.PairLifecycleTests):
 
 def load_tests(loader,tests,pattern):
     return unittest.TestSuite(SnapshotTests(name) for name in (
-        'test_aa_gate_preserves_snapshot','test_closed_aa_drift_holds_before_open',
+        'test_aa_gate_preserves_snapshot','test_native_probe_override_delegates_without_changing_evidence','test_closed_aa_drift_holds_before_open',
         'test_wrapper_executes_unchanged_core_with_runtime_injection'))
 
 

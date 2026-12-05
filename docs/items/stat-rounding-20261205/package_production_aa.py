@@ -20,7 +20,7 @@ sys.path.insert(0,sys.argv[1])
 def forbidden(*a,**k):raise AssertionError('Final AA package smoke attempted runtime IO')
 subprocess.check_output=subprocess.run=subprocess.Popen=subprocess.call=subprocess.check_call=forbidden
 subprocess.getoutput=subprocess.getstatusoutput=forbidden
-import release,release_core,aa_preserving_runtime,aa_catalog_check
+import release,release_core,aa_preserving_runtime,aa_catalog_check,native_world_probe
 print('PASS final AA packaged imports; external process transport disabled')
 """
     subprocess.run([sys.executable,'-I','-c',code,str(destination.resolve())],
@@ -35,7 +35,7 @@ def package(args):
                  'docs/dungeons/runtime-contract.json'):
         committed = subprocess.check_output(['git','show',pins.DELTA_SOURCE + ':' + name], cwd=ROOT)
         assert committed.decode().replace('\r\n','\n') == (ROOT / name).read_text(encoding='utf8'), name
-    for name in ('package_production_aa.py', 'aa_catalog_check.py', 'aa_preserving_runtime.py', 'release_aa.py'):
+    for name in ('package_production_aa.py', 'aa_catalog_check.py', 'aa_preserving_runtime.py', 'release_aa.py', 'native_world_probe.py'):
         path = HERE / name
         committed = subprocess.check_output(['git','show',args.packaging_source + ':' + path.relative_to(ROOT).as_posix()], cwd=ROOT)
         assert committed.decode().replace('\r\n','\n') == path.read_text(encoding='utf8'), name
@@ -64,7 +64,7 @@ def package(args):
     manifest['source_provenance']['capture_source'] = capture_source
     manifest['source_semantics'] = 'source identifies reviewed rounding delta; baseline_source identifies retained AA native base'
     additions = {'aa-catalog.json':args.aa_catalog.read_bytes()}
-    additions.update({name:(HERE/name).read_bytes() for name in ('aa_catalog.py','aa_baseline.py','aa_catalog_check.py','aa_preserving_runtime.py')})
+    additions.update({name:(HERE/name).read_bytes() for name in ('aa_catalog.py','aa_baseline.py','aa_catalog_check.py','aa_preserving_runtime.py','native_world_probe.py')})
     original_core = (args.destination/'release.py').read_bytes()
     assert original_core == (HERE/'ops/paired_release.py').read_bytes()
     additions['release_core.py'] = original_core
