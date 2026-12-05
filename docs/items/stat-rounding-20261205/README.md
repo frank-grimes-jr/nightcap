@@ -1,0 +1,56 @@
+# Existing stock and custom item stat rounding · December 5, 2026
+
+Candidate; not deployed. The owner explicitly extended the December 4 policy to
+stock and custom equipment and augments, including copies already equipped or
+stored. This supersedes the earlier custom-stat exclusion for this scoped pass.
+It does not authorize changes to custom encounters, effects, acquisition or lore.
+
+Positive AC, HP, mana, Heal Amount, Spell Damage, seven ordinary attributes and
+all twelve heroic stats round upward to the next multiple of five. Zero and
+negative values stay. Weapon damage/delay, effects, sockets, percentage bonuses,
+item identities and every inventory-instance field stay. No missing stat is added.
+Existing native-boundary values such as 126/127 attributes are preserved rather
+than overflowing their signed 8-bit storage. Preexisting invalid native values
+are separately listed; rounding neither amplifies nor silently repairs them.
+
+The scope is all valid equippable item definitions and augments, regardless of
+quality, source audit inclusion or acquisition date. It includes definitions held
+for later expansions; it does not unlock them. Statless ornaments remain statless.
+Updating shared item definitions reaches old and new copies alike after the item
+cache and game runtime refresh. No inventory rewrite, replacement, regrant or
+player snapshot restoration is needed. Buffs, recommended-level scaling and other
+percentage calculations can still produce uneven character totals.
+
+## Verification and release boundary
+
+`capture.py` reads public item definitions only. `capture_preimages.py` captures
+complete-row canonical hashes plus the numeric projection; no account, character
+or inventory tables are queried. `generate.py` creates guarded forward/rollback
+SQL in compressed artifacts. Every target locks and verifies its complete row
+before any update; any late mismatch rolls back the whole transaction. Only the
+24 listed stat fields can be assigned. Source policy lives in
+`tools/item_stat_rounding.py`; the fresh tier bootstrap applies it last, after the
+historical models and reviewed overlays. Standalone content regeneration must
+apply this final policy and use a fresh guarded release for live data.
+
+The current production Item Attunement all-points image and signed client remain
+authoritative. This is a data/cache release, not a binary rollback or client patch.
+Native loadout tests, isolated migration/cache rehearsals and deployment receipts
+are separate evidence. Player acceptance remains open until observed in game.
+
+## Player QA
+
+1. Reconnect after the announced refresh and inspect Palwar's existing equipped
+   and bagged items, without acquiring replacements. Check Valorium bracers and
+   chestplate, Maestro's Requiem, Rucksif's mantle and socketed augments.
+2. Expect resource examples 46→50, 23→25, healing/spell damage 11→15 and 7→10,
+   ordinary attributes 13→15 and small positive heroics 1→5. Preserve127 exceptions.
+3. Verify the same augments, charges, attunement/training progress and item quality
+   remain. Move an item between bag and worn slot, camp/reconnect and inspect again.
+4. Verify damage/delay, focus and worn effects and percent bonuses are unchanged.
+5. Compare healing and survivability using the same buffs, AAs and encounter.
+   Greater Healing's formula remains unchanged; increased item stats can improve it.
+   Record deaths, timeouts, mana use and crowd control, not just tooltip totals.
+
+The wiki source must describe this extension and refresh overlapping custom item
+catalog values after deployment. Public publication is a separately verified step.
