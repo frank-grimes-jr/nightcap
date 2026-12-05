@@ -13,7 +13,7 @@ Frantic Infusion targets eligible owned pets and consumes one charge when at lea
 
 ## Custody and recovery
 
-The server checks the spell, target, casting slot and generation of the effect before charging. Interrupts, procs and triggered child effects cannot consume the parent's charge. A successful purchase loads one charge on relog. Consumption removes the earned row and transfers its original point price to expended AA.
+The server checks the spell, target, casting slot and whether the player activated the AA before charging. Interrupts, procs and triggered child effects cannot consume the parent's charge. A successful purchase loads one charge on relog. Consumption removes the earned row and transfers its original point price to expended AA.
 
 The server first commits the charge to MariaDB, then runs the spell. If the debit fails or the commit acknowledgement is lost, the server skips delivery. On reconnect, a rolled-back debit leaves the purchased charge available. A committed debit can leave the charge spent without a visible effect. A zone process crash between debit and effect has the same outcome. The server does not replay the world effect.
 

@@ -9,6 +9,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 
 
 BASE_REF = "1884c76948b94e20c3f24e57b54743d50f694449"
@@ -67,6 +68,11 @@ def stage(inputs, refresh=False):
     unity = PRISTINE.parent / "build/zone/CMakeFiles/gm_commands_zone.dir/Unity/unity_1_cxx.cxx"
     units = re.findall(r'^#include "([^"]+)"', overlay.pop(unity).read_text(), re.MULTILINE)
     assert units and all(Path(p).is_relative_to(PRISTINE) for p in units)
+    # The shipping bag-sort build also linked its own GM command implementation.
+    # Its source is in the verified VFS but its CMake entry postdates PRISTINE.
+    bag_sort = PRISTINE / "zone/gm_commands/sort_bags.cpp"
+    assert bag_sort in overlay and overlay[bag_sort].is_file()
+    units.append(str(bag_sort))
     (STAGE / "gm-sources.json").write_text(json.dumps([str(Path(p).relative_to(PRISTINE)) for p in units]))
     assert all(path.is_relative_to(PRISTINE) for path in overlay), "Unknown virtual source root"
     source = STAGE / "source"
@@ -81,6 +87,18 @@ def stage(inputs, refresh=False):
             shutil.copyfile(actual, dst)
         ready.write_text(RECEIPT_SHA)
     assert ready.read_text() == RECEIPT_SHA
+    command_source = source / "zone/gm_commands/sort_bags.cpp"
+    if pin(command_source) != pin(overlay[bag_sort]):
+        raise RuntimeError("Retained bag-sort source drift")
+    cmake_file = source / "zone/CMakeLists.txt"
+    cmake_source = cmake_file.read_text()
+    if "gm_commands/sort_bags.cpp" not in cmake_source:
+        declaration = "add_library(gm_commands_zone STATIC ${gm_command_sources})"
+        if cmake_source.count(declaration) != 1:
+            raise RuntimeError("Unexpected retained GM command target")
+        cmake_file.write_text(cmake_source.replace(
+            declaration, declaration + "\ntarget_sources(gm_commands_zone PRIVATE gm_commands/sort_bags.cpp)"
+        ))
     manifest_path = STAGE / "input-manifest.json"
     previous = json.loads(manifest_path.read_bytes()) if manifest_path.exists() else {}
     merge_dir = STAGE / "merge"
@@ -210,6 +228,25 @@ def syntax_changes():
         raise RuntimeError("Compilation errors in " + ", ".join(failures))
 
 
+def export_binaries(root, report):
+    output = root / "artifacts/thj-aa-completion/server"
+    output.mkdir(parents=True, exist_ok=True)
+    exported = {}
+    with tempfile.TemporaryDirectory(dir=output) as scratch:
+        for name in TARGETS:
+            dest = output / name
+            expected = report["targets"][name]
+            if not dest.is_file() or pin(dest) != expected:
+                temporary = Path(scratch) / name
+                remote = CONTAINER + ":" + report["artifact_paths"][name]
+                subprocess.run(["docker", "cp", remote, str(temporary)], check=True)
+                if pin(temporary) != expected:
+                    raise RuntimeError("Exported binary differs from build receipt: " + name)
+                temporary.replace(dest)
+            exported[name] = dest.relative_to(root).as_posix()
+    return exported
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("stage", "build", "receipt", "syntax"))
@@ -229,6 +266,7 @@ def main():
         report["verified_checkout_ref"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=root, text=True
         ).strip()
+        report["verified_host_artifacts"] = export_binaries(root, report)
         Path(__file__).with_name("native-build.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
         return
     if args.phase == "stage":

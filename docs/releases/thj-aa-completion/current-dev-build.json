@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "dev_predecessor": "c3160c5ada54defa6277bcb958469bbadf709690",
+  "verified_integration": "88242ec8703675223ca617003e5b5f40869b5f8c",
+  "headers": {
+    "common/dungeon_contract.h": "c4ddbefc09a0a4d2d58d74e193a7fc26351f889c850abacb272577f14593f899",
+    "common/last_lantern_catalog.h": "20c4c64403f9642b4c64a63c03739228a0c4b53dc994687ed4a4bc1c58fe3b76"
+  },
+  "affected_object": "zone/CMakeFiles/zone.dir/dungeon_service.cpp.o",
+  "object_sha256": "00d8cf84b7e23398d6107ae2dbf2a9374413f612e54ef7fe04637a8c029a4486",
+  "original_targets": {
+    "zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "targets": {
+    "zone": "332483e245b6b9cb2ffab9abc20be022a5f761ba582e9516babf96e4c869cd8c",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+  },
+  "dependency_check": "Both headers are consumed only by dungeon_service.cpp.o",
+  "zone_empty_directory_smoke": "Missing configuration rejected",
+  "host_zone": "artifacts/thj-aa-completion/server-current-dev/zone",
+  "shared_products": "world and shared_memory use the exports recorded in native-build.json"
+}

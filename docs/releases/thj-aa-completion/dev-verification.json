@@ -1,0 +1,171 @@
+{
+  "result": "PASS",
+  "verified_utc": "2026-12-05T15:11:14+00:00",
+  "dev_base": "32e7dca9eec542c41f63411a63b77179476cd661",
+  "test_base": "1621c581a2fb0dc35f9ecd8c16f9cd5a3316e69e",
+  "dev_and_test_base_tree": "f10528f9a4ea9f205b872084d51ffa2eab6b77e3",
+  "feature_implementation": "0b5041fff990bd28af3c76e5ded66b5c9fec1536",
+  "feature_glyph_controls": "9d9c80709ea7e5c9567aeddc637a68ab823f6ac4",
+  "dev_implementation": "60c1b986eb24969588599b11cd99da6e9c812822",
+  "dev_glyph_controls": "e2fa0f1093eab74623ab9e468e579201d5576359",
+  "dev_candidate_tree": "d7efc5984289c98e5a7590f7cc39628a7fe11cc9",
+  "dev_native_source_tree": "135914822e9c5345c1d22a08a8554939f0740e2f",
+  "dry_run_test_merge_tree": "d7efc5984289c98e5a7590f7cc39628a7fe11cc9",
+  "integration": "Feature-only port to the December 5 dev stock-item baseline. The native purchase-timer overload and its controls come from 02bb12eb2. The dev Item Attunement coverage is retained.",
+  "native": {
+    "verification": "Clang syntax checks with shipping CMake target options, rebuilt text includes and all 171 checked-in dev source overrides. The command dispatcher uses its complete 32-file GM command unity partition. Lua uses the native Lua target flags. Compiled fixtures exercise the native paths separately.",
+    "compiler": "Debian clang version 14.0.6",
+    "checked_dev_overrides": 171,
+    "container": "nightcap-qa-build-20261127",
+    "upstream_source": "/tmp/nightcap-raid-augments-shipping-20261112-v3/source",
+    "cmake_commands": "/tmp/thj-aa-completion-20261205/build/compile_commands.json",
+    "units": [
+      {
+        "path": "common/patches/rof2.cpp",
+        "result": "PASS",
+        "git_blob": "32571a9904e6b13ef8a0e4eda1358f16d4ddc5b3",
+        "source_lf_sha256": "bd0c6bbdeda435ffe422cb0207bd14babf6c0cd6a716982e0619e82c10736be6",
+        "log": "/tmp/thj-aa-completion-dev-20261205/common-patches-rof2.cpp.log",
+        "log_sha256": "9fa2ca1d6efc24138173a8d61b6533909784dc094d65f33de34a1c1f3d0c6366"
+      },
+      {
+        "path": "zone/aa.cpp",
+        "result": "PASS",
+        "git_blob": "97b36d2cab5e25585d085cb7e43c3383b2386d25",
+        "source_lf_sha256": "9bb16016f278845fa00aeaa5e8a5df0e88b063977b679d59b7ec83ae6dd4e087",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-aa.cpp.log",
+        "log_sha256": "62380f2b9c565f908d8106c0244cf0208e74575dffa608e08c0e3d0f1b0af8e6"
+      },
+      {
+        "path": "zone/advanced_loot_inventory.cpp",
+        "result": "PASS",
+        "git_blob": "43031669e8cb67e58705f0b704627587ec389fae",
+        "source_lf_sha256": "b9001d8f9d2bd6f423a974018e962851e2f5a6430e13dc114e1a337f99c61eda",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-advanced_loot_inventory.cpp.log",
+        "log_sha256": "7774cf52ffe8671bbb8c7b8493fc587098d26c13a0a81759b48885365c01245e"
+      },
+      {
+        "path": "zone/attack.cpp",
+        "result": "PASS",
+        "git_blob": "be9711e3ec36a035aeaf4226e1c46e420ed09bd4",
+        "source_lf_sha256": "d3ca7a89287a8952e758a2c4b30a690c3568992289f4374eef8fe2dadf73a70b",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-attack.cpp.log",
+        "log_sha256": "813c71ce58e7ca8dd9f95ab354ed22282959e994397c41fe241d664ed608072c"
+      },
+      {
+        "path": "zone/bonuses.cpp",
+        "result": "PASS",
+        "git_blob": "1b9a98af581990c3f77bfec7c172d0027f24916d",
+        "source_lf_sha256": "92dbad360624660d9cb871c57366f3d33ed68a67b167b6e79d0110ef4a977f0d",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-bonuses.cpp.log",
+        "log_sha256": "41d235d104bbf8aac4cf5f8229b8e45e8e3dde6e6e93348ea4c0afdcd7c550c1"
+      },
+      {
+        "path": "zone/client.cpp",
+        "result": "PASS",
+        "git_blob": "bed79325373fe97adbece24b36ab39f684adbcba",
+        "source_lf_sha256": "7cabff5d540141e6068315670443c63186afa882c41f98399a566a489381fccb",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-client.cpp.log",
+        "log_sha256": "6164d55c2c0b872acb6015c22de4465647108adef7f69d7c55419221cc45bf47"
+      },
+      {
+        "path": "zone/client_packet.cpp",
+        "result": "PASS",
+        "git_blob": "04d24402953e803a12ee2dd8dcfbecf7bd71d6cf",
+        "source_lf_sha256": "084ac08fa943654016c013962d055352225d7c4af9e174acba7a01c79816ab30",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-client_packet.cpp.log",
+        "log_sha256": "4a3a71ff5a86c83175ce2920eba55822f69b4dbc442bd947be6f442aed8faccd"
+      },
+      {
+        "path": "zone/client_pet_armor.cpp",
+        "result": "PASS",
+        "git_blob": "8ec7e0db054b30c2c2839befd751476c21442b61",
+        "source_lf_sha256": "8db69118de16db6fc63ccd562a6507f4749f7ecf40f5a63c2045f4ffcceb4539",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-client_pet_armor.cpp.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zone/client_process.cpp",
+        "result": "PASS",
+        "git_blob": "37ab55926fca6d8f9934b07fb955522dad5c364d",
+        "source_lf_sha256": "6543e122489916c55fa3b5d4013756304c2855d8806af30ef9345571b34bc5b4",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-client_process.cpp.log",
+        "log_sha256": "45fca147524a7613bcc27fb37ce0cd3bcaea95d242cca74e62e46aff63dbb388"
+      },
+      {
+        "path": "zone/command.cpp",
+        "result": "PASS",
+        "git_blob": "49bb5a57519fc1dfe34942225b1ee82744deb436",
+        "source_lf_sha256": "a425110672b2f6f6222539ac971f273bcc31f2b4ce5677fee3820ff37aaf377b",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-command.cpp.log",
+        "log_sha256": "df1ecb93669a04ff9af6fc2526c6bad32908fdb00a30420f1b238da298358bbb"
+      },
+      {
+        "path": "zone/lua_client.cpp",
+        "result": "PASS",
+        "git_blob": "2d2ab168091e6f939b06a37456e6948066daa442",
+        "source_lf_sha256": "b0a2426f138bea0f7c602a4084d540654bed9af81bc5bba3f5cc20b025f9f3a7",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-lua_client.cpp.log",
+        "log_sha256": "28b07ce09958fd668adb0442f1d674e5799f05de9f69a465c02b0bb409741eb0"
+      },
+      {
+        "path": "zone/special_attacks.cpp",
+        "result": "PASS",
+        "git_blob": "47c6e86d7e51310a32758f9083d2e3598ea1913f",
+        "source_lf_sha256": "85631c466cde748a84dd67644ae3461e2f990520531792ed16192c4ffe8f5c47",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-special_attacks.cpp.log",
+        "log_sha256": "49bac9a56df90c08300c8b57b2daab9e90f754bdc83da21d983eb86e17926189"
+      },
+      {
+        "path": "zone/spell_effects.cpp",
+        "result": "PASS",
+        "git_blob": "c885c4585b216c3c49899c1056a99c6fc621f9bc",
+        "source_lf_sha256": "633f08e0e3acc7250f61edb327993072d63037837ae4d1e685eff150fa0409a4",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-spell_effects.cpp.log",
+        "log_sha256": "547a8036b5d1828e8f0f465c80341ba8128c6afda986858f319cb646b023262b"
+      },
+      {
+        "path": "zone/spells.cpp",
+        "result": "PASS",
+        "git_blob": "ce698b005280e1dae13a34d7b4bd88bc5e1a5630",
+        "source_lf_sha256": "a22b478cf49bd51c70ae63a923b72da346f6ef981fddb03370e608cc15a9810f",
+        "log": "/tmp/thj-aa-completion-dev-20261205/zone-spells.cpp.log",
+        "log_sha256": "bfcf8f7813bb6b86be8e8326f3ca8fc63471734156db2aca3a7fb78e81c26865"
+      }
+    ]
+  },
+  "regression_tests": [
+    {
+      "tests": "test_aa_cooldown_identity.py",
+      "passed": 22,
+      "family_pairs_in_each_catalog_and_activation_scenario": 72630,
+      "same_family_rank_pairs": 2924
+    },
+    {
+      "tests": "test_thj_aa_completion_pool.py and test_aa_clock_wire.py",
+      "passed": 8
+    },
+    {
+      "tests": "test_thj_custom_aa.py",
+      "passed": 4
+    },
+    {
+      "tests": "test_dimensional_armory.py and test_aa_learning_items.py, including isolated MariaDB cases",
+      "passed": 6
+    },
+    {
+      "tests": "test-dimensional-armory-adoption.pl and test-multiclass-release-plugin.pl",
+      "passed_assertions": 22
+    },
+    {
+      "tests": "test_glyph_charges.py, native and disposable MariaDB cases",
+      "passed": 2,
+      "charged_families": 13
+    },
+    {
+      "tests": "tools/thj_aa_completion_pool.py --check and tools/thj_custom_aa.py --check",
+      "passed": 2
+    }
+  ],
+  "runtime_scope": "The dev branch received syntax and regression verification. The paired end-to-end shipping build has a separate receipt. In-game acceptance remains pending."
+}
