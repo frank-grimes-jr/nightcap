@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "canonical_symlinks": 6,
+  "retired_duplicates": 0,
+  "references_unchanged": true,
+  "plan_sha256": "fe5b62d0652285a351d6fd62cd6ef289961388690cfb97492243e2d922543ddb",
+  "root_free": 4302184448,
+  "archive_free": 12690288640
+}

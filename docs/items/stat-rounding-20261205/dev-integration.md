@@ -61,3 +61,20 @@ combined dev tree or install the AA candidate.
 
 No main promotion, runtime operation, wiki publication or owner acceptance is
 implied by this dev/test integration.
+
+
+## Final wrapper and retention evidence integration
+
+Feature dd8ebd4115e0e6c77169aefd4007c17b42d9f0d2 includes the v5 wrappers
+and verified six-directory archive retention. LocalDev v3 activation is running,
+not independently verified yet. Production v5 fresh rehearsal is staging after
+storage preparation; no production gameplay deployment or player acceptance is
+claimed. The existing owner QA spike above remains mandatory: Palwar's worn/bag
+raw stats, augments and training progress; unchanged focus and weapon damage/delay;
+controlled Nagafen/soldungb and Cazic-Thule/fearplane comparisons with identical
+buffs/AAs; unchanged Greater Healing formula with changed item stats accounted for.
+
+The eight core sources and entire bundled ops directory remain equal to package
+source e49a47ba8. Its previously passing31 operator cases are not rerun when that
+code is unchanged. The new v5 wrapper bindings and retention guards are checked
+on both integrated branches. AA and unique dev work remain intact.

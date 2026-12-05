@@ -65,6 +65,12 @@ MariaDB dumps shorten FLOAT coordinates. The public_float.py companion captures
 DOUBLE-promoted values under complete non-null unique keys, verifies unchanged
 source values, restores only the disposable fixture, and compares full promoted
 values. Ownership tables remain schema-only; original content tolerances stay.
+Final storage gates still apply after a successful fixture. Production v4 passed
+its fixture but lacked headroom at final preparation. Its original full-row
+fingerprint for unchanged DB rows existed only in memory, so synthesizing a
+prepared receipt would lose provenance; use a fresh attempt. Retain old release
+bytes and metadata on the mounted archive with guarded canonical-path symlinks;
+never prune active/helper-referenced or unverified backup data to clear a gate.
 
 Delayed initial Docker health is handled by one Compose start followed by a
 bounded 600-second observation of the same image/container/generation, zero
