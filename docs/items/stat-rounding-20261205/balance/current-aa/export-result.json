@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "archive_sha256": "b5f2a2d4f46eb4b95d8319df02a05f69e10ee0f64bd46cbd4039e980fbbdb86a",
+  "archive_bytes": 591117,
+  "public_synthetic_only": true,
+  "files": {
+    "matrix-result.json": "bd83146bfe37f16ee6253aa069f4bbcd8d47e224a5e2fde6c5c3d44d4d692101",
+    "mana-blaze-result.json": "ee451b4557969443dfdc0287450375c2c955e3c34dd6460c7d1ffc6b608942ef",
+    "build-result.json": "8659dcd2b7343e280f0362083f24d1f4042f5baadd911bfcb4202e00bb2cdb42",
+    "controlled-build-result.json": "e7b8a992431e67295acef1a78210fd54819a75f498dc8fefe11aaf638316e23c",
+    "analysis.json": "85a15275872f56c5a1e5d7606d1132ce0d242b64b08b80b45e67c1b919912d71",
+    "selected.json": "9a12a276a6bf5a2f6fe0275621b36827d3e4f8c9942da357b83b6896bc2c4547",
+    "baseline-caches.json": "15a530b23701a208165739e6a040b9c5d2a2b2bcfaf4353ef3358cbd64e0e22b",
+    "before-caches.json": "15a530b23701a208165739e6a040b9c5d2a2b2bcfaf4353ef3358cbd64e0e22b",
+    "after-caches.json": "ca849123bfcf8d11fb1b8b96698b33fd44d0961ce4c935edf0490952653f66fc"
+  }
+}

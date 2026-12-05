@@ -14,7 +14,9 @@ than overflowing their signed 8-bit storage. Preexisting invalid native values
 are separately listed; rounding neither amplifies nor silently repairs them.
 
 The separate heroic-corruption field was also checked: it is zero on all 269,661
-eligible definitions and therefore needs no change. The 24-field migration covers
+initially audited eligible definitions and therefore needs no change. The newer
+production AA baseline adds one eligible, statless ring, which stays unchanged.
+The 24-field migration covers
 the twelve currently used primary/resistance heroic fields. Any future content
 introducing heroic corruption must explicitly extend the generation policy and
 its typed-cache tests; this release does not introduce that stat.

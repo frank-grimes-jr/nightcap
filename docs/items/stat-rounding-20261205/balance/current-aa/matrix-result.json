@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "cases": [
+    "before-aug-palwar-direct",
+    "before-aug-palwar-sustain-1",
+    "before-aug-palwar-sustain-2",
+    "before-aug-palwar-sustain-3",
+    "before-aug-palwarwiz-direct",
+    "before-aug-palwarwiz-sustain-1",
+    "before-aug-palwarwiz-blaze-1",
+    "before-aug-palwarwiz-sustain-2",
+    "before-aug-palwarwiz-blaze-2",
+    "before-aug-palwarwiz-sustain-3",
+    "before-aug-palwarwiz-blaze-3",
+    "before-war-clr-wiz-direct",
+    "before-war-clr-wiz-sustain-1",
+    "before-war-clr-wiz-blaze-1",
+    "before-war-clr-wiz-sustain-2",
+    "before-war-clr-wiz-blaze-2",
+    "before-war-clr-wiz-sustain-3",
+    "before-war-clr-wiz-blaze-3",
+    "after-aug-palwar-direct",
+    "after-aug-palwar-sustain-1",
+    "after-aug-palwar-sustain-2",
+    "after-aug-palwar-sustain-3",
+    "after-aug-palwarwiz-direct",
+    "after-aug-palwarwiz-sustain-1",
+    "after-aug-palwarwiz-blaze-1",
+    "after-aug-palwarwiz-sustain-2",
+    "after-aug-palwarwiz-blaze-2",
+    "after-aug-palwarwiz-sustain-3",
+    "after-aug-palwarwiz-blaze-3",
+    "after-war-clr-wiz-direct",
+    "after-war-clr-wiz-sustain-1",
+    "after-war-clr-wiz-blaze-1",
+    "after-war-clr-wiz-sustain-2",
+    "after-war-clr-wiz-blaze-2",
+    "after-war-clr-wiz-sustain-3",
+    "after-war-clr-wiz-blaze-3"
+  ],
+  "count": 36,
+  "diagnostic_zone_sha256": "b13e2c37df4fd2a13eac544ffb46c543201c506f017abe7ea8e966c6836d0165",
+  "selected_input_sha256": "9a12a276a6bf5a2f6fe0275621b36827d3e4f8c9942da357b83b6896bc2c4547",
+  "scope": "Three legal synthetic public loadouts; current AA engine and catalog, native purchase gates, seeded paired controller; no player acceptance or universal balance certification",
+  "complete": true,
+  "expected_count": 36,
+  "baseline_zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+  "build_receipt_sha256": "8659dcd2b7343e280f0362083f24d1f4042f5baadd911bfcb4202e00bb2cdb42",
+  "case_hashes": {
+    "before-aug-palwar-direct": {
+      "output_sha256": "1c1acdc8112adb9c869c9c11fa02518c7290f1f024f6976b41a6ea6d6f899c16",
+      "input_sha256": "bd01e2b2ce69f94333d024f80706bd1580ad452962e4360a463903b0a67e49a2"
+    },
+    "before-aug-palwar-sustain-1": {
+      "output_sha256": "f9f76f2b2c91339cdc3f7a4a350eb7af42b7e9184741ad8420cb2cdeeeab748a",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "before-aug-palwar-sustain-2": {
+      "output_sha256": "648bcc4184a3fc42e91d4d0d8bf9d3876a6f5ebc759deb25de8382db37a4d793",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "before-aug-palwar-sustain-3": {
+      "output_sha256": "b0e7dc2cf2b6e3b02b48fdaf5f311ba83be1bf2fad3becf60964c1be93df8bb1",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "before-aug-palwarwiz-direct": {
+      "output_sha256": "bf6825963fcaea3fc127775275324bc29fe1035ee8f582a2c95b80a04dff667f",
+      "input_sha256": "c972c81bda1f1f062a72d58cf040e3e9962eefe5e182f359e60014bd974b8f63"
+    },
+    "before-aug-palwarwiz-sustain-1": {
+      "output_sha256": "2d358d9164678d7e5430aeb9fe1f2c0b64dbf533f6ee75d1715a0a6a43d0ce6a",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "before-aug-palwarwiz-blaze-1": {
+      "output_sha256": "c0aefdf3ff5994ec5f68e969284298d0523b08ec0c9bf1296f0e0953fb01dbdb",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "before-aug-palwarwiz-sustain-2": {
+      "output_sha256": "6aa3e64526e1fcfa937132ca99f6a276cb8cad5636639a5b2f01ddbacaf4faf7",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "before-aug-palwarwiz-blaze-2": {
+      "output_sha256": "c8324405cb9ce8b572a3bd5d16ca9011661080ff846db2450995010d1996dd2c",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "before-aug-palwarwiz-sustain-3": {
+      "output_sha256": "5c917d5015565526e48cc3a3b70c32297205d4c9eb120ca43ab770e7741c0fe2",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "before-aug-palwarwiz-blaze-3": {
+      "output_sha256": "af5d4adbe3180cb64a3f6708a2ad64f3ddc46a5850895a500c1c4e7b28d00211",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "before-war-clr-wiz-direct": {
+      "output_sha256": "a946ffc9870a75d83b1428ad97de272a170da43dc77f546478b0253b89af0cfc",
+      "input_sha256": "d9b8d884e56bb4cda4887b1c793de1845b128e9b59f67edbac54b551de0ac4f9"
+    },
+    "before-war-clr-wiz-sustain-1": {
+      "output_sha256": "5b71e01175c40d6bebe03f359f30d55a74bbfc75664d5f7795a5bb671dedc448",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "before-war-clr-wiz-blaze-1": {
+      "output_sha256": "029d0d634acf3bf7fd6aa16c1437f4d48ba0dcc7564878223ae77d184fa911d0",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    },
+    "before-war-clr-wiz-sustain-2": {
+      "output_sha256": "87043495c186580457b3ba44db5b9914d37a68e17e8ebb669ffbe164a04a7851",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "before-war-clr-wiz-blaze-2": {
+      "output_sha256": "fa6fcc09dfea52072af00b187f032c34e62eae20306ca61f3e55c59d6aa5bf5a",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    },
+    "before-war-clr-wiz-sustain-3": {
+      "output_sha256": "c67b872d260678ad1551010581c30e84f2429dbfc9734664b4f6dfcb6d4aaac4",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "before-war-clr-wiz-blaze-3": {
+      "output_sha256": "40df064dffc83075241e661ff91ea9d9a3103248056fa6072cea6e70618c8a49",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    },
+    "after-aug-palwar-direct": {
+      "output_sha256": "cc689c0b3ba4509b3cc9488c303711a35421c86dca3f94b0ce34d71aaae68a5d",
+      "input_sha256": "bd01e2b2ce69f94333d024f80706bd1580ad452962e4360a463903b0a67e49a2"
+    },
+    "after-aug-palwar-sustain-1": {
+      "output_sha256": "c592349836db7a418664f50cd06ed295ed0128200ae83320e2a15d1157b4a750",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "after-aug-palwar-sustain-2": {
+      "output_sha256": "eed1c55dc50ef9446cc43545d77eea352a9a9a4a05dc7cbe665b429b8215c60a",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "after-aug-palwar-sustain-3": {
+      "output_sha256": "bdf84764d12806ad76e26ce7dcb6ba6a298894b61d53bd030470ef8c3816fff2",
+      "input_sha256": "808c8ee6037fe99124deccc8f84d45046b3cc84dc2b575b4c74c8c0f4820130b"
+    },
+    "after-aug-palwarwiz-direct": {
+      "output_sha256": "5ca647fd5e73223784038cfb673c38db14e3c42ec549180ba04b9832fa9b595c",
+      "input_sha256": "c972c81bda1f1f062a72d58cf040e3e9962eefe5e182f359e60014bd974b8f63"
+    },
+    "after-aug-palwarwiz-sustain-1": {
+      "output_sha256": "3f8dccab7bf07b02137d4dabd4a0afc5133c80775e6c8c6d4efc9a65ef145d5f",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "after-aug-palwarwiz-blaze-1": {
+      "output_sha256": "95c77ea85bf14e1fe81ddf156a78961719e70dcab47c20955ec07acdea147f6a",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "after-aug-palwarwiz-sustain-2": {
+      "output_sha256": "2ef8c65c45658cdfb386315e66d8cc11d0dca75d115b2d1bca1cd73ccb8b6707",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "after-aug-palwarwiz-blaze-2": {
+      "output_sha256": "275d8259f171f94a5932fe0b88a009b193e139a465bef5b76f0c5139b551aa82",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "after-aug-palwarwiz-sustain-3": {
+      "output_sha256": "b6a2f028bae1be201c2bcc50de67be0fe2407c06d0a822c911d3bd0e23b6c561",
+      "input_sha256": "5c98d272b55f87fb46cf2246e9b11a1373b267b116caf2f6eafbd0e407928595"
+    },
+    "after-aug-palwarwiz-blaze-3": {
+      "output_sha256": "3777da27f1255ad4ef87291d8291a23aba5f412bf5251c8e5cb0ba185edea724",
+      "input_sha256": "d808a7caf57ddbd6029d59b56401b4abce82ee35288c94d39fbceeaeb217d35d"
+    },
+    "after-war-clr-wiz-direct": {
+      "output_sha256": "c95f5b14eabd70963ef0243ea36260b1d8ce1dda2e51159ee02f29b24c186079",
+      "input_sha256": "d9b8d884e56bb4cda4887b1c793de1845b128e9b59f67edbac54b551de0ac4f9"
+    },
+    "after-war-clr-wiz-sustain-1": {
+      "output_sha256": "496356fec378d3945b2fb16873b5113a9d8482790e384888e83efa5b01ec5443",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "after-war-clr-wiz-blaze-1": {
+      "output_sha256": "c1fa114251cf5c396123dd5539ab3d23fbe06c8185a0edd75b5562935ba554d0",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    },
+    "after-war-clr-wiz-sustain-2": {
+      "output_sha256": "495f30baf3492f85ded5391e76a0f8cfe2fa70054bfc6ef87d4e70baa16e5d6e",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "after-war-clr-wiz-blaze-2": {
+      "output_sha256": "4182e769c9237235166aef054acee7397c2240ff3bcab416865cc0440bc8f718",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    },
+    "after-war-clr-wiz-sustain-3": {
+      "output_sha256": "28d9ca8d4859e0cee9e45ebec1269eed059f6507117b2c435c7256e954d32d94",
+      "input_sha256": "f2c4547d979d3ae4025a927ecaabda527c11e61780adf88d512018ef54c51bc4"
+    },
+    "after-war-clr-wiz-blaze-3": {
+      "output_sha256": "609e5884eea5110e3e9a7b6fb3463ad3595e98e9f10900d3977be54e7b7bcb8f",
+      "input_sha256": "35c1379058948845320f9b53e9dfb7c01b69c964ac0516730fa814b850a9c27d"
+    }
+  },
+  "assertions": [
+    "36 unique complete paired cases",
+    "200 native-gated AA points per build",
+    "required AA cast start in all30 encounters; cast starts are not landed damage",
+    "unchanged raw Greater Healing mana/cast values and no direct mean reduction",
+    "matching paired AA purchases"
+  ],
+  "mana_blaze_landing_scope": "All12 one-shot raid-pressure Blaze casts interrupted before damage; separate controlled native landing receipt required",
+  "analysis_sha256": "85a15275872f56c5a1e5d7606d1132ce0d242b64b08b80b45e67c1b919912d71"
+}
