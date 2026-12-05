@@ -29,6 +29,7 @@ Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
 #include "common/classes.h"
 #include "common/nightcap_aa_policy.h"
 #include "common/aa_availability.h"
+#include "common/berserker_twin_grip_aa.h"
 #include "common/eq_packet_structs.h"
 #include "common/eqemu_logsys.h"
 #include "common/events/player_event_logs.h"
@@ -918,8 +919,20 @@ bool Client::RetireTHJAbilities()
 	return !changed || PersistEarnedAAState(std::move(earned), std::move(usable), static_cast<uint32>(wallet), m_epp.expended_aa);
 }
 
+bool Client::HasBerserkerTwinGrip() const
+{
+	return m_multiclass_state_valid && HasValidEarnedAAState() &&
+		GetLevel() >= NightcapTwinGrip::MinimumLevel &&
+		GetEarnedAACount(NightcapTwinGrip::Rank) > 0 &&
+		GetAAByAAID(NightcapTwinGrip::Family) > 0 && IsMulticlassMember(Class::Berserker);
+}
+
 bool Client::RefundAA() {
 	if (!HasValidEarnedAAState()) {
+		return false;
+	}
+	if (!HasTwinGripRecoverySpace()) {
+		Message(Chat::Yellow, "Make room to put away your offhand weapon before changing your build.");
 		return false;
 	}
 	auto earned = m_earned_aa_ranks;
@@ -945,6 +958,7 @@ bool Client::RefundAA() {
 	if (!PersistEarnedAAState(std::move(earned), std::move(usable), static_cast<uint32>(wallet), m_epp.expended_aa)) {
 		return false;
 	}
+	ReconcileBerserkerTwinGrip();
 	CalcBonuses();
 	SendClearPlayerAA();
 	SendAlternateAdvancementTable();
@@ -963,6 +977,10 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		(m_class2 && m_class2 == primary) || (m_class3 && m_class3 == primary) ||
 		(m_class2 && m_class2 == m_class3)) { return false; }
 	if (!(slot == 2 ? m_class2 : m_class3)) { return false; }
+	if (!HasTwinGripRecoverySpace()) {
+		Message(Chat::Yellow, "Make room to put away your offhand weapon before changing your build.");
+		return false;
+	}
 
 	MulticlassReleaseState release = {};
 	release.old_class2 = m_class2;
@@ -1009,6 +1027,7 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		DeleteEntityVariable("cairnwright.stone");
 	}
 	// No SetSkill/Save calls or second DB class read may follow the commit.
+	ReconcileBerserkerTwinGrip();
 	RefreshClassPets();
 	CalcBonuses();
 	for (const auto &skill : release.skills) {
@@ -1092,6 +1111,7 @@ bool Client::ReprojectEarnedAAs() {
 		m_pp.aa_array[slot].charges = active.second.second;
 		++slot;
 	}
+	ReconcileBerserkerTwinGrip();
 	return true;
 }
 

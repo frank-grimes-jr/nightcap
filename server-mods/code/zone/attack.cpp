@@ -1677,6 +1677,9 @@ bool Mob::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 
 	if (Hand == EQ::invslot::slotSecondary) {
 		weapon = (IsClient()) ? GetInv().GetItem(EQ::invslot::slotSecondary) : CastToBot()->GetBotItem(EQ::invslot::slotSecondary);
+		if (IsClient() && weapon && weapon->GetItem()->IsType2HWeapon() && !CastToClient()->IsBerserkerTwinGripEquipped()) {
+			return false;
+		}
 		OffHandAtk(true);
 	}
 	else {
@@ -6830,7 +6833,7 @@ void Client::SetAttackTimer()
 		//special offhand stuff
 		if (i == EQ::invslot::slotSecondary) {
 			//if we cant dual wield, skip it
-			if (!CanThisClassDualWield() || HasTwoHanderEquipped()) {
+			if (!CanThisClassDualWield()) {
 				attack_dw_timer.Disable();
 				continue;
 			}

@@ -6,7 +6,7 @@ import gzip
 import json
 from pathlib import Path
 
-from aa_tbs_policy import compile_policy, header
+from aa_tbs_policy import compile_policy
 from wpm_migration import migration
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -199,10 +199,9 @@ def outputs():
     # every saved purchase resolvable at the price actually paid.
     rollback = 'DROP PROCEDURE IF EXISTS nightcap_thj_aa_pool_revert;\n' + migration(
         after_play_rollback(core, before), 'nightcap_thj_aa_pool_revert')
+    # Retain this released fixture. The successor in berserker_twin_grip_aa.py
+    # extends build() and generates the active policy and header.
     return {ROOT / FIXTURE: gzip.compress((json.dumps(tables, separators=(',', ':'))+'\n').encode(), mtime=0),
-            ROOT / 'config/aa-policy.json': (json.dumps(policy, indent=2)+'\n').encode(),
-            ROOT / 'server-mods/code/common/nightcap_aa_policy.h':
-                header(compile_policy(tables, policy), policy, tables).encode(),
             RELEASE / 'pool-forward.sql': forward.encode(),
             RELEASE / 'pool-rollback-after-play.sql': rollback.encode()}
 

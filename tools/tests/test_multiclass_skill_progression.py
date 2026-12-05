@@ -89,6 +89,7 @@ struct Client:Mob {
  uint8 GetClass() const {return class_;}
  auto ClientVersion() const {return EQ::versions::ClientVersion::RoF2;}
  auto GetMulticlassList() const {return held;}
+ bool IsBerserkerTwinGripEquipped() const {return false;}
  bool IsMulticlassMember(uint8 cls) const {return std::find(held.begin(),held.end(),cls)!=held.end();}
  const Inventory& GetInv() const {return inventory;}
  uint16 GetRawSkill(EQ::skills::SkillType s) const {return m_pp.skills[s];}
