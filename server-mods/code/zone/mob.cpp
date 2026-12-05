@@ -1,4 +1,3 @@
-#include "zone/dungeon_service.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2016 EQEMu Development Team (http://eqemu.org)
 
@@ -18,6 +17,7 @@
 */
 
 #include "mob.h"
+#include "common/cairnwright.h"
 
 #include "common/data_bucket.h"
 #include "common/data_verification.h"
@@ -991,7 +991,6 @@ int64 Mob::CalcMaxHP() {
 	max_hp = (base_hp + itembonuses.HP);
 	max_hp += max_hp * ((aabonuses.PercentMaxHPChange + spellbonuses.PercentMaxHPChange + itembonuses.PercentMaxHPChange) / 10000.0f);
 	max_hp += spellbonuses.FlatMaxHPChange + itembonuses.FlatMaxHPChange + aabonuses.FlatMaxHPChange;
-	if (NightcapDungeon::RaidNPC(this)) { max_hp = NightcapDungeon::Scale(max_hp, 135); }
 
 	return max_hp;
 }
@@ -7311,7 +7310,8 @@ int8 Mob::GetDecayEffectValue(uint16 spell_id, uint16 spelleffect) {
 	if (!IsValidSpell(spell_id))
 		return false;
 
-	int spell_level = spells[spell_id].classes[(GetClass()%17) - 1];
+	const auto spell_level = Cairnwright::EffectLevel(spell_id, GetClass(), spells[spell_id].classes);
+	if (!spell_level) { return 0; }
 	int effect_value = 0;
 	int lvlModifier = 100;
 
@@ -7323,7 +7323,7 @@ int8 Mob::GetDecayEffectValue(uint16 spell_id, uint16 spelleffect) {
 
 					int critchance = spells[buffs[slot].spellid].base_value[i];
 					int decay = spells[buffs[slot].spellid].limit_value[i];
-					int lvldiff = spell_level - spells[buffs[slot].spellid].max_value[i];
+					int lvldiff = *spell_level - spells[buffs[slot].spellid].max_value[i];
 
 					if(lvldiff > 0 && decay > 0)
 					{

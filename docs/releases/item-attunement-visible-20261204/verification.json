@@ -19,7 +19,9 @@
     "rollout_windows": 29,
     "rollout_linux": 29,
     "native_original_client_listing": 1,
-    "generated_policy": "PASS"
+    "generated_policy": "PASS",
+    "wiki": 20,
+    "wiki_search": "PASS"
   },
   "production_read_only_allocation_check": {
     "old_rank_owners": 0,
@@ -27,8 +29,13 @@
     "catalog_rank_next_first_family_collisions": 0
   },
   "independent_review": "Confirmed actual native enumeration and tab indexing, exact source/binary pairs, compiled contract and ownership transition guards. No blocker after explicit archive mount/device and measured headroom gates.",
-  "runtime_claim": "Not deployed by this record; see terminal production receipt separately",
+  "runtime_claim": "Production verified in ops/production-verified.json:12stableworkers, zeroerrors, openadmission, unchangedclient",
   "qa": "Owner visible list, purchase, training and relog remain open",
   "preflight_v1": "Failed its disk gate before changing services; exact private stage retained on archive",
-  "preflight_v2": "Pinned-image reuse and mounted archive staging; see terminal receipt separately"
+  "preflight_v2": "PASS and activated once; terminal production receipt independently verified",
+  "branches": {
+    "dev": "3f7218cc2",
+    "test": "5b00a770b",
+    "main_gameplay": "5c382efc69ab5cbc83c265c2813f6ce8c7ee0031"
+  }
 }

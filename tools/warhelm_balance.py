@@ -61,9 +61,6 @@ shutil.copyfile(b/'base-input.json',r/'base-input.json')
     print('Prepared separate synthetic calibration runtime',flush=True)
 
 def diagnostics():
-    # The only combat override is the dungeon-mode predicate, allowing the
-    # unmodified CommonDamage path to apply its real post-calculation Raid scale.
-    # No production object/source is changed.
     for name in ('build_native.py','native_harness.cpp','native_runtime.cpp','native_runtime.h'):
         data=(ROOT/'tools/balance'/name).read_text()
         if name=='native_harness.cpp':
@@ -71,9 +68,6 @@ def diagnostics():
             assert data.count(old)==1
             data=data.replace(old,'db.at("db") != "'+DB+'"')
         if name=='build_native.py':
-            old="    link.insert(1, '-Wl,--wrap=gettimeofday,--wrap=time')"
-            assert data.count(old)==1
-            data=data.replace(old,old+"\n    link.insert(1, '-Wl,--wrap=_ZN15NightcapDungeon7RaidNPCEP3Mob')")
             # Adapters may compile alongside the final native build, but never
             # link against a mixture of old and newly compiled engine objects.
             old='    subprocess.run(link, cwd=build, check=True)'
@@ -92,18 +86,6 @@ def diagnostics():
         time.sleep(1)
     assert all(digest(source/name)==sha for name,sha in expected.items()), 'Native source changed during diagnostic compilation'
 '''+old)
-        if name=='native_runtime.cpp':
-            key='json NightcapBalanceEncounter(Client *c, const json &input)'
-            assert data.count(key)==1
-            data=data.replace(key,'''static bool chapterhouse_raid = false;
-extern "C" bool __real__ZN15NightcapDungeon7RaidNPCEP3Mob(Mob *);
-extern "C" bool __wrap__ZN15NightcapDungeon7RaidNPCEP3Mob(Mob *mob)
-{
-    if (chapterhouse_raid && mob && mob->IsNPC() && mob->GetNPCTypeID()==32040) { return true; }
-    return __real__ZN15NightcapDungeon7RaidNPCEP3Mob(mob);
-}
-'''+key)
-            data=data.replace('const int npc_id = input.at("npc_id").get<int>();', 'chapterhouse_raid = input.value("chapterhouse_raid",false);\n\tconst int npc_id = input.at("npc_id").get<int>();')
         if name=='native_harness.cpp':
             old='|| (policy == "wpm" && c->IsMulticlassMember(1)'
             assert data.count(old)==1
@@ -121,7 +103,6 @@ extern "C" bool __wrap__ZN15NightcapDungeon7RaidNPCEP3Mob(Mob *mob)
                 'const uint16 spell = c->GetHPRatio() < 55 ? heal : (skm && c->GetHPRatio() >= 85 ? 0 : nuke);')
             data=data.replace('c->GetPP().mem_spells[0] = nuke;', 'if (skm && c->GetSpellMinLevel(nuke)>c->GetLevel()) { throw std::runtime_error("Ineligible Shadow Knight lifetap"); }\n\tc->GetPP().mem_spells[0] = nuke;')
         upload(name,data.encode())
-    print('Prepared isolated exact Raid-damage predicate control' ,flush=True)
 
 
 def build():

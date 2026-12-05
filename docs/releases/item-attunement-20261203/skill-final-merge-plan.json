@@ -1,0 +1,20 @@
+{
+  "target": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\sources.json",
+  "before_sha256": "213ba40deae715dccdc2a96ffb5a75002664f93c5e731549f87c45664b203581",
+  "after_sha256": "93d8a9506de34a92d063b1f696f28e4728c1556940195ddfdf887bdf4cb5ea01",
+  "reviewed_entry_before": {
+    "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+    "path": "wiki/articles/recent-changes.json",
+    "revision": "main1e39f8598 plus reviewed deployment evidence; server/client verified, wiki source not published, owner QA open",
+    "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+    "sha256": "c2acf83cec99533ef2e88c45bb35f3787eb7d37fa702f2823ae68cee4e0b9323"
+  },
+  "reviewed_entry_after": {
+    "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+    "path": "wiki/articles/recent-changes.json",
+    "revision": "8fa384093 with reviewed concurrent Raid documentation 079968f09; AA remains live testing, wiki source unpublished, owner QA open",
+    "role": "Reviewed Item Attunement release helper or player-wiki source; publication scope recorded separately",
+    "sha256": "5cc8ca1a637c4001a291f3e95fe3aa3cb2fb21e851422d844380397fc84b2a4b"
+  },
+  "reason": "Retain independently verified historical Raid documentation while preserving Item Attunement live/client status. Source merge only; gameplay source and deployed images unchanged. Public wiki remains unpublished."
+}

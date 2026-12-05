@@ -1,0 +1,78 @@
+{
+  "source": "/opt/nightcap/releases/classic-balance-20261204-v2",
+  "files": [
+    {
+      "path": "bin/zone",
+      "bytes": 53498456,
+      "sha256": "a9f5523503d2da4a01c5db66d154286dc340302bd27c47fb3a38ff40386f97e2"
+    },
+    {
+      "path": "build.json",
+      "bytes": 761,
+      "sha256": "848cd3f00f83cc023a7f29d68de103140c8cb0b1461aac0faea13d106af83226"
+    },
+    {
+      "path": "content.py",
+      "bytes": 4482,
+      "sha256": "8acee198ca5f25fcb9ccad60ee3d5cb37a02cf38b2d7d5417e9158ab245861ad"
+    },
+    {
+      "path": "forward.sql",
+      "bytes": 644240,
+      "sha256": "1799474c528b92241cf769927b715f5c5197b395a5b0411ef83fffe796e865dd"
+    },
+    {
+      "path": "isolated.py",
+      "bytes": 7015,
+      "sha256": "c3937ae70608589207165616afd81a7d9f6e0888bca67dff4daf0a9727a5586b"
+    },
+    {
+      "path": "item-policy.json",
+      "bytes": 36957397,
+      "sha256": "9671fe4ccc3829579d49609003ee9702e968183ba7962fa22422e40c23b7cd1a"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 6879,
+      "sha256": "3885a0d378649fac27e2e2f487455d68e56f6795e4c4726f10e0c7a8224ed009"
+    },
+    {
+      "path": "migration.json",
+      "bytes": 352,
+      "sha256": "2eb035b99668ff127aa76a31e0effac84c42c8baf523ada01568fa97218faf6a"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 899478,
+      "sha256": "e748e9924c7d626efd7c8e4763b4a162fadf3f4082bfe840a09f5147e9311ed0"
+    },
+    {
+      "path": "preflight.log",
+      "bytes": 868572,
+      "sha256": "06286ca04fa09899ebfdd5317ef8e27a1a4f8e12a4e5682b768f230db76777bc"
+    },
+    {
+      "path": "rehearsal.json",
+      "bytes": 537,
+      "sha256": "5f738b5c2f28c22ceb7b71da66c95b506eafd71458f24c100294a4c3428b210c"
+    },
+    {
+      "path": "release.py",
+      "bytes": 20107,
+      "sha256": "25cb3572e95f5573744dbe7ffaa24dbf5a789f6910ea42054e5391128cfe6849"
+    },
+    {
+      "path": "rollback.sql",
+      "bytes": 640635,
+      "sha256": "c6b2d3b8903c465b548b8b9fb304a992c8d3afe6beeb63d7943bea4b9868e35d"
+    },
+    {
+      "path": "runtime-contract.json",
+      "bytes": 2445426,
+      "sha256": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6"
+    }
+  ],
+  "total_bytes": 95994337,
+  "activation_exists": false,
+  "preflight_unit_state": "inactive"
+}

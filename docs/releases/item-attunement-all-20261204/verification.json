@@ -21,7 +21,9 @@
       "posix_skipped": 5
     },
     "publisher_linux": 20,
-    "signed_launcher_policy": "PASS"
+    "signed_launcher_policy": "PASS",
+    "wiki_source_and_refresh": 20,
+    "wiki_search": "PASS"
   },
   "build": "17ee7fc27 over exactly reproduced79fe4d56;142of144inputsretained; final unsigned snapshot source hashes checked",
   "client": {
@@ -32,9 +34,31 @@
     "changed_lines": 1,
     "unchanged_assets_and_urls": 149,
     "signature": "Verified against shipped Ed25519 production trust",
-    "publication": "Pending paired rollout"
+    "publication": "Published under closed admissions; all150HTTPS assets and production signature independently verified"
   },
   "review": "Independent reviewer verified native+SQL debit, unsigned wallet, counter/XP overflow, exact149retained client descriptors, existingAAownership preservation and final publication/ownership guards. No remaining rollout blocker.",
   "whitespace_scope": "Exclude verbatim generated approved.patch context markers; preserve exact reviewed diff",
-  "player_qa": "Full EQ exit and launcher Play required for updated text; one click/no confirmation, wallet0, itemXP, failed-item nocharge, finaloverflow and relog remain open"
+  "player_qa": "Full EQ exit and launcher Play required for updated text; one click/no confirmation, wallet0, itemXP, failed-item nocharge, finaloverflow and relog remain open",
+  "runtime": {
+    "source": "346d319757445143db13a00346661277b4241327",
+    "image": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
+    "zone": "17ee7fc27f42381aac901fb4d8c34ae390c795d1527d9b1a6dd807f0e2fcc21a",
+    "workers": 12,
+    "stable_worker_seconds": 15,
+    "errors": {
+      "native": 0,
+      "quest": 0,
+      "database": 0
+    },
+    "gateway_open": true,
+    "closed_aa_state": {
+      "ownership_sha256": "cd019bdb984cae076c3b1968332a58b88b5c35fef77e04bca8b29f6b6194462d",
+      "progression_sha256": "a57f2c00388ac43b2b91540d321f9c243a73db1fef056b076f9507f0d73a0ee3"
+    }
+  },
+  "branches": {
+    "dev": "406075992",
+    "test": "1f91db1d5",
+    "main_gameplay": "346d319757445143db13a00346661277b4241327"
+  }
 }

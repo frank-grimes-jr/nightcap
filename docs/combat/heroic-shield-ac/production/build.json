@@ -1,0 +1,21 @@
+{
+  "source": "19e256a88a05da59bd772b6cc42430c583265ef0",
+  "binaries": {
+    "zone": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9"
+  },
+  "baseline": {
+    "zone": "656b744914f1c19837476667685de3678d0952e98ee16ba131a744039c1f8189"
+  },
+  "full_build_receipt_sha256": "1fd9ffcbf07362363aef0d9eedeb887ebfae42d4b88b90d11d2198a426e34bdb",
+  "approved_patch": "d7e9bbb45ebcb3bd7c856f5e060ac0b5abc0bd4127dc1845441433b0342e2bc8",
+  "units": [
+    "attack",
+    "bonuses",
+    "tune"
+  ],
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  }
+}

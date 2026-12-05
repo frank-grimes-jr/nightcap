@@ -1,0 +1,112 @@
+{
+  "source": "19e256a88a05da59bd772b6cc42430c583265ef0",
+  "image": "sha256:4a4c5b8534eaa5b6a501413bbd8f3767aa16a28dd1561d6bc1ee110cde3a39ce",
+  "workers": 12,
+  "rules_digest": "05571d65ec104c30273398c357f6944db48a9806db543681607aa780c761f653",
+  "backup": {
+    "path": "/mnt/archive/heroic-shield-ac-20261204/20261204T121740Z-peq.sql.gz",
+    "sha256": "3195fe0cb41453181f9983122403eea497ce9c368447d7f9e3008af66067417a",
+    "gzip_integrity": true
+  },
+  "gateway_open": true,
+  "binaries": {
+    "zone": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9"
+  },
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "zone_workers": [
+    {
+      "pid": 29,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479341"
+    },
+    {
+      "pid": 30,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479341"
+    },
+    {
+      "pid": 35,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479341"
+    },
+    {
+      "pid": 36,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479341"
+    },
+    {
+      "pid": 37,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479342"
+    },
+    {
+      "pid": 38,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479342"
+    },
+    {
+      "pid": 39,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479343"
+    },
+    {
+      "pid": 40,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479343"
+    },
+    {
+      "pid": 41,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479343"
+    },
+    {
+      "pid": 42,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479343"
+    },
+    {
+      "pid": 43,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479344"
+    },
+    {
+      "pid": 44,
+      "sha256": "6652f9ed72fcff8998281cf69b447c00234ab6c54da4730d829ea6f6b57b9fd9",
+      "start_ticks": "189479344"
+    }
+  ],
+  "worker_identity_stable_seconds": 15,
+  "health": "healthy",
+  "restarts": 0,
+  "started_at": "2026-12-04T12:18:24.741415249Z",
+  "verified_utc": "2026-12-04T12:20:50.210272+00:00",
+  "closed_verification": {
+    "started_at": "2026-12-04T12:18:24.741415249Z",
+    "market": {
+      "before": [
+        "1",
+        "1",
+        "152",
+        "0",
+        "4",
+        "2.500000",
+        "2026-12-03 02:09:56"
+      ],
+      "after": [
+        "1",
+        "1",
+        "153",
+        "0",
+        "4",
+        "2.500000",
+        "2026-12-04 12:18:40"
+      ],
+      "offers": 42,
+      "capacity": 44
+    }
+  }
+}

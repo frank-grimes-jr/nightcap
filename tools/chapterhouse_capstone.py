@@ -40,9 +40,8 @@ def compact(output):
 
 def case(base,boss,mode,weapon,seed,label='max'):
     enemy=dict(boss,id=32040)
-    if mode=='Raid':enemy['hp']=int(enemy['hp']*1.35)
     sql(insert('npc_types',enemy).replace('INSERT INTO','REPLACE INTO',1))
-    data=copy.deepcopy(base);data['encounter']['chapterhouse_raid']=mode=='Raid'
+    data=copy.deepcopy(base)
     if weapon!=662038:
         primary=next(i for i in data['builds'][0]['equipment'] if i['slot']==13)
         primary['id']=weapon
@@ -65,7 +64,7 @@ def run(quick=False):
     rows=[]
     if quick:cases=[(bosses[-1],'Grind',w,101) for w in (662038,605403)]
     else:cases=[(b,m,w,s) for b in bosses for m in ('Grind','Raid') for w in (662038,605403) for s in (101,2718,8675309)]
-    report=dict(scope='Level50 WAR/PAL/MNK, actual full legal AA purchases, fresh production public definitions. Strong current-drop gear, not proof of global BiS. Native preparation, melee/skills, Stun, Mend, heals and earned Rage of Rallos. Quest timers/adds and Chapterhouse movement excluded.',raid='135% starting HP; native CommonDamage applies 115% after calculation via diagnostic-only RaidNPC predicate',public_capture_sha256=hashlib.sha256((OUT/'balance-public-content.json.gz').read_bytes()).hexdigest(),legal_max_spent=p.spent,cases=rows)
+    report=dict(scope='Level50 WAR/PAL/MNK, actual full legal AA purchases, fresh production public definitions. Strong current-drop gear, not proof of global BiS. Native preparation, melee/skills, Stun, Mend, heals and earned Rage of Rallos. Quest timers/adds and Chapterhouse movement excluded.',raid='Native boss HP and outgoing damage in both modes',public_capture_sha256=hashlib.sha256((OUT/'balance-public-content.json.gz').read_bytes()).hexdigest(),legal_max_spent=p.spent,cases=rows)
     path=OUT/('capstone-quick.json' if quick else 'capstone-results.json')
     for b,m,w,s in cases:
         rows.append(case(base,b,m,w,s));path.write_text(json.dumps(report,indent=2)+'\n')

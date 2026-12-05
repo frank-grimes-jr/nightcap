@@ -1,0 +1,17 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "942cf5c5d4a6b0de494b0d1c556c5821f3754dd13d2c7366b0084a6a95e483f5"
+  },
+  "assets_preserved": 149,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 1,
+  "channel_sha256": "341dd9960d15f5bd17205fcb544448111f39e5eb6b0170343c4217da9710a7e6",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "349e63febda737b2bafff06a22cd0eae4821c34cb7e1e8c389fe7afea55c6a19",
+  "previous_release": 2026112701,
+  "release": 2026120301,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true
+}

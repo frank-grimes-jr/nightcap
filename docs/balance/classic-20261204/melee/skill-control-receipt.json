@@ -1,0 +1,12 @@
+{
+  "scope": "Same-gear source-paired native skill gate controls",
+  "manifest_sha256": "70455b236f3d78cbaf76f96829c0755a93ece3dbaef0dde10df345ff9b9f575b",
+  "files": {
+    "kick-input.json": "443ef17ccc3422f7ba4ece7d43bc1a48c748c865c359759af209148b7bfc11cf",
+    "frenzy-input.json": "8dd11f7b141bbac6f33a44e2a7061165f61926050e37ff3c50052b4948af754f",
+    "kick-baseline-output.json": "e4fa7070341292b22f58c23f676dc05c251815767d094dcec96c110068c60248",
+    "kick-candidate-output.json": "2d12433cff0446db7e015915d3b029586444374f024f6b7d2350f1678613631a",
+    "frenzy-baseline-output.json": "df2a8cb2d1df71748541cdc267841a5fe333096d366ef9ac475e3a331ddbcffb",
+    "frenzy-candidate-output.json": "90c0c930596e3c18b84a3c60e7a580d83fac2f1cbf2efa0dd9a600003ae650b4"
+  }
+}

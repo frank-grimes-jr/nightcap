@@ -23,8 +23,10 @@ async function search(q, fail = false) {
   assert.equal(result.results[0].children[0].textContent, 'Zone hunt & forging');
   result = await search('Hillside Dewstone');
   assert.equal(result.results[0].children[0].href, 'item-940024.html');
-  const hillsideItems = result.results.map(n => n.children[0].href).filter(href => /^item-94002[4-7]\.html$/.test(href));
-  assert.deepEqual(hillsideItems.sort(), ['item-940024.html','item-940025.html','item-940026.html','item-940027.html']);
+  assert.deepEqual(result.results.filter(n => /^item-94002[4-7]\.html$/.test(n.children[0].href)).map(n => n.children[0].href).sort(),
+    ['item-940024.html','item-940025.html','item-940026.html','item-940027.html']);
+  result = await search('Last Lantern Woven Robe Complete');
+  assert.equal(result.results[0].children[0].href, 'item-964031.html');
   result = await search('Perfected Augmentation Distiller');
   for (const guide of ['tunnel.html', 'equipment.html']) {
     assert.ok(result.results.some(n => n.children[0].href === guide), guide);

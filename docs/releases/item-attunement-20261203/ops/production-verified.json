@@ -1,0 +1,192 @@
+{
+  "source": "1e39f8598986eeace05c141035dbd97ecd347c7b",
+  "image": "sha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf",
+  "workers": 12,
+  "rules_digest": "05571d65ec104c30273398c357f6944db48a9806db543681607aa780c761f653",
+  "backup": {
+    "path": "/mnt/archive/item-attunement-20261203/20261204T124449Z-peq.sql.gz",
+    "sha256": "5a5742cdfb32ee35039cd648e1e74ee5c6c13a91d486ae7194d5f013194d6540",
+    "gzip_integrity": true
+  },
+  "gateway_open": true,
+  "binaries": {
+    "zone": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c"
+  },
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "zone_workers": [
+    {
+      "pid": 28,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642260"
+    },
+    {
+      "pid": 29,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642260"
+    },
+    {
+      "pid": 30,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642260"
+    },
+    {
+      "pid": 35,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642261"
+    },
+    {
+      "pid": 36,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642261"
+    },
+    {
+      "pid": 37,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642261"
+    },
+    {
+      "pid": 38,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642261"
+    },
+    {
+      "pid": 39,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642261"
+    },
+    {
+      "pid": 40,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642262"
+    },
+    {
+      "pid": 41,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642262"
+    },
+    {
+      "pid": 46,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642263"
+    },
+    {
+      "pid": 47,
+      "sha256": "cc1dfc09331f9fc91e18d9c73579c5a9bbf915bf7fb32bef77e36889d5d8920c",
+      "start_ticks": "189642264"
+    }
+  ],
+  "worker_identity_stable_seconds": 15,
+  "verified_utc": "2026-12-04T12:48:52.267937+00:00",
+  "client": {
+    "release": 2026120301,
+    "channel_sha256": "341dd9960d15f5bd17205fcb544448111f39e5eb6b0170343c4217da9710a7e6",
+    "changed_assets": 1,
+    "preserved_assets": 149,
+    "services_before": {
+      "game": {
+        "id": "be471b44bd38647bf0b6d7c19a27a13d999f46b18a415e0f94bd6b2b7a5f5c51",
+        "image_id": "sha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf",
+        "started_at": "2026-12-04T12:45:34.406870871Z",
+        "restarts": 0,
+        "running": true,
+        "health": "healthy",
+        "oom_killed": false
+      },
+      "gateway": {
+        "id": "f580a6574668158cafa14443ea121eb8b4bba34996077458c8416957aef01d6d",
+        "image_id": "sha256:2f3b9fc4d88afbb9612f7e1bb1202a31c6e975b1df4a76337cc280ac431ca36d",
+        "started_at": "2026-12-04T12:19:17.323814079Z",
+        "restarts": 0,
+        "running": false,
+        "health": null,
+        "oom_killed": false
+      },
+      "db": {
+        "id": "5c34a0594d5015209f7667d4421c00ef492b80298842829b2edb69c69449d96f",
+        "image_id": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+        "started_at": "2026-11-12T13:58:56.290238195Z",
+        "restarts": 0,
+        "running": true,
+        "health": "healthy",
+        "oom_killed": false
+      },
+      "web": {
+        "id": "d8fb0c7da13aea642ae505b0c8bed74b529107185d43dbf35406f6b025d4d71d",
+        "image_id": "sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8",
+        "started_at": "2026-11-12T13:58:56.291149382Z",
+        "restarts": 0,
+        "running": true,
+        "health": null,
+        "oom_killed": false
+      },
+      "tunnel": {
+        "id": "30b1d25ff56bffa77a5b05d1b3d2f6c37b8a87dc05ef098721b6be6555235aac",
+        "image_id": "sha256:ff69a2225ad7c6f85ed84fbd5f3087df46202426b2388ec60214098e0adf05e9",
+        "started_at": "2026-11-12T13:58:56.289720703Z",
+        "restarts": 0,
+        "running": true,
+        "health": null,
+        "oom_killed": false
+      }
+    },
+    "services_after": {
+      "game": {
+        "id": "be471b44bd38647bf0b6d7c19a27a13d999f46b18a415e0f94bd6b2b7a5f5c51",
+        "image_id": "sha256:675eb952dd9e46ac3ab8562ab64009d5300ba45e21bae2e6144e236f9a296dbf",
+        "started_at": "2026-12-04T12:45:34.406870871Z",
+        "restarts": 0,
+        "running": true,
+        "health": "healthy",
+        "oom_killed": false
+      },
+      "gateway": {
+        "id": "f580a6574668158cafa14443ea121eb8b4bba34996077458c8416957aef01d6d",
+        "image_id": "sha256:2f3b9fc4d88afbb9612f7e1bb1202a31c6e975b1df4a76337cc280ac431ca36d",
+        "started_at": "2026-12-04T12:19:17.323814079Z",
+        "restarts": 0,
+        "running": false,
+        "health": null,
+        "oom_killed": false
+      },
+      "db": {
+        "id": "5c34a0594d5015209f7667d4421c00ef492b80298842829b2edb69c69449d96f",
+        "image_id": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab",
+        "started_at": "2026-11-12T13:58:56.290238195Z",
+        "restarts": 0,
+        "running": true,
+        "health": "healthy",
+        "oom_killed": false
+      },
+      "web": {
+        "id": "d8fb0c7da13aea642ae505b0c8bed74b529107185d43dbf35406f6b025d4d71d",
+        "image_id": "sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8",
+        "started_at": "2026-11-12T13:58:56.291149382Z",
+        "restarts": 0,
+        "running": true,
+        "health": null,
+        "oom_killed": false
+      },
+      "tunnel": {
+        "id": "30b1d25ff56bffa77a5b05d1b3d2f6c37b8a87dc05ef098721b6be6555235aac",
+        "image_id": "sha256:ff69a2225ad7c6f85ed84fbd5f3087df46202426b2388ec60214098e0adf05e9",
+        "started_at": "2026-11-12T13:58:56.289720703Z",
+        "restarts": 0,
+        "running": true,
+        "health": null,
+        "oom_killed": false
+      }
+    },
+    "desktop_starter_guide_unchanged": true,
+    "public_controls": {
+      ".wiki-loot-refresh.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guide.html": "c6160072c279b82c420f1c14122cb9bce2d9e5c6edb772db8d8d534ed3b4f675",
+      "health.txt": "75a3bf822c01d8ad791a78b13503259aaf18c1fe386f587da5a308770d4340c0",
+      "launcher-channel.json": "ed6f1fb889cb12ab82403c238a200fa2d644c2d3032b2e340ea29ffd37b603d7",
+      "nightcap-friends.zip": "bad2fd8d91c74c41e3be84c8e3a985159c1b2eb980c4fddce47780b2a310f452"
+    }
+  }
+}

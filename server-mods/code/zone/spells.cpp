@@ -1,4 +1,6 @@
 #include "../common/nightcap_thj_behaviors.h"
+#include "common/cairnwright.h"
+#include "../common/quick_buff.h"
 #include "zone/dungeon_service.h"
 /*	EQEMu: Everquest Server Emulator
 Copyright (C) 2001-2002 EQEMu Development Team (http://eqemu.org)
@@ -1159,7 +1161,7 @@ bool Client::CheckFizzle(uint16 spell_id)
 		// CALCULATE SPELL DIFFICULTY - THIS IS CAPPED AT 255
 		// calculates minimum level this spell is available - ensures similar casting difficulty for all classes
 
-		int minimum_level = UINT8_MAX;
+		int minimum_level = Cairnwright::IsLearnedSpell(spell_id) ? 1 : UINT8_MAX;
 		for (int a = 0; a < Class::PLAYER_CLASS_COUNT; a++) {
 			int this_lvl = spells[spell_id].classes[a];
 			if (this_lvl < minimum_level) {
@@ -1197,7 +1199,7 @@ bool Client::CheckFizzle(uint16 spell_id)
 
 		if (IsINTCasterClassID(casting_class)) {
 			prime_stat_reduction = (GetINT() - 75) / 10.0;
-		} else if (IsWISCasterClassID(casting_class)) {
+		} else if (casting_class == Cairnwright::ClassId || IsWISCasterClassID(casting_class)) {
 			prime_stat_reduction = (GetWIS() - 75) / 10.0;
 		}
 
@@ -1271,7 +1273,9 @@ bool Client::CheckFizzle(uint16 spell_id)
 	float diff = par_skill + static_cast<float>(spells[spell_id].base_difficulty) - act_skill;
 
 	// if you have high int/wis you fizzle less, you fizzle more if you are stupid
-	if (GetClass() == Class::Bard) {
+	if (casting_class == Cairnwright::ClassId) {
+		diff -= (GetWIS() - 125) / 20.0;
+	} else if (GetClass() == Class::Bard) {
 		diff -= (GetCHA() - 110) / 20.0;
 	} else if (IsIntelligenceCasterClass()) {
 		diff -= (GetINT() - 125) / 20.0;
@@ -1498,6 +1502,8 @@ void Mob::StopCastSpell(int32 spell_id, bool send_spellbar_enable)
 void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slot,
 							int32  mana_used, uint32 inventory_slot, int16 resist_adjust)
 {
+	const bool quick_buff = IsClient() && slot == CastingSlot::AltAbility &&
+		CastToClient()->m_quick_buff_active && NightcapQuickBuff::IsRank(casting_spell_aa_id);
 	if (!IsValidSpell(spell_id))
 	{
 		LogSpells("Casting of [{}] canceled: invalid spell id", spell_id);
@@ -1508,7 +1514,7 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 	bool IsFromItem = false;
 	EQ::ItemInstance *item = nullptr;
 
-	if(IsClient() && slot != CastingSlot::Item && slot != CastingSlot::PotionBelt && spells[spell_id].recast_time > 1000) { // 10 is item
+	if(IsClient() && !quick_buff && slot != CastingSlot::Item && slot != CastingSlot::PotionBelt && spells[spell_id].recast_time > 1000) { // 10 is item
 		if(!CastToClient()->GetPTimers().Expired(&database, pTimerSpellStart + spell_id, false)) {
 			//should we issue a message or send them a spell gem packet?
 			MessageString(Chat::Red, SPELL_RECAST);
@@ -1663,6 +1669,9 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 		}
 	}
 
+	// Quick Buff delivers songs once, while still accepting the native
+	// instrument type for a held Bard class. Do not start a song pulse/melody.
+	const bool bard_component_mode = bard_song_mode || (quick_buff && IsBardSong(spell_id));
 	// Check for consumables and Reagent focus items
 	// first check for component reduction
 	if(IsClient()) {
@@ -1689,7 +1698,7 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 					continue;
 
 				// bard components are requirements for a certain instrument type, not a specific item
-				if(bard_song_mode) {
+				if(bard_component_mode) {
 					bool HasInstrument = true;
 					int InstComponent = spells[spell_id].no_expend_reagent[0];
 
@@ -1789,7 +1798,7 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 			else if (!RuleB(Character, PetsUseReagents) && (IsEffectInSpell(spell_id, SpellEffect::SummonPet) || IsEffectInSpell(spell_id, SpellEffect::NecPet))) {
 				//bypass reagent cost
 			}
-			else if (!bard_song_mode)
+			else if (!bard_component_mode)
 			{
 				int noexpend;
 				for(int t_count = 0; t_count < 4; t_count++) {
@@ -1965,8 +1974,10 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 	// set the rapid recast timer for next time around
 	// Why do we have this? It mostly just causes issues when things are working correctly
 	// It also needs to be <users's ping to not cause issues
-	delaytimer = true;
-	spellend_timer.Start(10, true);
+	if (!quick_buff) {
+		delaytimer = true;
+		spellend_timer.Start(10, true);
+	}
 
 	LogSpells("Spell casting of [{}] is finished", spell_id);
 

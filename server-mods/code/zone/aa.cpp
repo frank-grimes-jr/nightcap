@@ -1,4 +1,6 @@
 #include "../common/nightcap_thj_behaviors.h"
+#include "common/cairnwright.h"
+#include "../common/quick_buff.h"
 #include "../common/item_xp_aa.h"
 #include "zone/advanced_loot_inventory.h"
 #include "../common/imitate_death.h"
@@ -81,7 +83,7 @@ void Client::LoadMulticlassMask() {
 }
 
 void Client::SetMulticlassSlot(int slot, int class_id) {
-	if (!m_multiclass_state_valid || slot < 2 || slot > 3 || class_id < 0 || class_id > 16) { return; }
+	if (!m_multiclass_state_valid || slot < 2 || slot > 3 || class_id < 0 || class_id > Cairnwright::ClassId) { return; }
 	if (!class_id) { ReleaseMulticlassSlot(slot); return; }
 	const auto selected = slot == 2 ? m_class2 : m_class3;
 	if (selected == class_id) { return; }
@@ -956,7 +958,7 @@ bool Client::ReleaseMulticlassSlot(int slot)
 {
 	if (!m_multiclass_state_valid || !HasValidEarnedAAState() || (slot != 2 && slot != 3)) { return false; }
 	const auto primary = GetClass();
-	if (primary < 1 || primary > 16 || m_class2 > 16 || m_class3 > 16 ||
+	if (primary < 1 || primary > Cairnwright::ClassId || m_class2 > Cairnwright::ClassId || m_class3 > Cairnwright::ClassId ||
 		(m_class2 && m_class2 == primary) || (m_class3 && m_class3 == primary) ||
 		(m_class2 && m_class2 == m_class3)) { return false; }
 	if (!(slot == 2 ? m_class2 : m_class3)) { return false; }
@@ -1002,6 +1004,9 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		return false;
 	}
 	// Persistence published slots, raw skills, ownership and profile together.
+	if ((slot == 2 ? release.old_class2 : release.old_class3) == Cairnwright::ClassId) {
+		DeleteEntityVariable("cairnwright.stone");
+	}
 	// No SetSkill/Save calls or second DB class read may follow the commit.
 	RefreshClassPets();
 	CalcBonuses();
@@ -1188,7 +1193,8 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 	aai->type = ability->type;
 	aai->spell = rank->spell;
 	aai->spell_type = cooldown_slot;
-	aai->spell_refresh = NightcapImitateDeath::ClientPresentationReuse(ability->id, rank->recast_time);
+	aai->spell_refresh = NightcapImitateDeath::ClientPresentationReuse(ability->id,
+		NightcapQuickBuff::ClientPresentationReuse(ability->id, rank->recast_time));
 	if (ability->id == NightcapItemXPAA::Family) { aai->spell_refresh = 1; }
 	// Multiclass client display: the client both hides AAs whose class list excludes
 	// the character's class AND files them into tabs (Class/Archetype/General) from
@@ -1303,7 +1309,8 @@ int Client::GetAlternateAdvancementTimerSlot(int family_id) {
 
 // The public argument is a stable AA family ID. Only this boundary uses a wire slot.
 void Client::SendAlternateAdvancementTimer(int family_id, int begin, int end) {
-	if (family_id == NightcapImitateDeath::Family || family_id == NightcapItemXPAA::Family) {
+	if (family_id == NightcapQuickBuff::Family || family_id == NightcapImitateDeath::Family ||
+		family_id == NightcapItemXPAA::Family) {
 		begin = 0;
 		end = time(nullptr);
 	}
@@ -1319,29 +1326,47 @@ void Client::SendAlternateAdvancementTimer(int family_id, int begin, int end) {
 }
 
 void Client::SendAlternateAdvancementTimers() {
+	SendAlternateAdvancementTimers(-1);
+}
+
+void Client::SendAlternateAdvancementTimers(int purchased_family) {
 	const uint32 now = static_cast<uint32>(time(nullptr));
-	// Clear every native slot, including slots belonging to a released class.
-	// (0,0) STARTS a native cooldown; (0,now) is the reset packet.
-	auto outapp = new EQApplicationPacket(OP_AAAction, sizeof(UseAA_Struct));
-	auto *timer = reinterpret_cast<UseAA_Struct *>(outapp->pBuffer);
-	timer->begin = 0;
-	timer->end = now;
-	for (int slot = 0; slot < 100; ++slot) {
-		timer->ability = slot;
-		QueuePacket(outapp);
+	// Login/class changes must clear released or remapped slots. Purchases do
+	// not change the held-class slot map. Each OP_AAAction rebuilds RoF2's AA
+	// window, so avoid a hundred redundant rebuilds on every purchase.
+	if (purchased_family < 0) {
+		// (0,0) STARTS a native cooldown; (0,now) is the reset packet.
+		auto outapp = new EQApplicationPacket(OP_AAAction, sizeof(UseAA_Struct));
+		auto *timer = reinterpret_cast<UseAA_Struct *>(outapp->pBuffer);
+		timer->begin = 0;
+		timer->end = now;
+		for (int slot = 0; slot < 100; ++slot) {
+			timer->ability = slot;
+			QueuePacket(outapp);
+		}
+		safe_delete(outapp);
 	}
-	safe_delete(outapp);
 	for (const auto &aa : aa_ranks) {
 		auto pair = zone->GetAlternateAdvancementAbilityAndRank(aa.first, aa.second.first);
 		auto *ability = pair.first;
 		auto *rank = pair.second;
 		if (!ability || !rank || !CanUseAlternateAdvancementRank(rank)) { continue; }
 		if (ability->id == NightcapImitateDeath::Family) {
+			// Retire this family's pre-update saved wait; keep every other deadline.
+			const bool had_timer = p_timers.Get(pTimerAAStart + ability->id) != nullptr;
 			p_timers.Clear(&database, pTimerAAStart + ability->id);
+			if (purchased_family >= 0 && (had_timer || purchased_family == ability->id)) {
+				SendAlternateAdvancementTimer(ability->id, 0, now);
+			}
 			continue;
 		}
 		const uint32 remaining = p_timers.GetRemainingTime(pTimerAAStart + ability->id);
-		if (!remaining) { continue; }
+		if (!remaining) {
+			if (purchased_family == ability->id) {
+				SendAlternateAdvancementTimer(ability->id, 0, now);
+			}
+			continue;
+		}
 		const int effective_reuse = rank->recast_time - GetAlternateAdvancementCooldownReduction(rank);
 		// Native readiness subtracts its effective reuse from this start timestamp.
 		// A future start preserves a migrated legacy wait longer than this AA's reuse.
@@ -1452,7 +1477,7 @@ bool Client::FinishAlternateAdvancementPurchase(AA::Rank *rank, bool ignore_cost
 		}
 		SendAlternateAdvancementPoints();
 		SendAlternateAdvancementStats();
-		SendAlternateAdvancementTimers();
+		SendAlternateAdvancementTimers(ability->id);
 	}
 
 	if (PlayerEventLogs::Instance()->IsEventEnabled(PlayerEvent::AA_PURCHASE)) {
@@ -1526,6 +1551,8 @@ void Client::IncrementAlternateAdvancementRank(int rank_id) {
 	GrantAlternateAdvancementAbility(rank->base_ability->id, points + 1, true);
 }
 
+#include "aa_quick_buff.inc"
+
 void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 	if (!HasValidEarnedAAState()) {
 		Message(Chat::Red, "Alternate advancement is temporarily unavailable. Please reconnect.");
@@ -1578,6 +1605,18 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 		p_timers.Clear(&database, pTimerAAStart + ability->id);
 	}
 	//check cooldown
+	if (ability->id == NightcapItemXPAA::Family && rank_id == NightcapItemXPAA::RankID) {
+		NightcapLoot::AttuneItem(this);
+		SendAlternateAdvancementTimer(ability->id, 0, time(nullptr));
+		return;
+	}
+	if (ability->id == NightcapQuickBuff::Family && NightcapQuickBuff::IsRank(rank_id)) {
+		CastQuickBuff(rank_id);
+		return;
+	}
+	if (ability->id == NightcapImitateDeath::Family) {
+		p_timers.Clear(&database, pTimerAAStart + ability->id);
+	}
 	if (!p_timers.Expired(&database, pTimerAAStart + ability->id, false)) {
 		uint32 aaremain = p_timers.GetRemainingTime(pTimerAAStart + ability->id);
 		uint32 aaremain_hr = aaremain / (60 * 60);
@@ -1600,6 +1639,7 @@ void Client::ActivateAlternateAdvancementAbility(int rank_id, int target_id) {
 	if (ability->id == NightcapImitateDeath::Family || timer_duration < 0) {
 		timer_duration = 0;
 	}
+	if (ability->id == NightcapImitateDeath::Family) { timer_duration = 0; }
 
 	if (!IsCastWhileInvisibleSpell(rank->spell))
 		CommonBreakInvisible();
@@ -2040,6 +2080,13 @@ void Zone::LoadAlternateAdvancement() {
 		LogInfo("Failed to load Alternate Advancement Data");
 		return;
 	}
+	if (!NightcapItemXPAA::Install(aa_abilities, aa_ranks)) {
+		// A conflicting catalog cannot safely resolve an earned native rank.
+		aa_abilities.clear();
+		aa_ranks.clear();
+		LogError("Item Attunement AA allocation collision; refusing ambiguous AA catalog");
+		return;
+	}
 
 	if (!NightcapItemXPAA::Install(aa_abilities, aa_ranks)) {
 		aa_abilities.clear();
@@ -2062,6 +2109,7 @@ void Zone::LoadAlternateAdvancement() {
 			current->base_ability = ability.second.get();
 			current->current_value = i;
 			current->recast_time = NightcapPetScaling::AAReuse(ability.first, i, current->recast_time);
+			NightcapQuickBuff::Configure(ability.first, *ability.second, *current);
 			NightcapImitateDeath::Configure(ability.first, *current);
 
 			if(current->prev) {

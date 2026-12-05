@@ -1,0 +1,30 @@
+{
+  "environment": "local",
+  "result": "PASS",
+  "source": "aea74f88537ec5cc176c8f2e4bdb4ee08272ed83",
+  "image": "sha256:fa851611730d1c888107b63fd0381283b02eaf7e7b9ab27972f3b2151061b060",
+  "zone": "9010d5d28ea8a40fa41cba130c3b12efc49225c947d22907a47d869ddead447e",
+  "workers": 12,
+  "cache": {
+    "items": "3af29e50917a0ee07d293e23413af77b3d46a9bc06859900ac64015bffdf8467",
+    "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+  },
+  "item_rehearsal": {
+    "records": 324798,
+    "changed": 2614,
+    "unchanged": 322184,
+    "items_sha256": "3af29e50917a0ee07d293e23413af77b3d46a9bc06859900ac64015bffdf8467"
+  },
+  "errors": {
+    "native": 0,
+    "quest": 0,
+    "database": 0
+  },
+  "admission_open": true,
+  "backup": "47a531c3ece079ac92cbc19e9232bc943eca2982a2dec600041996ef08e2e4ca",
+  "expected_native_noncorpse_expiry": 314,
+  "configuration": "original bytes restored; failed helper ownership repaired to runtime1000:1000 mode0600",
+  "player_qa": "open",
+  "migration_replayed": false,
+  "player_data_restored": false
+}

@@ -1,0 +1,224 @@
+--- C:\Users\verre\.codex\skills\nightcap-development\SKILL.md
++++ C:\Users\verre\.codex\skills\nightcap-development\SKILL.md
+@@ -29,0 +30,1 @@
++| Item Attunement AA converts points to training XP | [Items and economy](references/items.md) / `item-attunement` |
+--- C:\Users\verre\.codex\skills\nightcap-development\references\items.md
++++ C:\Users\verre\.codex\skills\nightcap-development\references\items.md
+@@ -212,0 +213,43 @@
++
++### Item Attunement AA candidate · December 3
++
++Source feature/aa-item-experience in E:/EQ_Local_Dev/_worktrees/aa-item-experience.
++Native family30202/rank50001/string50001 adds one free-to-unlock General AA for
++all17classes and17deities. Each activated use permanently spends1unspent point.
++Normal XP is ceil(actual current-level span / clamped positive
++AA:LevelBasedPointsPerLevel), then existing item-XP normalization/advancement.
++Allocation/passive/storage-unit/rate multipliers do not multiply the conversion.
++Invalid/final/ineligible items and unavailable points cost nothing; intermediate
++carry remains, final-quality overflow is lost. Expended accounting preserves
++conversion costs through AA refunds/class release. No real cooldown.
++
++common/item_xp_aa.h rejects IDs/first-rank/dangling-next collisions before catalog
++insertion. Exact compiled policy, zone/aa.cpp earned dispatcher and wire reuse1
++pair with four new signed dbstr keys from tools/item_xp_aa_client.py. Spell8 is
++presentation only. No content SQL, rule, item/spell cache, quest or DLL change.
++Pair a current-source linked zone and signed text; retain existing same-zone
++training-display client fix. Full EQ exit/launcher Play. Never use AA reload to
++install C++. Keep native catalog resolution on rollback after rank ownership;
++disable the existing training rule to stop conversions. Never restore players.
++
++Private ApplyItemExperience shares the original item award path and preserves its
++two-argument combat ABI. One autocommit InnoDB joined UPDATE checkpoints item,
++session wallet, normal/partial AA XP and permanent expenditure. Exact durable
++spent/expended and complete saved-item predicates reject drift/replay. Both table
++engines, no triggers and no ambient transaction are checked before mutation.
++No full profile save or retry. Publish memory/Points then Stats after acknowledgment;
++uncertain write/publication quarantines and suppresses stale saves. As in canonical
++AA purchases, one connected session owns pending earnings/quest wallet debits;
++wallet-only administrative edits must be offline. Duplicate sessions unsupported.
++
++tools/tests/test_item_xp_aa.py, test_item_xp_native.py and fixture execute policy and
++actual native award faults. test_item_xp_aa_database.py passes synthetic disposable
++MariaDB10.11 success/replay/item/accounting drift, pending wallet changes, XP
++checkpoint, transaction rollback and late CHECK failure. AA cooldown/eligibility
++regressions and both full changed translation units pass. Independent review
++resolved collision and persistence findings. No linked release/installation,
++signed delivery, dev/test promotion, public wiki publication or owner native/
++combined-build balance acceptance. Exact proof, rollout boundaries and QA:
++docs/releases/item-attunement-20261203/. Four wiki articles are staged Not released
++against the retained November27 public source; historical refresh backlog remains.
++Context topic item-attunement pins this candidate separately from deployed training.
+--- C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
++++ C:\Users\verre\.codex\skills\nightcap-development\references\sources.json
+@@ -193,1 +193,2 @@
+-    "heroic_shield_ac_20261203": "feature 887e0a811; dev 52f3e65fd; test 54e0918bb; main/production unchanged; owner QA open"
++    "heroic_shield_ac_20261203": "feature 887e0a811; dev 52f3e65fd; test 54e0918bb; main/production unchanged; owner QA open",
++    "item_attunement_candidate_20261203": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted"
+@@ -18788,1 +18789,1 @@
+-        "root": "E:/EQ_Local_Dev/_worktrees/power-source-item-xp-test",
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+@@ -18790,3 +18791,3 @@
+-        "revision": "faf8ea2bd9eaa6c16a3babcf933ab938c9a83e6d plus reviewed candidate working tree; not deployed",
+-        "role": "Reviewed Power Source XP candidate implementation/test/evidence; not deployed or owner accepted",
+-        "sha256": "9e4a6e6b42ddd10bc6921985e4d30fe5910a25272c202dd9cb013e86682d85d1"
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "beb15ad2cdfb2493ac6a98a62deb8d7ebf10fe2670dab5bcaa756b6ae5a26d1e"
+@@ -18837,1 +18838,1 @@
+-        "root": "E:/EQ_Local_Dev/_worktrees/classic-qa-20261127",
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+@@ -18839,6 +18840,6 @@
+-        "revision": "main 58e14d9b15582c455c48571c15f4d76ed16bb970 plus reviewed release evidence",
+-        "role": "Server whole-percent and tier publication",
+-        "sha256": "3ce5e6dbde3403c460c90309397dcad23efd1fac19e29d0d03bd9ef5fd91ca14"
+-      },
+-      {
+-        "root": "E:/EQ_Local_Dev/_worktrees/power-source-item-xp-test",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "412f7b5684d730b43d633ff4c88a858a011a4686ab69832f028303635130e2ea"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+@@ -18846,3 +18847,3 @@
+-        "revision": "faf8ea2bd9eaa6c16a3babcf933ab938c9a83e6d plus reviewed candidate working tree; not deployed",
+-        "role": "Reviewed Power Source XP candidate implementation/test/evidence; not deployed or owner accepted",
+-        "sha256": "519edfc14e5e5eb15598150e52023cb102d0c092dcb6ea68d99fb8c5eb8777e7"
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "c37ea84c8a218c38139b36a85ab229c819adc71c54d9cb35b7939b94bfa62f22"
+@@ -18942,1 +18943,1 @@
+-        "root": "E:/EQ_Local_Dev/_worktrees/power-source-item-xp-test",
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+@@ -18944,3 +18945,3 @@
+-        "revision": "faf8ea2bd9eaa6c16a3babcf933ab938c9a83e6d plus reviewed candidate working tree; not deployed",
+-        "role": "Reviewed Power Source XP candidate implementation/test/evidence; not deployed or owner accepted",
+-        "sha256": "da5e6391494f1efdaed4949ce7cf7a434213b7da32972388425466eac1732452"
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "c948e679a68835c52a022535479618799a0b6bcd10819214348c50650ddfc792"
+@@ -19005,1 +19006,1 @@
+-        "root": "E:/EQ_Local_Dev/_worktrees/power-source-item-xp-test",
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
+@@ -19007,3 +19008,3 @@
+-        "revision": "faf8ea2bd9eaa6c16a3babcf933ab938c9a83e6d plus reviewed candidate working tree; not deployed",
+-        "role": "Reviewed Power Source XP candidate implementation/test/evidence; not deployed or owner accepted",
+-        "sha256": "3f64f404d6e91fbdaa54bfb1d8032267e128b26a692296c3f85516fe36474dc7"
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "b50635065237c0c2de6fba3e1f2c00eb7e325f401f7475831fb7f21390d1b000"
+@@ -24102,0 +24104,114 @@
++    ],
++    "item-attunement": [
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/common/item_xp_aa.h",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "cce5f1c1f0349a3c9d1345f480a77f5f0b2a5551c45da2a8f92fcee531b93393"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/common/item_xp_inventory.h",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "beb15ad2cdfb2493ac6a98a62deb8d7ebf10fe2670dab5bcaa756b6ae5a26d1e"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/common/nightcap_aa_policy.h",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "1097a1bbc626cbacc28ad0bf51e50c3638b233474550210de6755267eea13061"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/zone/aa.cpp",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "e34b3be8b0b1ae1a6db861ea35683e7a2c9af740bec84b7e2ae529e79e61ed57"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/zone/advanced_loot_inventory.cpp",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "412f7b5684d730b43d633ff4c88a858a011a4686ab69832f028303635130e2ea"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "server-mods/code/zone/advanced_loot_inventory.h",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "c37ea84c8a218c38139b36a85ab229c819adc71c54d9cb35b7939b94bfa62f22"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "config/aa-policy.json",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "4cb076fb715489f3aed88749236fff2188dc92b588a294dc20f78eb3a777d06a"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/aa_tbs_policy.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "3a9631f0229533dc46c21289f26c2e2de179a9871610894b5aae7ebe24c31dd1"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/item_xp_aa_client.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "7577fdaab0d59a84f28d0be6cac2435e5613c95d8767e55a8b75e1e18afe3b9a"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/tests/test_item_xp_aa.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "d296129d7d6c89a7b834ff9e56ba5cf4db17a0c460ddc1eaebab034c296a11aa"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/tests/test_item_xp_aa_database.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "733f2f16f43480dccd573e042dd43dcef4522665e74f3675bdc53c8a19f70919"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/tests/test_item_xp_native.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "b50635065237c0c2de6fba3e1f2c00eb7e325f401f7475831fb7f21390d1b000"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/tests/fixtures/item_xp_award.cpp",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "c948e679a68835c52a022535479618799a0b6bcd10819214348c50650ddfc792"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "tools/tests/test_aa_cooldown_identity.py",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "f913194b6e46a2586e214fa01805e77c3af5f9a0184af884f0f8545044789b96"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "docs/releases/item-attunement-20261203/README.md",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "4bb3c38fafc1b914c97f9a86984dd25270d2134ffa0dfb12dbc28213d3c01588"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/aa-item-experience",
++        "path": "docs/releases/item-attunement-20261203/build.json",
++        "revision": "32521ee89fb0878da7a37924df81f426d538f439; Item Attunement source/automated QA candidate, not deployed or owner accepted",
++        "role": "Reviewed Item Attunement implementation, tests or candidate evidence",
++        "sha256": "261825e0009ff1c85e1b10a7255e16470ac84137ee3808a1c1b2e4e279a42815"
++      }

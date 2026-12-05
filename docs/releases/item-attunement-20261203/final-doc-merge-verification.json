@@ -1,0 +1,20 @@
+{
+  "scope": "Final documentation merge of verified Item Attunement deployment with concurrent historical Raid record",
+  "parents": [
+    "8fa384093",
+    "079968f09"
+  ],
+  "gameplay_source_deployed": "1e39f8598986eeace05c141035dbd97ecd347c7b",
+  "wiki_tests": {
+    "command": "python -B -m unittest -v test_wiki test_refresh",
+    "cwd": "wiki",
+    "passed": 20,
+    "duration_seconds": 55.455
+  },
+  "knowledge_fingerprints": {
+    "topic": "item-attunement",
+    "unchanged": 32
+  },
+  "public_wiki": "Not published; staged source release and owner acceptance remain separate",
+  "deployment": "Already complete; no activation replay or binary change in this merge"
+}

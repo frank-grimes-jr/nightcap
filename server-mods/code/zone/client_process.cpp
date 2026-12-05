@@ -1,5 +1,7 @@
 #include "../common/item_trade_policy.h"
+#include "../common/cairnwright.h"
 #include "zone/advanced_loot.h"
+#include "zone/earned_titles.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2003 EQEMu Development Team (http://eqemulator.net)
 
@@ -57,6 +59,7 @@ bool Client::Process() {
 	if (client_data_loaded) { ProcessFixedAADurations(); }
 	NightcapLoot::Pulse(this);
 	if (!m_multiclass_state_valid || !m_pet_armor_transfer_valid || !m_pet_state_valid) { OnDisconnect(true); return false; }
+	NightcapTitles::Pulse(this);
 	bool ret = true;
 
 	if (Connected() || IsLD()) {
@@ -1194,7 +1197,7 @@ void Client::OPMemorizeSpell(const EQApplicationPacket* app)
 	if (
 		m->scribing != memSpellForget &&
 		(
-			!IsPlayerClass(GetClass()) ||
+			(!IsPlayerClass(GetClass()) && GetClass() != Cairnwright::ClassId) ||
 			spell_min_level == 255 ||
 			(m->scribing != memSpellScribing && GetLevel() < spell_min_level)
 		)

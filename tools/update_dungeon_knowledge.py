@@ -19,7 +19,7 @@ checkout own current evidence. Native `zone/dungeon_service.cpp` validates Keepe
 operations and owns twelve-hour, six-participant, fixed-mode runs for all seven
 dungeons. UUID + native allocation start + `nc-dungeon:<UUID>` identifies a run;
 the 47-byte marker must fit native notes. Do not key progress on recyclable IDs.
-Grind keeps native stats/timers. Raid has 135% HP/115% outgoing damage, permanent
+Grind keeps native stats/timers. Raid uses native HP and damage, permanent
 spawn deaths and a final boss unlocked by all minibosses. Player-owned pets are
 excluded from scaling. Explicit catalog revision 2026101601 has 52 objectives;
 Permafrost excludes three audited later/nonqualifying native identities.

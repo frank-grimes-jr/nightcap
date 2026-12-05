@@ -1,8 +1,27 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated October 29, 2026.
+Updated November 14, 2026.
 
 ## Current state
+
+The official wiki serves `20261121-cairnwright-v1` over `20261121-visible-ornaments-v1`. The Multiclass guide, Features, Change Log and search index cover the two spells and their client requirement. All 631 HTTPS files and five private exclusions were checked. [Release record](../releases/cairnwright-20261121/README.md)
+
+## November 14 title guide snapshot
+
+The official wiki served `20261114-titles-automatic-suffix-v1` over
+`20261114-titles-active-v1`. Ten title/owning-guide outputs change and621 retain
+exact bytes after source reproduction. All631public HTTPS hashes/headers and five
+private denials verify. The guide describes automatic awards, native notifications
+and equivalent suffixes; #titles is optional. The content-only publisher checks
+the active title catalog under the deployment lock and preserves services,
+config and client. Native player UI acceptance stays open.
+[Source and recovery](../titles/automatic-suffix-20261114/README.md) ·
+[Public verification](../titles/automatic-suffix-20261114/wiki-public-verification.json).
+
+## Retained hosting snapshots
+
+The dated snapshots below describe earlier releases. The current release and
+recovery authority are above; these historical counts/pointers are not current.
 
 - **Loot finder live:** read-only production capture, any-held-class default,
   active-era item/source/rate filtering and fifteen-minute automatic refresh.

@@ -1,6 +1,6 @@
 # Heroic STR and shield AC candidate QA
 
-December 3, 2026: installed on LocalDev/test. Owner in-game acceptance and main/production promotion are OPEN. Automated fixture/build results belong in their generated evidence; this checklist does not claim they passed or replace actual combat.
+December 4, 2026: installed on LocalDev and production after explicit owner authorization. Native/runtime validation passed; actual owner in-game acceptance remains OPEN. Automated fixture/build results belong in their generated evidence; this checklist does not claim they passed or replace actual combat.
 
 ## Setup and evidence
 
@@ -24,4 +24,4 @@ In a disposable Lower Guk test instance, use the same identified ordinary melee 
 
 For each encounter, compare an earned pre-raid set and a full legal Classic endgame set, shielded and unshielded, with identical buffs, AA expenditure, pets, healing rotation and consumables. Record landed incoming melee hit counts/distribution, incoming DPS, healing casts and interruptions, mana spent, elapsed time, deaths and resource remaining. Use repeated runs; small hard-AC gains need not produce a visible change in one hit or one fight. Hard AC is mitigation, not avoidance, invulnerability or a guaranteed flat percentage reduction. Confirm the server rating moves as expected and earned shields retain value without making the boss trivial.
 
-Automated source fixtures prove arithmetic and eligibility. A linked candidate proves compilation. Neither proves NPC AI, adds, fears/stuns, healing pressure, player movement or encounter balance. Owner sign-off remains required before main/production promotion under the current branch policy; record observations and any failures here or in linked dated evidence.
+Automated source fixtures prove arithmetic and eligibility. A linked candidate proves compilation. Neither proves NPC AI, adds, fears/stuns, healing pressure, player movement or encounter balance. The owner explicitly authorized main/production promotion on December 4. Record actual gameplay observations and any failures here; that authorization is not evidence of completed encounter QA.

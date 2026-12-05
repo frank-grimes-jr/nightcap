@@ -1,4 +1,5 @@
 #include "zone/dungeon_service.h"
+#include "zone/earned_titles.h"
 #include "common/warhelm_policy.h"
 #include "zone/zone_hunt.h"
 /*	EQEMu: Everquest Server Emulator
@@ -2673,8 +2674,12 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 		if (!NightcapDungeon::PrepareRaidAugment(this, killer, hunt_owned)) { return false; }
 		// Scripted encounter loot cleanup must finish before the zone augment
 		// roll, including High Keep's unowned prison-break guards.
-		NightcapHunt::AwardOrnament(*this, hunt_owned, m_ornament_rolled);
-		NightcapHunt::Award(*this, hunt_owned, m_zone_hunt_rolled);
+		constexpr uint8_t ornament_roll = 1, zone_hunt_roll = 2;
+		bool ornament_rolled = (m_death_rolls & ornament_roll) != 0;
+		bool hunt_rolled = (m_death_rolls & zone_hunt_roll) != 0;
+		NightcapHunt::AwardOrnament(*this, hunt_owned, ornament_rolled);
+		NightcapHunt::Award(*this, hunt_owned, hunt_rolled);
+		m_death_rolls = (ornament_rolled ? ornament_roll : 0) | (hunt_rolled ? zone_hunt_roll : 0);
 		corpse = new Corpse(
 			this,
 			&m_loot_items,
@@ -2753,7 +2758,7 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 	};
 	// Managed deaths finalize exactly the native corpse before publishing death,
 	// XP or respawn state. The same object is committed and then published below.
-	const bool prepared_dungeon_death = NightcapDungeon::Managed() && !IsQueuedForCorpse();
+	const bool prepared_dungeon_death = (NightcapDungeon::Managed() || NightcapDungeon::Campaign()) && !IsQueuedForCorpse();
 	if (prepared_dungeon_death) {
 		if ((leaves_corpse() && !prepare_corpse()) ||
 			!NightcapDungeon::BeforeDeath(this, killer, hunt_owned, corpse)) {
@@ -3109,6 +3114,7 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 	entity_list.UpdateFindableNPCState(this, true);
 
 	m_combat_record.Stop();
+	NightcapTitles::RecordKill(this, give_exp_client, hunt_owned || is_merchant || is_ldon_treasure || IsQueuedForCorpse() || NightcapAshen::Transient(GetNPCTypeID()));
 
 	if (give_exp_client && !IsCorpse()) {
 		const auto& v = give_exp_client->GetRaidOrGroupOrSelf(true);
@@ -4153,7 +4159,6 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 		damage = lua_ret;
 	}
 #endif
-	if (damage > 0 && NightcapDungeon::RaidNPC(attacker)) { damage = NightcapDungeon::Scale(damage, 115); }
 	// This method is called with skill_used=ABJURE for Damage Shield damage.
 	bool FromDamageShield = (skill_used == EQ::skills::SkillAbjuration);
 	bool ignore_invul = false;

@@ -288,6 +288,7 @@ constexpr int MAXACTIVITIESPERTASK=20;
 struct TaskInformation { TaskType type=TaskType::Quest;int activity_count=6; };
 struct CompletedTaskInformation {int task_id=0,completed_time=0;bool activity_done[20]{};};
 struct Client {int CharacterID(){return 29;}};
+namespace NightcapTitles { void RequestCheck(Client *client) { assert(client); } }
 bool keep_one=true,record_enabled=true;
 #define RuleB(category,rule) rule##_rule()
 bool KeepOneRecordPerCompletedTask_rule(){return keep_one;}

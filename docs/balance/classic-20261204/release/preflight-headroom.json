@@ -1,0 +1,62 @@
+{
+  "root_free": 1720152064,
+  "archive_free": 25912037376,
+  "stage_bytes": 94218661,
+  "items_cache_bytes": 436690028,
+  "spells_cache_bytes": 107714188,
+  "docker_root": "/var/lib/docker",
+  "db_mounts": [
+    {
+      "destination": "/var/lib/mysql",
+      "source": "/var/lib/docker/volumes/nightcap-production_database/_data",
+      "type": "volume"
+    }
+  ],
+  "clone_tables": [
+    [
+      "content_flags",
+      "16384",
+      "0"
+    ],
+    [
+      "instance_list",
+      "16384",
+      "49152"
+    ],
+    [
+      "items",
+      "378421248",
+      "128237568"
+    ],
+    [
+      "logsys_categories",
+      "16384",
+      "0"
+    ],
+    [
+      "rule_sets",
+      "16384",
+      "0"
+    ],
+    [
+      "rule_values",
+      "180224",
+      "65536"
+    ],
+    [
+      "variables",
+      "16384",
+      "16384"
+    ],
+    [
+      "zone",
+      "229376",
+      "32768"
+    ]
+  ],
+  "clone_estimated_data_index_bytes": 507314176,
+  "candidate_zone_bytes": 53498456,
+  "root_device": 2049,
+  "archive_device": 2064,
+  "docker_device": 2049
+}

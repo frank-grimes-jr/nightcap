@@ -218,6 +218,12 @@ All commands run from `akk-stack/`:
   absent from its compiled catalog during boot. The old world removed
   `Character:AAExpMinLevel` despite the newer zone supporting it. Build/deploy
   both when `common/ruletypes.h` changes, and verify required values after boot.
+- **World RPC requires a running game.** After a clean whole-game stop, use the
+  authenticated stopped process state and closed gateway to prove no players;
+  never call native player-count RPC from a stopped-backup or recovery hook.
+  While the game runs, retain real occupancy checks. The titles activation's
+  bounded pre-SQL hold/continuation and regression cases are recorded in
+  `docs/titles/deployment-20261114/INCIDENT.md`.
 - **PoK relocation also needs saved-state handling.** With
   `Zone:StateSavingOnShutdown=true`, `zone_state_spawns` can restore old positions
   and deleted NPC spawns. Back up and invalidate only the affected non-corpse,
@@ -476,6 +482,20 @@ The current project assessment and observed balance baseline are recorded in
 claims about live state).
 
 ### Branch flow
+
+**November 7 advanced-loot repair exception:** the owner explicitly approved
+main promotion and publication of signed client2026110605 for live QA. Scope is
+the loot auto-open/search repairs,32px icons and main-window Inspect, with matched
+DLL/catalog/Pet Info XML and scoped wiki guidance. No runtime restart is required.
+Preserve pending native gameplay/visual acceptance and unrelated assets. Exact
+authorization and QA: `docs/releases/advanced-loot-bugs-20261106/`.
+
+**November 6 augment release exception:** the owner explicitly requested,
+"Looks good. Merge the augment changes to main and deploy to OVH for live QA."
+This authorizes the audited augment-only candidate, its guarded item/config SQL,
+matching item-cache regeneration and zone deployment before in-game acceptance.
+It excludes the unrelated zone-capacity candidate. Preserve pending owner gameplay
+and balance QA; icon-preview approval is not full gameplay acceptance.
 
 **November 1 Hunt rates exception:** the owner explicitly requested "Merge to main
 and OVH" for per-zone Hunt drop rates (augments 1.5%). This authorizes main

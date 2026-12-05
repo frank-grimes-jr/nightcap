@@ -1,0 +1,38 @@
+{
+  "status": "source regression PASS; active incident recovery owned by parent",
+  "fixes": [
+    "Preserve original config uid/gid/mode through lock and restore",
+    "Root0600 backup, explicit root restoration and exact hash validation",
+    "Narrow pre-native failed-boot hold without unavailable world RPC",
+    "Check Docker log stderr as well as stdout",
+    "Package the standalone helper and test import closure"
+  ],
+  "windows_suite": {
+    "tests": 31,
+    "passed": 28,
+    "platform_skipped": 3
+  },
+  "linux_permission_fixture": {
+    "container": "nightcap-qa-build-20261127",
+    "path": "/tmp/classic-balance-config-permission-tests",
+    "actual_reader_uid": 1000,
+    "actual_reader_gid": 1000,
+    "modes": [
+      384,
+      416
+    ],
+    "tests_passed": 3,
+    "original_root0600_fault_reproduced": true,
+    "private_backup_unreadable_to_runtime": true
+  },
+  "reviewed_sha256": {
+    "local/boot_config.py": "1cf34b9f46e0cc73b4982409ac116454593b526ada8a5b843f8e0e1b461646cb",
+    "local/runtime.py": "6507ae6f183b15c148a4500cfe050c2356063e3eb4cba63bfc3d56838de3052e",
+    "local/control.py": "29d778325cf5302f4b93376196ef6c1d9e569a4b0aee9723d4fa28db76d366c4",
+    "local/test_boot_config.py": "56c2160e318cdea415ea0ad4780e31b96fa191299c6564895437b9693ec0fefc",
+    "local/test_loader.py": "c583f8de0ce93b4676db2850a908cde4f8ebddfc1f94cd121500970dcbc14f6b",
+    "local/test_runtime.py": "ffb5e62a205a58bd765fed1f9d50fc15ea750307664f27dd6384c5eb75137dab",
+    "local/test_package.py": "6eea9b42a6a7de3c3306cc7013e6e6b858f0745c2f1ef82cda37b317c3ce64ff"
+  },
+  "active_runtime_or_frozen_package_mutations": false
+}

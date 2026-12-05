@@ -1,6 +1,22 @@
 # Nightcap documentation
 
-- [Item Attunement AA: candidate and exact player QA](releases/item-attunement-20261203/README.md)
+- [Classic balance: rounded stats, healing/melee validation, deployment receipts and player QA](balance/classic-20261204/README.md)
+
+- [Item Attunement AA: verified production release and exact player QA](releases/item-attunement-20261203/README.md)
+
+- [Earned titles: automatic unlocks, matching suffixes, verified runtime/wiki and open native player QA](titles/automatic-suffix-20261114/README.md)
+
+- [Single Shield Block display: publication and QA](releases/character-stats-shield-block-20261106/README.md)
+
+- [Stats font correction and Hunt augment block explanation](releases/character-stats-font-20261106/README.md)
+
+- [Automatic character Stats: deployed update and exact native QA](releases/character-stats-window-20261106/README.md)
+
+- [Augment Description and equipped totals: deployed correction and exact QA](releases/augment-item-window-20261106/README.md)
+
+- [November 6 augment-only main/OVH deployment and verified public wiki](releases/augment-audit-20261106/README.md)
+
+- [November 6 augments: deployed live QA, complete list and icon review](audits/augments-20261106/README.md)
 
 - [November 6 augment audit: full list, icons and exact QA](audits/augments-20261106/README.md)
 
@@ -112,6 +128,7 @@ Start with [current status](status.md), not a dated candidate report.
 
 - [Compact tunnel services: layout, complete roster and exact QA](releases/tunnel-compact-20261002/README.md)
 
+- [Advanced loot reliability, Search, larger icons and main Inspect: published client and QA](releases/advanced-loot-bugs-20261106/README.md)
 - [Advanced loot direct Always/Never controls and empty-window close: deployment and QA](releases/advanced-loot/ROW-CONTROLS.md)
 - [Advanced loot Loot All/Ignore action repair: deployment and owner QA](releases/advanced-loot/ACTION-REPAIR.md)
 

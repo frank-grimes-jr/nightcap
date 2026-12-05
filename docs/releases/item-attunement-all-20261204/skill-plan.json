@@ -1,0 +1,26 @@
+[
+  {
+    "target": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\items.md",
+    "prepared": "E:\\EQ_Local_Dev\\_worktrees\\item-attunement-all\\artifacts\\item-attunement-all-20261204\\knowledge\\items.md",
+    "before": "f3a398cb10a0a0fd7d51ace991aaa67b5e24e9e338b86616d577c3808632bdc4",
+    "after": "f9069e2e5ce63502169b45ebd9ec08278623db98e143f2103a198fd2be4e68b3"
+  },
+  {
+    "target": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\operations.md",
+    "prepared": "E:\\EQ_Local_Dev\\_worktrees\\item-attunement-all\\artifacts\\item-attunement-all-20261204\\knowledge\\operations.md",
+    "before": "956689df1984bf44cb752426af212f69e7f6d0d92d0f8fff13d4c9d93db6def8",
+    "after": "6a5960e1949f6cd246f786a4534e5937cd2afea8735fb6379ed9925af32543ee"
+  },
+  {
+    "target": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\wiki.md",
+    "prepared": "E:\\EQ_Local_Dev\\_worktrees\\item-attunement-all\\artifacts\\item-attunement-all-20261204\\knowledge\\wiki.md",
+    "before": "9eefbac2b8b422f26c16aebc129358cde13efe2c47d830a681e5b9c2a1bf96b5",
+    "after": "c1cfeafd0d32813e3e1ecbc6c94cdb01b732f38a91ab00136d7a770122734026"
+  },
+  {
+    "target": "C:\\Users\\verre\\.codex\\skills\\nightcap-development\\references\\sources.json",
+    "prepared": "E:\\EQ_Local_Dev\\_worktrees\\item-attunement-all\\artifacts\\item-attunement-all-20261204\\knowledge\\sources.json",
+    "before": "1ff6727ebaf7fa7c6006aa70380ee4fafd8e9719b711d5a0c8a82dc91ec5185d",
+    "after": "ab5a9bcc7e748f57ed91461e4c56f1b21d967299998d9a4b54dbc0f6b6b21b69"
+  }
+]

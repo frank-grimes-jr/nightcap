@@ -1,6 +1,8 @@
 # Classic balance pass · December 4, 2026
 
-Candidate in development. No test/main/production promotion has occurred for this pass.
+Merged to main in PR548 and deployed on LocalDev and production. Both runtimes
+are reopened with twelve stable workers and zero native/quest/database errors.
+Exact receipts and remaining acceptance boundaries are in `release-status.json`.
 The owner authorized promotion and deployment after validation. That authorization
 does not establish player encounter acceptance.
 
@@ -37,7 +39,9 @@ Exalted and Ascended, preserving stronger existing values. Native option D was
 selected over more aggressive floors: one-seed raid component controls improved
 Paladin/Warrior weapon-and-skill DPS by 38% and Rogue/Warrior by 47%, while the
 already strong Warrior/Monk improved 8%. These are selection measurements, not
-five-seed encounter acceptance. Final measurements remain pending.
+five-seed encounter acceptance. Final five-seed measurements and remaining build
+gaps are in `melee/RESULTS.md`; native preservation controls are in
+`native/final-summary.json`. Player encounter acceptance remains open.
 
 Wisdom-bearing stock gear gains Heal Amount; Intelligence-bearing gear gains Spell
 Damage. Missing role-appropriate mana and HP receive bounded progression floors.

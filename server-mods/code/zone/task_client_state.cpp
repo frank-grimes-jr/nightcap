@@ -1,3 +1,4 @@
+#include "zone/earned_titles.h"
 #include "task_client_state.h"
 
 #include "common/events/player_event_logs.h"
@@ -894,6 +895,13 @@ int ClientTaskState::IncrementDoneCount(
 		// Unlock subsequent activities for this task
 		bool task_complete = UnlockActivities(client, *info);
 		LogTasks("task_complete is [{}]", task_complete);
+		// Campaign completion must be durable before removing its active checkpoint.
+		// Failed native writes retain the dirty task/history for an idempotent retry.
+		if (task_complete && info->task_id>=9500 && info->task_id<=9515 &&
+			!TaskManager::Instance()->SaveClientState(client,this)) {
+			client->Message(Chat::Yellow,"Your journal completion is waiting for storage. Keep this task; speak with the company again to retry.");
+			return count;
+		}
 		// shared tasks only send update messages on activity completion
 		if (task_data->type == TaskType::Shared) {
 			client->MessageString(Chat::DefaultText, TASK_UPDATED, task_data->title.c_str());
@@ -1402,6 +1410,7 @@ bool ClientTaskState::RecordCompletedTaskFromLedger(Client *client, int task_id,
 		"REPLACE INTO completed_tasks (charid,completedtime,taskid,activityid) VALUES ({},{},{},-1)",
 		client->CharacterID(), newest, task_id));
 	if (!saved.Success()) { return false; }
+	if (task_id==9515) { NightcapTitles::RequestCheck(client); }
 	if (RuleB(TaskSystem, KeepOneRecordPerCompletedTask)) {
 		auto trimmed = database.QueryDatabase(fmt::format(
 			"DELETE FROM completed_tasks WHERE charid={} AND taskid={} AND completedtime<{}",

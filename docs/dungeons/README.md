@@ -40,8 +40,8 @@ The encounter sphere is 200 units in the current instance. Group and owned-pet
 attribution follow the native owner/party functions. Death near the encounter
 does not by itself remove a connected party member's credit.
 
-Grind keeps native difficulty and respawn duration/variance. Raid uses 135% HP
-and 115% outgoing damage, including NPC spells; owned pets are excluded. Raid
+Both modes use native NPC health, melee damage and spell damage. Grind uses
+native respawn duration and variance. Raid
 mini-bosses precede the final boss, and killed spawn points never return.
 Tasks show every required boss and mode until full completion or the original
 deadline. Full clears move to Completed history. Entry and Keeper Status print

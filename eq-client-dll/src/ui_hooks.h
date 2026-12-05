@@ -8,12 +8,23 @@
 #include "advanced_loot_icons.h"
 #include "tradeskill_repeat.h"
 #include "bazaar_panel_controller.h"
+#include "augment_item_description.h"
+#include "equipped_stats_state.h"
+#include "inventory_stats_state.h"
+#include "item_name_color.h"
+#include "target_details.h"
+#include "worn_comparison.h"
+#include "item_notes.h"
+#include <unordered_map>
 
 namespace nightcap {
 namespace client_ui {
 inline void ResetMonkReuse();
 inline bool ConsumeBazaarReply(const char *message);
 inline void ResetBazaarPanel();
+inline void ResetItemNoteEditors();
+inline void ClearItemNoteEditor(void* window);
+inline void RefreshItemNote(void* window, uint32_t id, std::string& description);
 // All offsets and instruction boundaries belong to the pinned May 2013 RoF2
 // executable. They are also guarded by the generated signed patch catalog.
 struct EqString { void* rep; };
@@ -22,6 +33,78 @@ using AssignString = EqString* (__thiscall *)(EqString*, const char*);
 // Only the two final skin-name assignments in the native UI loader are
 // redirected. Character window positions, hotbars and other INI reads stay native.
 static AssignString skin_assign = nullptr;
+using UpdateItemDescription = void (__thiscall *)(void*);
+static UpdateItemDescription original_item_description = nullptr;
+static AssignString item_description_assign = nullptr;
+static uintptr_t base = 0;
+
+// Pinned CItemDisplayWnd: Description0x220, ItemInfo CXStr0x294, ItemPtr0x2b0.
+// Native item definition accessor is vtable slot2; item ID is at definition0xec.
+// Snapshot on the UI thread; never retain a native string/item buffer.
+inline bool SnapshotItemDescription(void* self, uint32_t& id, char (&text)[16385]) {
+    __try {
+        if (!self || !*reinterpret_cast<void**>(static_cast<BYTE*>(self)+0x220)) return false;
+        void* item = *reinterpret_cast<void**>(static_cast<BYTE*>(self)+0x2b0);
+        if (!item) return false;
+        using Definition = const BYTE* (__thiscall *)(void*);
+        const auto table = *static_cast<void***>(item);
+        const BYTE* definition = reinterpret_cast<Definition>(table[2])(item);
+        if (!definition) return false;
+        id = *reinterpret_cast<const uint32_t*>(definition+0xec);
+        const auto rep = *reinterpret_cast<const BYTE**>(static_cast<BYTE*>(self)+0x294);
+        if (!rep) { text[0] = 0; return true; }
+        const uint32_t length = *reinterpret_cast<const uint32_t*>(rep+8);
+        if (*reinterpret_cast<const uint32_t*>(rep+12) != 0 || length > 16384 ||
+            *reinterpret_cast<const uint32_t*>(rep+4) <= length || rep[0x14+length] != 0) return false;
+        memcpy(text,rep+0x14,length+1);
+        return true;
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return false; }
+}
+// Native SetItem colors ItemInfo1 before it calls UpdateStrings. The definition
+// starts with Name[64]; ItemInfo1 is at +0x314 and CXWnd::TextColor at +0x12c.
+// Only this name label changes; class/level text and equipment checks stay native.
+inline void ColorItemName(void* self) {
+    __try {
+        if (!self) return;
+        void* label = *reinterpret_cast<void**>(static_cast<BYTE*>(self)+0x314);
+        void* item = *reinterpret_cast<void**>(static_cast<BYTE*>(self)+0x2b0);
+        if (!label || !item) return;
+        using Definition = const BYTE* (__thiscall *)(void*);
+        const auto table = *static_cast<void***>(item);
+        const BYTE* definition = reinterpret_cast<Definition>(table[2])(item);
+        if (!definition) return;
+        char name[64];
+        memcpy(name,definition,sizeof(name));
+        if (!memchr(name,0,sizeof(name))) return;
+        auto& color = *reinterpret_cast<uint32_t*>(static_cast<BYTE*>(label)+0x12c);
+        color = InspectionItemNameColor(color,*reinterpret_cast<const uint32_t*>(definition+0xec),name);
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return; }
+}
+inline void __fastcall ItemDescriptionHook(void* self, void*) {
+    uint32_t id = 0;
+    char before[16385] = {};
+    if (item_description_assign && SnapshotItemDescription(self,id,before)) {
+        auto after = AugmentItemDescription(before,id);
+        RefreshItemNote(self, id, after);
+        worn_comparison::Comparison comparison{};
+        if (worn_comparison::Read(base, self, comparison))
+            after += worn_comparison::Render(comparison);
+        if (after != before) {
+            auto source = reinterpret_cast<EqString*>(static_cast<BYTE*>(self) + 0x294);
+            item_description_assign(source, after.c_str());
+            original_item_description(self);
+            // UpdateStrings copies the source into the rendered STML. Restore it
+            // so reused windows and subsequent refreshes start from native text.
+            item_description_assign(source, before);
+            ColorItemName(self);
+            return;
+        }
+    } else if (self) {
+        ClearItemNoteEditor(self);
+    }
+    original_item_description(self);
+    ColorItemName(self);
+}
 inline EqString* __fastcall SkinHook(EqString* self, void*, const char*) {
     return skin_assign(self, "nightcap");
 }
@@ -35,9 +118,11 @@ using SetGameState = void (__thiscall *)(void*, int);
 using UpdateAA = void (__thiscall *)(void*);
 using GetRowData = uint32_t (__thiscall *)(void*, int);
 using SetCellText = void (__thiscall *)(void*, int, int, const EqString*);
-static uintptr_t base = 0;
 static const char* install_failure = "not_started";
 static UIState state;
+static EquippedStatsState equipped_stats;
+static InventoryStatsState inventory_stats;
+static ULONGLONG next_stats_refresh = 0;
 static PetState pets;
 static PetManagement pet_management;
 using InventoryNotify = int (__thiscall *)(void*, void*, uint32_t, void*);
@@ -386,11 +471,33 @@ inline int __fastcall InventoryHook(void* self, void*, void* sender, uint32_t me
     return original_inventory(self, sender, message, data);
 }
 inline bool __cdecl LabelHook(int type, EqString* output, bool* override_color, unsigned long* color) {
+    if (type == target_details::LabelType) {
+        char text[48];
+        target_details::Format(target_details::Read(base), text);
+        reinterpret_cast<AssignString>(base + kUIStringAssignRva)(output, text);
+        if (override_color) *override_color = false;
+        return true;
+    }
     // The always-visible HUD requests identity too; opening Inventory/AA is not
     // a prerequisite for a correct shop or spellbook. Requests are throttled.
     if (!CurrentIdentity()) RequestRefresh();
     if (!CurrentManagementIdentity()) RequestManagementRefresh();
     LootPulse();
+    if ((type>=10100 && type<10100+static_cast<int>(NightcapStats::Count)) ||
+        (type>=10200 && type<=10205) || (type>=10300 && type<=10312) || type==10400 || InventoryStatsState::Handles(type)) {
+        const auto now=GetTickCount64();
+        const bool current=CurrentIdentity();
+        if(current && now>=next_stats_refresh && ExecuteUIRequest("#nightcapui inventory")) {
+            equipped_stats.Requested(state.Identity(),now);next_stats_refresh=now+1000;
+        }
+        const auto identity=current?state.Identity():NightcapStats::Identity{};
+        const bool inventory=InventoryStatsState::Handles(type);
+        const auto text=inventory?inventory_stats.Label(type,identity,now):equipped_stats.Label(type,identity,now);
+        reinterpret_cast<AssignString>(base+kUIStringAssignRva)(output,text.c_str());
+        if(override_color)*override_color=true;
+        if(color)*color=inventory?inventory_stats.Color(type,identity,now):equipped_stats.Ready(identity,now)?0xFF00FF00:0xFFAAAAAA;
+        return true;
+    }
     if (type >= 10030 && type <= 10033) {
         const std::string text = !CurrentManagementIdentity() ? "Pets loading" :
             type == 10030 ? pet_management.ScopeText() : pet_management.RowText(type-10031);
@@ -416,6 +523,14 @@ inline bool __cdecl LabelHook(int type, EqString* output, bool* override_color, 
 }
 inline void __fastcall ChatHook(void* self, void*, const char* message, int color, bool log, bool convert) {
     LootPulse();
+    if(message && !strncmp(message,"[NCST1]",7)) {
+        if(CurrentIdentity())equipped_stats.Consume(message,state.Identity(),GetTickCount64());
+        return; // Internal frames never leak into chat, including stale/malformed ones.
+    }
+    if(message && !strncmp(message,"[NCIV1]",7)) {
+        if(CurrentIdentity())inventory_stats.Consume(message,state.Identity(),GetTickCount64());
+        return;
+    }
     if (ConsumeCraftReply(message)) return;
     if (ConsumeBazaarReply(message)) return;
     if (message && AdvancedLootUI::Consume(message)) return;
@@ -428,11 +543,12 @@ inline void __fastcall ChatHook(void* self, void*, const char* message, int colo
     original_chat(self, message, color, log, convert);
 }
 inline void __fastcall StateHook(void* self, void*, int next) {
+    if (next != 5) ResetItemNoteEditors();
     if (next != 5) ResetMonkReuse();
     if (next != 5) ResetBazaarPanel();
     if (next != 5) { craft_repeat.Reset(); craft_window = nullptr; craft_container = nullptr; }
     if (next != 5) AdvancedLootUI::Reset();
-    if (next != 5) { state.Clear(); spell_menu_dirty = true; pets.Clear(); pet_management.Clear(); next_refresh = 0; next_pet_refresh = 0; next_management_refresh = 0; management_received = 0; }
+    if (next != 5) { equipped_stats.Clear(); inventory_stats.Clear(); next_stats_refresh=0; state.Clear(); spell_menu_dirty = true; pets.Clear(); pet_management.Clear(); next_refresh = 0; next_pet_refresh = 0; next_management_refresh = 0; management_received = 0; }
     original_state(self, next);
     if (next == 5) RequestRefresh();
 }
@@ -444,6 +560,8 @@ inline void* AAChild(void* window, const char* name) {
     assign(&id,""); return child;
 }
 #include "bazaar_panel_hooks.h"
+#include "item_note_ui.h"
+inline void ResetItemNoteEditors() { note_editors.clear(); }
 inline void ResetBazaarPanel(){bazaar_panel.Close();bazaar_next_render=0;}
 inline bool AARecommendedChecked(void* window) {
     __try {
@@ -695,6 +813,22 @@ inline bool Install(uintptr_t image_base) {
     if (!InstallAAAllocationControls()) return false;
     send_request = reinterpret_cast<SendRequest>(base+kUISendRequestRva);
     install_failure = "label_entry";
+    install_failure = "item_description_entry";
+    item_description_assign = reinterpret_cast<AssignString>(base+kUIStringAssignRva);
+    original_item_description = reinterpret_cast<UpdateItemDescription>(EntryHook(
+        base+kItemDescriptionUpdateRva,kExpectedItemDescriptionUpdate,reinterpret_cast<void*>(&ItemDescriptionHook)));
+    if (!original_item_description) return false;
+    install_failure = "item_note_controls";
+    uint32_t preferred_notify;
+    memcpy(&preferred_notify, kExpectedItemNoteNotifySlot, sizeof(preferred_notify));
+    original_note_notify = reinterpret_cast<InventoryNotify>(base + preferred_notify - 0x400000u);
+    if (!PatchBazaarSlot(base + kItemNoteNotifySlotRva, kExpectedItemNoteNotifySlot, base,
+                         reinterpret_cast<uintptr_t>(&ItemNoteNotify))) return false;
+    uint32_t preferred_destroy;
+    memcpy(&preferred_destroy, kExpectedItemWindowDestroySlot, sizeof(preferred_destroy));
+    original_item_window_destroy = reinterpret_cast<ItemWindowDestroy>(base + preferred_destroy - 0x400000u);
+    if (!PatchBazaarSlot(base + kItemWindowDestroySlotRva, kExpectedItemWindowDestroySlot, base,
+                         reinterpret_cast<uintptr_t>(&ItemWindowDestroyHook))) return false;
     original_label = reinterpret_cast<GetLabel>(EntryHook(base+kUILabelRva, kExpectedUILabel, reinterpret_cast<void*>(&LabelHook)));
     if (!original_label) return false;
     install_failure = "chat_entry";

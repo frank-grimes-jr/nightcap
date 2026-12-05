@@ -12,6 +12,8 @@
 #include <iterator>
 #include <vector>
 #include "../src/patch_catalog.h"
+#include "../../server-mods/code/common/quick_buff.h"
+#include "../../server-mods/code/common/imitate_death.h"
 #pragma comment(lib,"advapi32.lib")
 
 static unsigned checks=0,failures=0;
@@ -60,6 +62,8 @@ static void Jump(BYTE* site,const void* target) {
     *reinterpret_cast<int32_t*>(site+1)=static_cast<int32_t>(reinterpret_cast<uintptr_t>(target)-reinterpret_cast<uintptr_t>(site+5));
 }
 static int native_clock=1000000,focus_reduction=0;
+static unsigned aa_refreshes=0;
+static void __fastcall CountAARefresh(void*,void*) {++aa_refreshes;}
 static int __cdecl Clock() {return native_clock;}
 static int __fastcall Focus(void*,void*,int,int,int,int,int) {return focus_reduction;}
 using Get=int(__thiscall*)(void*,int);
@@ -68,6 +72,18 @@ using Ready=BYTE(__thiscall*)(void*,void*,void*,int*,int*);
 using HasTimers=BYTE(__thiscall*)(void*,BYTE);
 using Calculated=int(__thiscall*)(void*,void*,void*);
 struct Packet {int begin,ability,end;};
+// Execute the pinned Make Hotkey positive-reuse predicate. Rank lookup and
+// ownership are established before this slice in the native window routine.
+static int __declspec(naked) __cdecl HotkeyReuseGate(void*,void*) {
+    __asm {
+        push ebx
+        mov eax,[esp+12]
+        xor ebx,ebx
+        call dword ptr [esp+8]
+        pop ebx
+        ret
+    }
+}
 using Receive=void(__cdecl*)(const Packet*);
 static DWORD GetterException(Get get,void* character,int id) {
     __try {get(character,id);return 0;}
@@ -109,6 +125,15 @@ int main(int argc,char** argv) {
     auto calculated=reinterpret_cast<Calculated>(image+0x0a3840);
     auto receive=reinterpret_cast<Receive>(image+0x0b5bd0);
     auto send=[&](int slot,int begin,int server_now){Packet packet{begin,slot,server_now};receive(&packet);};
+    // The real packet receiver tail-calls the AA window rebuild for EVERY
+    // timer packet. Count that boundary without creating a game window.
+    Jump(image+kUIAARva,&CountAARefresh);
+    *reinterpret_cast<void**>(image+0x91fc20)=manager;
+    for(int slot=0;slot<100;++slot)send(slot,0,2000000);
+    Expect(aa_refreshes==100,"full timer sweep rebuilds the AA window100 times");
+    aa_refreshes=0;send(1,0,2000000);
+    Expect(aa_refreshes==1,"one timer update rebuilds the AA window once");
+    *reinterpret_cast<void**>(image+0x91fc20)=nullptr;
     int raw_group=1,independent_group=2,remaining=-1,total=-1;
     // Captured rank258 Rampage:600s; rank233 Purify Body:1800s; both raw group1.
     Group(first,&raw_group,1,600,258);Group(second,&raw_group,1,1800,233);
@@ -171,6 +196,33 @@ int main(int argc,char** argv) {
     Expect(ready(manager,character,first,&remaining,&total)!=0 && ready(manager,character,second,&remaining,&total)!=0,"clearing all100 slots removes stale projected identities");
     send(2,2000000,2000000);
     Expect(ready(manager,character,first,&remaining,&total)!=0 && !ready(manager,character,second,&remaining,&total),"deadline resend after clear restores only assigned family");
+    const BYTE expected_gate[]={0x39,0x58,0x64,0x0F,0x8E,0x2E,0x01,0x00,0x00};
+    Check(!memcmp(image+0x2081E4,expected_gate,sizeof(expected_gate)),"pinned Make Hotkey reuse predicate");
+    const BYTE allowed[]={0xB8,0x01,0x00,0x00,0x00,0xC3},rejected[]={0x33,0xC0,0xC3};
+    memcpy(image+0x2081ED,allowed,sizeof(allowed));memcpy(image+0x20831B,rejected,sizeof(rejected));
+    int quick_group=4;Group(first,&quick_group,1,0,48);
+    Expect(!HotkeyReuseGate(image+0x2081E4,first),"native zero reuse reproduces disabled Make Hotkey");
+    const int wire_reuse=NightcapQuickBuff::ClientPresentationReuse(48,0);
+    Group(first,&quick_group,1,wire_reuse,48);
+    Expect(HotkeyReuseGate(image+0x2081E4,first)!=0,"Quick Buff presentation must enable native Make Hotkey");
+    Group(first,&quick_group,1,1,48);send(4,0,0);
+    Expect(!ready(manager,character,first,&remaining,&total) && remaining==1,"positive presentation plus start packet creates an unwanted wait");
+    for(int press=0;press<3;++press) {
+        send(4,0,2000000);
+        Expect(ready(manager,character,first,&remaining,&total)!=0,"Quick Buff reset is ready immediately without advancing native clock");
+    }
+    Expect(NightcapQuickBuff::ClientPresentationReuse(109,600)==600 && NightcapQuickBuff::ClientPresentationReuse(1,0)==0,
+           "unrelated AA presentation remains unchanged");
+    Group(first,&quick_group,1,NightcapImitateDeath::ClientPresentationReuse(420,0),1255);
+    Expect(HotkeyReuseGate(image+0x2081E4,first)!=0,"Imitate Death enables native Make Hotkey");
+    for(int focus:{0,120,-60}) {
+        focus_reduction=focus;
+        for(int press=0;press<3;++press) {
+            send(4,0,2000000);
+            Expect(ready(manager,character,first,&remaining,&total)!=0,"Imitate Death resets ready without advancing native clock");
+        }
+    }
+    Expect(NightcapImitateDeath::ClientPresentationReuse(98,1800)==1800,"Purify Body reuse preserved");
     VirtualFree(image,0,MEM_RELEASE);
     std::cout<<"native AA reuse checks="<<checks<<" failures="<<failures<<'\n';
     return failures?1:0;

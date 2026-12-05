@@ -17,6 +17,8 @@ operator setup, already completed on OVH. Use a closed, disposable environment
 for fault injection, deadline changes or forced ID recycling; never perform
 those experiments on the live server.
 
+For the November 30 candidate, use the [Raid stat checks](raid-native-difficulty.md) in place of the historical combat values below.
+
 ## Installation and first Befallen run
 
 1. Preserve the test environment's configuration, content and current player

@@ -116,7 +116,7 @@ def main():
     else:
         EVIDENCE.mkdir(parents=True, exist_ok=True)
         patch = ''.join(''.join(difflib.unified_diff(target.read_text(encoding='utf-8').splitlines(True),
-            text.splitlines(True), fromfile=str(target), tofile=str(target))) for target, text in proposed.items())
+            text.splitlines(True), fromfile=str(target), tofile=str(target), n=0)) for target, text in proposed.items())
         (EVIDENCE/'nightcap-skill.patch').write_text(patch, encoding='utf-8')
         path.write_text(json.dumps(plan, indent=2)+'\n')
         print('Prepared exact skill patch; installation pending')

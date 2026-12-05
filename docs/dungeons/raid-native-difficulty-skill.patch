@@ -1,0 +1,88 @@
+--- a/references/world.md
++++ b/references/world.md
+@@ -749,4 +749,8 @@
+ accepted. Wiki20261022-dungeon-keepers-v1 publishes all-seven locations and the
+ /target Instance_Keeper fallback with explicit Live testing labels.
++
++## Raid instance combat candidate, November 30
++
++The candidate removes the Raid-specific maximum HP, spawn refill and outgoing damage hooks. The existing checkpoint loader uses Mob::SetHP to cap saved HP at the native maximum. Keep the current zone overlay when porting and rebuild zone. Refer to docs/dungeons/raid-native-difficulty.md and tools/tests/test_dungeon_policy.py. Source and native fixtures were reviewed. Full zone build, deployment, wiki publication and player QA are pending. The October values below describe the prior deployed release.
+ 
+ ## Raid and Grind dungeons deployed for live QA
+--- a/references/sources.json
++++ b/references/sources.json
+@@ -7975,4 +7975,74 @@
+     "world": [
+       {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/mob.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "7b0b1a1f73945fb2a5d25afa4f703691fbec1560ffd8bab6d12520752cd1ed04",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/attack.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "3b1286e1f45bd5ceb3c78ea93e3646e66512e82f6502cdaa550cd9cd546312d4",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/dungeon_service.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "4b329a833d6865431860f114bd3946054ec0b3f3d52630088d42ef24a6bac4fa",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/dungeon_service.h",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "b2e94a624822312e6fbd573236cb51fd111f88abcb2ff4d89caa9266e130a77b",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/spawn2.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "b6c88ca1effd7d496bb82b193adbee677d97cc404d11d2e4f21a6e8543a32e45",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/zone_save_state.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "33d566fca67790c047d6695d85871ccb38df2075bf4ce000a762ae5d6d58943a",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/zone/spells.cpp",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "9bb2bc5f0f63c2ce6dc778e79316c82f970113a647e086616879bf7b6ec931b0",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "server-mods/code/common/dungeon_policy.h",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "9970b3d35a8ddf18fb8b45f4f56f4093f4f81433d80a0cd8397a5c5512bf27ec",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "tools/tests/test_dungeon_policy.py",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "ff3817b3e84e7b6f380612d40487aa23e71d907fd31fb82709e9d2dfa3ab16cc",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
++        "root": "E:/EQ_Local_Dev/_worktrees/raid-native-main",
++        "path": "tools/tests/test_zone_state_home_native.py",
++        "revision": "31963e97ff5e769a722c00a246462842fd94493e",
++        "sha256": "c225b9cbb368c2624d52338c5c29e8cee23825f1615477715961994c77a83e33",
++        "role": "November 30 Raid native-stat candidate, zone combat and checkpoint regression; runtime and player QA pending"
++      },
++      {
+         "root": "C:/Users/verre/Documents/Codex/2026-10-13/go/work/unrest-waypoint",
+         "path": "server-mods/quests/global/999240.pl",

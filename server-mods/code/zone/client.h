@@ -514,6 +514,7 @@ public:
 	inline ExtendedProfile_Struct& GetEPP() { return m_epp; }
 	void LoadMulticlassMask();
 	uint32 ReconcileMulticlassSkills();
+	void ScribeCairnwrightSpells();
 	void PurgeAfterClassRelease(uint8 released_class); // retired: refuses the old non-atomic quest sequence
 	bool ReleaseMulticlassSlot(int slot);
 	void SetMulticlassSlot(int slot, int class_id);
@@ -521,6 +522,7 @@ public:
 	inline uint8 GetClass2() const { return m_class2; }
 	inline uint8 GetClass3() const { return m_class3; }
 	void RefreshNightcapUI();
+	void RefreshEquippedStats(bool include_inventory = false);
 	bool EnableAARecommendations() {
 		const bool first = !m_nightcap_aa_recommendations_enabled;
 		m_nightcap_aa_recommendations_enabled = true;
@@ -531,6 +533,7 @@ public:
 	bool LoadPetArmor();
 	void QuarantineItemTransfer(const char *message);
 	bool TogglePaladinWeaponGrip(int32 slot_id);
+	void SortBags();
 	bool AscendPaladinEpic();
 	void ZoneForge(const std::string &request_id);
 	std::map<std::string, std::vector<std::pair<int16_t, uint32_t>>> m_zone_forge_quotes;
@@ -1150,10 +1153,13 @@ public:
 	bool GrantAlternateAdvancementAbility(int aa_id, int points, bool ignore_cost = false);
 	void IncrementAlternateAdvancementRank(int rank_id);
 	void ActivateAlternateAdvancementAbility(int rank_id, int target_id);
+	void CastQuickBuff(int rank_id);
+	bool m_quick_buff_active = false;
 	void SendAlternateAdvancementPoints();
 	int GetAlternateAdvancementTimerSlot(int family_id);
 	void SendAlternateAdvancementTimer(int family_id, int begin, int end);
 	void SendAlternateAdvancementTimers();
+	void SendAlternateAdvancementTimers(int purchased_family);
 	void ResetAlternateAdvancementTimer(int ability);
 	void ResetAlternateAdvancementTimers();
 	void ResetOnDeathAlternateAdvancement();

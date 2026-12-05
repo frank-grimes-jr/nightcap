@@ -50,44 +50,18 @@ for n in ('quests','plugins','lua_modules','logs','shared'):(r/n).mkdir()
 (r/'maps').symlink_to(b/'maps',target_is_directory=True)
 shutil.copyfile(b/'wpm-classic50-max-input.json',r/'base-input.json')
 """)
-    for name in ('build_native.py','native_harness.cpp','native_runtime.cpp','native_runtime.h'):
-        data=(ROOT/'tools/balance'/name).read_text()
-        if name=='native_harness.cpp':
-            old='db.at("db") != "nightcap_thj_parity_20261018"'
-            assert data.count(old)==1
-            data=data.replace(old,'db.at("db") != "'+DB+'"')
-        upload(name,data.encode())
+    diagnostics()
     (OUT/'balance-setup.json').write_text(json.dumps(dict(database=DB,source_database=BASE_DB,runtime=RUNTIME,scope='Synthetic fixture clone only; dated October18 gear and spells; current candidate native formulas',production_changed=False),indent=2)+'\n')
     print('Prepared separate synthetic calibration runtime',flush=True)
 
 def diagnostics():
-    # The only combat override is the dungeon-mode predicate, allowing the
-    # unmodified CommonDamage path to apply its real post-calculation Raid scale.
-    # No production object/source is changed.
     for name in ('build_native.py','native_harness.cpp','native_runtime.cpp','native_runtime.h'):
         data=(ROOT/'tools/balance'/name).read_text()
         if name=='native_harness.cpp':
             old='db.at("db") != "nightcap_thj_parity_20261018"'
             assert data.count(old)==1
             data=data.replace(old,'db.at("db") != "'+DB+'"')
-        if name=='build_native.py':
-            old="    link.insert(1, '-Wl,--wrap=gettimeofday,--wrap=time')"
-            assert data.count(old)==1
-            data=data.replace(old,old+"\n    link.insert(1, '-Wl,--wrap=_ZN15NightcapDungeon7RaidNPCEP3Mob')")
-        if name=='native_runtime.cpp':
-            key='json NightcapBalanceEncounter(Client *c, const json &input)'
-            assert data.count(key)==1
-            data=data.replace(key,'''static bool chapterhouse_raid = false;
-extern "C" bool __real__ZN15NightcapDungeon7RaidNPCEP3Mob(Mob *);
-extern "C" bool __wrap__ZN15NightcapDungeon7RaidNPCEP3Mob(Mob *mob)
-{
-    if (chapterhouse_raid && mob && mob->IsNPC() && mob->GetNPCTypeID()==32040) { return true; }
-    return __real__ZN15NightcapDungeon7RaidNPCEP3Mob(mob);
-}
-'''+key)
-            data=data.replace('const int npc_id = input.at("npc_id").get<int>();', 'chapterhouse_raid = input.value("chapterhouse_raid",false);\n\tconst int npc_id = input.at("npc_id").get<int>();')
         upload(name,data.encode())
-    print('Prepared isolated exact Raid-damage predicate control',flush=True)
 
 
 def build():

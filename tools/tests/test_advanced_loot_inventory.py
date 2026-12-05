@@ -14,7 +14,7 @@ def run(root: Path, output: Path):
     body = '\n'.join(line for line in source.read_text().splitlines() if not line.startswith('#include '))
     # Campaign refits and item XP have independent native fixtures. This one
     # hosts the loot, hand-in and forging entry points with inventory/DB doubles.
-    body = body[:body.index("bool CanTrainItem(")] + body[body.index("static bool PlainUpgradeMetadata("):]
+    body = body[:body.index("TransferResult RefitLanternItem(")] + body[body.index("static bool PlainUpgradeMetadata("):]
     body = body[:body.index("void command_itemxp(")]
     fixture = Path(__file__).with_name('advanced_loot_inventory_fixture.cpp').read_text()
     fixture = fixture.replace('ADVANCED_LOOT_POLICY_PATH', (root / 'server-mods/code/zone/advanced_loot_inventory.h').as_posix())

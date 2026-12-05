@@ -1,0 +1,15 @@
+{
+  "source": "/opt/nightcap/releases/classic-balance-20261204-v2",
+  "archive": "/mnt/archive/classic-balance-20261204/retained/classic-balance-20261204-v2",
+  "files": 14,
+  "verified_bytes": 95994337,
+  "original_path_symlink": true,
+  "initialize_verified": true,
+  "preflight_result": "PASS",
+  "manifest": "3885a0d378649fac27e2e2f487455d68e56f6795e4c4726f10e0c7a8224ed009",
+  "root_free_before": 1539706880,
+  "root_free_after": 1635729408,
+  "archive_free": 24480436224,
+  "activation_required_bytes": 1610612736,
+  "activation_exists": false
+}

@@ -1,0 +1,16 @@
+{
+  "status": "installed_and_verified",
+  "reference_files": 4,
+  "source_entries_unchanged": 70,
+  "other_knowledge_topics_preserved": true,
+  "owner_visibility": "Confirmed on Palwar",
+  "bulk_player_acceptance": "OPEN",
+  "production": "12stableworkers and signed0401client/all150HTTPS assets verified",
+  "public_wiki": "Source reviewed/updated; not published",
+  "creator_validator": "Frontmatter unchanged; host PyYAML was unavailable; routing and affected fingerprints verified",
+  "whitespace_exemptions": [
+    "verbatim generated approved.patch",
+    "verbatim installed-skill.patch context markers",
+    "retained historic heroic-shield-ac/approved.patch"
+  ]
+}

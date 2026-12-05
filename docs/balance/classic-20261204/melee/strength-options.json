@@ -1,0 +1,887 @@
+{
+  "gear_only": [
+    {
+      "id": "ordinary-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid_ascended-palwar-shield",
+      "before": 12,
+      "after": 12
+    },
+    {
+      "id": "pre_raid_ascended-palwar-twohand",
+      "before": 12,
+      "after": 12
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-dual",
+      "before": 37,
+      "after": 37
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-twohand",
+      "before": 35,
+      "after": 35
+    },
+    {
+      "id": "pre_raid_ascended-ranger_war-bow",
+      "before": 39,
+      "after": 39
+    },
+    {
+      "id": "pre_raid_ascended-war_berserker-twohand",
+      "before": 37,
+      "after": 37
+    },
+    {
+      "id": "pre_raid_ascended-rogue_war-piercing",
+      "before": 37,
+      "after": 37
+    },
+    {
+      "id": "raid-palwar-shield",
+      "before": 64,
+      "after": 70
+    },
+    {
+      "id": "raid-palwar-twohand",
+      "before": 58,
+      "after": 62
+    },
+    {
+      "id": "raid-war_monk-dual",
+      "before": 53,
+      "after": 55
+    },
+    {
+      "id": "raid-war_monk-twohand",
+      "before": 55,
+      "after": 57
+    },
+    {
+      "id": "raid-ranger_war-bow",
+      "before": 60,
+      "after": 64
+    },
+    {
+      "id": "raid-war_berserker-twohand",
+      "before": 55,
+      "after": 57
+    },
+    {
+      "id": "raid-rogue_war-piercing",
+      "before": 53,
+      "after": 55
+    }
+  ],
+  "strength_a": [
+    {
+      "id": "ordinary-palwar-shield",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-palwar-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-dual",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-ranger_war-bow",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_berserker-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-rogue_war-piercing",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "developing-palwar-shield",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-palwar-twohand",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-war_monk-dual",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_monk-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-ranger_war-bow",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_berserker-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-rogue_war-piercing",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-shield",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-war_monk-dual",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_monk-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-ranger_war-bow",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_berserker-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-rogue_war-piercing",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid_ascended-palwar-shield",
+      "before": 12,
+      "after": 63
+    },
+    {
+      "id": "pre_raid_ascended-palwar-twohand",
+      "before": 12,
+      "after": 63
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-dual",
+      "before": 37,
+      "after": 151
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-twohand",
+      "before": 35,
+      "after": 149
+    },
+    {
+      "id": "pre_raid_ascended-ranger_war-bow",
+      "before": 39,
+      "after": 153
+    },
+    {
+      "id": "pre_raid_ascended-war_berserker-twohand",
+      "before": 37,
+      "after": 151
+    },
+    {
+      "id": "pre_raid_ascended-rogue_war-piercing",
+      "before": 37,
+      "after": 151
+    },
+    {
+      "id": "raid-palwar-shield",
+      "before": 64,
+      "after": 245
+    },
+    {
+      "id": "raid-palwar-twohand",
+      "before": 58,
+      "after": 227
+    },
+    {
+      "id": "raid-war_monk-dual",
+      "before": 53,
+      "after": 225
+    },
+    {
+      "id": "raid-war_monk-twohand",
+      "before": 55,
+      "after": 227
+    },
+    {
+      "id": "raid-ranger_war-bow",
+      "before": 60,
+      "after": 229
+    },
+    {
+      "id": "raid-war_berserker-twohand",
+      "before": 55,
+      "after": 227
+    },
+    {
+      "id": "raid-rogue_war-piercing",
+      "before": 53,
+      "after": 225
+    }
+  ],
+  "strength_b": [
+    {
+      "id": "ordinary-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "ordinary-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "developing-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-palwar-shield",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-palwar-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_monk-dual",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_monk-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-ranger_war-bow",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-war_berserker-twohand",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid-rogue_war-piercing",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "id": "pre_raid_ascended-palwar-shield",
+      "before": 12,
+      "after": 48
+    },
+    {
+      "id": "pre_raid_ascended-palwar-twohand",
+      "before": 12,
+      "after": 48
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-dual",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-twohand",
+      "before": 35,
+      "after": 114
+    },
+    {
+      "id": "pre_raid_ascended-ranger_war-bow",
+      "before": 39,
+      "after": 118
+    },
+    {
+      "id": "pre_raid_ascended-war_berserker-twohand",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "pre_raid_ascended-rogue_war-piercing",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "raid-palwar-shield",
+      "before": 64,
+      "after": 185
+    },
+    {
+      "id": "raid-palwar-twohand",
+      "before": 58,
+      "after": 172
+    },
+    {
+      "id": "raid-war_monk-dual",
+      "before": 53,
+      "after": 170
+    },
+    {
+      "id": "raid-war_monk-twohand",
+      "before": 55,
+      "after": 172
+    },
+    {
+      "id": "raid-ranger_war-bow",
+      "before": 60,
+      "after": 174
+    },
+    {
+      "id": "raid-war_berserker-twohand",
+      "before": 55,
+      "after": 172
+    },
+    {
+      "id": "raid-rogue_war-piercing",
+      "before": 53,
+      "after": 170
+    }
+  ],
+  "strength_c": [
+    {
+      "id": "ordinary-palwar-shield",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-palwar-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-dual",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-ranger_war-bow",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_berserker-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-rogue_war-piercing",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "developing-palwar-shield",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-palwar-twohand",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-war_monk-dual",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_monk-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-ranger_war-bow",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_berserker-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-rogue_war-piercing",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-shield",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-war_monk-dual",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_monk-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-ranger_war-bow",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_berserker-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-rogue_war-piercing",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid_ascended-palwar-shield",
+      "before": 12,
+      "after": 48
+    },
+    {
+      "id": "pre_raid_ascended-palwar-twohand",
+      "before": 12,
+      "after": 48
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-dual",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-twohand",
+      "before": 35,
+      "after": 114
+    },
+    {
+      "id": "pre_raid_ascended-ranger_war-bow",
+      "before": 39,
+      "after": 118
+    },
+    {
+      "id": "pre_raid_ascended-war_berserker-twohand",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "pre_raid_ascended-rogue_war-piercing",
+      "before": 37,
+      "after": 116
+    },
+    {
+      "id": "raid-palwar-shield",
+      "before": 64,
+      "after": 185
+    },
+    {
+      "id": "raid-palwar-twohand",
+      "before": 58,
+      "after": 172
+    },
+    {
+      "id": "raid-war_monk-dual",
+      "before": 53,
+      "after": 170
+    },
+    {
+      "id": "raid-war_monk-twohand",
+      "before": 55,
+      "after": 172
+    },
+    {
+      "id": "raid-ranger_war-bow",
+      "before": 60,
+      "after": 174
+    },
+    {
+      "id": "raid-war_berserker-twohand",
+      "before": 55,
+      "after": 172
+    },
+    {
+      "id": "raid-rogue_war-piercing",
+      "before": 53,
+      "after": 170
+    }
+  ],
+  "strength_d": [
+    {
+      "id": "ordinary-palwar-shield",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-palwar-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-dual",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_monk-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-ranger_war-bow",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-war_berserker-twohand",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "ordinary-rogue_war-piercing",
+      "before": 0,
+      "after": 10
+    },
+    {
+      "id": "developing-palwar-shield",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-palwar-twohand",
+      "before": 0,
+      "after": 15
+    },
+    {
+      "id": "developing-war_monk-dual",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_monk-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-ranger_war-bow",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-war_berserker-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "developing-rogue_war-piercing",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-shield",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-palwar-twohand",
+      "before": 0,
+      "after": 20
+    },
+    {
+      "id": "pre_raid-war_monk-dual",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_monk-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-ranger_war-bow",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-war_berserker-twohand",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid-rogue_war-piercing",
+      "before": 0,
+      "after": 30
+    },
+    {
+      "id": "pre_raid_ascended-palwar-shield",
+      "before": 12,
+      "after": 33
+    },
+    {
+      "id": "pre_raid_ascended-palwar-twohand",
+      "before": 12,
+      "after": 33
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-dual",
+      "before": 37,
+      "after": 81
+    },
+    {
+      "id": "pre_raid_ascended-war_monk-twohand",
+      "before": 35,
+      "after": 79
+    },
+    {
+      "id": "pre_raid_ascended-ranger_war-bow",
+      "before": 39,
+      "after": 83
+    },
+    {
+      "id": "pre_raid_ascended-war_berserker-twohand",
+      "before": 37,
+      "after": 81
+    },
+    {
+      "id": "pre_raid_ascended-rogue_war-piercing",
+      "before": 37,
+      "after": 81
+    },
+    {
+      "id": "raid-palwar-shield",
+      "before": 64,
+      "after": 125
+    },
+    {
+      "id": "raid-palwar-twohand",
+      "before": 58,
+      "after": 117
+    },
+    {
+      "id": "raid-war_monk-dual",
+      "before": 53,
+      "after": 115
+    },
+    {
+      "id": "raid-war_monk-twohand",
+      "before": 55,
+      "after": 117
+    },
+    {
+      "id": "raid-ranger_war-bow",
+      "before": 60,
+      "after": 119
+    },
+    {
+      "id": "raid-war_berserker-twohand",
+      "before": 55,
+      "after": 117
+    },
+    {
+      "id": "raid-rogue_war-piercing",
+      "before": 53,
+      "after": 115
+    }
+  ]
+}

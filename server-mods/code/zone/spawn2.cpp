@@ -302,7 +302,6 @@ bool Spawn2::Process() {
 			npc->SaveGuardSpot(glm::vec4(npc->GetX(), npc->GetY(), npc->GetZ(), heading));
 			npc->SetPosition(restored_position.x, restored_position.y, restored_position.z);
 		}
-		if (NightcapDungeon::RaidNPC(npc)) { npc->SetHP(npc->GetMaxHP()); }
 
 		npcthis = npc;
 
@@ -557,7 +556,7 @@ bool ZoneDatabase::PopulateZoneSpawnList(uint32 zoneid, LinkedList<Spawn2*> &spa
 		);
 	}
 
-	NPC::SpawnZoneController();
+	if (!NightcapDungeon::Campaign()) { NPC::SpawnZoneController(); }
 
 	if ((NightcapDungeon::Managed() || RuleB(Zone, StateSavingOnShutdown)) && zone->LoadZoneState(spawn_times, disabled_spawns)) {
 		LogZoneState("Loaded zone state for zone [{}] instance_id [{}]", zone_name, zone->GetInstanceID());

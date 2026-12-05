@@ -1,0 +1,8 @@
+{
+  "status": "installed_and_verified",
+  "review": "Both AA live deployment note and independently verified Raid historical note preserved. Source-only merge; no deployment replay. Public wiki remains unpublished.",
+  "source_entries_unchanged": 32,
+  "sources_before": "213ba40deae715dccdc2a96ffb5a75002664f93c5e731549f87c45664b203581",
+  "sources_after": "93d8a9506de34a92d063b1f696f28e4728c1556940195ddfdf887bdf4cb5ea01",
+  "wiki_tests": "See final-doc-merge-verification.json"
+}

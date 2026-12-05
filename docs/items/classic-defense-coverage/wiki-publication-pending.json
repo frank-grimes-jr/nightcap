@@ -1,0 +1,11 @@
+{
+  "release": "20261121-classic-defense-v1",
+  "state": "PUBLISHED; prior approval hold resolved",
+  "reason": "Historical automatic review rejection was resolved by explicit owner approval; the approved publisher then passed.",
+  "approval": "Owner explicitly instructed: Yes publish.",
+  "ready_source": "E:\\EQ_Local_Dev\\artifacts\\classic-defense-coverage-20261121\\wiki",
+  "ready_archive": "E:\\EQ_Local_Dev\\artifacts\\classic-defense-coverage-20261121\\20261121-classic-defense-v1.tar.gz",
+  "current_public_release": "20261121-classic-defense-v1",
+  "gameplay": "Deployed and verified separately.",
+  "verification": "wiki-publication.json and wiki-public-verification.json"
+}
