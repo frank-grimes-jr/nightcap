@@ -43,6 +43,8 @@ The following **13 archive-only families** await corroboration of their THJ awar
 
 Use a matched world and zone build, generated AA policy, global-player Lua, AA content, item definition, item and spell caches, and the paired RoF2 text assets. The client tool validates both published predecessor hashes, rewrites the required strings and two spell rows, and checks repeat application. No client binary modification is needed. The candidate asset hashes are in [the client receipt](client-verification.json).
 
+To reproduce the unsigned files from the two signed predecessors, run `python tools/thj_aa_client.py --dbstr <release-dir>/dbstr_us.txt --spells <release-dir>/spells_us.txt --out <candidate-dir>` from the checkout. The tool accepts separate input directories for assets carried forward from earlier releases. Verify the output digests before pairing.
+
 1. For an authorized rollout, use the supported full maintenance procedure with admissions closed. Back up PEQ. Confirm the actual four AA tables, target item and both spells against the installers’ guards.
 2. Install [the five new families](custom-forward.sql), [the pool/rank and spell updates](pool-forward.sql) and [the ring](../../../server-mods/sql/2026-12-05-dimensional-armory.sql). Refresh item and spell caches and restart the matching world and all zones with the updated quests. The rehearsal verifies individual transaction rollback and idempotent replay. Resume a partially applied release with all guards in place before reopening.
 3. Pair `dbstr_us.txt` and `spells_us.txt` with the same release, then fully exit the test client and relaunch. The baseline is signed channel `2026120401`. Staged assets are unsigned.
@@ -64,3 +66,13 @@ The wiki source labels these features as candidates in the progression, pets, eq
 The wiki build produced 624 pages and its 20 article/refresh tests passed. The working-tree refresh check also flagged historical changes since the October 24 ledger. This review covers the AA candidate. The broader source ledger retains its original review date.
 
 The private release-source review ran locally. Headless Claude review of that material was unavailable under the workspace sharing permissions.
+
+The shipping-source implementation is `0b5041fff` plus `9d9c80709`. The initial dev rehearsal used `60c1b986e` plus `e2fa0f109` on `32e7dca9e`. It passed all 22 dev cooldown tests, the original-price glyph lifecycle checks on all 13 families, the disposable MariaDB rollback checks and 22 Chronicler adoption/release assertions.
+
+Clang also accepted all 14 changed native units against that dev source, including the command and Lua unity members. [Initial dev verification, source fingerprints and compiler logs](dev-verification.json)
+
+During the build, dev and test acquired the production prerequisites and newer compiled reward expectations for rounded items. Integration `88242ec87` merges the AA implementation onto dev `c3160c5ad`. All AA native sources match the feature. The two differing native files are the newer Dungeon and Last Lantern reward headers. The test predecessor is `e784a7d34`. Keep its existing reward SQL and cached item values paired with these headers.
+
+The full build against the retained December 4 environment linked world, zone and shared_memory. All three passed dynamic dependency checks. The zone reached the expected configuration check in an empty directory. The isolated CMake target also includes the retained `#sortbags` implementation. All 28 changed native inputs and the three exported hashes are in [the shipping-baseline receipt](native-build.json).
+
+**For the current test branch**, use the zone in `artifacts/thj-aa-completion/server-current-dev/`, world and shared_memory in `artifacts/thj-aa-completion/server/`, and the unsigned RoF2 pair in `artifacts/thj-aa-completion/client-v3/` of the feature checkout. Ninja identified one consumer of both newer reward headers. That component was recompiled with the current dev definitions and relinked with the verified AA objects. The combined zone passed dependency, startup and export hash checks. The two AA catalog generators, archive audit, nine contract/custom-AA tests, four release-binding tests and fifteen wiki tests also passed on the combined source. In-game testing requires an authorized deployment of the paired content and binaries. [Combined test receipt](current-dev-build.json)
