@@ -39,11 +39,14 @@ before any update; any late mismatch rolls back the whole transaction. Only the
 historical models and reviewed overlays. Standalone content regeneration must
 apply this final policy and use a fresh guarded release for live data.
 
-The current production Item Attunement all-points source and signed client remain
+The current production December 5 THJ AA source and signed client remain
 authoritative. The initial data-only release was held on test: compiled dungeon
 and Last Lantern reward checks also require matching rounded expectations.
 The corrected release must pair those native contracts with the item data while
-preserving the newer Item Attunement implementation and signed client.
+preserving the newer AA implementation and signed client. See `AA-BASELINE.md`
+for separate native-base, rounding-delta, capture and packaging provenance.
+The original 420 native cases predate this AA release; supplementary native
+validation against the new AA baseline is recorded separately in `balance/current-aa/`.
 Native loadout tests, isolated migration/cache rehearsals and deployment receipts
 are separate evidence. Player acceptance remains open until observed in game.
 

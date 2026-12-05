@@ -1,0 +1,653 @@
+{
+  "checked_utc": "2026-12-05 16:51:22Z",
+  "environment": "OVH production PEQ",
+  "result": "passed",
+  "method": "Consistent read-only transaction on four AA catalog tables and two spell definitions",
+  "checked_rows": {
+    "aa_ability": 60,
+    "aa_ranks": 95,
+    "aa_rank_effects": 173,
+    "aa_rank_prereqs": 7,
+    "travel_spells": 2
+  },
+  "query_sha256": "3ceef54cf616e71fd19740022687a8d8eba5c3f1d882afc0201c1dceb6f9b5de",
+  "custom": [
+    {
+      "id": 17785,
+      "name": "Consume Item",
+      "rank_ids": [
+        17785
+      ],
+      "class_mask": 131071,
+      "rank_costs": [
+        0
+      ],
+      "rank_levels": [
+        1
+      ]
+    },
+    {
+      "id": 17786,
+      "name": "Situational Awareness",
+      "rank_ids": [
+        18973,
+        18974,
+        18975,
+        18976,
+        18977
+      ],
+      "class_mask": 131071,
+      "rank_costs": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "rank_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": 16001,
+      "name": "Dimensional Armory",
+      "rank_ids": [
+        16001
+      ],
+      "class_mask": 4096,
+      "rank_costs": [
+        0
+      ],
+      "rank_levels": [
+        50
+      ]
+    },
+    {
+      "id": 30203,
+      "name": "Troubadour's Weapon Mastery",
+      "rank_ids": [
+        49980
+      ],
+      "class_mask": 128,
+      "rank_costs": [
+        0
+      ],
+      "rank_levels": [
+        1
+      ]
+    },
+    {
+      "id": 30204,
+      "name": "Return Bash",
+      "rank_ids": [
+        49981,
+        49982,
+        49983
+      ],
+      "class_mask": 5,
+      "rank_costs": [
+        3,
+        6,
+        9
+      ],
+      "rank_levels": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "holy_shield": {
+    "id": 30200,
+    "name": "[PAL] Holy Shield",
+    "rank_ids": [
+      43210
+    ],
+    "class_mask": 4,
+    "prerequisite_family": 435,
+    "prerequisite_name": "Shield Block",
+    "prerequisite_points": 3
+  },
+  "combat_fury": {
+    "variants": [
+      {
+        "id": 30,
+        "name": "Combat Fury",
+        "rank_ids": [
+          113,
+          114,
+          115,
+          443,
+          444,
+          445
+        ],
+        "class_mask": 49365
+      },
+      {
+        "id": 310,
+        "name": "[ROG] Combat Fury",
+        "rank_ids": [
+          937,
+          938,
+          939,
+          946,
+          947,
+          948
+        ],
+        "class_mask": 256
+      },
+      {
+        "id": 311,
+        "name": "[RNG] Combat Fury",
+        "rank_ids": [
+          940,
+          941,
+          942,
+          949,
+          950,
+          951
+        ],
+        "class_mask": 8
+      }
+    ],
+    "effect": 169,
+    "skill": -1,
+    "values": [
+      15,
+      40,
+      75,
+      146,
+      172,
+      198
+    ],
+    "veterans_wrath": {
+      "id": 341,
+      "name": "Veteran's Wrath",
+      "rank_ids": [
+        1050,
+        1051,
+        1052,
+        4716,
+        4717,
+        4718
+      ],
+      "class_mask": 49629,
+      "first_rank_prerequisites": [
+        [
+          30,
+          6
+        ]
+      ]
+    }
+  },
+  "paid_glyphs": [
+    {
+      "id": 585,
+      "name": "Glyph of Dragon Scales",
+      "rank_ids": [
+        4702
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        3
+      ]
+    },
+    {
+      "id": 586,
+      "name": "Glyph of Indeterminable Reward",
+      "rank_ids": [
+        13788
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        25
+      ]
+    },
+    {
+      "id": 587,
+      "name": "Glyph of Arcane Secrets",
+      "rank_ids": [
+        4704
+      ],
+      "class_mask": 32318,
+      "charges": 1,
+      "rank_costs": [
+        4
+      ]
+    },
+    {
+      "id": 588,
+      "name": "Glyph of Draconic Potential",
+      "rank_ids": [
+        4705
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        3
+      ]
+    },
+    {
+      "id": 589,
+      "name": "Glyph of Destruction",
+      "rank_ids": [
+        4706
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        3
+      ]
+    },
+    {
+      "id": 5000,
+      "name": "Glyph of Courage",
+      "rank_ids": [
+        7000
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        4
+      ]
+    },
+    {
+      "id": 5002,
+      "name": "Glyph of Stored Life",
+      "rank_ids": [
+        7002
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        4
+      ]
+    },
+    {
+      "id": 5003,
+      "name": "Glyph of Frantic Infusion",
+      "rank_ids": [
+        7003
+      ],
+      "class_mask": 30224,
+      "charges": 1,
+      "rank_costs": [
+        4
+      ]
+    },
+    {
+      "id": 5004,
+      "name": "Glyph of Angry Thoughts",
+      "rank_ids": [
+        7004
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        4
+      ]
+    },
+    {
+      "id": 7016,
+      "name": "Glyph of the Master",
+      "rank_ids": [
+        7016
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        5
+      ]
+    },
+    {
+      "id": 7017,
+      "name": "Glyph of Lost Secrets",
+      "rank_ids": [
+        7017
+      ],
+      "class_mask": 32318,
+      "charges": 1,
+      "rank_costs": [
+        5
+      ]
+    },
+    {
+      "id": 7018,
+      "name": "Glyph of Genari Might",
+      "rank_ids": [
+        7018
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        5
+      ]
+    },
+    {
+      "id": 7019,
+      "name": "Glyph of the Cataclysm",
+      "rank_ids": [
+        7019
+      ],
+      "class_mask": 65535,
+      "charges": 1,
+      "rank_costs": [
+        5
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "id": 182,
+      "name": "Summon Personal Tribute Master",
+      "grant_only": 1,
+      "rank_ids": [
+        5006
+      ]
+    },
+    {
+      "id": 453,
+      "name": "Summon Permutation Peddler",
+      "grant_only": 1,
+      "rank_ids": [
+        9032
+      ]
+    },
+    {
+      "id": 466,
+      "name": "Trials of Mata Muram",
+      "grant_only": 1,
+      "rank_ids": [
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016
+      ]
+    },
+    {
+      "id": 471,
+      "name": "Gift of the Dark Reign",
+      "grant_only": 1,
+      "rank_ids": [
+        1361
+      ]
+    },
+    {
+      "id": 472,
+      "name": "Tenacity of the Dark Reign",
+      "grant_only": 1,
+      "rank_ids": [
+        1362
+      ]
+    },
+    {
+      "id": 473,
+      "name": "Embrace of the Dark Reign",
+      "grant_only": 1,
+      "rank_ids": [
+        1363
+      ]
+    },
+    {
+      "id": 474,
+      "name": "Power of the Dark Reign",
+      "grant_only": 1,
+      "rank_ids": [
+        1364
+      ]
+    },
+    {
+      "id": 475,
+      "name": "Fervor of the Dark Reign",
+      "grant_only": 1,
+      "rank_ids": [
+        1365
+      ]
+    },
+    {
+      "id": 476,
+      "name": "Gift of the Keepers",
+      "grant_only": 1,
+      "rank_ids": [
+        1366
+      ]
+    },
+    {
+      "id": 477,
+      "name": "Valor of the Keepers",
+      "grant_only": 1,
+      "rank_ids": [
+        1367
+      ]
+    },
+    {
+      "id": 478,
+      "name": "Embrace of the Keepers",
+      "grant_only": 1,
+      "rank_ids": [
+        1368
+      ]
+    },
+    {
+      "id": 479,
+      "name": "Power of the Keepers",
+      "grant_only": 1,
+      "rank_ids": [
+        1369
+      ]
+    },
+    {
+      "id": 480,
+      "name": "Sanctity of the Keepers",
+      "grant_only": 1,
+      "rank_ids": [
+        1370
+      ]
+    },
+    {
+      "id": 481,
+      "name": "Lesson of the Devoted",
+      "grant_only": 1,
+      "rank_ids": [
+        1371
+      ]
+    },
+    {
+      "id": 482,
+      "name": "Infusion of the Faithful",
+      "grant_only": 1,
+      "rank_ids": [
+        1372
+      ]
+    },
+    {
+      "id": 483,
+      "name": "Chaotic Jester",
+      "grant_only": 1,
+      "rank_ids": [
+        1373
+      ]
+    },
+    {
+      "id": 484,
+      "name": "Expedient Recovery",
+      "grant_only": 1,
+      "rank_ids": [
+        1374
+      ]
+    },
+    {
+      "id": 485,
+      "name": "Steadfast Servant",
+      "grant_only": 1,
+      "rank_ids": [
+        1375
+      ]
+    },
+    {
+      "id": 486,
+      "name": "Staunch Recovery",
+      "grant_only": 1,
+      "rank_ids": [
+        1376
+      ]
+    },
+    {
+      "id": 487,
+      "name": "Intensity of the Resolute",
+      "grant_only": 1,
+      "rank_ids": [
+        1377
+      ]
+    },
+    {
+      "id": 511,
+      "name": "Throne of Heroes",
+      "grant_only": 1,
+      "rank_ids": [
+        4665
+      ]
+    },
+    {
+      "id": 575,
+      "name": "Tinkering Mastery",
+      "grant_only": 1,
+      "rank_ids": [
+        4672,
+        4673,
+        4674
+      ]
+    },
+    {
+      "id": 600,
+      "name": "Blessing of the Devoted",
+      "grant_only": 1,
+      "rank_ids": [
+        9033
+      ]
+    },
+    {
+      "id": 2000,
+      "name": "Armor of Experience",
+      "grant_only": 1,
+      "rank_ids": [
+        4700
+      ]
+    },
+    {
+      "id": 3203,
+      "name": "[ENC] Enchant Palladium Trio",
+      "grant_only": 1,
+      "rank_ids": [
+        7736
+      ]
+    },
+    {
+      "id": 3204,
+      "name": "[ENC] Mass Enchant Palladium",
+      "grant_only": 1,
+      "rank_ids": [
+        7737
+      ]
+    },
+    {
+      "id": 3205,
+      "name": "[ENC] Greater Mass Enchant Palladium",
+      "grant_only": 1,
+      "rank_ids": [
+        7738
+      ]
+    },
+    {
+      "id": 3208,
+      "name": "[ENC] Enchant Palladium",
+      "grant_only": 1,
+      "rank_ids": [
+        7735
+      ]
+    },
+    {
+      "id": 3209,
+      "name": "[ENC] Enchant Temporite",
+      "grant_only": 1,
+      "rank_ids": [
+        7739
+      ]
+    },
+    {
+      "id": 3210,
+      "name": "[ENC] Mass Enchant Temporite",
+      "grant_only": 1,
+      "rank_ids": [
+        7740
+      ]
+    },
+    {
+      "id": 3218,
+      "name": "[ENC] Enchant Cosgrite",
+      "grant_only": 1,
+      "rank_ids": [
+        7741
+      ]
+    },
+    {
+      "id": 3219,
+      "name": "[ENC] Mass Enchant Cosgrite",
+      "grant_only": 1,
+      "rank_ids": [
+        7742
+      ]
+    },
+    {
+      "id": 8081,
+      "name": "Summon Resupply Agent",
+      "grant_only": 1,
+      "rank_ids": [
+        9000
+      ]
+    },
+    {
+      "id": 8130,
+      "name": "Summon Clockwork Banker",
+      "grant_only": 1,
+      "rank_ids": [
+        9031
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "id": 331,
+      "name": "Origin",
+      "rank_ids": [
+        1000
+      ],
+      "class_mask": 65535,
+      "spell_id": 5824,
+      "spell_name": "Origin",
+      "destination": "",
+      "effect_id": 322
+    },
+    {
+      "id": 2220,
+      "name": "Ancient Attunement",
+      "rank_ids": [
+        22200
+      ],
+      "class_mask": 131071,
+      "spell_id": 42604,
+      "spell_name": "Ancient Attunement",
+      "destination": "ecommons",
+      "effect_id": 83
+    }
+  ],
+  "scope": "Catalog definitions and compiled-policy rank identities. In-game activation, award delivery and player acceptance require separate checks."
+}

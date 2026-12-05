@@ -28,7 +28,11 @@ locks all targets before writes, changes only24fields, and rolls back atomically
 on drift, missing rows or mismatched afterimages. Native int8/int32 cache layouts
 must be proved from each environment's actual compiler source root/VFS and loader;
 a probe compiled against another checkout is not evidence. Preserve each active
-source/client, including the newer production Item Attunement all-points build.
+source/client, including the December 5 THJ AA release. The reviewed rounding
+delta e49a47b is not the complete production source: the retained AA native base
+is 32313f2, with deployed evidence at 7339d40. Package provenance separately binds
+delta, baseline, capture and packaging revisions; never label old balance tests
+as validation of a newer AA implementation.
 
 Custom item stats are also compiled into dungeon and Last Lantern reward guards.
 Regenerate both strict native catalogs and their SQL expectations from authored
@@ -72,6 +76,21 @@ prepared receipt would lose provenance; use a fresh attempt. Retain old release
 bytes and metadata on the mounted archive with guarded canonical-path symlinks;
 never prune active/helper-referenced or unverified backup data to clear a gate.
 
+Production changed to the THJ AA release during preparation. The old production
+candidate must not replace it. Fresh capture authenticates its complete runtime,
+signed client, item before-images and four public AA tables (ability, ranks,
+effects, prerequisites). The versioned AA wrapper preserves the original release
+core and verifies those catalogs at every snapshot, including before reopening.
+Build the rounding zone from the retained AA native inputs with exact baseline
+reproduction, then compile only the affected reward-contract consumers. Current-AA
+balance evidence belongs in balance/current-aa; the earlier 420 cases are historical.
+
+LocalDev's Compose file has separate database, game and FTP image selectors.
+Select only the unique eqemu-server service and preserve all other bytes. A held
+post-SQL attempt must not replay its SQL or restore old player snapshots. A new
+versioned continuation must authenticate retained receipts and afterimages, take
+a fresh backup, and complete every closed/open verification gate independently.
+
 Delayed initial Docker health is handled by one Compose start followed by a
 bounded 600-second observation of the same image/container/generation, zero
 restarts/OOM/exit, preserved admission lock and complete native readiness. It
@@ -86,6 +105,7 @@ This avoids confusing time spent loading shared memory with a late world rotatio
  changes[path]=ops_title+ops_text+old.lstrip()
  path=SKILL/'references/sources.json';data=json.loads(path.read_bytes())
  ops_files=['docs/items/stat-rounding-20261205/ops/'+f for f in ('PAIRED-RELEASE.md','paired_release.py','paired_runtime.py','world_start.py','public_float.py','test_public_float_db.py','test_paired_ops.py')]
+ ops_files += ['docs/items/stat-rounding-20261205/'+f for f in ('retention_candidates_remote.py','test_retention_candidates.py','retention-candidates-verified.json','preparation-v4-finalizer-rejected.json')]
  files=['tools/item_stat_rounding.py','tools/rounded_item_migration.py','tools/item_scaling_overrides.py','tools/item_stat_contracts.py','tools/dungeon_refresh_contract.py','tools/last_lantern_content.py','server-mods/code/common/dungeon_contract.h','server-mods/code/common/last_lantern_catalog.h','tools/tests/test_item_stat_rounding.py','docs/items/stat-rounding-20261205/README.md','docs/items/stat-rounding-20261205/test_sql.py','docs/items/stat-rounding-20261205/sql-validation.json']+ops_files
  entries=[dict(root=ROOT.as_posix(),path=f,revision=revision,role=boundary,sha256=sha((ROOT/f).read_bytes())) for f in files]
  data['topics']['item-stat-rounding']=entries

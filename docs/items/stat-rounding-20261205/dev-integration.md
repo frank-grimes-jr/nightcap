@@ -78,3 +78,29 @@ The eight core sources and entire bundled ops directory remain equal to package
 source e49a47ba8. Its previously passing31 operator cases are not rerun when that
 code is unchanged. The new v5 wrapper bindings and retention guards are checked
 on both integrated branches. AA and unique dev work remain intact.
+
+
+## Current AA baseline and guarded continuation integration
+
+Feature c1793a0e5129ac2ffa0832ae2026938fdcdd0a38 includes main7339d404's
+live AA documentation, fresh production catalog/preimages, versioned v7 packaging
+and native-user world probe. Original rounding and bundled operators remain;
+dev-only source and wiki layout/capacity text are preserved. Retained binary
+proofs certify named production/LocalDev baselines plus the guard correction,
+not the complete historical dev tree.
+
+LocalDev continuation v2 and production v7 isolated preparation have started;
+independent final verification is pending. Current-AA balance validation is still
+running. No rounding production deployment or player acceptance is claimed.
+
+The owner QA spike above remains: Palwar worn/bag raw stats and boundary
+exceptions; unchanged augments/training/inventory; unchanged focus and weapon
+damage/delay; Nagafen in soldungb and Cazic-Thule in fearplane with identical
+buffs/AAs; Greater Healing's unchanged formula accounting for equipped Healing
+Amount. Also check existing AA abilities and one-charge glyph ownership after
+reconnect/zoning: rounding grants no AAs or spent-point refunds. Record actual
+AA allocation, survival, sustain and encounter timing.
+
+Integration checks cover v7 bindings, AA catalog/snapshot preservation, native-user
+probe and both-hold continuation resolution. Eight core sources and the entire
+original ops directory remain equal to reviewed package source e49a.

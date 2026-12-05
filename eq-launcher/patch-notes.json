@@ -1,5 +1,69 @@
 [
   {
+    "release": 2026120501,
+    "date": "2026-12-05",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Adds Situational Awareness, Dimensional Armory, Return Bash, Troubadour's Weapon Mastery and Consume Item. Ancient Attunement still returns you to the East Commonlands tunnel."
+      },
+      {
+        "kind": "feature",
+        "text": "Restores additional AA ranks, class access and earned rewards, including scroll lessons and charged glyphs. Fully exit EverQuest and press Play to update spell and ability descriptions."
+      }
+    ]
+  },
+  {
+    "release": 2026120401,
+    "date": "2026-12-04",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Item Attunement now spends all unspent AA points in one click without confirmation. Each point buys the same item XP as before. Excess at final quality is lost. Fully exit EQ and press Play for updated AA text. Player QA remains open."
+      }
+    ]
+  },
+  {
+    "release": 2026120301,
+    "date": "2026-12-03",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Adds Item Attunement in General. Unlock free, then spend one AA point per use to train your Power Source item at your current focused-AA XP rate. Fully exit EQ and press Play. Player QA remains open."
+      }
+    ]
+  },
+  {
+    "release": 2026112701,
+    "date": "2026-11-27",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Power Source training progress updates in the current zone. Fully exit EverQuest and press Play to update."
+      }
+    ]
+  },
+  {
+    "release": 2026112201,
+    "date": "2026-11-22",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Select an NPC to see its level and class. Inspect gear to compare each eligible slot, including both rings. Use the Notes tab to save a private reminder for an item. Fully exit EverQuest and press Play to update."
+      }
+    ]
+  },
+  {
+    "release": 2026112101,
+    "date": "2026-11-21",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Item inspection, Advanced loot and Bazaar seller names now show quality: Regular green, Polished blue, Exalted purple and Ascended orange. Fully exit EverQuest and press Play to update."
+      }
+    ]
+  },
+  {
     "release": 2026112001,
     "date": "2026-11-20",
     "changes": [
@@ -213,7 +277,7 @@
     "changes": [
       {
         "kind": "fix",
-        "text": "Live testing: Earn two AA per level. AA +/\u2212 controls work from level 1; choose 100% to pause leveling and grind AA. Close EQ and use Play to update. Existing points and purchases remain."
+        "text": "Live testing: Earn two AA per level. AA +/− controls work from level 1; choose 100% to pause leveling and grind AA. Close EQ and use Play to update. Existing points and purchases remain."
       }
     ]
   },
@@ -223,7 +287,7 @@
     "changes": [
       {
         "kind": "fix",
-        "text": "Live testing: Earn two AA per level. AA +/\u2212 controls work from level 1; choose 100% to pause leveling and grind AA. Close EQ and use Play to update. Existing points and purchases remain."
+        "text": "Live testing: Earn two AA per level. AA +/− controls work from level 1; choose 100% to pause leveling and grind AA. Close EQ and use Play to update. Existing points and purchases remain."
       }
     ]
   },
@@ -367,7 +431,7 @@
     "changes": [
       {
         "kind": "feature",
-        "text": "Raid & Grind dungeons are live! Explore seven Classic dungeons solo or with a group of up to six, with new boss objectives and custom rewards."
+        "text": "Raid \u0026 Grind dungeons are live! Explore seven Classic dungeons solo or with a group of up to six, with new boss objectives and custom rewards."
       },
       {
         "kind": "feature",
@@ -407,7 +471,7 @@
       },
       {
         "kind": "feature",
-        "text": "Use Keeper Claim Rewards if a full inventory prevents delivery. Earned claims and permanent completion counts survive run expiry or reset. The Raid & Grind guide on wiki.nightcapgame.org lists every required boss."
+        "text": "Use Keeper Claim Rewards if a full inventory prevents delivery. Earned claims and permanent completion counts survive run expiry or reset. The Raid \u0026 Grind guide on wiki.nightcapgame.org lists every required boss."
       }
     ]
   },
