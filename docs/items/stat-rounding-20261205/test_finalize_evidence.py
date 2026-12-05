@@ -204,6 +204,7 @@ class RetryTests(unittest.TestCase):
         prod.update(image=retry.IMAGE,manifest_sha256=pins['PIN'])
         status.update(manifest_sha256=pins['PIN'],storage={'root_free':123},retry_verifier_sha256=m.RETRY_VERIFIER)
         with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        prod.update(retry_verifier_sha256=m.RETRY_VERIFIER,retry_resolution=copy.deepcopy(status['retry_resolution']))
         return prod,status,files,pins
 
     def validate(self,args):
@@ -221,7 +222,10 @@ class RetryTests(unittest.TestCase):
             lambda x:x[1]['retry_resolution'].update(prepared_sha256='0'*64),
             lambda x:x[1]['storage'].update(root_free=999),
             lambda x:x[0].update(image='wrong'),
-            lambda x:x[0].update(manifest_sha256='0'*64)]
+            lambda x:x[0].update(manifest_sha256='0'*64),
+            lambda x:x[0].update(retry_verifier_sha256='0'*64),
+            lambda x:x[0]['retry_resolution'].update(prepared_sha256='0'*64),
+            lambda x:x[0].update(retry_resolution={'status':'PASS'})]
         for change in changes:
             args=self.fixture();change(args)
             with self.subTest(change=change),self.assertRaises(AssertionError):self.validate(args)
@@ -240,6 +244,7 @@ class RetryTests(unittest.TestCase):
         started=json.loads(files['started']);started['request_sha256']=hashlib.sha256(files['request']).hexdigest()
         files['started']=json.dumps(started).encode()
         with patch.multiple(retry,**pins):status['retry_resolution']=retry.verify(files)
+        prod['retry_resolution']=copy.deepcopy(status['retry_resolution'])
         with self.assertRaises(AssertionError):self.validate(args)
 
     def test_failed_or_missing_terminal_refused(self):
@@ -258,7 +263,106 @@ class RetryTests(unittest.TestCase):
                 with self.subTest(code=code),self.assertRaises(AssertionError):m.require_retry_ancestor(root,main)
 
 
+class IndependentProofTests(unittest.TestCase):
+    def fixture(self):
+        _,prod,_,bindings=bound_receipts()
+        manifest=bindings['production_manifest']
+        manifest['files'].update({'item_stat_rounding.py':'1'*64,'preimages.json.gz':'2'*64})
+        manifest['helpers']={m.HISTORICAL_PATH:m.HISTORICAL_FILES['rollout.py']}
+        retry=dict(manifest_sha256=prod['manifest_sha256'],prepared_sha256='3'*64)
+        source=b'# Reviewed read-only verifier\n';prod['verification_source']='4'*40
+        checks=dict(schema=51,content=671,native_storage=dict(innodb_tables=15,triggers=0,minimum_group_concat=4096),
+                    lantern=dict(items=128,tasks=16,task_activities=64,npc_types=19))
+        prod['cache']['timings'][-1]['checks']=copy.deepcopy(checks)
+        prod['independent_verification']=dict(status='PASS',workers=12,manifest_sha256=prod['manifest_sha256'],
+            adapter_sha256=hashlib.sha256(source).hexdigest(),prepared_sha256=retry['prepared_sha256'],deployed_sha256='5'*64,
+            policy_sha256=manifest['files']['item_stat_rounding.py'],preimages_sha256=manifest['files']['preimages.json.gz'],
+            historical_sources=copy.deepcopy(m.HISTORICAL_FILES),
+            historical_guard=dict(items=232,zones=56,changed_items=230,changed_stat_fields=839,projection_sha256='6'*64),
+            contracts=checks,aa_catalog_preservation=copy.deepcopy(prod['aa_catalog_preservation']),
+            started='2026-12-05T22:00:00.000000000Z',scope='Read-only exact after-state verification; no lifecycle action',
+            original_failure=dict(path=m.HISTORICAL_PATH,function='owned(True)',message='Exact augment/config preimage or afterimage drift'))
+        return prod,manifest,retry,source,source
+
+    def test_complete_independent_proof(self):
+        m.validate_independent(*self.fixture())
+
+    def test_missing_or_mismatched_independent_proof_refused(self):
+        changes=[lambda p:p.pop('independent_verification'),
+            lambda p:p.update(verification_source='uncommitted'),
+            lambda p:p['independent_verification'].update(status='FAIL'),
+            lambda p:p['independent_verification'].update(workers=11),
+            lambda p:p['independent_verification'].update(manifest_sha256='0'*64),
+            lambda p:p['independent_verification'].update(adapter_sha256='0'*64),
+            lambda p:p['independent_verification'].update(prepared_sha256='0'*64),
+            lambda p:p['independent_verification'].update(deployed_sha256=''),
+            lambda p:p['independent_verification'].update(policy_sha256='0'*64),
+            lambda p:p['independent_verification'].update(preimages_sha256='0'*64),
+            lambda p:p['independent_verification']['historical_guard'].update(items=231),
+            lambda p:p['independent_verification']['historical_guard'].update(zones=55),
+            lambda p:p['independent_verification']['historical_guard'].update(changed_items=229),
+            lambda p:p['independent_verification']['historical_guard'].update(changed_stat_fields=838),
+            lambda p:p['independent_verification']['historical_sources'].update(**{'rollout.py':'0'*64}),
+            lambda p:p['independent_verification']['contracts'].update(content=613),
+            lambda p:p['independent_verification']['contracts']['lantern'].update(items=127),
+            lambda p:p['independent_verification']['aa_catalog_preservation'].update(status='FAIL'),
+            lambda p:p['independent_verification'].update(started='')]
+        for change in changes:
+            args=self.fixture();change(args[0])
+            with self.subTest(change=change),self.assertRaises((AssertionError,KeyError)):m.validate_independent(*args)
+
+    def test_recorded_commit_bytes_and_current_verifier_must_match(self):
+        args=list(self.fixture());args[-1]=b'# Different committed source\n'
+        with self.assertRaises(AssertionError):m.validate_independent(*args)
+        args=list(self.fixture());args[-2]=b'# Changed current source\n'
+        with self.assertRaises(AssertionError):m.validate_independent(*args)
+
+    def test_loader_uses_recorded_revision_and_exact_current_bytes(self):
+        prod,manifest,retry,source,_=self.fixture()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/m.ADAPTER_PATH;path.parent.mkdir(parents=True);path.write_bytes(source)
+            with patch.object(m.subprocess,'check_output',return_value=source) as git:
+                m.load_independent(root,prod,manifest,retry)
+                git.assert_called_once_with(['git','show',prod['verification_source']+':'+m.ADAPTER_PATH],cwd=root,timeout=30)
+
+    def test_main_requires_independent_gate_before_rendering(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);report=root/'balance/current-aa/RESULTS.md';report.parent.mkdir(parents=True);report.write_text('Scope')
+            with patch.object(m,'HERE',root),patch.object(m,'ROOT',root),patch.object(m,'read',return_value={}),\
+                 patch.object(m,'sha',return_value='a'*64),patch.object(m,'validate'),patch.object(m,'validate_blaze'),\
+                 patch.object(m,'load_bindings',return_value={'production_manifest':{}}),patch.object(m,'validate_bindings'),\
+                 patch.object(m,'load_retry',return_value={}),patch.object(m,'load_independent',side_effect=AssertionError('Rejected proof')) as gate,\
+                 patch.object(m,'render') as render:
+                with self.assertRaisesRegex(AssertionError,'Rejected proof'):m.main()
+                gate.assert_called_once_with(root,{},{},{})
+                render.assert_not_called()
+
+
 class EvidenceTests(unittest.TestCase):
+    def test_reviewed_passage_replacement_rejects_unreviewed_or_duplicate_input(self):
+        self.assertEqual(m.reviewed_replacement('old','old','new'),'new')
+        self.assertEqual(m.reviewed_replacement('new','old','new'),'new')
+        for text in ('unknown','old old','new new'):
+            with self.subTest(text=text),self.assertRaises(AssertionError):m.reviewed_replacement(text,'old','new')
+
+    def test_actual_readme_and_milestone_finalize_without_stale_claims(self):
+        readme=m.finalized_readme((m.HERE/'README.md').read_text(encoding='utf8'))
+        report=m.finalized_milestone((m.ROOT/'docs/milestones/phase-20261205-item-stat-rounding-report.md').read_text(encoding='utf8'))
+        for stale in ('Candidate; not deployed.','held on test','Initial test hold','first test activation',
+                      'recovery restores','required before promotion','eventual recovery/deployment'):
+            self.assertNotIn(stale,readme)
+        for expected in ('Initial LocalDev hold','recovery restored','completed independent runtime verification',
+                         'Player acceptance remains open'):
+            self.assertIn(expected,readme)
+        for stale in ('The candidate changes216965of269661','Each cache checks','Source is on dev/test'):
+            self.assertNotIn(stale,report)
+        for expected in ('269,661 eligible LocalDev','269,662 on production','324,798 cache records (107,833 unchanged)',
+                         'production verified 324,799','107,834 unchanged','420 pre-AA','36-case current-AA',
+                         'four controlled Mana Blaze','No full-build parity or human QA claim'):
+            self.assertIn(expected,report)
+        self.assertEqual(m.finalized_readme(readme),readme)
+        self.assertEqual(m.finalized_milestone(report),report)
+
     def test_controlled_blaze_requires_complete_landed_bound_pairs(self):
         cases=[arm+'-'+profile+'-mana-blaze' for arm in ('before','after') for profile in ('aug-palwarwiz','war-clr-wiz')]
         result=dict(status='PASS',complete=True,native_damage_landed=True,cases=cases,count=4,expected_count=4,
@@ -327,8 +431,9 @@ class EvidenceTests(unittest.TestCase):
             (root/'CHANGES.md').write_text(aa+rounding, encoding='utf8')
             (root/'docs/status.md').write_text(aa+rounding, encoding='utf8')
             (here/'release-status.json').write_text('{}')
-            (here/'README.md').write_text('Candidate; not deployed.\n')
-            (root/'docs/milestones/phase-20261205-item-stat-rounding-report.md').write_text('# Report\n')
+            (here/'README.md').write_text((m.HERE/'README.md').read_text(encoding='utf8'),encoding='utf8')
+            (root/'docs/milestones/phase-20261205-item-stat-rounding-report.md').write_text(
+                (m.ROOT/'docs/milestones/phase-20261205-item-stat-rounding-report.md').read_text(encoding='utf8'),encoding='utf8')
             local, prod, _, matrix, _, _ = receipts()
             updates = m.render(root, here, local, prod, matrix, dict(dev='a'*40, test='b'*40))
             self.assertEqual(len(updates), 5)
