@@ -1,0 +1,8 @@
+{
+  "result": "COPY VERIFIED",
+  "source": "/opt/nightcap/releases/sympathetic-clicks-20261113-v1",
+  "destination": "/mnt/archive/item-stat-rounding-20261205/retained-sympathetic/sympathetic-clicks-20261113-v1",
+  "entries": 59,
+  "bytes": 681547567,
+  "inventory_sha256": "bf864ec922925420912a6b53a1fa4427c7681ed5dbf5e70663ea2e3f9b78482d"
+}
