@@ -1,4 +1,6 @@
-## December 5, 2026 · THJ alternate advancement candidate
+## December 5, 2026 · THJ alternate advancement on main
+
+Promoted the AA implementation to main at `32313f239`. The production image passed its native dependency checks on OVH. The production-content clone passed forward, replay and rollback, including preservation of AA wallets and earned ranks. The signed RoF2 pair is prepared locally. Game activation, launcher publication and player acceptance are pending. [OVH preparation and status](docs/releases/thj-aa-completion/ops/README.md)
 
 Added five abilities, restored combat lines and rank chains, corrected access for nineteen archived class masks, and enabled thirteen one-charge glyphs. The curated catalog now covers 2,111 ranks in 573 families. Thirty-four reward families use verified account, trial, faction, scroll or book requirements. Thirteen archive-only reward families await evidence of a THJ award route. Ancient Attunement continues to return players to the East Commonlands tunnel. Classic execute damage is bounded on ordinary targets and excludes protected encounters. RoF2 builds with over 100 eligible activated abilities retain independent server deadlines. This candidate pairs world, zone, quests, guarded content updates, caches and two client assets. Production and player acceptance are pending. [Scope, pairing and in-game QA](docs/releases/thj-aa-completion/README.md)
 

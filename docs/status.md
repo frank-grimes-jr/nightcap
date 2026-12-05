@@ -1,4 +1,6 @@
-## December 5, 2026 · THJ AA completion candidate
+## December 5, 2026 · THJ AA completion on main
+
+Main `32313f239` contains the AA release. OVH has the privately staged game image. The running game and public launcher still use the December 4 release. Both retained recall bindings were verified in production PEQ, including Ancient Attunement to East Commonlands. [Production receipt](releases/thj-aa-completion/ops/production-status.json)
 
 The December 5 candidate covers 2,111 ranks in 573 Nightcap families. It adds five abilities, expands combat chains, corrects class access and restores one-charge glyphs and corroborated grant routes. Thirteen archive-only rewards remain recorded for research. The paired release requires world, zone, quest Lua, AA/item/spell content, caches and both RoF2 text assets. Commonlands recall remains available. Production deployment and in-game acceptance are pending. [Scope and QA](releases/thj-aa-completion/README.md)
 

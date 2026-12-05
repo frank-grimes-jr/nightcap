@@ -1,6 +1,8 @@
 # December 5 · THJ alternate advancement
 
-The comparison starts at Nightcap main `1884c7694` and the 566 named families in the [archived THJ builder](../thj-all-class-aa-20261019/thj-ranks.json). This is a test candidate. Production deployment, public client and wiki publication, player verification and balance acceptance are separate.
+Main contains the AA implementation at `32313f239`. OVH has a staged game image built against the December 4 production reward contract. The three content migrations, both rollback paths and the merged production quests passed rehearsal. The running game and public launcher still use the December 4 release. Player verification and balance acceptance are pending. [Production receipt](ops/production-status.json)
+
+The comparison starts at Nightcap main `1884c7694` and the 566 named families in the [archived THJ builder](../thj-all-class-aa-20261019/thj-ranks.json).
 
 ## What players can learn
 

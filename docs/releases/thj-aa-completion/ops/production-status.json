@@ -1,0 +1,42 @@
+{
+  "captured_utc": "2026-12-05T16:22:07.754279+00:00",
+  "source": "32313f239e7a385b71d6095b8b42b5d07689904a",
+  "candidate_image": {
+    "base": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
+    "target": "sha256:b92fdb4f526630047379345918687e846ab8c26d292dafd641ad07486e1bc946",
+    "binaries": {
+      "zone": "1e116cbbc9bde7ac1ba580d737704d078cd6e89b130f9fbff479e1fcd026feef",
+      "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+      "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c"
+    }
+  },
+  "active_game": {
+    "image": "sha256:906dbf290c41d3b333dac82680ea1127728cf725f9ac50ec97a4e9fe8d119460",
+    "running": true,
+    "health": "healthy",
+    "started": "2026-12-04T20:03:43.391325049Z",
+    "restarts": 0
+  },
+  "access_gateway": {
+    "image": "sha256:2f3b9fc4d88afbb9612f7e1bb1202a31c6e975b1df4a76337cc280ac431ca36d",
+    "running": true,
+    "health": null,
+    "started": "2026-12-04T20:04:59.136300632Z",
+    "restarts": 0
+  },
+  "public_client_release": 2026120401,
+  "public_client_sha256": "0102cc8e0a8d9eee2e9e7881d50676b0d3f0c9a9480611429f81a0a3adb4da2c",
+  "recall": {
+    "family": 2220,
+    "rank": 22200,
+    "spell": 42604,
+    "destination": "ecommons"
+  },
+  "staged_inputs_sha256": "5ba9d74884bf1b2d74ef633977a7cc7a331862b90ee116106fb38ef9e119f6e6",
+  "prepared": false,
+  "actor": "OVH production",
+  "manual_player_qa": "pending",
+  "wiki_publication": "pending",
+  "gameplay_activated": false,
+  "authorization_pending": "Paired RoF2 archive staging and launcher publication"
+}
