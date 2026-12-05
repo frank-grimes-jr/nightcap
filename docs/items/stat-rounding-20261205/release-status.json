@@ -1,9 +1,9 @@
 {
-  "boundary": "Candidate on dev/test: policy, synthetic SQL and420native cases pass with remaining build limitations documented. Fresh production capture passed. LocalDev baseline needs an explicit historical-restart pin; full cache rehearsals and runtime deployment remain pending. Player acceptance and wiki publication remain open.",
+  "boundary": "Candidate on dev/test. Policy, synthetic SQL, 420 native cases and both full-cache forward/replay/rollback rehearsals passed. LocalDev v1 applied exact approved SQL/cache but safely held before opening: 58 compiled custom-item content checks retain old stat values. Native dungeon CatalogReady also consumes these checks, so a Python-only check update is insufficient. Guarded LocalDev recovery is running. Main and production are unchanged; native contract compatibility must be fixed before promotion. Player acceptance and wiki publication remain open.",
   "feature": "ddf415b72",
   "dev": "32e7dca9e",
   "test": "1621c581a",
   "main": "not promoted",
-  "local_runtime": "not installed",
+  "local_runtime": "v1 held before opening; guarded recovery running",
   "production_runtime": "not installed"
 }
