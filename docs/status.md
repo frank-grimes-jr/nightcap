@@ -1,3 +1,7 @@
+## December 6, 2026 · Twin Grip automatic Dual Wield in testing
+
+A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+
 ## December 6, 2026 · Narrow rounding correction in validation
 
 The owner confirmed that only HP, mana, Healing Amount and Spell Damage should
