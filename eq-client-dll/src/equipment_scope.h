@@ -2,6 +2,13 @@
 #include <cstdint>
 
 namespace nightcap {
+constexpr int kPrimaryHand = 13;
+constexpr int kSecondaryHand = 14;
+inline bool IsTwinGripType(int type) {
+    // RoF2 item types for two-handed slashing, blunt and piercing.
+    return type == 1 || type == 4 || type == 35;
+}
+
 // Local to the calling thread and active item. Never stored in client item data.
 inline const void*& ActiveEquipItem() {
     static thread_local const void* item = nullptr;

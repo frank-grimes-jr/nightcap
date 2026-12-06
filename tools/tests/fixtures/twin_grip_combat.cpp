@@ -23,6 +23,7 @@ struct ItemInstance {
 	bool IsWeapon() const { return item.Damage && item.Delay; }
 	bool IsClassCommon() const { return item.IsClassCommon(); }
 	bool IsEquipable(int slot) const { return primary_slot && slot==invslot::slotPrimary; }
+	bool IsSlotAllowed(int slot) const { return IsEquipable(slot); }
 	int GetItemRequiredLevel(bool augments) const { assert(augments); return required_level; }
 };
 }

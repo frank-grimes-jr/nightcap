@@ -12,6 +12,7 @@ int main() {
     assert(!state.Matches(8,"Zozobra"));
     assert(!state.Matches(7,"Other"));
     assert(state.Classes() == "SHM/WAR/ENC");
+    assert(state.Consume("[NCUI1]G|1|22|202|0|7|1") && !state.TwinGrip());
     assert(state.Consume("[NCUI1]A|1|22|202|0|7|123|1024"));
     assert(state.AAClasses(123) == "SHM");
     assert(state.AAClasses(124) == "Unknown");
@@ -43,7 +44,14 @@ int main() {
     // A Chronicler adoption starts a new generation. All AA metadata must
     // follow that generation so the chat handler consumes each control line.
     assert(state.Consume("[NCUI1]S|1|42|22|0|7|16|0|0|Testchar"));
+    assert(!state.TwinGrip());
+    assert(state.Consume("[NCUI1]G|1|42|22|0|7|1") && state.TwinGrip());
+    assert(!state.Consume("[NCUI1]G|1|42|22|0|8|0") && state.TwinGrip());
+    assert(!state.Consume("[NCUI1]G|1|42|22|0|7|2"));
     assert(state.Consume("[NCUI1]S|2|42|22|0|7|16|17|0|Testchar"));
+    assert(!state.TwinGrip() && !state.Consume("[NCUI1]G|1|42|22|0|7|1"));
+    assert(state.Consume("[NCUI1]G|2|42|22|0|7|1") && state.TwinGrip());
+    assert(state.Consume("[NCUI1]G|2|42|22|0|7|0") && !state.TwinGrip());
     assert(state.Classes() == "BER/CRW/---");
     assert(state.Consume("[NCUI1]A|2|42|22|0|7|123|65536"));
     assert(state.Consume("[NCUI1]B|2|42|22|0|7|1"));
@@ -51,5 +59,8 @@ int main() {
     assert(state.Consume("[NCUI1]E|2|42|22|0|7"));
     assert(state.AAClasses(123) == "BER");
     assert(state.RecommendationsReady() && state.RecommendationCount() == 1);
+    assert(state.Consume("[NCUI1]G|2|42|22|0|7|1"));
+    state.Clear();
+    assert(!state.TwinGrip());
     std::cout << "UI state controls passed\n";
 }

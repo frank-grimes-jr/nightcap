@@ -55,7 +55,7 @@ static void Jump(BYTE* site,const void* target) {
     site[0]=0xe9;
     *reinterpret_cast<int32_t*>(site+1)=static_cast<int32_t>(reinterpret_cast<uintptr_t>(target)-reinterpret_cast<uintptr_t>(site+5));
 }
-struct Item { uint32_t Classes=33225,Slots=4196352,Races=65535,AugType=0,ItemClass=0; int type=19,spell=0; };
+struct Item { uint32_t Classes=33225,Slots=4196352,Races=65535,AugType=0,ItemClass=0; int type=19,spell=0,damage=1; };
 static BYTE* native_profile=nullptr;
 static bool deity_ok=true,level_ok=true,restriction_ok=true;
 static void* __fastcall Profile(void*,void*) { return native_profile; }
@@ -65,7 +65,8 @@ static int __fastcall ItemSpell(void* self,void*,int) { return static_cast<Item*
 static uint32_t __fastcall Classes(void* self,void*,bool,bool) { return static_cast<Item*>(self)->Classes; }
 static uint32_t __fastcall Slots(void* self,void*,bool) { return static_cast<Item*>(self)->Slots; }
 static int __fastcall Range(void*,void*,bool) { return 205; }
-static BYTE __fastcall SlotAvailable(void*,void*,int slot) { return slot>=0&&slot<=22&&slot!=21; }
+static int unavailable_slot=-1;
+static BYTE __fastcall SlotAvailable(void*,void*,int slot) { return slot>=0&&slot<=22&&slot!=21&&slot!=unavailable_slot; }
 static BYTE __fastcall Deity(void*,void*,const void*,bool) { return deity_ok; }
 static BYTE __fastcall Level(void*,void*,const void*,bool) { return level_ok; }
 static uint32_t __fastcall Races(void* self,void*,bool,bool) { return static_cast<Item*>(self)->Races; }
@@ -76,7 +77,9 @@ static bool dual_wield=true;
 static void* __fastcall Inventory(void*,void*,void** out,int slot) { *out=worn[slot];return out; }
 static void* __fastcall Assign(void** self,void*,void** src) { *self=*src;return self; }
 static void __fastcall Release(void** self,void*) { *self=nullptr; }
-static BYTE __fastcall Weapon(Item* self,void*) { return self->type==0||self->type==45; }
+static BYTE __fastcall Weapon(Item* self,void*) {
+    return self->damage>0 && (self->type==0||self->type==45||self->type==1||self->type==4||self->type==35);
+}
 static BYTE __fastcall HasSkill(void*,void*,int skill) { return skill==22&&dual_wield; }
 static BYTE __fastcall Restriction(void*,void*,const void*,bool,bool) { return restriction_ok; }
 static __declspec(naked) void InspectNative(BYTE*,void*,void*) {
@@ -108,11 +111,21 @@ static DWORD Inspect(BYTE* site,void* item_ref) {
     InspectNative(site,item_ref,window);
     return *reinterpret_cast<DWORD*>(label+0x12c);
 }
+#include "twin-grip-cursor.h"
+
 int main(int argc,char** argv) {
     Check(argc==2,"usage: equipment-native eqgame.exe");
     using namespace nightcap::client_ui;
     BYTE* image=LoadClient(argv[1]);
     g_eq_base=base=reinterpret_cast<uintptr_t>(image);
+    for (uintptr_t site : {kEquipHandCallRva,kCursorHandCallRva,kEquipSlotsCallRva,kEquipHandRva+3,
+                           kEquipSlotAvailableRva,kEquipInventoryItemRva,kEquipReleaseItemRva,kEquipWeaponRva,kEquipSlotsRva}) {
+        image[site]^=1;
+        Expect(!ApplyEquipSubmissionPatches(base,true),"reject drift before installing equipment hooks");
+        Expect(!memcmp(image+kEquipClassMaskCallRva,kExpectedEquipClassMaskCall,5),
+               "failed preflight preserves original class accessor");
+        image[site]^=1;
+    }
     Check(ApplyEquipSubmissionPatches(base,true),"install actual production equipment pair");
     // The inventory placement redirect is installed with the spell UI group.
     Check(ApplyGuardedRelativeCall(base,kScrollPlacementCanUseRva,kExpectedScrollPlacementCanUse,
@@ -254,6 +267,90 @@ int main(int argc,char** argv) {
     Expect(!equip(character,&ref,11,false,true),"missing identity cannot grant off-primary equip");
     item.Classes=4;
     Expect(equip(character,&ref,11,false,true)!=0,"missing metadata preserves native primary eligibility");
+    // The cursor caller and CanEquipItem share the same hand predicate. Exercise
+    // both paths without training or faking a Dual Wield skill on a Berserker.
+    auto cursor_site=image+kCursorHandCallRva;
+    using HandCheck=BYTE (__thiscall*)(void*,int,const void*);
+    auto hand_check=reinterpret_cast<HandCheck>(cursor_site+5+*reinterpret_cast<int32_t*>(cursor_site+1));
+    auto allowed=[&](int slot) {
+        return hand_check(character,slot,&ref) && equip(character,&ref,slot,false,true);
+    };
+    auto denied=[&](int slot) {
+        return !hand_check(character,slot,&ref) && !equip(character,&ref,slot,false,true);
+    };
+    dual_wield=false;
+    profile[0x3374]=16;
+    Check(state.Consume("[NCUI1]S|5|29|22|0|7|16|0|0|Palwar"),"pure Berserker snapshot");
+    item=Item{};
+    item.Classes=1u<<15;
+    item.Slots=1u<<13;
+    item.type=1;
+    Item primary=item,secondary=item;
+    worn[13]=&primary;
+    Expect(denied(14),"Berserker without Twin Grip cannot equip a second two-hander");
+    Check(state.Consume("[NCUI1]G|5|29|22|0|7|1"),"server confirms Twin Grip");
+    TwinGripCursorFixture(image,character,&item);
+    for(int first : {1,4,35}) {
+        for(int incoming : {1,4,35}) {
+            primary.type=secondary.type=first;
+            item.type=incoming;
+            worn[14]=nullptr;
+            Expect(allowed(14),"all nine combinations allow a two-handed Secondary");
+            worn[14]=&secondary;
+            Expect(allowed(14),"occupied Secondary accepts a replacement");
+            Expect(allowed(13),"occupied Primary accepts a replacement");
+            Expect(item.Slots==(1u<<13)&&primary.Slots==(1u<<13)&&secondary.Slots==(1u<<13),
+                "Twin Grip never mutates stored slot masks");
+        }
+    }
+    worn[14]=nullptr;
+    worn[13]=nullptr;
+    Expect(denied(14),"a two-handed offhand needs a primary");
+    Expect(allowed(13),"ordinary two-hander can enter empty Primary");
+    worn[13]=&primary;
+    for(int type : {0,3,5,8,10,19,45,54}) {
+        primary.type=type;
+        Expect(denied(14),"non-two-handed primary cannot grant a paired offhand");
+        primary.type=1;
+        item.type=type; item.Slots=(1u<<13)|(1u<<14);
+        Expect(denied(14),"non-two-handed Secondary cannot coexist with two-handed Primary");
+        worn[14]=&secondary;
+        Expect(denied(13),"non-two-handed Primary cannot coexist with two-handed Secondary");
+        worn[14]=nullptr;
+        item.type=1;item.Slots=1u<<13;
+    }
+    for(Item* candidate : {&primary,&item}) {
+        const auto saved=*candidate;
+        candidate->damage=0;
+        Expect(denied(14),"zero-damage item is ineligible");
+        *candidate=saved; candidate->Slots=1u<<14;
+        Expect(denied(14),"both weapons must have an eligible Primary mask");
+        *candidate=saved; candidate->Classes=1u<<10;
+        Expect(denied(14),"both weapons must match a held class");
+        *candidate=saved; candidate->Races=1;
+        Expect(denied(14),"both weapons must match the player's race");
+        *candidate=saved;
+    }
+    for(bool* gate : {&deity_ok,&level_ok,&restriction_ok}) {
+        *gate=false;
+        Expect(denied(14),"native deity, required level and restriction gates are preserved");
+        *gate=true;
+    }
+    unavailable_slot=14;
+    Expect(denied(14),"unavailable Secondary remains blocked");
+    unavailable_slot=-1;
+    *reinterpret_cast<uint32_t*>(player+0x148)=8;
+    Expect(denied(14),"stale spawn identity cannot authorize a second two-hander");
+    *reinterpret_cast<uint32_t*>(player+0x148)=7;
+    Check(state.Consume("[NCUI1]G|5|29|22|0|7|0"),"Twin Grip revoked");
+    Expect(denied(14),"revocation immediately closes the exception");
+    Check(state.Consume("[NCUI1]S|6|29|22|0|7|3|9|16|Palwar"),"Paladin/Rogue/Berserker snapshot");
+    profile[0x3374]=3;
+    Check(state.Consume("[NCUI1]G|6|29|22|0|7|1"),"tertiary Berserker Twin Grip");
+    primary.Classes=4;
+    Expect(allowed(14),"Paladin primary and Berserker-only offhand use their own class masks");
+    Check(state.Consume("[NCUI1]S|7|29|22|0|7|3|9|0|Palwar"),"Berserker released");
+    Expect(denied(14),"release immediately closes the exception");
     Expect(nightcap::ActiveEquipItem()==nullptr&&ActiveSpellItem()==nullptr,"scopes restored");
     std::cout << checks << " native equipment checks; " << failures << " failures\n";
     VirtualFree(image,0,MEM_RELEASE);
