@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "target": "local",
+  "baseline": "f48924f19aca10676f9aeab3a0c38b9045d69260962408e33abe7102118c620c",
+  "zone": "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83",
+  "unstripped": "ece095b85963457e9045faad4d827d7194acdba031e3d3aa55b1ed7a48bb7af1",
+  "retained_inputs": 143,
+  "source_before": "f5da2bcc8e36389ed61070ed7e4b672424a540654ef2d2a53eec67bb968470d7",
+  "source_after": "c0d2c6decd369f7e183b872902220faea8c40331125609dd9a67c775d9fae18f",
+  "catalog_sha256": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+  "patch_sha256": "45547b5b527f786fc937157c95a3a7f9bb2aad8073cd613d004e7b1d2bfc8f6c",
+  "vfs_sha256": "9b2f3cded1d5f66c8b19ead7ccfd188e1aa95f3294d6711e96eec8d7c9463a92",
+  "strip_proof": {
+    "program_headers_unchanged": true,
+    "allocated_sections_unchanged": 30,
+    "load_segments": [
+      {
+        "offset": 0,
+        "size": 1923576,
+        "flags": 4,
+        "normalized_sha256": "d6c6eebdc73056b6c48f8e02e7e7485204dea424f0a23ec8368736520cc704bd"
+      },
+      {
+        "offset": 1925120,
+        "size": 31855877,
+        "flags": 5,
+        "normalized_sha256": "9eb5beb52100ae8f322758b9be41dc0e03cdda527c6963b6f471ee619223607b"
+      },
+      {
+        "offset": 33783808,
+        "size": 10048012,
+        "flags": 4,
+        "normalized_sha256": "f6ac849fb21674558d3875e66733a6cf89ca1804b547b929efce460ff5ff9b2f"
+      },
+      {
+        "offset": 43835120,
+        "size": 1022864,
+        "flags": 6,
+        "normalized_sha256": "b2c0d99534f4d99aca29769da3431e569c4751b394b38d4943b8c8cd91096e9f"
+      }
+    ],
+    "changed_load_header_metadata_offsets": [
+      40,
+      41,
+      60,
+      62
+    ],
+    "removed_sections": [
+      ".debug_frame"
+    ],
+    "note": "Only ELF section-table locator/count fields differ inside mapped bytes; all compiled allocated sections and executable segment bytes are identical."
+  },
+  "dependencies": "PASS",
+  "missing_config_smoke": "PASS before any DB connection",
+  "header_inputs": {
+    "/tmp/heroic-shield-ac-20261203-local/candidate/source/zone/mob.h": "a867de479a64ca1d93893a9f70ca0665550f4c7222a5ae4c8ac930b85a75e4b0",
+    "/tmp/nightcap-sympathetic-shipping-20261113/source/zone/nightcap_sympathetic.h": "c1b2800a64fdb2c41827e52bd8fdd3a6149f9eea992e26a8376e872ab98a9b3b",
+    "/tmp/nightcap-sympathetic-shipping-20261113/source/zone/nightcap_sympathetic_eras.h": "6c34407e408e13f1a9b259bcdb03ac8e830890fe4a2730f2916ba62222bf1c99",
+    "/tmp/nightcap-thj-combat-20261113/shipping/combined/source/common/nightcap_melee.h": "526d0ef9ae87306f0b6e48240a44a33999b5d2fba2869b6021117d245e519b41",
+    "/tmp/nightcap-heroic-cast-sources-20261114/shipping/candidate/source/zone/nightcap_heroic_cast.h": "024a20ad92521ccd74493cb23d00f31dfb52cae0b1d5fc604b76338a9cdc2f90",
+    "/tmp/nightcap-heroic-cast-sources-20261114/shipping/candidate/source/zone/raid_augment_delivery.h": "25a626f684a73c0f3754a64a40e0643a3547476c70140f99eb4ac801841d0b06",
+    "/tmp/bag-sort-native-20261130/candidate/client.h": "cc0f4bcdbc07e4eb592db4e4292f26a41d7030b029341812d4f90e011494c80a",
+    "/tmp/nightcap-fixed-aa-duration-20261114/shipping/candidate/source/zone/nightcap_fixed_aa_duration.h": "8ad16c47389a7c8fd17ec35b056d58fa288cc958010ef45c4be0cc7e0c646e98",
+    "/tmp/bag-sort-native-20261130/candidate/command.h": "4013084f5a4a548d4e48070dc588c4645a7dac3e90bf5d80211ef93def936f40",
+    "/tmp/nightcap-titles-live-20261114-v1/candidate/source/common/earned_title_policy.h": "3e821bff5f4949670a60745f58da2318960ceab6f9b99393edf9fa5ab9e85f34",
+    "/tmp/nightcap-titles-live-20261114-v1/candidate/source/common/earned_title_catalog.h": "b17e926c5c2bc18a8c6e4c231bbdcb22858d6cb63e99beebd305d928da4b8156",
+    "/tmp/nightcap-titles-automatic-20261114-v2/candidate/source/zone/earned_titles.h": "59ea7ae936868e365a48015237bcb721b326ff1c2de047f0a32649eca510ce71",
+    "/tmp/nightcap-rest-test-20261114/shipping/source/common/ruletypes.h": "a5dfde9f61710644ae71f2650e6fc08c95d7450aa4ef3897cdbed3899da93cc0",
+    "/tmp/nightcap-rest-test-20261114/shipping/source/zone/nightcap_rest.h": "81dc6c607b5ee4c2d939cc0e8c5eba531b5a27d83745c9d82281ecbaf871f51f",
+    "/tmp/nightcap-classic-stack-20261114/titles-candidate/source/common/item_instance.h": "b66fc97384244bada4986748ac9619ca6a122e67322c619cb03a3f65d9482794",
+    "/tmp/nightcap-aa-availability-20261120/aa_availability.h": "b9d5aa7d6c0b0a23335a39bc310e30c9f27c8f93b85e6d5286a273164d3f73cc",
+    "/tmp/nightcap-ornaments-shipping-20261121/candidate/source/common/visible_ornaments.h": "7893179f53c17b73a0ded493d231894e2d31baa29d1362c1bf95285077239d1f",
+    "/tmp/nightcap-ornaments-shipping-20261121/candidate/source/zone/advanced_loot_inventory.h": "f3da731f4a383e1b873bd9187ea877db0750786c1836e476a99400cbd498d7a3",
+    "/tmp/nightcap-ornaments-shipping-20261121/candidate/source/zone/npc.h": "b6e0f8015904d974ee25a8e02bb17f794d4e35a6325839dd11b79d179769bf85",
+    "/tmp/nightcap-ornaments-shipping-20261121/candidate/source/zone/zone_hunt.h": "755fdb20cc3224b917f6077e95d2a772efafabb48284224569a8a92f3d90fa97",
+    "/tmp/cairnwright-effect.DBClgp63/candidate/source/common/spell_class_catalog.h": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+    "/tmp/cairnwright-effect.DBClgp63/candidate/source/common/cairnwright.h": "d82f03ef0eda83c779db76c1a3201ff014f61968caac7111ba56a83642da8870",
+    "/tmp/classic-qa-build-20261127/candidate/source/common/imitate_death.h": "b79805cc95cb279dbd75320e188deb20f2d485a2846ff49576f1c1d24ea1ecfa",
+    "/tmp/nightcap-item-stat-rounding-scope-20261206-v2/local/headers/dungeon_contract.h": "2f06ddcc5253f3de0df703604ec693948e14836fc11a76b9b269a69dac402bda",
+    "/tmp/bag-sort-native-20261130/candidate/bag_sort.h": "da9004a0ab003baac793ed6befe181304747ce0ed2bd346b371388d36205bce3",
+    "/tmp/bag-sort-native-20261130/candidate/bag_sort_storage.h": "ea186080057851293f854ac90ee47b571f7340afb8e8fe8b1c0dfb7cb9d565b3",
+    "/tmp/nightcap-item-stat-rounding-scope-20261206-v2/local/headers/last_lantern_catalog.h": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056"
+  },
+  "scope": "Shipping candidate; separate runtime/cast tests and deployment still required"
+}

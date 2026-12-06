@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "target": "production",
+  "baseline": "b58d6d6dc5442719907cd8e65844374626df8cc91bdf9325b41664b8f8369f30",
+  "zone": "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7",
+  "unstripped": "352361cecb30ee34d94ed2022be83d25129539c0695d271b15d0fb26485f37e4",
+  "retained_inputs": 143,
+  "source_before": "f3240c74e60d2da5f1e551de5fa3703a5f8f5c8989def2b6e385133cab7499e7",
+  "source_after": "d1ddb052e31f4a1adaf65b0522ba8fc1b1e91c6f64139ccd6edcc01d1dbad993",
+  "catalog_sha256": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+  "patch_sha256": "45547b5b527f786fc937157c95a3a7f9bb2aad8073cd613d004e7b1d2bfc8f6c",
+  "vfs_sha256": "ff2422aa2d401cfe4de30de7d764a9905ba383e6ed2ba7978cab4a82ae701c61",
+  "strip_proof": {
+    "program_headers_unchanged": true,
+    "allocated_sections_unchanged": 30,
+    "load_segments": [
+      {
+        "offset": 0,
+        "size": 1924224,
+        "flags": 4,
+        "normalized_sha256": "9a231cedbd25ca923844b4f5cb6bb759d14e26cd176a0f16744d0bf21f16cd2e"
+      },
+      {
+        "offset": 1925120,
+        "size": 31896837,
+        "flags": 5,
+        "normalized_sha256": "b084d7a021a547328a6e336ab6160e50bcfceb0d0730c138062da79ef447909f"
+      },
+      {
+        "offset": 33824768,
+        "size": 10069472,
+        "flags": 4,
+        "normalized_sha256": "d9ec68857766f6233c1856f5955cdaa63a3f1650014182d3f56898841b3b8284"
+      },
+      {
+        "offset": 43896352,
+        "size": 1023072,
+        "flags": 6,
+        "normalized_sha256": "1ed6fdb19b3d6e526c2d050d538bbcd9069cc025d56b194eb3f6c12b6177e435"
+      }
+    ],
+    "changed_load_header_metadata_offsets": [
+      41,
+      42,
+      43,
+      60,
+      62
+    ],
+    "removed_sections": [
+      ".debug_abbrev",
+      ".debug_addr",
+      ".debug_frame",
+      ".debug_info",
+      ".debug_line",
+      ".debug_line_str",
+      ".debug_loclists",
+      ".debug_rnglists",
+      ".debug_str",
+      ".debug_str_offsets"
+    ],
+    "note": "Only ELF section-table locator/count fields differ inside mapped bytes; all compiled allocated sections and executable segment bytes are identical."
+  },
+  "dependencies": "PASS",
+  "missing_config_smoke": "PASS before any DB connection",
+  "header_inputs": {
+    "/tmp/berserker-twin-grip-20261205/source/zone/mob.h": "b73ad27496398c91355b7042f2d60e1254f23c3414eafd26f06d8889ca6596be",
+    "/tmp/berserker-twin-grip-20261205/source/common/berserker_twin_grip_aa.h": "f250d3ca166418c3c0525561a32999a01f52c255064efc8e7d356636f767b27b",
+    "/tmp/berserker-twin-grip-20261205/source/common/nightcap_aa_policy.h": "0c15363df0ffc60da63e4c14af52d9ff10ae884532332d6e9ae29ff40e5a13ca",
+    "/tmp/twin-grip-native-20261206/v3/source/zone/client.h": "aa4cb017147ba755d0a708399fdf027a98dc4caff5d971736c291277ad1e8e04",
+    "/tmp/nightcap-item-stat-rounding-scope-20261206-v3/production/headers/dungeon_contract.h": "2f06ddcc5253f3de0df703604ec693948e14836fc11a76b9b269a69dac402bda",
+    "/tmp/nightcap-item-stat-rounding-scope-20261206-v3/production/headers/last_lantern_catalog.h": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056"
+  },
+  "scope": "Shipping candidate; separate runtime/cast tests and deployment still required"
+}

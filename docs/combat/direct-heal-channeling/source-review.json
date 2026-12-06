@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SOURCE_AND_NATIVE_REVIEW",
+  "date": "2026-12-06",
+  "review": "Independent read-only review plus primary integration review",
+  "attack_sha256": "7e6daabdb385104ab14f7a59ba2c87f5ac6c9cc72b038580074ea8d680022822",
+  "findings_resolved": [
+    "Require external attacker, exact SPELL_UNKNOWN, no tick or damage shield, explicit melee skill.",
+    "Preserve unsigned slot bounds and matching memorized spell identity.",
+    "Preserve actual Stun and original movement completion checks.",
+    "Exclude custom identities and non-gem, recourse, duration and mixed-effect delivery."
+  ],
+  "native_and_deployment": "Paired exact-current-cache native validation passed; deployment pending",
+  "focused_tests": {
+    "status": "PASS",
+    "count": 3,
+    "compiler": "MSVC /W4 /WX",
+    "scope": "Extracted actual source branches; baseline interruption contrast and controlled movement success/failure. Not a whole-runtime or encounter oracle."
+  },
+  "native_review": "Independent review verified 143 retained inputs and unchanged healing per landed cast; explicit fixture limitations in native/README.md"
+}
