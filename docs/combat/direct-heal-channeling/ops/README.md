@@ -70,13 +70,16 @@ before/after image construction and before/after full stopped backup.
 
 `python -B -m unittest discover -s docs/combat/direct-heal-channeling/ops -p test_binary_release.py -v`
 
-Thirteen tests cover successful ordering/no SQL, refusal of replay, preflight player
+Fourteen tests cover successful ordering/no SQL, refusal of replay, preflight player
 gating, seven lifecycle failure points with hold/no repeated startup, production
 promotion requirements, current remote ancestry, actual LocalDev receipt chains
 (including Windows newlines and tamper rejection), additive disk boundaries and
 forbidden migration methods.
 They also cover common prepared-receipt mismatch rejection, LocalDev envelope
 helper selection, and missing/mismatched native measurement/cache/result gates.
+The real authenticated LocalDev and production helper sets are copied into isolated
+temporary stages and instantiate the corrected policy without runtime IO. The
+regression also demonstrates rejection when its required projection is missing.
 Direct `--help` CLI smoke passes for capture, cache capture, package and release
 operator entrypoints. The operator is named `release_operator.py` to avoid
 shadowing Python's standard-library `operator` module.
@@ -101,3 +104,9 @@ Archive directories must exist before `prepare`; only create those fresh scoped
 paths after release coordination approves preparation. Any drift from the captured
 service generation, workers, content, caches, client or AA catalog requires a
 fresh reviewed capture/package version, never editing an immutable old receipt.
+
+The first LocalDev preparation stopped before runtime initialization because the
+package omitted the authenticated `projection.json` policy dependency. No image
+or service changed. The dependency is now included, and a regression constructs
+the actual policy from both environments' authenticated helper sets. Retain v1
+as failed evidence; use a fresh v2 package and archive after the corrected commit.

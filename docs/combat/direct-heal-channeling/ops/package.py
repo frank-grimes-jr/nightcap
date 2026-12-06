@@ -16,7 +16,7 @@ HELPERS = ('data_runtime.py', 'paired_runtime.py', 'local_runtime.py', 'snapshot
     'preservation.py', 'boot_config.py', 'common.py', 'world_count.py', 'isolated.py',
     'runtime-patterns.json', 'lantern_contract.py', 'world_start.py', 'public_float.py',
     'item_stat_rounding.py', 'baseline_content.py', 'content.py', 'correction_sql.py',
-    'aa_catalog.py', 'native_world_probe.py', 'correction.json.gz',
+    'aa_catalog.py', 'native_world_probe.py', 'correction.json.gz', 'projection.json',
     'runtime-contract-after.json', 'lantern-after.json')
 
 

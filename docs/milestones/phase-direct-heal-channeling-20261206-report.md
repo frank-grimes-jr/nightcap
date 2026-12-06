@@ -16,7 +16,7 @@ HoT, Bard and mixed-effect spells remain outside this exemption.
 
 ## Evidence and limits
 
-Three focused source tests and thirteen release-operator tests pass. Native
+Three focused source tests and fourteen release-operator tests pass. Native
 successors reproduce each actual baseline and replace only attack.o among 144
 link inputs. LocalDev paired native casting validation passes with current
 caches; production paired checks also pass with its exact current caches.
