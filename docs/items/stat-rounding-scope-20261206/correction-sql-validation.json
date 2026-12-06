@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "cases": [
+    "projected full-row target and forward",
+    "forward replay",
+    "negative zero int8 boundary FLOAT NULL and protected fields",
+    "full-row inverse",
+    "inverse replay",
+    "late protected drift atomic refusal",
+    "missing identity atomic refusal",
+    "late full-row postflight failure rolls back every target",
+    "late constraint failure rolls back every target",
+    "schema drift refusal"
+  ],
+  "image": "7f22313fc130",
+  "fixture": "synthetic networkless MariaDB",
+  "generator_sha256": "4ff1e0aafa54d68f9535c081d459c7efc124f2e94c8151cc3058fb9246cf090a",
+  "harness_sha256": "beaccfed39082563e058f1b96c2dc4a5173c0825eddd9ea6dd4826b7b6f9f8fc"
+}

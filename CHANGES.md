@@ -1,3 +1,23 @@
+## December 6, 2026 · Production rounding correction authorized
+
+The owner authorized main and server promotion after LocalDev verification. Fresh
+production capture confirms unchanged item definitions on the newer Twin Grip
+Dual Wield baseline. The correction preserves that native successor and signed
+game release 2026120602. Production rehearsal and activation are in progress;
+this entry is authorization, not deployment or manual gameplay acceptance.
+
+## December 6, 2026 · Narrow rounding correction verified on LocalDev/test
+
+Only HP, mana, Healing Amount and Spell Damage round on augments and verified
+upgraded gear. AC, ordinary attributes and heroics restore exact pre-rounding
+values; Normal equipment restores all original values, preserving earlier tuning.
+LocalDev installation and independent post-open verification passed for 207,225
+corrections with 117,573 definitions unchanged. Existing equipped/stored copies
+use these definitions without inventory replacement. Source merged through dev
+and test; owner gameplay QA remains open. Main and production are not promoted
+by this correction. Never replay the blanket migration.
+[Evidence and exact player checks](docs/items/stat-rounding-scope-20261206/README.md).
+
 ## December 6, 2026 · Automatic Dual Wield for Twin Grip deployed
 
 OVH reopened on gameplay commit feb854323 with 12 verified zone workers. Twin Grip now uses the Monk Dual Wield cap for the current level or a higher effective skill while two eligible weapons are equipped. Each arm uses its own animation. Both weapons keep their two-handed combat skills. Saved training, AA ownership and the existing gear and spell caches are unchanged. Fully exit EverQuest and press **Play** for the updated description in signed game release 2026120602. All 150 public assets passed verification. In-game animation and balance checks remain open. [Release verification](docs/releases/berserker-twin-grip/dual-wield/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md#player-checks-for-this-change)

@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "scope": "Offline direct-value audit of final production correction plan; no runtime installation claim",
+  "inputs": {
+    "plan": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\production-plan-v3\\correction.json.gz",
+      "sha256": "0a679c9f5797c1979e80268633730bb93758e0cb67dd11ba9ce96af564c2f0bb"
+    },
+    "plan_summary": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\production-plan-v3\\summary.json",
+      "sha256": "e0e632dab279fdee01aa7faf183ee78607e9ae50b710ad3e63b4aaf8c1c088af"
+    },
+    "current_rows": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\production-current-v2\\items.jsonl.gz",
+      "sha256": "bfa5ec358acdde55e88b3bcef8abfe98a057c4898a1b6165bb751f72c12036e8"
+    },
+    "current_capture": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\production-current-v2\\capture.json",
+      "sha256": "2a0cf8ec69eb6f19640c353465f4892baa751e4f94f9ea54551224ac20df98d2"
+    },
+    "original": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-20261205\\artifacts\\stat-rounding-20261205\\production-preimages-v3.json.gz",
+      "sha256": "94d0efdaa10865611d27d0031866934de640eb233ff139a104b29593eeb5d347"
+    },
+    "classification_source": {
+      "path": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\tools\\item_bonus_scope.py",
+      "sha256": "62582f7c9bf24d0a1d212a9643825e58884f00b6ebe3840ba572e0f433fa505f"
+    }
+  },
+  "fields": {
+    "approved": [
+      "hp",
+      "mana",
+      "healamt",
+      "spelldmg"
+    ],
+    "restored_exact_original": [
+      "aagi",
+      "ac",
+      "acha",
+      "adex",
+      "aint",
+      "asta",
+      "astr",
+      "awis",
+      "heroic_agi",
+      "heroic_cha",
+      "heroic_cr",
+      "heroic_dex",
+      "heroic_dr",
+      "heroic_fr",
+      "heroic_int",
+      "heroic_mr",
+      "heroic_pr",
+      "heroic_sta",
+      "heroic_str",
+      "heroic_wis"
+    ]
+  },
+  "counts": {
+    "current_definitions": 324799,
+    "immutable_originals": 216965,
+    "correction_definitions": 207225,
+    "original_scope_counts": {
+      "augment": 32840,
+      "authored-tier": 565,
+      "outside": 43221,
+      "stock-tier": 140339
+    },
+    "correction_scope_counts": {
+      "augment": 26286,
+      "authored-tier": 536,
+      "outside": 43221,
+      "stock-tier": 137182
+    },
+    "eligible_original_definitions": 173744,
+    "eligible_corrected_definitions": 164004,
+    "approved_current_value_comparisons": 694976,
+    "approved_corrected_value_comparisons": 656016,
+    "approved_value_mismatches": 0,
+    "approved_bonus_losses_on_eligible_definitions": 0,
+    "excluded_exact_original_comparisons": 4339300,
+    "excluded_original_mismatches": 0,
+    "excluded_restoration_counts": {
+      "aagi": 94902,
+      "ac": 144102,
+      "acha": 87431,
+      "adex": 92931,
+      "aint": 93570,
+      "asta": 103417,
+      "astr": 99458,
+      "awis": 99269,
+      "heroic_agi": 73004,
+      "heroic_cha": 69813,
+      "heroic_cr": 28804,
+      "heroic_dex": 68919,
+      "heroic_dr": 27822,
+      "heroic_fr": 28254,
+      "heroic_int": 68284,
+      "heroic_mr": 28324,
+      "heroic_pr": 27347,
+      "heroic_sta": 76626,
+      "heroic_str": 76995,
+      "heroic_wis": 71527
+    },
+    "outside_definitions_with_approved_field_restoration": 17395,
+    "outside_approved_restoration_counts": {
+      "healamt": 11599,
+      "hp": 8815,
+      "mana": 7792,
+      "spelldmg": 12090
+    },
+    "definitions_outside_original_migration_untouched": 107834
+  },
+  "conclusions": [
+    "Every eligible augment or verified upgrade retains HP, mana, Healing Amount and Spell Damage exactly as in the fresh production broad-rounding capture.",
+    "Every approved-field reduction/restoration is confined to outside-scope definitions and equals its immutable pre-December-5 value.",
+    "All twenty excluded fields equal their immutable pre-December-5 values across all original migration definitions, including definitions requiring no correction.",
+    "Earlier intentional Classic tuning present in the immutable originals is preserved; this audit does not claim unchanged derived totals after attribute/heroic restoration."
+  ],
+  "method": "Compare plan before/after vectors directly with fresh capture and immutable originals; classify only for scope membership and verify plan labels. No rounding-policy recomputation used as the expected stat value.",
+  "runtime_writes": false
+}
