@@ -1,21 +1,22 @@
 {
   "status": "PASS",
-  "scope": "Operator source review and offline tests only; no release images prepared or deployed",
-  "tests": 13,
-  "test_log_sha256": "899494e2f2f78a8061e8fbd25296114b0caf58cf9d6c81dde3f454132cdd1d2e",
+  "tests": 14,
+  "seconds": 65.199,
+  "command": "python -B -m unittest discover -s docs/combat/direct-heal-channeling/ops -p test_binary_release.py -q",
+  "added_regression": "Copies actual authenticated LocalDev+production helper sets and instantiates content.Policy; missing projection demonstrably rejected",
   "cli_help": [
     "capture.py",
     "capture_caches.py",
     "package.py",
     "release_operator.py"
   ],
-  "independent_review": "spell_access_audit reviewed prior findings closed; root reviewed added gates; current negative tests extend coverage",
+  "scope": "Packaging correction only; no native/gameplay changes or runtime activation",
   "source_files": {
     "binary_release.py": "8a4623444a978540541fac011da58674877a1a3956598b9e74548a20b882c860",
     "capture.py": "12b2a75210db4bc8f88f7338f98b45bfbc94f131e6e0e091f251989752e53805",
     "capture_caches.py": "93ade05a7083aa97673df0e1f1c0b6e93c8698d036e11078103a3efc526f3b4d",
-    "package.py": "0c541c4464f0feee35a9dedfe3c23ddd3e2c8882c62cb531b42c8e62a08f3c18",
+    "package.py": "baa127eb86fb26a0f9ed0d8d9e1ce43a08c782984ef9d81f82474658454d9129",
     "release_operator.py": "27a2c21fc75c4fc8438d04ac79f9ecb294e08d8913ad0a4ed7698494fbbd5df5",
-    "test_binary_release.py": "2568b1a3c866ed907f744c98c28b7e4044c1f3bfd1f49918993536f21e945d22"
+    "test_binary_release.py": "f89800906e45b90f126cceaeb742cd60e57bdc2470e08c5e53c7c0306218e20c"
   }
 }

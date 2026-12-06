@@ -67,7 +67,7 @@ represent the number of Classic spells. Full input pins and lists are in
 
 Paired native checks pass on both current target cache pairs: 100,000 casting
 attempts across four diagnostics, with preserved healing per landed cast.
-See [native results and limitations](native/README.md). Thirteen guarded
+See [native results and limitations](native/README.md). Fourteen guarded
 operator tests and direct CLI smoke checks also pass.
 
 Operator and native evidence belong in `ops/` and `native/`. A source commit or

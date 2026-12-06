@@ -4,6 +4,9 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+import shutil
+import subprocess
+import sys
 from unittest.mock import patch
 import binary_release as release
 import package
@@ -231,6 +234,26 @@ class BinaryReleaseTests(unittest.TestCase):
             (stage/'measurement/candidate.json').write_text('{"tampered":true}')
             with self.assertRaises(AssertionError):
                 package.verify_measurement(native, proof, baseline)
+
+    def test_actual_sealed_helper_sets_construct_corrected_policy_without_runtime_io(self):
+        retained = Path('E:/EQ_Local_Dev/_worktrees/item-stat-rounding-scope-20261206/artifacts/item-stat-rounding-scope-20261206')
+        for name in ('install-local-v1', 'release-production-v2'):
+            with self.subTest(environment=name), tempfile.TemporaryDirectory() as folder:
+                source, stage = retained/name, Path(folder)
+                m = json.loads((source/'manifest.json').read_bytes())
+                e = json.loads((source/'install-envelope.json').read_bytes()) if name == 'install-local-v1' else None
+                for helper in package.HELPERS:
+                    self.assertEqual(release.sha(source/helper), package.helper_pin(helper, m, e))
+                    shutil.copyfile(source/helper, stage/helper)
+                code = "from pathlib import Path; import content; p=content.Policy(Path('correction.json.gz')); assert p.ids and p.rows and p.columns; print(len(p.ids))"
+                passed = subprocess.run([sys.executable, '-B', '-c', code], cwd=stage, capture_output=True, text=True)
+                self.assertEqual(passed.returncode, 0, passed.stderr)
+                self.assertGreater(int(passed.stdout), 0)
+                # Demonstrate that omitting this authenticated dependency fails.
+                (stage/'projection.json').unlink()
+                missing = subprocess.run([sys.executable, '-B', '-c', code], cwd=stage, capture_output=True, text=True)
+                self.assertNotEqual(missing.returncode, 0)
+                self.assertIn('projection.json', missing.stderr)
 
 
 if __name__ == '__main__':
