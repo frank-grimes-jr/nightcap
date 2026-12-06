@@ -2,6 +2,14 @@
 
 Candidate only. This correction has not been installed on either server.
 
+Both native candidates pass exact baseline reproduction, 569 positive reward
+checks, 60,407 protected-field mutations and preservation of the other 143 link
+inputs. Both read-only full-catalog projections pass for 207,225 corrections.
+Ten synthetic MariaDB cases verify replay, inverse and atomic failure behavior.
+The complete LocalDev content/cache rehearsal is running; activation and owner
+acceptance remain pending. See [native evidence](native/README.md),
+[projection review](projection-review.json) and [SQL tests](correction-sql-validation.json).
+
 The owner clarified that friendly numbers apply only to HP, mana, Healing Amount
 and Spell Damage on augments and scaled equipment. The December 5 blanket pass
 also rounded AC, ordinary attributes and heroics; that expansion was unintended.

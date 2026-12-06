@@ -12,6 +12,11 @@ zone and native validator, and build receipt. All payload files receive SHA-256
 pins. The previous 24-field rounding policy is retained only as field/layout
 metadata; correction values come from explicit reviewed before/after vectors.
 
+Create the exact archive directory named by the reviewed spec before preparation.
+It must be an existing absolute directory, not a symlink. The storage gate refuses
+an absent directory before writing the preparation-started marker or building a
+candidate image. That precondition refusal does not permit changing the package.
+
 After package review, invoke the *packaged* helper:
 
 ```
