@@ -2,6 +2,10 @@
 
 The owner clarified the December 5 rounding scope: only HP, mana, Healing Amount and Spell Damage on actual augments and verified upgraded gear. The candidate restores AC, ordinary attributes, heroics and out-of-scope Normal definitions from exact pre-rounding data, preserving earlier intentional Classic tuning. Fresh-bootstrap and compiled reward guards now use the narrower policy. Live data, native builds and deployment remain pending; never replay the prior blanket migration. [Scope and validation](docs/items/stat-rounding-scope-20261206/README.md).
 
+## December 6, 2026 · Twin Grip direct equipment deployed
+
+OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](docs/releases/berserker-twin-grip/direct/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Berserker Twin Grip deployed
 
 Deployed gameplay commit `de5575c38` to OVH with signed game release `2026120502`. A character with Berserker in any class slot can spend 9 AA points at level 1 to wield two eligible two-handed melee weapons. Type `#twingrip` out of combat to equip or remove the second weapon using the first general inventory slot. For Rogue Backstab, one- and two-handed piercers gain 25% base damage. Two-handed slashing and blunt weapons in a legal pair deal 25% less. Existing frontal Backstab AAs determine eligibility. Fully exit EverQuest and press **Play** in the launcher for the updated AA description. [Release verification and recovery](docs/releases/berserker-twin-grip/README.md) · [In-game QA](docs/combat/berserker-twin-grip/README.md)

@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026120601,
+    "date": "2026-12-06",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Trained Berserkers can now drag a second two-handed melee weapon into Secondary and replace either weapon in Inventory. Fully exit EverQuest and press Play to update."
+      }
+    ]
+  },
+  {
     "release": 2026120502,
     "date": "2026-12-05",
     "changes": [

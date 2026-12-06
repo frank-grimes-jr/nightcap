@@ -1131,6 +1131,24 @@ void Client::RefreshNightcapUI() {
 	SendLoadedAlternateAdvancementTable();
 }
 
+void Client::EnableTwinGripUI()
+{
+	if (m_nightcap_grip_ui_enabled) { return; }
+	m_nightcap_grip_ui_enabled = true;
+	SendTwinGripUI();
+}
+
+void Client::SendTwinGripUI()
+{
+	if (!zone || !m_nightcap_grip_ui_enabled || !m_nightcap_ui_enabled || !m_nightcap_ui_generation) { return; }
+	const bool active = HasBerserkerTwinGrip();
+	if (active == m_nightcap_grip_ui_active) { return; }
+	m_nightcap_grip_ui_active = active;
+	Message(Chat::White, "[NCUI1]G|%u|%u|%u|%u|%u|%u",
+		m_nightcap_ui_generation, CharacterID(), zone->GetZoneID(), zone->GetInstanceID(),
+		GetID(), active ? 1u : 0u);
+}
+
 void Client::SendLoadedAlternateAdvancementTable() {
 	// A full catalog replaces any earlier held-class or reloaded rank mapping.
 	m_aa_clock_projection = {};
@@ -1138,6 +1156,8 @@ void Client::SendLoadedAlternateAdvancementTable() {
 	// Versioned presentation snapshot; never changes AA eligibility or ownership.
 	if (m_nightcap_ui_enabled) {
 		if (++m_nightcap_ui_generation == 0) { ++m_nightcap_ui_generation; }
+		// The client clears equipment eligibility when it accepts a new identity.
+		m_nightcap_grip_ui_active = false;
 		Message(Chat::White, "[NCUI1]S|%u|%u|%u|%u|%u|%u|%u|%u|%s",
 			m_nightcap_ui_generation, CharacterID(), zone->GetZoneID(), zone->GetInstanceID(),
 			GetID(), GetClass(), GetClass2(), GetClass3(), GetCleanName());
@@ -1279,6 +1299,7 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 #include "aa_recommendations.inc"
 
 void Client::SendAlternateAdvancementStats() {
+	SendTwinGripUI();
 	SendAARecommendations();
 	NormalizeAAAllocation();
 	auto outapp = new EQApplicationPacket(OP_AAExpUpdate, sizeof(AltAdvStats_Struct));

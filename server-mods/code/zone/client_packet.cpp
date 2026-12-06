@@ -10915,7 +10915,14 @@ void Client::Handle_OP_MoveItem(const EQApplicationPacket *app)
 
 	database.TransactionBegin();
 
-	if (!SwapItem(mi) && IsValidSlot(mi->from_slot) && IsValidSlot(mi->to_slot)) {
+	const bool moved = SwapItem(mi);
+	if (!m_pet_armor_transfer_valid) {
+		// The transfer is quarantined. Never rewrite evolving metadata or
+		// resynchronize from memory after an uncertain inventory operation.
+		database.TransactionRollback();
+		return;
+	}
+	if (!moved && IsValidSlot(mi->from_slot) && IsValidSlot(mi->to_slot)) {
 		SwapItemResync(mi);
 
 		bool error = false;
@@ -10932,7 +10939,11 @@ void Client::Handle_OP_MoveItem(const EQApplicationPacket *app)
 		}
 	}
 
-	database.TransactionCommit();
+	// A reconnect followed by a second COMMIT cannot confirm the first one.
+	if (!database.QueryDatabase(std::string("COMMIT"), false).Success()) {
+		QuarantineItemTransfer("Reconnect to reload your saved inventory.");
+		return;
+	}
 
 	LogInventory("OP_MoveItem took [{}] ms", bench.elapsedMilliseconds());
 }
@@ -10987,13 +10998,23 @@ void Client::Handle_OP_MoveMultipleItems(const EQApplicationPacket *app)
 				}
 
 				// This sends '1' as the stack count for unstackable items, which our titanium-era SwapItem blows up
-				if (m_inv.GetItem(mi->from_slot)->IsStackable()) {
+				const auto *source = m_inv.GetItem(mi->from_slot);
+				if (!source) {
+					safe_delete(mi);
+					return;
+				}
+				if (source->IsStackable()) {
 					mi->number_in_stack = multi_move->moves[i].number_in_stack;
 				} else {
 					mi->number_in_stack = 0;
 				}
 
-				if (!SwapItem(mi) && IsValidSlot(mi->from_slot) && IsValidSlot(mi->to_slot)) {
+				const bool moved = SwapItem(mi);
+				if (!m_pet_armor_transfer_valid) {
+					safe_delete(mi);
+					return;
+				}
+				if (!moved && IsValidSlot(mi->from_slot) && IsValidSlot(mi->to_slot)) {
 					bool error = false;
 					SwapItemResync(mi);
 					InterrogateInventory(this, false, true, false, error, false);

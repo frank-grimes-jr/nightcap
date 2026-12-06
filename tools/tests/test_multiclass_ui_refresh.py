@@ -134,6 +134,11 @@ struct Client {
     uint8 level = 1;
     uint16 skill_value = 0;
     bool m_nightcap_ui_enabled = false;
+    bool m_nightcap_grip_ui_enabled = false, m_nightcap_grip_ui_active = false;
+    bool trained = false;
+    bool HasBerserkerTwinGrip() const { return trained && (m_class2 == 16 || m_class3 == 16); }
+    void EnableTwinGripUI();
+    void SendTwinGripUI();
     bool m_multiclass_state_valid = true;
     uint32 m_nightcap_ui_generation = 0;
     Timer m_nightcap_ui_refresh_timer;
@@ -163,12 +168,15 @@ struct Client {
     void SetSkill(unsigned, uint16 value) { skill_value = value; }
     unsigned GetAA(int, uint32*) const { return 0; }
     void SendAlternateAdvancementRank(int, unsigned) { ++aa_rows; }
-    void SendAlternateAdvancementStats() { ++aa_refreshes; }
+    void SendAlternateAdvancementStats() { SendTwinGripUI(); ++aa_refreshes; }
     // Ownership persistence and bonus projection have their own native tests;
     // this fixture controls those unchanged boundaries while checking UI refresh.
     bool ReprojectEarnedAAs() { return true; }
     void CalcBonuses() {}
     void SendClearPlayerAA() {}
+    uint32 m_aa_clock_projection = 0;
+    void SendAlternateAdvancementTimers() {}
+    void ScribeCairnwrightSpells() {}
     void SendAlternateAdvancementPoints() {}
     void Message(int, const char* format, ...) {
         char message[256];
@@ -199,6 +207,31 @@ int main(int argc, char** argv) {
         Ability ability;
         fixture_zone.aa_abilities = {{1, &ability}};
         Client client;
+        if (scenario == "grip") {
+            client.stored_class2 = 16;
+            client.ReconcileMulticlassSkills();
+            client.trained = true;
+            client.RefreshNightcapUI();
+            check(!client.inventory.TwinGrip(), "legacy client received grip metadata");
+            client.EnableTwinGripUI();
+            check(client.inventory.TwinGrip(), "missing trained rank on first refresh");
+            const auto count = client.messages.size();
+            client.EnableTwinGripUI();
+            client.SendAlternateAdvancementStats();
+            check(count == client.messages.size(), "unchanged rank repeated");
+            client.trained = false;
+            client.SendAlternateAdvancementStats();
+            check(!client.inventory.TwinGrip(), "refund left grip enabled");
+            client.trained = true;
+            client.SendAlternateAdvancementStats();
+            check(client.inventory.TwinGrip(), "purchase required a relog");
+            client.SendLoadedAlternateAdvancementTable();
+            check(client.inventory.TwinGrip(), "new generation lost grip");
+            client.stored_class2 = 3;
+            client.ReconcileMulticlassSkills();
+            check(!client.inventory.TwinGrip(), "released Berserker retained grip");
+            return 0;
+        }
         if (scenario == "no-opt-in") {
             client.stored_class2 = 2;
             client.ReconcileMulticlassSkills();
@@ -274,12 +307,15 @@ class MulticlassUIRefresh(unittest.TestCase):
         cls.temporary = tempfile.TemporaryDirectory(prefix="nightcap-ui-refresh-")
         cls.addClassCleanup(cls.temporary.cleanup)
         output = Path(cls.temporary.name)
+        aa = (ZONE / "aa.cpp").read_text(encoding="utf-8")
         methods = "\n".join((
             function((ZONE / "client.cpp").read_text(), "uint32 Client::ReconcileMulticlassSkills("),
-            function((ZONE / "aa.cpp").read_text(), "void Client::SendLoadedAlternateAdvancementTable("),
-            function((ZONE / "aa.cpp").read_text(), "void Client::SendAlternateAdvancementTable("),
-            function((ZONE / "aa.cpp").read_text(), "void Client::RefreshNightcapUI("),
-            function((ZONE / "aa.cpp").read_text(), "void Client::SetMulticlassSlot("),
+            function(aa, "void Client::SendLoadedAlternateAdvancementTable("),
+            function(aa, "void Client::SendAlternateAdvancementTable("),
+            function(aa, "void Client::RefreshNightcapUI("),
+            function(aa, "void Client::EnableTwinGripUI("),
+            function(aa, "void Client::SendTwinGripUI("),
+            function(aa, "void Client::SetMulticlassSlot("),
         ))
         (output / "test.cpp").write_text(FIXTURE + methods + CONTROLS)
         include = ROOT / "eq-client-dll/src"
@@ -300,6 +336,9 @@ class MulticlassUIRefresh(unittest.TestCase):
 
     def test_second_class_updates_inventory_without_zoning(self):
         self.run_scenario("second")
+
+    def test_twin_grip_follows_opt_in_training_and_release(self):
+        self.run_scenario("grip")
 
     def test_third_class_updates_inventory_without_zoning(self):
         self.run_scenario("third")

@@ -145,6 +145,8 @@ void command_nightcapui(Client *c, const Seperator *sep)
 		c->RefreshEquippedStats();
 	} else if (sep->argnum == 1 && !strcmp(sep->arg[1], "inventory")) {
 		c->RefreshEquippedStats(true);
+	} else if (sep->argnum == 1 && !strcmp(sep->arg[1], "grip")) {
+		c->EnableTwinGripUI();
 	} else if (sep->argnum == 1 && !strcmp(sep->arg[1], "recommended")) {
 		const bool first = c->EnableAARecommendations();
 		c->RefreshNightcapUI();

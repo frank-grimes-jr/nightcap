@@ -8,6 +8,10 @@ and focused tests pass; native/data validation and server activation remain
 pending. The current deployed release remains unchanged.
 [Scope and required player checks](items/stat-rounding-scope-20261206/README.md).
 
+## December 6, 2026 · Twin Grip direct equipment deployed
+
+OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](releases/berserker-twin-grip/direct/README.md) · [Player checks](combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Berserker Twin Grip deployed
 
 OVH reopened with all 12 zone workers on the Twin Grip build from gameplay commit `de5575c38`. The live catalog contains family 30205 and rank 49984 at level 1 for 9 AA points. The server verified saved player state before reopening, and the signed launcher serves game release `2026120502`. Player equip, zoning, refund and encounter balance QA remain open. [Live receipts](releases/berserker-twin-grip/README.md) · [Player checks](combat/berserker-twin-grip/README.md)

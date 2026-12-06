@@ -202,9 +202,9 @@ static void TestSilentRequests() {
     send_request = reinterpret_cast<SendRequest>(&fake_request_sender);
     original_chat = reinterpret_cast<DisplayChat>(&fake_chat);
     RequestRefresh(); RequestPetRefresh();
-    assert((sent_requests == std::vector<std::string>{"#nightcapui refresh", "#nightcapui recommended", "#nightcappet view"}));
+    assert((sent_requests == std::vector<std::string>{"#nightcapui refresh", "#nightcapui recommended", "#nightcapui grip", "#nightcappet view"}));
     RequestRefresh(); RequestPetRefresh();
-    assert(sent_requests.size() == 3); // preserve retry throttles
+    assert(sent_requests.size() == 4); // preserve retry throttles
     assert(ExecuteUIRequest("#nightcappet equip 10 0 77"));
     assert(ExecuteUIRequest("#nightcappet remove 10 7 78"));
     assert(ExecuteUIRequest("#nightcappet inspect 10 4 79"));
@@ -217,7 +217,7 @@ static void TestSilentRequests() {
         auto ptr = reinterpret_cast<void**>(host+offset); auto saved = *ptr; *ptr = nullptr;
         assert(!ExecuteUIRequest("#nightcapui recommended")); *ptr = saved;
     }
-    assert(sent_requests.size() == 6 && displayed_lines == 0);
+    assert(sent_requests.size() == 7 && displayed_lines == 0);
     ChatHook(eq,nullptr,"You say, 'hello'",307,true,true);
     ChatHook(eq,nullptr,"You cannot change pet armor while fighting.",13,true,true);
     assert(displayed_lines == 2); // ordinary chat and server errors remain visible
