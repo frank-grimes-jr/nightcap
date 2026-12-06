@@ -1,3 +1,13 @@
+## December 6, 2026 · Narrow rounding correction in validation
+
+The owner confirmed that only HP, mana, Healing Amount and Spell Damage should
+round on augments and verified upgraded gear. The candidate restores AC,
+attributes and heroics from saved pre-December-5 definitions and restores all
+Normal equipment values, preserving earlier intentional tuning. Source review
+and focused tests pass; native/data validation and server activation remain
+pending. The current deployed release remains unchanged.
+[Scope and required player checks](items/stat-rounding-scope-20261206/README.md).
+
 ## December 5, 2026 · Berserker Twin Grip deployed
 
 OVH reopened with all 12 zone workers on the Twin Grip build from gameplay commit `de5575c38`. The live catalog contains family 30205 and rank 49984 at level 1 for 9 AA points. The server verified saved player state before reopening, and the signed launcher serves game release `2026120502`. Player equip, zoning, refund and encounter balance QA remain open. [Live receipts](releases/berserker-twin-grip/README.md) · [Player checks](combat/berserker-twin-grip/README.md)
