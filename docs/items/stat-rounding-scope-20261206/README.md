@@ -1,14 +1,22 @@
 # Narrow equipment rounding correction — December 6, 2026
 
-Candidate only. This correction has not been installed on either server.
+Installed and independently verified on LocalDev on December 6. Source is merged
+through dev and test (PRs 553 and 554). Main PR 552 remains draft; this correction
+is not on main or production. Owner in-game QA below remains open.
 
-Both native candidates pass exact baseline reproduction, 569 positive reward
-checks, 60,407 protected-field mutations and preservation of the other 143 link
-inputs. Both read-only full-catalog projections pass for 207,225 corrections.
-Ten synthetic MariaDB cases verify replay, inverse and atomic failure behavior.
-The complete LocalDev content/cache rehearsal is running; activation and owner
-acceptance remain pending. See [native evidence](native/README.md),
-[projection review](projection-review.json) and [SQL tests](correction-sql-validation.json).
+The full content/cache rehearsal, guarded forward/replay/inverse checks and
+post-open verification passed: 207,225 corrected definitions and 117,573
+unchanged definitions. Saved player state, AA catalogs and market checks passed.
+Both native candidates passed 569 positive and 60,407 protected-field mutation
+checks. The separate stats audit found no approved bonus losses on eligible
+augments/upgrades. See [LocalDev verification](local-verified.json),
+[preparation](local-preparation.json), [native evidence](native/README.md),
+[stats audit](stats-preservation-audit.json) and [SQL tests](correction-sql-validation.json).
+
+Relog to refresh existing copies; this correction requires no client download.
+The installed binary preserves its named LocalDev baseline; it does not certify
+every concurrent change on test. Before production promotion, capture the actual
+current production successor and repeat its paired native/content rehearsal.
 
 The owner clarified that friendly numbers apply only to HP, mana, Healing Amount
 and Spell Damage on augments and scaled equipment. The December 5 blanket pass
