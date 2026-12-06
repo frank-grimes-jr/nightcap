@@ -4,10 +4,13 @@
   "scope": "Read-only availability audit; no gameplay candidate",
   "tests": {
     "command": "python -B -m unittest discover -s tools/tests -p test_spell_availability_audit.py -v",
-    "passed": 6,
+    "passed": 7,
     "failed": 0,
     "live_acquisition_class_spell_pairs": 22,
-    "environments": ["LocalDev", "production"]
+    "environments": [
+      "LocalDev",
+      "production"
+    ]
   },
   "gameplay_changes": 0,
   "deployment_required": false,
@@ -18,5 +21,6 @@
     "The six absent priest scrolls have unresolved THJ Classic unlock evidence.",
     "Later expansions remain locked; no spellbooks or custom content changed.",
     "Existing Mana Blaze duration differences are preserved."
-  ]
+  ],
+  "review": "Independent read-only source/data review passed; suggested filters added and seven tests plus live-capture check rerun successfully."
 }

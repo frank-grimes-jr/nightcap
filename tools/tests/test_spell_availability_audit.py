@@ -9,9 +9,9 @@ from verify_fast_heal_availability import ROOT, verify, ungated
 class AvailabilityAudit(unittest.TestCase):
     def setUp(self):
         self.catalog=(ROOT/'server-mods/code/common/spell_class_catalog.h').read_text()
-        spell=dict(id=200,name='Minor Healing',cast_time=1500,buffduration=0,buffdurationformula=0,targettype=5)
+        spell=dict(id=200,name='Minor Healing',cast_time=1500,buffduration=0,buffdurationformula=0,targettype=5,IsDiscipline=0,goodEffect=1)
         for n in range(1,13):spell[f'effectid{n}']=0 if n==1 else 254;spell[f'effect_base_value{n}']=10 if n==1 else 0
-        self.data=dict(spells=[spell],scrolls=[dict(id=150200,scrolleffect=200)],merchants=[],npcs=[],spawnentry=[],spawn2=[])
+        self.data=dict(spells=[spell],scrolls=[dict(id=150200,scrolleffect=200,itemtype=20,classes=65535)],merchants=[],npcs=[],spawnentry=[],spawn2=[])
         for c in (2,3,4,6,10,15):
             mid=99299+c;gate=dict(min_expansion=-1,max_expansion=-1,content_flags='',content_flags_disabled='')
             self.data['merchants'].append(dict(gate,merchantid=mid,item=150200,min_status=0,max_status=255,probability=100,bucket_name='',level_required=0,faction_required=-100,classes_required=65535))
@@ -47,5 +47,10 @@ class AvailabilityAudit(unittest.TestCase):
         self.assertTrue(ungated(dict(min_expansion=0,max_expansion=0)))
         self.assertFalse(ungated(dict(min_expansion=1,max_expansion=-1)))
         self.assertFalse(ungated(dict(min_expansion=0,max_expansion=1),2))
+
+    def test_non_scroll_restricted_item_and_random_spawn(self):
+        for table,field,value in [('scrolls','itemtype',0),('scrolls','classes',1),('spawnentry','chance',50),('spells','IsDiscipline',1),('spells','goodEffect',0)]:
+            data=copy.deepcopy(self.data);data[table][0][field]=value
+            with self.subTest(table=table,field=field),self.assertRaises(AssertionError):verify(data,self.catalog)
 
 if __name__=='__main__':unittest.main()
