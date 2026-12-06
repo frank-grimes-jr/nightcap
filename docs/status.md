@@ -1,10 +1,16 @@
-## December 6, 2026 · Production rounding correction authorized
+## December 6, 2026 · Four-stat rounding correction deployed
 
-The owner authorized main and server promotion after LocalDev verification. Fresh
-production capture confirms unchanged item definitions on the newer Twin Grip
-Dual Wield baseline. The correction preserves that native successor and signed
-game release 2026120602. Production rehearsal and activation are in progress;
-this entry is authorization, not deployment or manual gameplay acceptance.
+Main PR 552 and production deployment are complete. Independently verified all
+12 zone workers, 207,225 corrected definitions and 117,574 untouched definitions.
+Only HP, mana, Healing Amount and Spell Damage remain rounded on augments and
+verified upgraded gear. AC, ordinary attributes and heroics restore exact saved
+pre-rounding values; Normal items restore their original values. Earlier tuning,
+item identities, player state, AA catalogs and Greater Healing remain preserved.
+The deployed build retains Twin Grip Dual Wield/animations and signed client
+2026120602. Existing worn/stored items use corrected definitions after relog;
+this correction requires no client download. Gameplay acceptance and public wiki
+publication remain open.
+[Verification and player checks](items/stat-rounding-scope-20261206/README.md).
 
 ## December 6, 2026 · Narrow rounding correction verified on LocalDev/test
 

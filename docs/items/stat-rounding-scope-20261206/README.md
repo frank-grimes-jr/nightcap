@@ -1,22 +1,19 @@
 # Narrow equipment rounding correction — December 6, 2026
 
-Installed and independently verified on LocalDev on December 6. Source is merged
-through dev and test (PRs 553 and 554). Main PR 552 remains draft; this correction
-is not on main or production. Owner in-game QA below remains open.
+Installed and independently verified on both LocalDev and production on
+December 6. Main PR 552 is merged. Production corrected 207,225 definitions and
+preserved 117,574 others; all twelve workers passed post-open verification.
+The new build preserves the later Twin Grip Dual Wield/animation release.
 
-The full content/cache rehearsal, guarded forward/replay/inverse checks and
-post-open verification passed: 207,225 corrected definitions and 117,573
-unchanged definitions. Saved player state, AA catalogs and market checks passed.
-Both native candidates passed 569 positive and 60,407 protected-field mutation
-checks. The separate stats audit found no approved bonus losses on eligible
-augments/upgrades. See [LocalDev verification](local-verified.json),
-[preparation](local-preparation.json), [native evidence](native/README.md),
-[stats audit](stats-preservation-audit.json) and [SQL tests](correction-sql-validation.json).
+Full content/cache rehearsal, guarded forward/replay/inverse tests, stopped backup,
+saved-state, AA catalog, market and independent runtime checks passed. The audit
+found no approved bonus losses on eligible augments/upgrades. See
+[production verification](production-verified.json), [LocalDev verification](local-verified.json),
+[native successor](native/successor-native-audit.json) and [stats audit](stats-preservation-audit.json).
 
 Relog to refresh existing copies; this correction requires no client download.
-The installed binary preserves its named LocalDev baseline; it does not certify
-every concurrent change on test. Before production promotion, capture the actual
-current production successor and repeat its paired native/content rehearsal.
+Owner authorization allowed promotion; manual gameplay acceptance remains open.
+The source wiki is updated separately from the unpublished public website.
 
 The owner clarified that friendly numbers apply only to HP, mana, Healing Amount
 and Spell Damage on augments and scaled equipment. The December 5 blanket pass

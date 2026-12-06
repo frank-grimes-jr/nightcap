@@ -99,7 +99,7 @@ def status(action):
     return remote(f'''import json,subprocess
 from pathlib import Path
 p=Path({REMOTE!r});state=subprocess.check_output(['systemctl','show',{UNIT+action!r},'--property=ActiveState,SubState,Result,ExecMainStatus,LoadState'],text=True).splitlines()
-names=[f.name for f in p.glob('*.json') if f.name.endswith(('started.json','prepared.json','deployed.json','held.json','verified.json','closed.json','applied.json'))]
+names=[f.name for f in p.glob('*.json') if f.name.endswith(('started.json','prepared.json','deployed.json','held.json','verified.json','closed.json','applied.json','image-built.json','rehearsal-public-float.json','rehearsal.json','drained.json','stopped.json','backup.json','opening.json','startup-ready.json'))]
 out=dict(unit=state,receipts=sorted(names))
 if 'ActiveState=active' not in state and (p/{action+'.log'!r}).exists():out['log_tail']=(p/{action+'.log'!r}).read_text(errors='replace')[-1800:]
 print(json.dumps(out))

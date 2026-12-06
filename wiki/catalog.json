@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "sources": [
     "docs/releases/zone-loot-20261009/generated/items.json",
     "docs/releases/zone-loot-20261009/generated/audit.json",
     "docs/releases/zone-loot-20261009/PRODUCTION.md",
     "server-mods/code/common/item_upgrade_policy.h and docs/releases/item-upgrades-20261012/README.md at origin/main 2df6823",
     "docs/releases/augment-audit-20261106/README.md",
-    "docs/items/stat-rounding-20261205/README.md; verified production rounding"
+    "docs/items/stat-rounding-scope-20261206/README.md; four-stat correction"
   ],
   "zones": [
     {
@@ -276,8 +276,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1
       },
       "icon": 944
     },
@@ -294,8 +294,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
         "Mana preservation maximum (%)": 5
       },
       "icon": 944
@@ -313,8 +313,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 2,
+        "Heroic WIS": 2,
         "Mana preservation maximum (%)": 5
       },
       "icon": 944
@@ -332,8 +332,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 10
       },
       "icon": 944
@@ -349,11 +349,11 @@
       "slot": "Wrist",
       "socket": false,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 2
       }
     },
@@ -370,10 +370,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 3
       }
     },
@@ -390,10 +390,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 3
       }
     },
@@ -410,14 +410,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 4,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
+        "Heroic poison resist": 1
       }
     },
     {
@@ -433,9 +433,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3
       },
       "icon": 946
     },
@@ -452,9 +452,9 @@
       "stats": {
         "HP": 45,
         "Mana": 45,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Hunt shield block (%)": 1
       },
       "icon": 946
@@ -472,7 +472,7 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 5,
+        "Armor class": 3,
         "Heroic STA": 5,
         "Heroic AGI": 5,
         "Hunt shield block (%)": 1
@@ -492,9 +492,9 @@
       "stats": {
         "HP": 75,
         "Mana": 75,
-        "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Armor class": 4,
+        "Heroic STA": 6,
+        "Heroic AGI": 6,
         "Hunt shield block (%)": 2
       },
       "icon": 946
@@ -510,8 +510,8 @@
       "slot": "Finger",
       "socket": false,
       "stats": {
-        "HP": 40,
-        "Mana": 40,
+        "HP": 38,
+        "Mana": 38,
         "Armor class": 10,
         "STA": 5,
         "AGI": 5,
@@ -532,8 +532,8 @@
         "HP": 55,
         "Mana": 55,
         "Armor class": 15,
-        "STA": 10,
-        "AGI": 10,
+        "STA": 7,
+        "AGI": 7,
         "Magic resist": 8
       }
     },
@@ -551,8 +551,8 @@
         "HP": 75,
         "Mana": 75,
         "Armor class": 20,
-        "STA": 10,
-        "AGI": 10,
+        "STA": 8,
+        "AGI": 8,
         "Magic resist": 10
       }
     },
@@ -569,13 +569,13 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 30,
+        "Armor class": 27,
         "STA": 10,
         "AGI": 10,
         "Magic resist": 12,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
+        "Heroic magic resist": 3
       }
     },
     {
@@ -592,8 +592,8 @@
         "HP": 20,
         "Mana": 20,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2
       },
       "icon": 947
     },
@@ -611,8 +611,8 @@
         "HP": 30,
         "Mana": 30,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 3,
+        "Heroic INT": 3
       },
       "icon": 947
     },
@@ -630,8 +630,8 @@
         "HP": 40,
         "Mana": 40,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 4,
+        "Heroic INT": 4
       },
       "icon": 947
     },
@@ -665,12 +665,12 @@
       "slot": "Head",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "Spell Damage": 1,
+        "STA": 3,
+        "INT": 3,
         "Magic resist": 4
       }
     },
@@ -687,10 +687,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 4,
+        "INT": 4,
         "Magic resist": 5
       }
     },
@@ -707,7 +707,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Spell Damage": 5,
         "STA": 5,
         "INT": 5,
@@ -729,12 +729,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Spell Damage": 10,
-        "STA": 10,
-        "INT": 10,
+        "STA": 6,
+        "INT": 6,
         "Magic resist": 8,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -750,8 +750,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
         "Avoidance": 1
       },
       "icon": 948
@@ -769,9 +769,9 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 2,
+        "Heroic AGI": 2,
         "Avoidance": 2
       },
       "icon": 948
@@ -789,9 +789,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Avoidance": 3
       },
       "icon": 948
@@ -809,9 +809,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Avoidance": 4
       },
       "icon": 948
@@ -827,11 +827,11 @@
       "slot": "Shoulders",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 3
       }
     },
@@ -848,9 +848,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 6,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 4
       }
     },
@@ -867,9 +867,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 8,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 5
       }
     },
@@ -886,13 +886,13 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 15,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 11,
+        "STA": 4,
+        "AGI": 4,
         "Magic resist": 6,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -909,8 +909,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2
       },
       "icon": 949
     },
@@ -928,8 +928,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 3,
+        "Heroic DEX": 3
       },
       "icon": 949
     },
@@ -947,8 +947,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Dodge modifier (%)": 10
       },
       "icon": 949
@@ -984,12 +984,12 @@
       "slot": "Back",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
         "Attack": 1,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 4
       }
     },
@@ -1006,10 +1006,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Attack": 3,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 4,
+        "DEX": 4,
         "Disease resist": 5
       }
     },
@@ -1026,7 +1026,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Attack": 5,
         "AGI": 5,
         "DEX": 5,
@@ -1048,12 +1048,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Attack": 8,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 6,
+        "DEX": 6,
         "Disease resist": 8,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2,
+        "Heroic disease resist": 2
       }
     },
     {
@@ -1070,8 +1070,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
         "Accuracy": 2
       },
       "icon": 950
@@ -1090,8 +1090,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Accuracy": 3
       },
       "icon": 950
@@ -1110,8 +1110,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Accuracy": 4
       },
       "icon": 950
@@ -1147,12 +1147,12 @@
       "slot": "Waist",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
         "Attack": 1,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 4
       }
     },
@@ -1169,10 +1169,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Attack": 3,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 4,
+        "DEX": 4,
         "Fire resist": 5
       }
     },
@@ -1189,7 +1189,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Attack": 5,
         "STR": 5,
         "DEX": 5,
@@ -1211,12 +1211,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Attack": 8,
-        "STR": 10,
-        "DEX": 10,
+        "STR": 6,
+        "DEX": 6,
         "Fire resist": 8,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
+        "Heroic fire resist": 2
       }
     },
     {
@@ -1233,8 +1233,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2
       },
       "icon": 951
     },
@@ -1252,8 +1252,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 3,
+        "Heroic DEX": 3
       },
       "icon": 951
     },
@@ -1271,8 +1271,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Dodge modifier (%)": 10
       },
       "icon": 951
@@ -1308,12 +1308,12 @@
       "slot": "Feet",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
         "Attack": 1,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 4
       }
     },
@@ -1330,10 +1330,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Attack": 3,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 4,
+        "DEX": 4,
         "Disease resist": 5
       }
     },
@@ -1350,7 +1350,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Attack": 5,
         "AGI": 5,
         "DEX": 5,
@@ -1372,12 +1372,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Attack": 8,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 6,
+        "DEX": 6,
         "Disease resist": 8,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2,
+        "Heroic disease resist": 2
       }
     },
     {
@@ -1393,8 +1393,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1
       },
       "icon": 952
     },
@@ -1412,8 +1412,8 @@
         "HP": 20,
         "Mana": 20,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 2,
+        "Heroic INT": 2,
         "Spell haste focus (%)": 7
       },
       "icon": 952
@@ -1432,8 +1432,8 @@
         "HP": 25,
         "Mana": 25,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 3,
+        "Heroic INT": 3,
         "Spell haste focus (%)": 7
       },
       "icon": 952
@@ -1452,8 +1452,8 @@
         "HP": 30,
         "Mana": 30,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 4,
+        "Heroic INT": 4,
         "Spell haste focus (%)": 15
       },
       "icon": 952
@@ -1469,11 +1469,11 @@
       "slot": "Face",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "INT": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "INT": 2,
         "Magic resist": 3
       }
     },
@@ -1490,10 +1490,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 3,
+        "INT": 3,
         "Magic resist": 4
       }
     },
@@ -1512,8 +1512,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 3,
+        "INT": 3,
         "Magic resist": 5
       }
     },
@@ -1530,14 +1530,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 4,
+        "INT": 4,
         "Magic resist": 6,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -1553,8 +1553,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STR": 5,
-        "Heroic DEX": 5
+        "Heroic STR": 1,
+        "Heroic DEX": 1
       },
       "icon": 953
     },
@@ -1572,8 +1572,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5
+        "Heroic STR": 2,
+        "Heroic DEX": 2
       },
       "icon": 953
     },
@@ -1591,8 +1591,8 @@
         "HP": 25,
         "Mana": 25,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Shielding (%)": 1
       },
       "icon": 953
@@ -1611,8 +1611,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Shielding (%)": 1
       },
       "icon": 953
@@ -1628,11 +1628,11 @@
       "slot": "Wrist",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STR": 5,
-        "DEX": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STR": 2,
+        "DEX": 2,
         "Fire resist": 3
       }
     },
@@ -1649,10 +1649,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Attack": 2,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 4
       }
     },
@@ -1671,8 +1671,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Attack": 3,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 5
       }
     },
@@ -1689,14 +1689,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Attack": 5,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 4,
+        "DEX": 4,
         "Fire resist": 6,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 1,
+        "Heroic DEX": 1,
+        "Heroic fire resist": 2
       }
     },
     {
@@ -1713,8 +1713,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 4,
+        "Heroic WIS": 4
       },
       "icon": 955
     },
@@ -1752,8 +1752,8 @@
         "HP": 80,
         "Mana": 80,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10,
+        "Heroic STA": 6,
+        "Heroic WIS": 6,
         "Spell Shielding (%)": 1
       },
       "icon": 955
@@ -1772,8 +1772,8 @@
         "HP": 100,
         "Mana": 100,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10,
+        "Heroic STA": 8,
+        "Heroic WIS": 8,
         "Spell Shielding (%)": 2
       },
       "icon": 955
@@ -1791,10 +1791,10 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 15,
-        "Healing Amount": 5,
-        "STA": 10,
-        "WIS": 10,
+        "Armor class": 11,
+        "Healing Amount": 3,
+        "STA": 6,
+        "WIS": 6,
         "Cold resist": 8
       }
     },
@@ -1813,8 +1813,8 @@
         "Mana": 75,
         "Armor class": 15,
         "Healing Amount": 10,
-        "STA": 10,
-        "WIS": 10,
+        "STA": 8,
+        "WIS": 8,
         "Cold resist": 11
       }
     },
@@ -1831,7 +1831,7 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 20,
+        "Armor class": 18,
         "Healing Amount": 10,
         "STA": 10,
         "WIS": 10,
@@ -1851,14 +1851,14 @@
       "stats": {
         "HP": 120,
         "Mana": 120,
-        "Armor class": 25,
+        "Armor class": 22,
         "Healing Amount": 15,
-        "STA": 15,
-        "WIS": 15,
+        "STA": 12,
+        "WIS": 12,
         "Cold resist": 16,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 3,
+        "Heroic WIS": 3,
+        "Heroic cold resist": 4
       }
     },
     {
@@ -1874,8 +1874,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 1,
+        "Heroic DEX": 1,
         "Accuracy": 2
       },
       "icon": 956
@@ -1894,8 +1894,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
         "Accuracy": 3
       },
       "icon": 956
@@ -1914,8 +1914,8 @@
         "HP": 25,
         "Mana": 25,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Accuracy": 4
       },
       "icon": 956
@@ -1934,8 +1934,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Accuracy": 5
       },
       "icon": 956
@@ -1951,11 +1951,11 @@
       "slot": "Waist",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STR": 5,
-        "DEX": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STR": 2,
+        "DEX": 2,
         "Fire resist": 3
       }
     },
@@ -1972,10 +1972,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Attack": 2,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 4
       }
     },
@@ -1994,8 +1994,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Attack": 3,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 5
       }
     },
@@ -2012,14 +2012,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Attack": 5,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 4,
+        "DEX": 4,
         "Fire resist": 6,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 1,
+        "Heroic DEX": 1,
+        "Heroic fire resist": 2
       }
     },
     {
@@ -2035,8 +2035,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic AGI": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1
       },
       "icon": 957
     },
@@ -2053,8 +2053,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic AGI": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1
       },
       "icon": 957
     },
@@ -2071,8 +2071,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 2,
+        "Heroic AGI": 2,
         "Shielding (%)": 1
       },
       "icon": 957
@@ -2090,8 +2090,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Shielding (%)": 1
       },
       "icon": 957
@@ -2107,11 +2107,11 @@
       "slot": "Finger",
       "socket": false,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "STA": 1,
+        "AGI": 1,
         "Magic resist": 2
       }
     },
@@ -2128,9 +2128,9 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 2,
+        "STA": 1,
+        "AGI": 1,
         "Magic resist": 3
       }
     },
@@ -2147,9 +2147,9 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 4,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 3
       }
     },
@@ -2167,12 +2167,12 @@
         "HP": 20,
         "Mana": 20,
         "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 4,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
+        "Heroic magic resist": 1
       }
     },
     {
@@ -2188,8 +2188,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1
       },
       "icon": 958
     },
@@ -2206,8 +2206,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 1,
+        "Heroic INT": 1,
         "Spell haste focus (%)": 7
       },
       "icon": 958
@@ -2225,8 +2225,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 2,
+        "Heroic INT": 2,
         "Spell haste focus (%)": 7
       },
       "icon": 958
@@ -2244,8 +2244,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 3,
+        "Heroic INT": 3,
         "Spell haste focus (%)": 15
       },
       "icon": 958
@@ -2261,11 +2261,11 @@
       "slot": "Head",
       "socket": true,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "STA": 5,
-        "INT": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "STA": 1,
+        "INT": 1,
         "Magic resist": 2
       }
     },
@@ -2282,10 +2282,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 1,
+        "INT": 1,
         "Magic resist": 3
       }
     },
@@ -2302,10 +2302,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 2,
+        "INT": 2,
         "Magic resist": 3
       }
     },
@@ -2322,14 +2322,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 2,
+        "INT": 2,
         "Magic resist": 4,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1,
+        "Heroic magic resist": 1
       }
     },
     {
@@ -2346,8 +2346,8 @@
         "HP": 20,
         "Mana": 20,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2
       },
       "icon": 959
     },
@@ -2365,8 +2365,8 @@
         "HP": 30,
         "Mana": 30,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 3,
+        "Heroic INT": 3
       },
       "icon": 959
     },
@@ -2384,8 +2384,8 @@
         "HP": 40,
         "Mana": 40,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 4,
+        "Heroic INT": 4
       },
       "icon": 959
     },
@@ -2419,12 +2419,12 @@
       "slot": "Hands",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "Spell Damage": 1,
+        "STA": 3,
+        "INT": 3,
         "Magic resist": 4
       }
     },
@@ -2441,10 +2441,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 4,
+        "INT": 4,
         "Magic resist": 5
       }
     },
@@ -2461,7 +2461,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Spell Damage": 5,
         "STA": 5,
         "INT": 5,
@@ -2483,12 +2483,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Spell Damage": 10,
-        "STA": 10,
-        "INT": 10,
+        "STA": 6,
+        "INT": 6,
         "Magic resist": 8,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -2504,8 +2504,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
         "Avoidance": 1
       },
       "icon": 960
@@ -2523,9 +2523,9 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 2,
+        "Heroic AGI": 2,
         "Avoidance": 2
       },
       "icon": 960
@@ -2543,9 +2543,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Avoidance": 3
       },
       "icon": 960
@@ -2563,9 +2563,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Avoidance": 4
       },
       "icon": 960
@@ -2581,11 +2581,11 @@
       "slot": "Back",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 3
       }
     },
@@ -2602,9 +2602,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 6,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 4
       }
     },
@@ -2621,9 +2621,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 8,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 5
       }
     },
@@ -2640,13 +2640,13 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 15,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 11,
+        "STA": 4,
+        "AGI": 4,
         "Magic resist": 6,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -2663,8 +2663,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Accuracy": 2
       },
       "icon": 961
@@ -2683,8 +2683,8 @@
         "HP": 45,
         "Mana": 45,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Accuracy": 3
       },
       "icon": 961
@@ -2723,8 +2723,8 @@
         "HP": 75,
         "Mana": 75,
         "Attack": 4,
-        "Heroic STR": 10,
-        "Heroic DEX": 10,
+        "Heroic STR": 6,
+        "Heroic DEX": 6,
         "Accuracy": 5
       },
       "icon": 961
@@ -2740,9 +2740,9 @@
       "slot": "Arms",
       "socket": true,
       "stats": {
-        "HP": 40,
-        "Mana": 40,
-        "Armor class": 10,
+        "HP": 38,
+        "Mana": 38,
+        "Armor class": 8,
         "Attack": 2,
         "STR": 5,
         "DEX": 5,
@@ -2762,10 +2762,10 @@
       "stats": {
         "HP": 55,
         "Mana": 55,
-        "Armor class": 15,
+        "Armor class": 11,
         "Attack": 4,
-        "STR": 10,
-        "DEX": 10,
+        "STR": 7,
+        "DEX": 7,
         "Fire resist": 8
       }
     },
@@ -2782,10 +2782,10 @@
       "stats": {
         "HP": 75,
         "Mana": 75,
-        "Armor class": 15,
+        "Armor class": 13,
         "Attack": 7,
-        "STR": 10,
-        "DEX": 10,
+        "STR": 8,
+        "DEX": 8,
         "Fire resist": 10
       }
     },
@@ -2802,14 +2802,14 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 20,
+        "Armor class": 16,
         "Attack": 11,
         "STR": 10,
         "DEX": 10,
         "Fire resist": 12,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
+        "Heroic fire resist": 3
       }
     },
     {
@@ -2845,8 +2845,8 @@
         "HP": 90,
         "Mana": 90,
         "Attack": 3,
-        "Heroic STR": 10,
-        "Heroic DEX": 10,
+        "Heroic STR": 6,
+        "Heroic DEX": 6,
         "Spell Shielding (%)": 1
       },
       "icon": 962
@@ -2865,8 +2865,8 @@
         "HP": 115,
         "Mana": 115,
         "Attack": 5,
-        "Heroic STR": 10,
-        "Heroic DEX": 10,
+        "Heroic STR": 8,
+        "Heroic DEX": 8,
         "Spell Shielding (%)": 1
       },
       "icon": 962
@@ -2904,10 +2904,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
+        "Armor class": 14,
         "Attack": 4,
-        "STR": 10,
-        "DEX": 10,
+        "STR": 8,
+        "DEX": 8,
         "Fire resist": 10
       }
     },
@@ -2924,10 +2924,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Attack": 8,
-        "STR": 15,
-        "DEX": 15,
+        "STR": 11,
+        "DEX": 11,
         "Fire resist": 14
       }
     },
@@ -2944,10 +2944,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Attack": 14,
-        "STR": 15,
-        "DEX": 15,
+        "STR": 13,
+        "DEX": 13,
         "Fire resist": 17
       }
     },
@@ -2964,13 +2964,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Attack": 20,
-        "STR": 20,
-        "DEX": 20,
+        "STR": 16,
+        "DEX": 16,
         "Fire resist": 20,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Heroic fire resist": 5
       }
     },
@@ -2987,8 +2987,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1
       },
       "icon": 963
     },
@@ -3005,8 +3005,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
         "Mana preservation maximum (%)": 5
       },
       "icon": 963
@@ -3024,8 +3024,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 2,
+        "Heroic WIS": 2,
         "Mana preservation maximum (%)": 5
       },
       "icon": 963
@@ -3043,8 +3043,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 10
       },
       "icon": 963
@@ -3060,11 +3060,11 @@
       "slot": "Feet",
       "socket": true,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 2
       }
     },
@@ -3081,10 +3081,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 3
       }
     },
@@ -3101,10 +3101,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 3
       }
     },
@@ -3121,14 +3121,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 4,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
+        "Heroic poison resist": 1
       }
     },
     {
@@ -3144,8 +3144,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 1,
+        "Heroic DEX": 1
       },
       "icon": 964
     },
@@ -3163,8 +3163,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2
       },
       "icon": 964
     },
@@ -3182,8 +3182,8 @@
         "HP": 25,
         "Mana": 25,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 3,
+        "Heroic DEX": 3,
         "Dodge modifier (%)": 10
       },
       "icon": 964
@@ -3202,8 +3202,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Dodge modifier (%)": 10
       },
       "icon": 964
@@ -3219,11 +3219,11 @@
       "slot": "Wrist",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "AGI": 5,
-        "DEX": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "AGI": 2,
+        "DEX": 2,
         "Disease resist": 3
       }
     },
@@ -3240,10 +3240,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Attack": 2,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 4
       }
     },
@@ -3262,8 +3262,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Attack": 3,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 5
       }
     },
@@ -3280,14 +3280,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Attack": 5,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 4,
+        "DEX": 4,
         "Disease resist": 6,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 1,
+        "Heroic DEX": 1,
+        "Heroic disease resist": 2
       }
     },
     {
@@ -3304,8 +3304,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
         "Accuracy": 2
       },
       "icon": 965
@@ -3324,8 +3324,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Accuracy": 3
       },
       "icon": 965
@@ -3344,8 +3344,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Accuracy": 4
       },
       "icon": 965
@@ -3381,12 +3381,12 @@
       "slot": "Shoulders",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
         "Attack": 1,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 4
       }
     },
@@ -3403,10 +3403,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Attack": 3,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 4,
+        "DEX": 4,
         "Fire resist": 5
       }
     },
@@ -3423,7 +3423,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Attack": 5,
         "STR": 5,
         "DEX": 5,
@@ -3445,12 +3445,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Attack": 8,
-        "STR": 10,
-        "DEX": 10,
+        "STR": 6,
+        "DEX": 6,
         "Fire resist": 8,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
+        "Heroic fire resist": 2
       }
     },
     {
@@ -3466,8 +3466,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 1,
+        "Heroic WIS": 1,
         "Healing Amount": 5
       },
       "icon": 966
@@ -3486,8 +3486,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2
       },
       "icon": 966
     },
@@ -3505,8 +3505,8 @@
         "HP": 25,
         "Mana": 25,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 3,
+        "Heroic WIS": 3
       },
       "icon": 966
     },
@@ -3524,8 +3524,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 10,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 4,
+        "Heroic WIS": 4
       },
       "icon": 966
     },
@@ -3540,11 +3540,11 @@
       "slot": "Neck",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "WIS": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "WIS": 2,
         "Cold resist": 3
       }
     },
@@ -3561,10 +3561,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -3583,8 +3583,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 5
       }
     },
@@ -3601,14 +3601,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 6,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 1,
+        "Heroic WIS": 1,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -3625,8 +3625,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2
       },
       "icon": 967
     },
@@ -3644,8 +3644,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 5
       },
       "icon": 967
@@ -3664,8 +3664,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Mana preservation maximum (%)": 5
       },
       "icon": 967
@@ -3701,12 +3701,12 @@
       "slot": "Finger",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -3723,10 +3723,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 5
       }
     },
@@ -3743,7 +3743,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "STA": 5,
         "WIS": 5,
@@ -3765,12 +3765,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "STA": 10,
-        "WIS": 10,
+        "STA": 6,
+        "WIS": 6,
         "Cold resist": 8,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -3786,8 +3786,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1
       },
       "icon": 944
     },
@@ -3804,8 +3804,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1
       },
       "icon": 944
     },
@@ -3822,8 +3822,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2
       },
       "icon": 944
     },
@@ -3840,8 +3840,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 3,
+        "Heroic INT": 3,
         "Faerune": 1
       },
       "icon": 944
@@ -3857,11 +3857,11 @@
       "slot": "Arms",
       "socket": true,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "STA": 5,
-        "INT": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "STA": 1,
+        "INT": 1,
         "Magic resist": 2
       }
     },
@@ -3878,10 +3878,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 1,
+        "INT": 1,
         "Magic resist": 3
       }
     },
@@ -3898,10 +3898,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 2,
+        "INT": 2,
         "Magic resist": 3
       }
     },
@@ -3918,14 +3918,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 2,
+        "INT": 2,
         "Magic resist": 4,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic INT": 1,
+        "Heroic magic resist": 1
       }
     },
     {
@@ -3941,7 +3941,7 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 5,
+        "Armor class": 2,
         "Heroic STA": 5,
         "Heroic AGI": 5
       },
@@ -3960,9 +3960,9 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Armor class": 3,
+        "Heroic STA": 6,
+        "Heroic AGI": 6,
         "Hunt shield block (%)": 1
       },
       "icon": 945
@@ -3981,8 +3981,8 @@
         "HP": 115,
         "Mana": 115,
         "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Heroic STA": 8,
+        "Heroic AGI": 8,
         "Hunt shield block (%)": 1
       },
       "icon": 945
@@ -4000,7 +4000,7 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 10,
+        "Armor class": 6,
         "Heroic STA": 10,
         "Heroic AGI": 10,
         "Hunt shield block (%)": 2
@@ -4020,9 +4020,9 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 20,
-        "STA": 10,
-        "AGI": 10,
+        "Armor class": 18,
+        "STA": 8,
+        "AGI": 8,
         "Magic resist": 10
       }
     },
@@ -4039,9 +4039,9 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 30,
-        "STA": 15,
-        "AGI": 15,
+        "Armor class": 27,
+        "STA": 11,
+        "AGI": 11,
         "Magic resist": 14
       }
     },
@@ -4058,9 +4058,9 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 40,
-        "STA": 15,
-        "AGI": 15,
+        "Armor class": 37,
+        "STA": 13,
+        "AGI": 13,
         "Magic resist": 17
       }
     },
@@ -4077,12 +4077,12 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 50,
-        "STA": 20,
-        "AGI": 20,
+        "Armor class": 48,
+        "STA": 16,
+        "AGI": 16,
         "Magic resist": 20,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Heroic magic resist": 5
       }
     },
@@ -4100,8 +4100,8 @@
         "HP": 20,
         "Mana": 20,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2
       },
       "icon": 946
     },
@@ -4119,8 +4119,8 @@
         "HP": 30,
         "Mana": 30,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 3,
+        "Heroic INT": 3
       },
       "icon": 946
     },
@@ -4138,8 +4138,8 @@
         "HP": 40,
         "Mana": 40,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 4,
+        "Heroic INT": 4
       },
       "icon": 946
     },
@@ -4173,12 +4173,12 @@
       "slot": "Arms",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "Spell Damage": 1,
+        "STA": 3,
+        "INT": 3,
         "Magic resist": 4
       }
     },
@@ -4195,10 +4195,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Spell Damage": 5,
-        "STA": 5,
-        "INT": 5,
+        "STA": 4,
+        "INT": 4,
         "Magic resist": 5
       }
     },
@@ -4215,7 +4215,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Spell Damage": 5,
         "STA": 5,
         "INT": 5,
@@ -4237,12 +4237,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Spell Damage": 10,
-        "STA": 10,
-        "INT": 10,
+        "STA": 6,
+        "INT": 6,
         "Magic resist": 8,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 2,
+        "Heroic INT": 2,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -4258,8 +4258,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 1,
+        "Heroic WIS": 1
       },
       "icon": 947
     },
@@ -4277,8 +4277,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
         "Spell Shielding (%)": 1
       },
       "icon": 947
@@ -4297,8 +4297,8 @@
         "HP": 25,
         "Mana": 25,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 3,
+        "Heroic WIS": 3,
         "Spell Shielding (%)": 1
       },
       "icon": 947
@@ -4317,8 +4317,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Spell Shielding (%)": 2
       },
       "icon": 947
@@ -4334,11 +4334,11 @@
       "slot": "Range",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "WIS": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "WIS": 2,
         "Cold resist": 3
       }
     },
@@ -4355,10 +4355,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -4377,8 +4377,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 5
       }
     },
@@ -4395,14 +4395,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 6,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 1,
+        "Heroic WIS": 1,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -4418,8 +4418,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 1,
+        "Heroic WIS": 1
       },
       "icon": 948
     },
@@ -4436,8 +4436,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 1,
+        "Heroic WIS": 1,
         "Mana preservation maximum (%)": 5
       },
       "icon": 948
@@ -4455,8 +4455,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
         "Mana preservation maximum (%)": 5
       },
       "icon": 948
@@ -4474,8 +4474,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 10
       },
       "icon": 948
@@ -4491,11 +4491,11 @@
       "slot": "Waist",
       "socket": false,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "STA": 5,
-        "WIS": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "STA": 1,
+        "WIS": 1,
         "Cold resist": 2
       }
     },
@@ -4512,10 +4512,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 1,
+        "WIS": 1,
         "Cold resist": 3
       }
     },
@@ -4532,10 +4532,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 2,
+        "WIS": 2,
         "Cold resist": 3
       }
     },
@@ -4552,14 +4552,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 2,
+        "WIS": 2,
         "Cold resist": 4,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 1,
+        "Heroic WIS": 1,
+        "Heroic cold resist": 1
       }
     },
     {
@@ -4575,8 +4575,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1
       },
       "icon": 949
     },
@@ -4593,9 +4593,9 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5
+        "Armor class": 1,
+        "Heroic STA": 2,
+        "Heroic AGI": 2
       },
       "icon": 949
     },
@@ -4612,9 +4612,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Shielding (%)": 1
       },
       "icon": 949
@@ -4632,9 +4632,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Shielding (%)": 1
       },
       "icon": 949
@@ -4650,11 +4650,11 @@
       "slot": "Hands",
       "socket": true,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 3
       }
     },
@@ -4671,9 +4671,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 6,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 4
       }
     },
@@ -4690,9 +4690,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 8,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 5
       }
     },
@@ -4709,13 +4709,13 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 15,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 11,
+        "STA": 4,
+        "AGI": 4,
         "Magic resist": 6,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -4731,9 +4731,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Avoidance": 1
       },
       "icon": 951
@@ -4751,9 +4751,9 @@
       "stats": {
         "HP": 45,
         "Mana": 45,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Avoidance": 2
       },
       "icon": 951
@@ -4771,7 +4771,7 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 5,
+        "Armor class": 3,
         "Heroic STA": 5,
         "Heroic AGI": 5,
         "Avoidance": 3
@@ -4791,9 +4791,9 @@
       "stats": {
         "HP": 75,
         "Mana": 75,
-        "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Armor class": 4,
+        "Heroic STA": 6,
+        "Heroic AGI": 6,
         "Avoidance": 4
       },
       "icon": 951
@@ -4809,8 +4809,8 @@
       "slot": "Legs",
       "socket": true,
       "stats": {
-        "HP": 40,
-        "Mana": 40,
+        "HP": 38,
+        "Mana": 38,
         "Armor class": 10,
         "STA": 5,
         "AGI": 5,
@@ -4831,8 +4831,8 @@
         "HP": 55,
         "Mana": 55,
         "Armor class": 15,
-        "STA": 10,
-        "AGI": 10,
+        "STA": 7,
+        "AGI": 7,
         "Magic resist": 8
       }
     },
@@ -4850,8 +4850,8 @@
         "HP": 75,
         "Mana": 75,
         "Armor class": 20,
-        "STA": 10,
-        "AGI": 10,
+        "STA": 8,
+        "AGI": 8,
         "Magic resist": 10
       }
     },
@@ -4868,13 +4868,13 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 30,
+        "Armor class": 27,
         "STA": 10,
         "AGI": 10,
         "Magic resist": 12,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
+        "Heroic magic resist": 3
       }
     },
     {
@@ -4891,8 +4891,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2
       },
       "icon": 952
     },
@@ -4910,8 +4910,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 5
       },
       "icon": 952
@@ -4930,8 +4930,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Mana preservation maximum (%)": 5
       },
       "icon": 952
@@ -4967,12 +4967,12 @@
       "slot": "Head",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -4989,10 +4989,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 5
       }
     },
@@ -5009,7 +5009,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "STA": 5,
         "WIS": 5,
@@ -5031,12 +5031,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "STA": 10,
-        "WIS": 10,
+        "STA": 6,
+        "WIS": 6,
         "Cold resist": 8,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -5052,8 +5052,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1
       },
       "icon": 953
     },
@@ -5070,8 +5070,8 @@
       "stats": {
         "HP": 10,
         "Mana": 10,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
         "Mana preservation maximum (%)": 5
       },
       "icon": 953
@@ -5089,8 +5089,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 2,
+        "Heroic WIS": 2,
         "Mana preservation maximum (%)": 5
       },
       "icon": 953
@@ -5108,8 +5108,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 10
       },
       "icon": 953
@@ -5125,11 +5125,11 @@
       "slot": "Shoulders",
       "socket": false,
       "stats": {
-        "HP": 10,
-        "Mana": 10,
-        "Armor class": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "HP": 8,
+        "Mana": 8,
+        "Armor class": 1,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 2
       }
     },
@@ -5146,10 +5146,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 1,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 1,
+        "WIS": 1,
         "Poison resist": 3
       }
     },
@@ -5166,10 +5166,10 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 3
       }
     },
@@ -5186,14 +5186,14 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
+        "Armor class": 2,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 4,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
+        "Heroic poison resist": 1
       }
     },
     {
@@ -5209,8 +5209,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 1,
+        "Heroic DEX": 1
       },
       "icon": 954
     },
@@ -5228,8 +5228,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 2,
+        "Heroic DEX": 2,
         "Spell haste focus (%)": 7
       },
       "icon": 954
@@ -5248,8 +5248,8 @@
         "HP": 25,
         "Mana": 25,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 3,
+        "Heroic DEX": 3,
         "Spell haste focus (%)": 7
       },
       "icon": 954
@@ -5268,8 +5268,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Spell haste focus (%)": 15
       },
       "icon": 954
@@ -5285,11 +5285,11 @@
       "slot": "Feet",
       "socket": true,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "AGI": 5,
-        "DEX": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "AGI": 2,
+        "DEX": 2,
         "Disease resist": 3
       }
     },
@@ -5306,10 +5306,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Attack": 2,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 4
       }
     },
@@ -5328,8 +5328,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Attack": 3,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 5
       }
     },
@@ -5346,14 +5346,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Attack": 5,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 4,
+        "DEX": 4,
         "Disease resist": 6,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 1,
+        "Heroic DEX": 1,
+        "Heroic disease resist": 2
       }
     },
     {
@@ -5370,8 +5370,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 2,
+        "Heroic WIS": 2
       },
       "icon": 955
     },
@@ -5389,8 +5389,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 3,
+        "Heroic WIS": 3
       },
       "icon": 955
     },
@@ -5408,8 +5408,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 4,
+        "Heroic WIS": 4,
         "Dodge modifier (%)": 10
       },
       "icon": 955
@@ -5445,12 +5445,12 @@
       "slot": "Shoulders",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "AGI": 3,
+        "WIS": 3,
         "Poison resist": 4
       }
     },
@@ -5467,10 +5467,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 4,
+        "WIS": 4,
         "Poison resist": 5
       }
     },
@@ -5487,7 +5487,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "AGI": 5,
         "WIS": 5,
@@ -5509,12 +5509,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "AGI": 10,
-        "WIS": 10,
+        "AGI": 6,
+        "WIS": 6,
         "Poison resist": 8,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 2,
+        "Heroic WIS": 2,
+        "Heroic poison resist": 2
       }
     },
     {
@@ -5530,8 +5530,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 1,
+        "Heroic DEX": 1,
         "Accuracy": 2
       },
       "icon": 956
@@ -5550,8 +5550,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 2,
+        "Heroic DEX": 2,
         "Accuracy": 3
       },
       "icon": 956
@@ -5570,8 +5570,8 @@
         "HP": 25,
         "Mana": 25,
         "Attack": 1,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 3,
+        "Heroic DEX": 3,
         "Accuracy": 4
       },
       "icon": 956
@@ -5590,8 +5590,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 2,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
+        "Heroic STR": 4,
+        "Heroic DEX": 4,
         "Accuracy": 5
       },
       "icon": 956
@@ -5607,11 +5607,11 @@
       "slot": "Hands",
       "socket": true,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STR": 5,
-        "DEX": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STR": 2,
+        "DEX": 2,
         "Fire resist": 3
       }
     },
@@ -5628,10 +5628,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Attack": 2,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 4
       }
     },
@@ -5650,8 +5650,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Attack": 3,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 3,
+        "DEX": 3,
         "Fire resist": 5
       }
     },
@@ -5668,14 +5668,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Attack": 5,
-        "STR": 5,
-        "DEX": 5,
+        "STR": 4,
+        "DEX": 4,
         "Fire resist": 6,
-        "Heroic STR": 5,
-        "Heroic DEX": 5,
-        "Heroic fire resist": 5
+        "Heroic STR": 1,
+        "Heroic DEX": 1,
+        "Heroic fire resist": 2
       }
     },
     {
@@ -5692,8 +5692,8 @@
         "HP": 30,
         "Mana": 30,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 3,
+        "Heroic INT": 3
       },
       "icon": 957
     },
@@ -5711,8 +5711,8 @@
         "HP": 45,
         "Mana": 45,
         "Spell Damage": 5,
-        "Heroic STA": 5,
-        "Heroic INT": 5
+        "Heroic STA": 4,
+        "Heroic INT": 4
       },
       "icon": 957
     },
@@ -5749,8 +5749,8 @@
         "HP": 75,
         "Mana": 75,
         "Spell Damage": 10,
-        "Heroic STA": 10,
-        "Heroic INT": 10
+        "Heroic STA": 6,
+        "Heroic INT": 6
       },
       "icon": 957
     },
@@ -5765,10 +5765,10 @@
       "slot": "Face",
       "socket": false,
       "stats": {
-        "HP": 40,
-        "Mana": 40,
-        "Armor class": 10,
-        "Spell Damage": 5,
+        "HP": 38,
+        "Mana": 38,
+        "Armor class": 8,
+        "Spell Damage": 2,
         "STA": 5,
         "INT": 5,
         "Magic resist": 6
@@ -5787,10 +5787,10 @@
       "stats": {
         "HP": 55,
         "Mana": 55,
-        "Armor class": 15,
+        "Armor class": 11,
         "Spell Damage": 5,
-        "STA": 10,
-        "INT": 10,
+        "STA": 7,
+        "INT": 7,
         "Magic resist": 8
       }
     },
@@ -5807,10 +5807,10 @@
       "stats": {
         "HP": 75,
         "Mana": 75,
-        "Armor class": 15,
+        "Armor class": 13,
         "Spell Damage": 10,
-        "STA": 10,
-        "INT": 10,
+        "STA": 8,
+        "INT": 8,
         "Magic resist": 10
       }
     },
@@ -5827,14 +5827,14 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 20,
+        "Armor class": 16,
         "Spell Damage": 15,
         "STA": 10,
         "INT": 10,
         "Magic resist": 12,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 3,
+        "Heroic INT": 3,
+        "Heroic magic resist": 3
       }
     },
     {
@@ -5851,8 +5851,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2
       },
       "icon": 958
     },
@@ -5870,8 +5870,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 3,
+        "Heroic WIS": 3
       },
       "icon": 958
     },
@@ -5889,8 +5889,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 4,
+        "Heroic WIS": 4
       },
       "icon": 958
     },
@@ -5924,12 +5924,12 @@
       "slot": "Ear",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -5946,10 +5946,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 5
       }
     },
@@ -5966,7 +5966,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "STA": 5,
         "WIS": 5,
@@ -5988,12 +5988,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "STA": 10,
-        "WIS": 10,
+        "STA": 6,
+        "WIS": 6,
         "Cold resist": 8,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -6029,8 +6029,8 @@
         "HP": 90,
         "Mana": 90,
         "Spell Damage": 5,
-        "Heroic STA": 10,
-        "Heroic INT": 10
+        "Heroic STA": 6,
+        "Heroic INT": 6
       },
       "icon": 959
     },
@@ -6048,8 +6048,8 @@
         "HP": 115,
         "Mana": 115,
         "Spell Damage": 5,
-        "Heroic STA": 10,
-        "Heroic INT": 10
+        "Heroic STA": 8,
+        "Heroic INT": 8
       },
       "icon": 959
     },
@@ -6086,10 +6086,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
-        "Spell Damage": 5,
-        "STA": 10,
-        "INT": 10,
+        "Armor class": 14,
+        "Spell Damage": 4,
+        "STA": 8,
+        "INT": 8,
         "Magic resist": 10
       }
     },
@@ -6106,10 +6106,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Spell Damage": 10,
-        "STA": 15,
-        "INT": 15,
+        "STA": 11,
+        "INT": 11,
         "Magic resist": 14
       }
     },
@@ -6126,10 +6126,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Spell Damage": 15,
-        "STA": 15,
-        "INT": 15,
+        "STA": 13,
+        "INT": 13,
         "Magic resist": 17
       }
     },
@@ -6146,13 +6146,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Spell Damage": 20,
-        "STA": 20,
-        "INT": 20,
+        "STA": 16,
+        "INT": 16,
         "Magic resist": 20,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 4,
+        "Heroic INT": 4,
         "Heroic magic resist": 5
       }
     },
@@ -6170,8 +6170,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 2,
+        "Heroic WIS": 2
       },
       "icon": 960
     },
@@ -6189,8 +6189,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 3,
+        "Heroic WIS": 3,
         "Mana preservation maximum (%)": 5
       },
       "icon": 960
@@ -6209,8 +6209,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 4,
+        "Heroic WIS": 4,
         "Mana preservation maximum (%)": 5
       },
       "icon": 960
@@ -6246,12 +6246,12 @@
       "slot": "Chest",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "AGI": 3,
+        "WIS": 3,
         "Poison resist": 4
       }
     },
@@ -6268,10 +6268,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 4,
+        "WIS": 4,
         "Poison resist": 5
       }
     },
@@ -6288,7 +6288,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "AGI": 5,
         "WIS": 5,
@@ -6310,12 +6310,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "AGI": 10,
-        "WIS": 10,
+        "AGI": 6,
+        "WIS": 6,
         "Poison resist": 8,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 2,
+        "Heroic WIS": 2,
+        "Heroic poison resist": 2
       }
     },
     {
@@ -6351,8 +6351,8 @@
         "HP": 90,
         "Mana": 90,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10
+        "Heroic STA": 6,
+        "Heroic WIS": 6
       },
       "icon": 961
     },
@@ -6370,8 +6370,8 @@
         "HP": 115,
         "Mana": 115,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10
+        "Heroic STA": 8,
+        "Heroic WIS": 8
       },
       "icon": 961
     },
@@ -6407,10 +6407,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
-        "Healing Amount": 5,
-        "STA": 10,
-        "WIS": 10,
+        "Armor class": 14,
+        "Healing Amount": 4,
+        "STA": 8,
+        "WIS": 8,
         "Cold resist": 10
       }
     },
@@ -6427,10 +6427,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Healing Amount": 10,
-        "STA": 15,
-        "WIS": 15,
+        "STA": 11,
+        "WIS": 11,
         "Cold resist": 14
       }
     },
@@ -6447,10 +6447,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Healing Amount": 15,
-        "STA": 15,
-        "WIS": 15,
+        "STA": 13,
+        "WIS": 13,
         "Cold resist": 17
       }
     },
@@ -6467,13 +6467,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Healing Amount": 20,
-        "STA": 20,
-        "WIS": 20,
+        "STA": 16,
+        "WIS": 16,
         "Cold resist": 20,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Heroic cold resist": 5
       }
     },
@@ -6490,8 +6490,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
         "Avoidance": 1
       },
       "icon": 962
@@ -6509,9 +6509,9 @@
       "stats": {
         "HP": 20,
         "Mana": 20,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 2,
+        "Heroic AGI": 2,
         "Avoidance": 2
       },
       "icon": 962
@@ -6529,9 +6529,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 1,
+        "Heroic STA": 3,
+        "Heroic AGI": 3,
         "Avoidance": 3
       },
       "icon": 962
@@ -6549,9 +6549,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 5,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Armor class": 2,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Avoidance": 4
       },
       "icon": 962
@@ -6567,11 +6567,11 @@
       "slot": "Head",
       "socket": true,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "STA": 5,
-        "AGI": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "STA": 2,
+        "AGI": 2,
         "Magic resist": 3
       }
     },
@@ -6588,9 +6588,9 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 6,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 4
       }
     },
@@ -6607,9 +6607,9 @@
       "stats": {
         "HP": 30,
         "Mana": 30,
-        "Armor class": 10,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 8,
+        "STA": 3,
+        "AGI": 3,
         "Magic resist": 5
       }
     },
@@ -6626,13 +6626,13 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 15,
-        "STA": 5,
-        "AGI": 5,
+        "Armor class": 11,
+        "STA": 4,
+        "AGI": 4,
         "Magic resist": 6,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
-        "Heroic magic resist": 5
+        "Heroic STA": 1,
+        "Heroic AGI": 1,
+        "Heroic magic resist": 2
       }
     },
     {
@@ -6649,8 +6649,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Accuracy": 2
       },
       "icon": 963
@@ -6689,8 +6689,8 @@
         "HP": 80,
         "Mana": 80,
         "Attack": 4,
-        "Heroic AGI": 10,
-        "Heroic DEX": 10,
+        "Heroic AGI": 6,
+        "Heroic DEX": 6,
         "Accuracy": 4
       },
       "icon": 963
@@ -6709,8 +6709,8 @@
         "HP": 100,
         "Mana": 100,
         "Attack": 5,
-        "Heroic AGI": 10,
-        "Heroic DEX": 10,
+        "Heroic AGI": 8,
+        "Heroic DEX": 8,
         "Accuracy": 5
       },
       "icon": 963
@@ -6728,10 +6728,10 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 15,
+        "Armor class": 11,
         "Attack": 3,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 6,
+        "DEX": 6,
         "Disease resist": 8
       }
     },
@@ -6750,8 +6750,8 @@
         "Mana": 75,
         "Armor class": 15,
         "Attack": 6,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 8,
+        "DEX": 8,
         "Disease resist": 11
       }
     },
@@ -6768,7 +6768,7 @@
       "stats": {
         "HP": 95,
         "Mana": 95,
-        "Armor class": 20,
+        "Armor class": 18,
         "Attack": 10,
         "AGI": 10,
         "DEX": 10,
@@ -6788,14 +6788,14 @@
       "stats": {
         "HP": 120,
         "Mana": 120,
-        "Armor class": 25,
+        "Armor class": 22,
         "Attack": 15,
-        "AGI": 15,
-        "DEX": 15,
+        "AGI": 12,
+        "DEX": 12,
         "Disease resist": 16,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 3,
+        "Heroic DEX": 3,
+        "Heroic disease resist": 4
       }
     },
     {
@@ -6812,8 +6812,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2
       },
       "icon": 964
     },
@@ -6831,8 +6831,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 3,
+        "Heroic WIS": 3
       },
       "icon": 964
     },
@@ -6850,8 +6850,8 @@
         "HP": 40,
         "Mana": 40,
         "Healing Amount": 5,
-        "Heroic STA": 5,
-        "Heroic WIS": 5
+        "Heroic STA": 4,
+        "Heroic WIS": 4
       },
       "icon": 964
     },
@@ -6886,12 +6886,12 @@
       "slot": "Waist",
       "socket": false,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
-        "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "Healing Amount": 1,
+        "STA": 3,
+        "WIS": 3,
         "Cold resist": 4
       }
     },
@@ -6908,10 +6908,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Healing Amount": 5,
-        "STA": 5,
-        "WIS": 5,
+        "STA": 4,
+        "WIS": 4,
         "Cold resist": 5
       }
     },
@@ -6928,7 +6928,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Healing Amount": 5,
         "STA": 5,
         "WIS": 5,
@@ -6950,12 +6950,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Healing Amount": 10,
-        "STA": 10,
-        "WIS": 10,
+        "STA": 6,
+        "WIS": 6,
         "Cold resist": 8,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
-        "Heroic cold resist": 5
+        "Heroic STA": 2,
+        "Heroic WIS": 2,
+        "Heroic cold resist": 2
       }
     },
     {
@@ -6991,8 +6991,8 @@
         "HP": 90,
         "Mana": 90,
         "Attack": 3,
-        "Heroic AGI": 10,
-        "Heroic DEX": 10,
+        "Heroic AGI": 6,
+        "Heroic DEX": 6,
         "Spell haste focus (%)": 7
       },
       "icon": 965
@@ -7011,8 +7011,8 @@
         "HP": 115,
         "Mana": 115,
         "Attack": 5,
-        "Heroic AGI": 10,
-        "Heroic DEX": 10,
+        "Heroic AGI": 8,
+        "Heroic DEX": 8,
         "Spell haste focus (%)": 7
       },
       "icon": 965
@@ -7050,10 +7050,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
+        "Armor class": 14,
         "Attack": 4,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 8,
+        "DEX": 8,
         "Disease resist": 10
       }
     },
@@ -7070,10 +7070,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Attack": 8,
-        "AGI": 15,
-        "DEX": 15,
+        "AGI": 11,
+        "DEX": 11,
         "Disease resist": 14
       }
     },
@@ -7090,10 +7090,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Attack": 14,
-        "AGI": 15,
-        "DEX": 15,
+        "AGI": 13,
+        "DEX": 13,
         "Disease resist": 17
       }
     },
@@ -7110,13 +7110,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Attack": 20,
-        "AGI": 20,
-        "DEX": 20,
+        "AGI": 16,
+        "DEX": 16,
         "Disease resist": 20,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Heroic disease resist": 5
       }
     },
@@ -7133,7 +7133,7 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 5,
+        "Armor class": 2,
         "Heroic STA": 5,
         "Heroic AGI": 5
       },
@@ -7152,9 +7152,9 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Armor class": 3,
+        "Heroic STA": 6,
+        "Heroic AGI": 6,
         "Hunt shield block (%)": 1
       },
       "icon": 966
@@ -7173,8 +7173,8 @@
         "HP": 115,
         "Mana": 115,
         "Armor class": 5,
-        "Heroic STA": 10,
-        "Heroic AGI": 10,
+        "Heroic STA": 8,
+        "Heroic AGI": 8,
         "Hunt shield block (%)": 1
       },
       "icon": 966
@@ -7192,7 +7192,7 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 10,
+        "Armor class": 6,
         "Heroic STA": 10,
         "Heroic AGI": 10,
         "Hunt shield block (%)": 2
@@ -7212,9 +7212,9 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 20,
-        "STA": 10,
-        "AGI": 10,
+        "Armor class": 18,
+        "STA": 8,
+        "AGI": 8,
         "Magic resist": 10
       }
     },
@@ -7231,9 +7231,9 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 30,
-        "STA": 15,
-        "AGI": 15,
+        "Armor class": 27,
+        "STA": 11,
+        "AGI": 11,
         "Magic resist": 14
       }
     },
@@ -7250,9 +7250,9 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 40,
-        "STA": 15,
-        "AGI": 15,
+        "Armor class": 37,
+        "STA": 13,
+        "AGI": 13,
         "Magic resist": 17
       }
     },
@@ -7269,12 +7269,12 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 50,
-        "STA": 20,
-        "AGI": 20,
+        "Armor class": 48,
+        "STA": 16,
+        "AGI": 16,
         "Magic resist": 20,
-        "Heroic STA": 5,
-        "Heroic AGI": 5,
+        "Heroic STA": 4,
+        "Heroic AGI": 4,
         "Heroic magic resist": 5
       }
     },
@@ -7311,8 +7311,8 @@
         "HP": 90,
         "Mana": 90,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10
+        "Heroic STA": 6,
+        "Heroic WIS": 6
       },
       "icon": 967
     },
@@ -7330,8 +7330,8 @@
         "HP": 115,
         "Mana": 115,
         "Healing Amount": 5,
-        "Heroic STA": 10,
-        "Heroic WIS": 10
+        "Heroic STA": 8,
+        "Heroic WIS": 8
       },
       "icon": 967
     },
@@ -7367,10 +7367,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
-        "Healing Amount": 5,
-        "STA": 10,
-        "WIS": 10,
+        "Armor class": 14,
+        "Healing Amount": 4,
+        "STA": 8,
+        "WIS": 8,
         "Cold resist": 10
       }
     },
@@ -7387,10 +7387,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Healing Amount": 10,
-        "STA": 15,
-        "WIS": 15,
+        "STA": 11,
+        "WIS": 11,
         "Cold resist": 14
       }
     },
@@ -7407,10 +7407,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Healing Amount": 15,
-        "STA": 15,
-        "WIS": 15,
+        "STA": 13,
+        "WIS": 13,
         "Cold resist": 17
       }
     },
@@ -7427,13 +7427,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Healing Amount": 20,
-        "STA": 20,
-        "WIS": 20,
+        "STA": 16,
+        "WIS": 16,
         "Cold resist": 20,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Heroic cold resist": 5
       }
     },
@@ -7451,8 +7451,8 @@
         "HP": 20,
         "Mana": 20,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2
       },
       "icon": 944
     },
@@ -7470,8 +7470,8 @@
         "HP": 30,
         "Mana": 30,
         "Attack": 1,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5
+        "Heroic AGI": 3,
+        "Heroic DEX": 3
       },
       "icon": 944
     },
@@ -7489,8 +7489,8 @@
         "HP": 40,
         "Mana": 40,
         "Attack": 2,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
+        "Heroic AGI": 4,
+        "Heroic DEX": 4,
         "Dodge modifier (%)": 10
       },
       "icon": 944
@@ -7526,12 +7526,12 @@
       "slot": "Hands",
       "socket": true,
       "stats": {
-        "HP": 30,
-        "Mana": 30,
+        "HP": 26,
+        "Mana": 26,
         "Armor class": 5,
         "Attack": 1,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 3,
+        "DEX": 3,
         "Disease resist": 4
       }
     },
@@ -7548,10 +7548,10 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 7,
         "Attack": 3,
-        "AGI": 5,
-        "DEX": 5,
+        "AGI": 4,
+        "DEX": 4,
         "Disease resist": 5
       }
     },
@@ -7568,7 +7568,7 @@
       "stats": {
         "HP": 50,
         "Mana": 50,
-        "Armor class": 10,
+        "Armor class": 8,
         "Attack": 5,
         "AGI": 5,
         "DEX": 5,
@@ -7590,12 +7590,12 @@
         "Mana": 65,
         "Armor class": 10,
         "Attack": 8,
-        "AGI": 10,
-        "DEX": 10,
+        "AGI": 6,
+        "DEX": 6,
         "Disease resist": 8,
-        "Heroic AGI": 5,
-        "Heroic DEX": 5,
-        "Heroic disease resist": 5
+        "Heroic AGI": 2,
+        "Heroic DEX": 2,
+        "Heroic disease resist": 2
       }
     },
     {
@@ -7631,8 +7631,8 @@
         "HP": 90,
         "Mana": 90,
         "Spell Damage": 5,
-        "Heroic STA": 10,
-        "Heroic INT": 10
+        "Heroic STA": 6,
+        "Heroic INT": 6
       },
       "icon": 945
     },
@@ -7650,8 +7650,8 @@
         "HP": 115,
         "Mana": 115,
         "Spell Damage": 5,
-        "Heroic STA": 10,
-        "Heroic INT": 10
+        "Heroic STA": 8,
+        "Heroic INT": 8
       },
       "icon": 945
     },
@@ -7687,10 +7687,10 @@
       "stats": {
         "HP": 60,
         "Mana": 60,
-        "Armor class": 15,
-        "Spell Damage": 5,
-        "STA": 10,
-        "INT": 10,
+        "Armor class": 14,
+        "Spell Damage": 4,
+        "STA": 8,
+        "INT": 8,
         "Magic resist": 10
       }
     },
@@ -7707,10 +7707,10 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Armor class": 20,
+        "Armor class": 19,
         "Spell Damage": 10,
-        "STA": 15,
-        "INT": 15,
+        "STA": 11,
+        "INT": 11,
         "Magic resist": 14
       }
     },
@@ -7727,10 +7727,10 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Armor class": 25,
+        "Armor class": 23,
         "Spell Damage": 15,
-        "STA": 15,
-        "INT": 15,
+        "STA": 13,
+        "INT": 13,
         "Magic resist": 17
       }
     },
@@ -7747,13 +7747,13 @@
       "stats": {
         "HP": 145,
         "Mana": 145,
-        "Armor class": 30,
+        "Armor class": 28,
         "Spell Damage": 20,
-        "STA": 20,
-        "INT": 20,
+        "STA": 16,
+        "INT": 16,
         "Magic resist": 20,
-        "Heroic STA": 5,
-        "Heroic INT": 5,
+        "Heroic STA": 4,
+        "Heroic INT": 4,
         "Heroic magic resist": 5
       }
     },
@@ -7770,8 +7770,8 @@
       "stats": {
         "HP": 15,
         "Mana": 15,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1
       },
       "icon": 946
     },
@@ -7789,8 +7789,8 @@
         "HP": 20,
         "Mana": 20,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 2,
+        "Heroic WIS": 2
       },
       "icon": 946
     },
@@ -7808,8 +7808,8 @@
         "HP": 25,
         "Mana": 25,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5
+        "Heroic AGI": 3,
+        "Heroic WIS": 3
       },
       "icon": 946
     },
@@ -7827,8 +7827,8 @@
         "HP": 30,
         "Mana": 30,
         "Healing Amount": 5,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
+        "Heroic AGI": 4,
+        "Heroic WIS": 4,
         "Faerune": 1
       },
       "icon": 946
@@ -7844,11 +7844,11 @@
       "slot": "Range",
       "socket": false,
       "stats": {
-        "HP": 20,
-        "Mana": 20,
-        "Armor class": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "HP": 16,
+        "Mana": 16,
+        "Armor class": 3,
+        "AGI": 2,
+        "WIS": 2,
         "Poison resist": 3
       }
     },
@@ -7865,10 +7865,10 @@
       "stats": {
         "HP": 25,
         "Mana": 25,
-        "Armor class": 5,
+        "Armor class": 4,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 3,
+        "WIS": 3,
         "Poison resist": 4
       }
     },
@@ -7887,8 +7887,8 @@
         "Mana": 30,
         "Armor class": 5,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 3,
+        "WIS": 3,
         "Poison resist": 5
       }
     },
@@ -7905,14 +7905,14 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Armor class": 10,
+        "Armor class": 6,
         "Healing Amount": 5,
-        "AGI": 5,
-        "WIS": 5,
+        "AGI": 4,
+        "WIS": 4,
         "Poison resist": 6,
-        "Heroic AGI": 5,
-        "Heroic WIS": 5,
-        "Heroic poison resist": 5
+        "Heroic AGI": 1,
+        "Heroic WIS": 1,
+        "Heroic poison resist": 2
       }
     },
     {
@@ -7928,8 +7928,8 @@
       "stats": {
         "HP": 40,
         "Mana": 40,
-        "Heroic STA": 5,
-        "Heroic WIS": 5,
+        "Heroic STA": 4,
+        "Heroic WIS": 4,
         "Healing Amount": 5
       },
       "icon": 950
@@ -7966,8 +7966,8 @@
       "stats": {
         "HP": 80,
         "Mana": 80,
-        "Heroic STA": 10,
-        "Heroic WIS": 10,
+        "Heroic STA": 6,
+        "Heroic WIS": 6,
         "Shielding (%)": 1,
         "Healing Amount": 5
       },
@@ -7986,8 +7986,8 @@
       "stats": {
         "HP": 100,
         "Mana": 100,
-        "Heroic STA": 10,
-        "Heroic WIS": 10,
+        "Heroic STA": 8,
+        "Heroic WIS": 8,
         "Shielding (%)": 1,
         "Healing Amount": 5
       },
@@ -8025,8 +8025,8 @@
       "stats": {
         "HP": 90,
         "Mana": 90,
-        "Heroic STA": 10,
-        "Heroic INT": 10,
+        "Heroic STA": 6,
+        "Heroic INT": 6,
         "Spell Damage": 5
       },
       "icon": 949
@@ -8044,8 +8044,8 @@
       "stats": {
         "HP": 115,
         "Mana": 115,
-        "Heroic STA": 10,
-        "Heroic INT": 10,
+        "Heroic STA": 8,
+        "Heroic INT": 8,
         "Spell Damage": 5
       },
       "icon": 949
@@ -8071,7 +8071,7 @@
     }
   ],
   "chapterhouse": {
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "status": "Live testing",
     "items": [
       {
@@ -8084,7 +8084,7 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 5,
+          "AC": 2,
           "HP": 60,
           "Mana": 60,
           "Heroic STA": 5,
@@ -8103,11 +8103,11 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 5,
+          "AC": 3,
           "HP": 90,
           "Mana": 90,
-          "Heroic STA": 10,
-          "Heroic WIS": 10,
+          "Heroic STA": 6,
+          "Heroic WIS": 6,
           "Healing Amount": 5
         },
         "source": "Any unowned killable Chapterhouse enemy, including scripted combat adds (1.5% family roll)"
@@ -8125,8 +8125,8 @@
           "AC": 5,
           "HP": 115,
           "Mana": 115,
-          "Heroic STA": 10,
-          "Heroic WIS": 10,
+          "Heroic STA": 8,
+          "Heroic WIS": 8,
           "Healing Amount": 5
         },
         "source": "Any unowned killable Chapterhouse enemy, including scripted combat adds (1.5% family roll)"
@@ -8141,7 +8141,7 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 10,
+          "AC": 6,
           "HP": 145,
           "Mana": 145,
           "Heroic STA": 10,
@@ -8163,8 +8163,8 @@
           "AC": 20,
           "HP": 50,
           "Mana": 50,
-          "INT": 10,
-          "WIS": 10,
+          "INT": 6,
+          "WIS": 6,
           "Magic resist": 6
         },
         "source": "Vicar Sered the Bellkeeper"
@@ -8179,11 +8179,11 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 25,
+          "AC": 21,
           "HP": 50,
           "Mana": 50,
-          "INT": 10,
-          "WIS": 10,
+          "INT": 6,
+          "WIS": 6,
           "Magic resist": 6
         },
         "source": "Warden Halvyr"
@@ -8201,8 +8201,8 @@
           "HP": 25,
           "Mana": 25,
           "Endurance": 23,
-          "DEX": 10,
-          "STR": 10,
+          "DEX": 6,
+          "STR": 6,
           "Damage": 16,
           "Delay": 28
         },
@@ -8221,8 +8221,8 @@
           "HP": 25,
           "Mana": 25,
           "Endurance": 23,
-          "DEX": 10,
-          "STR": 10,
+          "DEX": 6,
+          "STR": 6,
           "Damage": 29,
           "Delay": 42
         },
@@ -8241,8 +8241,8 @@
           "HP": 30,
           "Mana": 30,
           "Endurance": 27,
-          "DEX": 10,
-          "STR": 10,
+          "DEX": 7,
+          "STR": 7,
           "Damage": 35,
           "Delay": 42
         },
@@ -8258,11 +8258,11 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 25,
+          "AC": 21,
           "HP": 50,
           "Mana": 50,
-          "AGI": 10,
-          "STA": 10,
+          "AGI": 6,
+          "STA": 6,
           "Disease resist": 6
         },
         "source": "The Unbroken Shadow in Raid mode"
@@ -8280,8 +8280,8 @@
           "AC": 25,
           "HP": 55,
           "Mana": 55,
-          "AGI": 10,
-          "STA": 10,
+          "AGI": 7,
+          "STA": 7,
           "Disease resist": 7
         },
         "source": "The Unbroken Shadow in Raid mode"
@@ -8296,11 +8296,11 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 20,
+          "AC": 16,
           "HP": 50,
           "Mana": 50,
-          "STA": 10,
-          "WIS": 10,
+          "STA": 6,
+          "WIS": 6,
           "Magic resist": 6
         },
         "source": "The Unbroken Shadow in Raid mode"
@@ -8315,11 +8315,11 @@
         "classes": "All",
         "magic": true,
         "stats": {
-          "AC": 20,
+          "AC": 18,
           "HP": 55,
           "Mana": 55,
-          "STA": 10,
-          "WIS": 10,
+          "STA": 7,
+          "WIS": 7,
           "Magic resist": 7
         },
         "source": "The Unbroken Shadow in Raid mode"
@@ -8334,11 +8334,11 @@
         "classes": "Paladin",
         "magic": true,
         "stats": {
-          "AC": 20,
+          "AC": 18,
           "HP": 25,
           "Mana": 25,
           "STA": 5,
-          "WIS": 10,
+          "WIS": 7,
           "Cold resist": 5,
           "Fire resist": 5,
           "Magic resist": 10
@@ -8349,7 +8349,7 @@
     "sources": [
       "docs/quests/camil-chapterhouse/install-rows.json",
       "docs/quests/camil-chapterhouse/deployment/README.md",
-      "docs/items/stat-rounding-20261205/README.md; verified production rounding"
+      "docs/items/stat-rounding-scope-20261206/README.md; four-stat correction"
     ]
   }
 }
