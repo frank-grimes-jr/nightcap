@@ -2,6 +2,10 @@
 
 The owner clarified the December 5 rounding scope: only HP, mana, Healing Amount and Spell Damage on actual augments and verified upgraded gear. The candidate restores AC, ordinary attributes, heroics and out-of-scope Normal definitions from exact pre-rounding data, preserving earlier intentional Classic tuning. Fresh-bootstrap and compiled reward guards now use the narrower policy. Native builds, strict reward checks and read-only full-row projections pass; the complete LocalDev cache rehearsal and activation remain pending. Never replay the prior blanket migration. [Scope and validation](docs/items/stat-rounding-scope-20261206/README.md).
 
+## December 6, 2026 · Twin Grip automatic Dual Wield in testing
+
+A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](docs/combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+
 ## December 6, 2026 · Twin Grip direct equipment deployed
 
 OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](docs/releases/berserker-twin-grip/direct/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md)
