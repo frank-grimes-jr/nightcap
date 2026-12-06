@@ -1,0 +1,574 @@
+{
+  "status": "PASS",
+  "scope": "Static canonical class and live acquisition-path verification, not in-game purchase/casting acceptance",
+  "local_sha256": "242a38151131ee6ae0a6b1d05d2b05287eef439a1f4109a12a0944283c91d532",
+  "production_sha256": "8ecc60c3745f348d7a5dc3040c9b7f2c5d023f0b775ec0ae1dc1f545ef220e57",
+  "catalog_sha256": "6a36260d290997f0b589203cb9bed9aeec7229714d404efa0d890f641a6ac40b",
+  "rows": [
+    {
+      "class_name": "CLR",
+      "spell": 12,
+      "name": "Healing",
+      "level": 10,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99301,
+      "spawn_ids": [
+        997901
+      ]
+    },
+    {
+      "class_name": "PAL",
+      "spell": 12,
+      "name": "Healing",
+      "level": 27,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99302,
+      "spawn_ids": [
+        997902
+      ]
+    },
+    {
+      "class_name": "RNG",
+      "spell": 12,
+      "name": "Healing",
+      "level": 38,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99303,
+      "spawn_ids": [
+        997903
+      ]
+    },
+    {
+      "class_name": "DRU",
+      "spell": 12,
+      "name": "Healing",
+      "level": 19,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99305,
+      "spawn_ids": [
+        997905
+      ]
+    },
+    {
+      "class_name": "SHM",
+      "spell": 12,
+      "name": "Healing",
+      "level": 19,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99309,
+      "spawn_ids": [
+        997909
+      ]
+    },
+    {
+      "class_name": "BST",
+      "spell": 12,
+      "name": "Healing",
+      "level": 36,
+      "cast_ms": 2500,
+      "scrolls": [
+        15012
+      ],
+      "merchant": 99314,
+      "spawn_ids": [
+        997914
+      ]
+    },
+    {
+      "class_name": "CLR",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 4,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99301,
+      "spawn_ids": [
+        997901
+      ]
+    },
+    {
+      "class_name": "PAL",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 12,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99302,
+      "spawn_ids": [
+        997902
+      ]
+    },
+    {
+      "class_name": "RNG",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 21,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99303,
+      "spawn_ids": [
+        997903
+      ]
+    },
+    {
+      "class_name": "DRU",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 9,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99305,
+      "spawn_ids": [
+        997905
+      ]
+    },
+    {
+      "class_name": "SHM",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 9,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99309,
+      "spawn_ids": [
+        997909
+      ]
+    },
+    {
+      "class_name": "BST",
+      "spell": 17,
+      "name": "Light Healing",
+      "level": 20,
+      "cast_ms": 2000,
+      "scrolls": [
+        15017
+      ],
+      "merchant": 99314,
+      "spawn_ids": [
+        997914
+      ]
+    },
+    {
+      "class_name": "CLR",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99301,
+      "spawn_ids": [
+        997901
+      ]
+    },
+    {
+      "class_name": "PAL",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 6,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99302,
+      "spawn_ids": [
+        997902
+      ]
+    },
+    {
+      "class_name": "RNG",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 8,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99303,
+      "spawn_ids": [
+        997903
+      ]
+    },
+    {
+      "class_name": "DRU",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99305,
+      "spawn_ids": [
+        997905
+      ]
+    },
+    {
+      "class_name": "SHM",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99309,
+      "spawn_ids": [
+        997909
+      ]
+    },
+    {
+      "class_name": "BST",
+      "spell": 200,
+      "name": "Minor Healing",
+      "level": 6,
+      "cast_ms": 1500,
+      "scrolls": [
+        9993
+      ],
+      "merchant": 99314,
+      "spawn_ids": [
+        997914
+      ]
+    },
+    {
+      "class_name": "NEC",
+      "spell": 1413,
+      "name": "Corporeal Empathy",
+      "level": 43,
+      "cast_ms": 2500,
+      "scrolls": [
+        30413
+      ],
+      "merchant": 99310,
+      "spawn_ids": [
+        997910
+      ]
+    },
+    {
+      "class_name": "PAL",
+      "spell": 5011,
+      "name": "Salve",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        59971
+      ],
+      "merchant": 99302,
+      "spawn_ids": [
+        997902
+      ]
+    },
+    {
+      "class_name": "RNG",
+      "spell": 5011,
+      "name": "Salve",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        59971
+      ],
+      "merchant": 99303,
+      "spawn_ids": [
+        997903
+      ]
+    },
+    {
+      "class_name": "BST",
+      "spell": 5011,
+      "name": "Salve",
+      "level": 1,
+      "cast_ms": 1500,
+      "scrolls": [
+        59971
+      ],
+      "merchant": 99314,
+      "spawn_ids": [
+        997914
+      ]
+    }
+  ],
+  "environment_differences": [
+    {
+      "table": "spells",
+      "local": {
+        "id": 11069,
+        "name": "Volatile Mana Blaze",
+        "cast_time": 3000,
+        "recovery_time": 0,
+        "recast_time": 0,
+        "mana": 0,
+        "buffduration": 10,
+        "buffdurationformula": 3,
+        "targettype": 5,
+        "goodEffect": 0,
+        "skill": 98,
+        "IsDiscipline": 0,
+        "effectid1": 350,
+        "effectid2": 148,
+        "effectid3": 254,
+        "effectid4": 254,
+        "effectid5": 254,
+        "effectid6": 254,
+        "effectid7": 254,
+        "effectid8": 254,
+        "effectid9": 254,
+        "effectid10": 254,
+        "effectid11": 254,
+        "effectid12": 254,
+        "effect_base_value1": 11000,
+        "effect_base_value2": 350,
+        "effect_base_value3": 0,
+        "effect_base_value4": 0,
+        "effect_base_value5": 0,
+        "effect_base_value6": 0,
+        "effect_base_value7": 0,
+        "effect_base_value8": 0,
+        "effect_base_value9": 0,
+        "effect_base_value10": 0,
+        "effect_base_value11": 0,
+        "effect_base_value12": 0,
+        "max1": 0,
+        "max2": 100000,
+        "max3": 0,
+        "max4": 0,
+        "max5": 0,
+        "max6": 0,
+        "max7": 0,
+        "max8": 0,
+        "max9": 0,
+        "max10": 0,
+        "max11": 0,
+        "max12": 0,
+        "formula1": 100,
+        "formula2": 201,
+        "formula3": 100,
+        "formula4": 100,
+        "formula5": 100,
+        "formula6": 100,
+        "formula7": 100,
+        "formula8": 100,
+        "formula9": 100,
+        "formula10": 100,
+        "formula11": 100,
+        "formula12": 100
+      },
+      "production": {
+        "id": 11069,
+        "name": "Volatile Mana Blaze",
+        "cast_time": 3000,
+        "recovery_time": 0,
+        "recast_time": 0,
+        "mana": 0,
+        "buffduration": 10,
+        "buffdurationformula": 4,
+        "targettype": 5,
+        "goodEffect": 0,
+        "skill": 98,
+        "IsDiscipline": 0,
+        "effectid1": 350,
+        "effectid2": 148,
+        "effectid3": 254,
+        "effectid4": 254,
+        "effectid5": 254,
+        "effectid6": 254,
+        "effectid7": 254,
+        "effectid8": 254,
+        "effectid9": 254,
+        "effectid10": 254,
+        "effectid11": 254,
+        "effectid12": 254,
+        "effect_base_value1": 11000,
+        "effect_base_value2": 350,
+        "effect_base_value3": 0,
+        "effect_base_value4": 0,
+        "effect_base_value5": 0,
+        "effect_base_value6": 0,
+        "effect_base_value7": 0,
+        "effect_base_value8": 0,
+        "effect_base_value9": 0,
+        "effect_base_value10": 0,
+        "effect_base_value11": 0,
+        "effect_base_value12": 0,
+        "max1": 0,
+        "max2": 100000,
+        "max3": 0,
+        "max4": 0,
+        "max5": 0,
+        "max6": 0,
+        "max7": 0,
+        "max8": 0,
+        "max9": 0,
+        "max10": 0,
+        "max11": 0,
+        "max12": 0,
+        "formula1": 100,
+        "formula2": 201,
+        "formula3": 100,
+        "formula4": 100,
+        "formula5": 100,
+        "formula6": 100,
+        "formula7": 100,
+        "formula8": 100,
+        "formula9": 100,
+        "formula10": 100,
+        "formula11": 100,
+        "formula12": 100
+      }
+    },
+    {
+      "table": "spells",
+      "local": {
+        "id": 11070,
+        "name": "Volatile Mana Blaze",
+        "cast_time": 3000,
+        "recovery_time": 0,
+        "recast_time": 0,
+        "mana": 0,
+        "buffduration": 10,
+        "buffdurationformula": 3,
+        "targettype": 5,
+        "goodEffect": 0,
+        "skill": 98,
+        "IsDiscipline": 0,
+        "effectid1": 350,
+        "effectid2": 148,
+        "effectid3": 254,
+        "effectid4": 254,
+        "effectid5": 254,
+        "effectid6": 254,
+        "effectid7": 254,
+        "effectid8": 254,
+        "effectid9": 254,
+        "effectid10": 254,
+        "effectid11": 254,
+        "effectid12": 254,
+        "effect_base_value1": 12000,
+        "effect_base_value2": 350,
+        "effect_base_value3": 0,
+        "effect_base_value4": 0,
+        "effect_base_value5": 0,
+        "effect_base_value6": 0,
+        "effect_base_value7": 0,
+        "effect_base_value8": 0,
+        "effect_base_value9": 0,
+        "effect_base_value10": 0,
+        "effect_base_value11": 0,
+        "effect_base_value12": 0,
+        "max1": 0,
+        "max2": 100000,
+        "max3": 0,
+        "max4": 0,
+        "max5": 0,
+        "max6": 0,
+        "max7": 0,
+        "max8": 0,
+        "max9": 0,
+        "max10": 0,
+        "max11": 0,
+        "max12": 0,
+        "formula1": 100,
+        "formula2": 201,
+        "formula3": 100,
+        "formula4": 100,
+        "formula5": 100,
+        "formula6": 100,
+        "formula7": 100,
+        "formula8": 100,
+        "formula9": 100,
+        "formula10": 100,
+        "formula11": 100,
+        "formula12": 100
+      },
+      "production": {
+        "id": 11070,
+        "name": "Volatile Mana Blaze",
+        "cast_time": 3000,
+        "recovery_time": 0,
+        "recast_time": 0,
+        "mana": 0,
+        "buffduration": 10,
+        "buffdurationformula": 4,
+        "targettype": 5,
+        "goodEffect": 0,
+        "skill": 98,
+        "IsDiscipline": 0,
+        "effectid1": 350,
+        "effectid2": 148,
+        "effectid3": 254,
+        "effectid4": 254,
+        "effectid5": 254,
+        "effectid6": 254,
+        "effectid7": 254,
+        "effectid8": 254,
+        "effectid9": 254,
+        "effectid10": 254,
+        "effectid11": 254,
+        "effectid12": 254,
+        "effect_base_value1": 12000,
+        "effect_base_value2": 350,
+        "effect_base_value3": 0,
+        "effect_base_value4": 0,
+        "effect_base_value5": 0,
+        "effect_base_value6": 0,
+        "effect_base_value7": 0,
+        "effect_base_value8": 0,
+        "effect_base_value9": 0,
+        "effect_base_value10": 0,
+        "effect_base_value11": 0,
+        "effect_base_value12": 0,
+        "max1": 0,
+        "max2": 100000,
+        "max3": 0,
+        "max4": 0,
+        "max5": 0,
+        "max6": 0,
+        "max7": 0,
+        "max8": 0,
+        "max9": 0,
+        "max10": 0,
+        "max11": 0,
+        "max12": 0,
+        "formula1": 100,
+        "formula2": 201,
+        "formula3": 100,
+        "formula4": 100,
+        "formula5": 100,
+        "formula6": 100,
+        "formula7": 100,
+        "formula8": 100,
+        "formula9": 100,
+        "formula10": 100,
+        "formula11": 100,
+        "formula12": 100
+      }
+    }
+  ],
+  "gameplay_mutations": 0
+}
