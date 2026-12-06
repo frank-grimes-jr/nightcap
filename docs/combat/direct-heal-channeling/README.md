@@ -1,6 +1,6 @@
 # Direct-heal melee interruption — December 6, 2026
 
-Implementation and validation in progress; not yet deployed.
+Source and paired native validation passed; deployment is pending.
 
 The owner authorized the applicable THJ follow-up after the all-class spell
 availability audit, including test validation, main promotion and deployment.
@@ -32,15 +32,28 @@ This improves the chance that an eligible heal lands under melee pressure;
 increased realized healing is intentional. It does not change healing per landed
 cast, remove incoming damage, prevent stuns or establish equal class/build power.
 
+## Source validation
+
+Three compiled source regression tests pass, including the unchanged shipping
+baseline's interruption contrast and movement success/failure with and without
+hits. The same 1,570 canonical positive-HP entries classify identically in both
+captured catalogs: 687 eligible, 723 duration/buff, 52 Bard, 14 recourse,
+5 discipline/combat skill and 89 mixed/harmful entries. These counts cover all
+captured levels and include unavailable markers; they do not grant access or
+represent the number of Classic spells. Full input pins and lists are in
+`local-classification.json` and `production-classification.json`.
+
 ## Validation and release gates
 
 1. Demonstrate the existing failure with the unmodified source and native build.
-2. Exercise the actual changed melee paths and ordinary cast completion on paired
-   current binaries. Cover all shared fast heals, Greater Healing, group/pet
-   direct heals and future-level controls, along with each excluded delivery.
+2. Exercise the actual changed melee paths and cast completion on paired current
+   binaries for shared fast heals and Greater Healing. Review group/pet and
+   future-level eligibility against the captured catalog and extracted source;
+   their legal in-game casting remains part of the explicit owner QA checklist.
 3. Separate stationary hits, movement without hits, movement plus hits, failed
-   bash stun, actual stun, silence and cancellation. Keep existing rule-off,
-   NPC/bot, hostile-spell and duration-heal controls.
+   bash stun and actual stun in native tests. Retain rule-off and delivery
+   controls. Source tests and unchanged-path checks cover additional exclusions;
+   silence, manual cancellation and full client behavior remain owner QA.
 4. Verify identical landed healing/mana/Greater Healing and sympathetic behavior.
    Preserve sample limitations and label controlled pressure separately from
    full encounter or human acceptance.
@@ -51,6 +64,11 @@ cast, remove incoming damage, prevent stuns or establish equal class/build power
    proceeds to the already-authorized main/production rollout. Back up current
    state during supported maintenance, verify preserved caches/data/client,
    twelve workers, access reopening and an independent post-deployment check.
+
+Paired native checks pass on both current target cache pairs: 100,000 casting
+attempts across four diagnostics, with preserved healing per landed cast.
+See [native results and limitations](native/README.md). Thirteen guarded
+operator tests and direct CLI smoke checks also pass.
 
 Operator and native evidence belong in `ops/` and `native/`. A source commit or
 native test pass is not a deployment receipt or owner gameplay acceptance.

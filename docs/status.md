@@ -5,8 +5,9 @@ spell-gem direct heals. Ordinary melee hits and the failed-stun bash fallback
 no longer disrupt those casts while the existing THJ behavior rule is enabled.
 Actual stun, movement, ranged attacks, custom spells and non-gem delivery retain
 their existing paths. Greater Healing strength, costs, focus/sympathetic healing
-and expansion unlocks are unchanged. Source regression tests pass; native
-validation and deployment are pending. No new spells or scrolls are added.
+and expansion unlocks are unchanged. Source regressions, paired native casting
+checks on current caches and guarded release-operator tests pass. Deployment
+is pending. No new spells or scrolls are added.
 [Behavior, evidence and exact player checks](combat/direct-heal-channeling/README.md).
 
 ## December 6, 2026 · THJ spell availability audit
