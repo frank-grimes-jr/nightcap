@@ -529,6 +529,8 @@ public:
 	inline uint8 GetClass2() const { return m_class2; }
 	inline uint8 GetClass3() const { return m_class3; }
 	void RefreshNightcapUI();
+	void EnableTwinGripUI();
+	void SendTwinGripUI();
 	void RefreshEquippedStats(bool include_inventory = false);
 	bool EnableAARecommendations() {
 		const bool first = !m_nightcap_aa_recommendations_enabled;
@@ -2090,6 +2092,7 @@ public:
 	};
 private:
 	bool MoveTwinGripWeapon(int16 from, int16 to, bool client_update);
+	bool SwapTwinGripWeapons(int16 from, int16 to, bool promote);
 	ExternalHandinMoneyReturned m_external_handin_money_returned = {};
 	std::vector<uint32_t>       m_external_handin_items_returned = {};
 public:
@@ -2445,6 +2448,8 @@ private:
 	Timer m_pet_armor_view_timer{3000};
 	bool m_nightcap_ui_enabled = false;
 	bool m_nightcap_aa_recommendations_enabled = false;
+	bool m_nightcap_grip_ui_enabled = false;
+	bool m_nightcap_grip_ui_active = false;
 	std::string m_nightcap_aa_recommendations_cache;
 	uint32 m_nightcap_ui_generation = 0;
 	NightcapAAClock::Projection m_aa_clock_projection;

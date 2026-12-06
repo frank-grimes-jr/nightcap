@@ -18,6 +18,7 @@ struct ItemInstance {
 	bool IsClassCommon() const { return common; }
 	bool IsWeapon() const { return weapon; }
 	bool IsEquipable(int slot) const { return primary && slot == 13; }
+	bool IsSlotAllowed(int slot) const { return IsEquipable(slot); }
 	int GetItemRequiredLevel(bool augments) const { assert(augments); return required; }
 };
 }

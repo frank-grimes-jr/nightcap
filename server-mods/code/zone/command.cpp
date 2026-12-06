@@ -514,7 +514,7 @@ int command_realdispatch(Client *c, std::string message, bool ignore_status)
 	// and subcommand access checks above still apply; all other commands retain
 	// their existing callbacks/audit behavior.
 	if (current_command->function == command_nightcapui && sep.argnum == 1 &&
-		(!strcmp(sep.arg[1], "stats") || !strcmp(sep.arg[1], "inventory"))) {
+		(!strcmp(sep.arg[1], "stats") || !strcmp(sep.arg[1], "inventory") || !strcmp(sep.arg[1], "grip"))) {
 		current_command->function(c, &sep);
 		return 0;
 	}
