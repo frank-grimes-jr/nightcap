@@ -28,6 +28,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 #include "common/nightcap_melee.h"
 #include "common/rulesys.h"
 #include "common/spdat.h"
+#include "common/spell_class_catalog.h"
 #include "common/strings.h"
 #include "zone/bot.h"
 #include "zone/fastmath.h"
@@ -47,6 +48,49 @@ extern WorldServer worldserver;
 extern FastMath g_Math;
 extern EntityList entity_list;
 extern Zone* zone;
+
+// Only original, pure direct-heal spells participate. Keep songs, duration
+// heals, recourses and mixed effects on their existing interruption paths.
+static bool IsMeleeProtectedDirectHeal(uint16 spell_id)
+{
+	if (!IsValidSpell(spell_id) || !NightcapSpellClasses::Find(spell_id) ||
+		!IsBeneficialSpell(spell_id) || NightcapSpellClasses::Level(spell_id, Class::Bard) != 255 ||
+		IsCombatSkill(spell_id)) {
+		return false;
+	}
+	const auto& spell = spells[spell_id];
+	if (spell.is_discipline || spell.buff_duration || spell.buff_duration_formula || spell.recourse_link) {
+		return false;
+	}
+	bool direct_heal = false;
+	for (int slot = 0; slot < EFFECT_COUNT; ++slot) {
+		if (IsBlankSpellEffect(spell_id, slot)) {
+			continue;
+		}
+		switch (spell.effect_id[slot]) {
+		case SpellEffect::CurrentHP:
+		case SpellEffect::CurrentHPOnce:
+		case SpellEffect::CompleteHeal:
+		case SpellEffect::PercentalHeal:
+			if (spell.base_value[slot] <= 0) {
+				return false;
+			}
+			direct_heal = true;
+			break;
+		case SpellEffect::DiseaseCounter:
+		case SpellEffect::PoisonCounter:
+		case SpellEffect::CurseCounter:
+		case SpellEffect::CorruptionCounter:
+			if (spell.base_value[slot] > 0) {
+				return false;
+			}
+			break;
+		default:
+			return false;
+		}
+	}
+	return direct_heal;
+}
 
 //SYNC WITH: tune.cpp, mob.h TuneAttackAnimation
 EQ::skills::SkillType Mob::AttackAnimation(int Hand, const EQ::ItemInstance* weapon, EQ::skills::SkillType skillinuse)
@@ -4452,6 +4496,22 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 			BuffFadeByEffect(SpellEffect::Mez);
 		}
 
+		// Ignore only melee disruption of an original player spell-gem heal.
+		// Actual stuns below and movement/silence/cancel handling stay unchanged.
+		const bool melee_disruption = attacker && attacker != this && spell_id == SPELL_UNKNOWN &&
+			!iBuffTic && !FromDamageShield &&
+			(NightcapMelee::IsWeaponSkill(skill_used) || skill_used == EQ::skills::SkillBash ||
+			 skill_used == EQ::skills::SkillKick || skill_used == EQ::skills::SkillBackstab ||
+			 skill_used == EQ::skills::SkillDragonPunch || skill_used == EQ::skills::SkillEagleStrike ||
+			 skill_used == EQ::skills::SkillFlyingKick || skill_used == EQ::skills::SkillRoundKick ||
+			 skill_used == EQ::skills::SkillTigerClaw || skill_used == EQ::skills::SkillFrenzy);
+		const bool protected_direct_heal = melee_disruption && IsClient() && IsCasting() &&
+			RuleB(Spells, NightcapTHJBehaviors) &&
+			casting_spell_slot < EQ::spells::CastingSlot::MaxGems && !casting_spell_aa_id &&
+			casting_spell_inventory_slot == 0xFFFFFFFF &&
+			CastToClient()->GetPP().mem_spells[static_cast<uint32>(casting_spell_slot)] == casting_spell_id &&
+			IsMeleeProtectedDirectHeal(casting_spell_id);
+
 		// broken up for readability
 		// This is based on what the client is doing
 		// We had a bunch of stuff like BaseImmunityLevel checks, which I think is suppose to just be for spells
@@ -4596,7 +4656,7 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 				// main stun failed -- extra interrupt roll
 				// these spells are excluded
 				// 90% chance >< -- stun immune won't reach this branch though :(
-				if (IsCasting() && !EQ::ValueWithin(casting_spell_id, 859, 1023)) {
+				if (IsCasting() && !protected_direct_heal && !EQ::ValueWithin(casting_spell_id, 859, 1023)) {
 					if (zone->random.Int(0, 9) > 1) {
 						InterruptSpell();
 					}
@@ -4612,7 +4672,7 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 		else if (!IsValidSpell(spell_id))
 		{
 			//increment chances of interrupting
-			if (IsCasting()) { //shouldnt interrupt on regular spell damage
+			if (IsCasting() && !protected_direct_heal) { //shouldnt interrupt on regular spell damage
 				attacked_count++;
 				LogCombat("Melee attack while casting. Attack count [{}]", attacked_count);
 			}

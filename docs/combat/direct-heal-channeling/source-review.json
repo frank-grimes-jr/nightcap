@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SOURCE_REVIEW_NATIVE_PENDING",
+  "date": "2026-12-06",
+  "review": "Independent read-only review plus primary integration review",
+  "attack_sha256": "7e6daabdb385104ab14f7a59ba2c87f5ac6c9cc72b038580074ea8d680022822",
+  "findings_resolved": [
+    "Require external attacker, exact SPELL_UNKNOWN, no tick or damage shield, explicit melee skill.",
+    "Preserve unsigned slot bounds and matching memorized spell identity.",
+    "Preserve actual Stun and original movement completion checks.",
+    "Exclude custom identities and non-gem, recourse, duration and mixed-effect delivery."
+  ],
+  "native_and_deployment": "pending"
+}
