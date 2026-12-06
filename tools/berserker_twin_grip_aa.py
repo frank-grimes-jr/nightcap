@@ -19,6 +19,8 @@ LEVEL, COST = 1, 9
 TEXT = {SID: (NAME, "", "",
               "Wield a two-handed melee weapon in each hand. Equip your primary weapon first. "
               "Drag another eligible two-handed weapon into your Secondary slot. "
+              "While both are equipped, you gain Dual Wield at the Monk cap for your level "
+              "or your own skill if higher. The second weapon rolls separately on its own timer. "
               "If you also have the Rogue class, you can Backstab with either weapon in the pair. "
               "Each strike uses the stronger eligible weapon. One-handed and two-handed piercing "
               "weapons deal 25 percent more Backstab damage. Two-handed slashing and blunt weapons "
@@ -26,6 +28,7 @@ TEXT = {SID: (NAME, "", "",
               "Backstab requirements still apply.")}
 SIGNED_DBSTR = "8275a51e3a9c9bd118c0ee228f445895ea03d2f007acfee59b451b3cf2b41549"
 SIGNED_TWIN_GRIP_DBSTR = "8a6b6635a32f4d7b8f5ee950d2ba6c4d164c25db7a4b91922a807f3830a3e95f"
+SIGNED_DIRECT_EQUIP_DBSTR = "2c44c6dd51c41a22824a58eac73229e5cd09d9d27a84b015722d44017789888c"
 
 ABILITY = dict(id=FAMILY, name=NAME, category=-1, classes=1 << 15, races=65535,
                drakkin_heritage=127, deities=131071, status=0, type=3, charges=0,
@@ -86,14 +89,14 @@ def outputs():
 def stage_text(source, output):
     raw = source.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
-    if digest == SIGNED_TWIN_GRIP_DBSTR:
+    if digest in (SIGNED_TWIN_GRIP_DBSTR, SIGNED_DIRECT_EQUIP_DBSTR):
         # The first release appended precisely two rows to the preceding signed file.
         # Recover that exact predecessor before reusing the collision-checked writer.
         raw, marker, _ = raw.rpartition(f"{SID}^1^Twin Grip\r\n".encode("ascii"))
         if not marker:
             raise ValueError("Missing signed Twin Grip title")
     if hashlib.sha256(raw).hexdigest() != SIGNED_DBSTR:
-        raise ValueError("Expected the December 5 signed dbstr_us.txt")
+        raise ValueError("Expected a verified Twin Grip predecessor dbstr_us.txt")
     candidate = client_text(raw, TEXT)
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():

@@ -11,7 +11,8 @@ class TwinGripCombat(unittest.TestCase):
             ('aa', ['bool Client::HasBerserkerTwinGrip(']),
             ('inventory', ['bool Client::CanUseTwinGripWeapon(']),
             ('mob', ['bool Client::IsBerserkerTwinGripEquipped(', 'bool Mob::CanThisClassDualWield(']),
-            ('attack', ['void Client::SetAttackTimer(', 'bool Client::CheckDualWield(']),
+            ('attack', ['void Client::SetAttackTimer(', 'bool Client::CheckDualWield(',
+                        'EQ::skills::SkillType Mob::AttackAnimation(']),
         ):
             source = (native.CODE / f'zone/{name}.cpp').read_text(encoding='utf-8')
             methods.extend(native.body(source, signature) for signature in signatures)

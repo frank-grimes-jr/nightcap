@@ -2,17 +2,17 @@
 
 Starting at level 1, a character with Berserker in any held class slot can purchase Twin Grip for 9 AA points. The rank enables a two-handed slashing, blunt or piercing weapon in each hand. Each must qualify for Primary under the character's equipment rules. Both weapons keep their item types, delay, augments and instance identity.
 
-## Direct equipment candidate · December 6
+## Direct equipment in production · December 6
 
 Equip a two-handed melee weapon in Primary. Pick up another eligible two-hander from any inventory slot or bag and place it in Secondary. Replace either hand by dropping a different eligible two-hander on it. Pick up Secondary to put it away. If you pick up Primary first, the remaining weapon moves to Primary. Put the offhand away before equipping a shield or a one-hander, changing a Paladin epic grip or using a bandolier.
 
-The December 5 live release uses `#twingrip` out of combat with the first general inventory slot. The command stays available as a fallback. Direct equipment requires the paired zone and RoF2 proxy. Use the updated `dbstr_us.txt` for the new AA instructions. There is no new rank or SQL migration. The character keeps the original purchase and both weapons retain their two-handed combat types.
+Fully exit EQ and press **Play** to install signed game release 2026120601. The original out-of-combat command remains optional. Both weapons retain their two-handed combat types. No repurchase or SQL migration is needed. [December 6 verification](../../releases/berserker-twin-grip/direct/README.md)
 
-The client requests equipment eligibility during its normal class refresh. The server sends an identity-scoped update after the purchase commits, on a new class snapshot and when the effective rank is lost. Class membership alone is insufficient. The server checks the final pair even when the client submits an inventory move directly. A client update and a full server binary refresh are required for this candidate. Playtesting and production rollout are pending.
+The client requests equipment eligibility during its normal class refresh. The server sends an identity-scoped update after the purchase commits, on a new class snapshot and when the effective rank is lost. Class membership alone is insufficient. The server checks the final pair even when the client submits an inventory move directly. The matching zone and signed client are live. Player acceptance remains open.
 
 ### December 6 build and verification
 
-The test artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. Pair the zone with the new client files and the launcher built with the matching catalog. Fully exit EQ before updating. To revert this change, restore the December 5 zone and its matching client and launcher together. Existing purchases and saved pairs use the same database representation.
+The verified release artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. The existing launcher reads the signed catalog. Keep the proxy, catalog, text and zone paired. Use the [release recovery notes](../../releases/berserker-twin-grip/direct/README.md) if a problem appears after reopening.
 
 | File | SHA-256 |
 | --- | --- |
@@ -25,11 +25,35 @@ The targeted build reproduced the shipped zone, rebuilt the changed units and th
 
 The RoF2 tests passed 192 equipment checks, 4,096 class combinations and 131 client signatures. Launcher preflight accepted the paired proxy and rejected the old catalog pairing. Server tests covered hand selection, auto-equip and 27 MariaDB persistence checks, including rollback and queued items. A populated bag in the cursor queue blocks moves that would shift its contents into overlapping saved slots. Clear the queue and repeat the drag.
 
-The candidate updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
+The repository updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
+
+## Automatic Dual Wield test build
+
+The live December 6 inventory release allows attacks with the pair but rolls the offhand against trained skill plus level. It still requests a two-handed primary animation. The owner reported both weapons moving as one. With zero training, a level 2 character gets only two successful rolls in 375 opportunities before bonuses.
+
+In the test build a valid pair automatically uses the greater of the character’s effective Dual Wield and the Monk cap for the current level. The server reads the existing cap table on every offhand check. This requires no trainer, Monk class, repurchase or permanent skill write. Removing the pair, refunding the AA or losing Berserker removes the benefit. Ordinary one-handed eligibility and skill training remain unchanged.
+
+Each weapon keeps its own timer and two-handed combat skill. The server requests a one-arm swing or thrust for Primary and the usual offhand animation for Secondary. Simultaneous swings still share the normal animation throttle. Verify attack messages as well as the model. A successful offhand roll starts a round that can still miss.
+
+| Level | Monk cap | Successful rolls out of 375 | Chance | Mean interval at delay 50 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 12 | 13 | 3.47% | 144.2 s |
+| 2 | 19 | 21 | 5.60% | 89.3 s |
+| 10 | 75 | 85 | 22.67% | 22.1 s |
+| 20 | 145 | 165 | 44.00% | 11.4 s |
+| 50 | 252 | 302 | 80.53% | 6.2 s |
+
+These are expectations with no haste, higher skill or modifiers. Ambidexterity and percentage bonuses still apply once. The native fixture exercises every roll at levels 1–50 and all nine weapon type pairs. The 50 fixture caps match the December 6 live table. The compiled controls also cover held classes, higher skill, removal, equal delays, ordinary one-handed combat, Paladin grips and saved inventory. See [build verification](dual-wield-build.json). In-game animation and encounter balance are pending.
+
+Use a zone built against the intended server baseline and publish the new description in a signed client update. The existing direct-equipment DLL and catalog are compatible. No SQL, rule, cache or world change is needed. The staged text changes only description 50016 from release 2026120601. The wiki source covers Combat, Equipment, Multiclass, Features and Recent changes. Commands, home and numeric catalogs need no change. The public wiki and the historical source review remain pending.
+
+### Player checks for this change
+
+1. In East Commonlands use a level 2 Berserker with Twin Grip, zero saved Dual Wield, a delay-45 two-handed primary and a delay-50 two-handed secondary. Fight giant rats or decaying skeletons. Use a slasher and a blunt weapon to distinguish the attack messages. Swap hands and repeat. Check the one-arm primary swing and separate offhand animation. Several short fights may pass without an offhand round.
+2. Repeat at level 50 against a sand giant in South Ro, first with unequal delays and then equal delays. Compare the approximate offhand round rate over many timer expirations. Count misses and separate double attacks from new rounds. Verify a two-handed piercer still trains two-handed piercing.
+3. Remove Secondary and confirm the standard two-handed animation returns. Zone and relog with a pair. Refund the AA on a disposable character and check that saved Dual Wield matches the held classes and no extra one-handed access remains.
 
 ## What to measure
-
-Twin Grip adds an **offhand opportunity** on the second weapon's own timer. With zero Dual Wield skill and zero modifiers, a level 1 Berserker passes 1 of 375 rolls (0.27%). At level 50 the same character passes 50 of 375 possible rolls (13.3%). A character with a trained skill of 200 passes 250 of 375 (66.7%). With a delay-40 offhand, no haste and 30 timer expirations, those are an expected 4 and 20 offhand rounds, respectively. An offhand round can miss. Qualifying double attacks, weapon procs and critical hits resolve through the ordinary combat code. These figures measure opportunity, not encounter DPS.
 
 With Paladin held, compare Knight's Advantage at the same rank before and after equipping the pair. The server applies the normal double-attack bonus once. The knight-only restriction on one-handed double attacks already exempts a character who also holds Berserker or Rogue. The ordinary primary damage bonus and extra two-handed primary swings stay on that hand. Check Sinister Strikes separately for the offhand damage bonus, and Slay Undead on an undead target. Record healing procs as well as damage when comparing the pair with a shield loadout.
 

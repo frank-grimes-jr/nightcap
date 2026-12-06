@@ -1,6 +1,10 @@
-## December 6, 2026 · Twin Grip inventory candidate
+## December 6, 2026 · Twin Grip automatic Dual Wield in testing
 
-Trained Berserkers can drag a second eligible two-hander directly into Secondary, replace either weapon and remove the pair from Inventory. Lifting Primary moves the remaining weapon to Primary. Normal item restrictions still apply. The server publishes the trained rank to the paired RoF2 proxy and validates the resulting hand layout on each move. The December 5 live version still uses `#twingrip`. This update needs a matching zone, proxy and AA description. [Pairing and in-game checks](docs/combat/berserker-twin-grip/README.md)
+A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](docs/combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+
+## December 6, 2026 · Twin Grip direct equipment deployed
+
+OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](docs/releases/berserker-twin-grip/direct/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md)
 
 ## December 5, 2026 · Berserker Twin Grip deployed
 
