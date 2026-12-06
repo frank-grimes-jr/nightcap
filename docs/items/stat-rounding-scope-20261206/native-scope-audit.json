@@ -1,0 +1,78 @@
+{
+  "status": "SOURCE_ONLY_PASS",
+  "native_build": "NOT_RUN",
+  "runtime_activation": "NOT_RUN",
+  "player_qa": "OPEN",
+  "captured_utc": "2026-12-06T14:33:18.278650+00:00",
+  "baseline_git": "1427da71faba8cae0a281a7dd156512929b73a6d",
+  "source_sha256": {
+    "tools/item_stat_rounding.py": "bf76668cf0772554adaf5fb8bb0805d742ec308f3896ac21172685869069ee15",
+    "tools/item_bonus_rounding.py": "839869783451d8f6bbc4a7e5cecbdf86051b3bae80dfd775cea1aee552d2e34a",
+    "tools/item_bonus_scope.py": "62582f7c9bf24d0a1d212a9643825e58884f00b6ebe3840ba572e0f433fa505f",
+    "tools/item_stat_contracts.py": "0d1c2a91f038a0bf1d17df2f44232a3582d3916948d3aedf9adf997a4e54d07e",
+    "tools/dungeon_refresh_contract.py": "061ad75ac79bea70fe3a8fde0e5d35725cf0e703ac6bdd71764c0287eb3da48f",
+    "tools/last_lantern_content.py": "94a2169838d74172bb2e1c3e4d1654571469348ff860d23b01893b0864fb3c68",
+    "tools/dungeon_catalog.py": "7ae4b07c0ac745f7fb03b4675efeaa487f32c8678e8239feaa4e51ee60417f31",
+    "tools/chapterhouse_content.py": "385cd903267512eac36fa4a83d8eb513ef191fcb52cfc49adfdcb64749c22d08",
+    "tools/warhelm_content.py": "14d1caba645fcb5ee7ae05fe58808159ce702af2c4456bdae9d996cbe61e85db",
+    "tools/tests/test_item_stat_contracts.py": "662508052b64b36c0577d0e79decd04ab0ecd7219a5a5fa156a6e6b639b755a3",
+    "docs/dungeons/runtime-contract.json": "509162d5489442d21e64abec250692da9b456eb1af518e6451468934d0fed315",
+    "server-mods/code/common/dungeon_contract.h": "2f06ddcc5253f3de0df703604ec693948e14836fc11a76b9b269a69dac402bda",
+    "server-mods/code/common/last_lantern_catalog.h": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056",
+    "docs/items/stat-rounding-20261205/balance/native/before-runtime-contract.json": "449c0330b964599855c0d3f358cf5aeec87ba1370959fcfd0d9c84b30b3d85f6",
+    "docs/items/stat-rounding-20261205/balance/native/before-dungeon_contract.h": "9f23a8ce04feff2ab4c72c8bf00e21f515317dbb2f281c8a7a897c040364311f",
+    "docs/items/stat-rounding-20261205/balance/native/before-last_lantern_catalog.h": "fb41baaeacb5017729a1c7d559256b98784419495d62c2806e240bd607a42458"
+  },
+  "coverage": {
+    "dungeon_contract.h": {
+      "item_cases": 441,
+      "changed_from_dec5": 364,
+      "changed_scalar_comparisons": {
+        "AAgi": 58,
+        "AC": 213,
+        "ACha": 9,
+        "ADex": 152,
+        "AInt": 60,
+        "ASta": 106,
+        "AStr": 151,
+        "AWis": 69,
+        "HealAmt": 66,
+        "HeroicInt": 2,
+        "HeroicSta": 4,
+        "HeroicWis": 2,
+        "SpellDmg": 66
+      }
+    },
+    "last_lantern_catalog.h": {
+      "item_cases": 128,
+      "changed_from_dec5": 123,
+      "changed_scalar_comparisons": {
+        "AAgi": 21,
+        "AC": 107,
+        "ADex": 21,
+        "AInt": 21,
+        "ASta": 42,
+        "AStr": 21,
+        "AWis": 42,
+        "HP": 22,
+        "Mana": 19
+      }
+    }
+  },
+  "schema_checks": 51,
+  "content_checks": 671,
+  "changed_item_sql_checks": 58,
+  "unchanged_nonitem_content_checks": 613,
+  "proof": "All 569 native case identities and every non-HP/Mana/HealAmt/SpellDmg comparison equal pre-December-5 original headers; every outside/Normal case equals its full original case.",
+  "tests": {
+    "item_stat_contracts": 5,
+    "dungeon_current_contract": 2,
+    "dungeon_release_readiness": 5,
+    "lantern_content": 3
+  },
+  "blocked_optional_test": {
+    "command": "python -m unittest discover -s tools/tests -p test_dungeon_contract.py -q",
+    "reason": "Docker API access denied at npipe:////./pipe/dockerDesktopLinuxEngine before fixture SQL execution",
+    "scope": "Temporary metadata fixture; not a native build or gameplay test"
+  }
+}

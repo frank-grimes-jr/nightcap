@@ -1,0 +1,30 @@
+{
+  "status": "READ_ONLY_PROJECTIONS_PASS",
+  "environments": {
+    "local": {
+      "status": "READ_ONLY_PROJECTION_PASS",
+      "definitions": 207225,
+      "files": {
+        "projection.sql.gz": "a7adc871e1ba6b4e3ab4761ab981d552aa821377af7d49b8b966b56639b0b5c7",
+        "projection.tsv.gz": "09595b43b3ea956e0eb8710fdbe9d042279dcbbd1736fdd5bff9eb27073ca980",
+        "projection-proof.json": "4a1f8de5e29865f26d8b16aa703ce23860c109c5ddb93a95b5dc5f7117a4b5e8",
+        "forward.sql.gz": "630dfffde72c8cc444ca303551914f36b773e1cb768df859b841dba6e1461018",
+        "inverse.sql.gz": "565b1404191d1e7459a9f8b74fa65b5629faa42b57bc730a1d8ec381bdf3fff5"
+      },
+      "sql_applied": false
+    },
+    "production": {
+      "status": "READ_ONLY_PROJECTION_PASS",
+      "definitions": 207225,
+      "files": {
+        "projection.sql.gz": "a7adc871e1ba6b4e3ab4761ab981d552aa821377af7d49b8b966b56639b0b5c7",
+        "projection.tsv.gz": "f1151ccd0f1dbfd7cff971b7dd5c4f2172cc440c3e9bb94403e015b8c7f3c0b1",
+        "projection-proof.json": "986c42d3b6910bb39f1b628df65695673cbe9366969653e899cdd1479bd9f3f2",
+        "forward.sql.gz": "9cde610cf02a966124ce779b3c59bf435cdea9075b71e3ba1ea84803d8a55000",
+        "inverse.sql.gz": "5c9054a17b8bdd767e861eb5ebf45e85aa9896fbcdd559b6f21bd077b12ff226"
+      },
+      "sql_applied": false
+    }
+  },
+  "activation": "NOT_RUN"
+}
