@@ -19,9 +19,9 @@ def capture(destination):
     release = ROOT/'docs/releases/berserker-twin-grip/ops'
     # A newer native/client-only release landed during this correction audit.
     # Read its immutable receipt directly until the feature branch integrates it.
-    baseline_ref = 'fdb17f0c48ee6406e13d3ad1ad1d88a640c13d38'
+    baseline_ref = '4dbf546a5d0031cacde88ee98c6358a69e7b3dcb'
     receipt = subprocess.check_output(['git','show',baseline_ref+
-        ':docs/releases/berserker-twin-grip/direct/deployed.json'],cwd=ROOT)
+        ':docs/releases/berserker-twin-grip/dual-wield/deployed.json'],cwd=ROOT)
     deployed = json.loads(receipt)
     probe = (release/'probe.py').read_bytes()
     aa_source = (ROOT/'docs/items/stat-rounding-20261205/aa_catalog.py').read_bytes()

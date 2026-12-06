@@ -1,3 +1,15 @@
+## December 6, 2026 - Direct-heal melee protection candidate
+
+Implemented the confirmed THJ interruption difference across eligible stock
+spell-gem direct heals. Ordinary melee hits and the failed-stun bash fallback
+no longer disrupt those casts while the existing THJ behavior rule is enabled.
+Actual stun, movement, ranged attacks, custom spells and non-gem delivery retain
+their existing paths. Greater Healing strength, costs, focus/sympathetic healing
+and expansion unlocks are unchanged. Source regressions, paired native casting
+checks on current caches and guarded release-operator tests pass. Deployment
+is pending. No new spells or scrolls are added.
+[Behavior, evidence and exact player checks](combat/direct-heal-channeling/README.md).
+
 ## December 6, 2026 · THJ spell availability audit
 
 Reviewed all sixteen archived class lists against fresh LocalDev and production
@@ -9,9 +21,19 @@ The separate THJ ordinary-melee heal-interruption difference is documented,
 not changed. Greater Healing, custom content and existing expansion gates stay.
 [Audit, evidence and player checks](spells/thj-availability-20261206/README.md).
 
-## December 6, 2026 · Twin Grip automatic Dual Wield in testing
+## December 6, 2026 · Four-stat rounding correction deployed
 
-A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+Main PR 552 and production deployment are complete. Independently verified all
+12 zone workers, 207,225 corrected definitions and 117,574 untouched definitions.
+Only HP, mana, Healing Amount and Spell Damage remain rounded on augments and
+verified upgraded gear. AC, ordinary attributes and heroics restore exact saved
+pre-rounding values; Normal items restore their original values. Earlier tuning,
+item identities, player state, AA catalogs and Greater Healing remain preserved.
+The deployed build retains Twin Grip Dual Wield/animations and signed client
+2026120602. Existing worn/stored items use corrected definitions after relog;
+this correction requires no client download. Gameplay acceptance and public wiki
+publication remain open.
+[Verification and player checks](items/stat-rounding-scope-20261206/README.md).
 
 ## December 6, 2026 · Narrow rounding correction verified on LocalDev/test
 
@@ -24,6 +46,10 @@ use these definitions without inventory replacement. Source merged through dev
 and test; owner gameplay QA remains open. Main and production are not promoted
 by this correction. Never replay the blanket migration.
 [Evidence and exact player checks](items/stat-rounding-scope-20261206/README.md).
+
+## December 6, 2026 · Automatic Dual Wield for Twin Grip deployed
+
+OVH reopened on gameplay commit feb854323 with 12 verified zone workers. Twin Grip now uses the Monk Dual Wield cap for the current level or a higher effective skill while two eligible weapons are equipped. Each arm uses its own animation. Both weapons keep their two-handed combat skills. Saved training, AA ownership and the existing gear and spell caches are unchanged. Fully exit EverQuest and press **Play** for the updated description in signed game release 2026120602. All 150 public assets passed verification. In-game animation and balance checks remain open. [Release verification](releases/berserker-twin-grip/dual-wield/README.md) · [Player checks](combat/berserker-twin-grip/README.md#player-checks-for-this-change)
 
 ## December 6, 2026 · Twin Grip direct equipment deployed
 

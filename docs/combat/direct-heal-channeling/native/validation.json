@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "validator_sha256": "2743d6255484cd2482d83395c1cb3fc59a3598b0c75b9bfa9f2562ef7f7bbb30",
+  "targets": {
+    "local": {
+      "status": "PASS",
+      "receipt_sha256": "72114b8c8b5e67ec6332f83210594f08d3b3e815dba06fe2cf99c31b69a2efb4",
+      "zone": "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83",
+      "spell_cache_sha256": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35",
+      "item_cache_sha256": "9bd8cd2047f5356ba7da53fb3dffb9c770d07b2511e6adc66070bf10007231bc",
+      "raw_results": {
+        "baseline": "4815d82f68469f9cdb9ccb55a77ef4bd1e7bce73e9400321005ddf05ae731859",
+        "candidate": "5a50d511eba6a43900f3d10391374c98426f085e4ab6540bf60bff39d2b1953e"
+      },
+      "class_spell_pairs": 25,
+      "pressure_cells_per_pair": 10,
+      "attempts_per_cell": 100,
+      "casts_per_binary": 25000,
+      "equal_healing_per_successful_cast": true
+    },
+    "production": {
+      "status": "PASS",
+      "receipt_sha256": "6d0f7051861e50462a70bec0d4e0881533627d49fd975af3105915ad12b2af7d",
+      "zone": "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7",
+      "spell_cache_sha256": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+      "item_cache_sha256": "968c5408d8d71da0799329f1c63980d91e2595297feb5d715809ceec2af1a844",
+      "raw_results": {
+        "baseline": "4815d82f68469f9cdb9ccb55a77ef4bd1e7bce73e9400321005ddf05ae731859",
+        "candidate": "5a50d511eba6a43900f3d10391374c98426f085e4ab6540bf60bff39d2b1953e"
+      },
+      "class_spell_pairs": 25,
+      "pressure_cells_per_pair": 10,
+      "attempts_per_cell": 100,
+      "casts_per_binary": 25000,
+      "equal_healing_per_successful_cast": true
+    }
+  },
+  "scope": "Post-run full-shape and per-landed healing assertions over retained native outputs, no native recompile or replay required"
+}
