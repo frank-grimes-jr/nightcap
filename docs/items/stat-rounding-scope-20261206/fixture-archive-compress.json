@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "plan_sha256": "698f9c1fb13f83bf4312c4504448cd221d2a90d4299ae9fa51ccb8539703eb7a",
+  "archive_sha256": "a1a65895c311e9378508d677c59a272c6218e1065e1ae155a1146aaf22dba8ec",
+  "restored_members": 937,
+  "archive_bytes": 508599616,
+  "helper_sha256": "6dc775ca4bffcb4ed3b42e7faffee57862e893bfd8cccf461755b82fa294912a"
+}

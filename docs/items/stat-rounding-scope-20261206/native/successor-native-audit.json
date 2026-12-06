@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "scope": "Fresh production successor native build/export only; live preparation and player acceptance separate",
+  "baseline_zone": "cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b",
+  "candidate_zone": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589",
+  "retained_inputs": 143,
+  "removed_object": "/tmp/nightcap-stat-rounding-aa-20261205/after/dungeon_service.o",
+  "added_object": "/tmp/nightcap-item-stat-rounding-scope-20261206-v3/production/after/dungeon_service.o",
+  "positive_contracts_per_arm": 569,
+  "negative_mutations": 60407,
+  "adapter_unit_tests": 4,
+  "full_native_receipt_sha256": "b5de47064f4d54076c6f95ec7b57d1af1659f941ed4b72d7062e99eaf2545fe6",
+  "operator_receipt_sha256": "c74de63991a2d78a598e8170d83df60ba9a055ea551c85a7808861eead203a55",
+  "layout_receipt_sha256": "d30506f601590789ec96e81153aa296fb62fe3685b6a218311c96e6f43912793",
+  "runtime_capture_sha256": "3ec02ae5689c60c0a8d35cb44b0cc64770e8e119d89eac0aa570b9ee1b861b71",
+  "successor_binding_sha256": "029b7d23b5107bb75fa528f1eee9b5e0ca63ed799d6a7c4066c505c450123573",
+  "source_sha256": {
+    "build.py": "0bfa40227ef7cad92b32ea4dfa7fa837f12c5a589cea3fc07f43daf1ad4e2a62",
+    "successor_build.py": "fe032d2b7d27b955c824ad952c469b42fc7f04d8b388467ed76fa980ef37f822",
+    "successor_export.py": "bb495c86785d42e6e2855a47bfed84fa1d35693c0e4b8fe06d4bf0c3ecd45124",
+    "prepare.py": "1c55e86afb26eb049ba6368149d5eaec53efb36b9d348b0a15906b1995518626",
+    "item_layout.cpp": "b64f8a51185c716a4dd54398b6d71f49978ce41643cc78049167c1a29dc5f08c",
+    "test_successor_build.py": "9792feff6d4369bed2beadee722934795acef92e1a312439f1ddfbd80ed318de"
+  }
+}

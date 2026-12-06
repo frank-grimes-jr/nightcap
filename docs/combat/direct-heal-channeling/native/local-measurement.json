@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "target": "local",
+  "baseline": "f48924f19aca10676f9aeab3a0c38b9045d69260962408e33abe7102118c620c",
+  "zone": "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83",
+  "source_after": "c0d2c6decd369f7e183b872902220faea8c40331125609dd9a67c775d9fae18f",
+  "patch_sha256": "45547b5b527f786fc937157c95a3a7f9bb2aad8073cd613d004e7b1d2bfc8f6c",
+  "candidate_receipt_sha256": "ac4087b5aaa78795beadd087f34d196445285b12a5e1bd8758201ad5200ba609",
+  "probe_sha256": "61d91b8b186116423d840e122ed79108769a4fd7f8b6431a30c94046dd0d4ec5",
+  "main_original_sha256": "d499379c5645b310fb5bfff7de52b2aa2d8ca7bc88699437245ea8b1fac6bfc2",
+  "main_adapter_sha256": "4b8d1cfb8bc88f46317918b3dfd7b58dd8e0bc68fc02530cc8a299b4e2a39716",
+  "spell_cache_sha256": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35",
+  "item_cache_sha256": "9bd8cd2047f5356ba7da53fb3dffb9c770d07b2511e6adc66070bf10007231bc",
+  "no_equipment": true,
+  "class_spell_pairs": 25,
+  "attempts_per_mode": 100,
+  "raw_results": {
+    "baseline": "4815d82f68469f9cdb9ccb55a77ef4bd1e7bce73e9400321005ddf05ae731859",
+    "candidate": "5a50d511eba6a43900f3d10391374c98426f085e4ab6540bf60bff39d2b1953e"
+  },
+  "diagnostic_binaries": {
+    "baseline": "6aaf9a3e1df3f1f752a9a77d592761ac9b71106d16fbd216b50e6a88f205e388",
+    "candidate": "170e66d17807b609ec4ded2bafdd62a0fe3b939aa8e77dcd13544884f0ca442b"
+  },
+  "scope": "Native CommonDamage plus timed-cast completion, forced HA/max HP/mana, no equipped items; target-specific current spell and item caches. Not a raid encounter or client QA."
+}

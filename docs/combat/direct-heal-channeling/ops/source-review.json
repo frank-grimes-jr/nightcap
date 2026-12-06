@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "tests": 14,
+  "seconds": 65.199,
+  "command": "python -B -m unittest discover -s docs/combat/direct-heal-channeling/ops -p test_binary_release.py -q",
+  "added_regression": "Copies actual authenticated LocalDev+production helper sets and instantiates content.Policy; missing projection demonstrably rejected",
+  "cli_help": [
+    "capture.py",
+    "capture_caches.py",
+    "package.py",
+    "release_operator.py"
+  ],
+  "scope": "Packaging correction only; no native/gameplay changes or runtime activation",
+  "source_files": {
+    "binary_release.py": "8a4623444a978540541fac011da58674877a1a3956598b9e74548a20b882c860",
+    "capture.py": "12b2a75210db4bc8f88f7338f98b45bfbc94f131e6e0e091f251989752e53805",
+    "capture_caches.py": "93ade05a7083aa97673df0e1f1c0b6e93c8698d036e11078103a3efc526f3b4d",
+    "package.py": "baa127eb86fb26a0f9ed0d8d9e1ce43a08c782984ef9d81f82474658454d9129",
+    "release_operator.py": "27a2c21fc75c4fc8438d04ac79f9ecb294e08d8913ad0a4ed7698494fbbd5df5",
+    "test_binary_release.py": "f89800906e45b90f126cceaeb742cd60e57bdc2470e08c5e53c7c0306218e20c"
+  }
+}

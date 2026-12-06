@@ -1,5 +1,9 @@
 # Twin Grip production release
 
+## December 6 automatic Dual Wield
+
+The [automatic Dual Wield release](dual-wield/README.md) now supplies the Monk skill cap at the player's level for an equipped pair and selects separate hand animations. It keeps higher skill. Fully exit EQ and press **Play** for signed game release 2026120602. The next sections describe the earlier releases.
+
 ## December 6 direct equipment
 
 The [paired zone and client rollout](direct/README.md) enables drag-and-drop equipment. Fully exit EQ and press **Play**. The original command is an optional fallback. The following sections document the initial AA release.

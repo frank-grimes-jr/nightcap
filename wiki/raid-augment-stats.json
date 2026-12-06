@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-05",
-  "source": "docs/items/stat-rounding-20261205/README.md; verified production rounding",
+  "updated": "2026-12-06",
+  "source": "docs/items/stat-rounding-scope-20261206/README.md; four-stat correction",
   "config_sha256": "3bff0fb8c3b45c2722f222165de10a24b38e631ea77c392b59047ca16a0bf4d0",
   "items": {
     "963200": {
       "healamt": 10,
-      "heroic_wis": 5
+      "heroic_wis": 4
     },
     "963201": {
       "spelldmg": 10
@@ -15,21 +15,21 @@
       "spelldmg": 5
     },
     "963203": {
-      "ac": 10,
+      "ac": 6,
       "hp": 40
     },
     "963204": {
-      "heroic_sta": 5
+      "heroic_sta": 4
     },
     "963205": {
-      "heroic_str": 5
+      "heroic_str": 4
     },
     "963206": {
       "spelldmg": 5
     },
     "963207": {
       "spelldmg": 10,
-      "heroic_int": 5,
+      "heroic_int": 3,
       "mana": 20
     },
     "963208": {
@@ -37,14 +37,14 @@
     },
     "963209": {
       "healamt": 5,
-      "heroic_wis": 5,
+      "heroic_wis": 3,
       "mana": 20
     },
     "963210": {
-      "heroic_dex": 5
+      "heroic_dex": 4
     },
     "963211": {
-      "heroic_dex": 5
+      "heroic_dex": 3
     },
     "963212": {
       "spelldmg": 5
