@@ -27,6 +27,7 @@ The RoF2 tests passed 192 equipment checks, 4,096 class combinations and 131 cli
 
 The repository updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
 
+
 ## Automatic Dual Wield test build
 
 The live December 6 inventory release allows attacks with the pair but rolls the offhand against trained skill plus level. It still requests a two-handed primary animation. The owner reported both weapons moving as one. With zero training, a level 2 character gets only two successful rolls in 375 opportunities before bonuses.
