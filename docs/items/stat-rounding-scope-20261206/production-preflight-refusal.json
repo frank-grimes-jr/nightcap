@@ -1,0 +1,13 @@
+{
+  "status": "PREFLIGHT_REFUSED_WITHOUT_RUNTIME_MUTATION",
+  "manifest_sha256": "61bfb5d27bb99ac1d50c856119f5d44eb376ddf53ed3df3e388cee58a069aa28",
+  "log_sha256": "2bacf8566860591df1c0b56901b55fdc99c878fb2a771946ea5a3a4dc55eae9e",
+  "absent_markers": [
+    "preparation-started.json",
+    "image-built.json",
+    "prepared.json",
+    "activation-started.json",
+    "sql-started.json",
+    "held.json"
+  ]
+}

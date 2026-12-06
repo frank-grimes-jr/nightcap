@@ -47,13 +47,21 @@ def package(spec,destination):
         'aa_catalog.py':ROOT/'docs/items/stat-rounding-20261205/aa_catalog.py',
         'native_world_probe.py':ROOT/'docs/items/stat-rounding-20261205/native_world_probe.py',
         'historical_guard.py':ROOT/'docs/items/stat-rounding-20261205/verify_rounded_production_v1.py',
-        'package_production.py':Path(__file__).resolve()}
+        'package_production.py':Path(__file__).resolve(),
+        'stripped_proof.py':HERE/'stripped_proof.py'}
+    from stripped_proof import PROOF_FILES,validate as validate_stripped
+    stripped=any(name in spec['inputs'] for name in PROOF_FILES)
+    if stripped:
+        assert all(name in spec['inputs'] for name in PROOF_FILES),'Incomplete stripped evidence'
+        mapping['strip_successor.py']=HERE.parent/'native/strip_successor.py'
     sources=binding(spec['source'],mapping)
     files.update({name:path.read_bytes() for name,path in mapping.items()})
     names=('correction.json.gz','projection.json','forward.sql.gz','rollback.sql.gz',
         'runtime-contract-before.json','runtime-contract-after.json','lantern-before.json','lantern-after.json',
         'layout.json','layout-provenance.json','candidate-build.json','zone','cache-validator','capture.json','original-preimages.json.gz')
     files.update({name:Path(spec['inputs'][name]).read_bytes() for name in names})
+    if stripped:
+        files.update({name:Path(spec['inputs'][name]).read_bytes() for name in PROOF_FILES})
     pins={name:hashlib.sha256(raw).hexdigest() for name,raw in files.items()}
     assert pins['original-preimages.json.gz']==ORIGINAL
     cap=json.loads(files['capture.json']); proof=json.loads(files['candidate-build.json'])
@@ -72,6 +80,8 @@ def package(spec,destination):
         ('cache_validator_sha256','cache-validator'),('item_layout_sha256','layout.json'),('layout_receipt_sha256','layout-provenance.json')):
         assert proof[key]==pins[name],key
     typed=json.loads(files['layout-provenance.json'])
+    assert stripped==('post_link_strip_proof_sha256' in proof)==('post_link_strip_proof_sha256' in typed), 'Missing or unexpected strip evidence'
+    postprocess=validate_stripped(files) if stripped else None
     assert typed['status']=='PASS' and typed['candidate_zone_sha256']==pins['zone']
     assert typed['layout_sha256']==pins['layout.json'] and typed['paired_zone_sha256']==before['binaries']['zone']
     assert typed['shared_memory_sha256']==proof['shared_memory_sha256']==before['binaries']['shared_memory']
@@ -90,6 +100,7 @@ def package(spec,destination):
         layout=json.loads(files['layout.json']),aa_catalog=cap['aa_catalog'],
         capture_identity={k:before[k] for k in ('services','workers','binaries','caches','channel_sha256','release')},
         reuse=dict(manifest_sha256=PRIOR,files={name:old['files'][name] for name in reused}))
+    if postprocess:manifest['native_postprocessing']=postprocess
     for name,pin in sources.items():assert pins[name]==pin['raw_sha256']
     destination.mkdir(parents=True)
     for name,raw in files.items():
