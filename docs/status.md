@@ -1,12 +1,18 @@
-## December 6, 2026 · Narrow rounding correction in validation
+## December 6, 2026 · Twin Grip automatic Dual Wield in testing
 
-The owner confirmed that only HP, mana, Healing Amount and Spell Damage should
-round on augments and verified upgraded gear. The candidate restores AC,
-attributes and heroics from saved pre-December-5 definitions and restores all
-Normal equipment values, preserving earlier intentional tuning. Source review
-and focused tests pass; native/data validation and server activation remain
-pending. The current deployed release remains unchanged.
-[Scope and required player checks](items/stat-rounding-scope-20261206/README.md).
+A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+
+## December 6, 2026 · Narrow rounding correction verified on LocalDev/test
+
+Only HP, mana, Healing Amount and Spell Damage round on augments and verified
+upgraded gear. AC, ordinary attributes and heroics restore exact pre-rounding
+values; Normal equipment restores all original values, preserving earlier tuning.
+LocalDev installation and independent post-open verification passed for 207,225
+corrections with 117,573 definitions unchanged. Existing equipped/stored copies
+use these definitions without inventory replacement. Source merged through dev
+and test; owner gameplay QA remains open. Main and production are not promoted
+by this correction. Never replay the blanket migration.
+[Evidence and exact player checks](items/stat-rounding-scope-20261206/README.md).
 
 ## December 6, 2026 · Twin Grip automatic Dual Wield in testing
 

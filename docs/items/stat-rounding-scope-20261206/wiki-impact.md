@@ -1,6 +1,8 @@
 # Wiki impact — narrow rounding correction
 
-Candidate only; neither gameplay nor public wiki is deployed by this document.
+LocalDev/test is installed and independently verified (local-verified.json).
+This correction is not promoted to main/production; public wiki and production
+numeric projections remain unchanged. Publication remains a separate gate.
 
 Equipment, Features and Change Log need to replace the broad 24-stat policy with
 the owner's four-stat scope when activation is verified. Existing ordinary and
