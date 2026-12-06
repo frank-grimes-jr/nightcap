@@ -29,6 +29,25 @@ def reviewed_sources(source, paths):
     return result
 
 
+def bind_payload_sources(files, binding):
+    mapping={'content.py':HERE/'correction_content.py',
+             'prepare_local.py':HERE/'prepare_local.py',
+             'correction_sql.py':HERE.parent/'correction_sql.py',
+             'aa_catalog.py':ROOT/'docs/items/stat-rounding-20261205/aa_catalog.py'}
+    for name,path in mapping.items():
+        expected=binding[path.relative_to(ROOT).as_posix()]['raw_sha256']
+        assert hashlib.sha256(files[name]).hexdigest()==expected, 'Payload source changed: '+name
+    own=HERE/'package_local.py'
+    assert sha(own)==binding[own.relative_to(ROOT).as_posix()]['raw_sha256'], 'Packager changed during packaging'
+
+
+def native_status(proof, typed, candidate_sha):
+    assert proof['status']=='PASS' and proof['target']=='local'
+    assert proof['exact_baseline_reproduced'] is True
+    assert proof['retained_inputs_unchanged'] is True and proof['retained_inputs']==143
+    assert typed['status']=='PASS' and typed['candidate_zone_sha256']==candidate_sha
+
+
 def package(spec, destination):
     assert not destination.exists()
     assert re.fullmatch('[0-9a-f]{40}',spec['source'])
@@ -48,6 +67,8 @@ def package(spec, destination):
             'isolated.py','runtime-patterns.json','lantern_contract.py','world_start.py',
             'public_float.py','item_stat_rounding.py')
     files={name:(prior/name).read_bytes() for name in reused}
+    for name,raw in files.items():
+        assert hashlib.sha256(raw).hexdigest()==old['files'][name], 'Reused source changed: '+name
     files['baseline_content.py']=files.pop('content.py')
     files['content.py']=(HERE/'correction_content.py').read_bytes()
     files['prepare_local.py']=(HERE/'prepare_local.py').read_bytes()
@@ -76,6 +97,9 @@ def package(spec, destination):
                      ('cache_validator_sha256','cache-validator')):
         assert proof[key]==pins[name],key
     layout=json.loads(files['layout.json']);typed=json.loads(files['layout-provenance.json'])
+    native_status(proof,typed,pins['zone'])
+    assert proof['item_layout_sha256']==pins['layout.json']
+    assert proof['layout_receipt_sha256']==pins['layout-provenance.json']
     assert typed['layout_sha256']==pins['layout.json']
     assert typed['shared_memory_sha256']==proof['shared_memory_sha256']==cap['before']['binaries']['shared_memory']
     assert typed['paired_zone_sha256']==cap['before']['binaries']['zone']
@@ -93,6 +117,7 @@ def package(spec, destination):
         reuse=dict(manifest_sha256=spec['prior_manifest_sha256'],
                    files={name:old['files'][name] for name in reused}))
     assert Path(spec['archive']).is_absolute() and spec['cache_bytes']>0
+    bind_payload_sources(files,source_binding)
     destination.mkdir(parents=True)
     for name,raw in files.items():
         with (destination/name).open('xb') as f:f.write(raw)

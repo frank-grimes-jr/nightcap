@@ -20,6 +20,31 @@ import package_local
 
 
 class PreparationGuards(unittest.TestCase):
+    def test_failed_or_incomplete_native_proof_refuses(self):
+        proof=dict(status='PASS',target='local',exact_baseline_reproduced=True,
+                   retained_inputs_unchanged=True,retained_inputs=143)
+        typed=dict(status='PASS',candidate_zone_sha256='b'*64)
+        package_local.native_status(proof,typed,'b'*64)
+        for change in ({'status':'FAIL'},{'target':'production'},{'exact_baseline_reproduced':False},
+                       {'retained_inputs_unchanged':False},{'retained_inputs':142}):
+            with self.assertRaises(AssertionError):
+                package_local.native_status(dict(proof,**change),typed,'b'*64)
+        with self.assertRaises(AssertionError):
+            package_local.native_status(proof,dict(typed,status='FAIL'),'b'*64)
+        with self.assertRaises(AssertionError):package_local.native_status(proof,typed,'c'*64)
+
+    def test_payload_cannot_drift_after_source_review(self):
+        mapping={'content.py':HERE/'correction_content.py','prepare_local.py':HERE/'prepare_local.py',
+                 'correction_sql.py':HERE.parent/'correction_sql.py',
+                 'aa_catalog.py':ROOT/'docs/items/stat-rounding-20261205/aa_catalog.py'}
+        binding={p.relative_to(ROOT).as_posix():dict(raw_sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+                 for p in [*mapping.values(),HERE/'package_local.py']}
+        files={name:path.read_bytes() for name,path in mapping.items()}
+        package_local.bind_payload_sources(files,binding)
+        files['content.py']+=b'\n# changed after review'
+        with self.assertRaisesRegex(AssertionError,'Payload source changed'):
+            package_local.bind_payload_sources(files,binding)
+
     def test_reviewed_source_rejects_uncommitted_helper(self):
         path=HERE/'prepare_local.py'
         with patch.object(package_local.subprocess,'check_output',return_value=b'different source'):
