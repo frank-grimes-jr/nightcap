@@ -19,6 +19,7 @@ namespace item {enum {ItemType1HSlash=0,ItemType2HSlash=1,ItemType1HPiercing=2,I
 namespace invslot {constexpr int slotPrimary=13,slotSecondary=14;}
 namespace versions {enum class ClientVersion {Old,RoF2};}
 struct ItemData {
+ bool IsType2HWeapon()const{return ItemType==1 || ItemType==4 || ItemType==35;}
  unsigned ID=5504;int ItemType=1,Damage=23,Delay=45,Accuracy=0,Mana=0,AStr=0,AWis=0,HeroicStr=0,HeroicWis=0,HealAmt=0,SpellDmg=0;
  struct {int Level2=50;} Proc;
  struct {int Effect=13,Type=3,Level=1,Level2=1;} Click;
@@ -36,6 +37,7 @@ enum {anim1HPiercing=2,anim2HSlashing=3,anim2HWeapon=4,anim1HWeapon=5,animDualWi
 struct Zone {struct Random {bool Roll(int){return false;}} random;} zone_data,*zone=&zone_data;
 struct Mob {
  int animation=-1,dual=0;
+ bool IsBerserkerTwinGripEquipped()const{return false;}
  bool IsClient(){return true;}bool IsNPC(){return false;}Mob* CastToClient(){return this;}
  EQ::versions::ClientVersion ClientVersion(){return EQ::versions::ClientVersion::RoF2;}
  int GetDualWieldingSameDelayWeapons(){return dual;}void SetDualWieldingSameDelayWeapons(int n){dual=n;}
