@@ -1,0 +1,83 @@
+{
+  "symbols": [
+    "Client::SwapTwinGripWeapons(",
+    "Client::EnableTwinGripUI()",
+    "Client::SendTwinGripUI()",
+    "Client::HasBerserkerTwinGrip() const",
+    "Client::MoveTwinGripWeapon(",
+    "Client::ReconcileBerserkerTwinGrip(",
+    "Client::ToggleBerserkerTwinGrip()"
+  ],
+  "compiler": "Debian clang version 14.0.6",
+  "status": "PASS",
+  "dev": "9d61b26edaf6b8180f14e6271fa132e37f727193",
+  "zone": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14",
+  "baseline": "54b97db728d6a38b47424d429ecef431286a5c510f2f4c8414240b174510bbe9",
+  "inputs": 144,
+  "changes": {
+    "zone/CMakeFiles/zone.dir/aa.cpp.o": "7f487daba8136323335dc1150a151f31b2af3224c4ee7010aea777c342595095",
+    "zone/CMakeFiles/zone.dir/client.cpp.o": "fc1264e21bf57d877500f8721cf1f546bf8bdbf23fcb699bcac0109e7d8b3d92",
+    "zone/CMakeFiles/zone.dir/client_packet.cpp.o": "278eefc124d6c2aa0917b09a167266f8104093c321a71af64d4ba8b05db0c7ea",
+    "zone/CMakeFiles/zone.dir/inventory.cpp.o": "c0721c2dff53f4707986b6560c68ad1cf0c2b7e9886a4b928b8be851880bcab0",
+    "zone/libgm_commands_zone.a": "d607bff8e580cf6f2512f0354c3d183b11a8cf1f1bf11cbde6efa0bdb85a1657"
+  },
+  "sources": {
+    "zone/aa.cpp": {
+      "retained": "261ba7b0ce5711d1ea0debfd5c989c53f9f7947b64674c334ed3f6398ee06eb1",
+      "source": "7991c65cc28534dfaee6be4832977ba3944ce5fbf1f72f81523e418061131929",
+      "compiled": "7991c65cc28534dfaee6be4832977ba3944ce5fbf1f72f81523e418061131929"
+    },
+    "zone/client.h": {
+      "retained": "60e4cbd582d0bebac246557c63001a427e696397c388bd80c6347025d09725bd",
+      "source": "1f3a200ac617eb5df4b1ea14cfb5c6cce9f861cf74a321772de8d93dacc04b6e",
+      "compiled": "aa4cb017147ba755d0a708399fdf027a98dc4caff5d971736c291277ad1e8e04"
+    },
+    "zone/client_packet.cpp": {
+      "retained": "661cf33cd4061b3936fa1a5c818751bfa05e98856652c41da14002374f7cd487",
+      "source": "2709c3d19e8d6a1480e057866bac7fd1923f9a11241924e34d70a65caae04c32",
+      "compiled": "2709c3d19e8d6a1480e057866bac7fd1923f9a11241924e34d70a65caae04c32"
+    },
+    "zone/command.cpp": {
+      "retained": "b2fe5dfa0b2de709e1a261c05c6e082c9bd819a8ae111c10b782aaf0026b7424",
+      "source": "fd2656f9d2fbd51b24c0be2e9b22dca1f1bf2148b32f3d27267738e404dafe96",
+      "compiled": "fd2656f9d2fbd51b24c0be2e9b22dca1f1bf2148b32f3d27267738e404dafe96"
+    },
+    "zone/gm_commands/nightcapui.cpp": {
+      "retained": "81876eb0d9abf92445646ee1eff22338c607ae9d657de40a4d725e6be4d218b0",
+      "source": "0e58a2ea58f093c12c3ead5dab234419882d0a0f1ef015ad273da0d30601b04f",
+      "compiled": "0e58a2ea58f093c12c3ead5dab234419882d0a0f1ef015ad273da0d30601b04f"
+    },
+    "zone/inventory.cpp": {
+      "retained": "510f7b419719097a8133c1be0903ddb939c6db86ee9022f9b1be2611716b6a57",
+      "source": "1aa428f896dff3f159fe79fb1338e3d70cd3780d72084fc50e1d852ada37ecea",
+      "compiled": "1aa428f896dff3f159fe79fb1338e3d70cd3780d72084fc50e1d852ada37ecea"
+    }
+  },
+  "old_layout": "a0835d8bd02ba5f07b32685530e494fe1e110db1d037225da1ed498ea1f51f5f",
+  "new_layout": "060e4a3ba6d7cf2e0eebf331c4606e2921bf1bffdf5eda324b0a229f44dfaaa3",
+  "new_fields": [
+    "     72058 |   _Bool m_nightcap_grip_ui_enabled",
+    "     72059 |   _Bool m_nightcap_grip_ui_active"
+  ],
+  "existing_layout_equal": true,
+  "constructor_rebuilt": true,
+  "dependencies": "ldd -r passed",
+  "smoke": "exit 1 on missing configuration before DB",
+  "checked_exports": {
+    "native_proof_sha256": "d5fe992da079ce0a7d233973c06896bdd3df61fcaeeeaf704bfa68a8b667d4fd",
+    "baseline_link_manifest_sha256": "6036f9d44677fc0d4846662e4a861737d266256687f6a1d776500d6baa242ee5",
+    "baseline_receipt_sha256": "226f687cfb27a613e3f38abfa0c7dec82636178d20ffcb4d059e33c7119c29f1"
+  },
+  "scope": "Isolated retained link. All changed zone units and Client constructor rebuilt. Auxiliary clean build interrupted at 33/304 to bound host load.",
+  "main_gameplay_source": "778f34be54140159c307e8ac611e4f78cacf88e3",
+  "active_image": "sha256:8c4dfe033d9d280028623080dee601e231876b658cd776f59e7ecd09eb1896c8",
+  "reproduced_baseline_zone_sha256": "54b97db728d6a38b47424d429ecef431286a5c510f2f4c8414240b174510bbe9",
+  "host_binaries": {
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "zone": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14"
+  },
+  "rounding_deployed_receipt_sha256": "eeac2a899b2786b0f34f003e43922b9cce54f21d7a383caafc57734ddea1f458"
+}
