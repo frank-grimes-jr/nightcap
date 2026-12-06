@@ -1,0 +1,33 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "2c44c6dd51c41a22824a58eac73229e5cd09d9d27a84b015722d44017789888c",
+    "dinput8.dll": "f0e580377e0b49c707dc924a6b34fdcbf7aac9e9b7d0106ec8197031dc429ab5",
+    "nightcap-patch-sites.json": "2eca8cc91d5eb8b3a22ac55a63e6b5d89d22b7afc2991aa9324b959ee60056c1"
+  },
+  "assets_preserved": 147,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 3,
+  "channel_sha256": "6c7d9c26cb096fba472159e60c765d96dad59207a42b3eefe471b37478617a1b",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+  "previous_release": 2026120502,
+  "release": 2026120601,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true,
+  "independent_verification": {
+    "changed_assets": 3,
+    "channel_sha256": "6c7d9c26cb096fba472159e60c765d96dad59207a42b3eefe471b37478617a1b",
+    "existing_assets_preserved": 147,
+    "history_preserved": true,
+    "hosted": false,
+    "managed_files": 150,
+    "release": 2026120601,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 0
+  },
+  "pinned_predecessor_url": "https://play.nightcapgame.org/channel.json",
+  "baseline_release": 2026120502,
+  "patch_note": "Trained Berserkers can now drag a second two-handed melee weapon into Secondary and replace either weapon in Inventory. Fully exit EverQuest and press Play to update."
+}

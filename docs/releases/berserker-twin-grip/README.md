@@ -1,5 +1,9 @@
 # Twin Grip production release
 
+## December 6 direct equipment
+
+The [paired zone and client rollout](direct/README.md) enables drag-and-drop equipment. Fully exit EQ and press **Play**. The original command is an optional fallback. The following sections document the initial AA release.
+
 Gameplay source `de5575c38` promotes the level 1 Berserker AA from tested revision `ff152259f`. The integration uses production main `9f7604567`, including the rounded item contracts. The [playtest guide](../../combat/berserker-twin-grip/README.md) includes the equipment, class-release and combat checks.
 
 ## Verified on December 5, 2026

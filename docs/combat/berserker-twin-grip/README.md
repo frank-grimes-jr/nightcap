@@ -2,17 +2,17 @@
 
 Starting at level 1, a character with Berserker in any held class slot can purchase Twin Grip for 9 AA points. The rank enables a two-handed slashing, blunt or piercing weapon in each hand. Each must qualify for Primary under the character's equipment rules. Both weapons keep their item types, delay, augments and instance identity.
 
-## Direct equipment candidate · December 6
+## Direct equipment in production · December 6
 
 Equip a two-handed melee weapon in Primary. Pick up another eligible two-hander from any inventory slot or bag and place it in Secondary. Replace either hand by dropping a different eligible two-hander on it. Pick up Secondary to put it away. If you pick up Primary first, the remaining weapon moves to Primary. Put the offhand away before equipping a shield or a one-hander, changing a Paladin epic grip or using a bandolier.
 
-The December 5 live release uses `#twingrip` out of combat with the first general inventory slot. The command stays available as a fallback. Direct equipment requires the paired zone and RoF2 proxy. Use the updated `dbstr_us.txt` for the new AA instructions. There is no new rank or SQL migration. The character keeps the original purchase and both weapons retain their two-handed combat types.
+Fully exit EQ and press **Play** to install signed game release 2026120601. The original out-of-combat command remains optional. Both weapons retain their two-handed combat types. No repurchase or SQL migration is needed. [December 6 verification](../../releases/berserker-twin-grip/direct/README.md)
 
-The client requests equipment eligibility during its normal class refresh. The server sends an identity-scoped update after the purchase commits, on a new class snapshot and when the effective rank is lost. Class membership alone is insufficient. The server checks the final pair even when the client submits an inventory move directly. A client update and a full server binary refresh are required for this candidate. Playtesting and production rollout are pending.
+The client requests equipment eligibility during its normal class refresh. The server sends an identity-scoped update after the purchase commits, on a new class snapshot and when the effective rank is lost. Class membership alone is insufficient. The server checks the final pair even when the client submits an inventory move directly. The matching zone and signed client are live. Player acceptance remains open.
 
 ### December 6 build and verification
 
-The test artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. Pair the zone with the new client files and the launcher built with the matching catalog. Fully exit EQ before updating. To revert this change, restore the December 5 zone and its matching client and launcher together. Existing purchases and saved pairs use the same database representation.
+The verified release artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. The existing launcher reads the signed catalog. Keep the proxy, catalog, text and zone paired. Use the [release recovery notes](../../releases/berserker-twin-grip/direct/README.md) if a problem appears after reopening.
 
 | File | SHA-256 |
 | --- | --- |
@@ -25,7 +25,7 @@ The targeted build reproduced the shipped zone, rebuilt the changed units and th
 
 The RoF2 tests passed 192 equipment checks, 4,096 class combinations and 131 client signatures. Launcher preflight accepted the paired proxy and rejected the old catalog pairing. Server tests covered hand selection, auto-equip and 27 MariaDB persistence checks, including rollback and queued items. A populated bag in the cursor queue blocks moves that would shift its contents into overlapping saved slots. Clear the queue and repeat the drag.
 
-The candidate updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
+The repository updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
 
 ## What to measure
 
