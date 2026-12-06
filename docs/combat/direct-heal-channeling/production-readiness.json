@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_NOT_ACTIVATED",
+  "source": "992f1d61a52f2ff4c481c934e3fdeceec3f2c037",
+  "main_merge": "acdd7e617bbcd90b914c60af2b4cd591faa7ba02",
+  "test_merge": "af08615f763f81419bf68b0a8cc0bbfc502bd2a8",
+  "candidate_image": "sha256:097d1e24c9c27efab1f241c080583f75d833ed5e2bb90697a49d525c8bc0aaff",
+  "candidate_zone": "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7",
+  "manifest_sha256": "e6d7d730efb6bdde234c3877da646624e54355027abc32e0f2749d2dd603ef50",
+  "prepared_sha256": "84f6ae652eebefd83f5aaff60348637755887d8fdfe24f13868aa6cb0e6f82cb",
+  "local_independent_sha256": "58175e166fc45418083412675fa824272c8fb606256d23bdbc2ad337b4920a83",
+  "maintenance": "One active player at readiness probe; no notice or production activation performed. Recheck authoritative world count and fresh main/test ancestry immediately before activation.",
+  "owner_qa": "open",
+  "public_wiki": "not published by this release",
+  "record_scope": "Historical pre-activation readiness snapshot; superseded by production-verified.json"
+}

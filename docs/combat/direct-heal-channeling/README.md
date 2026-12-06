@@ -1,6 +1,6 @@
 # Direct-heal melee interruption — December 6, 2026
 
-Source and paired native validation passed; deployment is pending.
+Deployed to LocalDev and production after paired native validation; both runtimes independently verified. Owner in-game acceptance remains open.
 
 The owner authorized the applicable THJ follow-up after the all-class spell
 availability audit, including test validation, main promotion and deployment.
@@ -81,9 +81,26 @@ restore an old player snapshot. Retain predecessor binaries, backup and receipts
 
 ## Wiki impact
 
-Combat owns the interruption rules. Equipment's healing guidance and Features
-need a short link, and Recent changes needs the dated change once deployed.
+Combat documents the interruption rules. Equipment and Features link to that
+guide, and Recent changes records the deployed behavior as live testing.
 Commands, home, item/zone catalogs, acquisition guides and expansion labels have
 no new mechanic or numeric change. Preserve all current rounding, AA and Twin
 Grip guidance. Wiki source maintenance does not authorize public publication;
 retain the historical refresh ledger backlog and separate player QA status.
+
+## Deployment evidence
+
+Release source `992f1d61` passed dev PR562, test PR564 and main PR565.
+See [LocalDev verification](local-verified.json) and
+[production verification](production-verified.json). Both retain twelve workers,
+current player/saved state, items/caches, AA, rules and signed client2026120602.
+No new client download is required. The current THJ behavior rule is enabled.
+The public wiki is not published by this gameplay deployment.
+
+Committed verification JSON files are review copies. Immutable raw receipts and
+their byte-exact hashes remain in the retained local and production stages; use
+those original files for operator authentication.
+
+The final wiki build has 624 pages. Link/anchor/private-payload and search checks
+pass. The refresh checker still flags the historical October 24 review ledger
+backlog; it was retained, not silently advanced. Public publication is pending.
