@@ -10,6 +10,10 @@ and test; owner gameplay QA remains open. Main and production are not promoted
 by this correction. Never replay the blanket migration.
 [Evidence and exact player checks](items/stat-rounding-scope-20261206/README.md).
 
+## December 6, 2026 · Automatic Dual Wield for Twin Grip deployed
+
+OVH reopened on gameplay commit feb854323 with 12 verified zone workers. Twin Grip now uses the Monk Dual Wield cap for the current level or a higher effective skill while two eligible weapons are equipped. Each arm uses its own animation. Both weapons keep their two-handed combat skills. Saved training, AA ownership and the existing gear and spell caches are unchanged. Fully exit EverQuest and press **Play** for the updated description in signed game release 2026120602. All 150 public assets passed verification. In-game animation and balance checks remain open. [Release verification](releases/berserker-twin-grip/dual-wield/README.md) · [Player checks](combat/berserker-twin-grip/README.md#player-checks-for-this-change)
+
 ## December 6, 2026 · Twin Grip direct equipment deployed
 
 OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](releases/berserker-twin-grip/direct/README.md) · [Player checks](combat/berserker-twin-grip/README.md)

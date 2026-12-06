@@ -95,6 +95,13 @@ EQ::skills::SkillType Mob::AttackAnimation(int Hand, const EQ::ItemInstance* wea
 			type = animHand2Hand;
 			break;
 		}// switch
+
+		// Use one arm per Twin Grip swing without changing the two-handed
+		// combat skill. The ordinary same-delay animation handling still applies.
+		if (Hand == EQ::invslot::slotPrimary && IsClient() && item->IsType2HWeapon() &&
+			CastToClient()->IsBerserkerTwinGripEquipped()) {
+			type = item->ItemType == EQ::item::ItemType2HPiercing ? anim1HPiercing : anim1HWeapon;
+		}
 	}
 	else if (IsNPC()) {
 		switch (skillinuse) {
@@ -7047,7 +7054,13 @@ bool Mob::CheckDualWield()
 
 bool Client::CheckDualWield()
 {
-	int chance = GetSkill(EQ::skills::SkillDualWield) + GetLevel();
+	// The AA supplies proficiency only for this pair. Preserve better trained
+	// or item-modified skill and leave saved training and other loadouts alone.
+	int proficiency = GetSkill(EQ::skills::SkillDualWield);
+	if (IsBerserkerTwinGripEquipped()) {
+		proficiency = std::max<int>(proficiency, MaxSkill(EQ::skills::SkillDualWield, Class::Monk, GetLevel()));
+	}
+	int chance = proficiency + GetLevel();
 
 	chance += aabonuses.Ambidexterity + spellbonuses.Ambidexterity + itembonuses.Ambidexterity;
 	int per_inc = spellbonuses.DualWieldChance + aabonuses.DualWieldChance + itembonuses.DualWieldChance;

@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026120602,
+    "date": "2026-12-06",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Twin Grip now provides Dual Wield at the Monk cap for your level or uses your higher skill. Each hand uses its own swing animation. Fully exit EverQuest and press Play to update."
+      }
+    ]
+  },
+  {
     "release": 2026120601,
     "date": "2026-12-06",
     "changes": [
