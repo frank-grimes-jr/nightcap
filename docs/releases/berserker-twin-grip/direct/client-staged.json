@@ -1,0 +1,22 @@
+{
+  "public_before_sha256": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+  "origin_verified_files": 150,
+  "publisher_tests": [
+    "Ran 22 tests in 0.298s",
+    "",
+    "OK"
+  ],
+  "exact_signed_rehearsal_and_replay": true,
+  "services_used_in_rehearsal": "synthetic",
+  "origin_untouched": true,
+  "stage": "/mnt/archive/nightcap-releases/twin-grip-direct-20261206/client",
+  "private_stage_files": {
+    "publish.py": "49854747d0ba23207020384868ade9a796df632d32d5068224dbad630b7021a1",
+    "test_publish.py": "a30d2095500b295c2ceffa613198de63ca5650e5c923ada27dbd6c4ba4478981",
+    "channel.json": "6c7d9c26cb096fba472159e60c765d96dad59207a42b3eefe471b37478617a1b",
+    "previous-channel.json": "7e9f341cd9480c5fb56f3bbcf875aa5a039665aca934efc0d30ec1b4b152ac59",
+    "dinput8.dll": "f0e580377e0b49c707dc924a6b34fdcbf7aac9e9b7d0106ec8197031dc429ab5",
+    "nightcap-patch-sites.json": "2eca8cc91d5eb8b3a22ac55a63e6b5d89d22b7afc2991aa9324b959ee60056c1",
+    "dbstr_us.txt": "2c44c6dd51c41a22824a58eac73229e5cd09d9d27a84b015722d44017789888c"
+  }
+}
