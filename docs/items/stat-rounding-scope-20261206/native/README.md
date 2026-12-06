@@ -1,5 +1,31 @@
 # Native reward contracts
 
+## Current production successor build
+
+The deployed Twin Grip automatic Dual Wield/animation release superseded the
+direct-equipment baseline below. `successor_build.py` and `successor_export.py`
+preserve that release's exact combat object and use a fresh isolated directory,
+`/tmp/nightcap-item-stat-rounding-scope-20261206-v3/production`. Both unchanged
+and corrected reward consumers compile anew; no previous baseline object is reused.
+
+The fresh build reproduced `cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b`
+exactly and produced corrected zone
+`bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589`.
+All other 143 link inputs remain identical, including the deployed combat object.
+Both arms passed 569 contracts; all 60,407 negative mutations, native layout,
+dependency and missing-config checks passed. Four adapter tests pass. Export
+binds the current checkout combat source and deployment native-binding receipt
+to the fresh `production-current-v3` runtime capture.
+
+Use artifacts under `artifacts/item-stat-rounding-scope-20261206/native/production-successor-v1/`
+for production preparation, including `operator-build.json` and the typed layout
+receipt. [Successor build](build-production-successor.json) and
+[final artifact audit](successor-native-audit.json) retain exact hashes. These are
+isolated build/export results; live data/cache rehearsal and installation have
+their own evidence. The earlier e2fb production candidate below is historical.
+
+## Original isolated builds
+
 The corrected headers restore authored AC, attributes and heroics. Their HP,
 Mana, HealAmt and SpellDmg expectations follow the reviewed augment and scaled
 item scope. The generated contracts remain strict for every other guarded field.

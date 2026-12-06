@@ -1,0 +1,11 @@
+{
+  "result": "RETAINED",
+  "plan_sha256": "8d93647fdf3a3b5e168a5f404cbff5a13aadcf91e3d23faa2d9f7303ce7d2a67",
+  "sources": [
+    "guise-all-classes-20261120-v2",
+    "classic-raid-focus-20261114-v1"
+  ],
+  "root_free": 3182964736,
+  "archive_free": 6817267712,
+  "helper_sha256": "7bd81d6c797585cb606a4582cce99b76874b647de9c117c53b6d5cf92d62e93d"
+}
