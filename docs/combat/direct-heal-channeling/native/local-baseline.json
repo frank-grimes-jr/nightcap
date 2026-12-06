@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "target": "local",
+  "zone": "f48924f19aca10676f9aeab3a0c38b9045d69260962408e33abe7102118c620c",
+  "unstripped": "d57ef39396f8fa912be2a9f13f805035c297a74f4bd0c7f18e20d1328e488f08",
+  "receipt_sha256": "f9ea88601808b95d038c1e75972565e7dfe3067915981c2dca72f675e7769a57",
+  "attack_source": "f5da2bcc8e36389ed61070ed7e4b672424a540654ef2d2a53eec67bb968470d7",
+  "attack_object": "/tmp/heroic-shield-ac-20261203-local/candidate/attack.o",
+  "scope": "Exact fresh relink of authenticated current144 inputs; baseline objects reused, not a full-source rebuild"
+}

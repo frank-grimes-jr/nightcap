@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "target": "production",
+  "zone": "b58d6d6dc5442719907cd8e65844374626df8cc91bdf9325b41664b8f8369f30",
+  "unstripped": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589",
+  "receipt_sha256": "b5de47064f4d54076c6f95ec7b57d1af1659f941ed4b72d7062e99eaf2545fe6",
+  "attack_source": "f3240c74e60d2da5f1e551de5fa3703a5f8f5c8989def2b6e385133cab7499e7",
+  "attack_object": "/tmp/twin-grip-dual-wield-yt9xfbqr/attack.cpp.o",
+  "scope": "Exact fresh relink of authenticated current144 inputs; baseline objects reused, not a full-source rebuild"
+}

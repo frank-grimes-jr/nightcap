@@ -6,13 +6,13 @@ Starting at level 1, a character with Berserker in any held class slot can purch
 
 Equip a two-handed melee weapon in Primary. Pick up another eligible two-hander from any inventory slot or bag and place it in Secondary. Replace either hand by dropping a different eligible two-hander on it. Pick up Secondary to put it away. If you pick up Primary first, the remaining weapon moves to Primary. Put the offhand away before equipping a shield or a one-hander, changing a Paladin epic grip or using a bandolier.
 
-Fully exit EQ and press **Play** to install signed game release 2026120601. The original out-of-combat command remains optional. Both weapons retain their two-handed combat types. No repurchase or SQL migration is needed. [December 6 verification](../../releases/berserker-twin-grip/direct/README.md)
+Fully exit EQ and press **Play** to install signed game release 2026120602. The original out-of-combat command remains optional. Both weapons retain their two-handed combat types. No repurchase or SQL migration is needed. [December 6 verification](../../releases/berserker-twin-grip/direct/README.md)
 
 The client requests equipment eligibility during its normal class refresh. The server sends an identity-scoped update after the purchase commits, on a new class snapshot and when the effective rank is lost. Class membership alone is insufficient. The server checks the final pair even when the client submits an inventory move directly. The matching zone and signed client are live. Player acceptance remains open.
 
-### December 6 build and verification
+### December 6 direct-equipment baseline
 
-The verified release artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. The existing launcher reads the signed catalog. Keep the proxy, catalog, text and zone paired. Use the [release recovery notes](../../releases/berserker-twin-grip/direct/README.md) if a problem appears after reopening.
+The earlier inventory release artifacts are under `E:/EQ_Local_Dev/artifacts/twin-grip-native/`. The existing launcher reads the signed catalog. Keep the proxy, catalog, text and zone paired. Use the [release recovery notes](../../releases/berserker-twin-grip/direct/README.md) if a problem appears after reopening.
 
 | File | SHA-256 |
 | --- | --- |
@@ -27,11 +27,11 @@ The RoF2 tests passed 192 equipment checks, 4,096 class combinations and 131 cli
 
 The repository updates Equipment, Commands, Multiclass, Features and Recent changes. Home, Combat and the item and zone catalogs need no changes. The wiki build and search checks passed. Nine of 36 wiki tests were skipped. Historical source review since October 24 and public publication remain open.
 
-## Automatic Dual Wield test build
+## Automatic Dual Wield in production
 
-The live December 6 inventory release allows attacks with the pair but rolls the offhand against trained skill plus level. It still requests a two-handed primary animation. The owner reported both weapons moving as one. With zero training, a level 2 character gets only two successful rolls in 375 opportunities before bonuses.
+The initial December 6 inventory release allowed attacks with the pair but rolled the offhand against trained skill plus level. It requested a two-handed primary animation. The owner reported both weapons moving as one. With zero training, a level 2 character previously got only two successful rolls in 375 opportunities before bonuses.
 
-In the test build a valid pair automatically uses the greater of the character’s effective Dual Wield and the Monk cap for the current level. The server reads the existing cap table on every offhand check. This requires no trainer, Monk class, repurchase or permanent skill write. Removing the pair, refunding the AA or losing Berserker removes the benefit. Ordinary one-handed eligibility and skill training remain unchanged.
+A valid pair now automatically uses the greater of the character’s effective Dual Wield and the Monk cap for the current level. The server reads the existing cap table on every offhand check. This requires no trainer, Monk class, repurchase or permanent skill write. Removing the pair, refunding the AA or losing Berserker removes the benefit. Ordinary one-handed eligibility and skill training remain unchanged.
 
 Each weapon keeps its own timer and two-handed combat skill. The server requests a one-arm swing or thrust for Primary and the usual offhand animation for Secondary. Simultaneous swings still share the normal animation throttle. Verify attack messages as well as the model. A successful offhand roll starts a round that can still miss.
 
@@ -45,7 +45,7 @@ Each weapon keeps its own timer and two-handed combat skill. The server requests
 
 These are expectations with no haste, higher skill or modifiers. Ambidexterity and percentage bonuses still apply once. The native fixture exercises every roll at levels 1–50 and all nine weapon type pairs. The 50 fixture caps match the December 6 live table. The compiled controls also cover held classes, higher skill, removal, equal delays, ordinary one-handed combat, Paladin grips and saved inventory. See [build verification](dual-wield-build.json). In-game animation and encounter balance are pending.
 
-Use a zone built against the intended server baseline and publish the new description in a signed client update. The existing direct-equipment DLL and catalog are compatible. No SQL, rule, cache or world change is needed. The staged text changes only description 50016 from release 2026120601. The wiki source covers Combat, Equipment, Multiclass, Features and Recent changes. Commands, home and numeric catalogs need no change. The public wiki and the historical source review remain pending.
+[Production verification](../../releases/berserker-twin-grip/dual-wield/README.md) covers the updated zone and signed game release 2026120602. Only AA description 50016 changed on the client. The direct-equipment DLL, patch catalog and existing rank remain compatible. For future text generation, use the signed 2026120601 predecessor as input to the AA text generator.
 
 ### Player checks for this change
 

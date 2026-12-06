@@ -1,0 +1,201 @@
+{
+  "artifact_directory": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\native\\production-successor-v1",
+  "baseline": {
+    "zone": "cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b"
+  },
+  "before_last_lantern_catalog_sha256": "ea9a6b8f0745c51d566f0ff953d280dc14e684aec07207ad4afc398a76a1eb73",
+  "before_runtime_contract_sha256": "ec3f6bd66931010ffd042b94a131976880846c873ab51c2e0c76e06bced63bd4",
+  "binaries": {
+    "zone": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589"
+  },
+  "cache_validator": "f39eb95944e4cb0bf8673596d1a99b82691f310541ea6b537d9af53ca40bc9b1",
+  "cache_validator_sha256": "f39eb95944e4cb0bf8673596d1a99b82691f310541ea6b537d9af53ca40bc9b1",
+  "candidate": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589",
+  "compiler": "Debian clang version 14.0.6",
+  "dependencies": "PASS",
+  "exact_baseline_reproduced": true,
+  "exporter_sha256": "bb495c86785d42e6e2855a47bfed84fa1d35693c0e4b8fe06d4bf0c3ecd45124",
+  "fixture_sources": {
+    "cache_validator.cpp": "87124e51a94e3eb6025c06f9190b893d0947c7de13dea26055d2484ddc5a12ed",
+    "contract_test.cpp": "d4dd82ae4c3bd6ff0b1f1933bc1d024730cff0f1c7bc8c015a4402b37817a258",
+    "item_layout.cpp": "b64f8a51185c716a4dd54398b6d71f49978ce41643cc78049167c1a29dc5f08c"
+  },
+  "full_receipt_sha256": "b5de47064f4d54076c6f95ec7b57d1af1659f941ed4b72d7062e99eaf2545fe6",
+  "headers": {
+    "dungeon_contract.h": "2f06ddcc5253f3de0df703604ec693948e14836fc11a76b9b269a69dac402bda",
+    "last_lantern_catalog.h": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056"
+  },
+  "historical_predecessor_reproduced": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14",
+  "item_data_header": "706e4e78f0fd2c27c60bff860a264b294ad39a034975290de59c083aef822849",
+  "item_data_header_sha256": "706e4e78f0fd2c27c60bff860a264b294ad39a034975290de59c083aef822849",
+  "item_layout": {
+    "ID": 440,
+    "fields": {
+      "aagi": {
+        "offset": 501,
+        "signed": true,
+        "size": 1
+      },
+      "ac": {
+        "offset": 516,
+        "signed": true,
+        "size": 4
+      },
+      "acha": {
+        "offset": 503,
+        "signed": true,
+        "size": 1
+      },
+      "adex": {
+        "offset": 502,
+        "signed": true,
+        "size": 1
+      },
+      "aint": {
+        "offset": 504,
+        "signed": true,
+        "size": 1
+      },
+      "asta": {
+        "offset": 500,
+        "signed": true,
+        "size": 1
+      },
+      "astr": {
+        "offset": 499,
+        "signed": true,
+        "size": 1
+      },
+      "awis": {
+        "offset": 505,
+        "signed": true,
+        "size": 1
+      },
+      "healamt": {
+        "offset": 980,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_agi": {
+        "offset": 940,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_cha": {
+        "offset": 952,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_cr": {
+        "offset": 964,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_dex": {
+        "offset": 944,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_dr": {
+        "offset": 968,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_fr": {
+        "offset": 960,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_int": {
+        "offset": 932,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_mr": {
+        "offset": 956,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_pr": {
+        "offset": 972,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_sta": {
+        "offset": 948,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_str": {
+        "offset": 928,
+        "signed": true,
+        "size": 4
+      },
+      "heroic_wis": {
+        "offset": 936,
+        "signed": true,
+        "size": 4
+      },
+      "hp": {
+        "offset": 508,
+        "signed": true,
+        "size": 4
+      },
+      "mana": {
+        "offset": 512,
+        "signed": true,
+        "size": 4
+      },
+      "spelldmg": {
+        "offset": 984,
+        "signed": true,
+        "size": 4
+      }
+    },
+    "size": 1332
+  },
+  "item_layout_sha256": "6145b3d438815e6dfbcf84e3ca22269616ccf1f1e187f2cd35c10c1db9d7b266",
+  "last_lantern_catalog_sha256": "c17260a664d3bd1ae61fe8d35734465a8be91607a5d2552eaffc058f89632f92",
+  "layout_receipt_sha256": "d30506f601590789ec96e81153aa296fb62fe3685b6a218311c96e6f43912793",
+  "missing_config_smoke": "PASS before database connection",
+  "prior_headers": {
+    "dungeon_contract.h": "c4ddbefc09a0a4d2d58d74e193a7fc26351f889c850abacb272577f14593f899",
+    "last_lantern_catalog.h": "20c4c64403f9642b4c64a63c03739228a0c4b53dc994687ed4a4bc1c58fe3b76"
+  },
+  "request": {
+    "files": {
+      "build.py": "0bfa40227ef7cad92b32ea4dfa7fa837f12c5a589cea3fc07f43daf1ad4e2a62",
+      "headers/dungeon_contract.h": "2f06ddcc5253f3de0df703604ec693948e14836fc11a76b9b269a69dac402bda",
+      "headers/last_lantern_catalog.h": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056",
+      "item_layout.cpp": "b64f8a51185c716a4dd54398b6d71f49978ce41643cc78049167c1a29dc5f08c",
+      "prepare.py": "1c55e86afb26eb049ba6368149d5eaec53efb36b9d348b0a15906b1995518626",
+      "successor_build.py": "fe032d2b7d27b955c824ad952c469b42fc7f04d8b388467ed76fa980ef37f822"
+    },
+    "target": "production",
+    "verified_baseline": false
+  },
+  "retained_inputs": 143,
+  "retained_inputs_unchanged": true,
+  "runtime_contract_sha256": "509162d5489442d21e64abec250692da9b456eb1af518e6451468934d0fed315",
+  "scope": "Isolated QA build only; candidate cache/data pairing and player acceptance remain separate",
+  "shared_memory_sha256": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+  "status": "PASS",
+  "successor_binding_sha256": "029b7d23b5107bb75fa528f1eee9b5e0ca63ed799d6a7c4066c505c450123573",
+  "target": "production",
+  "tests": {
+    "changed": 487,
+    "families": {
+      "dungeon": 441,
+      "lantern": 128
+    },
+    "items": 569,
+    "negative_boolean_mutations": 1152,
+    "negative_id_mutations": 569,
+    "negative_mutations": 60407,
+    "negative_number_mutations": 57267,
+    "negative_string_mutations": 1419,
+    "positive_contracts_per_arm": 569,
+    "shared_mutation_groups": 4
+  },
+  "vfs_sha256": "1edae478c060783490528af9670b587ecc8843244f98bd0a5d8f56966ad2f035"
+}
