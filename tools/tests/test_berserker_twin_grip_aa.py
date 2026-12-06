@@ -39,6 +39,8 @@ class TwinGripContent(unittest.TestCase):
         self.assertIn(b"50016^4^", output)
         self.assertNotIn(b"#twingrip", output)
         self.assertIn(b"Drag another eligible two-handed weapon into your Secondary slot", output)
+        self.assertIn(b"Dual Wield at the Monk cap for your level or your own skill if higher", output)
+        self.assertIn(b"second weapon rolls separately on its own timer", output)
         self.assertIn(b"Rogue class", output)
         self.assertIn(b"Backstab with either weapon in the pair", output)
         self.assertIn(b"Each strike uses the stronger eligible weapon", output)
