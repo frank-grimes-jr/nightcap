@@ -20,15 +20,16 @@ Three focused source tests and fourteen release-operator tests pass. Native
 successors reproduce each actual baseline and replace only attack.o among 144
 link inputs. LocalDev paired native casting validation passes with current
 caches; production paired checks also pass with its exact current caches.
-The release remains pending.
+Main is merged; LocalDev and production are independently verified.
+Owner gameplay acceptance remains open.
 Controlled damage/casting tests are not a raid encounter or player acceptance.
 The exact in-game checks, source review, classification, native and operational
 evidence are in [the release directory](../combat/direct-heal-channeling/README.md).
 
 ## Documentation and release
 
-Combat, Equipment, Features and Recent changes have candidate source updates.
+Combat, Equipment, Features and Recent changes record live-testing source updates.
 The wiki builds 624 pages and passes search checks; public publication is pending.
-Installed Nightcap knowledge includes the candidate with its validation boundary.
-No runtime was changed at the time this report was authored; final release
-receipts must supersede this status only after independent verification.
+Installed Nightcap knowledge records verified deployment and open player QA.
+LocalDev and production are deployed and independently verified.
+The final receipts record the runtime; player acceptance and public wiki remain pending.
