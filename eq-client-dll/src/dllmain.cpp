@@ -1164,40 +1164,120 @@ extern "C" __declspec(noinline) BYTE __fastcall CanUseInventoryItem(
     return CanUseItemForEquip(character, nullptr, item_ref, required, output);
 }
 
+using EquipItemType = int (__thiscall*)(void*);
+using EquipSlotMask = uint32_t (__thiscall*)(void*,bool);
+
+static bool TwinGripWeapon(BYTE* character, void* item)
+{
+    using IsWeapon = BYTE (__thiscall*)(void*);
+    const auto type = reinterpret_cast<EquipItemType>(g_eq_base + kItemTypeRva);
+    const auto slots = reinterpret_cast<EquipSlotMask>(g_eq_base + kEquipSlotsRva);
+    const auto weapon = reinterpret_cast<IsWeapon>(g_eq_base + kEquipWeaponRva);
+    // Native Slots(true) returns zero for non-common items and includes augments.
+    return item && nightcap::IsTwinGripType(type(item)) && weapon(item) &&
+        (slots(item,true) & (1u << nightcap::kPrimaryHand)) &&
+        CanUseItemForEquip(character + 0x2dc8,nullptr,&item,true,false);
+}
+
+// The cursor submission and CanEquipItem paths call this same native predicate.
+// Borrow a native reference to the opposite hand for this synchronous check.
+// Only a genuine two-handed pair can replace the stock hand conflict/DW check.
+static BYTE __fastcall TwinGripCanEquipHand(BYTE* character,void*,int slot,void* const* item_ref)
+{
+    using namespace nightcap;
+    using Stock = BYTE (__thiscall*)(void*,int,const void*);
+    using Inventory = void** (__thiscall*)(void*,void**,int);
+    using Release = void (__thiscall*)(void**);
+    using Available = BYTE (__thiscall*)(void*,int);
+    const auto stock = reinterpret_cast<Stock>(g_eq_base + kEquipHandRva);
+    const auto type = reinterpret_cast<EquipItemType>(g_eq_base + kItemTypeRva);
+    __try {
+        if (!character || !item_ref || !*item_ref) return 0;
+        if ((slot != kPrimaryHand && slot != kSecondaryHand) ||
+            character != *reinterpret_cast<BYTE**>(g_eq_base + 0x9D261C) ||
+            (slot == kSecondaryHand && !IsTwinGripType(type(*item_ref)))) {
+            return stock(character,slot,item_ref);
+        }
+        const auto offsets = *reinterpret_cast<const int32_t**>(character + 8);
+        BYTE* player = character + 8 + offsets[1];
+        const int opposite = slot == kPrimaryHand ? kSecondaryHand : kPrimaryHand;
+        void* other = nullptr;
+        reinterpret_cast<Inventory>(g_eq_base + kEquipInventoryItemRva)(player,&other,opposite);
+        __try {
+            if (slot == kPrimaryHand && (!other || !IsTwinGripType(type(other))))
+                return stock(character,slot,item_ref);
+            const auto available = reinterpret_cast<Available>(g_eq_base + kEquipSlotAvailableRva);
+            return client_ui::state.TwinGrip() && client_ui::CurrentIdentity() &&
+                other && other != *item_ref && available(player,slot) &&
+                TwinGripWeapon(character,*item_ref) && TwinGripWeapon(character,other);
+        } __finally {
+            reinterpret_cast<Release>(g_eq_base + kEquipReleaseItemRva)(&other);
+        }
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return 0; }
+}
+
+// CanEquipItem checks the slot mask again after both the hand gate and CanUseItem.
+// Project only this call's return value. Cursor submission uses the hand gate directly.
+static uint32_t __fastcall TwinGripEquipSlots(void* item,void*,bool augmented)
+{
+    __try {
+        const auto slots = reinterpret_cast<EquipSlotMask>(g_eq_base + kEquipSlotsRva);
+        const auto type = reinterpret_cast<EquipItemType>(g_eq_base + kItemTypeRva);
+        const uint32_t stock = slots(item,augmented);
+        if (augmented && (stock & (1u << nightcap::kPrimaryHand)) &&
+            nightcap::client_ui::state.TwinGrip() && nightcap::client_ui::CurrentIdentity() &&
+            nightcap::IsTwinGripType(type(item))) {
+            return stock | (1u << nightcap::kSecondaryHand);
+        }
+        return stock;
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return 0; }
+}
+
 static bool ApplyEquipSubmissionPatches(uintptr_t eq_base, bool version_ok)
 {
     if (!version_ok) {
         Log("G013 equip submission DISABLED: client version guard failed");
         return false;
     }
+    struct Call { uintptr_t rva; const BYTE* bytes; uintptr_t target; const char* label; };
+    const Call calls[] = {
+        {kEquipClassMaskCallRva,kExpectedEquipClassMaskCall,reinterpret_cast<uintptr_t>(&EquipScopedItemClasses),"G013 equip class accessor"},
+        {kEquipCanUseItemCallRva,kExpectedEquipCanUseItemCall,reinterpret_cast<uintptr_t>(&CanUseItemForEquip),"G013 equip caller"},
+        {kEquipSlotsCallRva,kExpectedEquipSlotsCall,reinterpret_cast<uintptr_t>(&TwinGripEquipSlots),"Twin Grip final slots"},
+        {kEquipHandCallRva,kExpectedEquipHandCall,reinterpret_cast<uintptr_t>(&TwinGripCanEquipHand),"Twin Grip equip hand"},
+        {kCursorHandCallRva,kExpectedCursorHandCall,reinterpret_cast<uintptr_t>(&TwinGripCanEquipHand),"Twin Grip cursor hand"},
+    };
+    struct Signature { uintptr_t rva; const BYTE* bytes; size_t size; };
+    const Signature helpers[] = {
+        {kCanUseItemRva,kExpectedCanUseItemEntry,sizeof(kExpectedCanUseItemEntry)},
+        {kItemClassesRva,kExpectedItemClassesEntry,sizeof(kExpectedItemClassesEntry)},
+        {kItemTypeRva,kExpectedItemType,sizeof(kExpectedItemType)},
+        {kEquipSlotsRva,kExpectedEquipSlots,sizeof(kExpectedEquipSlots)},
+        {kEquipWeaponRva,kExpectedEquipWeapon,sizeof(kExpectedEquipWeapon)},
+        {kEquipSlotAvailableRva,kExpectedEquipSlotAvailable,sizeof(kExpectedEquipSlotAvailable)},
+        {kEquipInventoryItemRva,kExpectedEquipInventoryItem,sizeof(kExpectedEquipInventoryItem)},
+        {kEquipReleaseItemRva,kExpectedEquipReleaseItem,sizeof(kExpectedEquipReleaseItem)},
+    };
+    if (!nightcap::client_ui::MatchSEH(eq_base+kEquipHandRva,kExpectedEquipHand,eq_base)) return false;
     __try {
-        if (memcmp(reinterpret_cast<void*>(eq_base + kEquipCanUseItemCallRva), kExpectedEquipCanUseItemCall, 5) != 0 ||
-            memcmp(reinterpret_cast<void*>(eq_base + kEquipClassMaskCallRva), kExpectedEquipClassMaskCall, 5) != 0 ||
-            memcmp(reinterpret_cast<void*>(eq_base + kCanUseItemRva), kExpectedCanUseItemEntry, 7) != 0 ||
-            memcmp(reinterpret_cast<void*>(eq_base + kItemClassesRva), kExpectedItemClassesEntry, 6) != 0) {
-            Log("G013 equip submission DISABLED: complete pair/helper signature mismatch");
-            return false;
-        }
+        for (const auto& call : calls)
+            if (memcmp(reinterpret_cast<void*>(eq_base+call.rva),call.bytes,5)) return false;
+        for (const auto& helper : helpers)
+            if (memcmp(reinterpret_cast<void*>(eq_base+helper.rva),helper.bytes,helper.size)) return false;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Log("G013 equip submission DISABLED: unreadable pair/helper signature");
+        Log("G013 equip submission DISABLED: unreadable signature");
         return false;
     }
-    const bool accessor_ok = ApplyGuardedRelativeCall(
-        eq_base, kEquipClassMaskCallRva, kExpectedEquipClassMaskCall,
-        reinterpret_cast<uintptr_t>(&EquipScopedItemClasses), "G013 equip class accessor");
-    if (!accessor_ok) return false;
-    const bool caller_ok = ApplyGuardedRelativeCall(
-        eq_base, kEquipCanUseItemCallRva, kExpectedEquipCanUseItemCall,
-        reinterpret_cast<uintptr_t>(&CanUseItemForEquip), "G013 equip caller");
-    if (!caller_ok) {
-        const bool rollback_ok = RestoreGuardedRelativeCall(
-            eq_base, kEquipClassMaskCallRva, kExpectedEquipClassMaskCall,
-            reinterpret_cast<uintptr_t>(&EquipScopedItemClasses), "G013 equip class accessor");
-        Log("G013 equip submission DISABLED: caller failed; accessor rollback=%s",
-            rollback_ok ? "verified" : "FAILED");
+    for (size_t i=0; i<std::size(calls); ++i) {
+        const auto& call=calls[i];
+        if (ApplyGuardedRelativeCall(eq_base,call.rva,call.bytes,call.target,call.label)) continue;
+        while (i) {
+            const auto& prior=calls[--i];
+            RestoreGuardedRelativeCall(eq_base,prior.rva,prior.bytes,prior.target,prior.label);
+        }
         return false;
     }
-    Log("G013 equip submission APPLIED: held-class item/thread scope; native restrictions and server authorization retained");
+    Log("G013 equip submission APPLIED: held classes and Twin Grip hand eligibility");
     return true;
 }
 

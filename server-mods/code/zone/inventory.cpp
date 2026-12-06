@@ -34,6 +34,7 @@
 #include "zone/worldserver.h"
 #include "zone/zonedb.h"
 #include "zone/advanced_loot_inventory.h"
+#include "zone/bag_sort_storage.h"
 #include "common/item_xp_eligibility.h"
 #include <iterator>
 #include <memory>
@@ -43,7 +44,8 @@ extern QueryServ  *QServ;
 
 bool Client::CanUseTwinGripWeapon(const EQ::ItemInstance *inst) const
 {
-	if (!inst || !inst->IsClassCommon() || !inst->IsWeapon() || !inst->IsEquipable(EQ::invslot::slotPrimary)) {
+	if (!inst || !inst->IsClassCommon() || !inst->IsWeapon() || !inst->IsEquipable(EQ::invslot::slotPrimary) ||
+		!inst->IsSlotAllowed(EQ::invslot::slotPrimary)) {
 		return false;
 	}
 	const auto *item = inst->GetItem();
@@ -51,9 +53,181 @@ bool Client::CanUseTwinGripWeapon(const EQ::ItemInstance *inst) const
 		(!item->Deity || (Deity::GetBitmask(GetDeity()) & item->Deity));
 }
 
-// RoF2 filters primary-only weapons before it sends an offhand drag. Move the
-// existing inventory row, preserving all saved metadata and applying equip binding
-// in the same write. The unique character/slot key protects an occupied destination.
+namespace {
+struct TwinGripMove {
+	int16 from;
+	int16 to;
+	EQ::ItemInstance *item;
+};
+
+bool IsTwinGripHand(int16 slot)
+{
+	return slot == EQ::invslot::slotPrimary || slot == EQ::invslot::slotSecondary;
+}
+
+bool CursorLoreConflict(EQ::InventoryProfile &inv, const EQ::ItemData *item)
+{
+	if (item->LoreGroup == -1) {
+		return inv.HasItem(item->ID, 0, ~(invWhereSharedBank | invWhereCursor)) != INVALID_INDEX;
+	}
+	return item->LoreGroup && inv.HasItemByLoreGroup(item->LoreGroup, ~(invWhereSharedBank | invWhereCursor)) != INVALID_INDEX;
+}
+
+// Use the inventory packet's transaction when present. A single checked request
+// also covers callers without one. A collision or stale serial rolls back every
+// moved row, including the visible cursor's queue and any evolving progress.
+std::string TwinGripSwapSQL(uint32 character, const std::vector<TwinGripMove> &moves)
+{
+	std::vector<NightcapBagSort::Move> rows;
+	std::string effects;
+	for (const auto &move : moves) {
+		const auto *item = move.item;
+		rows.push_back({move.from, move.to, item->GetID(), uint32(item->GetSerialNumber()),
+			item->GetCharges() < 0 ? 32767 : item->GetCharges()});
+		const bool worn = IsTwinGripHand(move.to);
+		if (worn && item->GetItem()->Attuneable) {
+			effects += fmt::format("UPDATE inventory SET instnodrop=1 WHERE character_id={} AND slot_id={} "
+				"AND item_id={} AND guid={} AND charges={}; ", character, move.from, rows.back().item,
+				rows.back().guid, rows.back().charges);
+		}
+		if (item->IsEvolving() && (worn || IsTwinGripHand(move.from))) {
+			const auto key = fmt::format(" WHERE character_id={} AND id={} AND item_id={} AND deleted_at IS NULL",
+				character, item->GetEvolveUniqueID(), item->GetID());
+			effects += fmt::format("UPDATE character_evolving_items SET equipped={}{}; "
+				"IF NOT EXISTS (SELECT 1 FROM character_evolving_items{} AND equipped={}) THEN "
+				"SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Missing evolving weapon'; END IF; ",
+				int(worn), key, key, int(worn));
+		}
+	}
+	const auto sql = NightcapBagSort::BuildUpdates(character, rows);
+	const auto check = fmt::format(" IF ROW_COUNT()<>{} THEN SIGNAL SQLSTATE '45000' "
+		"SET MESSAGE_TEXT='Twin Grip inventory changed'; END IF; ", rows.size());
+	// Resolve binding and evolving-row failures before any slot key is reused.
+	// Both are part of the same transaction as the guarded inventory moves.
+	return "BEGIN NOT ATOMIC DECLARE own_tx BOOL DEFAULT (@@in_transaction=0); "
+		"DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN IF own_tx THEN ROLLBACK; ELSE ROLLBACK TO SAVEPOINT twin_grip; END IF; RESIGNAL; END; "
+		"IF own_tx THEN START TRANSACTION; ELSE SAVEPOINT twin_grip; END IF; " +
+		effects + sql.stage + ";" + check + sql.place + ";" + check +
+		"IF own_tx THEN COMMIT; ELSE RELEASE SAVEPOINT twin_grip; END IF; END";
+}
+}
+
+// Only a character with an authorized final hand layout may take this path.
+// Use the profile's normal pointer replacement primitive: popping the cursor
+// before replacing it would discard the next queued item.
+bool Client::SwapTwinGripWeapons(int16 from, int16 to, bool promote)
+{
+	using namespace EQ::invslot;
+	auto *source = m_inv.GetItem(from);
+	auto *destination = m_inv.GetItem(to);
+	auto *offhand = m_inv.GetItem(slotSecondary);
+	const auto carried = [&](int16 slot, const EQ::ItemInstance *incoming) {
+		if (EQ::ValueWithin(slot, EQ::invbag::GENERAL_BAGS_BEGIN, EQ::invbag::GENERAL_BAGS_END)) {
+			const auto parent = EQ::InventoryProfile::CalcSlotId(slot);
+			const auto *bag = m_inv.GetItem(parent);
+			if (!bag || !bag->IsClassBag() || EQ::InventoryProfile::CalcBagIdx(slot) >= bag->GetItem()->BagSlots ||
+				(incoming && !EQ::InventoryProfile::CanItemFitInContainer(incoming->GetItem(), bag->GetItem()))) {
+				return false;
+			}
+			slot = parent;
+		}
+		return (IsTwinGripHand(slot) || slot == slotCursor || EQ::ValueWithin(slot, GENERAL_BEGIN, GENERAL_END)) &&
+			(m_inv.GetLookup()->PossessionsBitmask & (uint64(1) << slot)) != 0;
+	};
+	if (!client_data_loaded || !m_pet_armor_transfer_valid || IsZoning() || IsDead() || IsTrader() || IsBuyer() ||
+		IsLooting() || GetTraderID() || GetCustomerID() || GetEngagedWithParcelMerchant() ||
+		(trade && trade->With()) || GetTradeskillObject() ||
+		!source || source->IsStackable() || (destination && destination->IsStackable()) ||
+		!carried(from, destination) || !carried(to, source)) {
+		return false;
+	}
+	std::vector<TwinGripMove> moves = {{from, to, source}};
+	if (destination) { moves.push_back({to, from, destination}); }
+	if (promote) { moves.push_back({slotSecondary, slotPrimary, offhand}); }
+	const auto hand_moves = moves.size();
+	if (from == slotCursor && !destination && m_inv.CursorSize() > 1) {
+		// SaveCursor stores the first item in slotCursor, then BEGIN+1, BEGIN+2, ...
+		int16 next = slotCursor;
+		int16 saved = EQ::invbag::CURSOR_BAG_BEGIN;
+		for (auto it = std::next(m_inv.cursor_cbegin()); it != m_inv.cursor_cend(); ++it) {
+			if (!*it || ++saved > EQ::invbag::CURSOR_BAG_END) { return false; }
+			// Limbo and the visible bag's child slots share database IDs. A
+			// populated bag cannot be shifted as a single queue row.
+			if ((*it)->IsClassBag() && !(*it)->GetContents()->empty()) { return false; }
+			if (next == slotCursor && (CursorLoreConflict(m_inv, (*it)->GetItem()) ||
+				EQ::ItemData::CheckLoreConflict(source->GetItem(), (*it)->GetItem()))) {
+				Message(Chat::Yellow, "This move would expose a duplicate lore item on your cursor.");
+				return false;
+			}
+			moves.push_back({saved, next, *it});
+			next = saved;
+		}
+	}
+	try {
+		if (!database.QueryDatabase(TwinGripSwapSQL(CharacterID(), moves), false).Success()) {
+			QuarantineItemTransfer("Reconnect to reload your saved weapon placement.");
+			return false;
+		}
+		if (m_inv.PushItem(from, promote ? offhand : destination) != from ||
+			m_inv.PushItem(to, source) != to || (promote && m_inv.PopItem(slotSecondary) != offhand)) {
+			QuarantineItemTransfer("Reconnect to reload your saved weapon placement.");
+			return false;
+		}
+		moves.resize(hand_moves);
+		for (const auto &move : moves) {
+			if (!IsTwinGripHand(move.to)) { continue; }
+			if (move.item->GetItem()->Attuneable) { move.item->SetAttuned(true); }
+			for (uint8 i = 0; i < EQ::invaug::SOCKET_COUNT; ++i) {
+				auto *aug = move.item->GetAugment(i);
+				if (aug && aug->GetItem()->Attuneable) { aug->SetAttuned(true); }
+			}
+		}
+		const auto refresh = [&](int16 slot, uint32 old_id) {
+			// RoF2 already performed the requested cursor swap. Only the next
+			// previously hidden item needs a cursor packet.
+			if (slot == slotCursor) { return; }
+			auto *inst = m_inv.GetItem(slot);
+			if (inst) { SendItemPacket(slot, inst, ItemPacketTrade); }
+			else { DeleteItemInInventory(slot, 0, true, false); }
+			if (IsTwinGripHand(slot)) {
+				SetMaterial(slot, inst ? inst->GetID() : old_id);
+				SendWearChange(EQ::InventoryProfile::CalcMaterialFromSlot(slot));
+			}
+		};
+		if (from == slotCursor && !destination) {
+			if (auto *next = m_inv.GetItem(slotCursor)) { SendItemPacket(slotCursor, next, ItemPacketLimbo); }
+		} else {
+			refresh(from, source->GetID());
+		}
+		refresh(to, destination ? destination->GetID() : 0);
+		if (promote) { refresh(slotSecondary, offhand->GetID()); }
+		for (const bool equip : {false, true}) {
+			const auto item_event = equip ? EVENT_EQUIP_ITEM : EVENT_UNEQUIP_ITEM;
+			const auto player_event = equip ? EVENT_EQUIP_ITEM_CLIENT : EVENT_UNEQUIP_ITEM_CLIENT;
+			for (const auto &move : moves) {
+				const auto hand = equip ? move.to : move.from;
+				if (!IsTwinGripHand(hand) || m_inv.GetItem(move.to) != move.item) { continue; }
+				const auto id = move.item->GetID();
+				if (parse->ItemHasQuestSub(move.item, item_event)) {
+					parse->EventItem(item_event, this, move.item, nullptr, "", hand);
+				}
+				if (m_inv.GetItem(move.to) == move.item && parse->PlayerHasQuestSub(player_event)) {
+					std::vector<std::any> args = { move.item };
+					parse->EventPlayer(player_event, this, fmt::format("1 {}", hand), id, &args);
+				}
+			}
+		}
+		CalcBonuses();
+		ApplyWeaponsStance();
+		SetAttackTimer();
+		return true;
+	} catch (...) {
+		QuarantineItemTransfer("Reconnect to reload your saved weapon placement.");
+		return false;
+	}
+}
+
+// Command fallback and AA-loss reconciliation can also append to a full visible cursor.
 bool Client::MoveTwinGripWeapon(int16 from, int16 to, bool client_update)
 {
 	auto *inst = m_inv.GetItem(from);
@@ -1218,15 +1392,7 @@ void Client::SendCursorBuffer()
 	auto test_item = test_inst->GetItem();
 	if (test_item == nullptr) { return; }
 
-	bool lore_pass = true;
-	if (test_item->LoreGroup == -1) {
-		lore_pass = (m_inv.HasItem(test_item->ID, 0, ~(invWhereSharedBank | invWhereCursor)) == INVALID_INDEX);
-	}
-	else if (test_item->LoreGroup != 0) {
-		lore_pass = (m_inv.HasItemByLoreGroup(test_item->LoreGroup, ~(invWhereSharedBank | invWhereCursor)) == INVALID_INDEX);
-	}
-
-	if (!lore_pass) {
+	if (CursorLoreConflict(m_inv, test_item)) {
 		LogInventory("([{}]) Duplicate lore items are not allowed - destroying item [{}](id:[{}]) on cursor",
 			GetName(), test_item->Name, test_item->ID);
 		MessageString(Chat::Loot, 290);
@@ -1491,11 +1657,18 @@ int16 Client::FindLootEquipSlot(const EQ::ItemInstance &inst)
 	// #1: Try to auto equip
 	if (CanEquipItem(inst.GetItem()) && inst.GetItem()->ReqLevel <= level && (!inst.GetItem()->Attuneable || inst.IsAttuned()) && inst.GetItem()->ItemType != EQ::item::ItemTypeAugmentation) {
 		for (int16 i = EQ::invslot::EQUIPMENT_BEGIN; i <= EQ::invslot::EQUIPMENT_END; i++) {
-			if (i == EQ::invslot::slotSecondary && inst.GetItem()->IsType2HWeapon()) { continue; }
 			if ((((uint64)1 << i) & GetInv().GetLookup()->PossessionsBitmask) == 0)
 				continue;
 
 			if (!m_inv[i]) {
+				if (i == EQ::invslot::slotSecondary && inst.GetItem()->IsType2HWeapon()) {
+					const auto *main = m_inv[EQ::invslot::slotPrimary];
+					if (HasBerserkerTwinGrip() && CanUseTwinGripWeapon(&inst) && CanUseTwinGripWeapon(main) &&
+						!EQ::ItemData::CheckLoreConflict(main->GetItem(), inst.GetItem())) {
+						return i;
+					}
+					continue;
+				}
 				if (i == EQ::invslot::slotPrimary && inst.IsWeapon()) { // If item is primary slot weapon
 					if (inst.GetItem()->IsType2HWeapon()) { // and uses 2hs \ 2hb \ 2hp
 						if (m_inv[EQ::invslot::slotSecondary]) { // and if secondary slot is not empty
@@ -1996,6 +2169,10 @@ bool Client::SwapItem(MoveItem_Struct* move_in) {
 	}
 
 	if (move_in->to_slot == (uint32)INVALID_INDEX) {
+		if (IsTwinGripHand(move_in->from_slot)) {
+			const auto *off = m_inv.GetItem(EQ::invslot::slotSecondary);
+			if (off && off->GetItem()->IsType2HWeapon()) { return false; }
+		}
 		if (move_in->from_slot == (uint32)EQ::invslot::slotCursor) {
 			LogInventory("Client destroyed item from cursor slot [{}]", move_in->from_slot);
 
@@ -2076,22 +2253,30 @@ bool Client::SwapItem(MoveItem_Struct* move_in) {
 	uint32 dstitemid = 0;
 	EQ::ItemInstance* src_inst = m_inv.GetItem(src_slot_id);
 	EQ::ItemInstance* dst_inst = m_inv.GetItem(dst_slot_id);
-	// A drag may take a Twin Grip weapon out of Secondary. Equipping it uses
-	// the guarded command because the stock client cannot predict that move.
+	// Check both directions of a drag, including a reverse swap back into the
+	// source hand. Lifting Primary leaves the other weapon wielded in Primary.
 	const auto primary = EQ::invslot::slotPrimary;
 	const auto secondary = EQ::invslot::slotSecondary;
-	if (src_slot_id == primary || src_slot_id == secondary || dst_slot_id == primary || dst_slot_id == secondary) {
+	if (IsTwinGripHand(src_slot_id) || IsTwinGripHand(dst_slot_id)) {
 		const auto after = [&](int16 slot) {
 			return slot == src_slot_id ? dst_inst : slot == dst_slot_id ? src_inst : m_inv.GetItem(slot);
 		};
 		const auto *main = after(primary);
 		const auto *off = after(secondary);
-		if (off && off->GetItem()->IsType2HWeapon()) {
-			if (src_slot_id == secondary || dst_slot_id == secondary || !HasBerserkerTwinGrip() ||
-				!CanUseTwinGripWeapon(main) || !CanUseTwinGripWeapon(off)) {
-				Message(Chat::Yellow, "Use #twingrip to equip a second two-handed weapon. Remove it before changing to a single weapon.");
+		const auto *previous = m_inv.GetItem(secondary);
+		const bool had_pair = previous && previous->GetItem()->IsType2HWeapon();
+		const bool wants_pair = off && off->GetItem()->IsType2HWeapon();
+		if (had_pair || wants_pair) {
+			const bool promote = had_pair && src_slot_id == primary && dst_slot_id != secondary && !dst_inst;
+			if (!src_inst || move_in->number_in_stack > 1 || (off && !wants_pair) ||
+				(wants_pair && (!HasBerserkerTwinGrip() || !CanUseTwinGripWeapon(off) ||
+					(!promote && (!CanUseTwinGripWeapon(main) ||
+						EQ::ItemData::CheckLoreConflict(main->GetItem(), off->GetItem()))))) ||
+				(!off && dst_slot_id == primary && !CanUseTwinGripWeapon(main))) {
+				Message(Chat::Yellow, "Twin Grip requires two eligible two-handed weapons. Remove the offhand before switching to a one-handed weapon.");
 				return false;
 			}
+			return SwapTwinGripWeapons(src_slot_id, dst_slot_id, promote);
 		} else if (off && main && main->GetItem()->IsType2HWeapon()) {
 			Message(Chat::Yellow, "Empty Secondary before wielding a two-handed primary weapon.");
 			return false;

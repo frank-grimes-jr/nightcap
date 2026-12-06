@@ -339,9 +339,9 @@ inline void __fastcall CommandHook(void* self, void*, void* player, const char* 
 inline void RequestRefresh() {
     if (GetTickCount64() < next_refresh) return;
     if (ExecuteUIRequest("#nightcapui refresh")) {
-        // Older servers still supply class metadata; only paired servers opt in
-        // to the new recommendation messages. Both requests are silent/bounded.
+        // Opt into additional metadata only after requesting the class snapshot.
         ExecuteUIRequest("#nightcapui recommended");
+        ExecuteUIRequest("#nightcapui grip");
         next_refresh = GetTickCount64() + 5000;
     }
 }

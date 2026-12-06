@@ -1,3 +1,7 @@
+## December 6, 2026 · Twin Grip inventory candidate
+
+Trained Berserkers can drag a second eligible two-hander directly into Secondary, replace either weapon and remove the pair from Inventory. Lifting Primary moves the remaining weapon to Primary. Normal item restrictions still apply. The server publishes the trained rank to the paired RoF2 proxy and validates the resulting hand layout on each move. The December 5 live version still uses `#twingrip`. This update needs a matching zone, proxy and AA description. [Pairing and in-game checks](combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Berserker Twin Grip deployed
 
 OVH reopened with all 12 zone workers on the Twin Grip build from gameplay commit `de5575c38`. The live catalog contains family 30205 and rank 49984 at level 1 for 9 AA points. The server verified saved player state before reopening, and the signed launcher serves game release `2026120502`. Player equip, zoning, refund and encounter balance QA remain open. [Live receipts](releases/berserker-twin-grip/README.md) · [Player checks](combat/berserker-twin-grip/README.md)

@@ -1,3 +1,7 @@
+## December 6, 2026 · Twin Grip inventory candidate
+
+Trained Berserkers can drag a second eligible two-hander directly into Secondary, replace either weapon and remove the pair from Inventory. Lifting Primary moves the remaining weapon to Primary. Normal item restrictions still apply. The server publishes the trained rank to the paired RoF2 proxy and validates the resulting hand layout on each move. The December 5 live version still uses `#twingrip`. This update needs a matching zone, proxy and AA description. [Pairing and in-game checks](docs/combat/berserker-twin-grip/README.md)
+
 ## December 5, 2026 · Berserker Twin Grip deployed
 
 Deployed gameplay commit `de5575c38` to OVH with signed game release `2026120502`. A character with Berserker in any class slot can spend 9 AA points at level 1 to wield two eligible two-handed melee weapons. Type `#twingrip` out of combat to equip or remove the second weapon using the first general inventory slot. For Rogue Backstab, one- and two-handed piercers gain 25% base damage. Two-handed slashing and blunt weapons in a legal pair deal 25% less. Existing frontal Backstab AAs determine eligibility. Fully exit EverQuest and press **Play** in the launcher for the updated AA description. [Release verification and recovery](docs/releases/berserker-twin-grip/README.md) · [In-game QA](docs/combat/berserker-twin-grip/README.md)
