@@ -1,6 +1,16 @@
-## December 6, 2026 · Twin Grip inventory candidate
+## December 6, 2026 · Narrow rounding correction in validation
 
-Trained Berserkers can drag a second eligible two-hander directly into Secondary, replace either weapon and remove the pair from Inventory. Lifting Primary moves the remaining weapon to Primary. Normal item restrictions still apply. The server publishes the trained rank to the paired RoF2 proxy and validates the resulting hand layout on each move. The December 5 live version still uses `#twingrip`. This update needs a matching zone, proxy and AA description. [Pairing and in-game checks](combat/berserker-twin-grip/README.md)
+The owner confirmed that only HP, mana, Healing Amount and Spell Damage should
+round on augments and verified upgraded gear. The candidate restores AC,
+attributes and heroics from saved pre-December-5 definitions and restores all
+Normal equipment values, preserving earlier intentional tuning. Source review
+and focused tests pass; native/data validation and server activation remain
+pending. The current deployed release remains unchanged.
+[Scope and required player checks](items/stat-rounding-scope-20261206/README.md).
+
+## December 6, 2026 · Twin Grip direct equipment deployed
+
+OVH reopened with 12 zone workers on gameplay commit `778f34be5`. Train Twin Grip and drag a second eligible two-handed weapon into Secondary. Dropping a replacement on either hand swaps it. Picking up Primary moves the other weapon to Primary. `#twingrip` remains optional. Fully exit EverQuest and press **Play** to receive signed game release `2026120601`. All 150 public assets passed verification. The AA, saved inventory format and combat rules are unchanged. In-game QA remains open. [Release verification](releases/berserker-twin-grip/direct/README.md) · [Player checks](combat/berserker-twin-grip/README.md)
 
 ## December 5, 2026 · Berserker Twin Grip deployed
 

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "scope": "Isolated native build and exported artifact integrity; paired environment cache and gameplay validation remain separate",
+  "environments": {
+    "production": {
+      "status": "PASS",
+      "baseline_zone": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14",
+      "candidate_zone": "a5409882e4783f21c1b7cce7623777ac7b925e89c38b99af2840a983713517ea",
+      "full_native_receipt_sha256": "bc59304dd522b59e5a18fc5ce4e1f21cec91889c2d2691f929674bfd4d8d82be",
+      "operator_receipt_sha256": "f1960abd8b1c31b58222096788a1581f60778c8ec3ec35f33127206bfbc9d05c",
+      "layout_receipt_sha256": "bd6056e490886c39076991b8c19e18e7c6e236f0246f615a160723d6d1162476",
+      "retained_inputs": 143,
+      "removed_object": "/tmp/nightcap-stat-rounding-aa-20261205/after/dungeon_service.o",
+      "added_object": "/tmp/nightcap-item-stat-rounding-scope-20261206-v2/production/after/dungeon_service.o",
+      "positive_contracts_per_arm": 569,
+      "negative_mutations": 60407
+    },
+    "local": {
+      "status": "PASS",
+      "baseline_zone": "f323b1d66ed621a9ba6fe26a184a1d794dfea678892e4efcea6fe7e244a9d811",
+      "candidate_zone": "f48924f19aca10676f9aeab3a0c38b9045d69260962408e33abe7102118c620c",
+      "full_native_receipt_sha256": "f9ea88601808b95d038c1e75972565e7dfe3067915981c2dca72f675e7769a57",
+      "operator_receipt_sha256": "983bcfe476c99980ae235608726d85e88c05ce739de0eacdd02173067745ae5e",
+      "layout_receipt_sha256": "29892f7052a3f83d0ddd8003b75800fa08223f54128d90729104100e305ce83c",
+      "retained_inputs": 143,
+      "removed_object": "/tmp/nightcap-balance-classic-20261204/rounding-20261205/native/local/after/dungeon_service.o",
+      "added_object": "/tmp/nightcap-item-stat-rounding-scope-20261206-v2/local/after/dungeon_service.o",
+      "positive_contracts_per_arm": 569,
+      "negative_mutations": 60407
+    }
+  },
+  "source_sha256": {
+    "build.py": "0bfa40227ef7cad92b32ea4dfa7fa837f12c5a589cea3fc07f43daf1ad4e2a62",
+    "prepare.py": "1c55e86afb26eb049ba6368149d5eaec53efb36b9d348b0a15906b1995518626",
+    "export.py": "9f66e63762abcecce3d3ec8f7182fedfe69ccd9f1a65418e31cdc9c577f513da",
+    "item_layout.cpp": "b64f8a51185c716a4dd54398b6d71f49978ce41643cc78049167c1a29dc5f08c"
+  }
+}
