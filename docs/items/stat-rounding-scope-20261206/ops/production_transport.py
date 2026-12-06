@@ -3,6 +3,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 import shlex
 import subprocess
@@ -14,6 +15,13 @@ sys.path.insert(0,str(ROOT/'docs/releases/thj-aa-completion/ops'))
 from transport import SSH
 REMOTE='/mnt/archive/item-stat-rounding-scope-20261206/release-production-v1'
 UNIT='nightcap-rounding-scope-20261206-v1-'
+
+def configure(stage):
+    global REMOTE,UNIT
+    match=re.fullmatch(r'release-production-v([1-9][0-9]*)',stage.name)
+    assert match and stage.resolve().parent==ROOT/'artifacts/item-stat-rounding-scope-20261206'
+    REMOTE='/mnt/archive/item-stat-rounding-scope-20261206/'+stage.name
+    UNIT='nightcap-rounding-scope-20261206-v'+match[1]+'-'
 
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -59,7 +67,10 @@ def start(stage,action):
     assert action in ('prepare','activate','verify')
     m=json.loads((stage/'manifest.json').read_bytes());pin=sha(stage/'manifest.json')
     args=['python3','-B',REMOTE+'/production_release.py',action,'--stage',REMOTE,'--manifest-sha256',pin]
-    if action!='prepare':args+=['--prepared-sha256',sha(stage/'prepared.json')]
+    if action!='prepare':
+        prepared=json.loads((stage/'prepared.json').read_bytes())
+        assert prepared['status']=='PASS' and prepared['manifest']==pin
+        args+=['--prepared-sha256',sha(stage/'prepared.json')]
     main=None
     if action=='activate':
         main=subprocess.check_output(['git','rev-parse','origin/main'],cwd=ROOT,text=True).strip()
@@ -97,7 +108,7 @@ print(json.dumps(out))
 def collect(stage):
     value=remote(f'''import json,base64,hashlib
 from pathlib import Path
-p=Path({REMOTE!r});names=['prepared.json','install-envelope.json','deployed.json','independent-verified.json','backup.json','verified-closed.json','startup-ready.json','rehearsal.json']
+p=Path({REMOTE!r});names=['prepared.json','install-envelope.json','deployed.json','independent-verified.json','backup.json','verified-closed.json','opening.json','held.json','recovery-started.json','recovery-verified-closed.json','startup-ready.json','rehearsal.json']
 print(json.dumps({{n:base64.b64encode((p/n).read_bytes()).decode() for n in names if (p/n).exists()}}))
 ''')
     import base64
@@ -111,5 +122,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('command',choices=('upload','start','status','collect'))
     p.add_argument('--stage',type=Path,required=True);p.add_argument('--action',choices=('prepare','activate','verify'))
     a=p.parse_args()
+    configure(a.stage)
     if a.command=='upload':upload(a.stage)
     else:print(json.dumps(start(a.stage,a.action) if a.command=='start' else status(a.action) if a.command=='status' else collect(a.stage)))
