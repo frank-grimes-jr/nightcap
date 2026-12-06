@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "baseline": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14",
+  "zone": "cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b",
+  "production_inputs": 144,
+  "changed_input": "zone/CMakeFiles/zone.dir/attack.cpp.o",
+  "object_sha256": "c345cf42398b6df3b0f07da66ad5d8152d73b3e2c1550ec0bd74cd1020925eca",
+  "retained_source": "5a3f046065439afd7028f21d26cbe2225002d8013a11e9a7253c421f922d4432",
+  "checkout_source": "88fa2b7e6477d7678d6e6e87bd2cb7322e011c690132f5f15594408308153bc3",
+  "compiled_source": "f3240c74e60d2da5f1e551de5fa3703a5f8f5c8989def2b6e385133cab7499e7",
+  "dependencies": "ldd -r passed",
+  "smoke": "Expected missing configuration before DB access",
+  "main_gameplay_source": "feb85432354ba3c51efd7f6cd5632259a0ba8cf4",
+  "active_image": "sha256:b9195e0c481944e299a6c826622e4ee3f50ef8dfaa64228ab5f7a300147182a5",
+  "reproduced_baseline_zone_sha256": "e2fb73af4ffc887ec678a91a417c1ce3d4c6026180c97840a0f69e74517b9f14",
+  "host_binaries": {
+    "zone": "cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "rounding_deployed_receipt_sha256": "eeac2a899b2786b0f34f003e43922b9cce54f21d7a383caafc57734ddea1f458"
+}

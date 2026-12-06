@@ -1,6 +1,6 @@
-## December 6, 2026 · Twin Grip automatic Dual Wield in testing
+## December 6, 2026 · Automatic Dual Wield for Twin Grip deployed
 
-A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](docs/combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)
+OVH reopened on gameplay commit feb854323 with 12 verified zone workers. Twin Grip now uses the Monk Dual Wield cap for the current level or a higher effective skill while two eligible weapons are equipped. Each arm uses its own animation. Both weapons keep their two-handed combat skills. Saved training, AA ownership and the existing gear and spell caches are unchanged. Fully exit EverQuest and press **Play** for the updated description in signed game release 2026120602. All 150 public assets passed verification. In-game animation and balance checks remain open. [Release verification](docs/releases/berserker-twin-grip/dual-wield/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md#player-checks-for-this-change)
 
 ## December 6, 2026 · Twin Grip direct equipment deployed
 
