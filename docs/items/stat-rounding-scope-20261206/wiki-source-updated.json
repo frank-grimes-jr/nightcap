@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_UPDATED_NOT_PUBLISHED",
+  "candidate_sha256": "4965f8c04fd0d4c8f902b1847e2277f6d0f7eafb3fea47e1a268436b77daffb6",
+  "production": {
+    "manifest_sha256": "6ab2e7fbd61759723b92ad9802e902baaca800a3ddf0a763508b8fdb51ef934a",
+    "verification_sha256": "b34ee9108269001f27c7656e1a9558d6c43077eba9f3d47e3fe413cc3ac19d21",
+    "image": "sha256:d23b69a0d57ee7b84eb712322623c27eb74a378c4e380e5d73e92e9c15709bbe"
+  },
+  "files": {
+    "wiki/catalog.json": {
+      "before": "605ac5a2000efa196c948d7b311b3ab26c92b863d5e36e4642175d5c27a23dd7",
+      "after": "a5ec42c112153c1d6d7ffd1d93aabcad0408d7766fc1959f6e13c70aa60e2c77"
+    },
+    "wiki/last-lantern-catalog.json": {
+      "before": "372b303f1de6cd6261f498bb78f383147fc72fb6ceab48e6721913c2baae2713",
+      "after": "3eae6636e40ae3118f846185abd52e6df7a293cca7d2a4bdc79667f504f8083c"
+    },
+    "wiki/raid-augment-stats.json": {
+      "before": "43ab52963ab027d62a852a06bdbf6bb80ad68af0d2a2af0df76abcd99a202d91",
+      "after": "1d828a5b1e095827473d1c785dd129e7a4963755e58524e5bd49402749096146"
+    },
+    "wiki/articles/item-961020.json": {
+      "before": "4a848a838b930e491f50fd34ac2553f6cc5f7234d1cec073759dc08342d1fc2e",
+      "after": "c723dec5a1e420819dc4030e50604ecf953c473f8eac70681264ee5b64a98ae3"
+    },
+    "wiki/articles/item-961021.json": {
+      "before": "1198a949494b9a4523e8015c90b39df42d38721b23a64421dd51e7fb27827df5",
+      "after": "d49f080c2aa7cb483ef56e5a7804c0afc306b08b0c024be6a2285e0db2fc03ad"
+    },
+    "wiki/articles/item-961022.json": {
+      "before": "d45b9c62147302f8ac3cb7af7df933c1208ce3a01485e6fffc50951c9e02e9ed",
+      "after": "a1d4d1d6ccf8a62a963dac9d035676d1817132381886c64042fdcc83df14852b"
+    },
+    "wiki/articles/item-961023.json": {
+      "before": "677236c2ac44c5484839758777b48a9ec0a3f70cc9ea8c44ec1a3fc2f30af0bd",
+      "after": "5150ded06cf42029cbd65a903e399a09a770a58b5f7d08dd2d13795aa0447c4f"
+    },
+    "wiki/articles/equipment.json": {
+      "before": "a3743ae83bdc628d0d29f586f5424054547a811d337f420d9edfc257cb868fbe",
+      "after": "50037790ee0a44ffd1485b8af676be26fd20ef17207cf1d1eca42ba2c34e5359"
+    },
+    "wiki/articles/features.json": {
+      "before": "c60252b5a63751e323fe643844f5fd29569a3de5562f8ab7f020f5ae3af5534c",
+      "after": "e10b6c85151dd47d78e8cf9e158af6edbf666deb2b827d38d254bd20bbe7a550"
+    },
+    "wiki/articles/recent-changes.json": {
+      "before": "6e086894e8c80f86d73576ba84190f13578e0c807a7270e28c70af3344bd9a5a",
+      "after": "98e08bd6123f96e4475c887a9b2e2367df92dbcb7ecec2125423d8c6b641d49a"
+    }
+  }
+}

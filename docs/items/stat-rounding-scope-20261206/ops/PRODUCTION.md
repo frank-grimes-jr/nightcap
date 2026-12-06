@@ -57,3 +57,23 @@ rewind the current player's progress. The independent verified receipt binds the
 manifest, prepared receipt, deployed receipt, exact image/generation and historical
 guard proof. Deployment does not establish owner gameplay acceptance or public
 wiki publication.
+
+## Compact production package and retained rehearsal data
+
+The first production package refused the unchanged storage gate before creating
+an image, fixture or preparation-started marker. Its stage and failure log remain
+immutable. The second package uses `objcopy --strip-debug` on the proven native
+candidate: 53,549,840 bytes instead of 322,899,944. `stripped_proof.py` binds the
+original native/operator/layout receipts and exact strip source. All allocated
+sections, executable bytes, program headers and dynamic symbols remain; only
+debug sections and section-table header metadata change. No storage limit is reduced.
+
+`archive_fixture.py` provides separately invoked inspect/compress/retire/restore
+operations for exactly three closed public-only historical fixture databases.
+It verifies real disk restoration, logical hashes, ownership, permissions,
+extended attributes and nanosecond modification times before removing duplicate
+uncompressed bytes. Deployment/GM locks, mount/process checks and public/schema-only
+provenance protect live and player data. Dumps, caches, logs, backups and original
+release receipts remain. Restore reconstructs the original database directories
+from the retained tar and metadata manifest. Never replay a partially completed
+operation; inspect its retained intent and receipts first.

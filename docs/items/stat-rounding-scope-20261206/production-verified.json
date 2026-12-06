@@ -1,0 +1,511 @@
+{
+  "status": "PASS",
+  "environment": "production",
+  "date": "2026-12-06",
+  "main_merge": "08915e6ac541ed7b80f50a017be54cc379680b86",
+  "source": "ae4fbfa6d85975bd3e7ed84d93a95f99af35b836",
+  "image": "sha256:d23b69a0d57ee7b84eb712322623c27eb74a378c4e380e5d73e92e9c15709bbe",
+  "binaries": {
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "zone": "b58d6d6dc5442719907cd8e65844374626df8cc91bdf9325b41664b8f8369f30",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf"
+  },
+  "items": {
+    "records": 324799,
+    "changed": 207225,
+    "outside_records": 117574,
+    "outside_sha256": "b45053609ac92c04eb794ba626fd5668050eb844c5c4fe41aee8aeceb7d4f7ee"
+  },
+  "rehearsal": {
+    "records": 324799,
+    "changed": 207225,
+    "unchanged": 117574,
+    "items_sha256": "968c5408d8d71da0799329f1c63980d91e2595297feb5d715809ceec2af1a844",
+    "image": "sha256:d23b69a0d57ee7b84eb712322623c27eb74a378c4e380e5d73e92e9c15709bbe",
+    "native_contract": {
+      "status": "PASS",
+      "dungeon": 441,
+      "lantern": 128,
+      "item_size": 1332
+    },
+    "checks_before": {
+      "native_storage": {
+        "innodb_tables": 15,
+        "triggers": 0,
+        "minimum_group_concat": 4096
+      },
+      "schema": 51,
+      "content": 671,
+      "lantern": {
+        "items": 128,
+        "tasks": 16,
+        "task_activities": 64,
+        "npc_types": 19
+      }
+    },
+    "timings": [
+      {
+        "action": "forward",
+        "seconds": 264.0758454850875,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "forward",
+        "seconds": 245.17624903004616,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "rollback",
+        "seconds": 261.34183379705064,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      },
+      {
+        "action": "forward",
+        "seconds": 267.1479589610826,
+        "checks": {
+          "native_storage": {
+            "innodb_tables": 15,
+            "triggers": 0,
+            "minimum_group_concat": 4096
+          },
+          "schema": 51,
+          "content": 671,
+          "lantern": {
+            "items": 128,
+            "tasks": 16,
+            "task_activities": 64,
+            "npc_types": 19
+          }
+        }
+      }
+    ],
+    "public_tables": [
+      "content_flags",
+      "doors",
+      "fishing",
+      "forage",
+      "grid",
+      "grid_entries",
+      "ground_spawns",
+      "items",
+      "logsys_categories",
+      "lootdrop",
+      "lootdrop_entries",
+      "loottable",
+      "loottable_entries",
+      "nightcap_dungeon_spawns",
+      "nightcap_epic05_control",
+      "nightcap_lantern_control",
+      "nightcap_waypoints",
+      "npc_faction",
+      "npc_faction_entries",
+      "npc_spells",
+      "npc_spells_entries",
+      "npc_types",
+      "object",
+      "rule_sets",
+      "rule_values",
+      "spawn2",
+      "spawnentry",
+      "spawngroup",
+      "spells_new",
+      "task_activities",
+      "tasks",
+      "traps",
+      "variables",
+      "zone",
+      "zone_points"
+    ],
+    "schema_only": [
+      "character_activities",
+      "character_advloot_claims",
+      "character_corpse_items",
+      "character_corpses",
+      "character_parcels",
+      "character_parcels_containers",
+      "character_pet_armor",
+      "character_pet_inventory",
+      "character_tasks",
+      "completed_tasks",
+      "discord_webhooks",
+      "guild_bank",
+      "instance_list",
+      "instance_list_player",
+      "inventory",
+      "nightcap_ashen_characters",
+      "nightcap_ashen_state",
+      "nightcap_bazaar_items",
+      "nightcap_dungeon_checkpoints",
+      "nightcap_dungeon_corpses",
+      "nightcap_dungeon_deaths",
+      "nightcap_dungeon_kills",
+      "nightcap_dungeon_loot",
+      "nightcap_dungeon_members",
+      "nightcap_dungeon_respawns",
+      "nightcap_dungeon_runs",
+      "nightcap_dungeon_state",
+      "nightcap_epic05_state",
+      "nightcap_lantern_members",
+      "nightcap_lantern_memorials",
+      "nightcap_lantern_refits",
+      "nightcap_lantern_runs",
+      "nightcap_lantern_slots",
+      "nightcap_vigil_characters",
+      "nightcap_vigil_state",
+      "object_contents",
+      "sharedbank",
+      "trader"
+    ],
+    "public_float": [
+      {
+        "table": "doors",
+        "rows": 19272,
+        "fields": [
+          "pos_y",
+          "pos_x",
+          "pos_z",
+          "heading",
+          "dest_x",
+          "dest_y",
+          "dest_z",
+          "dest_heading",
+          "buffer"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "9039da62b95eed9aca0b4129af0709eb6c012149246f0ebfade1f6566b42edec"
+      },
+      {
+        "table": "grid_entries",
+        "rows": 860257,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "heading"
+        ],
+        "keys": [
+          "zoneid",
+          "gridid",
+          "number"
+        ],
+        "sha256": "5f6f286744b24d215967d2382546c7ad1b0802353d17027acb60a8890572c423"
+      },
+      {
+        "table": "ground_spawns",
+        "rows": 1643,
+        "fields": [
+          "max_x",
+          "max_y",
+          "max_z",
+          "min_x",
+          "min_y",
+          "heading"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "55eaf7f7fb2f55fe236a3faba1a912f057de1e455963003c665532cf410b02e0"
+      },
+      {
+        "table": "items",
+        "rows": 324799,
+        "fields": [
+          "sellrate"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "6fd466d28d553924ef5f48ad4642f713afd36fdd1169cf0bad81dbdfce3afcbf"
+      },
+      {
+        "table": "lootdrop_entries",
+        "rows": 482677,
+        "fields": [
+          "chance",
+          "disabled_chance"
+        ],
+        "keys": [
+          "lootdrop_id",
+          "item_id"
+        ],
+        "sha256": "e3c35b74bad760a158e0874ee18c014e57419feecd6fc9288ff0ef86837e7469"
+      },
+      {
+        "table": "loottable_entries",
+        "rows": 55369,
+        "fields": [
+          "probability"
+        ],
+        "keys": [
+          "loottable_id",
+          "lootdrop_id"
+        ],
+        "sha256": "b79ff27f77c45e251535fc45f83236e90e292b4c66d536ecfb5a706ea58878e0"
+      },
+      {
+        "table": "nightcap_dungeon_spawns",
+        "rows": 494,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "heading"
+        ],
+        "keys": [
+          "zone_id",
+          "spawn_id"
+        ],
+        "sha256": "8abcaac66999acad994bf77633d72e57e9c6ced7659aa9dfe34239b453bc633d"
+      },
+      {
+        "table": "nightcap_waypoints",
+        "rows": 74,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "heading"
+        ],
+        "keys": [
+          "zone"
+        ],
+        "sha256": "130cedb66bcdac7b5c8b59ef6d15522144c55413bd9ca81e44d9d58ea6efda31"
+      },
+      {
+        "table": "npc_types",
+        "rows": 67725,
+        "fields": [
+          "size",
+          "runspeed",
+          "attack_speed",
+          "spellscale",
+          "healscale",
+          "walkspeed"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "38437e4130d9a04ded1bcf0d66bf2a80d35bbacff09b7378de5ce02c32112f31"
+      },
+      {
+        "table": "object",
+        "rows": 1012,
+        "fields": [
+          "xpos",
+          "ypos",
+          "zpos",
+          "heading",
+          "size_percentage",
+          "size",
+          "tilt_x",
+          "tilt_y"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "72d06ebe502e2e3729e792bc1aa95ade3bde71fafe483732070762cee98f4d5f"
+      },
+      {
+        "table": "spawn2",
+        "rows": 166089,
+        "fields": [
+          "x",
+          "y",
+          "z",
+          "heading"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "bb1cf1c8a624b632261bc691413d7c83f0595966e6c03822b7c31d6bf467aa2e"
+      },
+      {
+        "table": "spawngroup",
+        "rows": 124074,
+        "fields": [
+          "dist",
+          "max_x",
+          "min_x",
+          "max_y",
+          "min_y"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "e6f92a167023946d3d7c01228c98abb53f14afba75c19c1632a5c99260e6a923"
+      },
+      {
+        "table": "spells_new",
+        "rows": 40757,
+        "fields": [
+          "min_dist",
+          "min_dist_mod",
+          "max_dist",
+          "max_dist_mod"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "addbfc4741d6f8e70dccc911aef22a06b727b0f360a44b414b4a7f0032030a10"
+      },
+      {
+        "table": "task_activities",
+        "rows": 2566,
+        "fields": [
+          "min_x",
+          "min_y",
+          "min_z",
+          "max_x",
+          "max_y",
+          "max_z"
+        ],
+        "keys": [
+          "taskid",
+          "activityid"
+        ],
+        "sha256": "e14615f7d7819bad2ca030c4b316480a4f28f400558132757ee7e13b950a7274"
+      },
+      {
+        "table": "traps",
+        "rows": 763,
+        "fields": [
+          "maxzdiff",
+          "radius"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "8c3ab4edc9f220cfe44b2e95f94ab150e195e219e8898bee2f007bcef3332b39"
+      },
+      {
+        "table": "zone",
+        "rows": 618,
+        "fields": [
+          "safe_x",
+          "safe_y",
+          "safe_z",
+          "safe_heading",
+          "graveyard_id",
+          "underworld",
+          "minclip",
+          "maxclip",
+          "fog_minclip",
+          "fog_maxclip",
+          "walkspeed",
+          "fog_minclip1",
+          "fog_maxclip1",
+          "fog_minclip2",
+          "fog_maxclip2",
+          "fog_minclip3",
+          "fog_maxclip3",
+          "fog_minclip4",
+          "fog_maxclip4",
+          "fog_density",
+          "gravity"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "8c3d20570f537b5f93b54a921a7d42edefa62ff2adbd0fe42e40e59a846b0461"
+      },
+      {
+        "table": "zone_points",
+        "rows": 1831,
+        "fields": [
+          "y",
+          "x",
+          "z",
+          "heading",
+          "target_y",
+          "target_x",
+          "target_z",
+          "target_heading",
+          "buffer"
+        ],
+        "keys": [
+          "id"
+        ],
+        "sha256": "6fd2a4bb78551d43fe63a80f6b5ca75b642d7ccc688fcfc22986a3179ef7504e"
+      }
+    ],
+    "work": "/mnt/archive/item-stat-rounding-scope-20261206/runtime-production-v2/rehearsal-release-production-v2",
+    "db_image": "sha256:7f22313fc130a377a44999965bcb0a08dd5b21e8502824c1b864f792f9bc66ab"
+  },
+  "workers": 12,
+  "started": "2026-12-06T19:24:55.484823835Z",
+  "native_postprocessing": {
+    "kind": "reviewed-objcopy-strip-debug",
+    "proof_sha256": "85968091bb1d78c212c450ae9625888c95eea6be077f44036fb2900ceedb5fba",
+    "compiled_zone_sha256": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589",
+    "packaged_zone_sha256": "b58d6d6dc5442719907cd8e65844374626df8cc91bdf9325b41664b8f8369f30",
+    "original_native_receipt_sha256": "b5de47064f4d54076c6f95ec7b57d1af1659f941ed4b72d7062e99eaf2545fe6"
+  },
+  "backup_sha256": "ff1c3483500e60f4b2d047f016ec0579c80d8a4df8829bfbf7e62d239b6b3773",
+  "historical_guard": {
+    "items": 232,
+    "zones": 56,
+    "changed_stat_fields": 437,
+    "changed_items": 199,
+    "projection_sha256": "9dd299b3b160f3e87fd08168ddb1b953b57134119c5757700e5b0cb88edd2f83"
+  },
+  "receipts": {
+    "manifest.json": "6ab2e7fbd61759723b92ad9802e902baaca800a3ddf0a763508b8fdb51ef934a",
+    "prepared.json": "f997343e10c7b468a5b26b20dd1b43879009cfac507c9f45e01900c7ce3e6e27",
+    "install-envelope.json": "97bceeb464d39945cf34db925cb04c158055ab2ee23b5ab8b8be76fd66f55880",
+    "deployed.json": "234e4f64505e691f1f07d5af37239aa286e5500b2bed86a24e37bb4cff59c863",
+    "independent-verified.json": "b34ee9108269001f27c7656e1a9558d6c43077eba9f3d47e3fe413cc3ac19d21",
+    "backup.json": "734d46f2b53d3cecb3a4bebdfa971bb204a609e75a53515370acda1e3be8107d",
+    "verified-closed.json": "8d4d52c8f7f68174a7a01617c389fef30836c7713ad03b8f64fbca563cc817b8",
+    "opening.json": "c8e711c813833df0de1f06e62167d9454460a13470cba193dd15fb49400235dd"
+  },
+  "client_release": 2026120602,
+  "client_channel_sha256": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+  "player_qa": "open; owner authorized promotion, not a report of manual acceptance",
+  "public_wiki": "not published"
+}

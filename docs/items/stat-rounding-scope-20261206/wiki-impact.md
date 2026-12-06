@@ -1,16 +1,19 @@
 # Wiki impact — narrow rounding correction
 
-LocalDev/test is installed and independently verified (local-verified.json).
-This correction is not promoted to main/production; public wiki and production
-numeric projections remain unchanged. Publication remains a separate gate.
+LocalDev and production are independently verified; main PR 552 is merged.
+Repository source projections apply only through the verified receipt gate.
+Public wiki publication remains pending. The candidate's 624-page build, search,
+equipment, links/anchors/assets and Build Lab JavaScript checks passed. One old
+Build Lab effects.cpp ledger mismatch also reproduces on unchanged source;
+the historical source-review backlog remains open and was not silently advanced.
 
-Equipment, Features and Change Log need to replace the broad 24-stat policy with
-the owner's four-stat scope when activation is verified. Existing ordinary and
+Equipment, Features and Change Log replace the broad 24-stat policy with
+the owner's four-stat scope. Existing ordinary and
 heroic attributes, AC and original Normal equipment values are restored exactly;
 earlier intentional Classic tuning remains. Existing equipped/stored copies use
 the same definitions after cache refresh and reconnect.
 
-Numeric public projections requiring review: Hunt and Chapterhouse rewards,
+Reviewed numeric source projections: Hunt and Chapterhouse rewards,
 reachable Last Lantern rewards, raid augments, Ashen items and Build Lab inputs.
 Include verified upgraded Hunt identities and retain public membership, effects,
 sockets, acquisition and release visibility. Do not overwrite gameplay configs
