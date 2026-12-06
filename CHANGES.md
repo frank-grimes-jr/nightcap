@@ -1,6 +1,6 @@
 ## December 6, 2026 · Narrow equipment rounding correction candidate
 
-The owner clarified the December 5 rounding scope: only HP, mana, Healing Amount and Spell Damage on actual augments and verified upgraded gear. The candidate restores AC, ordinary attributes, heroics and out-of-scope Normal definitions from exact pre-rounding data, preserving earlier intentional Classic tuning. Fresh-bootstrap and compiled reward guards now use the narrower policy. Live data, native builds and deployment remain pending; never replay the prior blanket migration. [Scope and validation](docs/items/stat-rounding-scope-20261206/README.md).
+The owner clarified the December 5 rounding scope: only HP, mana, Healing Amount and Spell Damage on actual augments and verified upgraded gear. The candidate restores AC, ordinary attributes, heroics and out-of-scope Normal definitions from exact pre-rounding data, preserving earlier intentional Classic tuning. Fresh-bootstrap and compiled reward guards now use the narrower policy. Native builds, strict reward checks and read-only full-row projections pass; the complete LocalDev cache rehearsal and activation remain pending. Never replay the prior blanket migration. [Scope and validation](docs/items/stat-rounding-scope-20261206/README.md).
 
 ## December 6, 2026 · Twin Grip direct equipment deployed
 
