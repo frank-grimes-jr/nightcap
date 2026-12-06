@@ -1,0 +1,31 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "718a2f1191bad80702d93e2ab53581eda54724a601a97eed1894f2bfd09bf286"
+  },
+  "assets_preserved": 149,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 1,
+  "channel_sha256": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "6c7d9c26cb096fba472159e60c765d96dad59207a42b3eefe471b37478617a1b",
+  "previous_release": 2026120601,
+  "release": 2026120602,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true,
+  "independent_verification": {
+    "changed_assets": 1,
+    "channel_sha256": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": false,
+    "managed_files": 150,
+    "release": 2026120602,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 0
+  },
+  "pinned_predecessor_url": "https://play.nightcapgame.org/channel.json",
+  "baseline_release": 2026120601,
+  "patch_note": "Twin Grip now provides Dual Wield at the Monk cap for your level or uses your higher skill. Each hand uses its own swing animation. Fully exit EverQuest and press Play to update."
+}

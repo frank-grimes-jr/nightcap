@@ -1,0 +1,15 @@
+{
+  "prepared": "sha256:c6abff7bfb841e4f3bad4bdccec2412aa7e353397bf88bb5d3b13dbbc081d238",
+  "contracts": {
+    "schema": 51,
+    "content": 671,
+    "lantern": {
+      "items": 128,
+      "tasks": 16,
+      "task_activities": 64,
+      "npc_types": 19
+    }
+  },
+  "players": 0,
+  "bundle": "5599cfa3e0710b827a750face367cddc6158429acdcf4ea2bc9d467bb33da878"
+}

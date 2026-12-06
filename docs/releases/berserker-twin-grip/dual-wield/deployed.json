@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-06T16:20:56.578052+00:00",
+  "source": "feb85432354ba3c51efd7f6cd5632259a0ba8cf4",
+  "image": "sha256:c6abff7bfb841e4f3bad4bdccec2412aa7e353397bf88bb5d3b13dbbc081d238",
+  "binaries": {
+    "zone": "cc73fdeaf6a4b0ddc67883ab13e9fef7817a3f8cb62d05207dbed59bfce4333b",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "backup_sha256": "cf44e2c267163b9ad8381c6a1bbc2612e92a85dcdbc20f0922fc0b6aa7db5744",
+  "workers": 12,
+  "gateway_open": true,
+  "aa_family": 30205,
+  "aa_rank": 49984,
+  "level": 1,
+  "cost": 9,
+  "command_access": 0,
+  "signed_release": 2026120602,
+  "channel": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+  "caches": {
+    "items": "cdd4558b0a5ef7df19fd4c9208d274a6a32d850bffa15b79c5cb10c4799a1315",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "preserved_closed_state": "bb022f5e4774f4e98c89d1b86d216a4964fea5051daa21607eed4e7715939b85",
+  "manual_qa": "open",
+  "monk_dual_wield_levels_verified": 50,
+  "terminal_marker_sha256": "645e657baf8084b783c74cb437ef1058b856339c535b5cdee1563eaccc726b83",
+  "prepared_marker_sha256": "f1ac9fcb5169c831279da98acfa4de9af6bf694f45d3afdc4915152dae7e8118",
+  "backup_gzip_verified": true,
+  "independent_runtime_check": true,
+  "contracts": {
+    "schema": 51,
+    "content": 671,
+    "lantern": {
+      "items": 128,
+      "tasks": 16,
+      "task_activities": 64,
+      "npc_types": 19
+    }
+  },
+  "unchanged_services": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "migration_required": false
+}

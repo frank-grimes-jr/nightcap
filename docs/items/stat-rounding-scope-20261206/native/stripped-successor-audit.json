@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "input_zone_sha256": "bd6cd9c11b9bf0d25d04176d6b43f993f69d8acf2ed3e1513197a764f8f42589",
+  "zone_sha256": "b58d6d6dc5442719907cd8e65844374626df8cc91bdf9325b41664b8f8369f30",
+  "input_bytes": 322899944,
+  "output_bytes": 53549840,
+  "strip_proof_sha256": "85968091bb1d78c212c450ae9625888c95eea6be077f44036fb2900ceedb5fba",
+  "operator_receipt_sha256": "de18856b978c54dd6b50f6913b59020a3339233d4334decf91f6033f5ed46151",
+  "layout_receipt_sha256": "050ef955c84d056e1d9c3b5577b37c9934e4e40ce6ae46d9dea35af42f4b6d96",
+  "source_sha256": "2ea2a03efdc21c95f7c699db06adc04d6b6166cec62985da5f9b7cde26f8c006",
+  "artifact_directory": "E:\\EQ_Local_Dev\\_worktrees\\item-stat-rounding-scope-20261206\\artifacts\\item-stat-rounding-scope-20261206\\native\\production-successor-stripped-v1",
+  "note": "Only ELF section-table locator/count fields differ inside mapped bytes; all compiled allocated sections and executable segment bytes are identical.",
+  "live": false
+}

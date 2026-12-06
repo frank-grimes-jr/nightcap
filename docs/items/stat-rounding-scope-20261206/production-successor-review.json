@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "current_baseline": "4dbf546a5d0031cacde88ee98c6358a69e7b3dcb",
+  "source_integration": "2125dc27",
+  "correction_vectors_identical": true,
+  "definitions": 207225,
+  "changed_plan_metadata": [
+    "image"
+  ],
+  "policy_tests": 18,
+  "twin_grip_regression_tests": 5,
+  "note": "Initial test invocation omitted tools/tests import path; corrected invocation passed all five native/AA tests. Existing preservation audit remains valid for identical vectors. Production activation pending."
+}
