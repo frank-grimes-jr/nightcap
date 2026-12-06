@@ -1,0 +1,103 @@
+{
+  "status": "ISOLATED_PREPARATION_PASS",
+  "prepared_sha256": "1f3c755e107380ef6bb19c48230cea5e8b9c79df7d7b26265f94fc28932b9dab",
+  "manifest": "c1da0b5588149331f3cc36de8a70b8a964902669176d274cbdc29881cc9cd9d6",
+  "image": "sha256:fed6f7cce49004a8bf666570d0bbe594caaa699a2255aad24846dd1671898e3a",
+  "items": {
+    "records": 324798,
+    "changed": 207225,
+    "outside_records": 117573,
+    "outside_sha256": "99d9badf961d5ccc0f14dd18f8ff826eb9aa4db3a79a28041bfab30df2ddb233"
+  },
+  "cache": {
+    "records": 324798,
+    "changed": 207225,
+    "unchanged": 117573,
+    "items_sha256": "9bd8cd2047f5356ba7da53fb3dffb9c770d07b2511e6adc66070bf10007231bc",
+    "native_contract": {
+      "status": "PASS",
+      "dungeon": 441,
+      "lantern": 128,
+      "item_size": 1332
+    }
+  },
+  "timings": [
+    {
+      "action": "forward",
+      "seconds": 444.0469999999914,
+      "checks": {
+        "native_storage": {
+          "innodb_tables": 15,
+          "triggers": 0,
+          "minimum_group_concat": 4096
+        },
+        "schema": 51,
+        "content": 671,
+        "lantern": {
+          "items": 128,
+          "tasks": 16,
+          "task_activities": 64,
+          "npc_types": 19
+        }
+      }
+    },
+    {
+      "action": "forward",
+      "seconds": 483.06299999999464,
+      "checks": {
+        "native_storage": {
+          "innodb_tables": 15,
+          "triggers": 0,
+          "minimum_group_concat": 4096
+        },
+        "schema": 51,
+        "content": 671,
+        "lantern": {
+          "items": 128,
+          "tasks": 16,
+          "task_activities": 64,
+          "npc_types": 19
+        }
+      }
+    },
+    {
+      "action": "rollback",
+      "seconds": 343.5939999999973,
+      "checks": {
+        "native_storage": {
+          "innodb_tables": 15,
+          "triggers": 0,
+          "minimum_group_concat": 4096
+        },
+        "schema": 51,
+        "content": 671,
+        "lantern": {
+          "items": 128,
+          "tasks": 16,
+          "task_activities": 64,
+          "npc_types": 19
+        }
+      }
+    },
+    {
+      "action": "forward",
+      "seconds": 283.67200000000594,
+      "checks": {
+        "native_storage": {
+          "innodb_tables": 15,
+          "triggers": 0,
+          "minimum_group_concat": 4096
+        },
+        "schema": 51,
+        "content": 671,
+        "lantern": {
+          "items": 128,
+          "tasks": 16,
+          "task_activities": 64,
+          "npc_types": 19
+        }
+      }
+    }
+  ],
+  "live_installation": false
+}

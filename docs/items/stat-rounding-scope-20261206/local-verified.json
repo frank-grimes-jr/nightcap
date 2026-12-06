@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "environment": "LocalDev",
+  "date": "2026-12-06",
+  "source": "eef0366581474d369230a9b8cbebe1178621eb6b",
+  "image": "sha256:fed6f7cce49004a8bf666570d0bbe594caaa699a2255aad24846dd1671898e3a",
+  "definitions_corrected": 207225,
+  "definitions_unchanged": 117573,
+  "total_definitions": 324798,
+  "envelope_sha256": "0155cf93923d21713cac9e391b89e35e2e4af251642ac93f40157d7ebcfc1387",
+  "backup_sha256": "46a33af775534732de71c739c240032b87cfcf3729de87ede9d1342831769f6f",
+  "receipts": {
+    "deployed.json": "ef3a5657eed280237d486284749b70ca92f74aa6847471ed172b233e8214ab5d",
+    "independent-verified.json": "8719b384cdd3bde4e8a152a6154762f97e0f6eda33c235c271314692a626ca8d",
+    "backup.json": "2bb31dcd4cddc4bf63496a56ade9eebe1580620eb0f2a2c5f102c17debab2d70",
+    "verified-closed.json": "15ff23072cfe314a8ecaac290cf6c9fda1094ed815dc8cb7d19a19f9380039e8"
+  },
+  "player_qa": "open",
+  "main_promotion": false,
+  "production_deployed": false,
+  "note": "Current production must be freshly captured and rehearsed before promotion; concurrent releases can supersede the retained candidate baseline."
+}
