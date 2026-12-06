@@ -1,3 +1,11 @@
+## December 6, 2026 · Production rounding correction authorized
+
+The owner authorized main and server promotion after LocalDev verification. Fresh
+production capture confirms unchanged item definitions on the newer Twin Grip
+Dual Wield baseline. The correction preserves that native successor and signed
+game release 2026120602. Production rehearsal and activation are in progress;
+this entry is authorization, not deployment or manual gameplay acceptance.
+
 ## December 6, 2026 · Narrow rounding correction verified on LocalDev/test
 
 Only HP, mana, Healing Amount and Spell Damage round on augments and verified
