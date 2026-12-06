@@ -1,0 +1,31 @@
+{
+  "environment": "production",
+  "capture_sha256": "8ecc60c3745f348d7a5dc3040c9b7f2c5d023f0b775ec0ae1dc1f545ef220e57",
+  "archive_revision": "c83d409370343adb30eb0e7e57b0e1149af7e6fa",
+  "documented_rows": 2956,
+  "classes": {
+    "WAR": 3,
+    "CLR": 268,
+    "PAL": 135,
+    "RNG": 129,
+    "SHD": 142,
+    "DRU": 369,
+    "MNK": 25,
+    "BRD": 138,
+    "ROG": 23,
+    "SHM": 274,
+    "NEC": 282,
+    "WIZ": 325,
+    "MAG": 301,
+    "ENC": 348,
+    "BST": 145,
+    "BER": 49
+  },
+  "dispositions": {
+    "above_current_level_cap": 1185,
+    "review_identity_or_class": 27,
+    "present_in_class_hub": 1693,
+    "review_acquisition_and_era": 51
+  },
+  "warning": "Documentation and merchant row existence are not proof of era eligibility, reachable acquisition or native casting."
+}
