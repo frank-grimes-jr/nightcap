@@ -115,7 +115,7 @@
     "plan_sha256": "0a679c9f5797c1979e80268633730bb93758e0cb67dd11ba9ce96af564c2f0bb"
   },
   "notes": [
-    "V1 omitted Hunt upgraded identities; not eligible for execution.",
+    "Production-plan-v1 omitted Hunt upgraded identities and is not eligible for execution. Local-plan-v1 was generated after that fix and is the reviewed LocalDev plan.",
     "Production V2 was bound to superseded Twin Grip baseline; V3 binds the verified December 6 successor.",
     "All 216965 original complete afterimages verified independently in both environments.",
     "No SQL applied; native cache validation and test activation remain pending."
