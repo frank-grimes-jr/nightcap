@@ -1,3 +1,14 @@
+## December 6, 2026 · THJ spell availability audit
+
+Reviewed all sixteen archived class lists against fresh LocalDev and production
+public spell/acquisition captures. Twenty-two fast direct-heal class/spell pairs
+have valid existing Classic class-vendor paths. No confirmed expansion-safe
+fast-heal acquisition fix emerged; no gameplay or server deployment is made.
+Six slower priest-heal scrolls and their unlock evidence remain under review.
+The separate THJ ordinary-melee heal-interruption difference is documented,
+not changed. Greater Healing, custom content and existing expansion gates stay.
+[Audit, evidence and player checks](spells/thj-availability-20261206/README.md).
+
 ## December 6, 2026 · Twin Grip automatic Dual Wield in testing
 
 A level 2 Berserker with no trained Dual Wield could equip both weapons yet rarely swing the offhand. The primary also used a two-handed animation. With a valid pair, the test build supplies the Monk Dual Wield cap for the character’s level, preserving higher skill. Primary now uses a single-arm animation and Secondary uses the offhand animation. The AA leaves saved training, actual weapon skills and one-handed eligibility unchanged. Requires a new zone and updated AA description. Production still runs the direct-equipment release. [Probabilities, release pairing and player checks](combat/berserker-twin-grip/README.md#automatic-dual-wield-test-build)

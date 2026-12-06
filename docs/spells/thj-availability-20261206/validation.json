@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "scope": "Read-only availability audit; no gameplay candidate",
+  "tests": {
+    "command": "python -B -m unittest discover -s tools/tests -p test_spell_availability_audit.py -v",
+    "passed": 6,
+    "failed": 0,
+    "live_acquisition_class_spell_pairs": 22,
+    "environments": ["LocalDev", "production"]
+  },
+  "gameplay_changes": 0,
+  "deployment_required": false,
+  "in_game_purchase_cast_acceptance": "not performed",
+  "claude_headless": "Attempted Sonnet; API ConnectionRefused. Read-only source reviews continued with available agents.",
+  "known_limits": [
+    "THJ class tables do not establish expansion or acquisition policy.",
+    "The six absent priest scrolls have unresolved THJ Classic unlock evidence.",
+    "Later expansions remain locked; no spellbooks or custom content changed.",
+    "Existing Mana Blaze duration differences are preserved."
+  ]
+}
