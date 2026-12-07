@@ -1,0 +1,163 @@
+{
+  "environment": "production",
+  "captured_utc": "2026-12-07T00:16:43.747146+00:00",
+  "scope": "Public gameplay route data only; separate read-only SELECT queries, not a locked snapshot",
+  "queries": {
+    "travel_doors": "SELECT JSON_OBJECT('id',id,'zone',zone,'name',name,'dest_zone',dest_zone,'dest_instance',dest_instance,'min_expansion',min_expansion,'max_expansion',max_expansion,'content_flags',content_flags,'content_flags_disabled',content_flags_disabled) FROM doors WHERE id=40620 ORDER BY id;",
+    "travel_points": "SELECT JSON_OBJECT('id',id,'zone',zone,'number',number,'target_zone_id',target_zone_id,'target_instance',target_instance,'min_expansion',min_expansion,'max_expansion',max_expansion,'content_flags',content_flags,'content_flags_disabled',content_flags_disabled) FROM zone_points WHERE id IN (2348,2340,1577) ORDER BY id;",
+    "tome_recipes": "SELECT JSON_OBJECT('recipe_id',recipe_id,'item_id',item_id,'successcount',successcount,'failcount',failcount,'componentcount',componentcount) FROM tradeskill_recipe_entries WHERE item_id IN (59902,59914,59915) ORDER BY recipe_id,item_id;",
+    "rage_loot": "SELECT DISTINCT JSON_OBJECT('npc',n.id,'name',n.name,'zone',s.zone,'lootdrop',l.lootdrop_id,'loot_min',l.min_expansion,'loot_max',l.max_expansion,'chance',l.chance) FROM lootdrop_entries l JOIN loottable_entries t ON t.lootdrop_id=l.lootdrop_id JOIN npc_types n ON n.loottable_id=t.loottable_id LEFT JOIN spawnentry e ON e.npcID=n.id LEFT JOIN spawn2 s ON s.spawngroupID=e.spawngroupID WHERE l.item_id=59902 ORDER BY n.id,s.zone;"
+  },
+  "data": {
+    "travel_doors": [
+      {
+        "id": 40620,
+        "zone": "ecommons",
+        "name": "POKTELE500",
+        "dest_zone": "poknowledge",
+        "dest_instance": 0,
+        "min_expansion": 0,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "travel_points": [
+      {
+        "id": 1577,
+        "zone": "commonlands",
+        "number": 40,
+        "target_zone_id": 383,
+        "target_instance": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      },
+      {
+        "id": 2340,
+        "zone": "kithicor",
+        "number": 3,
+        "target_zone_id": 408,
+        "target_instance": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      },
+      {
+        "id": 2348,
+        "zone": "befallen",
+        "number": 1,
+        "target_zone_id": 408,
+        "target_instance": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "tome_recipes": [],
+    "rage_loot": [
+      {
+        "npc": 280075,
+        "name": "#Kyv_Heartpiercer",
+        "zone": "natimbi",
+        "lootdrop": 161390,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 3.472
+      },
+      {
+        "npc": 280076,
+        "name": "#a_fierce_cragwalker",
+        "zone": "natimbi",
+        "lootdrop": 161392,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 4.371
+      },
+      {
+        "npc": 280077,
+        "name": "#a_swift_scavenger",
+        "zone": "natimbi",
+        "lootdrop": 161394,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 2.381
+      },
+      {
+        "npc": 280078,
+        "name": "#Vimidon",
+        "zone": "natimbi",
+        "lootdrop": 5180,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 0.1
+      },
+      {
+        "npc": 280079,
+        "name": "#Duara_Yuenki",
+        "zone": "natimbi",
+        "lootdrop": 5115,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 1.7
+      },
+      {
+        "npc": 280081,
+        "name": "#Tumia_Lehio",
+        "zone": "natimbi",
+        "lootdrop": 5097,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 0.5
+      },
+      {
+        "npc": 282094,
+        "name": "Night_Watchman_Fxi",
+        "zone": "riwwi",
+        "lootdrop": 90236,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 8.5
+      },
+      {
+        "npc": 282106,
+        "name": "#Viqu_the_Blindeye",
+        "zone": "riwwi",
+        "lootdrop": 16450,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 10
+      },
+      {
+        "npc": 282107,
+        "name": "#Dedgerex",
+        "zone": "riwwi",
+        "lootdrop": 7949,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 5
+      },
+      {
+        "npc": 282111,
+        "name": "#Pixxt_Kihkx",
+        "zone": "riwwi",
+        "lootdrop": 7949,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 5
+      },
+      {
+        "npc": 282114,
+        "name": "#Chef_Vuzcv",
+        "zone": "riwwi",
+        "lootdrop": 7949,
+        "loot_min": -1,
+        "loot_max": -1,
+        "chance": 5
+      }
+    ]
+  }
+}

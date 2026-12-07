@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "Static all-class acquisition audit; no gameplay changes or in-game acceptance",
+  "base_source": "87b5549f093c3f2c3ef8114e27f6b862e35bd72e",
+  "tests": {
+    "passed": 20,
+    "command": "python -m unittest tools.tests.test_spell_capture_scope tools.tests.test_spell_acquisition tools.tests.test_spell_availability_audit"
+  },
+  "environments": {
+    "local": {
+      "status": "PASS",
+      "checked_class_item_pairs": 1747,
+      "thj_class_spell_pairs": 1693,
+      "classes": {
+        "WAR": 4,
+        "CLR": 164,
+        "PAL": 66,
+        "RNG": 64,
+        "SHD": 66,
+        "DRU": 236,
+        "MNK": 5,
+        "BRD": 63,
+        "ROG": 4,
+        "SHM": 165,
+        "NEC": 176,
+        "WIZ": 204,
+        "MAG": 181,
+        "ENC": 275,
+        "BST": 71,
+        "BER": 3
+      },
+      "verified_context": {
+        "zone": "ecommons",
+        "zone_id": 104,
+        "ruleset": 1,
+        "expansion": 0,
+        "max_level": 50
+      },
+      "sha256": {
+        "capture": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "matrix": "c12ac01ec92ff6a7e8e667f50f067afe164ea4752423c72f1db83b0def389e01",
+        "catalog": "6a36260d290997f0b589203cb9bed9aeec7229714d404efa0d890f641a6ac40b",
+        "stock": "f4afa6dbc55196c5ecaef15355710ac0f45ba50578da75c4529db56f9cbd3f70",
+        "policy": "981f9fc51fd5bf81f4f474d4ed2da4a906de41be810a4a25c9b601befa56bf90",
+        "era": "29c997b91ad06d13364eaea139253aa5faef8e6fdbfef39fcddc5f2d0a5a23a3",
+        "context": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80"
+      }
+    },
+    "production": {
+      "status": "PASS",
+      "checked_class_item_pairs": 1747,
+      "thj_class_spell_pairs": 1693,
+      "classes": {
+        "WAR": 4,
+        "CLR": 164,
+        "PAL": 66,
+        "RNG": 64,
+        "SHD": 66,
+        "DRU": 236,
+        "MNK": 5,
+        "BRD": 63,
+        "ROG": 4,
+        "SHM": 165,
+        "NEC": 176,
+        "WIZ": 204,
+        "MAG": 181,
+        "ENC": 275,
+        "BST": 71,
+        "BER": 3
+      },
+      "verified_context": {
+        "zone": "ecommons",
+        "zone_id": 104,
+        "ruleset": 1,
+        "expansion": 0,
+        "max_level": 50
+      },
+      "sha256": {
+        "capture": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "matrix": "c12ac01ec92ff6a7e8e667f50f067afe164ea4752423c72f1db83b0def389e01",
+        "catalog": "6a36260d290997f0b589203cb9bed9aeec7229714d404efa0d890f641a6ac40b",
+        "stock": "f4afa6dbc55196c5ecaef15355710ac0f45ba50578da75c4529db56f9cbd3f70",
+        "policy": "981f9fc51fd5bf81f4f474d4ed2da4a906de41be810a4a25c9b601befa56bf90",
+        "era": "29c997b91ad06d13364eaea139253aa5faef8e6fdbfef39fcddc5f2d0a5a23a3",
+        "context": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a"
+      }
+    }
+  },
+  "reviewed_flags": 78,
+  "dispositions": {
+    "aa_effect": 1,
+    "alternate_identity": 8,
+    "unconfirmed_custom_definition": 3,
+    "unconfirmed_class_extension": 9,
+    "stock_pet_alternative": 6,
+    "recourse_effect": 1,
+    "future_pet_alternative": 3,
+    "item_proc": 1,
+    "triggered_song_effect": 6,
+    "unproven_acquisition_and_era": 4,
+    "item_click": 1,
+    "sympathetic_trigger": 1,
+    "triggered_effect": 1,
+    "reserved_identity_collision": 1,
+    "existing_current_route": 24,
+    "preserve_later_acquisition": 1,
+    "unproven_classic_heal_unlock": 7
+  },
+  "confirmed_gameplay_fixes": 0,
+  "gameplay_mutations": 0,
+  "artifacts": {
+    "local-v3.json": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+    "production-v3.json": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+    "local-context-v2.json": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+    "production-context-v2.json": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+    "local-hub-review-v3.json": "d94ef2abbb5b326ac6a87a4c5e28428dbe160bf56e8e61dbb7831b112015cae9",
+    "production-hub-review-v3.json": "feaa7d1de222bc9e269193379ee0f4543856f6b723897ba83f05ed8533d8dd24",
+    "identity-references.json": "2b36e24d762701abdd0ad2838ef324c52df70723a875e17ff49df185479225b8",
+    "identity-limit-references.json": "19ddb1de60fa7ab42993fe0ee166724efdeeee806b7af9aaaca5abeabe781ff4",
+    "wiki-review.json": "431ed0b1adc3e851fb728147b8675ce3d1bd25306fdb1a9494cb6fc113441299"
+  },
+  "wiki": {
+    "result": "REVIEW REQUIRED",
+    "inherited_source_backlog": true,
+    "source_paths_reported": 3429,
+    "publication": false,
+    "new_player_facing_impact": false
+  }
+}
