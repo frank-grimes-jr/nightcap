@@ -1,0 +1,327 @@
+{
+  "scope": "46 flagged class/spell rows; no gameplay changes; current-era acquisition equivalence does not assert power equivalence",
+  "rows": [
+    {
+      "class_name": "WAR",
+      "id": 23528,
+      "name": "Warlord's Fury",
+      "disposition": "aa_effect",
+      "evidence": "AA rank10546 references spell23528; expansion17 in current production. THJ table level912 is not a normal spell level. Do not create scroll."
+    },
+    {
+      "class_name": "CLR",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "CLR",
+      "id": 39862,
+      "name": "Fabled Complete Heal",
+      "disposition": "unconfirmed_custom_definition",
+      "evidence": "THJ Fabled Complete Heal39862 is absent locally; archived class row does not establish acquisition, formula or current-era unlock. Preserve ordinary Complete Healing and Greater Healing."
+    },
+    {
+      "class_name": "PAL",
+      "id": 675,
+      "name": "Hammer of Requital",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Paladin canonical level255 for spell675; existing Cleric summon and scroll do not authorize adding PAL membership. THJ class table lacks class-specific acquisition/era proof; do not change client/server canonical ownership."
+    },
+    {
+      "class_name": "PAL",
+      "id": 2181,
+      "name": "Hammer of Judgment",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Paladin canonical level255 for spell2181; existing Cleric summon and scroll do not authorize adding PAL membership. THJ class table lacks class-specific acquisition/era proof; do not change client/server canonical ownership."
+    },
+    {
+      "class_name": "PAL",
+      "id": 3135,
+      "name": "Hammer of Divinity",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Paladin canonical level255 for spell3135; existing Cleric summon and scroll do not authorize adding PAL membership. THJ class table lacks class-specific acquisition/era proof; do not change client/server canonical ownership."
+    },
+    {
+      "class_name": "RNG",
+      "id": 40809,
+      "name": "Jolt",
+      "disposition": "alternate_identity",
+      "evidence": "Jolt1741 has scroll19433 at Sylwen Leafrunner merchant99303 slot64, canonicalRNG50. Spell40809 costs0 and subtracts5000 hate vs1741 costs60 and subtracts500. Do not silently replace with stronger alias."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33640,
+      "name": "Leering Corpse (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell491 has canonicalSHD7; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33634,
+      "name": "Bone Walk (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell351 has canonicalSHD14; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33635,
+      "name": "Convoke Shadow (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell362 has canonicalSHD22; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33641,
+      "name": "Restless Bones (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell492 has canonicalSHD30; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33636,
+      "name": "Animate Dead (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell440 has canonicalSHD38; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33637,
+      "name": "Summon Dead (SHD)",
+      "disposition": "stock_pet_alternative",
+      "evidence": "Stock spell441 has canonicalSHD46; scroll is stocked by Neryth Duskblade merchant99304 in East Commonlands. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    },
+    {
+      "class_name": "SHD",
+      "id": 16420,
+      "name": "Vicious Bite of Chaos Recourse",
+      "disposition": "recourse_effect",
+      "evidence": "Vicious Bite of Chaos16105 names16420 in RecourseLink. Not a separately acquired spell."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33638,
+      "name": "Malignant Dead (SHD)",
+      "disposition": "future_pet_alternative",
+      "evidence": "Stock spell442 has canonicalSHD52; above Classic50 cap; preserve later unlock. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33642,
+      "name": "Cackling Bones (SHD)",
+      "disposition": "future_pet_alternative",
+      "evidence": "Stock spell495 has canonicalSHD58; above Classic50 cap; preserve later unlock. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "SHD",
+      "id": 33639,
+      "name": "Invoke Death (SHD)",
+      "disposition": "future_pet_alternative",
+      "evidence": "Stock spell443 has canonicalSHD64; above Classic50 cap; preserve later unlock. THJ SHD-specific pet statistics/identity are not proven equivalent; no missing pet progression at current tier."
+    },
+    {
+      "class_name": "DRU",
+      "id": 759,
+      "name": "Mistwalker",
+      "disposition": "item_proc",
+      "evidence": "Mistwalker759 is the proc of Scimitar of the Mistwalker11604 and its Polished/Exalted/Ascended variants. Not a missing Druid scroll."
+    },
+    {
+      "class_name": "DRU",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "DRU",
+      "id": 36852,
+      "name": "People of the Forest",
+      "disposition": "unconfirmed_custom_definition",
+      "evidence": "THJ People of the Forest36852 is absent locally; class row alone proves no vendor, era or effects. Do not invent definition."
+    },
+    {
+      "class_name": "DRU",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22491,
+      "name": "Chant of Chaos",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22491 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22487,
+      "name": "Chant of Flame",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22487 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22488,
+      "name": "Chant of Frost",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22488 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22486,
+      "name": "Chant of Magic",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22486 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22490,
+      "name": "Chant of Plague",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22490 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 22489,
+      "name": "Chant of Venom",
+      "disposition": "triggered_song_effect",
+      "evidence": "Chant22489 is referenced in existing Bard songs via SPA340 effect_limit_value4; no independent level1 song addition. Exact parent list retained in identity-limit-references.json."
+    },
+    {
+      "class_name": "BRD",
+      "id": 4085,
+      "name": "Forpar's Aria of Affliction",
+      "disposition": "unproven_acquisition_and_era",
+      "evidence": "Forpar's Aria of Affliction4085 definition exists, no captured scroll or item/AA/recourse route. Archived level44 is not proof of current-era release; duration and focus definition need verification before any addition."
+    },
+    {
+      "class_name": "SHM",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "SHM",
+      "id": 24957,
+      "name": "A Little Luck",
+      "disposition": "unproven_acquisition_and_era",
+      "evidence": "A Little Luck24957 exists; no direct item, AA, recourse or spell-limit reference found in scoped production queries. No verified THJ Classic acquisition route. Keep unresolved; do not manufacture scroll."
+    },
+    {
+      "class_name": "SHM",
+      "id": 24956,
+      "name": "Lizard Liver",
+      "disposition": "item_click",
+      "evidence": "Lizard Liver24956 is the click of Lucky Lizard Liver53120. The item effect is not a missing Shaman scroll; exact item reward route not established here."
+    },
+    {
+      "class_name": "SHM",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    },
+    {
+      "class_name": "NEC",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "NEC",
+      "id": 699,
+      "name": "Defoliate",
+      "disposition": "unproven_acquisition_and_era",
+      "evidence": "Defoliate699 exists with plant-only target16, no captured scroll or direct item/AA/recourse/limit reference. Archived class row supplies no confirmed acquisition route or Classic policy."
+    },
+    {
+      "class_name": "NEC",
+      "id": 38127,
+      "name": "Cascade of Decay I",
+      "disposition": "sympathetic_trigger",
+      "evidence": "Cascade of Decay38197 references38127 through SPA383 limit_value1. Preserve the AA/buff proc route; no new scroll."
+    },
+    {
+      "class_name": "NEC",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    },
+    {
+      "class_name": "WIZ",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "MAG",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "ENC",
+      "id": 40971,
+      "name": "Bind Affinity",
+      "disposition": "alternate_identity",
+      "evidence": "Bind Affinity35 has scroll15035 on the matching East Commonlands class merchant at the same canonical level. Spell40971 costs0 mana vs35 costs100; acquisition equivalent by role, not identical power."
+    },
+    {
+      "class_name": "ENC",
+      "id": 12322,
+      "name": "Illusion: Simple Bellikos",
+      "disposition": "unproven_acquisition_and_era",
+      "evidence": "Illusion: Simple Bellikos12322 exists, no captured scroll or direct item/AA/recourse/limit reference. Class row alone does not establish era-safe availability; do not assign gate from numeric ID."
+    },
+    {
+      "class_name": "ENC",
+      "id": 36836,
+      "name": "Runic Strike",
+      "disposition": "unconfirmed_custom_definition",
+      "evidence": "THJ Runic Strike36836 absent locally. March2025 archived stacking fix corroborates use but provides no acquisition/Classic gate or complete formula."
+    },
+    {
+      "class_name": "ENC",
+      "id": 31003,
+      "name": "Ruin Magic",
+      "disposition": "triggered_effect",
+      "evidence": "Ruin Magic31003 is referenced by Purification31082 SPA340 and Reklor's Recourse31496 SPA374. Trigger identity is not proof of separately acquired ENC42 scroll."
+    },
+    {
+      "class_name": "ENC",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    },
+    {
+      "class_name": "ENC",
+      "id": 17783,
+      "name": "Trickster's Visage",
+      "disposition": "reserved_identity_collision",
+      "evidence": "Local17783 is PC Spell - RESERVED, not THJ Trickster's Visage. Preserve reserved identity; never overwrite from same-ID comparison."
+    },
+    {
+      "class_name": "BST",
+      "id": 1685,
+      "name": "Muzzle of Mardu",
+      "disposition": "unconfirmed_class_extension",
+      "evidence": "Muzzle1685 has canonicalMAG56 and scroll19363, but no canonical membership for this class. THJ level51 is above Classic cap. April23 2024 removal wording may concern item equipability, not spell casting; no wider class unlock inferred."
+    }
+  ]
+}

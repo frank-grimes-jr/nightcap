@@ -1,3 +1,16 @@
+## December 6, 2026 - Broad all-class spell acquisition audit
+
+Verified 1,747 existing class/item acquisition paths across all sixteen classes
+on fresh LocalDev and production data. Accounted for all 78 previous review
+flags, including nonhub discipline routes, aliases and triggered/item/AA effects.
+No confirmed Classic acquisition defect justified changing gameplay. Unproven
+heal scrolls, class extensions and custom spell definitions remain explicit.
+Fixed audit capture coverage of competing nonmerchant spawn entries and added
+an era-aware, fail-closed verifier; 20 focused regression tests pass. No SQL,
+binary, client, stock, strength or expansion changes; no server install/restart.
+Manual purchase/scribing and previous public wiki work remain unaccepted.
+[Full audit, evidence and exact QA](docs/spells/acquisition-20261206/README.md).
+
 ## December 6, 2026 - Direct-heal melee protection candidate
 
 Implemented the confirmed THJ interruption difference across eligible stock
