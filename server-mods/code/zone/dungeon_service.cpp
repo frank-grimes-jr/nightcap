@@ -339,6 +339,9 @@ bool Boot() {
 }
 bool SelectSpawn(uint32_t spawn, uint32_t &npc) {
 	if (Lantern::owned) { return false; }
+	// Restored Master Yael belongs only to the public Hole. Legacy instances
+	// also inherit version-zero spawns, so this precedes the managed-run gate.
+	if (zone && zone->GetZoneID()==39 && zone->GetInstanceID()!=0 && npc==39138) { return false; }
 	if (!Managed()) { return true; }
 	if (!healthy || current.expiry<=Now() || (current.mode==Mode::Raid && deaths.count(spawn))) { return false; }
 	if (Highkeep::Active() && (spawn==10156 || spawn==10109 || spawn==10210 || spawn==10132)) { return false; }
