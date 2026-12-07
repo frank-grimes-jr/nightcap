@@ -46,7 +46,7 @@ forward instead of clearing timers or restoring a database backup.
 Real MariaDB rehearsals for both environments pass forward, exact replay,
 inverse, loot drift, partial insertion and saved-state/timer rejection. The
 fractional-coordinate regression specifically covers FLOAT storage rounding.
-Six compiler tests and four native lifecycle tests pass. Final native binaries
+Seven compiler tests and four native lifecycle tests pass. Final native binaries
 and operator receipts have their own explicit status under native/ and ops/.
 
 Install the paired native guard before admitting players to the restored spawn.

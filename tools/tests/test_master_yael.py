@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -36,6 +37,14 @@ class YaelPlan(unittest.TestCase):
         placement['position']['z']=-892.9
         row=yael.plan(self.before,placement)['rows']['spawn2'][0]
         self.assertEqual(row['z'],'-892.900024')
+
+    def test_written_sql_matches_rehearsed_bytes_on_windows(self):
+        _,forward,inverse=yael.generate(self.before,self.placement)
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/'package'
+            yael.write_package(self.before,self.placement,output)
+            self.assertEqual((output/'forward.sql').read_bytes(),forward.encode('utf8'))
+            self.assertEqual((output/'rollback.sql').read_bytes(),inverse.encode('utf8'))
 
     def test_collisions_and_existing_state_rejected(self):
         for table in yael.SCOPES:
