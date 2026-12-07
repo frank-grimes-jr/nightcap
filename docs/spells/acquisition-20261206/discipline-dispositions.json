@@ -1,0 +1,2270 @@
+[
+  {
+    "class_name": "MNK",
+    "id": 4585,
+    "name": "Resistant Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66200
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 12,
+        "item": 66200,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "MNK",
+    "id": 4587,
+    "name": "Fearless Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66201
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 7,
+        "item": 66201,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "ROG",
+    "id": 4585,
+    "name": "Resistant Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66200
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 12,
+        "item": 66200,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "ROG",
+    "id": 4587,
+    "name": "Fearless Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66201
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 7,
+        "item": 66201,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4937,
+    "name": "Corroded Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59892
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 3,
+        "item": 59892,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4938,
+    "name": "Blunt Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59893
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 19,
+        "item": 59893,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4928,
+    "name": "Leg Strike",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59883
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 22,
+        "item": 59883,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4939,
+    "name": "Steel Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59894
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 15,
+        "item": 59894,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4940,
+    "name": "Bearded Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59895
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 2,
+        "item": 59895,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4931,
+    "name": "Head Strike",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59886
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 14,
+        "item": 59886,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4941,
+    "name": "Mithril Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59896
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 16,
+        "item": 59896,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4934,
+    "name": "Divertive Strike",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59889
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 20,
+        "item": 59889,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4942,
+    "name": "Balanced War Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59897
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 4,
+        "item": 59897,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 5027,
+    "name": "Battle Cry",
+    "disposition": "existing_current_route",
+    "evidence": "Freeport West Chaenthe Osere383139; ungated merchant/spawn, zone bypass_expansion_check=1. Ungated zonepoints Befallen2348 or Kithicor2340 to Commonlands, then Commonlands1577 to Freeport West. Current source zoning accepts explicit bypass; manual traversal remains unverified.",
+    "scroll_ids": [
+      59914
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 383139,
+        "slot": 1,
+        "item": 59914,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 107517,
+        "spawngroupID": 69351,
+        "zone": "freeportwest",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 69351,
+        "npcID": 383139,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 130,
+        "short_name": "freeportwest",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 11,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4943,
+    "name": "Bonesplicer Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59898
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 17,
+        "item": 59898,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4585,
+    "name": "Resistant Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66200
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 12,
+        "item": 66200,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4929,
+    "name": "Leg Cut",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59884
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 18,
+        "item": 59884,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4944,
+    "name": "Fleshtear Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59899
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 11,
+        "item": 59899,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4945,
+    "name": "Cold Steel Cleaving Axe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59900
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 8,
+        "item": 59900,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4587,
+    "name": "Fearless Discipline",
+    "disposition": "existing_current_route",
+    "evidence": "Rathe Mountains Scribe Florgg50123 and Gralke50124; stock scroll class masks permit MNK/ROG/BER, unconditional merchant/spawn route and Classic zone.",
+    "scroll_ids": [
+      66201
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 50123,
+        "slot": 7,
+        "item": 66201,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 57980,
+        "spawngroupID": 6579,
+        "zone": "rathemtn",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 6579,
+        "npcID": 50123,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 312,
+        "short_name": "rathemtn",
+        "version": 0,
+        "ruleset": 1,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 0
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4932,
+    "name": "Head Pummel",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59887
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 7,
+        "item": 59887,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4946,
+    "name": "Mithril Bloodaxe",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59901
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 6,
+        "item": 59901,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4935,
+    "name": "Distracting Strike",
+    "disposition": "existing_current_route",
+    "evidence": "PoK Gaddi Buruca202289; ungated merchant/spawn, zone bypass_expansion_check=1; Classic ecommons door40620 targets PoK. Existing player-facing acquisition, not a missing spell.",
+    "scroll_ids": [
+      59890
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202289,
+        "slot": 21,
+        "item": 59890,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40621,
+        "spawngroupID": 34512,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 34512,
+        "npcID": 202289,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 287,
+        "short_name": "poknowledge",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 4,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 4947,
+    "name": "Rage Axe",
+    "disposition": "preserve_later_acquisition",
+    "evidence": "Rage Axe59902 drops from Natimbi/Riwwi named NPCs; Kurlond202288 vendor spawn min7 and item listing min18. Orphan merchant9903 has no NPC. No evidence authorizes an earlier Classic vendor.",
+    "scroll_ids": [
+      59902
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 202288,
+        "slot": 17,
+        "item": 59902,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": 18,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 40620,
+        "spawngroupID": 34511,
+        "zone": "poknowledge",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": 7,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  },
+  {
+    "class_name": "BER",
+    "id": 5028,
+    "name": "War Cry",
+    "disposition": "existing_current_route",
+    "evidence": "Freeport West Chaenthe Osere383139; ungated merchant/spawn, zone bypass_expansion_check=1. Ungated zonepoints Befallen2348 or Kithicor2340 to Commonlands, then Commonlands1577 to Freeport West. Current source zoning accepts explicit bypass; manual traversal remains unverified.",
+    "scroll_ids": [
+      59915
+    ],
+    "merchant_rows": [
+      {
+        "merchantid": 383139,
+        "slot": 2,
+        "item": 59915,
+        "faction_required": -1100,
+        "level_required": 0,
+        "min_status": 0,
+        "max_status": 255,
+        "classes_required": 65535,
+        "probability": 100,
+        "bucket_name": "",
+        "bucket_value": "",
+        "bucket_comparison": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "spawn_rows": [
+      {
+        "id": 107517,
+        "spawngroupID": 69351,
+        "zone": "freeportwest",
+        "version": 0,
+        "_condition": 0,
+        "cond_value": 1,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "complete_spawn_groups": [
+      {
+        "spawngroupID": 69351,
+        "npcID": 383139,
+        "chance": 100,
+        "condition_value_filter": 1,
+        "min_time": 0,
+        "max_time": 0,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null
+      }
+    ],
+    "zone_rows": [
+      {
+        "id": 130,
+        "short_name": "freeportwest",
+        "version": 0,
+        "ruleset": 2,
+        "min_status": 0,
+        "min_level": 0,
+        "max_level": 255,
+        "expansion": 11,
+        "min_expansion": -1,
+        "max_expansion": -1,
+        "content_flags": null,
+        "content_flags_disabled": null,
+        "flag_needed": "",
+        "bypass_expansion_check": 1
+      }
+    ],
+    "source_evidence": {
+      "local": {
+        "capture": "artifacts\\spell-acquisition\\local-v3.json",
+        "sha256": "6b289fc723fed963eaa381e4c65cbeb51fd872f13f8c62a597b91314656f5ca5",
+        "context": "artifacts\\spell-acquisition\\local-context-v2.json",
+        "context_sha256": "403b973e149cafdc7b9815414c4d3b90c765cbb3f0394cd08e5401002fdb5c80",
+        "captured_utc": "2026-12-07T00:15:08.932844+00:00"
+      },
+      "production": {
+        "capture": "artifacts\\spell-acquisition\\production-v3.json",
+        "sha256": "a7923b9e9f7e2aafe86f7dc2420c48ff2bd5d68830009432c831be9fa091157f",
+        "context": "artifacts\\spell-acquisition\\production-context-v2.json",
+        "context_sha256": "7018df39e9e26a0010abdb51fb77d0fa9c78697dfdb5561bb4eea646d227ac9a",
+        "captured_utc": "2026-12-07T00:16:30.163992+00:00"
+      }
+    }
+  }
+]

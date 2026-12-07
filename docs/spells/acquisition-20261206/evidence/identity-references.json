@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "id": 11604,
+      "Name": "Scimitar of the Mistwalker",
+      "itemtype": 0,
+      "clickeffect": -1,
+      "proceffect": 759,
+      "worneffect": -1,
+      "focuseffect": -1,
+      "scrolleffect": -1
+    },
+    {
+      "id": 53120,
+      "Name": "Lucky Lizard Liver",
+      "itemtype": 11,
+      "clickeffect": 24956,
+      "proceffect": -1,
+      "worneffect": -1,
+      "focuseffect": -1,
+      "scrolleffect": -1
+    },
+    {
+      "id": 81798,
+      "Name": "Selo`s Drums of the March",
+      "itemtype": 26,
+      "clickeffect": 22491,
+      "proceffect": -1,
+      "worneffect": 17873,
+      "focuseffect": 12382,
+      "scrolleffect": -1
+    },
+    {
+      "id": 211604,
+      "Name": "Scimitar of the Mistwalker (Polished)",
+      "itemtype": 0,
+      "clickeffect": -1,
+      "proceffect": 759,
+      "worneffect": -1,
+      "focuseffect": -1,
+      "scrolleffect": -1
+    },
+    {
+      "id": 281798,
+      "Name": "Selo`s Drums of the March (Polished)",
+      "itemtype": 26,
+      "clickeffect": 22491,
+      "proceffect": -1,
+      "worneffect": 17873,
+      "focuseffect": 12382,
+      "scrolleffect": -1
+    },
+    {
+      "id": 411604,
+      "Name": "Scimitar of the Mistwalker (Exalted)",
+      "itemtype": 0,
+      "clickeffect": -1,
+      "proceffect": 759,
+      "worneffect": -1,
+      "focuseffect": -1,
+      "scrolleffect": -1
+    },
+    {
+      "id": 481798,
+      "Name": "Selo`s Drums of the March (Exalted)",
+      "itemtype": 26,
+      "clickeffect": 22491,
+      "proceffect": -1,
+      "worneffect": 17873,
+      "focuseffect": 12382,
+      "scrolleffect": -1
+    },
+    {
+      "id": 611604,
+      "Name": "Scimitar of the Mistwalker (Ascended)",
+      "itemtype": 0,
+      "clickeffect": -1,
+      "proceffect": 759,
+      "worneffect": -1,
+      "focuseffect": -1,
+      "scrolleffect": -1
+    },
+    {
+      "id": 681798,
+      "Name": "Selo`s Drums of the March (Ascended)",
+      "itemtype": 26,
+      "clickeffect": 22491,
+      "proceffect": -1,
+      "worneffect": 17873,
+      "focuseffect": 12382,
+      "scrolleffect": -1
+    }
+  ],
+  "aa_ranks": [
+    {
+      "id": 10546,
+      "spell": 23528,
+      "level_req": 1,
+      "expansion": 17
+    }
+  ],
+  "recourse": [
+    {
+      "id": 16105,
+      "name": "Vicious Bite of Chaos",
+      "RecourseLink": 16420
+    }
+  ]
+}
