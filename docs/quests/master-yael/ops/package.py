@@ -47,7 +47,7 @@ def validate_native(proof, old, current, zone, source):
 
 
 def seal(previous, predecessor_pin, capture, zone, native_receipt, source, archive, output,
-         before, sql_package, rehearsal, placement, geometry):
+         before, sql_package, rehearsal, placement, geometry, local_stage=None):
     assert __debug__ and not output.exists() and re.fullmatch('[0-9a-f]{40}',source)
     assert sha(previous/'manifest.json') == predecessor_pin
     old, current = read(previous/'manifest.json'), read(capture)
@@ -96,10 +96,22 @@ def seal(previous, predecessor_pin, capture, zone, native_receipt, source, archi
         bindings[relative]=hashlib.sha256(blob).hexdigest()
     for name in ('yael_release.py','release_operator.py','package.py'):
         files[name]=HERE/name
+    if current['environment']=='production':
+        assert local_stage is not None, 'Actual verified LocalDev stage is required'
+        from production_gate import local_validation
+        validation=local_validation(local_stage)
+        extras['local-validation.json']=(json.dumps(validation,indent=2)+'\n').encode('utf8')
+        for name in ('production_gate.py','production_operator.py'):
+            files[name]=HERE/name
     files.update({'zone':zone,'capture.json':capture,'native-candidate.json':native_receipt,
         'yael-before.json':before,'yael-after.json':sql_package/'after.json',
         'yael-forward.sql':sql_package/'forward.sql','yael-rollback.sql':sql_package/'rollback.sql',
         'yael-rehearsal.json':rehearsal,'yael-placement.json':placement,'yael-geometry.json':geometry})
+    if current['environment']=='production':
+        from production_gate import validate_pair
+        validate_pair(validation,dict(kind='master-yael-spawn-v1',environment='production',source=source,
+            baseline=baseline,binaries={'zone':sha(zone)},native_binding=bindings,
+            files={'yael-forward.sql':sha(sql_package/'forward.sql')}),proof)
     output.mkdir(parents=True)
     for name,path in files.items():
         with (output/name).open('xb') as stream:stream.write(path.read_bytes())
@@ -121,4 +133,5 @@ if __name__=='__main__':
     for name in ('previous','capture','zone','native-receipt','archive','output','before','sql-package','rehearsal','placement','geometry'):
         p.add_argument('--'+name,type=Path,required=True)
     for name in ('predecessor-pin','source'):p.add_argument('--'+name,required=True)
+    p.add_argument('--local-stage',type=Path)
     a=p.parse_args();print(seal(**vars(a)))
