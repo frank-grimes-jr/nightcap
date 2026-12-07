@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "target": "local",
+  "baseline": "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83",
+  "exact_baseline_reproduced": true,
+  "zone": "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc",
+  "unstripped": "b0957eabb295ea12c0e81550ccdb23cde96c39f296297ba7b79b7f821fc01b9a",
+  "retained_inputs": 143,
+  "current_receipt_sha256": "ac4087b5aaa78795beadd087f34d196445285b12a5e1bd8758201ad5200ba609",
+  "patch_sha256": "610daabad9e802fbb36a3bf919456617bc1b3d2771a56dc84619214c3715e139",
+  "catalog_sha256": "1047e8bbd1435b89937a2b01117b177687287cc524eee31293b84608d40bb042",
+  "source_before": "7f2db24a0a048bb8ce6be65b7b92252550ce0438f9b8d6046540519fc10e5f0d",
+  "source_after": "d86d0a13b69f9be473f45eee8aa8ce0fe27da441115b8eb8bb123035cc7d0381",
+  "vfs_sha256": "99d4b7962571e493ff1179434740412a50e45403b4ed2cca7053db88799e38fc",
+  "strip_proof": {
+    "program_headers_unchanged": true,
+    "allocated_sections_unchanged": 30,
+    "load_segments": [
+      {
+        "offset": 0,
+        "size": 1923576,
+        "flags": 4,
+        "normalized_sha256": "81150b4c6b82e6500d2012b60ef68021919232db35af15742ba13d526bf22953"
+      },
+      {
+        "offset": 1925120,
+        "size": 31855109,
+        "flags": 5,
+        "normalized_sha256": "88b55fb8b2cb3a0d790c7c4d2377b02ed05d0ee8dbae28d4a66ceee193816e8f"
+      },
+      {
+        "offset": 33783808,
+        "size": 10048000,
+        "flags": 4,
+        "normalized_sha256": "c4f5c4447c95f76e0b21a6b5fa08fe3e25f561810b744862d16fea7463fd8e72"
+      },
+      {
+        "offset": 43835120,
+        "size": 1022864,
+        "flags": 6,
+        "normalized_sha256": "e15a298f8be450f679eb61a4351ad472a14bd36113a495b963e57cdfa9611541"
+      }
+    ],
+    "changed_load_header_metadata_offsets": [
+      40,
+      41,
+      60,
+      62
+    ],
+    "removed_sections": [
+      ".debug_frame"
+    ],
+    "note": "Only ELF section-table locator/count fields differ inside mapped bytes; all compiled allocated sections and executable segment bytes are identical."
+  },
+  "dependencies": "PASS",
+  "missing_config_smoke": "PASS before DB",
+  "scope": "Isolated shipping successor; no runtime installation or database changes; current direct-heal combat and all other inputs preserved"
+}

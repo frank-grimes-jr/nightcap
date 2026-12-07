@@ -1,8 +1,8 @@
 # Direct-heal binary release operations
 
-Status: prepared operators and read-only baseline evidence only. No deployment,
-image build, transfer, admission change, SQL write, or cache rebuild was performed
-by this preparation. Root release coordination must authorize each concrete stage.
+Deployment and independent verification are complete on LocalDev and production.
+See ../local-verified.json and ../production-verified.json. The preparation and
+failed-v1 notes below retain their historical scope; never replay activation.
 
 `capture.py` authenticated both current correction releases and checked their
 corrected **after** content contracts, item definitions, AA catalogs, native

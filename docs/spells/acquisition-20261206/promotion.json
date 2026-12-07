@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "timezone": "America/New_York",
+  "source": "33c700fdf2937feccbc01d074b83919f57f70f64",
+  "dev": {
+    "pr": 567,
+    "merge": "b5c0b5e028ff03d2c60407ccb9921f20de9d7681"
+  },
+  "test": {
+    "pr": 568,
+    "merge": "861780036c37edf5092f51117cff099b5ff3b004"
+  },
+  "main": {
+    "pr": 569,
+    "merge": "8bfdd63583803c73042d3521e29447549ece1709"
+  },
+  "scope": "Audit and read-only tooling only; feature scoped promotion excludes unrelated dev/test candidates",
+  "runtime": {
+    "local": "Read-only acquisition checks passed",
+    "production": "Read-only acquisition checks passed",
+    "gameplay_mutations": 0,
+    "installation_required": false,
+    "restart_performed": false,
+    "manual_player_acceptance": false
+  },
+  "knowledge": {
+    "updated": true,
+    "topic": "thj-spell-availability",
+    "fingerprints": "All17 checked source entries unchanged",
+    "reference": "Installed nightcap-development/references/multiclass.md"
+  },
+  "wiki": {
+    "new_player_facing_impact": false,
+    "published": false,
+    "inherited_review_backlog_preserved": true
+  }
+}
