@@ -41,7 +41,7 @@ python -B docs/quests/master-yael/ops/capture.py --environment local --output ar
 Offline seal after the native and SQL rehearsals pass:
 
 ```powershell
-python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/local-runtime-before-v1.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v2 --output artifacts/master-yael/ops/release-local-v2 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
+python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/local-runtime-before-v1.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v3 --output artifacts/master-yael/ops/release-local-v3 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
 ```
 
 The compiler is rerun offline during sealing. Its entire afterimage and both SQL
@@ -55,7 +55,7 @@ After root review, create only the fresh archive directory named in the manifest
 Then run the **sealed** operator, with the actual returned manifest hash:
 
 ```powershell
-python -B artifacts/master-yael/ops/release-local-v2/release_operator.py prepare --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256
+python -B artifacts/master-yael/ops/release-local-v3/release_operator.py prepare --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256
 ```
 
 Preparation builds a candidate image from the exact current image with one
@@ -70,8 +70,8 @@ and environment`local`. This verifies the source is reachable from the current
 remote`test` tip. Pin that file's SHA256 and prepared.json's SHA256, then:
 
 ```powershell
-python -B artifacts/master-yael/ops/release-local-v2/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v1.json --ancestry-sha256 ANCESTRY_SHA256
-python -B artifacts/master-yael/ops/release-local-v2/release_operator.py verify --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256
+python -B artifacts/master-yael/ops/release-local-v3/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v1.json --ancestry-sha256 ANCESTRY_SHA256
+python -B artifacts/master-yael/ops/release-local-v3/release_operator.py verify --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256
 ```
 
 Authorization evidence expires after15minutes. It is ancestry evidence, not
@@ -138,3 +138,30 @@ and rejects malformed interior rows. Regression coverage includes the actual
 stripped-output shape and changed schema values. The old sealed stage remains
 immutable. Use the fresh release-local-v2/runtime-local-v2 paths after committing
 and reviewing the correction. This failed preparation proves no test install.
+
+## Second activation held before SQL
+
+The release-local-v2 attempt passed preparation, closed and stopped LocalDev,
+verified its full backup, and installed the locked boot configuration. It then
+held before creating `spawn-sql-started.json` or selecting the candidate image.
+The defect was a call to `assert_closed` at the SQL boundary: on LocalDev that
+method requires a running world's IsLocked/GetPlayerCount RPC, so it cannot
+serve as a stopped-process safety check.
+
+The corrected SQL boundary requires `assert_stopped`, the exact persisted
+locked-boot receipt and `ensure_locked_boot`, which verifies configuration via
+the stopped volume. Running-world admission checks remain before stopping and
+after startup. The fault fixture now models world RPC failure while stopped;
+new tests reject missing, mismatched or unverified boot-lock evidence before
+any SQL-attempt receipt. Ten tests pass. Neither sealed v2 nor its runtime was
+modified by this source correction.
+
+Do not replay v2 or run rollback SQL. Independently prove the current preimage,
+baseline image/selector and untouched content, then use a separately reviewed
+baseline-only recovery. Keep admission locked across baseline startup and
+verification, restore boot configuration only after the running world is locked
+and empty, and reopen only after preservation checks. Record the new runtime
+generation and permitted market rotation. Fresh v3 sealing must use a new
+capture authenticated against that recovery evidence; the old direct-heal
+start timestamp must not simply be ignored. Commands above identify fresh v3
+stage paths but are not an instruction to reuse stale v1 runtime evidence.

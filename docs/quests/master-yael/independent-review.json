@@ -1,9 +1,9 @@
 {
   "status": "PASS",
-  "decision": "No remaining blocker to LocalDev preparation and authorized test activation through the reviewed operator",
+  "decision": "Stopped-world RPC correction reviewed without remaining source blocker; recover held v2 baseline through separately reviewed one-shot operator before fresh v3 preparation.",
   "reviewer": "acquisition_routes independent review",
-  "reviewed_utc": "2026-12-07T01:14:29.737389+00:00",
-  "source_head": "18e31ea7c712509e2c594c59435b2a2a6bf2a8d8",
+  "reviewed_utc": "2026-12-07T01:29:47.759754+00:00",
+  "source_head": "23d2a3f4d4a17d9d5af486fc5209c1a074e96b25",
   "scope": "Source, compiler, native receipt, SQL evidence, packaging/authentication and LocalDev lifecycle review; not deployment evidence or player acceptance",
   "reviewed_files_sha256": {
     "tools/master_yael.py": "ac42421f2974379155bfd43147ae5adadc5033cfd0b83f20e22cc7a0ea66a37b",
@@ -14,8 +14,8 @@
     "docs/quests/master-yael/ops/capture.py": "1512626d6020d781a77293f1851b6141139576022b84745f943aba06a64116fd",
     "docs/quests/master-yael/ops/package.py": "f5fc0de84eef6cf26bab9a294d5ce403ae09ce0078a6dc4582efb9f226c2462a",
     "docs/quests/master-yael/ops/release_operator.py": "29d13e09b29b03c65848421824258e421a0c889b2e80ff581ad5e7313ab3de68",
-    "docs/quests/master-yael/ops/yael_release.py": "bf40e7ce4b646504d3c866c96772f0bb391719235589037e2377f4ca2dbf20f0",
-    "docs/quests/master-yael/ops/test_yael_release.py": "03ac5714357e096b177e668d62fca7138f2c0b9a30c47c27fdbb758a18aa5c5e",
+    "docs/quests/master-yael/ops/yael_release.py": "0d934b2d8a0e9fae8e6931cc9238e3f66d577d888399239e50f9fb726381aa33",
+    "docs/quests/master-yael/ops/test_yael_release.py": "a3f7f1230b56a9f6d06e2f7705e9f6b636205a5072343d02e92653dff2577d71",
     "docs/quests/master-yael/placement.json": "4fe956527aa1e5a7425c0aa3cd5e38f4a750f3b49d0e289adb021aeb23b6b9b0",
     "docs/quests/master-yael/native/geometry.json": "f00cca8342ce9bcddf4d056274e975a50b97c91cf5e5494b0405c808fc4b41c2",
     "docs/quests/master-yael/native/local-build.json": "29ae2b34f600deff7b46adf15b99aa213a6972483edc4a6d812642a79e0f3480",
@@ -40,6 +40,10 @@
     {
       "issue": "Retained Runtime.sql strips the final empty SHOW COLUMNS Extra field, causing safe v1 prepare rejection",
       "resolution": "parse_columns restores only a missing sixth field in the final row. It retains exact six-field schema comparisons and rejects malformed interior or shorter rows. Eight ops regression tests independently rerun and passed."
+    },
+    {
+      "issue": "v2 stopped safely before SQL because assert_closed attempted world RPC after clean stop",
+      "resolution": "Reviewed23d2a3f4: assert_stopped plus matching immutable locked-boot receipt and ensure_locked_boot replace stopped worldRPC. Running-world drain and closed assertions retained before stop and after start. Ten ops tests independently passed, including failed boot-lock rejection before SQL marker."
     }
   ],
   "independently_run_tests": [
@@ -50,7 +54,7 @@
     },
     {
       "command": "python -m unittest discover -s docs/quests/master-yael/ops -p test_yael_release.py -v",
-      "tests": 8,
+      "tests": 10,
       "status": "PASS"
     },
     {
@@ -85,7 +89,7 @@
     }
   },
   "remaining_acceptance": [
-    "Fresh v2 LocalDev prepare/activation and independent postinstall receipt are still required; v1 preparation refused safely.",
+    "v2 is held pre-SQL; baseline recovery, fresh v3 preparation/activation and postinstall verification remain required.",
     "Owner in-game visual, facing, combat, loot and managed-instance acceptance remain open.",
     "Any main/production promotion requires its applicable authorization and separately reviewed production operator."
   ],
@@ -105,5 +109,27 @@
       "deployed.json"
     ],
     "recovery": "Keep v1 immutable, commit reviewed fix, seal fresh v2 stage and rerun preparation; this failure is not a test installation."
+  },
+  "safe_activation_hold": {
+    "stage": "artifacts/master-yael/ops/release-local-v2",
+    "status": "HELD_AFTER_CLEAN_STOP_BEFORE_SQL",
+    "observed_receipts": {
+      "held.json": "1978c68301373455e0e3665944b155b89ee35450d04a849fc7a4612325d6457a",
+      "backup.json": "5a78d52ac36e33b49c7814ec2dddc8ae5494178bbeb0b885a5a7eb43b8a29649",
+      "locked-boot.json": "ad4547f6d42bf96f47a1f2b38f81ff5ad01d7a1a05c86487a00843db4b95a24b"
+    },
+    "sql_start_marker_absent": true,
+    "recovery": "Separate exact-stage baseline-only recovery operator authored and unit tested; root independent review required before execution. Never replay v2 activation or restore database."
+  },
+  "recovery_operator_work": {
+    "author": "acquisition_routes",
+    "independent_review_by_root": "PENDING",
+    "files_sha256": {
+      "docs/quests/master-yael/ops/recover_pre_sql_v2.py": "024243d5d750e07d9bbd4fd90780192b96afc41d0a94d7faa0bea7614e38bbcc",
+      "docs/quests/master-yael/ops/test_recover_pre_sql_v2.py": "d99e1cef07f87c703cb41110873969f4680a3ea7be1ec60e1098e3547bf6a6ce"
+    },
+    "tests": 3,
+    "status": "PASS source/fault tests only",
+    "runtime_executed": false
   }
 }
