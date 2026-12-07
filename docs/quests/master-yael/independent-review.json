@@ -89,9 +89,8 @@
     }
   },
   "remaining_acceptance": [
-    "v2 is held pre-SQL; baseline recovery, fresh v3 preparation/activation and postinstall verification remain required.",
-    "Owner in-game visual, facing, combat, loot and managed-instance acceptance remain open.",
-    "Any main/production promotion requires its applicable authorization and separately reviewed production operator."
+    "Owner in-game placement, combat, loot, respawn and instance acceptance remain open.",
+    "Main/production promotion and public wiki publication remain pending."
   ],
   "runtime_mutations_by_reviewer": 0,
   "review_includes_worktree_changes": true,
@@ -123,13 +122,14 @@
   },
   "recovery_operator_work": {
     "author": "acquisition_routes",
-    "independent_review_by_root": "PENDING",
+    "independent_review_by_root": "PASS: exact pins, stopped-state/locked boot semantics, baseline-only selection, no SQL/DB restore, preservation and single-start failure handling reviewed; three tests independently rerun before execution",
     "files_sha256": {
       "docs/quests/master-yael/ops/recover_pre_sql_v2.py": "024243d5d750e07d9bbd4fd90780192b96afc41d0a94d7faa0bea7614e38bbcc",
       "docs/quests/master-yael/ops/test_recover_pre_sql_v2.py": "d99e1cef07f87c703cb41110873969f4680a3ea7be1ec60e1098e3547bf6a6ce"
     },
     "tests": 3,
     "status": "PASS source/fault tests only",
-    "runtime_executed": false
+    "runtime_executed": true,
+    "runtime_result": "PASS: baseline recovered before fresh v3 installation"
   }
 }

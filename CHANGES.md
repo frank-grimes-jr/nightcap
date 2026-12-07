@@ -1,11 +1,12 @@
-## December 6, 2026 - Master Yael public restoration candidate
+## December 7, 2026 - Master Yael restoration installed on test
 
 Restore one public Hole encounter for existing NPC39138, retaining its six
 ordinary loot entries, quality scaling and separate Underfoot Sliver award.
 A scoped native guard excludes Yael from every nonzero Hole instance, preserving
 Irslak and existing custom progression. Spawn eras0-5 preserve the later Guardian;
 respawn matches current Nagafen/Vox. Guarded SQL and native lifecycle tests pass;
-installation, owner-visible QA and production promotion remain pending. No
+LocalDev/test v3 installation and independent twelve-worker verification passed.
+Owner-visible QA and main/production promotion remain pending. No
 loot/item/spell/stat or cache/client changes. The expansion achievement is separate.
 [Scope, validation and exact QA](docs/quests/master-yael/README.md).
 

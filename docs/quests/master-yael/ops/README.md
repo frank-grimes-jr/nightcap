@@ -1,7 +1,9 @@
 # Master Yael release operations
 
-Candidate preparation and a LocalDev test installer. **Nothing in this directory
-has activated a runtime.** The production package can be sealed for review, but
+LocalDev/test installation completed through release-local-v3 and passed a
+separate verification invocation; see [test receipt](../local-verified.json).
+The first two attempts remain retained with their refusal/recovery evidence.
+The production package can be sealed for review, but
 the CLI intentionally rejects production preparation/activation. Production
 promotion requires owner approval under the current branch agreement and a
 separately reviewed production operator/receipt-chain gate.
@@ -25,14 +27,15 @@ Existing native content contracts, complete item policy, AA catalogs, cache
 hashes, world/client/runtime files, saved player state and market guards remain
 unchanged. No old player snapshot is restored.
 
-## Inputs and commands
+## Recorded inputs and commands — do not replay completed stages
 
 Run from the current restore-yael checkout. First commit the reviewed feature,
 tools and operators; use that complete40-character commit as `SOURCE_COMMIT`.
 The sealer rejects working-tree/source drift. Each attempt needs fresh paths;
 never modify a sealed stage or replay activation.
 
-Read-only current-runtime capture:
+Historical read-only capture before v1. This helper pins the previous runtime
+identity and must not be used as a current capture after this deployment:
 
 ```powershell
 python -B docs/quests/master-yael/ops/capture.py --environment local --output artifacts/master-yael/ops/local-runtime-before-v1.json
@@ -41,7 +44,7 @@ python -B docs/quests/master-yael/ops/capture.py --environment local --output ar
 Offline seal after the native and SQL rehearsals pass:
 
 ```powershell
-python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/local-runtime-before-v1.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v3 --output artifacts/master-yael/ops/release-local-v3 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
+python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/release-local-v2/recovery-capture.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v3 --output artifacts/master-yael/ops/release-local-v3 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
 ```
 
 The compiler is rerun offline during sealing. Its entire afterimage and both SQL
@@ -70,7 +73,7 @@ and environment`local`. This verifies the source is reachable from the current
 remote`test` tip. Pin that file's SHA256 and prepared.json's SHA256, then:
 
 ```powershell
-python -B artifacts/master-yael/ops/release-local-v3/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v1.json --ancestry-sha256 ANCESTRY_SHA256
+python -B artifacts/master-yael/ops/release-local-v3/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v3-refresh.json --ancestry-sha256 ANCESTRY_SHA256
 python -B artifacts/master-yael/ops/release-local-v3/release_operator.py verify --stage artifacts/master-yael/ops/release-local-v3 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256
 ```
 
@@ -165,3 +168,12 @@ generation and permitted market rotation. Fresh v3 sealing must use a new
 capture authenticated against that recovery evidence; the old direct-heal
 start timestamp must not simply be ignored. Commands above identify fresh v3
 stage paths but are not an instruction to reuse stale v1 runtime evidence.
+
+## V3 verified on test — December 7
+
+Source 55e32b36 was sealed against v2 recovery-capture.json. An initial v3
+invocation refused expired branch evidence before activation-started or maintenance.
+After refreshing ancestry and checking current state, v3 completed its fresh
+stopped backup, exactly three spawn rows, one candidate start and independent
+twelve-worker verification. No uncertain activation was replayed.
+Main, production and player encounter acceptance remain pending.

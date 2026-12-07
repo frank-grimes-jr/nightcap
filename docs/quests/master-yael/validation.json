@@ -1,10 +1,11 @@
 {
   "status": "PASS",
-  "scope": "Candidate source, isolated SQL, native build and geometry validation; not runtime installation",
+  "scope": "Source, isolated SQL, native build/geometry and independently verified LocalDev/test installation; owner QA and production pending",
   "tests": {
     "native_lifecycle": 4,
     "spawn_plan": 7,
-    "release_fault_tests": 10
+    "release_fault_tests": 10,
+    "baseline_recovery": 3
   },
   "sql_rehearsals": {
     "local": 5,
@@ -27,5 +28,6 @@
   },
   "player_qa": "open",
   "production_deployed": false,
-  "local_installation": "v2 held before SQL; baseline recovery and corrected v3 pending"
+  "local_installation": "PASS: v3 installed and independently verified on LocalDev/test",
+  "runtime_sql_integration": "PASS: real corrected SQL boundary and afterimage using runtime-compatible transport"
 }
