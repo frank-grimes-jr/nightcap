@@ -35,7 +35,7 @@ class Fake:
             baseline=dict(started='before', workers=['worker'], config_sha256='config'),
             items={'same': True}, spawn_outside={'unchanged': True},
             spawn_rehearsal={'status': 'PASS', 'forward_sha256': self.m['files']['yael-forward.sql']})
-        self.spawn_state, self.new = 'before', False
+        self.spawn_state, self.new, self.running = 'before', False, True
 
     def event(self, name):
         self.calls.append(name)
@@ -54,7 +54,12 @@ class Fake:
     def __getattr__(self, name):
         def call(*args):
             self.event(name)
-            if name == 'start': self.new = True
+            if name == 'stop': self.running = False
+            if name == 'start': self.new, self.running = True, True
+            if name == 'assert_closed' and not self.running:
+                raise RuntimeError('IsLocked RPC unavailable while world is stopped')
+            if name in ('assert_stopped', 'ensure_locked_boot'):
+                assert not self.running, 'Stopped-runtime operation requires stopped world'
             if name in ('saved', 'market', 'boot_state'): return 'preserved'
             if name == 'backup':
                 p = self.stage/'backup.gz'; p.write_bytes(b'fixture')
@@ -125,6 +130,30 @@ class YaelReleaseTests(unittest.TestCase):
         rt, auth = self.fixture(); auth['captured_unix'] -= 901
         with self.assertRaises(AssertionError): self.activate(rt, auth)
         self.assertFalse(rt.calls)
+
+    def test_stopped_sql_boundary_uses_locked_boot_not_world_rpc(self):
+        rt, _ = self.fixture(); rt.running = False
+        lock={'locked': True};rt.save('locked-boot.json',lock)
+        release.apply_forward(rt,Projection(),rt.prepared['spawn_outside'],lock)
+        self.assertNotIn('assert_closed',rt.calls)
+        self.assertLess(rt.calls.index('assert_stopped'),rt.calls.index('sql'))
+        self.assertLess(rt.calls.index('ensure_locked_boot'),rt.calls.index('sql'))
+
+    def test_missing_mismatched_or_unverified_boot_lock_forbids_sql(self):
+        rt, _ = self.fixture();rt.running=False
+        with self.assertRaises(FileNotFoundError):
+            release.apply_forward(rt,Projection(),rt.prepared['spawn_outside'],{'locked':True})
+        self.assertNotIn('sql',rt.calls)
+        rt.save('locked-boot.json',{'locked':False})
+        with self.assertRaises(AssertionError):
+            release.apply_forward(rt,Projection(),rt.prepared['spawn_outside'],{'locked':True})
+        self.assertNotIn('sql',rt.calls)
+        rt, _ = self.fixture('ensure_locked_boot');rt.running=False
+        lock={'locked':True};rt.save('locked-boot.json',lock)
+        with self.assertRaises(RuntimeError):
+            release.apply_forward(rt,Projection(),rt.prepared['spawn_outside'],lock)
+        self.assertNotIn('sql',rt.calls)
+        self.assertFalse((rt.stage/'spawn-sql-started.json').exists())
 
     def test_package_authentication_rejects_file_drift_and_production(self):
         temporary=tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)

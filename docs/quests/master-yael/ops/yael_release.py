@@ -112,10 +112,14 @@ class SpawnProjection:
         return result
 
 
-def apply_forward(rt, projection, outside):
+def apply_forward(rt, projection, outside, lock):
     """Only call after admission drain, clean stop, full backup and boot lock."""
-    rt.assert_closed()
+    # assert_closed needs a running world's IsLocked RPC on LocalDev. Once
+    # stopped, admission safety is proved by process state and the verified
+    # locked startup configuration, not an RPC to the stopped process.
     rt.assert_stopped()
+    assert json.loads((rt.stage/'locked-boot.json').read_bytes()) == lock
+    rt.ensure_locked_boot(lock)
     assert not (rt.stage/'spawn-sql-started.json').exists(), 'Never replay uncertain SQL'
     forward = rt.stage/'yael-forward.sql'
     assert sha(forward) == rt.m['files']['yael-forward.sql']
@@ -166,7 +170,7 @@ def activate_local(rt, policy, prepared, authorization, projection, binary, chec
         rt.stopped_guard(prepared)
         assert policy.verify(rt.sql, 'after') == prepared['items']
         rt.contract('after'); rt.aa_check()
-        apply_forward(rt, projection, prepared['spawn_outside'])
+        apply_forward(rt, projection, prepared['spawn_outside'], lock)
         assert rt.saved() == saved and rt.market() == market
         expected = rt.boot_state(saved)
         rt.select(prepared['image']); rt.start()

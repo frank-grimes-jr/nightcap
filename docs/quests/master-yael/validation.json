@@ -4,7 +4,7 @@
   "tests": {
     "native_lifecycle": 4,
     "spawn_plan": 7,
-    "release_fault_tests": 8
+    "release_fault_tests": 10
   },
   "sql_rehearsals": {
     "local": 5,
@@ -26,5 +26,6 @@
     "native/production-build.json": "bd5eea0133e2591d144b14a53b5daf16afa3697989bf1d046b9663b461824fc2"
   },
   "player_qa": "open",
-  "production_deployed": false
+  "production_deployed": false,
+  "local_installation": "v2 held before SQL; baseline recovery and corrected v3 pending"
 }
