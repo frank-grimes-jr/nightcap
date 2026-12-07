@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "scope": "Isolated real MariaDB public-content SQL rehearsal; not runtime installation",
+  "cases": [
+    {
+      "case": "roundtrip",
+      "status": "PASS",
+      "database": "yael_production_final_v1_roundtrip"
+    },
+    {
+      "case": "loot_drift",
+      "status": "PASS",
+      "database": "yael_production_final_v1_loot_drift"
+    },
+    {
+      "case": "partial",
+      "status": "PASS",
+      "database": "yael_production_final_v1_partial"
+    },
+    {
+      "case": "saved_before",
+      "status": "PASS",
+      "database": "yael_production_final_v1_saved_before"
+    },
+    {
+      "case": "saved_after",
+      "status": "PASS",
+      "database": "yael_production_final_v1_saved_after"
+    }
+  ],
+  "forward_sha256": "94a158a10eb9c38f641e78bada51ae18fa1c95f9b43e8ded362fe2214aed6da6",
+  "rollback_sha256": "47ce111b569df99a9b03836d61080ada3c32c92987cd63895e0ec0ee0609a4e6"
+}

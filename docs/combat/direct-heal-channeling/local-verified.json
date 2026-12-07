@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "manifest": "1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee",
+  "source": "992f1d61a52f2ff4c481c934e3fdeceec3f2c037",
+  "prepared_sha256": "901dbf6b3108189f07e3c1fec8433cf73d810034723fd4d4ae30c1c478ca9021",
+  "native_binding": {
+    "server-mods/code/zone/attack.cpp": "7e6daabdb385104ab14f7a59ba2c87f5ac6c9cc72b038580074ea8d680022822",
+    "tools/tests/fixtures/direct_heal_channeling.cpp": "67f5ffd8bbb3a850dd5f7b9546bb3d5243fd4ada274f9b399fa429de29f1b2db",
+    "tools/tests/test_direct_heal_channeling.py": "756b01d2ddbbea125c2c48dfb5f5c46731b322cef24c051785884216f53413eb"
+  },
+  "deployed_sha256": "29786afdb0b6a80b25112b3b47e33966338227a56f7fe31de805aae97dd20965",
+  "image": "sha256:d77647b47c5a3f08348cd766d9bf70fca2ed31acc7fdc08892c52c9df1fd2a40",
+  "started": "2026-12-06T21:43:45.797700066Z",
+  "workers": [
+    [
+      43,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      44,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      45,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      46,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      47,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      48,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      49,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      50,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      51,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      52,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      53,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ],
+    [
+      54,
+      "14520069",
+      "1e89d3bf91b2c2c686eca503a82d401cca69c9573d7678241a771c2822ff0f83"
+    ]
+  ],
+  "player_qa": "open"
+}

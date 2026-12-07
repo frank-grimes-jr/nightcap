@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "manifest": "e6d7d730efb6bdde234c3877da646624e54355027abc32e0f2749d2dd603ef50",
+  "source": "992f1d61a52f2ff4c481c934e3fdeceec3f2c037",
+  "prepared_sha256": "84f6ae652eebefd83f5aaff60348637755887d8fdfe24f13868aa6cb0e6f82cb",
+  "native_binding": {
+    "server-mods/code/zone/attack.cpp": "7e6daabdb385104ab14f7a59ba2c87f5ac6c9cc72b038580074ea8d680022822",
+    "tools/tests/fixtures/direct_heal_channeling.cpp": "67f5ffd8bbb3a850dd5f7b9546bb3d5243fd4ada274f9b399fa429de29f1b2db",
+    "tools/tests/test_direct_heal_channeling.py": "756b01d2ddbbea125c2c48dfb5f5c46731b322cef24c051785884216f53413eb"
+  },
+  "deployed_sha256": "bb62075b752212b4ec5da7366799109e00a8d255af5a3c1236387f410d1f508f",
+  "image": "sha256:097d1e24c9c27efab1f241c080583f75d833ed5e2bb90697a49d525c8bc0aaff",
+  "started": "2026-12-06T22:15:19.511455396Z",
+  "workers": [
+    [
+      29,
+      "210340821",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      30,
+      "210340821",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      31,
+      "210340821",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      36,
+      "210340821",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      37,
+      "210340822",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      38,
+      "210340822",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      39,
+      "210340822",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      40,
+      "210340823",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      41,
+      "210340823",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      42,
+      "210340823",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      43,
+      "210340823",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ],
+    [
+      44,
+      "210340824",
+      "0d41b6bff045f006bc3935989254912fdd2754367c8c12a165ebc4b71f3773c7"
+    ]
+  ],
+  "player_qa": "open"
+}

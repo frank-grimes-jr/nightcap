@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "zone": "hole",
+  "position": {
+    "x": 210,
+    "y": 733,
+    "z": -892.9,
+    "heading": 256
+  },
+  "geometry_sha256": "f00cca8342ce9bcddf4d056274e975a50b97c91cf5e5494b0405c808fc4b41c2",
+  "scope": "Native ground/headroom/LOS/navigation verified; client visual acceptance pending",
+  "source": "TAKP39138 and PQDI39138 corroborate worldXYZ210,733,approximately-893",
+  "heading_policy": "Authored south-facing heading256; historical heading unproven",
+  "respawn_policy": "259200seconds variance43200 matching current Nightcap Nagafen/Vox; not a claim of original Yael timer",
+  "era_policy": "Classic0 through5; existing Guardian starts6"
+}

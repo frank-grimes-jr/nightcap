@@ -1,0 +1,25 @@
+
+int main(){try{
+ using json=nlohmann::json;json in;std::cin>>in;
+ PathfinderNavmesh mesh;mesh.Load(in.at("nav").get<std::string>());
+ auto a=in.at("arrival").get<std::vector<float>>();glm::vec3 arrival(a.at(0),a.at(1),a.at(2));
+ json out=json::array();
+ for(const auto &p:in.at("points")){
+  glm::vec3 point(p.at("x"),p.at("y"),p.at("z"));
+  for(int direction=0;direction<2;++direction){
+   const auto start=direction?point:arrival,end=direction?arrival:point;
+   bool partial=false,stuck=false;auto route=mesh.FindRoute(start,end,partial,stuck,65535 ^ 2048);
+   json nodes=json::array();unsigned teleports=0;float length=0;
+   for(unsigned n=0;n<route.size();++n){
+    if(route[n].teleport){++teleports;nodes.push_back({{"teleport",true}});continue;}
+    auto pos=route[n].pos;nodes.push_back({{"position",{pos.x,pos.y,pos.z}},{"teleport",false}});
+    if(n&&!route[n-1].teleport)length+=sqrt(DistanceSquared(pos,route[n-1].pos));
+   }
+   bool valid=route.size()>1&&!partial&&!stuck&&!teleports&&DistanceSquared(route.back().pos,end)<1;
+   out.push_back({{"label",p.at("label")},{"direction",direction?"return":"outward"},
+    {"complete",valid},{"partial",partial},{"stuck",stuck},{"teleports",teleports},
+    {"length",length},{"nodes",nodes}});
+  }
+ }
+ mesh.Clear();std::cout<<out.dump()<<"\n";return 0;
+}catch(const std::exception&e){std::cerr<<e.what()<<"\n";return 1;}}

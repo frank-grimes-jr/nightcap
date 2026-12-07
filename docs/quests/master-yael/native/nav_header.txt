@@ -1,0 +1,29 @@
+
+#include <glm/vec3.hpp>
+#include <recastnavigation/DetourNavMesh.h>
+#include <recastnavigation/DetourNavMeshQuery.h>
+#include <recastnavigation/DetourAlloc.h>
+#include <zlib.h>
+#include <vector>
+#include <cstdio>
+#include <cstring>
+#include <cstdint>
+#include <string>
+#include <cmath>
+#include <iostream>
+#include "common/json/json.hpp"
+#define RuleI(a,b) 4096
+#define LogInfo(...)
+namespace EQ { uint32_t InflateData(char* in,uint32_t n,char* out,uint32_t capacity) {
+ uLongf size=capacity;return uncompress(reinterpret_cast<Bytef*>(out),&size,reinterpret_cast<Bytef*>(in),n)==Z_OK?size:0;
+}}
+float DistanceSquared(const glm::vec3&a,const glm::vec3&b){auto d=a-b;return d.x*d.x+d.y*d.y+d.z*d.z;}
+struct Node {glm::vec3 pos;bool teleport=false;Node(glm::vec3 p):pos(p){}Node(bool t):teleport(t){}};
+struct IPathfinder {using IPath=std::vector<Node>;};
+class PathfinderNavmesh:public IPathfinder {
+ struct Implementation {dtNavMesh*nav_mesh=nullptr;dtNavMeshQuery*query=nullptr;} storage;
+ Implementation*m_impl=&storage;
+ public:
+ void Load(const std::string&path);void Clear();
+ IPath FindRoute(const glm::vec3&start,const glm::vec3&end,bool&partial,bool&stuck,int flags);
+};

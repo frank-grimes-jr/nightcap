@@ -1,0 +1,136 @@
+{
+  "environment": "local",
+  "data": {
+    "ruleset_variable": null,
+    "rulesets": [
+      {
+        "id": 1,
+        "name": "default",
+        "value": "true"
+      },
+      {
+        "id": 2,
+        "name": "pop+",
+        "value": null
+      },
+      {
+        "id": 3,
+        "name": "merc_test",
+        "value": null
+      },
+      {
+        "id": 4,
+        "name": "GoD",
+        "value": null
+      },
+      {
+        "id": 5,
+        "name": "raidzone",
+        "value": null
+      },
+      {
+        "id": 6,
+        "name": "OOW",
+        "value": null
+      },
+      {
+        "id": 10,
+        "name": "EQEmu_Default",
+        "value": null
+      },
+      {
+        "id": 20,
+        "name": "fix_pathing_z",
+        "value": null
+      }
+    ],
+    "zone_rulesets": [
+      {
+        "id": 0,
+        "zones": 28
+      },
+      {
+        "id": 1,
+        "zones": 217
+      },
+      {
+        "id": 2,
+        "zones": 359
+      },
+      {
+        "id": 3,
+        "zones": 1
+      },
+      {
+        "id": 4,
+        "zones": 2
+      },
+      {
+        "id": 5,
+        "zones": 7
+      },
+      {
+        "id": 20,
+        "zones": 4
+      }
+    ]
+  },
+  "image": "sha256:d77647b47c5a3f08348cd766d9bf70fca2ed31acc7fdc08892c52c9df1fd2a40",
+  "started": "2026-12-06T21:43:45.797700066Z",
+  "running": true,
+  "status": "PASS",
+  "rule": "Spells:NightcapTHJBehaviors",
+  "compiled_default": false,
+  "active_ruleset": {
+    "id": 1,
+    "name": "default",
+    "value": "true"
+  },
+  "active_effective": true,
+  "default_effective": true,
+  "zone_effective": [
+    {
+      "id": 0,
+      "zones": 28,
+      "effective": true,
+      "named_override": false
+    },
+    {
+      "id": 1,
+      "zones": 217,
+      "effective": true,
+      "named_override": true
+    },
+    {
+      "id": 2,
+      "zones": 359,
+      "effective": true,
+      "named_override": true
+    },
+    {
+      "id": 3,
+      "zones": 1,
+      "effective": true,
+      "named_override": true
+    },
+    {
+      "id": 4,
+      "zones": 2,
+      "effective": true,
+      "named_override": true
+    },
+    {
+      "id": 5,
+      "zones": 7,
+      "effective": true,
+      "named_override": true
+    },
+    {
+      "id": 20,
+      "zones": 4,
+      "effective": true,
+      "named_override": true
+    }
+  ],
+  "source": "DB ruleset override; LoadRules loads default before named overrides; zone rulesets checked"
+}
