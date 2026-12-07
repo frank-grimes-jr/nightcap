@@ -31,6 +31,17 @@ def literal(value):
     return "CONVERT(X'" + str(value).encode().hex() + "' USING utf8mb4)"
 
 
+def parse_columns(raw):
+    rows = [line.split('\t') for line in raw.splitlines()]
+    # Runtime.sql strips complete command output, including the final empty
+    # Extra field's tab. Reconstruct only that final field, never an interior,
+    # default or key field; retain all six values for the exact schema comparison.
+    if rows and len(rows[-1]) == 5:
+        rows[-1].append('')
+    assert rows and all(len(row) == 6 for row in rows), 'Malformed SHOW COLUMNS result'
+    return rows
+
+
 class SpawnProjection:
     def __init__(self, before, after):
         self.before, self.after = before, after
@@ -77,7 +88,7 @@ class SpawnProjection:
         result = {}
         for table, scope in SCOPES.items():
             columns = self.before['schemas'][table]['columns']
-            assert [line.split('\t') for line in sql(f'SHOW COLUMNS FROM `{table}`;').splitlines()] == columns, 'Spawn schema drift: '+table
+            assert parse_columns(sql(f'SHOW COLUMNS FROM `{table}`;')) == columns, 'Spawn schema drift: '+table
             fields = ','.join(literal(c[0])+f',CAST(`{c[0]}` AS '+('DOUBLE' if c[1].startswith('float') else 'CHAR')+')' for c in columns)
             # Individual full-row SHA256 values avoid transferring all public row
             # values or truncation through GROUP_CONCAT; sort independently of scan order.

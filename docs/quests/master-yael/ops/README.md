@@ -41,7 +41,7 @@ python -B docs/quests/master-yael/ops/capture.py --environment local --output ar
 Offline seal after the native and SQL rehearsals pass:
 
 ```powershell
-python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/local-runtime-before-v1.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v1 --output artifacts/master-yael/ops/release-local-v1 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
+python -B docs/quests/master-yael/ops/package.py --previous E:/EQ_Local_Dev/_worktrees/direct-heal-channeling-20261206/artifacts/direct-heal-channeling/ops/release-local-v2 --predecessor-pin 1b61e7148cc56520088e53fb1ad430b62f6bbbd069e02c7fe12710bf889a77ee --capture artifacts/master-yael/ops/local-runtime-before-v1.json --zone artifacts/master-yael/native/v2/local/candidate/zone --native-receipt artifacts/master-yael/native/v2/local/build.json --source SOURCE_COMMIT --archive E:/EQ_Local_Dev/_worktrees/restore-yael-20261206/artifacts/master-yael/ops/runtime-local-v2 --output artifacts/master-yael/ops/release-local-v2 --before artifacts/master-yael/local-before.json --sql-package artifacts/master-yael/local-package-v2 --rehearsal docs/quests/master-yael/local-sql-rehearsal.json --placement docs/quests/master-yael/placement.json --geometry docs/quests/master-yael/native/geometry.json
 ```
 
 The compiler is rerun offline during sealing. Its entire afterimage and both SQL
@@ -55,7 +55,7 @@ After root review, create only the fresh archive directory named in the manifest
 Then run the **sealed** operator, with the actual returned manifest hash:
 
 ```powershell
-python -B artifacts/master-yael/ops/release-local-v1/release_operator.py prepare --stage artifacts/master-yael/ops/release-local-v1 --manifest-sha256 MANIFEST_SHA256
+python -B artifacts/master-yael/ops/release-local-v2/release_operator.py prepare --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256
 ```
 
 Preparation builds a candidate image from the exact current image with one
@@ -70,8 +70,8 @@ and environment`local`. This verifies the source is reachable from the current
 remote`test` tip. Pin that file's SHA256 and prepared.json's SHA256, then:
 
 ```powershell
-python -B artifacts/master-yael/ops/release-local-v1/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v1 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v1.json --ancestry-sha256 ANCESTRY_SHA256
-python -B artifacts/master-yael/ops/release-local-v1/release_operator.py verify --stage artifacts/master-yael/ops/release-local-v1 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256
+python -B artifacts/master-yael/ops/release-local-v2/release_operator.py activate --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256 --ancestry artifacts/master-yael/ops/local-ancestry-v1.json --ancestry-sha256 ANCESTRY_SHA256
+python -B artifacts/master-yael/ops/release-local-v2/release_operator.py verify --stage artifacts/master-yael/ops/release-local-v2 --manifest-sha256 MANIFEST_SHA256 --prepared-sha256 PREPARED_SHA256
 ```
 
 Authorization evidence expires after15minutes. It is ancestry evidence, not
@@ -122,3 +122,19 @@ smokes pass. These tests do not replace an actual prepared image, LocalDev
 installation or in-game QA. In-game public spawn, location, survival, corpse loot,
 Sliver roll and absence from both managed and legacy instances remain separate
 acceptance checks.
+
+## First preparation held before mutation
+
+Release-local-v1 preparation stopped at the spawn schema comparison before image
+construction, selector changes, SQL or game lifecycle actions. The retained
+Runtime.sql strips trailing whitespace from its output, removing the final empty
+`Extra` field's tab in SHOW COLUMNS. The capture preserved that tab. A read-only
+probe through the actual sealed Runtime.sql reproduced five fields for final
+spawngroup column `wp_spawns`, versus the capture's six fields.
+
+The corrected parser restores only a missing sixth field on the last row; it
+still compares all types, nullability, keys, defaults and Extra values exactly,
+and rejects malformed interior rows. Regression coverage includes the actual
+stripped-output shape and changed schema values. The old sealed stage remains
+immutable. Use the fresh release-local-v2/runtime-local-v2 paths after committing
+and reviewing the correction. This failed preparation proves no test install.
