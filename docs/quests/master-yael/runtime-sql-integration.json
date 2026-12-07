@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-12-07T01:37:01.042287+00:00",
+  "scope": "Network-none disposable MariaDB schema only; real apply_forward and SpawnProjection before/after; no live PEQ or game changes",
+  "container": "nightcap-yael-rehearsal-20261206",
+  "database": "yael_runtime_sql_integration_v1",
+  "transport": "Actual mariaDB -BN --raw output with Runtime.sql-compatible .strip()",
+  "mocked_boundaries": [
+    "stopped process assertion",
+    "locked boot configuration verifier",
+    "exclusive receipt saves"
+  ],
+  "checks": [
+    "exact beforeimage",
+    "binary protected rows and precise FLOATs",
+    "schema with stripped final empty Extra field",
+    "complete outside row hashes with three sentinels",
+    "real guarded forward SQL once",
+    "exact afterimage using CAST FLOAT",
+    "repeated after verification",
+    "replay refused before second SQL"
+  ],
+  "files": {
+    "artifacts\\master-yael\\ops\\runtime_sql_integration.py": "c4ff194bf06a6f72d7a5cbbf06390d41d5f0f68fc13ad0dd85737c1652869b91",
+    "artifacts\\master-yael\\local-before.json": "27ac1cfedbfbdcc19dad544dd80bfad93872c4a8060cad6661cb8590e2fabfcd",
+    "artifacts\\master-yael\\local-package-v2\\after.json": "7912bbbae05115e27b89b5752201c95a13040c17828fd80c4eb477515db73422",
+    "artifacts\\master-yael\\local-package-v2\\forward.sql": "94a158a10eb9c38f641e78bada51ae18fa1c95f9b43e8ded362fe2214aed6da6",
+    "docs\\quests\\master-yael\\ops\\yael_release.py": "0d934b2d8a0e9fae8e6931cc9238e3f66d577d888399239e50f9fb726381aa33"
+  },
+  "outside": {
+    "spawngroup": {
+      "rows": 1,
+      "sha256": "06c41b676d735940604224fe23a25ff535b996cfbc860cba2376c3db2c4a92ae"
+    },
+    "spawnentry": {
+      "rows": 1,
+      "sha256": "c8d35584649f656833e8e02339e772dde90c4b903536a92b0446e0da2d9c6923"
+    },
+    "spawn2": {
+      "rows": 1,
+      "sha256": "12d5b11937893452d1f9399e71d0189d50010dabb67fc30bf5bc6ebcf0d5f5e5"
+    }
+  },
+  "after_counts": {
+    "spawngroup": 1,
+    "spawnentry": 1,
+    "spawn2": 1
+  },
+  "forward_calls": 1,
+  "runtime_activation": false
+}

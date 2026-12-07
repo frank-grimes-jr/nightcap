@@ -1,6 +1,8 @@
 # Master Yael restoration — December 6, 2026
 
-Candidate restoration; not yet installed on a game server. Main promotion,
+Installed and independently verified on LocalDev/test through release-local-v3.
+Twelve workers run the paired native guard; the three spawn rows and all protected
+content passed verification. [Test receipt](local-verified.json). Main promotion,
 production activation and owner-visible encounter acceptance remain pending.
 
 The owner requested restoring Yael and his loot after confirming that his NPC
@@ -82,10 +84,10 @@ new character behind a retired encounter. No such task/gate is activated here.
 
 ## Wiki impact
 
-Classic raid augments and Dungeon modes describe the candidate restoration and
-private-run exclusion. No new production announcement, Home release label,
+Classic raid augments, Dungeon modes and Recent changes describe the test-only
+restoration and private-run exclusion. No new production announcement, Home release label,
 numeric item/zone catalog, command or achievement requirement is published.
-Existing item values and custom content remain untouched. Update the candidate
-status after actual test/production receipts; public publication requires its
+Existing item values and custom content remain untouched. Test status is updated
+from its independent receipt; public publication requires its
 separate authorization and verification. Retain the historical source-review
 ledger backlog rather than marking unrelated sources reviewed.
