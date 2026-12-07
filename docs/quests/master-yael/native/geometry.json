@@ -1,0 +1,396 @@
+{
+  "map_sha256": "0ef90649ca040a99aa2bee06864a68e9e3e65d41a081e903723ec0d935252e93",
+  "nav_sha256": "7d646ad734f05d86bb7ae829c6255d7f7e4ed4470770456ac7770e09e3fde399",
+  "native_sources": {
+    "zone/map.cpp": "e46de67a654577b1b9e6f359d15d6b57297e8ffca756bc0484bc48efcfb6b296",
+    "zone/raycast_mesh.cpp": "2e0d85fafbe133fa14855344c2923b1ac4bee4bffc77848b9d01e5305696f471",
+    "zone/pathfinder_nav_mesh.cpp": "dacf0c6d0616693d2eeac72bd4b4eae5c2aa78f271eb252d4eaf6f04eb53e6fa"
+  },
+  "geometry": {
+    "map": "/tmp/nightcap-master-yael-geometry-20261206-v1/hole.map",
+    "points": [
+      {
+        "label": "historical_yael",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -897.9953002929688,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -900.4774780273438,
+            "headroom": 80.0
+          }
+        ],
+        "x": 210,
+        "y": 733,
+        "z": -892.9
+      },
+      {
+        "label": "guardian",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -895.65625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -895.65625,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -895.65625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -895.65625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -897.1017456054688,
+            "headroom": 80.0
+          }
+        ],
+        "x": 210.5,
+        "y": 743.88,
+        "z": -876.88
+      },
+      {
+        "label": "brewall_xy",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          }
+        ],
+        "x": 260,
+        "y": 720,
+        "z": -893
+      },
+      {
+        "label": "approach_207",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -909.537109375,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          }
+        ],
+        "x": 207,
+        "y": 696,
+        "z": -907
+      },
+      {
+        "label": "approach_179",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -908.5157470703125,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -908.51708984375,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -909.625,
+            "headroom": 80.0
+          }
+        ],
+        "x": 179,
+        "y": 716.38,
+        "z": -905.75
+      }
+    ],
+    "segments": []
+  },
+  "ground_z": -899.2363891601562,
+  "probe_destination": {
+    "label": "yael_native_ground",
+    "x": 210,
+    "y": 733,
+    "z": -898.2363891601562
+  },
+  "navigation": [
+    {
+      "approach": "approach_207",
+      "routes": [
+        {
+          "complete": true,
+          "direction": "outward",
+          "label": "yael_native_ground",
+          "length": 38.54767608642578,
+          "nodes": [
+            {
+              "position": [
+                207.0,
+                696.0,
+                -908.625
+              ],
+              "teleport": false
+            },
+            {
+              "position": [
+                210.0,
+                733.0,
+                -898.2363891601562
+              ],
+              "teleport": false
+            }
+          ],
+          "partial": false,
+          "stuck": false,
+          "teleports": 0
+        },
+        {
+          "complete": true,
+          "direction": "return",
+          "label": "yael_native_ground",
+          "length": 38.54767608642578,
+          "nodes": [
+            {
+              "position": [
+                210.0,
+                733.0,
+                -898.2363891601562
+              ],
+              "teleport": false
+            },
+            {
+              "position": [
+                207.0,
+                696.0,
+                -908.625
+              ],
+              "teleport": false
+            }
+          ],
+          "partial": false,
+          "stuck": false,
+          "teleports": 0
+        }
+      ]
+    },
+    {
+      "approach": "approach_179",
+      "routes": [
+        {
+          "complete": true,
+          "direction": "outward",
+          "label": "yael_native_ground",
+          "length": 36.67625045776367,
+          "nodes": [
+            {
+              "position": [
+                179.0,
+                716.3800048828125,
+                -908.625
+              ],
+              "teleport": false
+            },
+            {
+              "position": [
+                210.0,
+                733.0,
+                -898.2363891601562
+              ],
+              "teleport": false
+            }
+          ],
+          "partial": false,
+          "stuck": false,
+          "teleports": 0
+        },
+        {
+          "complete": true,
+          "direction": "return",
+          "label": "yael_native_ground",
+          "length": 36.67625045776367,
+          "nodes": [
+            {
+              "position": [
+                210.0,
+                733.0,
+                -898.2363891601562
+              ],
+              "teleport": false
+            },
+            {
+              "position": [
+                179.0,
+                716.3800048828125,
+                -908.625
+              ],
+              "teleport": false
+            }
+          ],
+          "partial": false,
+          "stuck": false,
+          "teleports": 0
+        }
+      ]
+    }
+  ],
+  "torso_los": [
+    {
+      "blocked": false,
+      "from": [
+        207,
+        696,
+        -903.625
+      ],
+      "label": "approach_207",
+      "to": [
+        210,
+        733,
+        -893.2363891601562
+      ]
+    },
+    {
+      "blocked": false,
+      "from": [
+        179,
+        716.38,
+        -903.625
+      ],
+      "label": "approach_179",
+      "to": [
+        210,
+        733,
+        -893.2363891601562
+      ]
+    }
+  ],
+  "map_probe_sha256": "02e84903a678cd319d6b3a1b5d1b7701b6383f4f5d95e82d63d995563b6c6484",
+  "nav_probe_sha256": "f96be9e802ed4fc9dbba6c286205545652bc8bf0bbf78f863759f9979c71b236",
+  "scope": "Current LocalDev and production-identical asset bytes; native retained map/raycast and nav loader/FindRoute extraction; no DB/game runtime calls; visual placement and encounter balance not established",
+  "production_asset_pairing": {
+    "verified": true,
+    "method": "read-only sha256sum over current production asset paths",
+    "map": "0ef90649ca040a99aa2bee06864a68e9e3e65d41a081e903723ec0d935252e93",
+    "nav": "7d646ad734f05d86bb7ae829c6255d7f7e4ed4470770456ac7770e09e3fde399"
+  }
+}

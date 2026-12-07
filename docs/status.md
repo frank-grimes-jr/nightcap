@@ -1,3 +1,14 @@
+## December 6, 2026 - Master Yael public restoration candidate
+
+Restore one public Hole encounter for existing NPC39138, retaining its six
+ordinary loot entries, quality scaling and separate Underfoot Sliver award.
+A scoped native guard excludes Yael from every nonzero Hole instance, preserving
+Irslak and existing custom progression. Spawn eras0-5 preserve the later Guardian;
+respawn matches current Nagafen/Vox. Guarded SQL and native lifecycle tests pass;
+installation, owner-visible QA and production promotion remain pending. No
+loot/item/spell/stat or cache/client changes. The expansion achievement is separate.
+[Scope, validation and exact QA](quests/master-yael/README.md).
+
 ## December 6, 2026 - Broad all-class spell acquisition audit
 
 Verified 1,747 existing class/item acquisition paths across all sixteen classes
@@ -11,7 +22,7 @@ binary, client, stock, strength or expansion changes; no server install/restart.
 Manual purchase/scribing and previous public wiki work remain unaccepted.
 [Full audit, evidence and exact QA](spells/acquisition-20261206/README.md).
 
-## December 6, 2026 - Direct-heal melee protection candidate
+## December 6, 2026 - Direct-heal melee protection deployed
 
 Implemented the confirmed THJ interruption difference across eligible stock
 spell-gem direct heals. Ordinary melee hits and the failed-stun bash fallback
@@ -19,8 +30,9 @@ no longer disrupt those casts while the existing THJ behavior rule is enabled.
 Actual stun, movement, ranged attacks, custom spells and non-gem delivery retain
 their existing paths. Greater Healing strength, costs, focus/sympathetic healing
 and expansion unlocks are unchanged. Source regressions, paired native casting
-checks on current caches and guarded release-operator tests pass. Deployment
-is pending. No new spells or scrolls are added.
+checks on current caches and guarded release-operator tests pass. Main is merged,
+and both runtimes independently verify twelve workers and preserved data/client
+state. No new spells, scrolls or client download. Owner QA/public wiki pending.
 [Behavior, evidence and exact player checks](combat/direct-heal-channeling/README.md).
 
 ## December 6, 2026 · THJ spell availability audit

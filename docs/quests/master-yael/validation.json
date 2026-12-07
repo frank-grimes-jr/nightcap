@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "Candidate source, isolated SQL, native build and geometry validation; not runtime installation",
+  "tests": {
+    "native_lifecycle": 4,
+    "spawn_plan": 7,
+    "release_fault_tests": 8
+  },
+  "sql_rehearsals": {
+    "local": 5,
+    "production": 5
+  },
+  "wiki": {
+    "pages": 624,
+    "search": "PASS",
+    "published": false,
+    "refresh": "Historical source review backlog retained"
+  },
+  "files": {
+    "placement.json": "4fe956527aa1e5a7425c0aa3cd5e38f4a750f3b49d0e289adb021aeb23b6b9b0",
+    "local-sql-rehearsal.json": "b0bd5cf3de2972db33221d1266e1f14ffed69b48a6d4720d0ee9936a5778a8f5",
+    "production-sql-rehearsal.json": "51fe0e4fde960a3a994e94c9ec1e81f9211e09d50f0d4281d0ca30e0373aca74",
+    "loot-public-capture.json": "b8cc55bdc61baf6841c84c6adf6777cc29c06b4653407c98d4025fd005ba58dc",
+    "native/geometry.json": "f00cca8342ce9bcddf4d056274e975a50b97c91cf5e5494b0405c808fc4b41c2",
+    "native/local-build.json": "29ae2b34f600deff7b46adf15b99aa213a6972483edc4a6d812642a79e0f3480",
+    "native/production-build.json": "bd5eea0133e2591d144b14a53b5daf16afa3697989bf1d046b9663b461824fc2"
+  },
+  "player_qa": "open",
+  "production_deployed": false
+}

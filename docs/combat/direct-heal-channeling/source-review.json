@@ -9,7 +9,7 @@
     "Preserve actual Stun and original movement completion checks.",
     "Exclude custom identities and non-gem, recourse, duration and mixed-effect delivery."
   ],
-  "native_and_deployment": "Paired exact-current-cache native validation passed; deployment pending",
+  "native_and_deployment": "Paired current-cache native validation and independent LocalDev/production verification passed; owner QA open",
   "focused_tests": {
     "status": "PASS",
     "count": 3,

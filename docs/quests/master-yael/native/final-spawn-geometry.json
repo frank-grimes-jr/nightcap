@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "position": {
+    "label": "final_spawn",
+    "x": 210,
+    "y": 733,
+    "z": -892.9000244140625
+  },
+  "routes": [
+    {
+      "complete": true,
+      "direction": "outward",
+      "label": "final_spawn",
+      "length": 40.314697265625,
+      "nodes": [
+        {
+          "position": [
+            207.0,
+            696.0,
+            -908.625
+          ],
+          "teleport": false
+        },
+        {
+          "position": [
+            210.0,
+            733.0,
+            -892.9000244140625
+          ],
+          "teleport": false
+        }
+      ],
+      "partial": false,
+      "stuck": false,
+      "teleports": 0
+    },
+    {
+      "complete": true,
+      "direction": "return",
+      "label": "final_spawn",
+      "length": 40.314697265625,
+      "nodes": [
+        {
+          "position": [
+            210.0,
+            733.0,
+            -892.9000244140625
+          ],
+          "teleport": false
+        },
+        {
+          "position": [
+            207.0,
+            696.0,
+            -908.625
+          ],
+          "teleport": false
+        }
+      ],
+      "partial": false,
+      "stuck": false,
+      "teleports": 0
+    },
+    {
+      "complete": true,
+      "direction": "outward",
+      "label": "final_spawn",
+      "length": 38.529197692871094,
+      "nodes": [
+        {
+          "position": [
+            179.0,
+            716.3800048828125,
+            -908.625
+          ],
+          "teleport": false
+        },
+        {
+          "position": [
+            210.0,
+            733.0,
+            -892.9000244140625
+          ],
+          "teleport": false
+        }
+      ],
+      "partial": false,
+      "stuck": false,
+      "teleports": 0
+    },
+    {
+      "complete": true,
+      "direction": "return",
+      "label": "final_spawn",
+      "length": 38.529197692871094,
+      "nodes": [
+        {
+          "position": [
+            210.0,
+            733.0,
+            -892.9000244140625
+          ],
+          "teleport": false
+        },
+        {
+          "position": [
+            179.0,
+            716.3800048828125,
+            -908.625
+          ],
+          "teleport": false
+        }
+      ],
+      "partial": false,
+      "stuck": false,
+      "teleports": 0
+    }
+  ],
+  "geometry": {
+    "map": "/tmp/nightcap-master-yael-geometry-20261206-v1/hole.map",
+    "points": [
+      {
+        "label": "final_spawn",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -899.2363891601562,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -897.9953002929688,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -900.4774780273438,
+            "headroom": 80.0
+          }
+        ],
+        "x": 210,
+        "y": 733,
+        "z": -892.9000244140625
+      }
+    ],
+    "segments": [
+      {
+        "blocked": false,
+        "from": [
+          207,
+          696,
+          -903.625
+        ],
+        "to": [
+          210,
+          733,
+          -887.9000244140625
+        ]
+      },
+      {
+        "blocked": false,
+        "from": [
+          179,
+          716.38,
+          -903.625
+        ],
+        "to": [
+          210,
+          733,
+          -887.9000244140625
+        ]
+      }
+    ]
+  }
+}
