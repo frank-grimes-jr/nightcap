@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "manifest": "9c983e8a228f1ea183164c6ae26697e9afe74be87ffd2bceaddc2cb62f9763ca",
+  "source": "55e32b36b95bbf76cd544f75ebda51a61e34b926",
+  "prepared_sha256": "aaf10c2585f27575ccd06f1bdf3857f8ebd0ce8fe5ec697b5d776690e60f2505",
+  "native_binding": {
+    "server-mods/code/zone/dungeon_service.cpp": "d797f4af6e07bd8a5e2a08d465c968b2380d177e7854ba655c340b1382182827",
+    "tools/master_yael.py": "ac42421f2974379155bfd43147ae5adadc5033cfd0b83f20e22cc7a0ea66a37b",
+    "tools/master_yael_capture.py": "77a5a6bf9318f003b4f309931f94ec95799e6a67be4302ac5a5a511aee54e366",
+    "tools/content_patch.py": "8dfc5aa33a5560da56ae7bb3457a4f4b38b5bdfc231362b2913e4f11e8656c25",
+    "tools/pok_hub_migration.py": "184b72772950d60eccdd1a4fff36905f222bc2fb0fa4b1efc915f4946383d528",
+    "tools/tests/test_dungeon_lifecycle.py": "d662afd1e0f8817169e51ce1066e46b55f5b82083c2b036018559f236b211602",
+    "docs/quests/master-yael/ops/capture.py": "1512626d6020d781a77293f1851b6141139576022b84745f943aba06a64116fd",
+    "docs/quests/master-yael/ops/package.py": "f5fc0de84eef6cf26bab9a294d5ce403ae09ce0078a6dc4582efb9f226c2462a",
+    "docs/quests/master-yael/ops/recover_pre_sql_v2.py": "024243d5d750e07d9bbd4fd90780192b96afc41d0a94d7faa0bea7614e38bbcc",
+    "docs/quests/master-yael/ops/release_operator.py": "29d13e09b29b03c65848421824258e421a0c889b2e80ff581ad5e7313ab3de68",
+    "docs/quests/master-yael/ops/test_recover_pre_sql_v2.py": "d99e1cef07f87c703cb41110873969f4680a3ea7be1ec60e1098e3547bf6a6ce",
+    "docs/quests/master-yael/ops/test_yael_release.py": "a3f7f1230b56a9f6d06e2f7705e9f6b636205a5072343d02e92653dff2577d71",
+    "docs/quests/master-yael/ops/yael_release.py": "f7a96354d869229610d3b5f99bd0e2ab5758868dfe353661e60e5c0f93268789"
+  },
+  "deployed_sha256": "f8094a1bda9f2eb7617787ab44500c6c2f6d276b9625287c171771151b4dbbab",
+  "image": "sha256:5fda5e423430d08565a036735517b661e50ccd99ddaa86bf50abdb185638ef97",
+  "started": "2026-12-07T10:10:11.690622503Z",
+  "workers": [
+    [
+      34,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      35,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      36,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      37,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      38,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      39,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      40,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      41,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      46,
+      "16015217",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      47,
+      "16015218",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      48,
+      "16015218",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ],
+    [
+      49,
+      "16015218",
+      "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc"
+    ]
+  ],
+  "spawn_sql_sha256": "94a158a10eb9c38f641e78bada51ae18fa1c95f9b43e8ded362fe2214aed6da6",
+  "player_qa": "open",
+  "environment": "LocalDev/test",
+  "stage": "artifacts/master-yael/ops/release-local-v3",
+  "deployment_date": "2026-12-07",
+  "test_prs": [
+    572,
+    574
+  ],
+  "main_promoted": false,
+  "production_deployed": false,
+  "wiki_published": false,
+  "receipts": {
+    "manifest.json": "9c983e8a228f1ea183164c6ae26697e9afe74be87ffd2bceaddc2cb62f9763ca",
+    "prepared.json": "aaf10c2585f27575ccd06f1bdf3857f8ebd0ce8fe5ec697b5d776690e60f2505",
+    "image-built.json": "85cb738ab91a7578131a2ca203666e55aaa5e48bc9125870463af36ce11f1fb0",
+    "backup.json": "694c04cbe3037ac815a50a72ef705656a21475befa20b32742178601cc8d7f83",
+    "spawn-sql-started.json": "b09e65303f7f3b9bcd37dae7a0aa0d21f6aaaa453f81ec7ab5709fb8211e0e76",
+    "spawn-sql-verified.json": "c5991ffff0f54acf752b66157466b28176aa51761c13dcc5668fe06116b53e15",
+    "deployed.json": "f8094a1bda9f2eb7617787ab44500c6c2f6d276b9625287c171771151b4dbbab",
+    "independent-verified.json": "0bd694ac7d72c19b4e13ce2c704e15001a795d5e5f24174be9926201067bda72"
+  },
+  "baseline_recovery": {
+    "status": "PASS",
+    "receipt_sha256": "a43750c040bb4e52f3a41a25854690bc782e76bf8ec04080bdb312386936c7d8",
+    "operator_sha256": "024243d5d750e07d9bbd4fd90780192b96afc41d0a94d7faa0bea7614e38bbcc",
+    "gameplay_sql_applied": false,
+    "database_restored": false
+  },
+  "owner_qa": "Open: visible placement, pulls, combat, loot, respawn persistence and private-instance exclusion"
+}
