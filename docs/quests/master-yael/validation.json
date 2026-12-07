@@ -3,7 +3,7 @@
   "scope": "Candidate source, isolated SQL, native build and geometry validation; not runtime installation",
   "tests": {
     "native_lifecycle": 4,
-    "spawn_plan": 6,
+    "spawn_plan": 7,
     "release_fault_tests": 7
   },
   "sql_rehearsals": {

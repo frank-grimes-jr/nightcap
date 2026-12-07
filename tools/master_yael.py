@@ -81,16 +81,20 @@ def generate(before, placement):
     return after,forward,inverse
 
 
+def write_package(before, placement, output):
+    if output.exists():raise ValueError('Use a fresh output directory')
+    after,forward,inverse=generate(before,placement)
+    output.mkdir(parents=True)
+    (output/'after.json').write_text(json.dumps(after,indent=2)+'\n',encoding='utf8',newline='\n')
+    (output/'forward.sql').write_text(forward,encoding='utf8',newline='\n')
+    (output/'rollback.sql').write_text(inverse,encoding='utf8',newline='\n')
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--before',type=Path,required=True)
     parser.add_argument('--placement',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    if args.output.exists():raise ValueError('Use a fresh output directory')
-    after,forward,inverse=generate(json.loads(args.before.read_bytes()),json.loads(args.placement.read_bytes()))
-    args.output.mkdir(parents=True)
-    (args.output/'after.json').write_text(json.dumps(after,indent=2)+'\n',encoding='utf8')
-    (args.output/'forward.sql').write_text(forward,encoding='utf8')
-    (args.output/'rollback.sql').write_text(inverse,encoding='utf8')
+    write_package(json.loads(args.before.read_bytes()),json.loads(args.placement.read_bytes()),args.output)
     print('Prepared one public Yael spawn/group/entry; no NPC, loot, item or custom-content writes.')
