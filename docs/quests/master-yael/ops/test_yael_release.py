@@ -160,5 +160,21 @@ class YaelReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'schema drift'):p.outside(schema)
 
 
+    def test_retained_sql_strips_only_final_empty_extra(self):
+        rows=[['id','int(11)','NO','PRI','NULL','auto_increment'],
+              ['wp_spawns','tinyint(1) unsigned','NO','','0','']]
+        raw='\n'.join('\t'.join(row) for row in rows)+'\n'
+        self.assertEqual(release.parse_columns(raw),rows)
+        self.assertEqual(release.parse_columns(raw.strip()),rows)
+        for field,value in ((1,'int(11)'),(2,'YES'),(3,'MUL'),(4,'1'),(5,'STORED GENERATED')):
+            changed=[r.copy() for r in rows];changed[-1][field]=value
+            output='\n'.join('\t'.join(r) for r in changed).strip()
+            self.assertNotEqual(release.parse_columns(output),rows)
+        with self.assertRaisesRegex(AssertionError,'Malformed'):
+            release.parse_columns('id\tint(11)\tNO\tPRI\tNULL\n'+'\t'.join(rows[-1]))
+        with self.assertRaisesRegex(AssertionError,'Malformed'):
+            release.parse_columns('wp_spawns\ttinyint(1) unsigned\tNO\t')
+
+
 if __name__ == '__main__':
     unittest.main()

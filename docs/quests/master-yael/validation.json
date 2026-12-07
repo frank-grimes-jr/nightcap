@@ -4,7 +4,7 @@
   "tests": {
     "native_lifecycle": 4,
     "spawn_plan": 7,
-    "release_fault_tests": 7
+    "release_fault_tests": 8
   },
   "sql_rehearsals": {
     "local": 5,
