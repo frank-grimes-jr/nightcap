@@ -54,6 +54,11 @@ int main() {
 #include <set>
 #include <cassert>
 using namespace NightcapDungeon;
+struct Zone {
+ uint32_t zone_id=39,instance_id=1;
+ uint32_t GetZoneID(){return zone_id;} uint32_t GetInstanceID(){return instance_id;}
+} zone_state;
+Zone *zone=&zone_state;
 struct { Mode mode=Mode::Grind; uint64_t expiry=100; const Dungeon *dungeon=&Dungeons[0]; } current;
 bool managed=true,healthy=true;
 std::set<uint32_t> deaths,objectives;
@@ -85,8 +90,33 @@ int main() {
  }
  uint32_t id=77;healthy=false;assert(!SelectSpawn(999,id));healthy=true;
  current.expiry=10;assert(!SelectSpawn(999,id));
- current.dungeon=FindDungeon(73);healthy=true;current.expiry=100;
- for (const auto &excluded:ExcludedNPCs) {id=excluded.npc;assert(!SelectSpawn(679,id));}
+ healthy=true;current.expiry=100;
+ for (const auto &excluded:ExcludedNPCs) {
+  current.dungeon=FindDungeon(excluded.zone);id=excluded.npc;assert(!SelectSpawn(679,id));
+ }
+ // Restored public Master Yael must not enter either managed Hole mode.
+ // Legacy unmanaged instances also inherit version-zero population.
+ current.dungeon=FindDungeon(39);
+ for (unsigned mode=0;mode<2;++mode) {
+  current.mode=Mode(mode);objectives.clear();deaths.clear();delay=0;
+  zone_state.instance_id=0;managed=false;id=39138;
+  assert(SelectSpawn(9999999,id) && id==39138);
+  zone_state.instance_id=1;id=39138;assert(!SelectSpawn(9999999,id) && id==39138);
+  zone_state.instance_id=65535;id=39138;assert(!SelectSpawn(9999999,id) && id==39138);
+  zone_state.instance_id=1;
+  managed=true;id=39138;assert(!SelectSpawn(9999999,id) && id==39138);
+  // Existing custom finale and its progression gate remain authoritative.
+  id=39162;assert(SelectSpawn(15935,id)==!mode);
+  if(mode)for(unsigned objective=1;objective<5;++objective)objectives.insert(objective);
+  id=39162;assert(SelectSpawn(15935,id) && id==39162);
+  id=39162;assert(!SelectSpawn(9999999,id));
+  id=39001;assert(SelectSpawn(9999999,id) && id==39001);
+  current.dungeon=FindDungeon(73);zone_state.zone_id=73;id=39138;
+  assert(SelectSpawn(9999999,id) && id==39138);
+  current.dungeon=FindDungeon(39);zone_state.zone_id=39;
+ }
+ managed=false;zone=nullptr;id=39138;assert(SelectSpawn(9999999,id) && id==39138);
+ zone=&zone_state;managed=true;
  current.dungeon=FindDungeon(71);
  for (unsigned mode=0;mode<2;++mode) {
   current.mode=Mode(mode);id=71032;assert(!SelectSpawn(2666,id));
