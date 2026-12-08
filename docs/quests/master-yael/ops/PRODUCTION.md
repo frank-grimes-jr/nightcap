@@ -2,9 +2,9 @@
 
 The owner explicitly authorized main/server promotion. This new production-only
 operator preserves the reviewed LocalDev operator and all existing sealed
-stages. It is a candidate until the real preparation, activation and independent
-verification receipts exist. Player acceptance remains distinct from automated
-validation.
+stages. Preparation, activation and separate independent verification passed on December 7.
+See [production evidence](../production-verified.json). Player acceptance remains
+distinct from automated validation. Recorded activation commands must not be replayed.
 
 `production_operator.py` authenticates every package file and retained helper
 before import. It uses the current direct-heal production runtime's maintained

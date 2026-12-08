@@ -5,8 +5,9 @@ separate verification invocation; see [test receipt](../local-verified.json).
 The first two attempts remain retained with their refusal/recovery evidence.
 The production package can be sealed for review, but
 the CLI intentionally rejects production preparation/activation. Production
-promotion requires owner approval under the current branch agreement and a
-separately reviewed production operator/receipt-chain gate.
+promotion was authorized by the owner and completed with the separately reviewed
+[production operator and receipt-chain gate](PRODUCTION.md). The local CLI still
+rejects production; it is not a general-purpose deployment entrypoint.
 
 ## Narrow delta and preserved state
 
@@ -176,4 +177,6 @@ invocation refused expired branch evidence before activation-started or maintena
 After refreshing ancestry and checking current state, v3 completed its fresh
 stopped backup, exactly three spawn rows, one candidate start and independent
 twelve-worker verification. No uncertain activation was replayed.
-Main, production and player encounter acceptance remain pending.
+Main and production were subsequently promoted and independently verified; see
+[production evidence](../production-verified.json). Player encounter acceptance
+remains open. This v3 record does not authorize replaying any activation.

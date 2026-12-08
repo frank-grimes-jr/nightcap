@@ -1,0 +1,38 @@
+{
+  "review_date": "2026-12-08",
+  "production_evidence": "production-verified.json",
+  "production_receipt_sha256": "bbe2c1877cd765f97f1638f9acdffb8af2dae62c3d0f044d5354a40d13626446",
+  "wiki": {
+    "scope": "Classic raid augments, Dungeon modes and Recent changes production status; existing anchor retained. No catalog/stat/command/Home change.",
+    "tests": {
+      "python": 36,
+      "platform_skips": 9,
+      "build_pages": 624,
+      "search": "PASS",
+      "equipment": 7
+    },
+    "refresh": {
+      "ref": "origin/main",
+      "source_commit": "11f58f977bcc8f310c901291e10dc8457aae2e9b",
+      "include_worktree": true,
+      "result": "REVIEW REQUIRED",
+      "historical_ledger": "2026-10-24",
+      "changed_sources": 3484,
+      "ledger_advanced": false
+    },
+    "published": false
+  },
+  "installed_skill": {
+    "references": {
+      "world.md": "e329c93a9f58fb8f0c309e14bf5d935ce87e309216af293ae8a3684c948496e9",
+      "operations.md": "f8ede8d26a69d852c35677cf84e8747af2030c178f908ea034787e26fd2912be",
+      "sources.json": "9eaf968d4ef2f07444361e021d3ab7285a52b083dd6088f6638cf68275027a8c"
+    },
+    "topic": "master-yael",
+    "fingerprints_checked": 25,
+    "context_check": "PASS",
+    "creator_validator": "PASS: uv offline cached PyYAML environment; Skill is valid."
+  },
+  "owner_acceptance": "Open: placement, combat, loot, respawn and private-instance behavior",
+  "scope": "Documentation and knowledge maintenance only; no runtime writes, deployment or publication."
+}
