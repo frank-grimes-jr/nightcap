@@ -112,6 +112,8 @@ def compile_rows():
     for i,(design,name) in enumerate(((18,'Sered\'s Memorial Chain'),(7,'Halvyr\'s Unbroken Mantle'),(8,'Vaelen\'s Last Oath'))):
         item=deepcopy(templates[design,'Polished'])
         item.update(id=961010+i,Name=name,lore=name,reqlevel=50,reclevel=50,magic=1)
+        from dungeon_appearance import dress
+        dress(item, 'Polished')
         rows['items'].append(item)
     rows['tasks'].append(dict(id=9800,type=2,duration=0,title='The Vigil of the Dawn',
         description='Camil asks a level-50 Paladin to release the fallen order. Enter a Chapterhouse run through its Keeper near Befallen in West Commonlands. Earn personal credit nearby; completed duties survive resets. Recover this journal through Camil or a sanctuary service.',

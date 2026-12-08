@@ -119,6 +119,8 @@ def compile_rows():
     for i,(design,name) in enumerate(((18,'Iron Oath Gorget'),(7,'Kharzug\'s War Mantle'),(8,'Vhalek\'s Soulcleaver'))):
         item=deepcopy(templates[design,'Polished'])
         item.update(id=961030+i,Name=name,lore=name,reqlevel=50,reclevel=50,magic=1)
+        from dungeon_appearance import dress
+        dress(item, 'Polished')
         rows['items'].append(item)
     rows['tasks'].append(dict(id=9801,type=2,duration=0,title='The Ashen Compact',
         description='Drazhul challenges a level-50 Shadow Knight to master the stolen war-fire of Kael. Accept before creating a run at the nearby Keeper in the hidden Everfrost passage before Permafrost. Earn personal credit while alive and nearby. Completed duties survive resets; Drazhul or a war-rite service restores this journal.',
