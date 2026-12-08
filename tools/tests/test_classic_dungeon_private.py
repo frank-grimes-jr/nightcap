@@ -31,7 +31,9 @@ namespace Spawn2Repository {
  Spawn2 NewEntity(){return {};}
 }
 namespace Strings {uint32_t ToUnsignedInt(const char *s){return std::stoul(s);}}
-namespace fmt {std::string format(const char *,uint32_t id){assert(id==71 || id==76 || id==186);return "private";}}
+namespace Lantern {bool owned=false;}
+constexpr auto HateSpawnSourceSQL="fixture";
+namespace fmt {std::string format(const char *,const char *,uint32_t id){assert(id==71 || id==76 || id==186);return "private";}}
 struct Result {
  std::vector<std::array<std::string,10>> rows;
  struct Iterator {
@@ -87,7 +89,7 @@ bool RequiredSpawn(uint32_t id){for(const auto &b:Bosses)if(b.zone==71 && b.spaw
   next[0].id=1996;next[0].zone="hateplane";next[0].z=197;
   next[1].id=186001;next[1].zone="hateplaneb";
   PrivateSpawns(next);PrivateSpawns(next);
-  assert(healthy && next.size()==176);std::set<uint32_t> ids;
+  assert(healthy && next.size()==PrivateSpawnCount(186));std::set<uint32_t> ids;
   for(const auto &s:next){assert(s.zone=="hateplaneb" && s.z<15 && ids.insert(s.id).second);}
   for(const auto &s:next)if(s.id==1996 || s.id==2059 || s.id==2168)assert(s.variance==77760);
   assert(ids.count(1996) && ids.count(2172) && ids.count(9100012) && !ids.count(186001));

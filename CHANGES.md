@@ -1,3 +1,7 @@
+## December 8, 2026 - Dungeon reward appearance candidate
+
+Update shared definitions for existing copies and future rewards across all four bands. Match inventory art to the worn plate set, leather and robe exceptions, accessory slots and held models. Preserve stats, access, item IDs and saved instances. The matching zone contract and rebuilt item cache must ship together. The temporary migration, rollback, 36 dungeon and five stat checks passed. Installation and player QA pending. [Scope and in-game checks](docs/dungeons/appearance-20261208/README.md).
+
 ## December 7, 2026 - Personal expansion progression candidate
 
 The Road to Kunark tracks Nagafen, Vox, Yael and either Innoruuk or Cazic-Thule,
