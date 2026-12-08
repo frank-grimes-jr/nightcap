@@ -1,9 +1,10 @@
 # Master Yael restoration — December 6, 2026
 
-Installed and independently verified on LocalDev/test through release-local-v3.
-Twelve workers run the paired native guard; the three spawn rows and all protected
-content passed verification. [Test receipt](local-verified.json). Main promotion,
-production activation and owner-visible encounter acceptance remain pending.
+Installed and independently verified on LocalDev/test and production. Each runtime
+has twelve workers using the paired native guard; the three spawn rows and protected
+content passed verification. [Test receipt](local-verified.json) ·
+[Production receipt](production-verified.json). Main is promoted; owner-visible
+placement, combat and loot acceptance remain open.
 
 The owner requested restoring Yael and his loot after confirming that his NPC
 definition existed without a spawn. The separate expansion-unlock achievement
@@ -55,10 +56,10 @@ Install the paired native guard before admitting players to the restored spawn.
 Use a fresh release stage, zero-player maintenance, clean stop, full backup,
 current preserved-state checks, exact SQL projection and independent post-start
 verification. Never kill a single production worker, replay an uncertain
-activation or restore an old player snapshot. No production rollout is claimed
-by source commits, successful compilation or the isolated SQL rehearsal.
+activation or restore an old player snapshot. Production installation is established
+by the independent production receipt, separately from source/build/SQL tests.
 
-## Exact in-game QA on test
+## Exact in-game QA (owner acceptance remains open)
 
 1. Enter the public Hole as an ordinary player. Confirm Yael is at the bottom
    chamber near in-game /loc733,210,-893, visibly grounded and targetable. Walk
@@ -84,10 +85,10 @@ new character behind a retired encounter. No such task/gate is activated here.
 
 ## Wiki impact
 
-Classic raid augments, Dungeon modes and Recent changes describe the test-only
-restoration and private-run exclusion. No new production announcement, Home release label,
-numeric item/zone catalog, command or achievement requirement is published.
-Existing item values and custom content remain untouched. Test status is updated
-from its independent receipt; public publication requires its
-separate authorization and verification. Retain the historical source-review
-ledger backlog rather than marking unrelated sources reviewed.
+Classic raid augments, Dungeon modes and Recent changes describe the verified
+production restoration and private-run exclusion. These source edits are not a
+claim of public wiki publication. No numeric item/zone catalog, command or
+achievement requirement changes; Home has no release digest. Existing item
+values and custom content remain untouched. Separate public publication and
+verification remain pending. Retain the historical source-review ledger backlog
+rather than marking unrelated sources reviewed.

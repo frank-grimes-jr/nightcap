@@ -1,11 +1,12 @@
 {
   "status": "PASS",
-  "scope": "Source, isolated SQL, native build/geometry and independently verified LocalDev/test installation; owner QA and production pending",
+  "scope": "Source, isolated SQL, native build/geometry and independently verified LocalDev/test plus production installation; owner gameplay acceptance pending",
   "tests": {
     "native_lifecycle": 4,
     "spawn_plan": 7,
     "release_fault_tests": 10,
-    "baseline_recovery": 3
+    "baseline_recovery": 3,
+    "production_release_fault_tests": 9
   },
   "sql_rehearsals": {
     "local": 5,
@@ -27,7 +28,8 @@
     "native/production-build.json": "bd5eea0133e2591d144b14a53b5daf16afa3697989bf1d046b9663b461824fc2"
   },
   "player_qa": "open",
-  "production_deployed": false,
+  "production_deployed": true,
   "local_installation": "PASS: v3 installed and independently verified on LocalDev/test",
-  "runtime_sql_integration": "PASS: real corrected SQL boundary and afterimage using runtime-compatible transport"
+  "runtime_sql_integration": "PASS: real corrected SQL boundary and afterimage using runtime-compatible transport",
+  "production_receipt_sha256": "bbe2c1877cd765f97f1638f9acdffb8af2dae62c3d0f044d5354a40d13626446"
 }
