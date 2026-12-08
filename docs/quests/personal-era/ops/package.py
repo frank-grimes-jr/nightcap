@@ -48,6 +48,22 @@ ZONING_BASE_SHA256='46a55489ddbf070748f19e900f9c74f7f495a80509ad414e79b4d267943d
 def canonical(path):return path.read_bytes().replace(b'\r\n',b'\n')
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 
+def supporting_evidence(review, receipt):
+    """Archive actual probe/object bytes; all supporting pins are raw SHA256."""
+    supporting=review.get('supporting_evidence',{})
+    assert isinstance(supporting,dict)
+    if any(row['outcome']=='REVIEWED_STATIC_CODEGEN' for row in review['units'].values()):
+        assert supporting,'Static codegen review requires actual supporting evidence'
+    evidence={}
+    for relative,pin in supporting.items():
+        assert isinstance(relative,str) and isinstance(pin,str) and re.fullmatch('[0-9a-f]{64}',pin)
+        assert not Path(relative).is_absolute() and '..' not in Path(relative).parts
+        path=receipt.parent/relative
+        assert path.resolve().is_relative_to(receipt.parent.resolve())
+        assert path.is_file() and not path.is_symlink() and sha(path)==pin,relative
+        evidence[relative]=path
+    return evidence
+
 def validate_sources(proof,receipt,source,review_pin,preimage_review_pin):
     assert proof['source_base_ref']==SOURCE_BASE
     assert re.fullmatch('[0-9a-f]{64}',review_pin)
@@ -62,6 +78,7 @@ def validate_sources(proof,receipt,source,review_pin,preimage_review_pin):
     assert proof['preimage_review_sha256']==preimage_review_pin
     preimage_review=json.loads(pinned(proof['preimage_review_file'],preimage_review_pin))
     assert preimage_review['status']=='PASS_BY_REVIEW' and set(preimage_review['units'])==REPLACED
+    evidence.update(supporting_evidence(preimage_review,receipt))
     for name,row in preimage_review['units'].items():
         assert row['shipping_object_sha256']==proof['replaced_units'][name]['before_sha256']
         assert re.fullmatch('[0-9a-f]{64}',row['preimage_object_sha256'])

@@ -4,16 +4,16 @@
   "scope": "Independent LocalDev release tooling source review; no actual native candidate proof, sealing, image preparation or runtime activation certified",
   "files": {
     "docs/quests/personal-era/ops/capture.py": "aa554e857be6c8bce190fecd58a2dd83ddd7ed8a2e5afe497a0657b5b1cf0b7a",
-    "docs/quests/personal-era/ops/package.py": "afdd4513c81840631a02c6e194c5c338367eaa176119c32a8545a012cbc7e435",
+    "docs/quests/personal-era/ops/package.py": "aeebcf3ee3daf6416c0c36bcc128717f4ca385a20ccfca67d326de4b79dde140",
     "docs/quests/personal-era/ops/progression_release.py": "034ba16c9d98a023203eef99e7a9a570b6713734ea7b9575346b766946dc9cf5",
     "docs/quests/personal-era/ops/README.md": "8a29b6c44d2c37265b169a2be3c015750b5a79bc78a42413b80ff895f321023e",
     "docs/quests/personal-era/ops/release_operator.py": "e56ac93ca9259f8c99315188ba0d4ce2d103e8c7282cf50840d22c599e498514",
-    "docs/quests/personal-era/ops/test_release.py": "c6ed199bc78e3e5ebcb71919ee621749f08e11687fc71f00ed2a30be906df847"
+    "docs/quests/personal-era/ops/test_release.py": "972a6ff7a73d5671478ce5a93d8ed8a70ed85fa8f417cb1d8203dd6e7b930bcf"
   },
   "tests": {
     "ops_suite": {
-      "passed": 16,
-      "execution": "Independent rerun of test_release.py"
+      "passed": 17,
+      "execution": "Independent rerun of test_release.py, including raw supporting-evidence requirement/tamper/missing/path-escape rejection after review against7206041f"
     },
     "additional_negative_checks": [
       "compiled_header_mismatch",
