@@ -1,3 +1,4 @@
+#include "zone/nightcap_progression.h"
 #include "../common/item_trade_policy.h"
 #include "../common/cairnwright.h"
 #include "zone/advanced_loot.h"
@@ -1209,6 +1210,12 @@ void Client::OPMemorizeSpell(const EQApplicationPacket* app)
 			std::to_string(spell_min_level).c_str(),
 			spells[m->spell_id].name
 		);
+		return;
+	}
+
+	// Learning remains available early; personal era gates normal spell use.
+	if (m->scribing == memSpellMemorize && !NightcapProgression::AllowsSpell(this, m->spell_id)) {
+		Message(Chat::Red, "Complete your expansion journey before memorizing this spell.");
 		return;
 	}
 

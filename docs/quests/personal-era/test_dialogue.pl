@@ -1,0 +1,59 @@
+use strict;
+use warnings;
+use Test::More;
+
+our ($earned, $fail, @parameters, $query);
+{ package Database;
+  sub new { bless {}, shift }
+  sub prepare { $main::query=$_[1]; die 'offline' if $main::fail; bless {}, 'Statement' }
+}
+{ package Statement;
+  sub execute { shift; @main::parameters=@_; return; }
+  sub fetch_hashref { return {earned=>$main::earned}; }
+}
+{ package FakeClient;
+  sub new { bless {level=>50,id=>42,active=>0,assigned=>0,messages=>[]},shift }
+  sub GetLevel { $_[0]->{level} }
+  sub CharacterID { $_[0]->{id} }
+  sub IsTaskActive { $_[0]->{active} }
+  sub Message { push @{$_[0]->{messages}},$_[2] }
+  sub AssignTask { my ($s,@args)=@_;$s->{arguments}=\@args;$s->{assigned}++;$s->{active}=1 unless $s->{reject};return; }
+}
+{ package FakeNPC;
+  sub new { bless {},shift }
+  sub GetNPCTypeID { 999220 }
+  sub GetID { 123 }
+}
+{ package plugin;
+  require './server-mods/plugins/personal_era.pl';
+}
+
+my $npc=FakeNPC->new();
+$earned=0;
+my $c=FakeClient->new();
+plugin::personal_era_dialogue($c,$npc);
+is($c->{assigned},1,'eligible character offered native quest');
+is_deeply($c->{arguments},[9840,123,1],'native entity ID and level-enforcement binding');
+is_deeply(\@parameters,[42],'character ID bound as parameter');
+like($query,qr/taskid=9840 AND activityid=-1/,'only persisted full-completion credential queried');
+plugin::personal_era_dialogue($c,$npc);
+is($c->{assigned},1,'active task retained; no duplicate assignment');
+like($c->{messages}[-1],qr/hail me again/,'active checkpoint offers native retry guidance');
+$c=FakeClient->new();$earned=1;
+plugin::personal_era_dialogue($c,$npc);
+is($c->{assigned},0,'persisted completion does not reassign');
+like($c->{messages}[-1],qr/server release schedule/,'personal completion does not promise global release');
+$c=FakeClient->new();$earned=0;$c->{level}=49;
+plugin::personal_era_dialogue($c,$npc);
+is($c->{assigned},0,'below level50 refused');
+$c=FakeClient->new();$fail=1;
+{ local $SIG{__WARN__}=sub{};plugin::personal_era_dialogue($c,$npc); }
+is($c->{assigned},0,'database failure refuses offer');
+like($c->{messages}[-1],qr/could not be checked/,'failure is visible without claiming earned');
+$fail=0;$c=FakeClient->new();$c->{reject}=1;
+plugin::personal_era_dialogue($c,$npc);
+like($c->{messages}[-1],qr/could not be added/,'void AssignTask verified through active-task state');
+$c=FakeClient->new();$c->{id}='42 OR 1';
+plugin::personal_era_dialogue($c,$npc);
+is($c->{assigned},0,'malformed identity fails closed');
+done_testing();

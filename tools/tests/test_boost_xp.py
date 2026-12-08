@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 PRELUDE = r'''
 #include <cstdint>
+#include <algorithm>
 #include <iostream>
 #include <map>
 #include <sstream>
@@ -92,6 +93,7 @@ uint32 checked(float value) {
     return static_cast<uint32>(value);
 }
 int checks=0,failures=0;
+namespace NightcapProgression { int LevelCap(Client*,int cap){return cap;} }
 void check(bool result,const char* label) {
     ++checks;
     if(!result) { if(failures<20)std::cerr<<"FAIL "<<label<<"\n"; ++failures; }
@@ -229,7 +231,7 @@ def main():
         test = path / 'test.cpp'
         exe = path / ('test.exe' if os.name == 'nt' else 'test')
         test.write_text(harness)
-        subprocess.run([args.compiler, '-std=c++11', '-O2', '-Wall', '-Wextra',
+        subprocess.run([args.compiler, '-std=c++17', '-O2', '-Wall', '-Wextra',
                         '-Wno-unused-parameter', str(test), '-o', str(exe)], check=True)
         table = path / 'thresholds.txt'
         with table.open('w') as output:
