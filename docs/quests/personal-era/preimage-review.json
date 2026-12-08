@@ -1,0 +1,144 @@
+{
+  "status": "PASS_BY_REVIEW",
+  "reviewer": "/root/acquisition_routes",
+  "reviewed_utc": "2026-12-08T10:17:02.386277+00:00",
+  "target": "LocalDev retained eight-TU beforeimage reconstruction",
+  "source_ref": "46b8d2ebfd601ba615e4c139fc7c96a1de43960d",
+  "units": {
+    "aa": {
+      "shipping_object_sha256": "88e020eb3a0f03c23b140f7f5cdcf31369e9c69146f0a1fb805d1f2f12f78e1d",
+      "preimage_object_sha256": "b1c90c8e60f8c4fd9e6b8e0149bf5b6f51976b0da42b670fbecfc7ed85638bee",
+      "comparison_file": "evidence/aa-comparison.json",
+      "comparison_sha256": "dd3524c20e81f68f8edd58541f64680d0947b9f39ccb2822e1c2bebe48c8921a",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "attack": {
+      "shipping_object_sha256": "35b6ffd91335df3855343540b493715e2c94c5fbfc453ec8ec739b709789ad76",
+      "preimage_object_sha256": "7a522709f9422916cf270733f265bde4c417a53e090e726b92f15a8c682cec0b",
+      "comparison_file": "evidence/attack-comparison.json",
+      "comparison_sha256": "695b7b896d06fe6eae224a790254c6824ab80c2960ac15c4f783c389f73ce017",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "client_packet": {
+      "shipping_object_sha256": "498372cfd079c8a458762c82bc0acd486d9492c0e277fd1d3f8fc3fcb88b3ae5",
+      "preimage_object_sha256": "c925dedf3214d6945330c752f53f42f87a8f21c4d748123439d1aeb125dc2fd7",
+      "comparison_file": "evidence/client_packet-comparison.json",
+      "comparison_sha256": "b952be270434bdc0982a35e0e61fe08542139d6ef4bbde247b6ff7f7e8052703",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "client_process": {
+      "shipping_object_sha256": "481d4d696d48b699841813bf652c936b2c1bbb86865a8809e0c81ffd909dca1e",
+      "preimage_object_sha256": "ac5bc57bb7e0d3e1bed8568919e1541f3a1e466f248d568bf6192d3c248300f3",
+      "comparison_file": "evidence/client_process-comparison.json",
+      "comparison_sha256": "d27bb8b4083b74b6627d674bcea21e3c8870a91e3ce2eb9126d371e215e0f55e",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "effects": {
+      "shipping_object_sha256": "bb2e2e2644c2c2ef9def54c4126052d245a6398702debc06cb5efea85f6c1c30",
+      "preimage_object_sha256": "aeb438bf20288aa09f7efa3d2071ba31e93597b801b13ae25b13fce4c31c8345",
+      "comparison_file": "evidence/effects-comparison.json",
+      "comparison_sha256": "f9be24281065cf1ece99925ef8d3dab16afce55c6a732df04f374e358463e0cb",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "exp": {
+      "shipping_object_sha256": "f22b9d1169ed1f5f5b377130f013d219a413173b3068af2961e68924c6e588a1",
+      "preimage_object_sha256": "113814fd02b9bb04d171c76bb96ab2c240d15fdd04434aef98f9c99375f34dfd",
+      "comparison_file": "evidence/exp-comparison.json",
+      "comparison_sha256": "91fc27cba5113d853b145f7a1c609a9cbf09ba76f12d382b8d727772d37742b9",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "task_client_state": {
+      "shipping_object_sha256": "fb6e600b1d76c7e4f1d6220498c461da1807c1de5e4c3351e62ad207e1ed733f",
+      "preimage_object_sha256": "cdef2690de3739bc3db3f0303aa846b5a626492ec7f479070feb753e1523350b",
+      "comparison_file": "evidence/task_client_state-comparison.json",
+      "comparison_sha256": "854c887eed01c2809c2bd6d2ccb320e628b20afa8937a7de5236aa6dfb1628e4",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    },
+    "zoning": {
+      "shipping_object_sha256": "431ce62eea8066ced91d5cb5f4ab2a58199a6a474f29a5908103781921ac7d4b",
+      "preimage_object_sha256": "4743087c4de6f5cde865ee5eb620704a1f836827918085fb3a67465536e29c4e",
+      "comparison_file": "evidence/zoning-comparison.json",
+      "comparison_sha256": "5cac21254e3fc41e804dd54f6fc726f3d20977e25c84be5ffe2b49670395a96b",
+      "outcome": "REVIEWED_STATIC_CODEGEN",
+      "notes": "Gameplay entrypoints independently match by same symbol name. Remaining constructor code differs; initialized logical state and bounded normal/exception-path review support equivalence, not exact TU identity."
+    }
+  },
+  "supporting_evidence": {
+    "evidence/aa-comparison.json": "dd3524c20e81f68f8edd58541f64680d0947b9f39ccb2822e1c2bebe48c8921a",
+    "evidence/attack-comparison.json": "695b7b896d06fe6eae224a790254c6824ab80c2960ac15c4f783c389f73ce017",
+    "evidence/baseline-static-v3.json": "feafc7bfa2575acbacfc6b950d2a67a376e67e83899b2f94886909bcc0474450",
+    "evidence/client_packet-comparison.json": "b952be270434bdc0982a35e0e61fe08542139d6ef4bbde247b6ff7f7e8052703",
+    "evidence/client_packet-preimage-linked-ctor.txt": "2c26e865d410212a9bc0b2c953f2bd6449e6a1b2845991ad754e0fafc2daf300",
+    "evidence/client_packet-shipping-linked-ctor.txt": "7e31dfcafa77043878c3f92f16d064b0f4d3400f6114c5a18312fb80ddffc29a",
+    "evidence/client_process-comparison.json": "d27bb8b4083b74b6627d674bcea21e3c8870a91e3ce2eb9126d371e215e0f55e",
+    "evidence/constructor-fault.json": "cacc924e1fb22232c19b760eb3c0c4b60d5fbc28e30d892f36d9af2672bdabf5",
+    "evidence/constructor_fault.cpp": "59d8800cf78e468ba662dc42cdd5b587c3feaf8918b836abc25ebc9cf89632f8",
+    "evidence/ctor-all-references-full.json": "260f1a6a4958c3cf30ad49fe11d41edecfdf3e0c59976b12e327f27955178951",
+    "evidence/ctor-all-references.json": "ac052482178916b8221d7e835a8178793e189f3240446ddca27f886b1384d047",
+    "evidence/effects-comparison.json": "f9be24281065cf1ece99925ef8d3dab16afce55c6a732df04f374e358463e0cb",
+    "evidence/effects-preimage-linked-ctor.txt": "837aeff7ea39d1b0167d44974446b55e58a056eb3faddcc52402c42dbadbd7f2",
+    "evidence/effects-shipping-linked-ctor.txt": "c6921e205b5c1c05c2bef9f9ac869417a473ab1cda168088b6ca80b68c4b14c1",
+    "evidence/elf_equivalence.py": "bf802caada2fe5dab8c6bbf27efdf4c305f3127585ef70b573eaf6c965a83427",
+    "evidence/exp-comparison.json": "91fc27cba5113d853b145f7a1c609a9cbf09ba76f12d382b8d727772d37742b9",
+    "evidence/fresh-smoke.json": "9e96e769da50686e62b168d4e4e92a22e2dcce695c699d014216bdc422440380",
+    "evidence/fresh-static-v3.json": "5d40f7e7f1370b3777aec3382a604e18c588f255a774fd62c7de6f0f6d332023",
+    "evidence/independent-constructor-cfg.json": "714384b426b9835f8fbeeb08c5b23643ea3f06821fb85469568df7c8d7f9e31f",
+    "evidence/independent-named-comparison.json": "abbdffe8ce4297975c2e042388463369786b013f79a16f7b306239c8c56ddf66",
+    "evidence/independent-type-contract.json": "db1df408e7613acc687032724bce740537d3832755d5e1268429bc49e04a767c",
+    "evidence/named-gameplay-proof.json": "06d24ff9481951088768f3b701295413baf2758558aace60bd0f100b460e07f4",
+    "evidence/preimage-compiles.json": "d5c1a461f93dfcbc58a35dce8659ea60243fe92ccfbb448b2b1cdeb80df9a574",
+    "evidence/preimage-link-command.json": "96f01a463bade4533e253c8887f41203ba4371b3f93e2017bfc8a40eafde2b30",
+    "evidence/review_constructor_cfg.py": "1bd12535d7ba6f87ebb96d8d3b864176f575b486c9bbb4ab7d9192487a4d87c8",
+    "evidence/rule-layout-proof.json": "84e99566572c85a81f543baa1112faae2e28930cfb56d3bcd2838298c4859d49",
+    "evidence/rule-layout.json": "e3d441c024d016bee59ad8da2688d6577d77f260558b21348177a177d06042b5",
+    "evidence/rule_layout.cpp": "b8d646d22e9cd357021c5a7578bf9157cc8339c054c83ac414310b797c8910dc",
+    "evidence/static-comparison.json": "998a1f8666331672e65659d7ee58379cb4c83aa9d4c52da81dbf14f97e84b102",
+    "evidence/static-constructor-coverage-full.json": "946af6fea4098db0dcafb4e8468baef0816ebd80e127db595e68add79eb90eab",
+    "evidence/static-invocations-v3.json": "40c38bbaab095a4e6ea9a3fa29aa4f3761c07086c3873b719e9ddfed38325bcf",
+    "evidence/static-map-types.json": "43897f3dbed74ed947aca667d7f4af6b7b86f5162ed2b84e13b8b36df02a93e4",
+    "evidence/static_snapshot.py": "0ddb4c642ca808566e138818e06ad9cb1fe5665dc0f450fc144c3a65e1df6421",
+    "evidence/task_client_state-comparison.json": "854c887eed01c2809c2bd6d2ccb320e628b20afa8937a7de5236aa6dfb1628e4",
+    "evidence/type-headers/bodytypes.h": "9ee7f68a2745c9ba934d654f360d172b103f813cb0d331e15277e5437b187b2a",
+    "evidence/type-headers/bot.h": "b59e29a63dffc163e11f86a0a8baae448fde970171859f5c6467971dd0a66ab0",
+    "evidence/type-headers/classes.h": "df2c1df7bd3218260476fcbef9fc13648e4007d84b79bad42b72357a5084ec7c",
+    "evidence/type-headers/deity.h": "6a25cb5c7eae5caa09b292f602092c59c36327cd2bb671b6e6e61ac683de5486",
+    "evidence/type-headers/dialogue_window.h": "a17d98fddab11ca2e238419abcde30992c3aed14ee025c66cc1f46ed5647d6a9",
+    "evidence/type-headers/emu_constants.h": "91bb4b4644a1c0591906d53faaecda85443456b0eea08eec30e548df258c6d5c",
+    "evidence/type-headers/object.h": "4099378a2f63e25034f3cf19a74a69f67fe61bbd6a8016da883dec9199e59707",
+    "evidence/type-headers/rulesys.h": "a7db15a271f5060df0bc853868b27b3fad65db48b47761ab6955de7726a874b5",
+    "evidence/type-headers/ruletypes.h": "17dca09145970355eeb968482a4f42419cda64f509f7e711845ec84747e19a3f",
+    "evidence/type-headers/spdat.h": "c7977ab7b236587b13e2bc110a735032095cc82b994d540397c8ee961c24da56",
+    "evidence/type-headers/types.h": "f8360388925d270b8aeaa9167de5d60fc3d9179f52f291e0f2024a9faafc4e9d",
+    "evidence/zoning-comparison.json": "5cac21254e3fc41e804dd54f6fc726f3d20977e25c84be5ffe2b49670395a96b"
+  },
+  "linked_binaries": {
+    "shipping_stripped": "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc",
+    "shipping_exact_relink_unstripped": "b0957eabb295ea12c0e81550ccdb23cde96c39f296297ba7b79b7f821fc01b9a",
+    "eight_beforeimage_relink": "b3fb866cd63a8feb9de87579baedf1a6fe08bc88dfea2e4bcd0db539cd85e6fb",
+    "candidate_stripped": "83c4e27c8ca71ece42a96cd589e4c1a5183fb196edd08445c6442fc57cde1797"
+  },
+  "independent_checks": [
+    "Verified shipping object hashes against retained predecessor manifest; independently recomputed684 same-named gameplay body/relocation matches.",
+    "Inspected comparator normalization and all eight remaining constructor differences.",
+    "Independently compared441 typed logical static-object hashes and kind maps at asserted main entry; zero unsupported/error identities.",
+    "Verified23 map declarations against8 retained header byte hashes, and3 RuleManager layout header hashes; retained actual headers in evidence.",
+    "Verified full constructor object-reference coverage against capture names; __dso_handle alone excluded as loader address identity.",
+    "Independently obtained linked packet/effects constructor disassemblies and ran conservative direct CFG: normal-reachable call multisets match; packet +12 delete calls and effects -32 delete/+2 Unwind calls are exception-only.",
+    "Reviewed13 paired allocation-failure/normal-destructor samples reported by native builder; same outcomes and127689 normal allocations. These samples were not independently rerun.",
+    "Independently read actual compared linked binary hashes via Docker sha256sum."
+  ],
+  "limits": [
+    "This is scoped behavioral preservation review, not byte-identical translation-unit or complete whole-program equivalence.",
+    "CFG review does not prove every unwind-table edge or every out-of-memory cleanup behavior; allocation sampling is not exhaustive.",
+    "Static capture stops at main before configuration/database access. Native build/smoke and this review do not establish in-game quest acceptance or production validation.",
+    "No runtime installation or production authorization is granted by this receipt. Separate target transplant review and release gates remain applicable."
+  ],
+  "authorship_disclosure": "Reviewer authored normal spell/login hooks in feature source; root separately reviewed those hooks. This review independently examines retained preimages and emitted target transplant, not self-attestation of feature behavior."
+}

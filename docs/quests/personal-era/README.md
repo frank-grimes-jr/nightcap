@@ -51,7 +51,10 @@ Production-policy tests and actual LocalDev availability are distinct evidence.
 The manifest currently marks only Classic release-ready. Before releasing Kunark,
 review its spell/AA additions and next progression quest, regenerate the native
 policy, and validate the paired release. Unreviewed eras fail the declarative
-era preflight. Before era6, approve an obtainable legacy Yael objective route;
+era preflight. Introducing AA ranks with a later personal era also requires
+reprojecting usable ranks, bonuses and AA UI when permission changes; this first
+release preserves the existing era0 pool and does not certify that future path.
+Before era6, approve an obtainable legacy Yael objective route;
 his current public spawn ends at era5. Do not run historical apply-era lifecycle
 commands against the production-matched runtime without the maintained release
 operator and current deployment instructions.

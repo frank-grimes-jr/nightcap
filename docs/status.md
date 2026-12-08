@@ -13,6 +13,11 @@ isolated SQL checks pass; shipping-build validation remains in progress. No
 progression runtime installation or main promotion is claimed.
 [Contract and exact in-game QA](quests/personal-era/README.md).
 
+Build provenance also identified a pre-existing AA parity difference: the retained
+LocalDev object contains an older1,845-rank allowlist, while the production policy
+contains2,112. This scoped release preserves the LocalDev baseline; parity review
+is separate pending work, not a reason to silently change ranks or custom behavior.
+
 ## December 7, 2026 - Master Yael restored on production
 
 Restore one public Hole encounter for existing NPC39138, retaining its six
