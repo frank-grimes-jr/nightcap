@@ -264,6 +264,23 @@ class ProgressionContracts(unittest.TestCase):
             with self.assertRaises((AssertionError,KeyError)):obj.assert_task_rules({'unchanged':True})
         with self.assertRaises(AssertionError):obj.assert_task_rules({'changed':True})
 
+    def test_static_codegen_supporting_probe_is_required_and_raw_pinned(self):
+        import package
+        temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
+        stage=Path(temporary.name);receipt=stage/'build.json'
+        review={'units':{'aa':{'outcome':'REVIEWED_STATIC_CODEGEN'}}}
+        with self.assertRaisesRegex(AssertionError,'supporting evidence'):
+            package.supporting_evidence(review,receipt)
+        probe=stage/'actual-probe.bin';probe.write_bytes(b'\x00\xff\r\nactual initialized data')
+        review['supporting_evidence']={'actual-probe.bin':release.sha(probe)}
+        self.assertEqual(package.supporting_evidence(review,receipt),{'actual-probe.bin':probe})
+        probe.write_bytes(b'\x00\xff\nactual initialized data')
+        with self.assertRaises(AssertionError):package.supporting_evidence(review,receipt)
+        probe.unlink()
+        with self.assertRaises(AssertionError):package.supporting_evidence(review,receipt)
+        review['supporting_evidence']={'../outside':'a'*64}
+        with self.assertRaises(AssertionError):package.supporting_evidence(review,receipt)
+
     def test_native_source_binding_reproduces_patch_and_rejects_tampering(self):
         import difflib
         import hashlib
