@@ -1,3 +1,4 @@
+#include "nightcap_progression.h"
 #include "zone/dungeon_service.h"
 #include "zone/earned_titles.h"
 #include "common/warhelm_policy.h"
@@ -3170,6 +3171,7 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 
 	m_combat_record.Stop();
 	NightcapTitles::RecordKill(this, give_exp_client, hunt_owned || is_merchant || is_ldon_treasure || IsQueuedForCorpse() || NightcapAshen::Transient(GetNPCTypeID()));
+	NightcapProgression::RecordKill(this, give_exp_client, hunt_owned || is_merchant || is_ldon_treasure || IsQueuedForCorpse() || NightcapAshen::Transient(GetNPCTypeID()));
 
 	if (give_exp_client && !IsCorpse()) {
 		const auto& v = give_exp_client->GetRaidOrGroupOrSelf(true);

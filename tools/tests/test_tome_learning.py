@@ -177,13 +177,13 @@ CASES = (
 class TomeLearning(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        effects = (SOURCE_ROOT / "zone/effects.cpp").read_text()
+        effects = (SOURCE_ROOT / "zone/effects.cpp").read_text(encoding='utf-8')
         methods = effects[effects.index("bool Client::TrainDiscipline("):
                           effects.index("bool Client::MemorizeSpellFromItem(")]
-        mods = (SOURCE_ROOT / "zone/client_mods.cpp").read_text()
+        mods = (SOURCE_ROOT / "zone/client_mods.cpp").read_text(encoding='utf-8')
         methods += function(mods, "std::vector<uint8> Client::GetMulticlassList()")
         methods += function(mods, "uint8 Client::GetSpellMinLevel(")
-        packet = (SOURCE_ROOT / "zone/client_packet.cpp").read_text()
+        packet = (SOURCE_ROOT / "zone/client_packet.cpp").read_text(encoding='utf-8')
         marker = packet.index("!RuleB(Skills, RequireTomeHandin)")
         start = packet.rfind("if (", 0, marker)
         dispatch = function(packet[start:], "if (")
@@ -192,6 +192,7 @@ class TomeLearning(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         path = Path(cls.temp.name)
         shutil.copyfile(SOURCE_ROOT / "common/spell_class_catalog.h", path / "spell_class_catalog.h")
+        shutil.copyfile(SOURCE_ROOT / "common/cairnwright.h", path / "cairnwright.h")
         (path / "test.cpp").write_text(FIXTURE + methods + SCENARIOS)
         cls.binary = path / "test.exe"
         if os.name == "nt":

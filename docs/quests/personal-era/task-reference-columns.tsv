@@ -1,0 +1,9 @@
+character_activities	taskid
+character_enabledtasks	taskid
+character_tasks	taskid
+character_task_timers	task_id
+completed_shared_tasks	task_id
+completed_tasks	taskid
+shared_tasks	task_id
+tasksets	taskid
+task_activities	taskid

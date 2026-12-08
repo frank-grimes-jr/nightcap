@@ -2,6 +2,22 @@
 
 Update shared definitions for existing copies and future rewards across all four bands. Match inventory art to the worn plate set, leather and robe exceptions, accessory slots and held models. Preserve stats, access, item IDs and saved instances. The matching zone contract and rebuilt item cache must ship together. The temporary migration, rollback, 36 dungeon and five stat checks passed. Installation and player QA pending. [Scope and in-game checks](dungeons/appearance-20261208/README.md).
 
+## December 7, 2026 - Personal expansion progression candidate
+
+The Road to Kunark tracks Nagafen, Vox, Yael and either Innoruuk or Cazic-Thule,
+then a return to the Ancient Chronicler, in the Quest window. Persisted completion
+controls personal zones, cap, normal spells and curated AAs under the server era.
+Preserve current Classic permissions, early spell storage, earned XP and custom
+content. Unknown future release manifests fail closed. Source, native excerpt and
+isolated SQL checks and independently reviewed shipping-build validation pass. No
+progression runtime installation or main promotion is claimed.
+[Contract and exact in-game QA](quests/personal-era/README.md).
+
+Build provenance also identified a pre-existing AA parity difference: the retained
+LocalDev object contains an older1,845-rank allowlist, while the production policy
+contains2,112. This scoped release preserves the LocalDev baseline; parity review
+is separate pending work, not a reason to silently change ranks or custom behavior.
+
 ## December 7, 2026 - Master Yael restored on production
 
 Restore one public Hole encounter for existing NPC39138, retaining its six
