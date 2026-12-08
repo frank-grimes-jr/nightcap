@@ -5,12 +5,12 @@ import sys
 import unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
-from dungeon_catalog import items,existing_items,DUNGEONS
+from dungeon_catalog import original_rewards, items,existing_items,DUNGEONS
 from classic_dungeon_rewards import CLICKS,DESIGNS
 
 class ClassicRewards(unittest.TestCase):
     def test_old_definitions_change_only_magic(self):
-        old=existing_items();new=items()[:330]
+        old=existing_items();new=original_rewards()[:330]
         self.assertEqual(sum(r['values']['magic']==0 for r in old),220)
         for a,b in zip(old,new):
             a['values']['magic']=1

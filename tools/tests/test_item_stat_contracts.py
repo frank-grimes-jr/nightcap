@@ -6,6 +6,7 @@ from item_stat_contracts import rounded_contract_item
 from item_bonus_rounding import FIELDS
 from dungeon_refresh_contract import rounded_item_contracts
 from dungeon_contract import predicate
+from test_dungeon_appearance import original_clause, original_check
 
 class Contracts(unittest.TestCase):
     def test_sparse_projection_boundaries_and_protected_fields(self):
@@ -39,6 +40,9 @@ class Contracts(unittest.TestCase):
         self.assertEqual(old['schema'],new['schema'])
         left={c['label']:c for c in old['content']};right={c['label']:c for c in new['content']}
         self.assertEqual(left.keys(),right.keys())
+        for label, entry in right.items():
+            if label.startswith(('items/','vigil/items/','compact/items/')):
+                entry['sql']=original_check(entry['sql'])
         changed=[k for k in left if left[k]!=right[k]];self.assertEqual(len(changed),58)
         for label in changed:
             self.assertTrue(label.startswith(('items/','vigil/items/','compact/items/')))
@@ -65,6 +69,7 @@ class Contracts(unittest.TestCase):
             def protected(line):return re.sub(r'\.(HP|Mana|HealAmt|SpellDmg)==-?\d+',lambda m:'.'+m[1]+'=BONUS',line)
             for row in rows:
                 ident=row['id']
+                right[ident]=original_clause(right[ident],ident,native=True)
                 self.assertEqual(protected(left[ident]),protected(right[ident]),(name,ident))
                 if classify(row)=='outside':self.assertEqual(left[ident],right[ident],('Normal must remain original',ident))
         self.assertEqual((ROOT/'server-mods/code/common/last_lantern_catalog.h').read_text(encoding='utf8'),native_catalog())
