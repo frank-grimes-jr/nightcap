@@ -23,7 +23,8 @@ automatic server-era release, retroactive title-counter credit, additional item
 or stat rewards, public wiki publication, or production progression deployment.
 Only Classic is marked release-ready; future release manifests must be reviewed.
 
-Still open: native shipping-source reconstruction/build, paired LocalDev runtime
+Native shipping-source reconstruction, build and independent preservation review
+pass; see the native evidence README. Still open: paired LocalDev runtime
 installation and independent verification, then visible Quest-window and encounter
 acceptance. The test QA spike is in docs/quests/personal-era/README.md. Promotion
 of this new feature to main/production requires owner approval.

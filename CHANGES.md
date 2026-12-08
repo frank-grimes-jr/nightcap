@@ -5,7 +5,7 @@ then a return to the Ancient Chronicler, in the Quest window. Persisted completi
 controls personal zones, cap, normal spells and curated AAs under the server era.
 Preserve current Classic permissions, early spell storage, earned XP and custom
 content. Unknown future release manifests fail closed. Source, native excerpt and
-isolated SQL checks pass; shipping-build validation remains in progress. No
+isolated SQL checks and independently reviewed shipping-build validation pass. No
 progression runtime installation or main promotion is claimed.
 [Contract and exact in-game QA](docs/quests/personal-era/README.md).
 
