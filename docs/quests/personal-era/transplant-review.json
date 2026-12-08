@@ -1,0 +1,81 @@
+{
+  "reviewer": "/root/acquisition_routes",
+  "reviewed_utc": "2026-12-08T09:56:08.972631+00:00",
+  "status": "PASS_SCOPED_SOURCE_TRANSPLANT",
+  "source_ref": "46b8d2ebfd601ba615e4c139fc7c96a1de43960d",
+  "target": "LocalDev retained source/object generation",
+  "independent_actions": [
+    "Read all eight emitted target patches and matched changes to reviewed feature semantics.",
+    "Verified raw before/after/patch artifact hashes.",
+    "Independently replayed unified hunks with exact old-line and context assertions; reconstructed after sources exactly.",
+    "Compared three added files to frozen repository source using explicit LF normalization.",
+    "Read actual retained VFS from build container; compared entire map to candidate. Seven existing TU mappings changed, zoning.cpp added, three new module/header mappings added; no other mappings changed."
+  ],
+  "preservation": [
+    "LocalDev AA source retains existence-only RequiredLevel check and existing1845-rank underlying policy; no replacement with production source.",
+    "Client packet retains target-specific source outside reviewed login/normalspell hunks.",
+    "No Client/NPC class-layout modification or existing API header replacement."
+  ],
+  "units": {
+    "aa": {
+      "source_before_raw_sha256": "ed5c561db40e81ef6126bc9a6fbbe6434401c2199ca2567c3acabc133fa07532",
+      "source_after_raw_sha256": "a8f7dd2f1fa0674c65b959eb76e5f6f2a52427af8ca9142d92aa5b0efe297e89",
+      "patch_raw_sha256": "400deeeebfde59dad2a117befb04061ceb4c00a4e3ff5d3ea4584d124f3906e9",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "attack": {
+      "source_before_raw_sha256": "c0d2c6decd369f7e183b872902220faea8c40331125609dd9a67c775d9fae18f",
+      "source_after_raw_sha256": "73bb9eb0ca5807fc7b564c4cf461dc810a1ea039d4f0b5f40cac5eee6bc308f6",
+      "patch_raw_sha256": "64e591d1b790e190a2925b6b2ba745282a4ce910bc2935e441f496d90ed44a81",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "client_packet": {
+      "source_before_raw_sha256": "6cd6ea870d047ca7e5e92b3719dcde23d5eaab137c5f5018ee31af8b3f83d2ac",
+      "source_after_raw_sha256": "99459f6fbec1e6789662d318f729a1b0e2abf6d00ac4822425ab0b529afd3f35",
+      "patch_raw_sha256": "7535e393ff24928240c5bc996c38fdd7899b2b7054e4e0bad134d57c1597403a",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "client_process": {
+      "source_before_raw_sha256": "7feb140d378ccb0a9c96f66143d9a3173b187e7e5eecb1dd163984a72f0348fd",
+      "source_after_raw_sha256": "f3bdf10900afa88aaaacecf6a845bb88c7f4c34a2d152b89a291349e2fc561f8",
+      "patch_raw_sha256": "129cb99a48c9101c045804ad2987351e61d42d9ce1d06fd6ab7682959c32ce9f",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "effects": {
+      "source_before_raw_sha256": "48da8b57e4fafa277914e0dd8b6b3ef22fcee57333102485f8da58f30cd1a49b",
+      "source_after_raw_sha256": "8236431ed629ce8c1e7bf8c4c6e682fe17b59cc1df22f744be32f6dd077f1eb8",
+      "patch_raw_sha256": "1605c16af525259c51ffe940aea208edbcf13510fc522af7c07d9db7249a7b10",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "exp": {
+      "source_before_raw_sha256": "3478912b1858bb6875da4f754a82c1c8e0f05aefafe769a68654dfc818b0ffa5",
+      "source_after_raw_sha256": "b65fe73dd754ce276fb0f3215849c8fa01a9bbebee6f335b62017d17dae1d764",
+      "patch_raw_sha256": "4595b9cfa62cbd2f83e4a4c25be7d10a38006f72d82262afd3d1269747d1c898",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "task_client_state": {
+      "source_before_raw_sha256": "917a64ff7ac0bd5f45d79932f033c66b3506a3fcd4171f712b38f8858174965a",
+      "source_after_raw_sha256": "abc8eae8c99d959d71be020e07bba1f14e6d2ca0900ae3c8625c2d1816ccbdf7",
+      "patch_raw_sha256": "d713e8ffd8fc62cc5811467cb30663949b5cd19878df4fad28b7f8f81b11b95c",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    },
+    "zoning": {
+      "source_before_raw_sha256": "46a55489ddbf070748f19e900f9c74f7f495a80509ad414e79b4d267943d119d",
+      "source_after_raw_sha256": "306e551de629fdb37d898c8718a6770110414bc58b352c8fc7dd83df1638e046",
+      "patch_raw_sha256": "babfc90152aeb39098aeb9d212a9a8915602498d655bba0cb7764384660a74a1",
+      "status": "PASS_EXACT_TARGET_TRANSPLANT"
+    }
+  },
+  "artifacts": {
+    "artifacts\\personal-progression\\native\\local-v1\\transplant-review.json": "199c685a08fc2298aab0f0891d0808d16c0a39c6bb4ecbb5c0c1a57e13a5302e",
+    "artifacts\\personal-progression\\native\\local-v1\\vfs.json": "8c26dce37e8ef4c3c73b21bdf370595fb8a36a432bcf991cdc8abd5c465272f3",
+    "docs\\quests\\personal-era\\preimage-review-evidence\\transplant-independent-replay.json": "31d3d9382ed73d2bb11678cba07ac69e4cae8e2507098911914eba74c93f3acf",
+    "docs\\quests\\personal-era\\preimage-review-evidence\\vfs-independent-delta.json": "76687a3c5ce7a608e03f40f8a93cd9392155946fafdf72cf7140267d5ae39390"
+  },
+  "boundaries": [
+    "This approves exact target source edits only; no object semantic-equivalence or installation approval.",
+    "Eight changed static constructors in recompiled beforeimages require separate preimage review.",
+    "Reviewer authored representative normalspell/login hooks; root separately reviewed those source changes.",
+    "Candidate compile/link, startup, runtime validation and player QA are separate gates."
+  ]
+}
