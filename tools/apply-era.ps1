@@ -20,6 +20,10 @@ $Ini     = Join-Path $Root 'Client_RoF2_Dev\everquest_rof2\eqclient.ini'
 $AAOpen  = if ($Era.aa_open) { 'false' } else { 'true' }   # rule is UseCurrentExpansionAAOnly (inverted)
 $Luclin  = if ($Era.luclin_models) { 'FALSE' } else { 'TRUE' } # ini key is AllLuclinPcModelsOff (inverted)
 
+if ($Era.personal_era_policy -ne 'config/personal-era-policy.json') { throw 'Missing or unsupported personal-era progression manifest.' }
+python -B (Join-Path $Root 'tools/personal_era_policy.py') --check --era $Era.expansion --max-level $Era.max_level
+if ($LASTEXITCODE -ne 0) { throw 'Personal-era release policy is incomplete or stale; no era changes applied.' }
+
 if ($Era.sympathetic_policy -ne 'config/sympathetic-eras.json') { throw 'Missing or unknown sympathetic rank policy.' }
 python -B (Join-Path $Root 'tools/sympathetic_eras.py') --check --era $Era.expansion
 if ($LASTEXITCODE -ne 0) { throw 'Sympathetic rank policy differs from its native header. Check the staged source before applying the era.' }

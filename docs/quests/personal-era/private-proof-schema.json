@@ -1,0 +1,156 @@
+{
+  "nightcap_dungeon_runs": {
+    "create": "CREATE TABLE `nightcap_dungeon_runs` (\n  `run_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `instance_id` smallint(5) unsigned NOT NULL,\n  `instance_start` bigint(20) unsigned NOT NULL,\n  `zone_id` int(10) unsigned NOT NULL,\n  `owner_id` int(10) unsigned NOT NULL,\n  `mode` tinyint(3) unsigned NOT NULL,\n  `seed` bigint(20) unsigned NOT NULL,\n  `revision` bigint(20) unsigned NOT NULL,\n  `expires_at` bigint(20) unsigned NOT NULL,\n  `retired` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  `final_killed_at` bigint(20) unsigned NOT NULL DEFAULT 0,\n  `final_x` float NOT NULL DEFAULT 0,\n  `final_y` float NOT NULL DEFAULT 0,\n  `final_z` float NOT NULL DEFAULT 0,\n  `loot_rights` varchar(100) NOT NULL DEFAULT '',\n  PRIMARY KEY (`run_id`),\n  UNIQUE KEY `instance_generation` (`instance_id`,`instance_start`),\n  KEY `owner_runs` (`owner_id`,`zone_id`,`expires_at`),\n  CONSTRAINT `CONSTRAINT_1` CHECK (`mode` in (0,1) and `retired` in (0,1))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
+    "columns": [
+      [
+        "run_id",
+        "char(36)",
+        "NO",
+        "PRI",
+        "NULL",
+        ""
+      ],
+      [
+        "instance_id",
+        "smallint(5) unsigned",
+        "NO",
+        "MUL",
+        "NULL",
+        ""
+      ],
+      [
+        "instance_start",
+        "bigint(20) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "zone_id",
+        "int(10) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "owner_id",
+        "int(10) unsigned",
+        "NO",
+        "MUL",
+        "NULL",
+        ""
+      ],
+      [
+        "mode",
+        "tinyint(3) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "seed",
+        "bigint(20) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "revision",
+        "bigint(20) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "expires_at",
+        "bigint(20) unsigned",
+        "NO",
+        "",
+        "NULL",
+        ""
+      ],
+      [
+        "retired",
+        "tinyint(3) unsigned",
+        "NO",
+        "",
+        "0",
+        ""
+      ],
+      [
+        "final_killed_at",
+        "bigint(20) unsigned",
+        "NO",
+        "",
+        "0",
+        ""
+      ],
+      [
+        "final_x",
+        "float",
+        "NO",
+        "",
+        "0",
+        ""
+      ],
+      [
+        "final_y",
+        "float",
+        "NO",
+        "",
+        "0",
+        ""
+      ],
+      [
+        "final_z",
+        "float",
+        "NO",
+        "",
+        "0",
+        ""
+      ],
+      [
+        "loot_rights",
+        "varchar(100)",
+        "NO",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "nightcap_dungeon_kills": {
+    "create": "CREATE TABLE `nightcap_dungeon_kills` (\n  `run_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n  `character_id` int(10) unsigned NOT NULL,\n  `boss_id` int(10) unsigned NOT NULL,\n  PRIMARY KEY (`run_id`,`character_id`,`boss_id`),\n  CONSTRAINT `nightcap_dungeon_kills_ibfk_1` FOREIGN KEY (`run_id`) REFERENCES `nightcap_dungeon_runs` (`run_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci",
+    "columns": [
+      [
+        "run_id",
+        "char(36)",
+        "NO",
+        "PRI",
+        "NULL",
+        ""
+      ],
+      [
+        "character_id",
+        "int(10) unsigned",
+        "NO",
+        "PRI",
+        "NULL",
+        ""
+      ],
+      [
+        "boss_id",
+        "int(10) unsigned",
+        "NO",
+        "PRI",
+        "NULL",
+        ""
+      ]
+    ]
+  }
+}

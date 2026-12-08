@@ -1,4 +1,5 @@
 #include "zone/earned_titles.h"
+#include "zone/nightcap_progression.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2003 EQEMu Development Team (http://eqemulator.net)
 
@@ -515,6 +516,7 @@ uint64 Client::CalculateLevelBasedAAExp(uint64 full_xp, uint64 level_xp)
 	if (GetClientMaxLevel()) {
 		max_level = GetClientMaxLevel();
 	}
+	max_level = NightcapProgression::LevelCap(this, max_level);
 	return AAProgression::Award(full_xp, level_xp, GetEXP(), GetLevel(),
 		std::clamp(max_level, 1, 126), m_epp.perAA,
 		PassiveAAPercent(),
@@ -637,6 +639,18 @@ void Client::SetEXP(ExpSource exp_source, uint64 set_exp, uint64 set_aaxp, bool 
 	if (max_AAXP == 0 || GetEXPForLevel(GetLevel()) == 0xFFFFFFFF) {
 		Message(Chat::Red, "Error in Client::SetEXP. EXP not set.");
 		return; // Must be invalid class/race
+	}
+	int level_cap = RuleI(Character, MaxExpLevel);
+	if (level_cap <= 0) { level_cap = RuleI(Character, MaxLevel); }
+	if (GetClientMaxLevel()) { level_cap = GetClientMaxLevel(); }
+	level_cap = NightcapProgression::LevelCap(this, level_cap);
+	const uint16 max_level = std::clamp(level_cap, 1, 126) + 1;
+	const bool already_above_cap = GetLevel() >= max_level;
+	// A missing credential or lower cap must not confiscate earned XP/levels.
+	// Freeze new normal gains above cap, but retain ordinary death/rez semantics.
+	if (already_above_cap && !isrezzexp && set_exp > current_exp) {
+		set_exp = current_exp;
+		total_add_exp = set_exp + set_aaxp;
 	}
 
 	uint32 i = 0;
@@ -817,28 +831,15 @@ void Client::SetEXP(ExpSource exp_source, uint64 set_exp, uint64 set_aaxp, bool 
 		//Message(Chat::Yellow, "You now have %d skill points available to spend.", m_pp.aapoints);
 	}
 
-	uint8 max_level = RuleI(Character, MaxExpLevel) + 1;
-
-	if (max_level <= 1) {
-		max_level = RuleI(Character, MaxLevel) + 1;
+	if (!already_above_cap && check_level >= max_level) {
+		check_level = max_level - 1;
+		set_exp = std::min(set_exp, uint64(GetEXPForLevel(max_level)));
+	} else if (already_above_cap && !isrezzexp && check_level > GetLevel()) {
+		// A previously full XP bar is retained, not converted into a new level.
+		check_level = GetLevel();
 	}
 
-	auto client_max_level = GetClientMaxLevel();
-	if (client_max_level) {
-		max_level = client_max_level + 1;
-	}
-
-	if (check_level > max_level) {
-		check_level = max_level;
-
-		if (RuleB(Character, KeepLevelOverMax)) {
-			set_exp = GetEXPForLevel(GetLevel()+1);
-		} else {
-			set_exp = GetEXPForLevel(max_level);
-		}
-	}
-
-	if ((GetLevel() != check_level) && !(check_level >= max_level)) {
+	if ((GetLevel() != check_level) && (already_above_cap || check_level < max_level)) {
 		char val1[20]={0};
 		if (level_increase) {
 			if (level_count == 1) {
@@ -868,7 +869,7 @@ void Client::SetEXP(ExpSource exp_source, uint64 set_exp, uint64 set_aaxp, bool 
 	}
 
 	//If were at max level then stop gaining experience if we make it to the cap
-	if (GetLevel() == max_level - 1){
+	if (!already_above_cap && GetLevel() == max_level - 1){
 		uint32 expneeded = GetEXPForLevel(max_level);
 		if (set_exp > expneeded) {
 			set_exp = expneeded;

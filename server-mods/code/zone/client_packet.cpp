@@ -1,3 +1,4 @@
+#include "zone/nightcap_progression.h"
 #include "common/visible_ornaments.h"
 #include "common/imitate_death.h"
 #include "zone/earned_titles.h"
@@ -1022,7 +1023,7 @@ void Client::CompleteConnect()
 	// enforce some rules..
 	if (!CanEnterZone()) {
 		LogInfo("Kicking character [{}] from zone, not allowed here (missing requirements)", GetCleanName());
-		GoToBind();
+		if (!NightcapProgression::EvacuateIfLocked(this)) { GoToBind(); }
 		return;
 	}
 	NightcapTitles::RequestCheck(this);
@@ -1327,6 +1328,7 @@ void Client::Handle_Connect_OP_ZoneEntry(const EQApplicationPacket *app)
 
 	uint32 cid = CharacterID();
 	character_id = cid; /* Global character_id reference */
+	NightcapProgression::Invalidate(CharacterID());
 
 	/* Flush and reload factions */
 	database.RemoveTempFactions(this);
@@ -4503,6 +4505,11 @@ void Client::Handle_OP_CastSpell(const EQApplicationPacket *app)
 		if (required_level == UINT8_MAX || GetLevel() < required_level) {
 			InterruptSpell(spell_to_cast);
 			Message(Chat::Red, "Your selected classes cannot cast this spell at your current level.");
+			return;
+		}
+		if (!NightcapProgression::AllowsSpell(this, spell_to_cast)) {
+			InterruptSpell(spell_to_cast);
+			Message(Chat::Red, "Complete your expansion journey before casting this spell.");
 			return;
 		}
 		if (IsValidSpell(spell_to_cast)) {

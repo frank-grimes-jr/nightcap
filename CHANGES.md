@@ -1,3 +1,14 @@
+## December 7, 2026 - Personal expansion progression candidate
+
+The Road to Kunark tracks Nagafen, Vox, Yael and either Innoruuk or Cazic-Thule,
+then a return to the Ancient Chronicler, in the Quest window. Persisted completion
+controls personal zones, cap, normal spells and curated AAs under the server era.
+Preserve current Classic permissions, early spell storage, earned XP and custom
+content. Unknown future release manifests fail closed. Source, native excerpt and
+isolated SQL checks and independently reviewed shipping-build validation pass. No
+progression runtime installation or main promotion is claimed.
+[Contract and exact in-game QA](docs/quests/personal-era/README.md).
+
 ## December 7, 2026 - Master Yael restored on production
 
 Restore one public Hole encounter for existing NPC39138, retaining its six

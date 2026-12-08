@@ -1,0 +1,57 @@
+{
+  "status": "PASS_CODE_REVIEW",
+  "review_date": "2026-12-08",
+  "scope": "Independent LocalDev release tooling source review; no actual native candidate proof, sealing, image preparation or runtime activation certified",
+  "files": {
+    "docs/quests/personal-era/ops/capture.py": "aa554e857be6c8bce190fecd58a2dd83ddd7ed8a2e5afe497a0657b5b1cf0b7a",
+    "docs/quests/personal-era/ops/package.py": "aeebcf3ee3daf6416c0c36bcc128717f4ca385a20ccfca67d326de4b79dde140",
+    "docs/quests/personal-era/ops/progression_release.py": "034ba16c9d98a023203eef99e7a9a570b6713734ea7b9575346b766946dc9cf5",
+    "docs/quests/personal-era/ops/README.md": "8a29b6c44d2c37265b169a2be3c015750b5a79bc78a42413b80ff895f321023e",
+    "docs/quests/personal-era/ops/release_operator.py": "e56ac93ca9259f8c99315188ba0d4ce2d103e8c7282cf50840d22c599e498514",
+    "docs/quests/personal-era/ops/test_release.py": "972a6ff7a73d5671478ce5a93d8ed8a70ed85fa8f417cb1d8203dd6e7b930bcf"
+  },
+  "tests": {
+    "ops_suite": {
+      "passed": 17,
+      "execution": "Independent rerun of test_release.py, including raw supporting-evidence requirement/tamper/missing/path-escape rejection after review against7206041f"
+    },
+    "additional_negative_checks": [
+      "compiled_header_mismatch",
+      "added_source_mismatch",
+      "wrong_source_base",
+      "post_open_refuses_tasksets",
+      "post_open_refuses_shared_tasks",
+      "post_open_refuses_completed_shared_tasks"
+    ],
+    "additional_execution": "Actual validate_sources with reviewed synthetic native fixture and real git apply; only git show fixture inputs mocked. TaskProjection exercised directly with SQL result doubles."
+  },
+  "resolved_findings": [
+    {
+      "issue": "Native proof lacked source/header binding",
+      "resolution": "Explicit root-pinned transplant and preimage reviews; committed source/delta/new-header pins; independently reproduced exact per-TU patches; archived comparison/preimage/postimage/patch files; 8 replaced/136 retained/145 final input checks."
+    },
+    {
+      "issue": "Receipt publication lacked durable directory boundary",
+      "resolution": "Fsynced staging plus exclusive Windows MoveFileExW WRITE_THROUGH; POSIX exclusive hardlink and directory fsync; pending/duplicate fences tested."
+    }
+  ],
+  "reviewed_controls": [
+    "Current Yael manifest and full flat helper authentication",
+    "Fresh remote test ancestry via retained binary.ancestry; no handwritten proof",
+    "Exact compiler v3 SQL and 20-case rehearsal pair binding",
+    "Full unrelated task-row hashes and schemas; all8 reserved-ID references checked",
+    "Full quest/plugin/module tree with modes; only two exact paths changed; stopped preimages retained before writes",
+    "Stopped full PEQ backup, native/item/cache/AA/global-rule/player/market preservation",
+    "Locked boot without stopped-world RPC; failures held; terminal or pending state not replayed",
+    "Full afterimage and independent post-start receipt; only valid personal progress allowed after admission"
+  ],
+  "unresolved_blocking_code_findings": [],
+  "remaining_gates": [
+    "Actual native proof and target-specific source transplant/preimage review still required; synthetic tests do not establish native candidate correctness",
+    "Exact committed source seal and fresh runtime/branch checks required before local installation",
+    "In-game Quest UI, encounter credit, failure retry and progression acceptance remain open",
+    "No production operator or promotion authorized by this LocalDev code review"
+  ],
+  "baseline_boundary": "LocalDev retains its actual 1845 permitted AA ranks; production has2112. This review does not establish or introduce full production parity.",
+  "runtime_actions": "None"
+}

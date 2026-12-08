@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "Source/plugin and isolated public-schema SQL tests; not deployed or owner accepted",
+  "python_tests": 6,
+  "perl_dialogue_assertions": 13,
+  "perl_syntax": [
+    "personal_era.pl",
+    "The_Ancient_Chronicler.pl"
+  ],
+  "sql_version": "v3",
+  "historical_sql": "v2 omitted character_enabledtasks and is not release authority",
+  "sql": {
+    "local": {
+      "cases": 20,
+      "package": "artifacts/expansion-unlock/task-local-v3",
+      "hashes": {
+        "before.json": "8c28d4012a595d06ae18306beb193f39f4a704978c160138d219f48977f859db",
+        "after.json": "08eb2352b3b72a776524c11084f9d3b3437004e2787ff85c34aba9db9a762dcd",
+        "forward.sql": "a0e004c98e5b60b9eebf1de21d1fe001771fbeafb94c2f42fc34b49ce8f906d0",
+        "rollback.sql": "ff25fbb77babc025f2f4f421a245d442143a4d81080a220a661c673a9f0d00f1"
+      }
+    },
+    "production": {
+      "cases": 20,
+      "package": "artifacts/expansion-unlock/task-production-v3",
+      "hashes": {
+        "before.json": "55080259ad5eb7d74198cc7b3d5da4447d34a67a2dff38c68ff8c773ecfa38d0",
+        "after.json": "ec7cc9abee435304497ccbab8bdc215f9c11f5980de2ee95594b667f22211a2f",
+        "forward.sql": "a0e004c98e5b60b9eebf1de21d1fe001771fbeafb94c2f42fc34b49ce8f906d0",
+        "rollback.sql": "ff25fbb77babc025f2f4f421a245d442143a4d81080a220a661c673a9f0d00f1"
+      }
+    }
+  },
+  "private_proof_sql_cases": 10,
+  "native_gameplay_tests": "Owned separately; this evidence does not certify Quest UI or native encounter acceptance",
+  "source_hashes": {
+    "tools/personal_era_tasks.py": "abafd0e748367980908011575550c9f97f11d211cee6c3f6c1bc32de4b5a2eab",
+    "tools/tests/test_personal_era_tasks.py": "ec9ba88d5965b7622ca54f06f0df04c58a80ae3bdc3e58ceee1649eaf349af20",
+    "server-mods/plugins/personal_era.pl": "f5299571ec902d5735df65eb37224dc125fec04f3b24f283e50d311d1d4fa021",
+    "server-mods/quests/ecommons/The_Ancient_Chronicler.pl": "aab298f52193a1aba2bcec88755b04a4e6f5c4b0b267158a1940f3a9474f1e1a",
+    "docs/quests/personal-era/test_dialogue.pl": "ec5f2e3af6b5732baf9e1d7775412e34051909b10303e04a64e29e1da6bd83f7",
+    "docs/quests/personal-era/rehearse_tasks.py": "cb2c3951b614e4347fa61049df10cc8cae313bb4edc4858cee796798c37b1cac",
+    "docs/quests/personal-era/rehearse_private_proof.py": "7b93459736ed9882d74435492d0c84e9365908cfa901b76c08179b6b8ce36748"
+  }
+}

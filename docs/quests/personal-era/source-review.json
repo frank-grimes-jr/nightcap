@@ -1,0 +1,161 @@
+{
+  "reviewer": "/root/acquisition_routes",
+  "attestation": "Source review approved for candidate compilation only; not runtime installation, promotion, or player acceptance.",
+  "reviewed_utc": "2026-12-08T09:32:39.607309+00:00",
+  "reviewed_base": "548d79f06e93cdf0a09b47c6b5310013d9e7e4f3",
+  "hash_mode": "SHA256 of UTF-8 decoded text with LF line endings",
+  "source_status": "PASS_SCOPED_BUILD_REVIEW",
+  "must_fix_source_findings": [],
+  "resolved_findings": [
+    {
+      "finding": "Task reservation omitted character_enabledtasks.taskid",
+      "resolution": "Compiler and fixture now include eighth reference; independent six-test task suite passed. v3 packages supersede v2."
+    },
+    {
+      "finding": "Completed checkpoint reconstruction could delete persisted progression completion under KeepOneRecord",
+      "resolution": "Task9840 bypasses history deletion; actual extracted history/save/retry tests pass."
+    },
+    {
+      "finding": "Final hail accepted generated Chronicler copies",
+      "resolution": "Now requires approved public East Commonlands spawn3266022."
+    },
+    {
+      "finding": "Unknown spell and AA IDs could fail open in prior draft",
+      "resolution": "Required era must be nonnegative before comparison."
+    }
+  ],
+  "authorship_disclosure": {
+    "self_authored": [
+      "normal gem cast gate",
+      "gem memorization gate",
+      "discipline gate",
+      "login invalidation and evacuation callsites",
+      "test_personal_era_spells.py",
+      "test_personal_era_persistence.py",
+      "permissive stubs and dependency fix in existing spell/tome fixtures"
+    ],
+    "independent_review_boundary": "Not an independent second-author review of those self-authored changes. Root/native worker must review them."
+  },
+  "independently_executed_checks": [
+    {
+      "command": "python -m unittest discover -s tools/tests -p 'test_personal_era_*.py' -v",
+      "result": "PASS",
+      "tests": 19,
+      "seconds": 52.961,
+      "details": [
+        "2112 curated AA ranks through actual eligibility method",
+        "12 actual XP integration checks",
+        "actual task history/save/permit excerpts",
+        "policy/compiler and normal spell hooks"
+      ]
+    },
+    {
+      "command": "python -m unittest discover -s tools/tests -p test_personal_era_tasks.py -v",
+      "result": "PASS",
+      "tests": 6,
+      "seconds": 0.09,
+      "scope": "Rerun after eighth reference guard added"
+    },
+    {
+      "command": "python -m unittest discover -s tools/tests -p test_early_spell_scribing.py -v",
+      "result": "PASS",
+      "tests": 1,
+      "seconds": 8.552
+    },
+    {
+      "command": "python tools/personal_era_policy.py --check --era 0 --max-level 50",
+      "result": "PASS",
+      "spells": 1308,
+      "aa_ranks": 2112,
+      "release_ready_eras": [
+        0
+      ]
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "test_attempt_not_counted": {
+    "command": "python -m unittest discover -s tools/tests -p test_boost_xp.py -v",
+    "result": "NO TESTS RAN; executable harness is exercised via personal-era XP integration instead"
+  },
+  "not_established": [
+    "Full target native compile/link and immutable binary source pairing",
+    "Local or production installation",
+    "In-game Quest UI, real boss progression, reconnect/evacuation and effect preservation",
+    "Full repository/database reconnect integration; persistence tests inject collaborators",
+    "Independent execution of native module adapter harness; its source reviewed, native worker owns execution",
+    "Lifecycle operator and rollback after real player progress",
+    "Shipping AA provenance distinction documented from native-worker evidence; actual target build/availability still requires target-specific validation."
+  ],
+  "sql_boundary": {
+    "task_packages": "artifacts/expansion-unlock/task-{local,production}-v3",
+    "v2_status": "Historical; superseded by eighth-reference guard",
+    "rehearsal_status": "Identities final v3 receipts report PASS20cases per target; read receipts and validated their package hashes, not independently reexecuted.",
+    "writes": "No gameplay/runtime/database writes performed by reviewer"
+  },
+  "design_limits": [
+    "Classic release-ready only; future manifests intentionally block release promotion",
+    "Normal scribing/books preserved; ordinary use is personal/global era and level checked",
+    "Generic scripted CastSpell remains separate to preserve custom/AA/item/proc paths",
+    "Approved spawn-backed operator recreations are indistinguishable from that route; no current callback identity mutation exploit found",
+    "Cache retains previously proven state only during failed reads; successful absence clears it"
+  ],
+  "files": {
+    "server-mods/code/zone/nightcap_progression.cpp": "ff9d8920f7001f33ba9ad3012620c0f91908cf32c0faedfa47e2d472e01046c1",
+    "server-mods/code/zone/nightcap_progression.h": "49a4c1171a41f1cf438437e0cc06b94bfdedef2eef75d5c3461ba11f4104041b",
+    "server-mods/code/zone/zoning.cpp": "32a423b0693c6042572dc8c58fccc1c0f29033fad20c909be7c4a56c0d204e2e",
+    "server-mods/code/zone/attack.cpp": "c14e499ec22aaa59239c44934d54fbc0b3f9dcfd7801d7d9732edf80ef89c1bc",
+    "server-mods/code/zone/task_client_state.cpp": "abc8eae8c99d959d71be020e07bba1f14e6d2ca0900ae3c8625c2d1816ccbdf7",
+    "server-mods/code/zone/task_manager.cpp": "6f5a31611b13abf0036f5c5391c7131f14d9ee6848fcf2a283d67b90a7343c76",
+    "server-mods/code/zone/aa.cpp": "a490a2b8f4320adbc3430747b7515bc91a6a6079653dbe8aed5e23609b02d784",
+    "server-mods/code/zone/exp.cpp": "4196a684899479409324ed21e661ef7fa5539c29c0c94f0ddc5ea35425b8fd4d",
+    "server-mods/code/zone/client_packet.cpp": "02d89720b9e83a843d10d5eb69e91d1996399aa43b25f41bbca823364e2e5f29",
+    "server-mods/code/zone/client_process.cpp": "62b98b1dea8803c2921365598e5d8d3a4c054d1b07f093787f0a39546d022acc",
+    "server-mods/code/zone/effects.cpp": "8236431ed629ce8c1e7bf8c4c6e682fe17b59cc1df22f744be32f6dd077f1eb8",
+    "server-mods/code/zone/CMakeLists.txt": "ab9eff950cec0f9daa13cbdf098f9b8dfdf93b4704969248629b8f0d21587009",
+    "server-mods/code/common/personal_era_policy.h": "d9f3dd35d381d79678e0f5645cef0ba14ebdb90fc40a2e17fac904811bc3eaf7",
+    "server-mods/code/common/spell_class_catalog.h": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+    "server-mods/code/common/nightcap_aa_policy.h": "0c15363df0ffc60da63e4c14af52d9ff10ae884532332d6e9ae29ff40e5a13ca",
+    "config/personal-era-policy.json": "7a96dd58ef1c4b1fe03998b9d233d7648d3983563ed5204bc57a78f8ac2d3be2",
+    "era.json": "cfc3fd30d159acfa4987df49f74309b7c204e98f6845fa6fa856a8d5242ba01b",
+    "tools/personal_era_policy.py": "a3d4066587cd8c791fec1dc2cfba2cfb22a687fb3ccb23c8d30de016fb1bb0bb",
+    "tools/personal_era_tasks.py": "abafd0e748367980908011575550c9f97f11d211cee6c3f6c1bc32de4b5a2eab",
+    "tools/apply-era.ps1": "aa9201db0ab771a31c4ffa6c577a51270414e0bc50bce38b580ef77a64666be1",
+    "server-mods/plugins/personal_era.pl": "f5299571ec902d5735df65eb37224dc125fec04f3b24f283e50d311d1d4fa021",
+    "server-mods/quests/ecommons/The_Ancient_Chronicler.pl": "122fbd20f683d05aef1612911eaf76f200dbf90a965f9e80c3890a2d60561cb6",
+    "docs/adr/0082-personal-era-progression.md": "45cf97612f500484f6101db6b83bb41362a48c441ee2bd37299f5baaeb2dae97",
+    "docs/quests/personal-era/README.md": "817f1f773f543324a80e89177e1431c3e65d12e79939cd4dc4af31aa97a43c53",
+    "docs/quests/personal-era/task-fixture.json": "8c28d4012a595d06ae18306beb193f39f4a704978c160138d219f48977f859db",
+    "tools/tests/test_personal_era_persistence.py": "6fc30b3708c846d9be785e1f7fd51f0646042b2814915c39c2d61d782357f1b1",
+    "tools/tests/test_personal_era_policy.py": "9f33859a5676c1af11ab73374bbb59189bfd6944e1e1e81b455a9f875a8071d4",
+    "tools/tests/test_personal_era_tasks.py": "ec9ba88d5965b7622ca54f06f0df04c58a80ae3bdc3e58ceee1649eaf349af20",
+    "tools/tests/test_personal_era_spells.py": "24666cbe6a490d5a5dede27ba9af4f8229e5e350ca068a551501bd22e3d23fad",
+    "tools/tests/test_personal_era_xp_aa.py": "703a90771d2f0e826d9cc6b8acc7ee5fdf12235d5bdf272b06bdd3045a8cff6e",
+    "tools/tests/test_personal_progression_native.py": "a322b873a22ba091aad75cdef86734f92152596cea362a15c19ae192ef33b5bf"
+  },
+  "doc_followup": {
+    "reviewed_utc": "2026-12-08T09:39:35.089304+00:00",
+    "change": "README explicitly distinguishes production2112-rank policy from retained LocalDev1845-rank subset; manifest intersection cannot override underlying eligibility.",
+    "scope": "Only README reviewed-file fingerprint refreshed. No repeated tests."
+  },
+  "second_author_review": {
+    "reviewer": "/root",
+    "basis": "Explicit integration review confirmation received via collaboration message; root reports reviewing actual three spell and login hook diffs with tests.",
+    "scope": [
+      "normal gem cast gate",
+      "gem memorization gate",
+      "discipline gate",
+      "login invalidation and evacuation callsites"
+    ],
+    "independence": "Separate root attestation; not represented as independent review by their author."
+  },
+  "external_evidence": {
+    "task_data_validation_sha256": "3f45ac5fe646cd3ac57f9e589f0e627d960016aaba9fc1e912752f617af48a76",
+    "sql_version": "v3",
+    "reported_cases_per_target": 20,
+    "package_hashes_verified_by_reviewer": true,
+    "independently_reexecuted": false
+  }
+}
