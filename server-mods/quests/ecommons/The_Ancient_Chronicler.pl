@@ -88,11 +88,16 @@ sub _ssf_line {
 
 sub EVENT_SAY {
     my $say     = lc($text);
+    if ($say eq 'progression') {
+        plugin::personal_era_dialogue($client, $npc);
+        return;
+    }
     if ($say =~ /^journal(?:\s|$)/) {
         plugin::epic05_dialogue($client, $npc, $text);
         return;
     }
     if ($say =~ /hail/) {
+        $client->Message(15, 'At level 50, begin [' . quest::saylink('progression', 0, 'The Road to Kunark') . '] in your Quest window.');
         $client->Message(15, 'Your journal follows the lost company to the Last Lantern, with armor earned along the road. [' .
             quest::saylink('journal', 0, 'Open the Adventure Journal') . ']');
     }

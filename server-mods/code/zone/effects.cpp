@@ -1,3 +1,4 @@
+#include "zone/nightcap_progression.h"
 #include "../common/nightcap_thj_behaviors.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2003 EQEMu Development Team (http://eqemulator.net)
@@ -965,6 +966,11 @@ bool Client::UseDiscipline(uint32 spell_id, uint32 target) {
 	if(level_to_use > GetLevel()) {
 		MessageString(Chat::Red, DISC_LEVEL_USE_ERROR);
 		//should summon them a new one...
+		return false;
+	}
+
+	if (!NightcapProgression::AllowsSpell(this, spell_id)) {
+		Message(Chat::Red, "Complete your expansion journey before using this discipline.");
 		return false;
 	}
 

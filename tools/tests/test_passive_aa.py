@@ -147,6 +147,10 @@ void reset() {
 }
 int failures=0,checks=0;
 void check(bool result,const char* label) { ++checks; if(!result) { ++failures; std::cerr<<"FAIL "<<label<<"\n"; } }
+namespace NightcapProgression {
+int test_level_cap=0;
+int LevelCap(Client*,int cap){return test_level_cap ? std::min(cap,test_level_cap) : cap;}
+}
 '''.replace('NPC*=', 'NPC* =')
 
 CASES = r'''

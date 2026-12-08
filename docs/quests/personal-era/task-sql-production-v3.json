@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "environment": "production",
+  "cases": [
+    {
+      "case": "roundtrip",
+      "status": "PASS"
+    },
+    {
+      "case": "partial",
+      "status": "PASS"
+    },
+    {
+      "case": "case_drift",
+      "status": "PASS"
+    },
+    {
+      "case": "schema_drift",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_enabledtasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_completed_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_tasksets",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_task_timers",
+      "status": "PASS"
+    },
+    {
+      "case": "before_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_completed_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_enabledtasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_completed_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_tasksets",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_task_timers",
+      "status": "PASS"
+    },
+    {
+      "case": "after_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_completed_shared_tasks",
+      "status": "PASS"
+    }
+  ],
+  "forward_sha256": "a0e004c98e5b60b9eebf1de21d1fe001771fbeafb94c2f42fc34b49ce8f906d0",
+  "rollback_sha256": "ff25fbb77babc025f2f4f421a245d442143a4d81080a220a661c673a9f0d00f1",
+  "scope": "Fresh network-none fixture schemas only; no live PEQ mutations or player rows"
+}

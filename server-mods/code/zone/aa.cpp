@@ -1,4 +1,5 @@
 #include "../common/nightcap_thj_behaviors.h"
+#include "zone/nightcap_progression.h"
 #include "common/cairnwright.h"
 #include "../common/quick_buff.h"
 #include "../common/item_xp_aa.h"
@@ -2070,6 +2071,7 @@ bool Mob::CanUseAlternateAdvancementRank(AA::Rank *rank)
 	if (IsClient()) {
 		const auto required = NightcapAA::RequiredLevel(rank->id, a->id, rank->current_value, rank->expansion);
 		if (!required || GetLevel() < required) { return false; }
+		if (!NightcapProgression::AllowsAA(CastToClient(), rank->id)) { return false; }
 	}
 
 	uint32 class_mask = IsClient() ? CastToClient()->GetClassMask() : (1 << GetClass());

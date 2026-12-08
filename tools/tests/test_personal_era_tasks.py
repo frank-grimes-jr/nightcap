@@ -1,0 +1,72 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT/'tools'))
+import personal_era_tasks as p
+
+
+class TaskContract(unittest.TestCase):
+    def setUp(self):
+        self.before = json.loads((ROOT/'docs/quests/personal-era/task-fixture.json').read_bytes())
+
+    def test_shape_and_no_rewards(self):
+        after = p.plan(self.before)
+        task = after['rows']['tasks'][0]
+        self.assertEqual((task['type'], task['repeatable'], task['min_level'], task['max_level']), ('2','0','50','0'))
+        for field in ('cash_reward','exp_reward','reward_points','reward_point_type','faction_reward','faction_amount'):
+            self.assertEqual(task[field], '0')
+        self.assertEqual(task['reward_id_list'], '')
+        rows = after['rows']['task_activities']
+        self.assertEqual([r['step'] for r in rows], ['0']*4+['1'])
+        self.assertEqual([r['activitytype'] for r in rows], ['2']*4+['4'])
+        self.assertEqual(rows[3]['npc_match_list'], '76007|72003')
+        self.assertEqual(rows[3]['zones'], '72;76;186')
+        self.assertEqual(rows[4]['zone_version'], '0')
+        self.assertTrue(all(r['goalcount']=='1' and r['optional']=='0' and r['req_activity_id']=='-1' for r in rows))
+
+    def test_every_reference_blocks_plan(self):
+        for table in p.REFERENCES:
+            before = copy.deepcopy(self.before)
+            before['counts'][table] = 1
+            with self.subTest(table=table), self.assertRaises(ValueError):
+                p.plan(before)
+
+    def test_content_collision_and_partial_refuse(self):
+        for table in p.SCOPES:
+            before = copy.deepcopy(self.before)
+            before['rows'][table] = [{}]
+            with self.assertRaises(ValueError):
+                p.plan(before)
+
+    def test_inverse_retains_all_reference_guards(self):
+        sql = p.migration(p.plan(self.before), self.before)
+        for table, column in p.REFERENCES.items():
+            self.assertIn(f'FROM `{table}` WHERE `{column}`=9840 FOR UPDATE', sql)
+            self.assertNotIn(f'DELETE FROM `{table}`', sql)
+        self.assertIn('BINARY CAST(`title` AS CHAR)', sql)
+        self.assertLess(sql.index('DELETE FROM `task_activities`'), sql.index('DELETE FROM `tasks`'))
+
+    def test_schema_and_transaction_guards(self):
+        sql = p.migration(self.before, p.plan(self.before))
+        self.assertIn('SERIALIZABLE', sql)
+        self.assertIn('ROLLBACK; RESIGNAL', sql)
+        self.assertIn('Schema column count drift tasks', sql)
+        self.assertIn('Unexpected trigger tasks', sql)
+        self.assertEqual(sql.count('INSERT INTO `'), 6)
+
+    def test_lf_and_fresh_package(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)/'package'
+            p.package(self.before, out)
+            self.assertNotIn(b'\r', (out/'forward.sql').read_bytes())
+            with self.assertRaises(FileExistsError):
+                p.package(self.before, out)
+
+
+if __name__ == '__main__':
+    unittest.main()
