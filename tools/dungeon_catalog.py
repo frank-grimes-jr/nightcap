@@ -132,11 +132,18 @@ def existing_items():
     from starter_retune import dungeon_proposal
     return dungeon_proposal(legacy_items())
 
-def items():
+def original_rewards():
     from classic_dungeon_rewards import added_rewards
     result=existing_items()
     for row in result:row['values']['magic']=1
     return result+added_rewards(result,DUNGEONS+[('chapterhouse',760,998820,50,[]),('kael',113,998860,50,[])])
+
+def items():
+    from dungeon_appearance import dress
+    result = original_rewards()
+    for row in result:
+        dress(row['values'], row['quality'])
+    return result
 
 def objectives(snapshot):
     result=[]

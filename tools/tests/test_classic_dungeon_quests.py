@@ -34,7 +34,7 @@ package.preload.items=function()return {
  check_turn_in=function(trade,want)return want[1] or (want.item1~=nil and trade.item==want.item1) end,
  return_items=function()end}end
 local d=require('nightcap_dungeons')
-local e={self={GetX=function()return 1 end,GetY=function()return 2 end,
+local e={self={RemoveAISpell=function(_,n)assert(n==808)end,GetX=function()return 1 end,GetY=function()return 2 end,
  GetZ=function()return 3 end,GetHeading=function()return 4 end,Say=function()end},
  other={SummonItem=function(_,n)table.insert(grants,n)end,GetName=function()return 'Tester' end},trade={}}
 local function reset(run)

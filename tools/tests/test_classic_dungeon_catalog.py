@@ -7,7 +7,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
-from dungeon_catalog import DUNGEONS, items, existing_items
+from dungeon_catalog import original_rewards, DUNGEONS, items, existing_items
 
 class ClassicCoverage(unittest.TestCase):
     def test_all_classic_dungeons_and_three_planes(self):
@@ -28,7 +28,7 @@ class ClassicCoverage(unittest.TestCase):
         self.assertEqual(hashlib.sha256(json.dumps(existing_items(),sort_keys=True,separators=(',',':')).encode()).hexdigest(),old['reward_sha256'])
         expected=existing_items()
         for row in expected:row['values']['magic']=1
-        self.assertEqual(items()[:330],expected)
+        self.assertEqual(original_rewards()[:330],expected)
         self.assertEqual(len([r for r in items() if r['values']['id']<960414]),414)
         self.assertEqual({r['values']['id'] for r in items()[414:420]},set(range(960414,960420)))
         self.assertTrue(all(r['source']=='chapterhouse' for r in items()[414:420]))

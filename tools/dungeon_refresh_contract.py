@@ -115,6 +115,35 @@ def refresh():
     contract['content']+=json.loads((ashen/'runtime-checks.json').read_text())
     contract['schema']=[c for c in contract['schema'] if not c['label'].startswith('nightcap_ashen_')]
     contract['schema']+=json.loads((ashen/'schema-checks.json').read_text())
+    # Rebuild the repeated, historically captured Vigil/Compact predicates too.
+    from dungeon_catalog import original_rewards
+    original = {r['id']:r['values'] for r in original_rewards()}
+    for r in custom:
+        v = r['values']
+        if v['id'] in (961011,961031):
+            original[v['id']] = dict(v, icon=535)
+    for r in definitions + custom:
+        v = r['values']
+        if v['id'] not in original:
+            continue
+        changes = {k:x for k,x in v.items() if x != original[v['id']][k]}
+        if not changes:
+            continue
+        assert changes.keys() <= {'icon','material','idfile'}
+        for check in contract['content']:
+            if not check['label'].startswith(('vigil/items/', 'compact/items/', 'rewards/items/')):
+                continue
+            clauses = check['sql'].split(' OR ')
+            for i,clause in enumerate(clauses):
+                if not re.search(r'`id` <=> '+str(v['id'])+r'(?= AND |\))',clause):
+                    continue
+                for field,value in changes.items():
+                    old = predicate({field:original[v['id']][field]})[1:-1]
+                    new = predicate({field:value})[1:-1]
+                    assert clause.count(old)==1,(v['id'],field)
+                    clause = clause.replace(old,new)
+                clauses[i]=clause
+            check['sql']=' OR '.join(clauses)
     expedition_augments(contract,custom)
     rounded_item_contracts(contract,definitions+custom)
     path.write_text(json.dumps(contract,indent=2)+'\n',encoding='utf-8',newline='\n')
