@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "manifest": "7c0945a83825f5b81255af08a4f010864b0447073b508625dfb53539bfb8b1f9",
+  "source": "ff6f976d185b4d05967a3a37d89fc32cb6d8b01b",
+  "prepared_sha256": "30dd8ef63ef0907cee51c926da0a87d6834ade417525fdbae5d2d00959a7a3e9",
+  "native_binding": {
+    "server-mods/code/zone/dungeon_service.cpp": "d797f4af6e07bd8a5e2a08d465c968b2380d177e7854ba655c340b1382182827",
+    "tools/master_yael.py": "ac42421f2974379155bfd43147ae5adadc5033cfd0b83f20e22cc7a0ea66a37b",
+    "tools/master_yael_capture.py": "77a5a6bf9318f003b4f309931f94ec95799e6a67be4302ac5a5a511aee54e366",
+    "tools/content_patch.py": "8dfc5aa33a5560da56ae7bb3457a4f4b38b5bdfc231362b2913e4f11e8656c25",
+    "tools/pok_hub_migration.py": "184b72772950d60eccdd1a4fff36905f222bc2fb0fa4b1efc915f4946383d528",
+    "tools/tests/test_dungeon_lifecycle.py": "d662afd1e0f8817169e51ce1066e46b55f5b82083c2b036018559f236b211602",
+    "docs/quests/master-yael/ops/capture.py": "1512626d6020d781a77293f1851b6141139576022b84745f943aba06a64116fd",
+    "docs/quests/master-yael/ops/package.py": "33a0d30c637a71d3c6adf8c2ab97176395b75e1f147e96edcf22abfc881a27d4",
+    "docs/quests/master-yael/ops/production_gate.py": "6f24bbe04f276444736481f4aca91f71e89760f8f6a9b091788e862f6f851f84",
+    "docs/quests/master-yael/ops/production_operator.py": "9220df5c346138db85dc396b28b97ce1905334c1d4eee2e56713bbc930b0301f",
+    "docs/quests/master-yael/ops/recover_pre_sql_v2.py": "024243d5d750e07d9bbd4fd90780192b96afc41d0a94d7faa0bea7614e38bbcc",
+    "docs/quests/master-yael/ops/release_operator.py": "29d13e09b29b03c65848421824258e421a0c889b2e80ff581ad5e7313ab3de68",
+    "docs/quests/master-yael/ops/test_production_yael.py": "6158f96c1988e2e98296eee07be9b1d08866ae5ac9d1d15b1f2f1b0c4fd3749e",
+    "docs/quests/master-yael/ops/test_recover_pre_sql_v2.py": "d99e1cef07f87c703cb41110873969f4680a3ea7be1ec60e1098e3547bf6a6ce",
+    "docs/quests/master-yael/ops/test_yael_release.py": "a3f7f1230b56a9f6d06e2f7705e9f6b636205a5072343d02e92653dff2577d71",
+    "docs/quests/master-yael/ops/yael_release.py": "f7a96354d869229610d3b5f99bd0e2ab5758868dfe353661e60e5c0f93268789"
+  },
+  "deployed_sha256": "8ce7509be5f5c062c9145f2e2bf18baf0e21f3c1b60e6a504e7b5912bce41f92",
+  "image": "sha256:cd7d3487cd1d2fcc700c6057a3db666b0791ad6aa8be684ec61c9d48cfcd8923",
+  "started": "2026-12-07T11:10:23.372616111Z",
+  "workers": [
+    [
+      29,
+      "214991096",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      30,
+      "214991096",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      33,
+      "214991096",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      36,
+      "214991096",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      37,
+      "214991097",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      38,
+      "214991097",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      39,
+      "214991097",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      40,
+      "214991097",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      41,
+      "214991098",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      42,
+      "214991098",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      43,
+      "214991098",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ],
+    [
+      44,
+      "214991099",
+      "ceac213ea820eaab2f98a9cbb5e286dc0f2da631e82ed53a48b739b9fb880c8f"
+    ]
+  ],
+  "spawn_sql_sha256": "94a158a10eb9c38f641e78bada51ae18fa1c95f9b43e8ded362fe2214aed6da6",
+  "local_pairing": {
+    "status": "PASS",
+    "local_source": "55e32b36b95bbf76cd544f75ebda51a61e34b926",
+    "local_manifest": "9c983e8a228f1ea183164c6ae26697e9afe74be87ffd2bceaddc2cb62f9763ca",
+    "local_independent_sha256": "0bd694ac7d72c19b4e13ce2c704e15001a795d5e5f24174be9926201067bda72",
+    "production_source": "ff6f976d185b4d05967a3a37d89fc32cb6d8b01b",
+    "gameplay_bindings": {
+      "server-mods/code/zone/dungeon_service.cpp": "d797f4af6e07bd8a5e2a08d465c968b2380d177e7854ba655c340b1382182827",
+      "tools/master_yael.py": "ac42421f2974379155bfd43147ae5adadc5033cfd0b83f20e22cc7a0ea66a37b",
+      "tools/master_yael_capture.py": "77a5a6bf9318f003b4f309931f94ec95799e6a67be4302ac5a5a511aee54e366",
+      "tools/content_patch.py": "8dfc5aa33a5560da56ae7bb3457a4f4b38b5bdfc231362b2913e4f11e8656c25",
+      "tools/pok_hub_migration.py": "184b72772950d60eccdd1a4fff36905f222bc2fb0fa4b1efc915f4946383d528",
+      "tools/tests/test_dungeon_lifecycle.py": "d662afd1e0f8817169e51ce1066e46b55f5b82083c2b036018559f236b211602",
+      "docs/quests/master-yael/ops/yael_release.py": "f7a96354d869229610d3b5f99bd0e2ab5758868dfe353661e60e5c0f93268789"
+    },
+    "forward_sha256": "94a158a10eb9c38f641e78bada51ae18fa1c95f9b43e8ded362fe2214aed6da6"
+  },
+  "player_qa": "open",
+  "environment": "production",
+  "deployment_date": "2026-12-07",
+  "stage": "/mnt/archive/master-yael-20261207/release-production-v1",
+  "main_prs": [
+    577,
+    580
+  ],
+  "main_promoted": true,
+  "production_deployed": true,
+  "wiki_published": false,
+  "owner_qa": "Open: placement, pulls, combat, loot, respawn and private-instance acceptance",
+  "receipts": {
+    "manifest.json": "7c0945a83825f5b81255af08a4f010864b0447073b508625dfb53539bfb8b1f9",
+    "prepared.json": "30dd8ef63ef0907cee51c926da0a87d6834ade417525fdbae5d2d00959a7a3e9",
+    "image-built.json": "ba57b366ebb7a0060ed40bdc99278243b8176da9312a0fe1ee32c8fb5ae9130f",
+    "activation-started.json": "9f40993885bb7ff1a256e2520fbed09c6e52cf250e76f76968e4d6c54a894f7b",
+    "backup.json": "b008afe76a1949f1639aa7300bec7874565fdbc57dc0db37b6e2816fba97d39d",
+    "spawn-sql-started.json": "daf99fd4700d8dbfd0e8990a6a953a82a013a885b331271ad0bc702de0e0575b",
+    "spawn-sql-verified.json": "52cfa20ee28a997b46f68ca145d91cd2e35a6351e7a7eac7175d5f88cdd54396",
+    "startup-ready.json": "0957591f95327364007ea6eae8514ac68cd91514dac87b46a2897509760fa63d",
+    "verified-closed.json": "e626fe782d06b3f8ae5e836a776f4a224d01d3f3eb3785674a2b838c252aa349",
+    "opening.json": "9e37bcdccc43d92ac155dad2a1db4151678481f05ee8346ce29dfa20d3fa6c45",
+    "deployed.json": "8ce7509be5f5c062c9145f2e2bf18baf0e21f3c1b60e6a504e7b5912bce41f92",
+    "independent-verified.json": "3282543626509969def9467059fe571ef7be494921d99d19256a23b549a1e0a7"
+  }
+}
