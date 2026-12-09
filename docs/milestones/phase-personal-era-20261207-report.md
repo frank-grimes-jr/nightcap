@@ -27,4 +27,4 @@ Native shipping-source reconstruction, build and independent preservation review
 pass; see the native evidence README. Still open: paired LocalDev runtime
 installation and independent verification, then visible Quest-window and encounter
 acceptance. The test QA spike is in docs/quests/personal-era/README.md. Promotion
-of this new feature to main/production requires owner approval.
+was authorized by the owner on December 9 for live QA; player acceptance remains open.
