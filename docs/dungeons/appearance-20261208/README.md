@@ -1,6 +1,14 @@
-# Dungeon reward graphics · December 8, 2026
+# Dungeon reward graphics · December 9, 2026
 
-Candidate for LocalDev and empty-server production installation. The owner authorized main promotion and maintenance after tests, conditional on zero players. RoF2 acceptance remains open.
+Installed on LocalDev and production for owner visual QA. The reviewed gameplay change `f38a13bb0` passed through dev and test and was promoted separately to main, keeping unrelated progression work out of this release. The owner authorized an empty-server rollout.
+
+## Verification
+
+The 36 dungeon tests and five stat tests passed. The temporary SQL rehearsal rejected missing, mixed and altered preimages. Both targets reproduced their own predecessor zone binary before relinking. Their isolated rehearsals applied, replayed, reversed and reapplied the migration. Cache comparisons verified all bytes outside the permitted appearance fields. Each native validator passed 441 dungeon and 128 Lantern checks.
+
+The [LocalDev receipt](local-verified.json) and [production receipt](production-verified.json) record independent open-server checks. Both targets passed 51 schema and 671 content checks, the Lantern checks, player-data preservation, item table fingerprints and 12 stable zone workers on the paired build. The stopped backups and private state checks stay with the corresponding release stages. Production had zero players before maintenance and after the gateway drain. An inventory read after reopening verified eight saved copies across seven changed definitions, including gloves 960229 with icon 2126 and material 3. No instance appearance overrides were present.
+
+LocalDev rebooted after the December 8 SQL change and image selection, before the original readiness receipt. On December 9 the recovery check authenticated the same manifest and stopped backup, pinned the observed restart and service timestamps, and verified the locked configuration, workers, cache and all 117 expected state checks. The market advanced once from epoch 65 to 66 within four seconds of native world startup. The operator restored the original configuration, reopened access, checked again and ran a separate verification. No SQL replay or backup restore occurred. The independent receipt records this exception.
 
 ## Scope
 
@@ -25,4 +33,4 @@ Require unchanged generation, no players, locked admission, saved-state and mark
 3. Hail the Keeper outside Befallen. Complete a Raid checklist, claim the personal reward and compare the same design at the same quality with an existing copy. Check Normal from Grind and Ascended where available. Check the final drops in Najena, Upper Guk and Kedge for leather gloves, leather boots and a robe respectively.
 4. Verify shoulder, cloak and belt icons. Equip Wayfarer Knuckles and a Lanternwood Longbow in their usual slots and compare the models. Check that inspection, bonuses and clicks agree with the earlier copies.
 
-The wiki review covers Raid & Grind, Features and Recent changes. No command, home summary, zone source, numerical catalog or balance change is required. Public publication is separate.
+The wiki review covers Raid & Grind, Features and Recent changes. No command, home summary, zone source, numerical catalog or balance change is required. The 624-page build, 20 wiki and refresh tests, search, equipment and build lab checks passed. The refresh check included the working tree and still reports unrelated changes since October 24. Leave that review backlog intact. The public wiki has not been republished.

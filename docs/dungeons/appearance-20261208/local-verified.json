@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "environment": "local",
+  "manifest": "990beeb7f5f74905ecc7e5586c43de32d8635649f1aec226b75d99b300f81de2",
+  "prepared_sha256": "81b7043e32bd845473c98bc8e6cbeac0a05606177b11cd6e492f7e7cb41ece1b",
+  "deployed_sha256": "d7d3c1fadc13bf3b7edb9770724be8c2d71433cb4cd1556010ca9ad39adb9495",
+  "source": "f38a13bb0b556af7c05bfb7f3d644ede502c3d44",
+  "header": "48f8b9ca49b4588e0aa0f6ccd4b101f92cad685852cf33689a847d614138a165",
+  "plan": "ab7dd2f8555164d5d435750a6d1cdfcf41d99d14cd68d768b38c82c3bc3fd2d1",
+  "changed": 228,
+  "image": "sha256:e338c55d3ef43213ec7b5c58132ab8117e6d61b058f2c0fa73a82f48c95260aa",
+  "workers": [
+    [
+      46,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      47,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      48,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      49,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      50,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      53,
+      "4636",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      56,
+      "4637",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      57,
+      "4637",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      58,
+      "4637",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      59,
+      "4637",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      60,
+      "4638",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ],
+    [
+      61,
+      "4638",
+      "7539b914d16d945f99166313d5f51e9284103214e0fb4a3d853e4fce9f923eab"
+    ]
+  ],
+  "started": "2026-12-09T16:24:46.1783056Z",
+  "cache": {
+    "items": "dc4e7e6fb472f5970f0a5619890eab7f4d228959ad2674ef8753d51b8c37f53d",
+    "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+  },
+  "items": {
+    "records": 324798,
+    "changed": 228,
+    "preserved_sha256": "6d7a80bf89a12d172d9f21023ae689debea6283d9d3cb77ab6590884ef4c7490"
+  },
+  "native": {
+    "status": "PASS",
+    "dungeon": 441,
+    "lantern": 128,
+    "item_size": 1332
+  },
+  "backup": "af2bd98698e09c934ba4a734c1d419e34b9448f25ebdd59db45dd79b9572659c",
+  "admission": "open",
+  "player_qa": "pending",
+  "restarts": 1,
+  "recovery": "Host reboot after image selection. Verified locked boot, market epoch 65 to 66, 117 saved-state checks. No SQL replay."
+}
