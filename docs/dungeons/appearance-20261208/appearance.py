@@ -9,7 +9,7 @@ FIELDS = ('icon', 'material', 'idfile')
 
 
 def plan():
-    from dungeon_catalog import items, original_rewards
+    from dungeon_catalog import appearance_rewards as items, original_rewards
     from chapterhouse_content import compile_rows as vigil
     from warhelm_content import compile_rows as compact
     before = {r['id']:r['values'] for r in original_rewards()}

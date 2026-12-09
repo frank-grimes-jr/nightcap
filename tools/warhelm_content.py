@@ -120,7 +120,9 @@ def compile_rows():
         item=deepcopy(templates[design,'Polished'])
         item.update(id=961030+i,Name=name,lore=name,reqlevel=50,reclevel=50,magic=1)
         from dungeon_appearance import dress
+        from dungeon_sockets import add_sockets
         dress(item, 'Polished')
+        add_sockets(item)
         rows['items'].append(item)
     rows['tasks'].append(dict(id=9801,type=2,duration=0,title='The Ashen Compact',
         description='Drazhul challenges a level-50 Shadow Knight to master the stolen war-fire of Kael. Accept before creating a run at the nearby Keeper in the hidden Everfrost passage before Permafrost. Earn personal credit while alive and nearby. Completed duties survive resets; Drazhul or a war-rite service restores this journal.',
