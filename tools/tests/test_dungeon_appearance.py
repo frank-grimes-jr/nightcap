@@ -9,7 +9,7 @@ from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'docs/dungeons/appearance-20261208')]
 from appearance import plan, FIELDS, statement
-from dungeon_catalog import items, original_rewards
+from dungeon_catalog import appearance_rewards, items, original_rewards
 from dungeon_contract import predicate
 
 
@@ -19,6 +19,8 @@ def changes():
 
 
 def original_clause(clause, ident, native=False):
+    from test_dungeon_sockets import before_sockets
+    clause=before_sockets(clause,ident,native)
     row=changes().get(ident)
     if not row:
         return clause
@@ -44,8 +46,7 @@ def original_check(sql):
 
 class Appearance(unittest.TestCase):
     def test_only_appearance_and_same_earned_ids(self):
-        current=items()
-        self.assertEqual(json.loads((ROOT/'docs/dungeons/catalog.json').read_text())['items'],current)
+        current=appearance_rewards()
         self.assertEqual(len(changes()),228)
         for old,new in zip(original_rewards(),current,strict=True):
             a,b=old['values'],new['values']

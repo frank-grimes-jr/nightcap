@@ -117,11 +117,14 @@ def refresh():
     contract['schema']+=json.loads((ashen/'schema-checks.json').read_text())
     # Rebuild the repeated, historically captured Vigil/Compact predicates too.
     from dungeon_catalog import original_rewards
+    from dungeon_sockets import FIELDS, MINIBOSSES
     original = {r['id']:r['values'] for r in original_rewards()}
     for r in custom:
         v = r['values']
-        if v['id'] in (961011,961031):
-            original[v['id']] = dict(v, icon=535)
+        if v['id'] in MINIBOSSES:
+            original[v['id']] = dict(v, **dict.fromkeys(FIELDS, 0))
+            if v['id'] in (961011,961031):
+                original[v['id']]['icon'] = 535
     for r in definitions + custom:
         v = r['values']
         if v['id'] not in original:
@@ -129,7 +132,7 @@ def refresh():
         changes = {k:x for k,x in v.items() if x != original[v['id']][k]}
         if not changes:
             continue
-        assert changes.keys() <= {'icon','material','idfile'}
+        assert changes.keys() <= {'icon','material','idfile',*FIELDS}
         for check in contract['content']:
             if not check['label'].startswith(('vigil/items/', 'compact/items/', 'rewards/items/')):
                 continue

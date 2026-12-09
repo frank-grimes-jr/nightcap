@@ -1,0 +1,32 @@
+# Augment slots for dungeon rewards
+
+Prepared December 9, 2026. Installation and owner visual QA are pending. The owner approved main promotion and production maintenance after testing when empty.
+
+## Coverage and balance
+
+All 384 equippable shared and final drops at 960000–960425, plus six expedition miniboss drops at 961010–961012 and 961030–961032, use Classic socket order. This covers Normal, Polished and Ascended gear, including existing instances and outstanding Keeper claims. The 42 containers, eight expedition augment definitions and separate Warhelm quest reward retain their original layouts.
+
+| Equipment | Number of definitions | Slot types in order |
+| --- | ---: | --- |
+| Head, arms, hands, chest, legs and feet | 88 | 7, 21, 22 |
+| Wrist | 12 | 7, 21 |
+| Other armor and jewelry | 146 | 7 |
+| Melee and bows | 144 | 4, 20 |
+
+Each item has one ordinary stat socket. Type 21 and 20 are cosmetic. Each of the six eligible positions can take one type 22 hunt augment. Raid and hunt augments compete for that same position. Both wrists remain outside the hunt mask. Higher quality grants no extra slots. A full outfit has the same socket budget as comparable Classic gear. As a level-50 stress check, six matching top-tier expedition embers would add at most 870 raw HP and mana before character effects from those six positions at 145 per insert. Existing level, fit, stacking, ownership and capped heroic rules apply. Empty sockets confer no bonus.
+
+## Verification and operation
+
+The tests cover 440 loot definitions plus the native contracts, fixed identities, unchanged base stats, graphics, effects and all six positions. Run the dungeon and item stat unittest suites, then rehearse.py against temporary LocalDev rows. Use dungeon_catalog.py followed by dungeon_refresh_contract.py for regeneration. The appearance-only compiler preserves the prior graphics audit. Historical installs stay frozen.
+
+Capture each verified predecessor with capture.py. build.py verifies its retained link inputs, reproduces the installed zone and compiles the new dungeon checks and validator. package.py seals the source files, target-specific cache layout, guarded SQL pair and retained helpers. Run prepare on disposable public tables before installation. Require exact replay and inverse, byte comparisons outside reviewed fields, and matching SQL and native checks. Production streams the fixture from the seven public tables, reads the previous cache in place and reserves space for the fixture, two caches, backup, binaries and headroom.
+
+Wait for zero players, close admission, drain, recheck and cleanly stop the entire game. Preserve all player state, take and verify a stopped backup, apply only the reviewed item changes and start the matching zone with the regenerated cache. Keep world, loader, spells, quests and the signed client. Verify saved state, market, 12 stable zone workers, full item fingerprints, startup checks and admission. Verify independently after reopening. Never replay a partial activation. Hold closed on uncertainty. The inverse is for rehearsal only. After use, removing a socket could strand saved augments. Require an ownership audit across all storage and a reviewed preservation plan before any reversal. Never restore stale inventory.
+
+## In-game checks
+
+1. Fully exit RoF2, reconnect and inspect existing Polished Elder Lanternwatch Gloves 960229. Expect the gold gauntlet icon, worn plate, and visible slots 7, 21 and 22. Inspect Polished Keeper Runeseeker Bracers 960082 for 7 and 21 only. The mantle and necklace should have type 7.
+2. Use a compatible type 7 stat augment and a type 22 hand-compatible hunt augment. Check bonuses, use a compatible type 21 ornament and confirm the base appearance returns on removal. Verify the client rejects a wrist hunt insert. Check the longbow and knuckles for 4 and 20. Zone and relog to verify persistence.
+3. Complete a Raid from the Keeper outside Befallen, claim the personal reward and compare its sockets with an existing piece of the same design. Check a Grind reward, a final drop and a bag. Bags should have no augment slots. Check that original stats, item training and click effects are intact.
+
+The wiki review covers Raid & Grind, Features, Equipment, Zone Hunt and Recent changes. No changed commands, home feature list, zone locations or base item statistics. Wiki publication is separate.
