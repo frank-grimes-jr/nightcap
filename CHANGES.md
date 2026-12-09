@@ -1,6 +1,6 @@
-## December 8, 2026 - Dungeon reward appearance candidate
+## December 9, 2026 - Dungeon reward graphics live on production
 
-Update shared definitions for existing copies and future rewards across all four bands. Match inventory art to the worn plate set, leather and robe exceptions, accessory slots and held models. Preserve stats, access, item IDs and saved instances. The matching zone contract and rebuilt item cache must ship together. The temporary migration, rollback, 36 dungeon and five stat checks passed. Installation and player QA pending. [Scope and in-game checks](docs/dungeons/appearance-20261208/README.md).
+Updated 228 shared definitions for existing copies and future drops. The 100 visible armor pieces now use plate, leather or robe materials and matching icons. Corrected 60 accessory icons and 68 held designs. Stats, eligibility, augments and inventory rows are unchanged. Main, LocalDev and production have the matching graphics contract. Both installations passed independent checks on all 12 zone workers. Fully restart RoF2 to refresh cached item definitions. Owner visual QA and public wiki publication remain open. [Evidence and in-game checks](docs/dungeons/appearance-20261208/README.md).
 
 ## December 7, 2026 - Personal expansion progression candidate
 

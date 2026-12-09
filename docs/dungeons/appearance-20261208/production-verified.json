@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "environment": "production",
+  "manifest": "1cee2de82c46b82ab4222b6fd2b337a83d2b473f2af0a83c9b5e5cfb61fd36a9",
+  "prepared_sha256": "9e4f3b7473086a7ff5ff58e1e0a52a361e13c99719a3a2cd2a1feb4d26f9e9fd",
+  "deployed_sha256": "4b06f05c2c08496fc757e232899ce70ad1564cc9605c68c04a811e4261036abc",
+  "source": "f38a13bb0b556af7c05bfb7f3d644ede502c3d44",
+  "header": "48f8b9ca49b4588e0aa0f6ccd4b101f92cad685852cf33689a847d614138a165",
+  "plan": "ab7dd2f8555164d5d435750a6d1cdfcf41d99d14cd68d768b38c82c3bc3fd2d1",
+  "changed": 228,
+  "image": "sha256:5b5549b04356bb44217c2c8d85f39e6c7f403dba388a2bba9593e78ed4c0fd6d",
+  "workers": [
+    [
+      29,
+      "234265958",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      30,
+      "234265958",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      31,
+      "234265958",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      36,
+      "234265958",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      37,
+      "234265958",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      38,
+      "234265959",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      39,
+      "234265959",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      40,
+      "234265960",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      41,
+      "234265960",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      42,
+      "234265961",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      46,
+      "234265961",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ],
+    [
+      48,
+      "234265961",
+      "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0"
+    ]
+  ],
+  "started": "2026-12-09T16:42:51.334054111Z",
+  "cache": {
+    "items": "8ccd0d3b82b5df80d2a21ebe442fb6045c9363563af0e86d0beee1aaa31c725a",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "items": {
+    "records": 324799,
+    "changed": 228,
+    "preserved_sha256": "3adf9681307e6e111434f1b0fb9a6fba8de31f2f51b5452663967d8bfe2aa820"
+  },
+  "native": {
+    "status": "PASS",
+    "dungeon": 441,
+    "lantern": 128,
+    "item_size": 1332
+  },
+  "backup": "2f6edb8eb723bd20e41ad4295a0f07ea67f007b39720c85e18bcdffe31489b91",
+  "admission": "open",
+  "player_qa": "pending"
+}
