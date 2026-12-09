@@ -1,3 +1,13 @@
+## December 9, 2026 - Personal-era successor release tooling
+
+Authorize live QA promotion while retaining the verified dungeon-appearance release.
+Authenticate each target's complete predecessor receipts and helper bytes, preserve
+its item/cache/native contracts, and pair the new zone with six task content rows
+and two scoped quest files. Production requires verified LocalDev progression and
+fresh main/test ancestry. The LocalDev composition reproduces both parent links;
+20 operator tests and independent composition review pass. Installation and player
+acceptance are tracked separately; no deployment is claimed by this tooling entry.
+
 ## December 9, 2026 - Dungeon reward graphics live on production
 
 Updated 228 shared definitions for existing copies and future drops. The 100 visible armor pieces now use plate, leather or robe materials and matching icons. Corrected 60 accessory icons and 68 held designs. Stats, eligibility, augments and inventory rows are unchanged. Main, LocalDev and production have the matching graphics contract. Both installations passed independent checks on all 12 zone workers. Fully restart RoF2 to refresh cached item definitions. Owner visual QA and public wiki publication remain open. [Evidence and in-game checks](docs/dungeons/appearance-20261208/README.md).
