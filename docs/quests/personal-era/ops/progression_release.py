@@ -99,10 +99,19 @@ def verify(rt, policy, prepared, projection, binary, candidate=False, closed=Fal
 
 
 def activate_local(rt, policy, prepared, authorization, projection, binary, check=verify):
-    assert __debug__ and rt.m['environment'] == 'local', 'Production requires separate reviewed promotion'
+    assert rt.m['environment']=='local','Production requires separate reviewed promotion'
+    return activate(rt,policy,prepared,authorization,projection,binary,check)
+
+def activate(rt, policy, prepared, authorization, projection, binary, check=verify):
+    assert __debug__ and rt.m['environment'] in ('local','production')
     assert not any((rt.stage/n).exists() for n in TERMINAL), 'Never replay uncertain activation'
     assert authorization['status'] == 'PASS' and authorization['source'] == rt.m['source']
-    assert authorization['environment'] == 'local'
+    assert authorization['environment'] == rt.m['environment']
+    if rt.m['environment']=='production':
+        import promotion
+        assert authorization['local_validation_sha256']==rt.m['files']['local-validation.json']
+        promotion.validate_pair(json.loads((rt.stage/'local-validation.json').read_bytes()),rt.m)
+        assert re.fullmatch('[0-9a-f]{40}',authorization['main'])
     assert 0 <= time.time()-authorization['captured_unix'] <= 900
     assert all(re.fullmatch('[0-9a-f]{40}', authorization[k]) for k in ('source', 'test'))
     assert prepared['manifest'] == sha(rt.stage/'manifest.json') and prepared['image'] == rt.candidate
@@ -213,12 +222,17 @@ def runtime_class(base):
                 exp=int(effective.get('Character:MaxExpLevel','0'))
                 assert (exp if exp>0 else int(effective['Character:MaxLevel']))==50,'Unreviewed global XP cap'
                 for name in names[-2:]:assert effective[name].lower() in ('true','1'),name
+        def volume_command(self,code):
+            self.assert_stopped()
+            if self.local:return self.rt.volume_command(code)
+            state=self.state()
+            return self.command('docker','run','--rm','--network','none','--user','0','--volumes-from',state['Id']+':rw','--entrypoint','python3',state['Image'],'-c',code)
         def command(self,*args):
             return subprocess.check_output(list(args),cwd=self.root,stderr=subprocess.STDOUT,timeout=900)
         def quest_tree(self):
             if self.state()['State']['Running']:
                 raw=self.command('docker','exec',self.state()['Id'],'python3','-c',TREE_CODE)
-            else:raw=self.rt.volume_command(TREE_CODE)
+            else:raw=self.volume_command(TREE_CODE)
             return json.loads(raw)
         def verify_quests(self,candidate):
             assert self.quest_tree()==self.m['quests_after' if candidate else 'quests_before'],'Full quest tree or mode drift'
@@ -229,7 +243,7 @@ def runtime_class(base):
             for name in ('zone',*QUESTS.values()):
                 shutil.copyfile(self.stage/name,context/name)
                 assert sha(context/name)==self.m['files'][name]
-            tag='nightcap-local:'+self.stage.name
+            tag='nightcap-'+self.m['environment']+':'+self.stage.name
             assert re.fullmatch('[a-zA-Z0-9_.:-]+',tag)
             self.command('docker','tag',self.m['baseline']['image'],tag+'-base')
             assert self.command('docker','image','inspect','--format','{{.Id}}',tag+'-base').decode().strip()==self.m['baseline']['image']
@@ -256,14 +270,14 @@ def runtime_class(base):
             # Retain exact preimage bytes and mode before the first write. Never
             # use this evidence to restore players or auto-replay a held release.
             precode="import base64,json,stat;from pathlib import Path;b=Path('/srv/nightcap');paths="+repr(list(QUESTS))+";print(json.dumps({n:({'raw':base64.b64encode((b/n).read_bytes()).decode(),'mode':stat.S_IMODE((b/n).stat().st_mode)} if (b/n).exists() else None) for n in paths}))"
-            pre=json.loads(self.rt.volume_command(precode))
+            pre=json.loads(self.volume_command(precode))
             for name,v in pre.items():
                 if v is None:assert name not in self.m['quests_before']
                 else:assert {'sha256':hashlib.sha256(base64.b64decode(v['raw'],validate=True)).hexdigest(),'mode':v['mode']}==self.m['quests_before'][name]
             self.save('quest-preimages.json',pre)
             self.save('quest-install-started.json',{'payload':self.m['quest_files'],'preimages_sha256':sha(self.stage/'quest-preimages.json')})
             code=QUEST_WRITE_CODE.replace('__PAYLOAD__',repr(files)).replace('__BEFORE__',repr(self.m['quests_before']))
-            self.rt.volume_command(code)
+            self.volume_command(code)
             self.verify_quests(True)
             self.save('quest-installed.json',{'quests_after':self.m['quests_after'],'image':self.candidate})
     return Runtime

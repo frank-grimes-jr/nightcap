@@ -1,0 +1,41 @@
+{
+  "status": "PASS_CODE_REVIEW",
+  "reviewer": "/root/progression_release_review",
+  "reviewed_utc": "2026-12-09T18:38:22.563430+00:00",
+  "hash_mode": "SHA256 with LF line endings",
+  "files": {
+    "docs/quests/personal-era/ops/capture.py": "c45bebe6b0fee910f023ae0bebf53b0ee1967f965c38879d1503b367981539fb",
+    "docs/quests/personal-era/ops/predecessor.py": "b1a0f1c986fd5192fd90df71db470e7e6bed93c62979783f9120f54ee9627b80",
+    "docs/quests/personal-era/ops/package.py": "888367bc10ebcefe410c3b24b3abc4a46685ee2881ad23c0e4ea21494ff20603",
+    "docs/quests/personal-era/ops/progression_release.py": "37a09ddb69dbca9961401bea25fff30b38d56d4414498496501725290ee51699",
+    "docs/quests/personal-era/ops/release_operator.py": "02b29917fc93ba3a7b4031a0ff7abd9ee9705ce325d72e76fec42e66c871db22",
+    "docs/quests/personal-era/ops/promotion.py": "f7b900eda43640f026237dc98bfc6ea53fd538f0f03b703124e49600fe3f0839",
+    "docs/quests/personal-era/ops/test_release.py": "4bbb8a61438f41081b33491b38ca07aebab500ec98257c7dce3d01c0b17521c4"
+  },
+  "tests": {
+    "command": "python -B docs/quests/personal-era/ops/test_release.py",
+    "passed": 20,
+    "seconds": 8.486,
+    "independent": true
+  },
+  "checked_scope": [
+    "Appearance predecessor authenticates current cache/binary/AA and complete prepared/deployed/independent receipt chain",
+    "Offline capsule binds exact raw remote helper bytes and receipt hashes; live operator still authenticates real absolute helper paths",
+    "Production requires complete independent local progression receipt chain and identical progression source/operator/task/quest bindings",
+    "Activation uses fresh source/test/main ancestry with production local-validation digest",
+    "Task9840 six content rows scoped; eight reference tables guarded; unrelated task rows and schemas preserved",
+    "Actual stopped game volume receives only two pinned quest payloads; all other tree paths and modes retained",
+    "Production historical import wrapper remains installed after constructor; original guard verifies exactly once",
+    "Production gateway stop drains125seconds and confirms zero players before clean stop",
+    "Full stopped backup, locked boot, unchanged item/cache/AA/config/player and market gates before reopen",
+    "Exclusive durable receipts and activation/SQL/quest fences refuse replay; failures hold without restoring players"
+  ],
+  "resolved_findings": [
+    "Production offline sealing formerly tried Linux absolute helper paths from Windows; authenticated raw helper capsule resolves location boundary without removing verification"
+  ],
+  "limits": [
+    "No completed progression runtime installation or player acceptance certified",
+    "Candidate binary source/preimage/semantic reviews remain separate root-pinned evidence",
+    "Exact seal/prepare/activate/independent verify must pass on each current runtime"
+  ]
+}

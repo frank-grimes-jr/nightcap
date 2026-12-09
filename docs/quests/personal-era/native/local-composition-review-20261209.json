@@ -1,0 +1,27 @@
+{
+  "status": "PASS_BY_REVIEW",
+  "target": "local",
+  "reviewer": "/root/progression_release_review",
+  "reviewed_utc": "2026-12-09T18:32:59.606073+00:00",
+  "proof_sha256": "6d23ab7703e97c8392a7bf262b13ab8dcfddf8440e6e02fd57f4a19f8bc76a90",
+  "zone_sha256": "cbb5f75c5918ee9473a9f58f80cc560a8a84b0f93c23add070269ff581831dcb",
+  "full_zone_sha256": "1484aca6f34e87449a81e3a73b36314c40f678fa0c17c2626ff7fd2779bbe371",
+  "parent_receipts": {
+    "parents/progression-build-reviewed.json": "8419748d354f41081eea3f21cf4e137afc2e865cd82abdbe7cf1ab95883a5a91",
+    "parents/appearance-build.json": "420a55f874a5e244deaeaf628ad5321b8b3dc02ec264e5a0abe59513f564fa84"
+  },
+  "checked_scope": [
+    "Actual candidate and unstripped binary hashes match build proof",
+    "Actual reproduced appearance parent7539b914 and progression parent83c4e27c hashes match their approved receipts",
+    "All eight progression replaced-unit records, added module and new source pins identical to reviewed progression parent",
+    "Link input map changes only retained dungeon_service object from progression parent to reviewed appearance object",
+    "Against appearance baseline, exactly eight removed and nine added objects leave136 unchanged inputs",
+    "Both parent receipt files match proof pins; dependency and pre-database missing-config smoke recorded PASS",
+    "Composition script replays both parent links before successor and proves debug-only strip"
+  ],
+  "limits": [
+    "No live runtime or player QA certified",
+    "Production native source/object proof remains separate",
+    "Retained eight-TU preimage/transplant review scope and its bounded exception-path limitations remain unchanged"
+  ]
+}
