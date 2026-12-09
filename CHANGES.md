@@ -10,7 +10,9 @@ controls personal zones, cap, normal spells and curated AAs under the server era
 Preserve current Classic permissions, early spell storage, earned XP and custom
 content. Unknown future release manifests fail closed. Source, native excerpt and
 isolated SQL checks and independently reviewed shipping-build validation pass. No
-progression runtime installation or main promotion is claimed.
+progression runtime installation or main promotion is claimed. Code is on test
+via PR586; installation is blocked by changed runtime baseline. See
+[release status](docs/quests/personal-era/release-status.md).
 [Contract and exact in-game QA](docs/quests/personal-era/README.md).
 
 ## December 7, 2026 - Master Yael restored on production
