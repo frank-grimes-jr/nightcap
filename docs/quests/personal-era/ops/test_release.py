@@ -159,10 +159,10 @@ class YaelReleaseTests(unittest.TestCase):
         temporary=tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
         stage=Path(temporary.name)
         names={'tasks-before.json','tasks-after.json','tasks-forward.sql','tasks-rollback.sql',
-               'tasks-rehearsal.json','progression_release.py','binary_release.py','projection.json','zone','personal_era.pl','The_Ancient_Chronicler.pl'}
+               'tasks-rehearsal.json','progression_release.py','binary_release.py','projection.json','zone','personal_era.pl','The_Ancient_Chronicler.pl','predecessor.py','appearance.py','plan.json','promotion.py'}
         for name in names:(stage/name).write_bytes(b'fixture')
         (stage/'release_operator.py').write_bytes(Path(operator.__file__).read_bytes())
-        m=dict(kind='personal-era-local-v1',environment='local',helpers={},
+        m=dict(kind='personal-era-successor-v2',environment='local',helpers={},
                binaries={'zone':release.sha(stage/'zone')},
                files={p.name:release.sha(p) for p in stage.iterdir()})
         (stage/'manifest.json').write_text(json.dumps(m))
@@ -172,7 +172,7 @@ class YaelReleaseTests(unittest.TestCase):
         with self.assertRaises(AssertionError):operator.authenticate(stage,pin)
         (stage/'tasks-forward.sql').write_bytes(b'fixture')
         m['environment']='production';(stage/'manifest.json').write_text(json.dumps(m))
-        with self.assertRaisesRegex(AssertionError,'LocalDev'):
+        with self.assertRaisesRegex(AssertionError,'Wrong operator host'):
             operator.authenticate(stage,release.sha(stage/'manifest.json'))
 
     def test_outside_hash_detects_unrelated_row_or_schema_drift(self):
@@ -264,6 +264,54 @@ class ProgressionContracts(unittest.TestCase):
             with self.assertRaises((AssertionError,KeyError)):obj.assert_task_rules({'unchanged':True})
         with self.assertRaises(AssertionError):obj.assert_task_rules({'changed':True})
 
+    def test_offline_predecessor_capsule_authenticates_remote_helpers(self):
+        import predecessor,base64,hashlib
+        temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
+        stage=Path(temporary.name);helper=b'approved remote helper\r\n'
+        h=lambda raw:hashlib.sha256(raw).hexdigest()
+        m={'kind':'raid-art-20261208','environment':'production','source':'source','header':'header','plan':'plan','files':{},'helpers':{'/remote/only/helper.py':h(helper)},'binaries':{'zone':'zone'}}
+        mraw=json.dumps(m).encode();(stage/'manifest.json').write_bytes(mraw);pin=h(mraw)
+        p={'status':'PASS','manifest':pin,'image':'image','rehearsal':{'items_sha256':'cache'},'baseline':{'cache':{'items':'old','spells':'spells'},'binaries':{'zone':'old'}}}
+        d={'status':'PASS','source':'source','image':'image'}
+        praw,draw=json.dumps(p).encode(),json.dumps(d).encode()
+        independent={'status':'PASS','manifest':pin,'source':'source','image':'image','prepared_sha256':h(praw),'deployed_sha256':h(draw),'admission':'open','header':'header','plan':'plan','workers':[[n,'ticks','zone'] for n in range(12)],'cache':{'items':'cache','spells':'spells'},'started':'started'}
+        capsule={'receipts':{n:base64.b64encode(raw).decode() for n,raw in {'manifest.json':mraw,'prepared.json':praw,'deployed.json':draw,'independent-verified.json':json.dumps(independent).encode(),'verified-closed.json':json.dumps({'started':'started'}).encode()}.items()},'helpers':{'/remote/only/helper.py':base64.b64encode(helper).decode()}}
+        self.assertEqual(predecessor.authenticate(stage,pin,capsule)[2],independent)
+        capsule['helpers']['/remote/only/helper.py']=base64.b64encode(b'tampered').decode()
+        with self.assertRaises(AssertionError):predecessor.authenticate(stage,pin,capsule)
+        capsule['helpers']={}
+        with self.assertRaises(AssertionError):predecessor.authenticate(stage,pin,capsule)
+
+    def test_production_activation_requires_reviewed_local_pair_and_main(self):
+        from unittest.mock import patch
+        import promotion
+        # Fail before any runtime interaction when main/local evidence is absent.
+        class Minimal:
+            m={'environment':'production','source':'a'*40,'files':{'local-validation.json':'b'*64}}
+        rt=Minimal();temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup);rt.stage=Path(temporary.name)
+        (rt.stage/'local-validation.json').write_text('{}')
+        auth={'status':'PASS','source':'a'*40,'environment':'production','local_validation_sha256':'b'*64}
+        with patch.object(promotion,'validate_pair',return_value={'status':'PASS'}):
+            with self.assertRaises(KeyError):release.activate(rt,None,{},auth,None,None)
+        auth['main']='bad'
+        with patch.object(promotion,'validate_pair',return_value={'status':'PASS'}):
+            with self.assertRaises(AssertionError):release.activate(rt,None,{},auth,None,None)
+        auth['main']='c'*40;auth['local_validation_sha256']='wrong'
+        with self.assertRaises(AssertionError):release.activate(rt,None,{},auth,None,None)
+
+    def test_production_volume_write_is_stopped_and_exact_existing_volume(self):
+        cls=release.runtime_class(object);obj=object.__new__(cls);obj.local=False
+        calls=[]
+        obj.assert_stopped=lambda:calls.append('stopped')
+        obj.state=lambda:{'Id':'container123','Image':'sha256:baseline'}
+        obj.command=lambda *args:calls.append(args) or b'{}'
+        self.assertEqual(obj.volume_command('probe code'),b'{}')
+        self.assertEqual(calls[0],'stopped')
+        self.assertEqual(calls[1],('docker','run','--rm','--network','none','--user','0','--volumes-from','container123:rw','--entrypoint','python3','sha256:baseline','-c','probe code'))
+        obj.assert_stopped=lambda:(_ for _ in ()).throw(AssertionError('running'))
+        with self.assertRaises(AssertionError):obj.volume_command('never executed')
+        self.assertEqual(len(calls),2)
+
     def test_static_codegen_supporting_probe_is_required_and_raw_pinned(self):
         import package
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
@@ -330,7 +378,7 @@ class ProgressionContracts(unittest.TestCase):
             replaced[name]={'before_object':'old/'+name+'.o','after_object':'new/'+name+'.o','before_sha256':'b'*64,'after_sha256':'c'*64,'patch_sha256':'d'*64}
         right['new/nightcap_progression.o']='e'*64
         proof=dict(status='PASS',target='local',baseline='f'*64,zone=release.sha(zone),exact_baseline_reproduced=True,baseline_link_inputs=left,link_inputs=right,retained_inputs=136,replaced_units=replaced,added_units={'nightcap_progression':{'object':'new/nightcap_progression.o','sha256':'e'*64}},dependencies='PASS',missing_config_smoke='PASS before DB',strip_proof={'pass':True},header_inputs={'x':'y'},compile_commands=['compile'],link_command='link')
-        current={'current':{'binaries':{'zone':'f'*64}}}
+        current={'environment':'local','current':{'binaries':{'zone':'f'*64}}}
         package.validate_native(proof,current,zone)
         right['keep0.o']='9'*64
         with self.assertRaises(AssertionError):package.validate_native(proof,current,zone)

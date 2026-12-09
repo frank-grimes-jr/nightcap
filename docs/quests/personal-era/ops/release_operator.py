@@ -1,6 +1,6 @@
-"""Explicit authenticated LocalDev preparation/install/verification.
+"""Explicit authenticated successor preparation/install/verification.
 
-No production activation is implemented. Never replay an uncertain operation.
+Production requires independently verified local progression receipts. Never replay.
 """
 import argparse
 import json
@@ -45,7 +45,9 @@ def authenticate(stage,pin):
     assert __debug__ and stage.is_dir() and not stage.is_symlink()
     assert sha(stage/'manifest.json')==pin
     m=json.loads((stage/'manifest.json').read_bytes())
-    assert m['kind']=='personal-era-local-v1' and m['environment']=='local', 'LocalDev installer only'
+    assert m['kind']=='personal-era-successor-v2' and m['environment'] in ('local','production'), 'Reviewed successor installer only'
+    assert (m['environment']=='local')==(os.name=='nt'),'Wrong operator host'
+    if m['environment']=='production':assert stage.is_relative_to('/mnt/archive')
     assert set(m['binaries'])=={'zone'} and m['binaries']['zone']==m['files']['zone']
     assert sha(Path(__file__))==m['files']['release_operator.py']
     for name,digest in m['files'].items():
@@ -53,7 +55,7 @@ def authenticate(stage,pin):
         assert Path(name).name==name and p.is_file() and not p.is_symlink() and sha(p)==digest,name
     for p,digest in m['helpers'].items():assert sha(p)==digest
     assert {'tasks-before.json','tasks-after.json','tasks-forward.sql','tasks-rollback.sql','tasks-rehearsal.json',
-            'progression_release.py','binary_release.py','projection.json','personal_era.pl','The_Ancient_Chronicler.pl'}<=m['files'].keys()
+            'progression_release.py','binary_release.py','projection.json','personal_era.pl','The_Ancient_Chronicler.pl','predecessor.py','appearance.py','plan.json','promotion.py'}<=m['files'].keys()
     return m
 
 
@@ -76,16 +78,14 @@ def run(action,stage,pin,prepared_pin=None,ancestry=None,ancestry_pin=None):
     stage=stage.resolve();m=authenticate(stage,pin)
     assert not any(n in sys.modules for n in ('paired_runtime','content','data_runtime'))
     sys.path.insert(0,str(stage))
-    import binary_release as binary
     import progression_release as progression
-    import content,paired_runtime,aa_catalog
-    core=load('install_core',stage/'install_core.py');native=load('native_probe',stage/'native_world_probe.py')
-    policy=content.Policy(stage/'correction.json.gz')
+    import predecessor
     projection=progression.TaskProjection(json.loads((stage/'tasks-before.json').read_bytes()),json.loads((stage/'tasks-after.json').read_bytes()))
     def save(name,value):durable_save(stage,name,value)
-    Base=core.runtime_class(paired_runtime.Runtime,native,aa_catalog)
-    Runtime=progression.runtime_class(binary.runtime_class(Base))
-    rt=Runtime(stage,m,save)
+    rt,policy,binary=predecessor.runtime(stage,m,save,progression.runtime_class)
+    if m['environment']=='production':
+        import promotion
+        promotion.validate_pair(json.loads((stage/'local-validation.json').read_bytes()),m)
     with rt.locks():
         assert authenticate(stage,pin)==m
         if action=='prepare':
@@ -105,7 +105,7 @@ def run(action,stage,pin,prepared_pin=None,ancestry=None,ancestry_pin=None):
         elif action=='activate':
             assert ancestry and binary.sha(ancestry)==ancestry_pin
             p=prepared(stage,pin,prepared_pin,m,binary.sha)
-            progression.activate_local(rt,policy,p,json.loads(ancestry.read_bytes()),projection,binary)
+            progression.activate(rt,policy,p,json.loads(ancestry.read_bytes()),projection,binary)
         else:
             p=prepared(stage,pin,prepared_pin,m,binary.sha)
             assert not any((stage/n).exists() for n in ('held.json','recovery-started.json','independent-verified.json'))
