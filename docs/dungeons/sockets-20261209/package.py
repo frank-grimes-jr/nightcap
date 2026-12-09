@@ -1,4 +1,5 @@
 """Seal only this catalog and authenticated predecessor helpers. No live writes."""
+import base64
 import gzip
 import hashlib
 import json
@@ -22,15 +23,22 @@ def seal(target,version,source):
     pin=PINS[target]
     assert sha(prior/'manifest.json')==pin
     old=read(prior/'manifest.json')
-    capture=read(ART/(target+'.json'))
+    capture=read(ART/(target+'-progression.json'))
     assert capture['predecessor_manifest']==pin and capture['status']=='PASS'
-    assert capture['predecessor_verified_sha256']==sha(prior/'independent-verified.json')
+    original=read(prior/'independent-verified.json')
+    assert original['manifest']==pin and original['status']=='PASS'
+    assert capture['environment']==target
+    assert capture['current']['cache']==original['cache']
+    assert capture['aa_catalog']==old['aa_catalog']
     baseline=capture['current']
-    assert baseline['image']==read(prior/'independent-verified.json')['image']
-    proof=read(ART/target/'build.json')
+    native=ART/target/'with-progression'
+    proof=read(native/'build.json')
+    assert proof['appearance_parent']==original['workers'][0][2]
+    assert proof['socket_parent']==read(ART/target/'build.json')['zone']
+    assert proof['progression_parent_reproduced']
     assert proof['target']==target and proof['baseline']==baseline['binaries']['zone']
     assert proof['header']==sha(ROOT/'server-mods/code/common/dungeon_contract.h')
-    assert proof['retained_inputs']==143 and proof['zone']==sha(ART/target/'zone')
+    assert proof['retained_inputs']==144 and proof['zone']==sha(native/'zone')
     files=[*HERE.glob('*.py'),HERE/'layout.cpp',ROOT/'server-mods/code/common/dungeon_contract.h',
            ROOT/'docs/dungeons/runtime-contract.json',ROOT/'docs/dungeons/catalog.json',
            *(ROOT/'tools'/name for name in ('dungeon_sockets.py','dungeon_appearance.py','dungeon_catalog.py',
@@ -61,7 +69,10 @@ def seal(target,version,source):
     shutil.copyfile(prior/'lantern-after.json',stage/'lantern-before.json')
     shutil.copyfile(ROOT/'docs/dungeons/runtime-contract.json',stage/'runtime-contract-after.json')
     for key in ('build.json','cache-validator','zone'):
-        shutil.copyfile(ART/target/key,stage/key)
+        shutil.copyfile((ART/target if key=='cache-validator' else native)/key,stage/key)
+    assert set(capture['progression_files'])=={'progression_release.py','tasks-before.json','tasks-after.json'}
+    for key,value in capture['progression_files'].items():
+        (stage/key).write_bytes(base64.b64decode(value,validate=True))
     for key in ('socket_policy.py','release.py'):
         shutil.copyfile(HERE/key,stage/key)
     save(stage,'plan.json',rows)
@@ -70,7 +81,9 @@ def seal(target,version,source):
     m=dict(kind='dungeon-sockets-20261209',environment=target,source=source,archive=archive,baseline=baseline,
            baseline_image_ref=baseline['image_ref'],binaries={'zone':proof['zone']},header=proof['header'],
            layout=proof['layout'],cache_bytes=440000000,aa_catalog=capture['aa_catalog'],helpers=old.get('helpers',{}),
-           predecessor_manifest=pin,bindings=bindings,plan=sha(stage/'plan.json'))
+           predecessor_manifest=capture['progression_manifest'],progression_source=capture['progression_source'],
+           progression_verified=capture['progression_verify'],task_outside=capture['task_outside'],
+           appearance_manifest=pin,bindings=bindings,plan=sha(stage/'plan.json'))
     if target=='local':
         selector=Path(old['image_selector']['publication_key'])
         assert sha(selector)==baseline['publication'].pop(str(selector))

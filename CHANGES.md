@@ -1,6 +1,6 @@
 ## December 9, 2026 - Dungeon augment slots candidate
 
-Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 40 dungeon tests and five stat tests pass. Installation and in-game QA pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
+Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. Installation and in-game QA pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
 
 ## December 9, 2026 - Dungeon reward graphics live on production
 
