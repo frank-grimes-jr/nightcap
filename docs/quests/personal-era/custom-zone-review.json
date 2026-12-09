@@ -1,0 +1,735 @@
+{
+  "status": "PASS_SCOPED_METADATA_REVIEW",
+  "reviewer": "/root/acquisition_routes",
+  "source_commit": "46b8d2ebfd",
+  "sql": "SELECT zoneidnumber,short_name,version,expansion,bypass_expansion_check,min_level,max_level,min_status FROM zone WHERE zoneidnumber IN (6,11,17,18,22,30,31,32,36,39,44,45,48,58,59,63,64,65,66,71,72,73,76,113,186,202,345,383,760) ORDER BY zoneidnumber,version;",
+  "scope": "Public zone metadata only, 29 zone IDs; no instance/player records, no mutations, no fault injection or player traversal.",
+  "targets": {
+    "local": {
+      "captured_utc": "2026-12-08T09:48:35.025025+00:00",
+      "raw_tsv_sha256": "021796b266680c909480ef121c823d96ee6218e73c40b0e1d1d4ab003b500f58",
+      "raw_tsv": "6\thighkeep\t0\t0\t0\t0\t255\t0\n11\trunnyeye\t0\t0\t0\t0\t255\t0\n17\tblackburrow\t0\t0\t0\t0\t255\t0\n18\tpaw\t0\t0\t0\t0\t255\t0\n18\tpaw\t1\t0\t0\t0\t255\t0\n22\tecommons\t0\t0\t0\t0\t255\t0\n30\teverfrost\t0\t0\t0\t0\t255\t0\n31\tsoldunga\t0\t0\t0\t0\t255\t0\n32\tsoldungb\t0\t0\t0\t0\t255\t0\n36\tbefallen\t0\t0\t0\t0\t255\t0\n39\thole\t0\t0\t0\t0\t255\t0\n44\tnajena\t0\t0\t0\t0\t255\t0\n45\tqcat\t0\t0\t0\t0\t255\t0\n48\tcazicthule\t0\t0\t0\t0\t255\t0\n58\tcrushbone\t0\t0\t0\t0\t255\t0\n59\tmistmoore\t0\t0\t0\t0\t255\t0\n63\tunrest\t0\t0\t0\t0\t255\t0\n64\tkedge\t0\t0\t0\t0\t255\t0\n65\tguktop\t0\t0\t0\t0\t255\t0\n66\tgukbottom\t0\t0\t0\t0\t255\t0\n71\tairplane\t0\t0\t0\t46\t255\t0\n72\tfearplane\t0\t0\t0\t46\t255\t0\n73\tpermafrost\t0\t0\t0\t0\t255\t0\n76\thateplane\t0\t0\t0\t46\t255\t0\n113\tkael\t0\t2\t1\t50\t255\t0\n186\thateplaneb\t0\t0\t0\t46\t255\t0\n202\tpoknowledge\t0\t4\t1\t0\t255\t0\n345\tguildhall\t0\t9\t1\t0\t255\t0\n383\tfreeportwest\t0\t11\t1\t0\t255\t0\n760\tchapterhouse\t0\t19\t1\t50\t255\t0\n",
+      "rows": [
+        {
+          "zone_id": 6,
+          "short_name": "highkeep",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 11,
+          "short_name": "runnyeye",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 17,
+          "short_name": "blackburrow",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 18,
+          "short_name": "paw",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 18,
+          "short_name": "paw",
+          "version": 1,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 22,
+          "short_name": "ecommons",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 30,
+          "short_name": "everfrost",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 31,
+          "short_name": "soldunga",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 32,
+          "short_name": "soldungb",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 36,
+          "short_name": "befallen",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 39,
+          "short_name": "hole",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 44,
+          "short_name": "najena",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 45,
+          "short_name": "qcat",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 48,
+          "short_name": "cazicthule",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 58,
+          "short_name": "crushbone",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 59,
+          "short_name": "mistmoore",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 63,
+          "short_name": "unrest",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 64,
+          "short_name": "kedge",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 65,
+          "short_name": "guktop",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 66,
+          "short_name": "gukbottom",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 71,
+          "short_name": "airplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 72,
+          "short_name": "fearplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 73,
+          "short_name": "permafrost",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 76,
+          "short_name": "hateplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 113,
+          "short_name": "kael",
+          "version": 0,
+          "expansion": 2,
+          "bypass_expansion_check": 1,
+          "min_level": 50,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 186,
+          "short_name": "hateplaneb",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 202,
+          "short_name": "poknowledge",
+          "version": 0,
+          "expansion": 4,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 345,
+          "short_name": "guildhall",
+          "version": 0,
+          "expansion": 9,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 383,
+          "short_name": "freeportwest",
+          "version": 0,
+          "expansion": 11,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 760,
+          "short_name": "chapterhouse",
+          "version": 0,
+          "expansion": 19,
+          "bypass_expansion_check": 1,
+          "min_level": 50,
+          "max_level": 255,
+          "min_status": 0
+        }
+      ]
+    },
+    "production": {
+      "captured_utc": "2026-12-08T09:48:36.480883+00:00",
+      "raw_tsv_sha256": "021796b266680c909480ef121c823d96ee6218e73c40b0e1d1d4ab003b500f58",
+      "raw_tsv": "6\thighkeep\t0\t0\t0\t0\t255\t0\n11\trunnyeye\t0\t0\t0\t0\t255\t0\n17\tblackburrow\t0\t0\t0\t0\t255\t0\n18\tpaw\t0\t0\t0\t0\t255\t0\n18\tpaw\t1\t0\t0\t0\t255\t0\n22\tecommons\t0\t0\t0\t0\t255\t0\n30\teverfrost\t0\t0\t0\t0\t255\t0\n31\tsoldunga\t0\t0\t0\t0\t255\t0\n32\tsoldungb\t0\t0\t0\t0\t255\t0\n36\tbefallen\t0\t0\t0\t0\t255\t0\n39\thole\t0\t0\t0\t0\t255\t0\n44\tnajena\t0\t0\t0\t0\t255\t0\n45\tqcat\t0\t0\t0\t0\t255\t0\n48\tcazicthule\t0\t0\t0\t0\t255\t0\n58\tcrushbone\t0\t0\t0\t0\t255\t0\n59\tmistmoore\t0\t0\t0\t0\t255\t0\n63\tunrest\t0\t0\t0\t0\t255\t0\n64\tkedge\t0\t0\t0\t0\t255\t0\n65\tguktop\t0\t0\t0\t0\t255\t0\n66\tgukbottom\t0\t0\t0\t0\t255\t0\n71\tairplane\t0\t0\t0\t46\t255\t0\n72\tfearplane\t0\t0\t0\t46\t255\t0\n73\tpermafrost\t0\t0\t0\t0\t255\t0\n76\thateplane\t0\t0\t0\t46\t255\t0\n113\tkael\t0\t2\t1\t50\t255\t0\n186\thateplaneb\t0\t0\t0\t46\t255\t0\n202\tpoknowledge\t0\t4\t1\t0\t255\t0\n345\tguildhall\t0\t9\t1\t0\t255\t0\n383\tfreeportwest\t0\t11\t1\t0\t255\t0\n760\tchapterhouse\t0\t19\t1\t50\t255\t0\n",
+      "rows": [
+        {
+          "zone_id": 6,
+          "short_name": "highkeep",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 11,
+          "short_name": "runnyeye",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 17,
+          "short_name": "blackburrow",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 18,
+          "short_name": "paw",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 18,
+          "short_name": "paw",
+          "version": 1,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 22,
+          "short_name": "ecommons",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 30,
+          "short_name": "everfrost",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 31,
+          "short_name": "soldunga",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 32,
+          "short_name": "soldungb",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 36,
+          "short_name": "befallen",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 39,
+          "short_name": "hole",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 44,
+          "short_name": "najena",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 45,
+          "short_name": "qcat",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 48,
+          "short_name": "cazicthule",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 58,
+          "short_name": "crushbone",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 59,
+          "short_name": "mistmoore",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 63,
+          "short_name": "unrest",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 64,
+          "short_name": "kedge",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 65,
+          "short_name": "guktop",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 66,
+          "short_name": "gukbottom",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 71,
+          "short_name": "airplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 72,
+          "short_name": "fearplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 73,
+          "short_name": "permafrost",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 76,
+          "short_name": "hateplane",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 113,
+          "short_name": "kael",
+          "version": 0,
+          "expansion": 2,
+          "bypass_expansion_check": 1,
+          "min_level": 50,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 186,
+          "short_name": "hateplaneb",
+          "version": 0,
+          "expansion": 0,
+          "bypass_expansion_check": 0,
+          "min_level": 46,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 202,
+          "short_name": "poknowledge",
+          "version": 0,
+          "expansion": 4,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 345,
+          "short_name": "guildhall",
+          "version": 0,
+          "expansion": 9,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 383,
+          "short_name": "freeportwest",
+          "version": 0,
+          "expansion": 11,
+          "bypass_expansion_check": 1,
+          "min_level": 0,
+          "max_level": 255,
+          "min_status": 0
+        },
+        {
+          "zone_id": 760,
+          "short_name": "chapterhouse",
+          "version": 0,
+          "expansion": 19,
+          "bypass_expansion_check": 1,
+          "min_level": 50,
+          "max_level": 255,
+          "min_status": 0
+        }
+      ]
+    }
+  },
+  "source_routes": [
+    {
+      "path": "server-mods/code/common/dungeon_catalog.h",
+      "behavior": "23 managed destinations;21 Classic, Kael113 and Chapterhouse760 explicit bypass.",
+      "lf_source_sha256": "79a9fff27e1a94276626498d323a64977863a8b7f27b158d3cc50cf7c4b0e023"
+    },
+    {
+      "path": "server-mods/code/zone/dungeon_service.cpp",
+      "behavior": "Managed instance insertion uses version0.",
+      "lf_source_sha256": "d797f4af6e07bd8a5e2a08d465c968b2380d177e7854ba655c340b1382182827"
+    },
+    {
+      "path": "server-mods/code/common/last_lantern_scene_policy.h",
+      "behavior": "SceneVersion80.",
+      "lf_source_sha256": "b47f016ce62831340fbf6e81aad1922f5850eced11d58a0b4508d47c08924611"
+    },
+    {
+      "path": "server-mods/code/common/last_lantern_catalog.h",
+      "behavior": "Eight scenes across zones63,66,32,48,39,72,76.",
+      "lf_source_sha256": "5d3bf21296db6614578f09947f818f092a537da7d3687376ac78f17880483056"
+    },
+    {
+      "path": "server-mods/code/zone/last_lantern.inc",
+      "behavior": "Scene instances use version80.",
+      "lf_source_sha256": "e6978049b9618687d65e7507c3bb7f678f5a065e9de09041a15e6440998edfe0"
+    },
+    {
+      "path": "server-mods/quests/global/Instance_Keeper.pl",
+      "behavior": "Legacy INSTANCE_VERSION0.",
+      "lf_source_sha256": "903086e695615f3c8f3f3a05ca1bf3bd96c1d8a6cff4700fc7ad6858215580b1"
+    },
+    {
+      "path": "server-mods/code/zone/client.cpp",
+      "behavior": "SendToGuildHall creates zone345 version1.",
+      "lf_source_sha256": "ca7e683bda0e355e692e25f93b55172f5d09311e455732917199cbaa179edfff"
+    },
+    {
+      "path": "server-mods/plugins/cairnwright.pl",
+      "behavior": "Current-zone spell effects only; no instance creation or travel.",
+      "lf_source_sha256": "d2fa7fa1c5f4451d843cc026c82ad525608ceef7d57f106c954a3458e3eee87d"
+    },
+    {
+      "path": "E:/EQ_Local_Dev/akk-stack/code/common/zone_store.cpp",
+      "behavior": "GetZoneWithFallback resolves exact requested version then version0.",
+      "lf_source_sha256": "e0ecacfd2328f223b01f516333b2a817be8ba056f88504558a65190de789077c"
+    }
+  ],
+  "matrix": [
+    {
+      "route": "Classic managed21",
+      "version": 0,
+      "resolved_version": 0,
+      "expansion": 0,
+      "bypass": 0,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "Chapterhouse760",
+      "version": 0,
+      "resolved_version": 0,
+      "expansion": 19,
+      "bypass": 1,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "Kael113 Warhelm/Ashen",
+      "version": 0,
+      "resolved_version": 0,
+      "expansion": 2,
+      "bypass": 1,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "Last Lantern7zones8scenes",
+      "version": 80,
+      "resolved_version": 0,
+      "expansion": 0,
+      "bypass": 0,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "Guildhall345",
+      "version": 1,
+      "resolved_version": 0,
+      "expansion": 9,
+      "bypass": 1,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "PoK202",
+      "version": 0,
+      "resolved_version": 0,
+      "expansion": 4,
+      "bypass": 1,
+      "allowed_at_era0": true
+    },
+    {
+      "route": "Freeportwest383",
+      "version": 0,
+      "resolved_version": 0,
+      "expansion": 11,
+      "bypass": 1,
+      "allowed_at_era0": true
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No version80 metadata exists for memory zones: exact fallback is verified from source.",
+    "Only queried nonzero metadata is Paw18version1, era0/bypass0 matchingv0.",
+    "Existing level/status/flag restrictions are not waived.",
+    "No changes needed; this is metadata/source verification, not live gameplay acceptance."
+  ]
+}

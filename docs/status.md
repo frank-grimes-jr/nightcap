@@ -2,6 +2,22 @@
 
 Updated 228 shared definitions for existing copies and future drops. The 100 visible armor pieces now use plate, leather or robe materials and matching icons. Corrected 60 accessory icons and 68 held designs. Stats, eligibility, augments and inventory rows are unchanged. Main, LocalDev and production have the matching graphics contract. Both installations passed independent checks on all 12 zone workers. Fully restart RoF2 to refresh cached item definitions. Owner visual QA and public wiki publication remain open. [Evidence and in-game checks](dungeons/appearance-20261208/README.md).
 
+## December 7, 2026 - Personal expansion progression candidate
+
+The Road to Kunark tracks Nagafen, Vox, Yael and either Innoruuk or Cazic-Thule,
+then a return to the Ancient Chronicler, in the Quest window. Persisted completion
+controls personal zones, cap, normal spells and curated AAs under the server era.
+Preserve current Classic permissions, early spell storage, earned XP and custom
+content. Unknown future release manifests fail closed. Source, native excerpt and
+isolated SQL checks and independently reviewed shipping-build validation pass. No
+progression runtime installation or main promotion is claimed.
+[Contract and exact in-game QA](quests/personal-era/README.md).
+
+Build provenance also identified a pre-existing AA parity difference: the retained
+LocalDev object contains an older1,845-rank allowlist, while the production policy
+contains2,112. This scoped release preserves the LocalDev baseline; parity review
+is separate pending work, not a reason to silently change ranks or custom behavior.
+
 ## December 7, 2026 - Master Yael restored on production
 
 Restore one public Hole encounter for existing NPC39138, retaining its six

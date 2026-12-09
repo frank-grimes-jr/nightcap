@@ -1,0 +1,812 @@
+{
+  "environment": "local",
+  "captured_utc": "2026-12-08T09:30:06.317599+00:00",
+  "schemas": {
+    "tasks": {
+      "columns": [
+        [
+          "id",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "type",
+          "tinyint(4)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "duration",
+          "int(11) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "duration_code",
+          "tinyint(4)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "title",
+          "varchar(100)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "description",
+          "text",
+          "NO",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "reward_text",
+          "varchar(64)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "reward_id_list",
+          "text",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "cash_reward",
+          "int(11) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "exp_reward",
+          "int(10)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "reward_method",
+          "tinyint(3) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "reward_points",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "reward_point_type",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "min_level",
+          "tinyint(3) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "max_level",
+          "tinyint(3) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "level_spread",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "min_players",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "max_players",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "repeatable",
+          "tinyint(1) unsigned",
+          "NO",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "faction_reward",
+          "int(10)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "completion_emote",
+          "varchar(512)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "replay_timer_group",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "replay_timer_seconds",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "request_timer_group",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "request_timer_seconds",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "dz_template_id",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "lock_activity_id",
+          "int(11)",
+          "NO",
+          "",
+          "-1",
+          ""
+        ],
+        [
+          "faction_amount",
+          "int(10)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "enabled",
+          "smallint(6)",
+          "YES",
+          "",
+          "1",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `tasks` (\n  `id` int(11) unsigned NOT NULL DEFAULT 0,\n  `type` tinyint(4) NOT NULL DEFAULT 0,\n  `duration` int(11) unsigned NOT NULL DEFAULT 0,\n  `duration_code` tinyint(4) NOT NULL DEFAULT 0,\n  `title` varchar(100) NOT NULL DEFAULT '',\n  `description` text NOT NULL,\n  `reward_text` varchar(64) NOT NULL DEFAULT '',\n  `reward_id_list` text DEFAULT NULL,\n  `cash_reward` int(11) unsigned NOT NULL DEFAULT 0,\n  `exp_reward` int(10) NOT NULL DEFAULT 0,\n  `reward_method` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  `reward_points` int(11) NOT NULL DEFAULT 0,\n  `reward_point_type` int(11) NOT NULL DEFAULT 0,\n  `min_level` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  `max_level` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  `level_spread` int(10) unsigned NOT NULL DEFAULT 0,\n  `min_players` int(10) unsigned NOT NULL DEFAULT 0,\n  `max_players` int(10) unsigned NOT NULL DEFAULT 0,\n  `repeatable` tinyint(1) unsigned NOT NULL DEFAULT 1,\n  `faction_reward` int(10) NOT NULL DEFAULT 0,\n  `completion_emote` varchar(512) NOT NULL DEFAULT '',\n  `replay_timer_group` int(10) unsigned NOT NULL DEFAULT 0,\n  `replay_timer_seconds` int(10) unsigned NOT NULL DEFAULT 0,\n  `request_timer_group` int(10) unsigned NOT NULL DEFAULT 0,\n  `request_timer_seconds` int(10) unsigned NOT NULL DEFAULT 0,\n  `dz_template_id` int(10) unsigned NOT NULL DEFAULT 0,\n  `lock_activity_id` int(11) NOT NULL DEFAULT -1,\n  `faction_amount` int(10) NOT NULL DEFAULT 0,\n  `enabled` smallint(6) DEFAULT 1,\n  PRIMARY KEY (`id`) USING BTREE\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci ROW_FORMAT=COMPACT"
+    },
+    "task_activities": {
+      "columns": [
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "activityid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "req_activity_id",
+          "int(11)",
+          "NO",
+          "",
+          "-1",
+          ""
+        ],
+        [
+          "step",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "activitytype",
+          "tinyint(3) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "target_name",
+          "varchar(64)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "goalmethod",
+          "int(10) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "goalcount",
+          "int(11)",
+          "YES",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "description_override",
+          "varchar(128)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "npc_match_list",
+          "text",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "item_id_list",
+          "text",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "item_list",
+          "varchar(128)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "dz_switch_id",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "min_x",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "min_y",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "min_z",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "max_x",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "max_y",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "max_z",
+          "float",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "skill_list",
+          "varchar(64)",
+          "NO",
+          "",
+          "-1",
+          ""
+        ],
+        [
+          "spell_list",
+          "varchar(64)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "zones",
+          "varchar(64)",
+          "NO",
+          "",
+          "",
+          ""
+        ],
+        [
+          "zone_version",
+          "int(11)",
+          "YES",
+          "",
+          "-1",
+          ""
+        ],
+        [
+          "optional",
+          "tinyint(1)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "list_group",
+          "tinyint(3) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `task_activities` (\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  `activityid` int(11) unsigned NOT NULL DEFAULT 0,\n  `req_activity_id` int(11) NOT NULL DEFAULT -1,\n  `step` int(11) NOT NULL DEFAULT 0,\n  `activitytype` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  `target_name` varchar(64) NOT NULL DEFAULT '',\n  `goalmethod` int(10) unsigned NOT NULL DEFAULT 0,\n  `goalcount` int(11) DEFAULT 1,\n  `description_override` varchar(128) NOT NULL DEFAULT '',\n  `npc_match_list` text DEFAULT NULL,\n  `item_id_list` text DEFAULT NULL,\n  `item_list` varchar(128) NOT NULL DEFAULT '',\n  `dz_switch_id` int(11) NOT NULL DEFAULT 0,\n  `min_x` float NOT NULL DEFAULT 0,\n  `min_y` float NOT NULL DEFAULT 0,\n  `min_z` float NOT NULL DEFAULT 0,\n  `max_x` float NOT NULL DEFAULT 0,\n  `max_y` float NOT NULL DEFAULT 0,\n  `max_z` float NOT NULL DEFAULT 0,\n  `skill_list` varchar(64) NOT NULL DEFAULT '-1',\n  `spell_list` varchar(64) NOT NULL DEFAULT '0',\n  `zones` varchar(64) NOT NULL DEFAULT '',\n  `zone_version` int(11) DEFAULT -1,\n  `optional` tinyint(1) NOT NULL DEFAULT 0,\n  `list_group` tinyint(3) unsigned NOT NULL DEFAULT 0,\n  PRIMARY KEY (`taskid`,`activityid`) USING BTREE\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci ROW_FORMAT=COMPACT"
+    },
+    "character_tasks": {
+      "columns": [
+        [
+          "charid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "slot",
+          "int(11) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "type",
+          "tinyint(4)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "acceptedtime",
+          "int(11) unsigned",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "was_rewarded",
+          "tinyint(4)",
+          "NO",
+          "",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `character_tasks` (\n  `charid` int(11) unsigned NOT NULL DEFAULT 0,\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  `slot` int(11) unsigned NOT NULL DEFAULT 0,\n  `type` tinyint(4) NOT NULL DEFAULT 0,\n  `acceptedtime` int(11) unsigned DEFAULT NULL,\n  `was_rewarded` tinyint(4) NOT NULL DEFAULT 0,\n  PRIMARY KEY (`charid`,`taskid`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "character_activities": {
+      "columns": [
+        [
+          "charid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "activityid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "donecount",
+          "int(11) unsigned",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "completed",
+          "tinyint(1)",
+          "YES",
+          "",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `character_activities` (\n  `charid` int(11) unsigned NOT NULL DEFAULT 0,\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  `activityid` int(11) unsigned NOT NULL DEFAULT 0,\n  `donecount` int(11) unsigned NOT NULL DEFAULT 0,\n  `completed` tinyint(1) DEFAULT 0,\n  PRIMARY KEY (`charid`,`taskid`,`activityid`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "character_enabledtasks": {
+      "columns": [
+        [
+          "charid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `character_enabledtasks` (\n  `charid` int(11) unsigned NOT NULL DEFAULT 0,\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  PRIMARY KEY (`charid`,`taskid`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "completed_tasks": {
+      "columns": [
+        [
+          "charid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "completedtime",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "activityid",
+          "int(11)",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `completed_tasks` (\n  `charid` int(11) unsigned NOT NULL DEFAULT 0,\n  `completedtime` int(11) unsigned NOT NULL DEFAULT 0,\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  `activityid` int(11) NOT NULL DEFAULT 0,\n  PRIMARY KEY (`charid`,`completedtime`,`taskid`,`activityid`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "tasksets": {
+      "columns": [
+        [
+          "id",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ],
+        [
+          "taskid",
+          "int(11) unsigned",
+          "NO",
+          "PRI",
+          "0",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `tasksets` (\n  `id` int(11) unsigned NOT NULL DEFAULT 0,\n  `taskid` int(11) unsigned NOT NULL DEFAULT 0,\n  PRIMARY KEY (`id`,`taskid`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "character_task_timers": {
+      "columns": [
+        [
+          "id",
+          "int(10) unsigned",
+          "NO",
+          "PRI",
+          "NULL",
+          "auto_increment"
+        ],
+        [
+          "character_id",
+          "int(10) unsigned",
+          "NO",
+          "MUL",
+          "0",
+          ""
+        ],
+        [
+          "task_id",
+          "int(10) unsigned",
+          "NO",
+          "MUL",
+          "0",
+          ""
+        ],
+        [
+          "timer_type",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "timer_group",
+          "int(11)",
+          "NO",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "expire_time",
+          "datetime",
+          "NO",
+          "",
+          "current_timestamp()",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `character_task_timers` (\n  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `character_id` int(10) unsigned NOT NULL DEFAULT 0,\n  `task_id` int(10) unsigned NOT NULL DEFAULT 0,\n  `timer_type` int(11) NOT NULL DEFAULT 0,\n  `timer_group` int(11) NOT NULL DEFAULT 0,\n  `expire_time` datetime NOT NULL DEFAULT current_timestamp(),\n  PRIMARY KEY (`id`),\n  KEY `character_id` (`character_id`),\n  KEY `task_id` (`task_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "shared_tasks": {
+      "columns": [
+        [
+          "id",
+          "bigint(20)",
+          "NO",
+          "PRI",
+          "NULL",
+          "auto_increment"
+        ],
+        [
+          "task_id",
+          "int(11)",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "accepted_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "expire_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "completion_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "is_locked",
+          "tinyint(1)",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `shared_tasks` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `task_id` int(11) DEFAULT NULL,\n  `accepted_time` datetime DEFAULT NULL,\n  `expire_time` datetime DEFAULT NULL,\n  `completion_time` datetime DEFAULT NULL,\n  `is_locked` tinyint(1) DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    },
+    "completed_shared_tasks": {
+      "columns": [
+        [
+          "id",
+          "bigint(20)",
+          "NO",
+          "PRI",
+          "NULL",
+          ""
+        ],
+        [
+          "task_id",
+          "int(11)",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "accepted_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "expire_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "completion_time",
+          "datetime",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ],
+        [
+          "is_locked",
+          "tinyint(1)",
+          "YES",
+          "",
+          "NULL",
+          ""
+        ]
+      ],
+      "create": "CREATE TABLE `completed_shared_tasks` (\n  `id` bigint(20) NOT NULL,\n  `task_id` int(11) DEFAULT NULL,\n  `accepted_time` datetime DEFAULT NULL,\n  `expire_time` datetime DEFAULT NULL,\n  `completion_time` datetime DEFAULT NULL,\n  `is_locked` tinyint(1) DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci"
+    }
+  },
+  "scopes": {
+    "tasks": "id=9840",
+    "task_activities": "taskid=9840"
+  },
+  "references": {
+    "character_tasks": "taskid",
+    "character_activities": "taskid",
+    "character_enabledtasks": "taskid",
+    "completed_tasks": "taskid",
+    "tasksets": "taskid",
+    "character_task_timers": "task_id",
+    "shared_tasks": "task_id",
+    "completed_shared_tasks": "task_id"
+  },
+  "rows": {
+    "tasks": [],
+    "task_activities": []
+  },
+  "counts": {
+    "character_tasks": 0,
+    "character_activities": 0,
+    "character_enabledtasks": 0,
+    "completed_tasks": 0,
+    "tasksets": 0,
+    "character_task_timers": 0,
+    "shared_tasks": 0,
+    "completed_shared_tasks": 0
+  }
+}

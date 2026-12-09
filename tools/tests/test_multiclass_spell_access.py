@@ -7,11 +7,12 @@ from test_gameplay_policies import ROOT, ZONE, function
 
 class SpellAccess(unittest.TestCase):
     def test_cast_rechecks_current_classes_and_bounds_before_indexing(self):
-        source = (ZONE/'client_packet.cpp').read_text()
+        source = (ZONE/'client_packet.cpp').read_text(encoding='utf-8')
         start = source.index('\t/* Memorized Spell */',source.index('void Client::Handle_OP_CastSpell('))
         body = source[start:source.index('\t/* Spell Slot or Potion Belt Slot */',start)]
         fixture = r'''
 #include <cassert>
+namespace NightcapProgression { template<class C> bool AllowsSpell(C*, unsigned) { return true; } }
 #include <cstdint>
 #include "spell_class_catalog.h"
 using uint16=uint16_t;
@@ -55,16 +56,17 @@ int main() {
             include=ROOT/'server-mods/code/common'
             (out/'build.cmd').write_text('@echo off\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars32.bat" >nul || exit /b 1\ncl /nologo /EHsc /W4 /std:'+standard+' /I"'+str(include)+'" test.cpp /Fe:test.exe >build.log 2>&1\nexit /b %errorlevel%\n')
             build=subprocess.run(['cmd','/d','/c',str(out/'build.cmd')],cwd=out)
-            self.assertEqual(build.returncode,0,(out/'build.log').read_text())
+            self.assertEqual(build.returncode,0,(out/'build.log').read_text(encoding='utf-8'))
             result=subprocess.run([out/'test.exe'],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
     def test_native_held_class_levels_ignore_legacy_global_widening(self):
-        source = (ZONE/'client_mods.cpp').read_text()
+        source = (ZONE/'client_mods.cpp').read_text(encoding='utf-8')
         bodies = '\n'.join(function(source, sig) for sig in (
             'uint8 Client::GetSpellMinLevel(', 'uint8 Client::BestCasterClassFor('))
         fixture = r'''
 #include <cassert>
+namespace NightcapProgression { template<class C> bool AllowsSpell(C*, unsigned) { return true; } }
 #include <cstdint>
 #include <vector>
 #include "spell_class_catalog.h"
@@ -103,6 +105,6 @@ int main() {
             include=ROOT/'server-mods/code/common'
             (out/'build.cmd').write_text('@echo off\ncall "C:/BuildTools/VC/Auxiliary/Build/vcvars32.bat" >nul || exit /b 1\ncl /nologo /EHsc /W4 /std:c++17 /I"'+str(include)+'" test.cpp /Fe:test.exe >build.log 2>&1\nexit /b %errorlevel%\n')
             build=subprocess.run(['cmd','/d','/c',str(out/'build.cmd')],cwd=out)
-            self.assertEqual(build.returncode,0,(out/'build.log').read_text())
+            self.assertEqual(build.returncode,0,(out/'build.log').read_text(encoding='utf-8'))
             result=subprocess.run([out/'test.exe'],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)

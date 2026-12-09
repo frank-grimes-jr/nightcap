@@ -1,5 +1,9 @@
 # Nightcap documentation
 
+- [Personal expansion progression candidate: quest, compatibility policy and exact test QA](quests/personal-era/README.md)
+
+- [Master Yael restoration: verified production release and open encounter QA](quests/master-yael/README.md)
+
 - [THJ AA completion candidate, reward evidence, client pairing and in-game QA](releases/thj-aa-completion/README.md)
 
 - [Classic balance: rounded stats, healing/melee validation, deployment receipts and player QA](balance/classic-20261204/README.md)

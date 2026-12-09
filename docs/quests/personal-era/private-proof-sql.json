@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "query": "SELECT 1 FROM nightcap_dungeon_kills k JOIN nightcap_dungeon_runs r ON r.run_id=k.run_id WHERE r.run_id='{}' AND r.instance_id={} AND r.zone_id={} AND r.mode=1 AND k.character_id={} AND k.boss_id={} LIMIT 1",
+  "query_sha256": "d274e2e567bc5be0bc203a9eb55cb8c71fb644472c19b34a3215377286c76bb3",
+  "schema_sha256": "244493ead4b149d9e20a45e4a66f744b08c24f56c6101cae70ab36bc21eede59",
+  "cases": [
+    {
+      "case": "exact",
+      "accepted": true,
+      "status": "PASS"
+    },
+    {
+      "case": "shared_character_zero",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_character",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_run",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "other_run_kill",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_instance",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_zone",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "grind_mode",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "wrong_objective",
+      "accepted": false,
+      "status": "PASS"
+    },
+    {
+      "case": "database_error",
+      "accepted": false,
+      "status": "PASS",
+      "boundary": "Actual SQL error; native unit verifies Success=false refuses credit"
+    }
+  ],
+  "scope": "Synthetic rows in fresh network-none schema only; no real player/run rows captured",
+  "limitations": "NPC committed stamp/Managed/current RunID and catalog/recipient gates are native tests, not SQL predicates."
+}

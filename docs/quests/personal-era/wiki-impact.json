@@ -1,0 +1,28 @@
+{
+  "status": "PASS_SCOPED_SOURCE_REVIEW_NOT_PUBLISHED",
+  "source": "46b8d2ebfd601ba615e4c139fc7c96a1de43960d",
+  "updated": [
+    "personal-progression guide (Not released)",
+    "Features candidate link"
+  ],
+  "impact_review": {
+    "home": "No production release; retain current home summaries",
+    "commands": "Chronicler dialogue only; no chat-command changes",
+    "adventure_journal": "Separate progression quest; existing campaign instructions unchanged",
+    "combat_spells_aa": "Preserve current strengths/ranks; new guide explains personal and server ceilings",
+    "items_zones_catalog": "No item, loot, spawn or catalog value changes in this feature",
+    "release_labels": "New feature explicitly Not released; Yael remains separately production verified",
+    "recent_changes": "Production history unchanged; candidate announcement added only after test release evidence"
+  },
+  "checks": {
+    "wiki_and_refresh_tests": 20,
+    "built_pages": 625
+  },
+  "refresh": {
+    "result": "REVIEW REQUIRED",
+    "reviewed": "2026-10-24",
+    "changed_sources": 3519,
+    "baseline_advanced": false
+  },
+  "publication": "Not performed or claimed"
+}
