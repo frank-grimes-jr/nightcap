@@ -46,6 +46,8 @@ def authenticate(stage,pin):
     assert proof['baseline']==m['baseline']['binaries']['zone'] and proof['baseline_reproduced']
     assert proof['zone']==m['files']['zone']==m['binaries']['zone']
     assert proof['cache_validator']==m['files']['cache-validator']
+    assert proof['retained_inputs']==144 and proof['progression_parent_reproduced']
+    assert m['progression_verified'] and m['predecessor_manifest'] and m['task_outside']
     assert proof['layout']==m['layout'] and proof['header']==m['header']
     return m
 
@@ -63,6 +65,28 @@ def authorization(m,auth):
         assert local['changed']==390 and len(local['workers'])==12
 
 
+def occupied_sql(ids):
+    # An empty slot may previously have held a virtual appearance ornament.
+    # Check all six indexed inserts in current, trade and recovery storage.
+    queries=[]
+    for table in ('inventory','sharedbank','character_pet_armor','nightcap_bazaar_items','starting_items',
+                  'character_corpse_items','character_parcels','character_parcels_containers',
+                  'trader','object_contents','inventory_snapshots'):
+        ident='item_id'
+        if table in ('object_contents','inventory_snapshots'):
+            ident='itemid'
+            fields=[f'augslot{i}' for i in range(1,7)]
+        elif table=='character_corpse_items':
+            fields=[f'aug_{i}' for i in range(1,7)]
+        elif table in ('character_parcels','character_parcels_containers','trader'):
+            fields=[f'aug_slot_{i}' for i in range(1,7)]
+        else:
+            fields=['augment_'+n for n in ('one','two','three','four','five','six')]
+        nonempty=' OR '.join(f'COALESCE({k},0)<>0' for k in fields)
+        queries.append(f"SELECT '{table}',COUNT(*) FROM {table} WHERE {ident} IN ({ids}) AND ({nonempty})")
+    return ' UNION ALL '.join(queries)+';'
+
+
 def item_runtime(paired, isolated, policy):
     # Only item definitions change. Clone the loader's seven public dependencies,
     # run every item predicate there and keep all 722 checks on the live targets.
@@ -71,6 +95,9 @@ def item_runtime(paired, isolated, policy):
     class ItemRuntime(paired.Runtime):
         def contract(self,state='before',sql=None):
             if sql is None:
+                import progression_release as progression
+                projection=progression.TaskProjection(read(self.stage/'tasks-before.json'),read(self.stage/'tasks-after.json'))
+                projection.verify(self.sql,'after',self.m['task_outside'],allow_progress=True)
                 return super().contract(state)
             checks=read(self.stage/('runtime-contract-'+state+'.json'))['content']
             checks=[r for r in checks if r['label'].startswith(('items/','compact/items/','vigil/items/'))]
@@ -91,18 +118,20 @@ def item_runtime(paired, isolated, policy):
             if not (self.stage/'rehearsal.json').exists():
                 tables=','.join("'"+t+"'" for t in isolated.TABLES+isolated.SCHEMA_ONLY)
                 clone=int(self.sql("SELECT SUM(data_length+index_length) FROM information_schema.tables WHERE table_schema='peq' AND table_name IN ("+tables+")"))
-                result['archive_required']+=max(3*clone,1500*1024**2)
+                result['archive_required']+=max(5*clone//2,1280*1024**2)
                 result['root_required']=max(result['root_required'],2*clone+1024**3+3*result['zone_bytes']+128*1024**2)
             assert result['archive_free']>=result['archive_required'],result
             assert result['root_free']>=result['root_required'],result
             return result
 
         def apply(self, action):
+            self.assert_stopped()
             # Pre-existing hidden augments must be investigated before exposing
             # sockets. Never allow a live inverse to strand player-owned inserts.
             assert action=='forward', 'Live socket removal requires a separate ownership review'
             ids=','.join(map(str,policy.ids))
-            assert self.sql('SELECT COUNT(*) FROM inventory WHERE item_id IN ('+ids+') AND (augment_one OR augment_two OR augment_three OR augment_four OR augment_five OR augment_six);').strip()=='0'
+            counts=self.sql(occupied_sql(ids)).splitlines()
+            assert len(counts)==11 and all(line.endswith('\t0') for line in counts), 'Occupied dungeon sockets require an ownership audit'
             return super().apply(action)
     return ItemRuntime
 
@@ -194,7 +223,9 @@ def run(action,pin,prepared_pin=None,auth_pin=None):
             source=m['source'],header=m['header'],plan=m['plan'],changed=len(policy.ids),
             image=current['image'],workers=current['workers'],started=current['started'],
             cache=current['cache'],items=prepared['items'],native=prepared['rehearsal']['native_contract'],
-            backup=read(stage/'backup.json')['sha256'],admission='open',player_qa='pending'))
+            backup=read(stage/'backup.json')['sha256'],admission='open',player_qa='pending',
+            predecessor=m['predecessor_manifest'],progression_source=m['progression_source'],
+            progression_verified=m['progression_verified'],retained_inputs=144))
 
 
 if __name__=='__main__':
