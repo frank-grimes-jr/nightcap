@@ -1,0 +1,14 @@
+{
+  "slug": "personal-progression",
+  "title": "Personal expansion progression",
+  "summary": "Earn the next expansion through a quest tracked separately for each character.",
+  "category": "Character",
+  "status": "Not released",
+  "sources": [
+    "docs/quests/personal-era/README.md",
+    "docs/adr/0082-personal-era-progression.md",
+    "config/personal-era-policy.json"
+  ],
+  "body": "<p><strong>Not released:</strong> This system is being validated for test. It is not active on the game server.</p><h2 id=\"road-to-kunark\">The Road to Kunark</h2><p>At level50, the Ancient Chronicler in East Commonlands will offer a progression quest in the ordinary Quest window. Accept it, then defeat Nagafen, Vox, Master Yael, and either Innoruuk or Cazic-Thule. Return and hail the Chronicler to finish. Phinigel is not required.</p><p>Eligible public kills and personally credited Raid objectives can count; Yael is public-only. Stay alive and within200 units with the quest active. Pet-assisted kills count. Grind does not.</p><h2 id=\"personal-and-server\">Your progress and the server release</h2><p>Completion is per character. It earns eligibility for expansion zones, the expansion level cap, normal spells and the permitted AA pool, once that expansion is released by the server. Completing the quest during Classic does not open Kunark early. There is no additional item, XP or stat reward.</p><h2 id=\"preserved\">Your existing character</h2><p>Current approved Classic spells and AAs remain available with their existing class and level requirements. Learned spells stay in your book. Custom content, item effects and sympathetic healing remain separate. The quest does not automatically grant spells or AA ranks.</p><p>Later expansions require their own reviewed content and progression requirements. Those releases are not announced by this candidate.</p>",
+  "updated": "2026-12-07"
+}

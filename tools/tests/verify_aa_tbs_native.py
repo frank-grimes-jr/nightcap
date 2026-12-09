@@ -149,6 +149,10 @@ struct CharacterAlternateAbilitiesRepository {
  static bool ReplaceMany(int, const std::vector<CharacterAlternateAbilities>& rows) { saved=rows; return true; }
 };
 std::vector<CharacterAlternateAbilitiesRepository::CharacterAlternateAbilities> CharacterAlternateAbilitiesRepository::saved;
+namespace NightcapProgression {
+bool test_allows_aa=true;
+bool AllowsAA(Client*,int){return test_allows_aa;}
+}
 '''
 
 TESTS = r'''

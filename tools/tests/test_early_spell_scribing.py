@@ -7,12 +7,13 @@ import test_multiclass_spell_access
 class EarlyScribing(unittest.TestCase):
     compile_and_run = test_multiclass_spell_access.SpellAccess.compile_and_run
     def test_scribing_and_memorization(self):
-        methods = '\n'.join(function((ZONE / name).read_text(), sig) for name, sig in (
+        methods = '\n'.join(function((ZONE / name).read_text(encoding='utf-8'), sig) for name, sig in (
             ('client_process.cpp', 'void Client::OPMemorizeSpell('),
             ('effects.cpp', 'bool Client::MemorizeSpellFromItem('),
             ('client_mods.cpp', 'uint8 Client::GetSpellMinLevel(')))
         fixture = r'''
 #include <cassert>
+namespace NightcapProgression { template<class C> bool AllowsSpell(C*, unsigned) { return true; } }
 #include <cstdint>
 #include <string>
 #include <vector>

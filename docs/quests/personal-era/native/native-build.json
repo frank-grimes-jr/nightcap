@@ -1,0 +1,56 @@
+{
+  "status": "PASS_BY_REVIEW",
+  "scope": "LocalDev isolated build; not installation or player acceptance",
+  "source_ref": "46b8d2ebfd601ba615e4c139fc7c96a1de43960d",
+  "source_base_ref": "548d79f06e93cdf0a09b47c6b5310013d9e7e4f3",
+  "baseline_zone_sha256": "14b7b744ba4772488215f97179a1130c45e105b75e9e5769c1022e730a09fbfc",
+  "candidate_zone_sha256": "83c4e27c8ca71ece42a96cd589e4c1a5183fb196edd08445c6442fc57cde1797",
+  "exact_baseline_reproduced": true,
+  "retained_input_count": 136,
+  "total_input_count": 145,
+  "replaced_units": [
+    "aa",
+    "attack",
+    "client_packet",
+    "client_process",
+    "effects",
+    "exp",
+    "task_client_state",
+    "zoning"
+  ],
+  "added_units": [
+    "nightcap_progression"
+  ],
+  "proof": {
+    "same_named_gameplay_entrypoints": 684,
+    "initialized_logical_identities_matched": 441,
+    "decode_errors": 0,
+    "bounded_allocation_cases": 13,
+    "normal_allocations_each": 127689,
+    "exception_cleanup_limit": "Bounded linked CFG review and sampled allocation failure outcomes; not exhaustive OOM equivalence."
+  },
+  "receipts": {
+    "build-reviewed.json": {
+      "path": "artifacts/personal-progression/native/local-v1/build-reviewed.json",
+      "sha256": "8419748d354f41081eea3f21cf4e137afc2e865cd82abdbe7cf1ab95883a5a91"
+    },
+    "build.json": {
+      "path": "artifacts/personal-progression/native/local-v1/build.json",
+      "sha256": "f737dfb5c20fbefabc823808bfad87323656752f5d75be1c5cd1d2cf32fb6e3c"
+    },
+    "transplant-review.json": {
+      "path": "artifacts/personal-progression/native/local-v1/transplant-review.json",
+      "sha256": "199c685a08fc2298aab0f0891d0808d16c0a39c6bb4ecbb5c0c1a57e13a5302e"
+    },
+    "preimage-review.json": {
+      "path": "artifacts/personal-progression/native/local-v1/preimage-review.json",
+      "sha256": "0add88562f3b6d897d206a04dedbab030312bfe7c8181f269ca9aaa57d57a697"
+    }
+  },
+  "validation_current_sha256": "fa4f565022f1f2e08bf08d730e2fcc380759334c03af1c0ef9ec53786132dad9",
+  "limitations": [
+    "LocalDev preserves its older 1845-rank AA policy; production requires its own build.",
+    "Fresh beforeimage objects are not byte-identical to shipping objects; constructor cleanup differences were independently reviewed.",
+    "Player in-game QA remains required."
+  ]
+}

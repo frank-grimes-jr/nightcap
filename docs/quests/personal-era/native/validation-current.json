@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Current committed actual-source extracted native adapters; isolated fixture, not full server runtime",
+  "validated_at": "2026-12-08T10:11:53.863409+00:00",
+  "gameplay_source_ref": "46b8d2ebfd601ba615e4c139fc7c96a1de43960d",
+  "source_sha256": {
+    "server-mods/code/zone/nightcap_progression.cpp": "3203cd5995f0f6bfc817991730f39da2788be762f9a4308b549c601034facdb0",
+    "server-mods/code/zone/nightcap_progression.h": "3fd1860e89d92995d53ddee25f7af403c427e649a7f805ab4bd13be6e40a9c96",
+    "server-mods/code/zone/zoning.cpp": "9f2bfdd44a486a92a0c7c620ef977b084d69c9d1a22f6c6fb4aa3461b1b5ed1e",
+    "server-mods/code/zone/attack.cpp": "46f26c07acdedf058bee767565a04359d84df7c9517f338e8bdec68a5ea9bf6f",
+    "server-mods/code/zone/task_client_state.cpp": "b4ed4d424a38deea163330441ac30753481ee124e7f8076113001517e2725eb5",
+    "server-mods/code/common/personal_era_policy.h": "d9f3dd35d381d79678e0f5645cef0ba14ebdb90fc40a2e17fac904811bc3eaf7",
+    "tools/tests/test_personal_progression_native.py": "b63f44ba1844d4c2731a3fa5e0d832b17c5ee2c3c447888d302cbe9de6a31202"
+  },
+  "emitted_cpp_sha256": "33919a858b1e1135750d488ec6fe3e7c10f15e1078f05c4b1320760e94b51257",
+  "executable_sha256": "aadbfdd02743b4815dbdc2996253bcf2be3301a806e316fd5f77fa674b34678a",
+  "command": "clang++ -std=c++20 -O0 /tmp/nightcap-personal-progression-policy-current/test.cpp -o /tmp/nightcap-personal-progression-policy-current-test && /tmp/nightcap-personal-progression-policy-current-test",
+  "returncode": 0,
+  "actual_candidate_zone_sha256": "83c4e27c8ca71ece42a96cd589e4c1a5183fb196edd08445c6442fc57cde1797",
+  "candidate_status": "Built only; preimage review pending, no install"
+}
