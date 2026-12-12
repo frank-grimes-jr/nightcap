@@ -122,14 +122,20 @@ def validate(rows, candidate, twin_grip=False, weighted=False):
                 new = new * 125 // 100
             pairs[name]=(old,new)
         for name,weapon,base in (
-            ('twin_grip_lance',7517,180),('twin_grip_lance_swapped',7517,180),
-            ('twin_grip_small_piercer',91001,120),('twin_grip_small_piercer_swapped',91001,120),
+            ('twin_grip_lance',7517,201),('twin_grip_lance_swapped',7517,201),
+            ('twin_grip_small_piercer',91001,134),('twin_grip_small_piercer_swapped',91001,134),
+            ('twin_grip_threshold_piercer',91003,109),('twin_grip_threshold_piercer_swapped',91003,109),
+            ('twin_grip_level10',605667,112),('twin_grip_level10_seized',605667,112),
+            ('twin_grip_level10_chaotic',605667,7),
             ('twin_grip_weak_piercer',3616,108),('twin_grip_bane_target',3616,180),
-            ('twin_grip_maul',91002,108),('twin_grip_chaotic_lance',7517,62),
+            ('twin_grip_maul',91002,108),('twin_grip_chaotic_lance',7517,70),
             ('twin_grip_chaotic_maul',91002,37),('twin_grip_chaotic_sword',3616,37)
         ):
             pairs[name]=(0,base)
             assert by_name[name]['candidate_weapon']==weapon and by_name[name]['hits_submitted']==1
+            if 'level10' in name:
+                assert by_name[name]['last_base']==112 and by_name[name]['timer_starts']==1
+                assert by_name[name]['skill_checks']==1 and by_name[name]['equipment_errors']==0
     assert pairs.keys()==by_name.keys()
     for name,(old,new) in pairs.items():
         r=by_name[name]

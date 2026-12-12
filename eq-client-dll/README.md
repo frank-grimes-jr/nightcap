@@ -131,16 +131,23 @@ For held-class activated skills, the DLL also corrects the exact RoF2
 accepts a stock-negative skill only when the server-delivered base value is
 positive. The assigned skill's hotbutton usability and the pre-submit
 `CharacterZoneClient::UseSkill` value check use the same server-delivered
-fallback. All subsequent client checks and all server authorization remain
-stock. The Combat Abilities window is separate and remains the learned
+fallback. The Combat Abilities window is separate and remains the learned
 discipline/tome surface.
 
 RoF2 does not implement the six basic Monk attacks in direct `UseSkill`
 dispatch. For Dragon Punch/Tail Rake, Eagle Strike, Flying Kick, Kick, Round
-Kick, and Tiger Claw only, the hotbutton redirect calls the client's stock
+Kick, and Tiger Claw, the hotbutton redirect calls the client's stock
 special-attack submitter and then its stock skill-reuse sequence. The submitter
 still owns client target/state/animation behavior, and EQEmu still validates
 the packet, held classes, caps, range, reuse, damage, and skill-ups.
+
+The December 12 Twin Grip candidate also routes the trained Rogue Backstab
+hotbutton through that submitter for a current Twin Grip owner. A held Rogue
+with positive base skill passes the submitter’s class check. The primary type
+check recognizes a pair of equipped melee two-handers only for this Backstab
+call. The server still validates the pair and selects the damage source.
+Backstab keeps the shared combat timer. Pair proxy 0.14.5-dev with its 132-site
+catalog, updated AA text and the [matching zone](../docs/combat/berserker-twin-grip/README.md#backstab-button-candidate).
 
 The October 17 candidate gives those six attacks independent cooldowns while
 Monk is held. It hooks the shared native submitter entry so hotbuttons and native

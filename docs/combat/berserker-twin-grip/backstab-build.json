@@ -1,0 +1,25 @@
+{
+  "baseline_zone": "ef2d73e6fd39c175dfe5f8157631d87e3ebe1a43e9ddc7193fcf5b8b716742e0",
+  "zone": "7bbb40ceb3132351354bd3938915ad55c229bb5937ce474507352df2fdc1b146",
+  "unit": "zone/special_attacks.cpp",
+  "baseline_source": "074a98200ef53f32ae3326d634340190f446857b743ddb0f12c806b8b5e58f5f",
+  "candidate_source": "4fa0224f760eb1bf5677c10478000c7c989ac4e21a4c5dbebf62c305ffbc398f",
+  "baseline_object": "d844198828c1b08b285e2cf32f9881e5fe586d9e9b9db85d271a1566aab87f90",
+  "candidate_object": "a40ea6cdfc62f8b79f5c4cd50f86bdbb3dfb1df157f05ea924e018b9625a36c4",
+  "inputs": 144,
+  "retained": 143,
+  "reproduced_baseline": true,
+  "dependencies": "pass",
+  "startup": "expected missing configuration before DB",
+  "deployed": false,
+  "source_encoding": "UTF-8 LF",
+  "client_version": "0.14.5-dev",
+  "client_sites": 132,
+  "client": {
+    "dbstr_us.txt": "87991fb698eb35bf20d4cc7818ca1b434602a4d188e4c584d494bd2646f92823",
+    "dinput8.dll": "5806d5b5d426213d64e03bd27152ff7d4d56bcf65c6d0cce488d2eefff426858",
+    "nightcap-patch-sites.json": "6ed0632b2feaf7a923302ce3324ca1d3a3eea0edba9614031cb2d0d365ba32e6"
+  },
+  "client_signed": false,
+  "player_qa": "pending"
+}

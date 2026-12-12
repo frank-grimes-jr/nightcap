@@ -112,13 +112,14 @@ static DWORD Inspect(BYTE* site,void* item_ref) {
     return *reinterpret_cast<DWORD*>(label+0x12c);
 }
 #include "twin-grip-cursor.h"
+#include "twin-grip-backstab.h"
 
 int main(int argc,char** argv) {
     Check(argc==2,"usage: equipment-native eqgame.exe");
     using namespace nightcap::client_ui;
     BYTE* image=LoadClient(argv[1]);
     g_eq_base=base=reinterpret_cast<uintptr_t>(image);
-    for (uintptr_t site : {kEquipHandCallRva,kCursorHandCallRva,kEquipSlotsCallRva,kEquipHandRva+3,
+    for (uintptr_t site : {kBackstabTypeCallRva,kEquipHandCallRva,kCursorHandCallRva,kEquipSlotsCallRva,kEquipHandRva+3,
                            kEquipSlotAvailableRva,kEquipInventoryItemRva,kEquipReleaseItemRva,kEquipWeaponRva,kEquipSlotsRva}) {
         image[site]^=1;
         Expect(!ApplyEquipSubmissionPatches(base,true),"reject drift before installing equipment hooks");
@@ -127,6 +128,7 @@ int main(int argc,char** argv) {
         image[site]^=1;
     }
     Check(ApplyEquipSubmissionPatches(base,true),"install actual production equipment pair");
+    Check(ApplyMonkAttackActivationPatches(base,true),"install guarded combat skill and hotbutton calls");
     // The inventory placement redirect is installed with the spell UI group.
     Check(ApplyGuardedRelativeCall(base,kScrollPlacementCanUseRva,kExpectedScrollPlacementCanUse,
         reinterpret_cast<uintptr_t>(&CanUseInventoryItem),"inventory fixture"),"install inventory redirect");
@@ -351,6 +353,7 @@ int main(int argc,char** argv) {
     Expect(allowed(14),"Paladin primary and Berserker-only offhand use their own class masks");
     Check(state.Consume("[NCUI1]S|7|29|22|0|7|3|9|0|Palwar"),"Berserker released");
     Expect(denied(14),"release immediately closes the exception");
+    backstab_fixture::Run(image,character,player);
     Expect(nightcap::ActiveEquipItem()==nullptr&&ActiveSpellItem()==nullptr,"scopes restored");
     std::cout << checks << " native equipment checks; " << failures << " failures\n";
     VirtualFree(image,0,MEM_RELEASE);

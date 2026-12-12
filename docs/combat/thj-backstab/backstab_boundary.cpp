@@ -85,7 +85,7 @@ namespace fmt {template<class... T>int format(T...){return 0;}}
 class Client;
 class Mob {
 public:
-    int level=50,hp=100000,body=1,resistance=0,kind=0,count=0,damage=0,hate=0,
+    int level=50,skill_value=200,hp=100000,body=1,resistance=0,kind=0,count=0,damage=0,hate=0,
         animations=0,swings=0,attempt_procs=0,success_procs=0,on_use=0,ups=0,errors=0,doubles=0,
         last_base=0,last_skill=0,kill_after=0;
     bool behind=true,dead=false,double_ok=true,invul=false,miss=false,shield=false,dual=true;
@@ -98,7 +98,7 @@ public:
     Mob*CastToBot(){return this;}
     Mob*CastToNPC(){return this;} Inv&GetInv(){return inv;}const Inv&GetInv()const{return inv;}
     EQ::ItemInstance* GetBotItem(int s){return inv.GetItem(s);}
-    int GetHaste()const{return 100;}int GetSkill(int)const{return 200;}int GetLevel()const{return level;}
+    int GetHaste()const{return 100;}int GetSkill(int)const{return skill_value;}int GetLevel()const{return level;}
     int GetSkillDmgAmt(int)const{return 0;}int GetClass()const{return classes.front();}int GetRace()const{return 1;}
     int GetBaseRace()const{return 1;}int GetBodyType()const{return body;}int GetHP()const{return hp;}
     int GetMaxDMG()const{return 40;}int GetMinDMG()const{return 10;}int GetMinDamage()const{return 10;}
@@ -123,7 +123,7 @@ public:
     bool IsFeared()const{return false;}bool IsStunned()const{return false;}bool IsMezzed()const{return false;}
     bool DivineAura()const{return false;}bool HasDied()const{return hp<=0;}int ClientVersion()const{return 0;}
     bool IsMulticlassMember(int n)const{return std::find(classes.begin(),classes.end(),n)!=classes.end();}
-    const std::vector<int>&GetMulticlassList()const{return classes;}int MaxSkill(int,int c,int)const{return c==Class::Rogue?200:0;}
+    const std::vector<int>&GetMulticlassList()const{return classes;}int MaxSkill(int,int c,int)const{return c==Class::Rogue?(level==10?75:200):0;}
     bool GetCombatRoundForAlerts()const{return false;}void SetCombatRoundForAlerts(){}void RaidGroupSay(const char*){}
     void MessageString(int,int id){if(id==BACKSTAB_WEAPON)++errors;}void MessageString(int,int,const char*){}
     void Message(int,const char*){}void SendColoredText(int,int){}bool BehindMob(Mob*,int,int)const{return behind;}
@@ -191,6 +191,15 @@ void measure(const std::string& name){
         if(name.find("lance")!=std::string::npos)low=weapon(7517,24,0,35);
         if(name.find("small_piercer")!=std::string::npos || name=="twin_grip_bane_target")low=weapon(91001,16,0,35);
         if(name=="twin_grip_weak_piercer")low=weapon(91001,12,0,35);
+        if(name.find("threshold_piercer")!=std::string::npos)low=weapon(91003,13,0,35);
+        if(name.find("level10")!=std::string::npos){
+            player.level=10;player.skill_value=1;
+            low=weapon(960319,35,0,1);high=weapon(605667,74,0,1);
+            player.aabonuses.FrontalBackstabMinDmg=1;
+            if(name.find("seized")!=std::string::npos){
+                player.behind=false;player.aabonuses.FrontalBackstabChance=100;
+            }
+        }
         if(name.find("maul")!=std::string::npos)high=weapon(91002,24,0,4);
         if(name.find("chaotic")!=std::string::npos){player.behind=false;player.aabonuses.FrontalBackstabMinDmg=1;}
         low.data.Delay=low.id==7517?32:40;high.data.Delay=39;
@@ -292,7 +301,9 @@ int main(){
 #ifdef WEIGHTED_BACKSTAB
     for(auto name:{"twin_grip_lance","twin_grip_lance_swapped","twin_grip_small_piercer",
                    "twin_grip_small_piercer_swapped","twin_grip_weak_piercer","twin_grip_bane_target",
-                   "twin_grip_maul","twin_grip_chaotic_lance","twin_grip_chaotic_maul","twin_grip_chaotic_sword"})measure(name);
+                   "twin_grip_maul","twin_grip_chaotic_lance","twin_grip_chaotic_maul","twin_grip_chaotic_sword",
+                   "twin_grip_threshold_piercer","twin_grip_threshold_piercer_swapped",
+                   "twin_grip_level10","twin_grip_level10_seized","twin_grip_level10_chaotic"})measure(name);
 #endif
     for(auto scenario:{"standard","swapped","tie","only_main","only_off","slash_main","slash_off",
         "neither","empty","augmented","weapon_fallback","explicit_ignores_weapon_aug","required_level",
