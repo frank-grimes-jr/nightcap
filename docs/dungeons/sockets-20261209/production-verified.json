@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "environment": "production",
+  "manifest": "5a1e0339ef8bc05a1cf62397e8865f341b90f855f9585896b1442705c19b9ee9",
+  "prepared_sha256": "5b83fa4e16263f6ed7037dd76e559b32d69ffcbcebe3959ea8dcdeac7782f27c",
+  "deployed_sha256": "c8d795b35e5a8a1a3d9d28a220c9cefaf5537d3c32b44d8bd4e0a9d478578f0c",
+  "source": "c8b73ad622b304fefaa73314af18669af7e0fa9c",
+  "header": "f43931cc39d797326bb5127af62cd8baa35eca98552bb031797efb27c37ab9b9",
+  "plan": "448e19a73481fc02687250f2feb413c0d40ba14ce123930e9a7b023b5e9d1b31",
+  "changed": 390,
+  "image": "sha256:8757dafc7c9c30e7b638eda5ae633221c9aafe6b53b01434535067ae9a7a893a",
+  "workers": [
+    [
+      29,
+      "262196497",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      30,
+      "262196497",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      31,
+      "262196497",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      36,
+      "262196498",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      37,
+      "262196498",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      38,
+      "262196498",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      39,
+      "262196499",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      40,
+      "262196499",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      41,
+      "262196499",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      42,
+      "262196499",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      46,
+      "262196499",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ],
+    [
+      48,
+      "262196500",
+      "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b"
+    ]
+  ],
+  "started": "2026-12-12T22:17:55.465988526Z",
+  "cache": {
+    "items": "50e227956e415e28c1b4d1fbafc89de10fa276d3c31a7986db74cf9b4afd8853",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  },
+  "items": {
+    "records": 324799,
+    "changed": 390,
+    "preserved_sha256": "7dde9278c25f46a3c5c4975f1f424b61e19664087b6714ba64b9178b99ddf8f3"
+  },
+  "native": {
+    "status": "PASS",
+    "dungeon": 441,
+    "lantern": 128,
+    "item_size": 1332
+  },
+  "backup": "a4391c712903446489ce7aaa885959d5f64278977f626db58c732086565a1e81",
+  "admission": "open",
+  "player_qa": "pending",
+  "predecessor": "24209ae498cf8e240b49e49a068d2c8b9e136397b9644058710a99624c892f24",
+  "progression_source": "803faaa19eef00402519d8854ad3e661ca7c9293",
+  "progression_verified": "49e8f97f3ab09104633e298b7a6ccd01c70a17829f53ed966cb4b4f89abc344a",
+  "retained_inputs": 144
+}

@@ -1,6 +1,6 @@
-## December 9, 2026 - Dungeon augment slots candidate
+## December 12, 2026 - Dungeon augment slots live on both servers
 
-Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. Installation and in-game QA pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
+Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. LocalDev and production independently verified after empty-server maintenance. The release retains personal progression. Owner in-game checks and public wiki publication remain pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
 
 ## December 12, 2026 - The Road to Kunark is live for QA
 
