@@ -128,6 +128,7 @@ symbols = {
  0x28CA21:("kHotButtonSkillActivationCallRva","kExpectedHotButtonSkillActivationCall"),
  0x1A2FD0:("kSpecialAttackSkillPredicateCallRva","kExpectedSpecialAttackSkillPredicateCall"),
  0x1A5000:("kSpecialAttackSubmitRva","kExpectedSpecialAttackSubmit"),
+ 0x1A55EA:("kBackstabTypeCallRva","kExpectedBackstabTypeCall"),
  0x4A1B0:("kCharacterHasSkillRva","kExpectedCharacterHasSkill"),
  0x49C80:("kCharacterGetBaseSkillRva","kExpectedCharacterGetBaseSkill"),
  0x49FE0:("kCharacterGetSkillRva",None),
