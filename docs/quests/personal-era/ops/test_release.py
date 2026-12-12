@@ -264,6 +264,30 @@ class ProgressionContracts(unittest.TestCase):
             with self.assertRaises((AssertionError,KeyError)):obj.assert_task_rules({'unchanged':True})
         with self.assertRaises(AssertionError):obj.assert_task_rules({'changed':True})
 
+    def test_payload_directory_mode_probe_rejects_inaccessible_or_changed_modes(self):
+        import hashlib
+        from unittest.mock import patch
+        import stat
+        class FakePath:
+            def __init__(self,path):self.path=str(path)
+            def __truediv__(self,name):return FakePath(self.path+'/'+name)
+            def stat(self):
+                return type('Stat',(),{'st_mode':modes[self.path]})()
+            def read_bytes(self):
+                if not modes['/opt/nightcap/personal-era'] & 0o001:raise PermissionError('No runtime traversal')
+                return b'payload'
+        modes={'/opt/nightcap/personal-era':0o755,'/opt/nightcap/personal-era/personal_era.pl':0o644,'/opt/nightcap/personal-era/The_Ancient_Chronicler.pl':0o644,'/opt/nightcap/bin/zone':0o755}
+        with patch('pathlib.Path',FakePath),patch('builtins.print'):
+            exec(release.PAYLOAD_MODE_PROBE,{})
+            for name in modes:
+                original=modes[name];modes[name]=0o644 if original==0o755 else 0o755
+                with self.assertRaises(AssertionError):exec(release.PAYLOAD_MODE_PROBE,{})
+                modes[name]=original
+        dockerfile=release.image_dockerfile('fixture:base','1000:1000')
+        self.assertIn('USER 0\nRUN chmod 0755 /opt/nightcap/personal-era\nUSER 1000:1000\n',dockerfile)
+        for user in ('','root\nRUN bad','1000;bad'):
+            with self.assertRaises(AssertionError):release.image_dockerfile('fixture:base',user)
+
     def test_offline_predecessor_capsule_authenticates_remote_helpers(self):
         import predecessor,base64,hashlib
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)

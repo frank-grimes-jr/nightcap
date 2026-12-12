@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "source_ref": "95d9ff2a1168bea6fccd5dd8f3881f2fffae1890",
+  "source_base_ref": "548d79f06e93cdf0a09b47c6b5310013d9e7e4f3",
+  "units": {
+    "aa": {
+      "source_before": "7991c65cc28534dfaee6be4832977ba3944ce5fbf1f72f81523e418061131929",
+      "source_after": "df5fc8c5ec86b6c5212afc0ce1d37cc3903b54851d709dc0588d1be558957322",
+      "patch_sha256": "5165462147b6e1712fbf640750a77b293ec2fafa8333342c3803b09ac093a7e4",
+      "reviewed_repo_delta_sha256": "80c121ac3726319d00d7b45c3e6a02e8e5acbac7b11c6baf93c00b778a0d423d",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Preserve production level-checked AA eligibility and compiled Twin Grip source; add only permission check."
+    },
+    "attack": {
+      "source_before": "d1ddb052e31f4a1adaf65b0522ba8fc1b1e91c6f64139ccd6edcc01d1dbad993",
+      "source_after": "31e2a2886844dce77c35696670e0be30c58c6ea15eae770cf0001fd364b7e192",
+      "patch_sha256": "695386123e6a59263fce52b80d328cc21ae2b5d4a2b2fa575de2c413185d82a2",
+      "reviewed_repo_delta_sha256": "2c46f28b42bf462f20484e4a417854669423921516694f99d11b63cb84e82bda",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "client_packet": {
+      "source_before": "2709c3d19e8d6a1480e057866bac7fd1923f9a11241924e34d70a65caae04c32",
+      "source_after": "02d89720b9e83a843d10d5eb69e91d1996399aa43b25f41bbca823364e2e5f29",
+      "patch_sha256": "722ef7499dd731fcbf758fedc6645f7900cc0fa0c52b4017ef225918e1bf604e",
+      "reviewed_repo_delta_sha256": "722ef7499dd731fcbf758fedc6645f7900cc0fa0c52b4017ef225918e1bf604e",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "client_process": {
+      "source_before": "da1f1c93905c8a3b2998b3f671b01248c52c950d0f10fb4098c446c5d62654d3",
+      "source_after": "65d5d8ef2844a183c76bcbdc7e07c48f5b940e23768ec98b9f526a1c5d68fa95",
+      "patch_sha256": "94c1df4f531d8bf408f5153ba919d1a4773ab05c2843c34baf9a0797613aebc9",
+      "reviewed_repo_delta_sha256": "cf37b5af8d7c54b44dd264118f51b859dd5faf32eada0e586d65dee48e973113",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "effects": {
+      "source_before": "48da8b57e4fafa277914e0dd8b6b3ef22fcee57333102485f8da58f30cd1a49b",
+      "source_after": "8236431ed629ce8c1e7bf8c4c6e682fe17b59cc1df22f744be32f6dd077f1eb8",
+      "patch_sha256": "1605c16af525259c51ffe940aea208edbcf13510fc522af7c07d9db7249a7b10",
+      "reviewed_repo_delta_sha256": "1605c16af525259c51ffe940aea208edbcf13510fc522af7c07d9db7249a7b10",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "exp": {
+      "source_before": "3478912b1858bb6875da4f754a82c1c8e0f05aefafe769a68654dfc818b0ffa5",
+      "source_after": "b65fe73dd754ce276fb0f3215849c8fa01a9bbebee6f335b62017d17dae1d764",
+      "patch_sha256": "4595b9cfa62cbd2f83e4a4c25be7d10a38006f72d82262afd3d1269747d1c898",
+      "reviewed_repo_delta_sha256": "01991e03c63eb265bdeb3703f4cab4215a6ff78600fa9ea5e7c3b21f9bfec507",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "task_client_state": {
+      "source_before": "917a64ff7ac0bd5f45d79932f033c66b3506a3fcd4171f712b38f8858174965a",
+      "source_after": "abc8eae8c99d959d71be020e07bba1f14e6d2ca0900ae3c8625c2d1816ccbdf7",
+      "patch_sha256": "d713e8ffd8fc62cc5811467cb30663949b5cd19878df4fad28b7f8f81b11b95c",
+      "reviewed_repo_delta_sha256": "d713e8ffd8fc62cc5811467cb30663949b5cd19878df4fad28b7f8f81b11b95c",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    },
+    "zoning": {
+      "source_before": "46a55489ddbf070748f19e900f9c74f7f495a80509ad414e79b4d267943d119d",
+      "source_after": "306e551de629fdb37d898c8718a6770110414bc58b352c8fc7dd83df1638e046",
+      "patch_sha256": "babfc90152aeb39098aeb9d212a9a8915602498d655bba0cb7764384660a74a1",
+      "reviewed_repo_delta_sha256": "410f7a3b25f35ea0b13736b9079f2e0e4cc7d40947df7ece5c202b5273ff1c73",
+      "preservation_notes": "Only reviewed body patch and new includes; LF normalization. Retained source differences outside exact no-fuzz hunks preserved."
+    }
+  },
+  "reviewer": "/root/progression_release_review",
+  "reviewed_utc": "2026-12-09T18:43:20.562439+00:00",
+  "scope": "Independent source transplant review only; object/preimage and runtime validation separate",
+  "checked": [
+    "All8 canonical before/after/patch hashes verified",
+    "All8 actual patches replayed using git apply --check and git apply to isolated copies; results equal retained after-sources",
+    "All8 repo delta hashes reproduced from reviewed source/base",
+    "All8 added/deleted source line multisets exactly match reviewed repo change; no extra body edits",
+    "AA and packet source authority follows compiled Twin Grip v2/v3 originals rather than stale VFS mapping"
+  ],
+  "limits": [
+    "Source proof does not certify binary static-constructor equivalence or gameplay QA",
+    "Final object build must bind this receipt and separately reviewed beforeimage evidence"
+  ]
+}

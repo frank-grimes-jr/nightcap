@@ -196,6 +196,29 @@ def expected_quests(before,files):
         result[name]=v
     return result
 
+def image_dockerfile(base,user):
+    assert re.fullmatch('[a-zA-Z0-9_.:-]+',base)
+    assert re.fullmatch(r'[0-9]+(?::[0-9]+)?',user),'Explicit numeric runtime user required'
+    # COPY --chmod also applies to a newly created destination directory.
+    # Repair its traversal bit after COPY, then restore the inherited user.
+    return ('FROM '+base+'\nCOPY --chmod=0755 zone /opt/nightcap/bin/zone\n'
+            'COPY --chmod=0644 personal_era.pl The_Ancient_Chronicler.pl /opt/nightcap/personal-era/\n'
+            'USER 0\nRUN chmod 0755 /opt/nightcap/personal-era\nUSER '+user+'\n')
+
+PAYLOAD_MODE_PROBE = r"""
+import hashlib,json,stat
+from pathlib import Path
+root=Path('/opt/nightcap/personal-era')
+assert stat.S_IMODE(root.stat().st_mode)==0o755
+result={}
+for name in ('personal_era.pl','The_Ancient_Chronicler.pl'):
+ p=root/name
+ assert stat.S_IMODE(p.stat().st_mode)==0o644
+ result[name]=hashlib.sha256(p.read_bytes()).hexdigest()
+assert stat.S_IMODE(Path('/opt/nightcap/bin/zone').stat().st_mode)==0o755
+print(json.dumps(result))
+"""
+
 def runtime_class(base):
     class Runtime(base):
         def task_rules(self):
@@ -247,9 +270,13 @@ def runtime_class(base):
             assert re.fullmatch('[a-zA-Z0-9_.:-]+',tag)
             self.command('docker','tag',self.m['baseline']['image'],tag+'-base')
             assert self.command('docker','image','inspect','--format','{{.Id}}',tag+'-base').decode().strip()==self.m['baseline']['image']
-            (context/'Dockerfile').write_text('FROM '+tag+'-base\nCOPY --chmod=0755 zone /opt/nightcap/bin/zone\nCOPY --chmod=0644 personal_era.pl The_Ancient_Chronicler.pl /opt/nightcap/personal-era/\n')
+            runtime_user=self.command('docker','image','inspect','--format','{{.Config.User}}',self.m['baseline']['image']).decode().strip()
+            (context/'Dockerfile').write_text(image_dockerfile(tag+'-base',runtime_user))
             self.command('docker','build','--network','none','--pull=false','-t',tag,str(context))
             candidate=self.command('docker','image','inspect','--format','{{.Id}}',tag).decode().strip()
+            assert self.command('docker','image','inspect','--format','{{.Config.User}}',candidate).decode().strip()==runtime_user
+            payload=json.loads(self.command('docker','run','--rm','--network','none','--entrypoint','python3',candidate,'-c',PAYLOAD_MODE_PROBE))
+            assert payload=={name:self.m['files'][name] for name in QUESTS.values()}
             expected=dict(self.m['baseline']['binaries'],**self.m['binaries'])
             for name,pin in expected.items():
                 assert self.command('docker','run','--rm','--network','none','--entrypoint','sha256sum',candidate,'/opt/nightcap/bin/'+name).split()[0].decode()==pin
@@ -259,7 +286,7 @@ def runtime_class(base):
             self.command('docker','run','--rm','--network','none','--entrypoint','python3',candidate,'-c','import sys;sys.path.insert(0,"/opt/nightcap");import start;start.validate_native()')
             old=json.loads(self.command('docker','image','inspect',self.m['baseline']['image']))[0]['RootFS']['Layers']
             new=json.loads(self.command('docker','image','inspect',candidate))[0]['RootFS']['Layers']
-            assert new[:-2]==old and len(new)==len(old)+2
+            assert new[:-3]==old and len(new)==len(old)+3
             self.candidate=candidate
             self.save('image-built.json',dict(image=candidate,binaries=expected,quests=self.m['quest_files'],quests_after=self.m['quests_after']))
             self.storage();return candidate

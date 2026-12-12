@@ -2,6 +2,15 @@
 
 Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. Installation and in-game QA pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
 
+## December 9, 2026 - Progression image payload permissions
+
+The pre-activation image check rejected a quest payload directory created with
+file-only permissions. Set that directory to 0755, retain quest files at 0644,
+and restore the exact baseline runtime user. An isolated image reproduces the
+failure and verifies the fix; 21 operator tests pass. Production native source,
+static initialization and target-specific preservation reviews also pass. Failed
+preparation made no game runtime changes; use fresh sealed stages for installation.
+
 ## December 9, 2026 - Personal-era successor release tooling
 
 Authorize live QA promotion while retaining the verified dungeon-appearance release.
