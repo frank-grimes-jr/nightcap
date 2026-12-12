@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "concurrent_test": "7cd49172dd19979416fb382b243d48a2bfb11bc2",
+  "correction_source": "ac39384d5bd7dedf61b1d035b9f0f1b90659dd20",
+  "concurrent_tests_passed": 5,
+  "correction_source_unchanged": true,
+  "concurrent_attack_source_unchanged": true,
+  "conflicts": "Seven documentation/wiki files; retained both candidate histories and the existing rounding/capacity sections",
+  "native_boundary": "The verified correction binaries preserve their named active runtime baselines; they do not certify deployment of the complete historical test tree.",
+  "runtime_activation": "NOT_RUN"
+}

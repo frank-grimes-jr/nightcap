@@ -1,0 +1,14 @@
+{
+  "status": "SOURCE_INTEGRATION_PASS",
+  "base": "bea2910852bb5d40170c564ce9946305c3e91d12",
+  "dev": "c6a8f90ef1d277f36756a9dcffe1463ac57a7d6e",
+  "clean_feature": "ac39384d5bd7dedf61b1d035b9f0f1b90659dd20",
+  "conflicts": [],
+  "release_owned_paths_match_dev": true,
+  "tests_passed": 59,
+  "bootstrap_check": "PASS",
+  "diff_check": "PASS",
+  "player_qa": "OPEN",
+  "runtime_activation": "NOT_RUN",
+  "qa": "README.md#player-checks-on-test"
+}
