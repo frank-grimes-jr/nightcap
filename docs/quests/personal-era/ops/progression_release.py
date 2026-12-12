@@ -303,7 +303,7 @@ def runtime_class(base):
                 else:assert {'sha256':hashlib.sha256(base64.b64decode(v['raw'],validate=True)).hexdigest(),'mode':v['mode']}==self.m['quests_before'][name]
             self.save('quest-preimages.json',pre)
             self.save('quest-install-started.json',{'payload':self.m['quest_files'],'preimages_sha256':sha(self.stage/'quest-preimages.json')})
-            code=QUEST_WRITE_CODE.replace('__PAYLOAD__',repr(files)).replace('__BEFORE__',repr(self.m['quests_before']))
+            code=quest_write_code(files,self.m['quests_before'])
             self.volume_command(code)
             self.verify_quests(True)
             self.save('quest-installed.json',{'quests_after':self.m['quests_after'],'image':self.candidate})
@@ -328,3 +328,13 @@ for name,v in files.items():
  try:os.fsync(fd)
  finally:os.close(fd)
 """
+
+
+def quest_write_code(files, tree):
+    # The full tree is verified around installation. Only target preimages
+    # belong in Docker's command line, which is size-limited on both hosts.
+    assert set(files)==set(QUESTS)
+    before={name:tree[name] for name in files if name in tree}
+    code=QUEST_WRITE_CODE.replace('__PAYLOAD__',repr(files)).replace('__BEFORE__',repr(before))
+    assert len(subprocess.list2cmdline([code]).encode('utf-8')) < 30000
+    return code

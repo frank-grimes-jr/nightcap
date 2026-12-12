@@ -206,6 +206,22 @@ class YaelReleaseTests(unittest.TestCase):
 
 
 class ProgressionContracts(unittest.TestCase):
+    def test_real_payload_with_large_quest_tree(self):
+        import base64,hashlib
+        root=Path(__file__).resolve().parents[4]/'server-mods'
+        files={}
+        for name in release.QUESTS:
+            raw=(root/name).read_bytes()
+            files[name]=dict(raw=base64.b64encode(raw).decode(),sha256=hashlib.sha256(raw).hexdigest(),mode=0o644)
+        tree={f'quests/unrelated/{i}.pl':dict(sha256='c'*64,mode=0o644) for i in range(8200)}
+        tree['quests/ecommons/The_Ancient_Chronicler.pl']=dict(sha256='a'*64,mode=0o644)
+        code=release.quest_write_code(files,tree)
+        compile(code,'quest-install','exec')
+        self.assertIn('a'*64,code)
+        self.assertNotIn('quests/unrelated',code)
+        with self.assertRaises(AssertionError):
+            release.quest_write_code(dict(files,extra={}),tree)
+
     def test_durable_exclusive_receipt_fence(self):
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)
         stage=Path(temporary.name)
