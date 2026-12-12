@@ -75,7 +75,7 @@ elif action in ('prepare','activate','verify'):
         from binary_release import ancestry
         auth=ancestry(ROOT,m['source'],env)
         if env=='production':
-            local=ART/'dungeon-sockets-20261209-local-v1'
+            local=ART/f'dungeon-sockets-20261209-local-v{version}'
             receipt=read(local/'independent-verified.json')
             assert receipt['manifest']==sha(local/'manifest.json') and receipt['prepared_sha256']==sha(local/'prepared.json')
             assert receipt['deployed_sha256']==sha(local/'deployed.json') and not (local/'held.json').exists()
