@@ -1,10 +1,10 @@
+## December 12, 2026 - Dungeon augment slots live on both servers
+
+Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. LocalDev and production independently verified after empty-server maintenance. The release retains personal progression. Owner in-game checks and public wiki publication remain pending. [Scope and QA](dungeons/sockets-20261209/README.md).
+
 ## December 12, 2026 · Twin Grip Backstab candidate
 
 The RoF2 Backstab button could silently reject a Rogue skill learned from another class slot. It also required a one-handed piercer in Primary even with two eligible two-handers equipped. The paired candidate lets trained Rogues use the button with Twin Grip and raises the two-handed piercing bonus to 40%. One-handed piercers keep +25%. Twin Grip slashing and blunt keep −25%. Requires the matching proxy, catalog, AA text and zone. Production installation, player QA and public wiki publication remain open. [Evidence and player checks](combat/berserker-twin-grip/README.md#backstab-button-candidate)
-
-## December 9, 2026 - Dungeon augment slots candidate
-
-Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. Installation and in-game QA pending. [Scope and QA](dungeons/sockets-20261209/README.md).
 
 ## December 9, 2026 - Dungeon reward graphics live on production
 
