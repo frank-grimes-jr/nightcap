@@ -1,6 +1,8 @@
 # Augment slots for dungeon rewards
 
-Prepared December 9, 2026. Installation and owner visual QA are pending. The owner approved main promotion and production maintenance after testing when empty.
+Deployed December 12, 2026 on [LocalDev](local-verified.json) and [production](production-verified.json) after owner authorization for main and empty-server maintenance. In-game acceptance remains pending. Fully exit and reopen RoF2 before inspecting previously cached items. No client update is needed.
+
+Both v2 packages use source `c8b73ad622b304fefaa73314af18669af7e0fa9c`. The final production progression parent differs from the preliminary build. Reproduce the final parent with compose.py and its reviewed link receipt before packaging. The LocalDev and production installers use the same package version to pair their evidence. Each server passed rehearsal, backup verification, closed startup and independent verification after reopening with 12 workers. The native checks cover 441 dungeon entries and 128 Lantern entries. The release changes 390 item definitions and preserves the progression task projection. The earlier local v1 rehearsal was never activated.
 
 ## Coverage and balance
 
@@ -30,3 +32,5 @@ Wait for zero players, close admission, drain, recheck and cleanly stop the enti
 3. Complete a Raid from the Keeper outside Befallen, claim the personal reward and compare its sockets with an existing piece of the same design. Check a Grind reward, a final drop and a bag. Bags should have no augment slots. Check that original stats, item training and click effects are intact.
 
 The wiki review covers Raid & Grind, Features, Equipment, Zone Hunt and Recent changes. No changed commands, home feature list, zone locations or base item statistics. Wiki publication is separate.
+
+The merged wiki preview built 625 pages. Article, search, equipment, experience and Build Lab browser checks passed. The Python Build Lab provenance check remains open. The earlier effects.cpp and ruletypes.h hashes differ from the frozen inputs, and this release changes neither. The October 24 refresh ledger still requires a broader review. Public publication remains pending.
