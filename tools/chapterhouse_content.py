@@ -113,7 +113,9 @@ def compile_rows():
         item=deepcopy(templates[design,'Polished'])
         item.update(id=961010+i,Name=name,lore=name,reqlevel=50,reclevel=50,magic=1)
         from dungeon_appearance import dress
+        from dungeon_sockets import add_sockets
         dress(item, 'Polished')
+        add_sockets(item)
         rows['items'].append(item)
     rows['tasks'].append(dict(id=9800,type=2,duration=0,title='The Vigil of the Dawn',
         description='Camil asks a level-50 Paladin to release the fallen order. Enter a Chapterhouse run through its Keeper near Befallen in West Commonlands. Earn personal credit nearby; completed duties survive resets. Recover this journal through Camil or a sanctuary service.',

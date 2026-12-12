@@ -138,11 +138,18 @@ def original_rewards():
     for row in result:row['values']['magic']=1
     return result+added_rewards(result,DUNGEONS+[('chapterhouse',760,998820,50,[]),('kael',113,998860,50,[])])
 
-def items():
+def appearance_rewards():
     from dungeon_appearance import dress
     result = original_rewards()
     for row in result:
         dress(row['values'], row['quality'])
+    return result
+
+def items():
+    from dungeon_sockets import add_sockets
+    result = appearance_rewards()
+    for row in result:
+        add_sockets(row['values'])
     return result
 
 def objectives(snapshot):
