@@ -1,3 +1,13 @@
+## December 12, 2026 - The Road to Kunark is live for QA
+
+Level 50 characters can accept the progression quest from the Ancient Chronicler
+in East Commonlands. Defeat Nagafen, Vox, public Master Yael and either Innoruuk
+or Cazic-Thule after accepting, then return and hail. The Quest window tracks
+progress. Completion earns personal eligibility when Kunark releases. Classic
+remains capped at 50. LocalDev and production passed independent checks with
+12 workers each. No client update is required. Player acceptance and public wiki
+publication remain open. [Release evidence and QA](quests/personal-era/release-status.md).
+
 ## December 9, 2026 - Dungeon reward graphics live on production
 
 Updated 228 shared definitions for existing copies and future drops. The 100 visible armor pieces now use plate, leather or robe materials and matching icons. Corrected 60 accessory icons and 68 held designs. Stats, eligibility, augments and inventory rows are unchanged. Main, LocalDev and production have the matching graphics contract. Both installations passed independent checks on all 12 zone workers. Fully restart RoF2 to refresh cached item definitions. Owner visual QA and public wiki publication remain open. [Evidence and in-game checks](dungeons/appearance-20261208/README.md).

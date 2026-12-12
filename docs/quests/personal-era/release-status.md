@@ -1,11 +1,25 @@
-# Personal-era live-QA release — December 9, 2026
+# The Road to Kunark live QA
 
-The owner authorized main promotion and server installation for QA on December 9. This supersedes the earlier manual-QA prerequisite for this release only; player acceptance remains open.
+The owner authorized live QA. Source `803faaa19` is on main and test. The
+[LocalDev receipt](local-verified.json) and [production receipt](production-verified.json)
+identify the exact release directories, manifests, binaries and independent checks.
+Preserve the native inputs for the subsequent dungeon socket rollout.
 
-Progression source passed dev/test. The main candidate preserves the independently verified dungeon-appearance release and excludes unrelated dev candidates. Native successors must preserve each target's actual AA policy and dungeon/item/cache contracts. The earlier Yael-based LocalDev candidate is obsolete for installation.
+The December 12 LocalDev restart was checked against the authenticated December 9
+appearance release. Only service start times changed. The current world, 12 zone
+workers, content, saved-state and market checks passed. Both successors retain the
+appearance contract, item and spell caches, custom content and target-specific AA
+policies. LocalDev retains 1,845 allowed ranks and production retains 2,112.
 
-The previously interrupted appearance deployment has been recovered and independently verified on both targets; see [appearance release evidence](../../dungeons/appearance-20261208/README.md). New progression runtime packages and their verification are pending. No progression server installation is claimed by this document.
+The earlier preparation failed on a non-traversable image directory before any
+activation. The corrected image uses 0755 directories and 0644 quest files. The
+installer verifies all quest files but passes only the two affected preimages
+to Docker. All 22 operator tests and the 19 progression integration tests passed.
+Each installation used a fresh stopped backup, six task rows, two quest files
+and its own zone binary. Retain the signed client and reconnect normally.
 
-Scope: level-50 Quest9840, Nagafen/Vox/public Yael/either Innoruuk or Cazic-Thule, then the Ancient Chronicler. Persisted completion controls personal zones, level cap, normal spells and curated AAs, bounded by the global release. Only Classic is release-ready. Future manifests and further credentials require separate review. Custom content, ordinary tasks, existing permissions and earned XP are preserved.
-
-Exact in-game QA: README.md. Public wiki publication and player acceptance remain pending.
+[Player QA](README.md) remains open. Only Classic is release-ready. Kunark
+requires reviewed spell and AA additions plus further progression policy before
+global release. The source guide and Features and Recent changes cover the
+quest. No command, home summary, numerical item or zone catalog changes are
+needed. Public wiki publication remains separate.

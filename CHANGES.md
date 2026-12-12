@@ -1,3 +1,13 @@
+## December 12, 2026 - The Road to Kunark is live for QA
+
+Level 50 characters can accept the progression quest from the Ancient Chronicler
+in East Commonlands. Defeat Nagafen, Vox, public Master Yael and either Innoruuk
+or Cazic-Thule after accepting, then return and hail. The Quest window tracks
+progress. Completion earns personal eligibility when Kunark releases. Classic
+remains capped at 50. LocalDev and production passed independent checks with
+12 workers each. No client update is required. Player acceptance and public wiki
+publication remain open. [Release evidence and QA](docs/quests/personal-era/release-status.md).
+
 ## December 9, 2026 - Progression image payload permissions
 
 The pre-activation image check rejected a quest payload directory created with
