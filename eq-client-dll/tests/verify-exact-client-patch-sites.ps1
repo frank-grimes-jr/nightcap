@@ -108,6 +108,7 @@ Assert-Bytes $image 0x0005B33E ([byte[]](0xE8,0x9D,0xEC,0xFE,0xFF)) 'UseSkill ad
 Assert-Bytes $image 0x0028CA21 ([byte[]](0xE8,0xAA,0xE8,0xDC,0xFF)) 'hotbutton skill activation call'
 Assert-Bytes $image 0x001A2FD0 ([byte[]](0xE8,0xDB,0x71,0xEA,0xFF)) 'special-attack held-skill predicate call'
 Assert-Bytes $image 0x001A5000 ([byte[]](0x6A,0xFF,0x68,0xD3,0xBF,0x97,0x00)) 'EQPlayer special-attack submitter'
+Assert-Bytes $image 0x001A55EA ([byte[]](0xE8,0xB1,0xA9,0x20,0x00)) 'Backstab primary weapon type call'
 Assert-Bytes $image 0x001BAC50 ([byte[]](0x8B,0x44,0x24,0x04,0x83,0xF8,0x6F)) 'Monk reuse start setter'
 Assert-Bytes $image 0x001BACA0 ([byte[]](0x8B,0x44,0x24,0x04,0x83,0xF8,0x6F)) 'Monk reuse start getter'
 Assert-Bytes $image 0x001BACF0 ([byte[]](0x8B,0x44,0x24,0x04,0x83,0xF8,0x6F)) 'Monk reuse duration setter'
@@ -160,7 +161,9 @@ foreach ($requiredFragment in @(
 	'kSkillReuseCommitRva=0x001BAC50',
 	'G006_SELECTORskill=%dstock=%u',
 	'HasServerGrantedSkill',
-	'HasServerGrantedMonkAttack',
+	'HasServerGrantedCombatAttack',
+	'kBackstabTypeCallRva=0x001A55EA',
+	'&BackstabPrimaryType',
 	'GetServerGrantedSkill',
 	'ActivateServerGrantedSkill',
 	'begin_reuse(skill_manager,skill,0)',
@@ -269,7 +272,8 @@ if (-not $monkActivation.Success) {
 }
 $monkActivationCompact = $monkActivation.Value -replace '\s', ''
 foreach ($requiredActivationFragment in @(
-	'if(!IsMonkCombatAttack(skill)){use_skill(character,skill,target);return;}',
+	'constbooltwin_backstab=HeldRogueBackstab(skill)&&nightcap::client_ui::state.TwinGrip()',
+	'if(!IsMonkCombatAttack(skill)&&!twin_backstab){use_skill(character,skill,target);return;}',
 	'GetServerGrantedSkill(character,nullptr,skill)<=0',
 	'player,100,skill,target',
 	'begin_reuse(skill_manager,skill,0)',
@@ -282,16 +286,16 @@ foreach ($requiredActivationFragment in @(
 
 $monkPredicate = [regex]::Match(
 	$source,
-	'extern "C" __declspec\(noinline\) BYTE __fastcall HasServerGrantedMonkAttack.*?(?=// Preserve the stock adjusted value)',
+	'extern "C" __declspec\(noinline\) BYTE __fastcall HasServerGrantedCombatAttack.*?(?=// Preserve the stock adjusted value)',
 	[System.Text.RegularExpressions.RegexOptions]::Singleline
 )
 if (-not $monkPredicate.Success) {
-	throw 'Could not isolate HasServerGrantedMonkAttack.'
+	throw 'Could not isolate HasServerGrantedCombatAttack.'
 }
 $monkPredicateCompact = $monkPredicate.Value -replace '\s', ''
 foreach ($requiredPredicateFragment in @(
 	'constBYTEstock=stock_has_skill(character,skill)',
-	'if(stock||!IsMonkCombatAttack(skill))',
+	'if(stock||(!IsMonkCombatAttack(skill)&&!HeldRogueBackstab(skill)))',
 	'returnget_base_skill(character,skill,0)>0?1:0'
 )) {
 	if (-not $monkPredicateCompact.Contains($requiredPredicateFragment)) {

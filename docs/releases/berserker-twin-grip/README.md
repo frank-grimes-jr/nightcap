@@ -1,5 +1,9 @@
 # Twin Grip production release
 
+## December 12 Backstab candidate
+
+The [Backstab button fix](../../combat/berserker-twin-grip/README.md#backstab-button-candidate) needs a new signed client and zone. It is awaiting in-game verification and production promotion. The December 6 client still has both original Backstab restrictions.
+
 ## December 6 automatic Dual Wield
 
 The [automatic Dual Wield release](dual-wield/README.md) now supplies the Monk skill cap at the player's level for an equipped pair and selects separate hand animations. It keeps higher skill. Fully exit EQ and press **Play** for signed game release 2026120602. The next sections describe the earlier releases.
