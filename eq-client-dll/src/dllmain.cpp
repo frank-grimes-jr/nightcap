@@ -273,10 +273,15 @@ extern "C" __declspec(noinline) BYTE __fastcall HasServerGrantedSkill(
     }
 }
 
-// The stock special-attack gate is execution-sensitive, so keep its fallback
-// narrower than the presentation predicate: only the six held-Monk attacks
-// may use a positive server-delivered value after a stock-negative result.
-extern "C" __declspec(noinline) BYTE __fastcall HasServerGrantedMonkAttack(
+// The primary class may clamp a trained third-class Rogue skill to zero.
+// Require the current character's server snapshot before using that skill.
+static bool HeldRogueBackstab(int skill)
+{
+    using namespace nightcap::client_ui;
+    return skill == 8 && CurrentIdentity() && (state.ClassMask() & (1u << (9 - 1)));
+}
+
+extern "C" __declspec(noinline) BYTE __fastcall HasServerGrantedCombatAttack(
     void* character, void* unused_edx, int skill)
 {
     (void)unused_edx;
@@ -293,12 +298,12 @@ extern "C" __declspec(noinline) BYTE __fastcall HasServerGrantedMonkAttack(
 
     __try {
         const BYTE stock = stock_has_skill(character, skill);
-        if (stock || !IsMonkCombatAttack(skill)) {
+        if (stock || (!IsMonkCombatAttack(skill) && !HeldRogueBackstab(skill))) {
             return stock ? 1 : 0;
         }
         return get_base_skill(character, skill, 0) > 0 ? 1 : 0;
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Log("G006_MONK_GATE skill=%d exception=1", skill);
+        Log("G006_COMBAT_GATE skill=%d exception=1", skill);
         return 0;
     }
 }
@@ -349,9 +354,8 @@ static bool IsMonkCombatAttack(int skill)
 }
 
 // Match CharacterZoneClient::UseSkill's two-argument thiscall ABI at the
-// CHotButtonWnd call site. Non-Monk skills remain entirely stock. The six
-// basic attacks enter the exact stock submitter that UseSkill itself calls for
-// special attacks, after requiring a positive server-delivered skill value.
+// CHotButtonWnd call site. Twin Grip Backstab joins the six Monk attacks at
+// the stock submitter. Backstab retains the normal shared reuse timer.
 extern "C" __declspec(noinline) void __fastcall ActivateServerGrantedSkill(
     void* character, void* unused_edx, int skill, void* target)
 {
@@ -364,13 +368,14 @@ extern "C" __declspec(noinline) void __fastcall ActivateServerGrantedSkill(
     UseSkillFn use_skill = reinterpret_cast<UseSkillFn>(
         g_eq_base + kCharacterUseSkillRva);
 
-    if (!IsMonkCombatAttack(skill)) {
+    const bool twin_backstab = HeldRogueBackstab(skill) && nightcap::client_ui::state.TwinGrip();
+    if (!IsMonkCombatAttack(skill) && !twin_backstab) {
         use_skill(character, skill, target);
         return;
     }
 
     if (!character || GetServerGrantedSkill(character, nullptr, skill) <= 0) {
-        Log("G006_MONK_ATTACK skill=%d submitted=0 reason=no-server-skill", skill);
+        Log("G006_COMBAT_ATTACK skill=%d submitted=0 reason=no-server-skill", skill);
         return;
     }
 
@@ -384,7 +389,7 @@ extern "C" __declspec(noinline) void __fastcall ActivateServerGrantedSkill(
         void* player = *reinterpret_cast<void**>(
             static_cast<BYTE*>(character) + 0x08);
         if (!player) {
-            Log("G006_MONK_ATTACK skill=%d submitted=0 reason=no-player", skill);
+            Log("G006_COMBAT_ATTACK skill=%d submitted=0 reason=no-player", skill);
             return;
         }
         const BYTE submitted = submit_special_attack(
@@ -415,10 +420,10 @@ extern "C" __declspec(noinline) void __fastcall ActivateServerGrantedSkill(
                 }
             }
         }
-        Log("G006_MONK_ATTACK skill=%d target=%p submitted=%u",
-            skill, target, static_cast<unsigned>(submitted));
+        Log("%s skill=%d target=%p submitted=%u",
+            twin_backstab ? "G006_BACKSTAB" : "G006_MONK_ATTACK", skill, target, static_cast<unsigned>(submitted));
     } __except (EXCEPTION_EXECUTE_HANDLER) {
-        Log("G006_MONK_ATTACK skill=%d submitted=0 exception=1", skill);
+        Log("G006_COMBAT_ATTACK skill=%d submitted=0 exception=1", skill);
     }
 }
 
@@ -1021,7 +1026,7 @@ static bool ApplyMonkAttackActivationPatches(
         eq_base,
         kSpecialAttackSkillPredicateCallRva,
         kExpectedSpecialAttackSkillPredicateCall,
-        reinterpret_cast<uintptr_t>(&HasServerGrantedMonkAttack),
+        reinterpret_cast<uintptr_t>(&HasServerGrantedCombatAttack),
         "G006 special-attack skill predicate patch");
     if (!predicate_ok) {
         return false;
@@ -1038,15 +1043,14 @@ static bool ApplyMonkAttackActivationPatches(
             eq_base,
             kSpecialAttackSkillPredicateCallRva,
             kExpectedSpecialAttackSkillPredicateCall,
-            reinterpret_cast<uintptr_t>(&HasServerGrantedMonkAttack),
+            reinterpret_cast<uintptr_t>(&HasServerGrantedCombatAttack),
             "G006 special-attack skill predicate patch");
         Log("G006 Monk attack activation DISABLED: activation redirect failed; "
             "predicate rollback=%s", rollback_ok ? "verified" : "FAILED");
         return false;
     }
 
-    Log("G006 Monk attack activation APPLIED: six held Monk attacks use the "
-        "stock special-attack submitter");
+    Log("G006 combat activation APPLIED: six Monk attacks and Twin Grip Backstab use the stock submitter");
     return true;
 }
 
@@ -1167,6 +1171,33 @@ extern "C" __declspec(noinline) BYTE __fastcall CanUseInventoryItem(
 using EquipItemType = int (__thiscall*)(void*);
 using EquipSlotMask = uint32_t (__thiscall*)(void*,bool);
 
+// RoF2 checks Primary for a 1H piercer before it will send Backstab. Adapt
+// only that call's return value. The zone checks the actual pair and chooses
+// the stronger eligible weapon using its real type, damage and augments.
+static int __fastcall BackstabPrimaryType(void* primary,void*)
+{
+    using namespace nightcap;
+    using Inventory = void** (__thiscall*)(void*,void**,int);
+    using Release = void (__thiscall*)(void**);
+    const auto type = reinterpret_cast<EquipItemType>(g_eq_base + kItemTypeRva);
+    const int stock = type(primary);
+    if (!IsTwinGripType(stock) || !client_ui::state.TwinGrip() || !HeldRogueBackstab(8))
+        return stock;
+    __try {
+        auto character = *reinterpret_cast<BYTE**>(g_eq_base + 0x9D261C);
+        if (!character) return stock;
+        const auto offsets = *reinterpret_cast<const int32_t**>(character + 8);
+        BYTE* player = character + 8 + offsets[1];
+        void* other = nullptr;
+        reinterpret_cast<Inventory>(g_eq_base + kEquipInventoryItemRva)(player,&other,kSecondaryHand);
+        __try {
+            return other && other != primary && IsTwinGripType(type(other)) ? 2 : stock;
+        } __finally {
+            reinterpret_cast<Release>(g_eq_base + kEquipReleaseItemRva)(&other);
+        }
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return stock; }
+}
+
 static bool TwinGripWeapon(BYTE* character, void* item)
 {
     using IsWeapon = BYTE (__thiscall*)(void*);
@@ -1246,6 +1277,7 @@ static bool ApplyEquipSubmissionPatches(uintptr_t eq_base, bool version_ok)
         {kEquipSlotsCallRva,kExpectedEquipSlotsCall,reinterpret_cast<uintptr_t>(&TwinGripEquipSlots),"Twin Grip final slots"},
         {kEquipHandCallRva,kExpectedEquipHandCall,reinterpret_cast<uintptr_t>(&TwinGripCanEquipHand),"Twin Grip equip hand"},
         {kCursorHandCallRva,kExpectedCursorHandCall,reinterpret_cast<uintptr_t>(&TwinGripCanEquipHand),"Twin Grip cursor hand"},
+        {kBackstabTypeCallRva,kExpectedBackstabTypeCall,reinterpret_cast<uintptr_t>(&BackstabPrimaryType),"Twin Grip Backstab primary type"},
     };
     struct Signature { uintptr_t rva; const BYTE* bytes; size_t size; };
     const Signature helpers[] = {

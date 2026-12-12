@@ -65,8 +65,11 @@ struct BackstabWeapon {
 
 	int DamagePercent() const
 	{
-		const auto type = item->GetItem()->ItemType;
-		return type == EQ::item::ItemType1HPiercing || type == EQ::item::ItemType2HPiercing ? 125 : 75;
+		switch (item->GetItem()->ItemType) {
+			case EQ::item::ItemType2HPiercing: return 140;
+			case EQ::item::ItemType1HPiercing: return 125;
+			default: return 75; // Eligible Twin Grip slashing and blunt weapons.
+		}
 	}
 };
 
