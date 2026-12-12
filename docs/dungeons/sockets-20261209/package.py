@@ -31,7 +31,7 @@ def seal(target,version,source):
     assert capture['current']['cache']==original['cache']
     assert capture['aa_catalog']==old['aa_catalog']
     baseline=capture['current']
-    native=ART/target/'with-progression'
+    native=ART/target/('with-progression-final' if target=='production' else 'with-progression')
     proof=read(native/'build.json')
     assert proof['appearance_parent']==original['workers'][0][2]
     assert proof['socket_parent']==read(ART/target/'build.json')['zone']
