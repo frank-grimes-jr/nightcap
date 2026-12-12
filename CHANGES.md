@@ -1,3 +1,12 @@
+## December 9, 2026 - Progression image payload permissions
+
+The pre-activation image check rejected a quest payload directory created with
+file-only permissions. Set that directory to 0755, retain quest files at 0644,
+and restore the exact baseline runtime user. An isolated image reproduces the
+failure and verifies the fix; 21 operator tests pass. Production native source,
+static initialization and target-specific preservation reviews also pass. Failed
+preparation made no game runtime changes; use fresh sealed stages for installation.
+
 ## December 9, 2026 - Personal-era successor release tooling
 
 Authorize live QA promotion while retaining the verified dungeon-appearance release.

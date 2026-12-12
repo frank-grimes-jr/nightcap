@@ -1,21 +1,21 @@
 {
   "status": "PASS_CODE_REVIEW",
   "reviewer": "/root/progression_release_review",
-  "reviewed_utc": "2026-12-09T18:38:22.563430+00:00",
+  "reviewed_utc": "2026-12-09T18:52:05.558553+00:00",
   "hash_mode": "SHA256 with LF line endings",
   "files": {
     "docs/quests/personal-era/ops/capture.py": "c45bebe6b0fee910f023ae0bebf53b0ee1967f965c38879d1503b367981539fb",
     "docs/quests/personal-era/ops/predecessor.py": "b1a0f1c986fd5192fd90df71db470e7e6bed93c62979783f9120f54ee9627b80",
     "docs/quests/personal-era/ops/package.py": "888367bc10ebcefe410c3b24b3abc4a46685ee2881ad23c0e4ea21494ff20603",
-    "docs/quests/personal-era/ops/progression_release.py": "37a09ddb69dbca9961401bea25fff30b38d56d4414498496501725290ee51699",
+    "docs/quests/personal-era/ops/progression_release.py": "dc2acb2a49082befac24ff15f6b342105365a10052bee6927f1b729fc1944f9c",
     "docs/quests/personal-era/ops/release_operator.py": "02b29917fc93ba3a7b4031a0ff7abd9ee9705ce325d72e76fec42e66c871db22",
     "docs/quests/personal-era/ops/promotion.py": "f7b900eda43640f026237dc98bfc6ea53fd538f0f03b703124e49600fe3f0839",
-    "docs/quests/personal-era/ops/test_release.py": "4bbb8a61438f41081b33491b38ca07aebab500ec98257c7dce3d01c0b17521c4"
+    "docs/quests/personal-era/ops/test_release.py": "52c5e06271e59ec13cda132c8ce606c76935bf662a7138c517e2d132a8d401b2"
   },
   "tests": {
     "command": "python -B docs/quests/personal-era/ops/test_release.py",
-    "passed": 20,
-    "seconds": 8.486,
+    "passed": 21,
+    "seconds": 5.043,
     "independent": true
   },
   "checked_scope": [
@@ -28,14 +28,24 @@
     "Production historical import wrapper remains installed after constructor; original guard verifies exactly once",
     "Production gateway stop drains125seconds and confirms zero players before clean stop",
     "Full stopped backup, locked boot, unchanged item/cache/AA/config/player and market gates before reopen",
-    "Exclusive durable receipts and activation/SQL/quest fences refuse replay; failures hold without restoring players"
+    "Exclusive durable receipts and activation/SQL/quest fences refuse replay; failures hold without restoring players",
+    "Payload image directory0755 and files0644/zone0755 verified as original numeric image user; USER restored and exactly3 appended layers preserve baseline"
   ],
   "resolved_findings": [
-    "Production offline sealing formerly tried Linux absolute helper paths from Windows; authenticated raw helper capsule resolves location boundary without removing verification"
+    "Production offline sealing formerly tried Linux absolute helper paths from Windows; authenticated raw helper capsule resolves location boundary without removing verification",
+    "COPY chmod0644 also produced nontraversable destination directory; narrow root chmod0755 and original user restoration fixed actual disposable-image reproduction"
   ],
   "limits": [
     "No completed progression runtime installation or player acceptance certified",
     "Candidate binary source/preimage/semantic reviews remain separate root-pinned evidence",
     "Exact seal/prepare/activate/independent verify must pass on each current runtime"
-  ]
+  ],
+  "permission_fixture": {
+    "result.json": "61f50224ed5a79e434c06975be02108ef9b25da8db9a157377b1adddea6aa712",
+    "bad-access.log": "45ad4699ac02e4d4886be4886e2b74e6ef9c5411327ba60ea521deec5df2614a",
+    "bad-build.log": "77c8195433b7c890bc9bceba05df580290de6b43bd213d831877ff03de27f42f",
+    "fixed-access.log": "dc14db67df5044abced5121ad4ebcb03602f00814e944ffa9382ddac6c3b5739",
+    "fixed-build.log": "57e80bb81737d29de6b82ca6c16d5e5aef0e896abfc0a9648206335606e19753"
+  },
+  "permission_fixture_scope": "Actual isolated images: old directory644 default-user readexit1; fixed755 readexit0; no live mounts/startup. Reviewed fixture receipts; independent21test rerun."
 }
