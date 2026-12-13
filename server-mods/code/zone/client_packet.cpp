@@ -13741,6 +13741,11 @@ void Client::Handle_OP_RezzAnswer(const EQApplicationPacket *app)
 	);
 
 
+	// Ignore stale answers before they can publish a second completion.
+	if (PendingRezzXP < 0 || !IsRezzPending() || r->spellid != PendingRezzSpellID) {
+		return;
+	}
+
 	OPRezzAnswer(r->action, r->spellid, r->zone_id, r->instance_id, r->x, r->y, r->z);
 
 	if (r->action == ResurrectionActions::Accept) {

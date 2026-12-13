@@ -1,3 +1,7 @@
+## December 13, 2026 · Epic test branch and resurrection replies
+
+The first three epic fixes reached Git test at a11657b7e. [Response QA](quests/kunark-epics/resurrection.md#response-qa) found two more issues. The follow-up preserves integer XP and ignores stale replies before completion. This affects all percentage resurrections. Classic stays locked at level 50 on both shared targets. No runtime deployment or connected acceptance.
+
 ## December 13, 2026 · Kunark Epic 1.0 candidate
 
 [Combined epic QA](quests/kunark-epics/resurrection.md) passed all three reported blocker checks in isolation. Corpse flags now default to false on direct construction. The database loader already restored them correctly. No shared unlock or deployment. Connected player acceptance remains open.
