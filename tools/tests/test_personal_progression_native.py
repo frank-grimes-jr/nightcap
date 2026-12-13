@@ -29,6 +29,7 @@ def emit(folder):
  code=STUB+source[source.index('struct ScopedPermit {'):source.index('bool Player(')]+'\n'.join(function(source,s) for s in signatures)+TEST
  folder.mkdir(parents=True,exist_ok=True)
  (folder/'test.cpp').write_text(code)
+ (folder/'kunark_classes.h').write_bytes((ROOT/'server-mods/code/common/kunark_classes.h').read_bytes())
  (folder/'personal_era_policy.h').write_bytes((ROOT/'server-mods/code/common/personal_era_policy.h').read_bytes())
 STUB=r'''#include <algorithm>
 #include <cassert>
@@ -39,10 +40,11 @@ STUB=r'''#include <algorithm>
 #include <vector>
 #include <set>
 #include "personal_era_policy.h"
+#include "kunark_classes.h"
 struct FakeState {int done[5]={1,1,1,1,0};bool IsTaskActivityActive(int,int i){return done[i]==0;} int GetTaskActivityDoneCountFromTaskID(int,int i){return done[i];}} state;
 struct Client;std::vector<Client*> party;int delivered=0;
 struct Client { uint32_t id=1; bool connected=true,loaded=true,gm=false,dead=false; int admin=0,hp=10,level=50,spell_level=20; float x=0,y=0,z=0;
-std::vector<Client*> GetPartyMembers(){return party;}void UpdateTaskActivity(int,int,int);bool HasTaskState(){return true;} FakeState *GetTaskState(){return &state;} int GetSpellMinLevel(uint32_t){return spell_level;} uint32_t CharacterID(){return id;} bool Connected(){return connected;} bool ClientDataLoaded(){return loaded;} bool GetGM(){return gm;} int Admin(){return admin;} bool IsDead(){return dead;} int GetHP(){return hp;} int GetLevel(){return level;} float GetX(){return x;} float GetY(){return y;} float GetZ(){return z;} };
+std::vector<uint8_t> GetMulticlassList(){return {1};} std::vector<Client*> GetPartyMembers(){return party;}void UpdateTaskActivity(int,int,int);bool HasTaskState(){return true;} FakeState *GetTaskState(){return &state;} int GetSpellMinLevel(uint32_t){return spell_level;} uint32_t CharacterID(){return id;} bool Connected(){return connected;} bool ClientDataLoaded(){return loaded;} bool GetGM(){return gm;} int Admin(){return admin;} bool IsDead(){return dead;} int GetHP(){return hp;} int GetLevel(){return level;} float GetX(){return x;} float GetY(){return y;} float GetZ(){return z;} };
 struct NPC {std::map<std::string,std::string> vars;std::string GetEntityVariable(std::string k){return vars[k];}void SetEntityVariable(std::string k,std::string v){vars[k]=v;}uint32_t id=32040,spawn=6461;float x=0,y=0,z=0;bool IsNPC(){return true;} NPC* CastToNPC(){return this;} uint32_t GetNPCTypeID(){return id;}uint32_t GetSpawnPointID(){return spawn;}float GetX(){return x;}float GetY(){return y;}float GetZ(){return z;}};
 struct Zone {uint32_t id=32,instance=0;int version=0;int GetInstanceVersion(){return version;}uint32_t GetZoneID(){return id;}uint32_t GetInstanceID(){return instance;}} zone_value; Zone *zone=&zone_value;
 enum class TaskType {Quest,Shared}; enum class TaskActivityType {Kill,SpeakWith}; constexpr int METHODSINGLEID=0;
@@ -80,7 +82,7 @@ int main(){
  global_era=0;assert(EffectiveEra(&c)==0);global_era=1;assert(EffectiveEra(&c)==1);global_era=99;assert(EffectiveEra(&c)==1);
  assert(LevelCap(&c,65)==60);global_max=50;assert(LevelCap(&c,65)==50);global_era=0;global_max=40;assert(LevelCap(&c,65)==40);global_era=1;global_max=65;assert(LevelCap(&c,40)==40);c.gm=true;assert(LevelCap(&c,65)==65);c.gm=false;
  assert(!AllowsSpell(&c,999999));assert(!AllowsAA(&c,999999));assert(AllowsSpell(&c,NightcapPersonalEra::Spells[0].id));assert(AllowsAA(&c,NightcapPersonalEra::AARanks[0].id));
- c.spell_level=55;c.level=60;global_era=0;assert(!AllowsSpell(&c,NightcapPersonalEra::Spells[0].id));global_era=1;assert(AllowsSpell(&c,NightcapPersonalEra::Spells[0].id));c.spell_level=20;
+ c.spell_level=55;c.level=60;global_era=0;assert(!AllowsSpell(&c,NightcapPersonalEra::Spells[0].id));global_era=1;assert(!AllowsSpell(&c,NightcapPersonalEra::Spells[0].id));assert(AllowsSpell(&c,4499));c.spell_level=20;
  c.gm=true;assert(AllowsSpell(&c,999999));c.gm=false;
  assert(!ConsumeIncrement(&c,9840,0,1));permit={1,0};assert(!ConsumeIncrement(&c,9840,1,1));assert(permit.character==0);permit={1,0};assert(ConsumeIncrement(&c,9840,0,1));assert(!ConsumeIncrement(&c,9840,0,1));permit={2,0};assert(!ConsumeIncrement(&c,9840,0,1));permit={1,0};assert(!ConsumeIncrement(&c,9840,0,2));assert(ConsumeIncrement(&c,9500,0,1));
  const char *matches[]={"32040","73057","39138","76007|72003","999220"};std::vector<std::vector<int>> zones={{32},{73},{39},{72,76,186},{22}};
