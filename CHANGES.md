@@ -1,3 +1,7 @@
+## December 13, 2026 · LocalDev AA parity
+
+LocalDev now matches the 2,112 production AA ranks and paired grants. Preserved saved AA state and Classic limits. Six unrelated Ascended clicks remain separate. [Verification and pending QA](docs/ops/local-aa-parity-20261213.md).
+
 ## December 12, 2026 · Native skill progression on test
 
 Require a positive skill cap for training, isolate class maxima across reloads and apply post-50 melee tables and Frenzy floors by held class. Classic remains locked. No data migration or server installation. [Evidence and QA](docs/spells/kunark/skills.md).

@@ -1,3 +1,7 @@
+## December 13, 2026 · LocalDev AA parity
+
+LocalDev now matches the 2,112 production AA ranks and paired grants. Preserved saved AA state and Classic limits. Six unrelated Ascended clicks remain separate. [Verification and pending QA](ops/local-aa-parity-20261213.md).
+
 ## December 12, 2026 · Native skill progression on test
 
 Require a positive skill cap for training, isolate class maxima across reloads and apply post-50 melee tables and Frenzy floors by held class. Classic remains locked. No data migration or server installation. [Evidence and QA](spells/kunark/skills.md).
@@ -29,11 +33,6 @@ isolated SQL checks and independently reviewed shipping-build validation pass. N
 progression runtime installation is claimed. Main promotion is complete for
 owner-authorized live QA; successor installation remains pending.
 [Contract and exact in-game QA](quests/personal-era/README.md).
-
-Build provenance also identified a pre-existing AA parity difference: the retained
-LocalDev object contains an older1,845-rank allowlist, while the production policy
-contains2,112. This scoped release preserves the LocalDev baseline; parity review
-is separate pending work, not a reason to silently change ranks or custom behavior.
 
 ## December 7, 2026 - Master Yael restored on production
 
