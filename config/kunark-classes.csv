@@ -1,0 +1,728 @@
+class,level,id,name,kind,decision,route,items
+WAR,52,4503,Evasive Discipline,Combat,allow,Era vendor,66400
+WAR,52,4681,Bellow,Combat,hold,,
+WAR,53,4672,Charge Discipline,Combat,allow,Era vendor,66401
+WAR,54,4514,Mighty Strike Discipline,Combat,allow,Era vendor,66402
+WAR,55,4499,Defensive Discipline,Combat,allow,Era vendor,66403
+WAR,55,8921,Myrmidon's Aura,Combat,hold,,
+WAR,56,4674,Furious Discipline,Combat,allow,Era vendor,66404
+WAR,56,4682,Berate,Combat,hold,,
+WAR,57,4501,Precision Discipline,Combat,allow,Era vendor,66405
+WAR,58,4675,Fellstrike Discipline,Combat,allow,Era vendor,66406
+WAR,59,4670,Fortitude Discipline,Combat,allow,Era vendor,66407
+WAR,59,17188,Mercenary Area Taunt,Combat,hold,,
+WAR,60,4498,Aggressive Discipline,Combat,allow,Era vendor,66408
+CLR,51,1518,Remedy,Spell,allow,Era vendor,19201
+CLR,51,1532,Dread of Night,Spell,allow,Era vendor,19202
+CLR,51,1547,Death Pact,Spell,allow,Drop,19203
+CLR,51,1726,Sunskin,Spell,allow,Drop,19420
+CLR,51,3693,Pure Blood,Spell,hold,,
+CLR,52,1520,Word of Vigor,Spell,allow,Drop,19206
+CLR,52,1533,Heroism,Spell,allow,Era vendor,19204
+CLR,52,1536,Heroic Bond,Spell,hold,,
+CLR,52,1538,Heroic Bond,Spell,allow,Drop,19224
+CLR,52,1542,Upheaval,Spell,allow,Era vendor,19205|19233
+CLR,52,2506,Epitaph of Life,Spell,hold,,
+CLR,52,21398,Eradicate Poison,Spell,hold,,
+CLR,53,1519,Divine Light,Spell,allow,Era vendor,19208
+CLR,53,1526,Annul Magic,Spell,allow,Era vendor,19207
+CLR,53,1534,Yaulp IV,Spell,allow,Drop,19209
+CLR,54,1535,Symbol of Marzin,Spell,allow,Era vendor,19211
+CLR,54,1543,Reckoning,Spell,allow,Drop,19212
+CLR,54,1721,Unswerving Hammer of Faith,Spell,allow,Exchange,19210
+CLR,54,2507,Mark of Retribution,Spell,hold,,
+CLR,54,2880,Remove Greater Curse,Spell,hold,,
+CLR,54,4090,Protection of Vie,Spell,hold,,
+CLR,54,21400,Eradicate Curse,Spell,hold,,
+CLR,55,1446,Stun Command,Spell,hold,,
+CLR,55,1528,Exile Undead,Spell,allow,Era vendor,19214
+CLR,55,1539,Fortitude,Spell,allow,Drop,19216
+CLR,55,1541,Wake of Tranquility,Spell,allow,Drop,19215
+CLR,55,8928,Aura of the Zealot,Spell,hold,,
+CLR,56,116,Banish Summoned,Spell,allow,Era vendor,15116
+CLR,56,133,Paralyzing Earth,Spell,allow,Era vendor,15133|16240|16340|16444
+CLR,56,1524,Reviviscence,Spell,allow,Era vendor,19217
+CLR,56,1548,Mark of Karn,Spell,allow,Drop,19218
+CLR,56,2181,Hammer of Judgment,Spell,hold,,
+CLR,56,2326,Yaulp V,Spell,hold,,
+CLR,56,2508,Judgment,Spell,hold,,
+CLR,56,6989,Cower the Dead,Spell,hold,,
+CLR,57,1521,Word of Restoration,Spell,allow,Drop,19221
+CLR,57,1527,Trepidation,Spell,allow,Era vendor,19220
+CLR,57,1537,Bulwark of Faith,Spell,allow,Era vendor,19219
+CLR,57,1540,Aegis,Spell,allow,Drop,19227
+CLR,57,6903,Ward of Rebuke,Spell,hold,,
+CLR,58,1525,Antidote,Spell,allow,Era vendor,19223
+CLR,58,1544,Enforced Reverence,Spell,allow,Drop,19222
+CLR,58,1774,Naltron's Mark,Spell,allow,Drop,19435
+CLR,58,2182,Ethereal Light,Spell,hold,,
+CLR,58,2509,Blessed Armor of the Risen,Spell,hold,,
+CLR,58,3135,Hammer of Divinity,Spell,hold,,
+CLR,58,21399,Eradicate Disease,Spell,hold,,
+CLR,59,1522,Celestial Elixir,Spell,allow,Era vendor,19226
+CLR,59,1545,The Unspoken Word,Spell,allow,Drop,19225
+CLR,59,2462,Ethereal Remedy,Spell,hold,,
+CLR,59,6977,Deistic Voice,Spell,hold,,
+CLR,60,1447,Aegolism,Spell,hold,,
+CLR,60,1523,Word of Redemption,Spell,allow,Drop,19229
+CLR,60,1530,Banishment of Shadows,Spell,hold,,
+CLR,60,1546,Divine Intervention,Spell,allow,Drop,19230
+CLR,60,2109,Ancient: High Priest's Bulwark,Spell,hold,,
+CLR,60,2122,Ancient: Gift of Aegolism,Spell,hold,,
+CLR,60,2180,Ethereal Elixir,Spell,hold,,
+CLR,60,2510,Blessing of Aegolism,Spell,hold,,
+CLR,60,2893,Marzin's Mark,Spell,hold,,
+CLR,60,3136,Hammer of Souls,Spell,hold,,
+PAL,51,4585,Resistant Discipline,Combat,defer-shared,,
+PAL,52,124,Force,Spell,allow,Era vendor,15124
+PAL,52,504,Frenzied Strength,Spell,allow,Era vendor,15504
+PAL,52,3684,Light of Life,Spell,hold,,
+PAL,53,1288,Divine Glory,Spell,hold,,
+PAL,53,3975,Force of Akera,Spell,hold,,
+PAL,54,131,Instill,Spell,allow,Era vendor,15131|16226|16320
+PAL,54,662,Expel Undead,Spell,allow,Era vendor,15662
+PAL,54,2587,Quellious' Word of Tranquility,Spell,hold,,
+PAL,54,4587,Fearless Discipline,Combat,defer-shared,,
+PAL,55,64,Resist Magic,Spell,allow,Era vendor,15064|16231
+PAL,55,1455,Wave of Healing,Spell,hold,,
+PAL,55,1743,Divine Favor,Spell,allow,Era vendor,19432
+PAL,55,2172,Restoration,Spell,allow,Era vendor,23484
+PAL,55,4064,Austerity,Spell,hold,,
+PAL,55,4500,Holyforge Discipline,Combat,hold,,
+PAL,55,8925,Holy Aura,Spell,hold,,
+PAL,56,44,Yaulp III,Spell,allow,Era vendor,15044
+PAL,56,96,Counteract Disease,Spell,allow,Era vendor,15096
+PAL,56,2588,Breath of Tunare,Spell,hold,,
+PAL,56,7004,Guard of Piety,Combat,hold,,
+PAL,57,9,Superior Healing,Spell,allow,Era vendor,15009
+PAL,58,49,Nullify Magic,Spell,allow,Era vendor,15049|16138|16225|16329|16435
+PAL,58,488,Symbol of Naltron,Spell,allow,Era vendor,15488
+PAL,58,2589,Healing Wave of Prexus,Spell,hold,,
+PAL,58,4065,Blessing of Austerity,Spell,hold,,
+PAL,59,392,Resurrection,Spell,allow,Era vendor,15392
+PAL,59,1283,Celestial Cleansing,Spell,hold,,
+PAL,59,4590,Deflection Discipline,Combat,hold,,
+PAL,60,20,Shield of Words,Spell,allow,Era vendor,15020
+PAL,60,314,Resolution,Spell,allow,Era vendor,15314
+PAL,60,1456,Divine Strength,Spell,hold,,
+PAL,60,1534,Yaulp IV,Spell,allow,Drop,19209
+PAL,60,2590,Brell's Mountainous Barrier,Spell,hold,,
+PAL,60,2880,Remove Greater Curse,Spell,hold,,
+PAL,60,4518,Sanctification Discipline,Combat,hold,,
+PAL,60,21400,Eradicate Curse,Spell,hold,,
+RNG,51,512,Ensnare,Spell,allow,Era vendor,15512
+RNG,51,1397,Strength of Nature,Spell,hold,,
+RNG,51,4585,Resistant Discipline,Combat,defer-shared,,
+RNG,51,5571,Tangle,Spell,defer-shared,,
+RNG,52,57,Firestrike,Spell,defer-shared,,
+RNG,52,2596,Falcon Eye,Spell,hold,,
+RNG,52,3688,Icewind,Spell,hold,,
+RNG,53,430,Storm Strength,Spell,defer-shared,,
+RNG,54,259,Drones of Doom,Spell,defer-shared,,
+RNG,54,422,Skin like Diamond,Spell,defer-shared,,
+RNG,54,2597,Jolting Blades,Spell,hold,,
+RNG,54,4587,Fearless Discipline,Combat,defer-shared,,
+RNG,55,61,Resist Cold,Spell,allow,Era vendor,15061
+RNG,55,145,Chloroplast,Spell,allow,Era vendor,15145
+RNG,55,1296,Cinder Jolt,Spell,hold,,
+RNG,55,1463,Call of Fire,Spell,hold,,
+RNG,55,4111,Fire Swarm,Spell,hold,,
+RNG,55,4506,Trueshot Discipline,Combat,hold,,
+RNG,56,426,Greater Wolf Form,Spell,defer-shared,,
+RNG,56,539,Chill Sight,Spell,allow,Era vendor,15539
+RNG,56,2598,Mark of the Predator,Spell,hold,,
+RNG,57,15,Greater Healing,Spell,allow,Era vendor,15015
+RNG,58,49,Nullify Magic,Spell,allow,Era vendor,15049|16138|16225|16329|16435
+RNG,58,432,Shield of Spikes,Spell,allow,Era vendor,15432
+RNG,58,2599,Eagle Eye,Spell,hold,,
+RNG,58,4059,Call of Ice,Spell,hold,,
+RNG,59,423,Skin like Nature,Spell,defer-shared,,
+RNG,59,1740,Dustdevil,Spell,defer-shared,,
+RNG,60,490,Enveloping Roots,Spell,defer-shared,,
+RNG,60,519,Thorncoat,Spell,allow,Era vendor,15519
+RNG,60,1464,Call of the Predator,Spell,hold,,
+RNG,60,2600,Warder's Protection,Spell,hold,,
+RNG,60,4519,Weapon Shield Discipline,Combat,hold,,
+SHD,51,446,Siphon Life,Spell,allow,Era vendor,15446
+SHD,51,4585,Resistant Discipline,Combat,defer-shared,,
+SHD,52,442,Malignant Dead,Spell,allow,Era vendor,15442|16437
+SHD,52,448,Rest the Dead,Spell,allow,Era vendor,15448
+SHD,52,1285,Summon Companion,Spell,defer-shared,,
+SHD,52,2575,Abduction of Strength,Spell,hold,,
+SHD,52,2576,Mental Corruption,Spell,hold,,
+SHD,52,3685,Comatose,Spell,hold,,
+SHD,53,451,Boil Blood,Spell,allow,Era vendor,15451
+SHD,53,1223,Terror of Death,Spell,hold,,
+SHD,54,59,Panic the Dead,Spell,allow,Era vendor,15059
+SHD,54,364,Banshee Aura,Spell,defer-shared,,
+SHD,54,2577,Torrent of Hate,Spell,hold,,
+SHD,54,3562,Spear of Plague,Spell,hold,,
+SHD,54,4063,Call of Darkness,Spell,hold,,
+SHD,54,4103,Scythe of Death,Spell,hold,,
+SHD,54,4587,Fearless Discipline,Combat,defer-shared,,
+SHD,55,524,Spirit Tap,Spell,allow,Era vendor,15524
+SHD,55,662,Expel Undead,Spell,allow,Era vendor,15662
+SHD,55,1227,Voice of Death,Spell,hold,,
+SHD,55,1376,Shroud of Undeath,Spell,allow,Drop,19490
+SHD,55,1459,Shroud of Death,Spell,hold,,
+SHD,55,1742,Bobbing Corpse,Spell,allow,Era vendor,19431
+SHD,55,4520,Unholy Aura Discipline,Combat,hold,,
+SHD,56,393,Steelskin,Spell,defer-shared,,
+SHD,56,2578,Torrent of Pain,Spell,hold,,
+SHD,56,6995,Soulless Fear,Spell,hold,,
+SHD,56,7005,Ichor Guard,Combat,hold,,
+SHD,57,454,Vampiric Curse,Spell,defer-shared,,
+SHD,57,525,Drain Spirit,Spell,allow,Era vendor,15525
+SHD,57,1773,Conjure Corpse,Spell,allow,Drop,19307
+SHD,57,6986,Shadow Voice,Spell,hold,,
+SHD,58,49,Nullify Magic,Spell,allow,Era vendor,15049|16138|16225|16329|16435
+SHD,58,495,Cackling Bones,Spell,allow,Era vendor,15495|16440
+SHD,58,2579,Torrent of Fatigue,Spell,hold,,
+SHD,58,2892,Deathly Temptation,Spell,hold,,
+SHD,59,394,Diamondskin,Spell,allow,Era vendor,15394
+SHD,59,453,Cascading Darkness,Spell,allow,Era vendor,15453
+SHD,59,1224,Terror of Terris,Spell,hold,,
+SHD,59,4590,Deflection Discipline,Combat,hold,,
+SHD,60,447,Drain Soul,Spell,allow,Era vendor,15447
+SHD,60,661,Augment Death,Spell,allow,Era vendor,15661
+SHD,60,1228,Voice of Terris,Spell,hold,,
+SHD,60,1460,Death Peace,Spell,hold,,
+SHD,60,1508,Asystole,Spell,allow,Era vendor,15853
+SHD,60,2580,Cloak of the Akheva,Spell,hold,,
+SHD,60,4504,Leechcurse Discipline,Combat,hold,,
+DRU,51,9,Superior Healing,Spell,allow,Era vendor,15009
+DRU,51,1550,Repulse Animal,Spell,allow,Era vendor,19231
+DRU,51,1551,Circle of Winter,Spell,allow,Drop,19232
+DRU,52,1552,Circle of Summer,Spell,allow,Drop,19234
+DRU,52,1553,Call of Karana,Spell,hold,,
+DRU,52,1566,Egress,Spell,allow,Exchange,19236
+DRU,52,1600,Breath of Ro,Spell,allow,Era vendor,19237
+DRU,52,2516,Foliage Shield,Spell,hold,,
+DRU,52,3693,Pure Blood,Spell,hold,,
+DRU,52,4058,Feral Pack,Spell,hold,,
+DRU,52,4967,Ring of Natimbi,Spell,hold,,
+DRU,52,5733,Ring of Barindu,Spell,hold,,
+DRU,52,8235,Circle of Undershore,Spell,hold,,
+DRU,52,8237,Ring of Undershore,Spell,hold,,
+DRU,52,8965,Circle of Arcstone,Spell,hold,,
+DRU,52,8967,Ring of Arcstone,Spell,hold,,
+DRU,52,24771,Zephyr: Lavastorm,Spell,hold,,
+DRU,52,24775,Zephyr: Undershore,Spell,hold,,
+DRU,53,1554,Spirit of Scale,Spell,allow,Drop,19238
+DRU,53,1555,Glamour of Tunare,Spell,allow,Drop,19240
+DRU,53,1601,Winged Death,Spell,allow,Era vendor,19239
+DRU,53,6185,Ring of Bloodfields,Spell,hold,,
+DRU,54,1562,Form of the Howler,Spell,allow,Drop,19244
+DRU,54,1568,Regrowth,Spell,allow,Era vendor,19243
+DRU,54,1602,Blizzard,Spell,allow,Drop,19241
+DRU,54,1603,Scoriae,Spell,allow,Era vendor,19242
+DRU,54,2517,Spirit of Eagle,Spell,hold,,
+DRU,54,2880,Remove Greater Curse,Spell,hold,,
+DRU,54,4966,Circle of Natimbi,Spell,hold,,
+DRU,54,11982,Ring of Buried Sea,Spell,hold,,
+DRU,54,21400,Eradicate Curse,Spell,hold,,
+DRU,55,1290,Chloroblast,Spell,hold,,
+DRU,55,1475,Nature Walker's Behest,Spell,hold,,
+DRU,55,1526,Annul Magic,Spell,allow,Era vendor,19207
+DRU,55,1529,Exile Summoned,Spell,allow,Era vendor,19245
+DRU,55,1556,Tunare's Request,Spell,allow,Drop,19246
+DRU,55,1557,Girdle of Karana,Spell,allow,Drop,19247
+DRU,55,1605,Frost,Spell,allow,Drop,19252
+DRU,55,4105,Vengeance of Nature,Spell,hold,,
+DRU,55,5731,Circle of Barindu,Spell,hold,,
+DRU,55,6184,Circle of Bloodfields,Spell,hold,,
+DRU,55,8929,Aura of the Grove,Spell,hold,,
+DRU,56,1558,Bladecoat,Spell,allow,Era vendor,19249
+DRU,56,1604,Breath of Karana,Spell,allow,Drop,19250
+DRU,56,1719,Engorging Roots,Spell,allow,Era vendor,19248
+DRU,56,1725,Wake of Karana,Spell,allow,Drop,19413
+DRU,56,2518,Ro's Smoldering Disjunction,Spell,hold,,
+DRU,56,24776,Zephyr: Arcstone,Spell,hold,,
+DRU,56,25700,Zephyr: Natimbi,Spell,hold,,
+DRU,57,1559,Natureskin,Spell,allow,Era vendor,19251
+DRU,57,1567,Succor,Spell,allow,Drop,19253
+DRU,57,1767,Bonds of Tunare,Spell,allow,Drop,19419
+DRU,57,6998,Instinctual Fear,Spell,hold,,
+DRU,57,24772,Zephyr: Dawnshroud,Spell,hold,,
+DRU,57,25691,Zephyr: Barindu,Spell,hold,,
+DRU,57,25692,Zephyr: Bloodfields,Spell,hold,,
+DRU,58,1560,Shield of Blades,Spell,hold,,
+DRU,58,1569,Regrowth of the Grove,Spell,allow,Drop,19256
+DRU,58,1606,Fist of Karana,Spell,allow,Drop,19255
+DRU,58,2179,Tunare's Renewal,Spell,hold,,
+DRU,58,2519,Circle of Seasons,Spell,hold,,
+DRU,58,21398,Eradicate Poison,Spell,hold,,
+DRU,58,21399,Eradicate Disease,Spell,hold,,
+DRU,59,1561,Legacy of Thorn,Spell,allow,Drop,19259
+DRU,59,1564,Spirit of Oak,Spell,allow,Drop,19258
+DRU,59,1607,Wildfire,Spell,hold,,
+DRU,59,2188,Protection of the Cabbage,Spell,hold,,
+DRU,59,4589,Incarnate Anew,Spell,hold,,
+DRU,59,11981,Circle of Buried Sea,Spell,hold,,
+DRU,60,1291,Nature's Touch,Spell,hold,,
+DRU,60,1442,Protection of the Glades,Spell,hold,,
+DRU,60,1531,Banishment,Spell,allow,Drop,19262
+DRU,60,1563,Form of the Hunter,Spell,allow,Drop,19260
+DRU,60,1565,Mask of the Hunter,Spell,allow,Drop,19261
+DRU,60,1608,Entrapping Roots,Spell,allow,Drop,19263
+DRU,60,2125,Ancient: Legacy of Blades,Spell,hold,,
+DRU,60,2126,Ancient: Starfire of Ro,Spell,hold,,
+DRU,60,2520,Nature's Recovery,Spell,hold,,
+DRU,60,2877,Moonfire,Spell,hold,,
+DRU,60,2887,Mask of the Stalker,Spell,hold,,
+DRU,60,9953,Zephyr: The Steppes,Spell,hold,,
+DRU,60,9954,Circle of The Steppes,Spell,hold,,
+DRU,60,9955,Ring of The Steppes,Spell,hold,,
+DRU,60,33099,Teleport Guild Hall Anchor,Spell,hold,,
+DRU,60,41188,Teleport Guild Hall Anchor,Spell,hold,,
+MNK,51,4510,Stonestance Discipline,Combat,allow,Bypass vendor,66260
+MNK,52,4511,Thunderkick Discipline,Combat,allow,Bypass vendor,66261
+MNK,53,4509,Whirlwind Discipline,Combat,allow,Bypass vendor,66262
+MNK,54,4502,Voiddance Discipline,Combat,allow,Bypass vendor,66263
+MNK,55,8923,Disciple's Aura,Combat,hold,,
+MNK,56,4512,Innerflame Discipline,Combat,allow,Bypass vendor,66264
+MNK,57,4513,Hundred Fists Discipline,Combat,allow,Bypass vendor,66265
+MNK,57,4684,Phantom Echo,Combat,hold,,
+MNK,59,4507,Silentfist Discipline,Combat,allow,Bypass vendor,66266
+MNK,60,4508,Ashenhand Discipline,Combat,allow,Bypass vendor,66267
+BRD,51,1750,Selo's Song of Travel,Song,allow,Era vendor,19450
+BRD,51,1751,Largo's Assonant Binding,Song,allow,Era vendor,19451
+BRD,51,4585,Resistant Discipline,Combat,defer-shared,,
+BRD,52,1752,Nillipus' March of the Wee,Song,allow,Era vendor,19452
+BRD,52,2606,Battlecry of the Vah Shir,Song,hold,,
+BRD,52,3681,Aria of Innocence,Song,hold,,
+BRD,52,4086,Forpar's Psalm of Pain,Song,hold,,
+BRD,53,1753,Song of Twilight,Song,allow,Era vendor,19453
+BRD,53,1754,Song of Dawn,Song,allow,Era vendor,19454
+BRD,53,4084,Rizlona's Fire,Song,hold,,
+BRD,54,1757,Vilia's Chorus of Celerity,Song,allow,Era vendor,19457
+BRD,54,1758,Selo's Assonant Strain,Song,allow,Era vendor,19458
+BRD,54,2607,Elemental Chorus,Song,hold,,
+BRD,54,4587,Fearless Discipline,Combat,defer-shared,,
+BRD,55,1451,Occlusion of Sound,Song,hold,,
+BRD,55,1747,Brusco's Bombastic Bellow,Song,allow,Era vendor,19468
+BRD,55,1759,Cantata of Replenishment,Song,allow,Era vendor,19459
+BRD,55,4516,Deftdance Discipline,Combat,hold,,
+BRD,55,8926,Aura of Insight,Song,hold,,
+BRD,56,1755,Song of Highsun,Song,allow,Era vendor,19455
+BRD,56,1756,Song of Midnight,Song,allow,Era vendor,19456
+BRD,56,2608,Purifying Chorus,Song,hold,,
+BRD,57,1760,McVaxius' Rousing Rondo,Song,allow,Era vendor,19460
+BRD,57,1761,Cassindra's Insipid Ditty,Song,allow,Era vendor,19461
+BRD,58,1100,Dreams of Ayonae,Song,hold,,
+BRD,58,1762,Jonthan's Inspiration,Song,allow,Era vendor,19462
+BRD,58,1763,Niv's Harmonic,Song,allow,Era vendor,19463
+BRD,58,2609,Chorus of Replenishment,Song,hold,,
+BRD,59,1764,Denon's Bereavement,Song,allow,Era vendor,19464
+BRD,59,1765,Solon's Charismatic Concord,Song,allow,Era vendor,19465
+BRD,60,1196,Ancient: Lcea's Lament,Song,hold,,
+BRD,60,1197,Ancient: Lullaby of Shadow,Song,hold,,
+BRD,60,1452,Composition of Ervaj,Song,hold,,
+BRD,60,1748,Angstlich's Assonance,Song,allow,Era vendor,19466
+BRD,60,1749,Kazumi's Note of Preservation,Song,allow,Era vendor,19467
+BRD,60,2610,Warsong of the Vah Shir,Song,hold,,
+BRD,60,2936,Ervaj's Lost Composition,Song,hold,,
+BRD,60,4210,Fufil's Diminishing Dirge,Song,hold,,
+BRD,60,4586,Puretone Discipline,Combat,hold,,
+ROG,52,4685,Thief's Vengeance,Combat,hold,,
+ROG,53,4673,Counterattack Discipline,Combat,allow,Era vendor,66330
+ROG,54,4505,Deadeye Discipline,Combat,allow,Era vendor,66331
+ROG,55,4515,Nimble Discipline,Combat,allow,Era vendor,66332
+ROG,55,8922,Poison Spurs Trap,Combat,hold,,
+ROG,57,4517,Kinesthetics Discipline,Combat,allow,Era vendor,66333
+ROG,58,4677,Blinding Speed Discipline,Combat,allow,Era vendor,66334
+ROG,59,4676,Duelist Discipline,Combat,allow,Era vendor,66335
+SHM,51,9,Superior Healing,Spell,allow,Era vendor,15009
+SHM,51,132,Immobilize,Spell,allow,Era vendor,15132|16233|16333
+SHM,51,1588,Turgur's Insects,Spell,allow,Era vendor,19265
+SHM,51,2881,Everlasting Breath,Spell,defer-shared,,
+SHM,51,2894,Levitation,Spell,defer-shared,,
+SHM,52,1554,Spirit of Scale,Spell,allow,Drop,19238
+SHM,52,1568,Regrowth,Spell,allow,Era vendor,19243
+SHM,52,1573,Insidious Decay,Spell,allow,Exchange,19266
+SHM,52,1819,Primal Essence,Spell,hold,,
+SHM,52,2526,Disinfecting Aura,Spell,hold,,
+SHM,52,3842,Blood of Nadox,Spell,hold,,
+SHM,52,21399,Eradicate Disease,Spell,hold,,
+SHM,53,1571,Talisman of Shadoo,Spell,allow,Exchange,19267
+SHM,53,1592,Cripple,Spell,allow,Drop,19269
+SHM,53,1594,Deliriously Nimble,Spell,allow,Era vendor,19268
+SHM,54,1572,Cannibalize III,Spell,allow,Drop,19272
+SHM,54,1584,Shroud of the Spirits,Spell,allow,Exchange,19271
+SHM,54,1586,Ice Strike,Spell,allow,Era vendor,19273
+SHM,54,1595,Riotous Health,Spell,allow,Era vendor,19270
+SHM,54,2527,Plague of Insects,Spell,hold,,
+SHM,54,2880,Remove Greater Curse,Spell,hold,,
+SHM,54,3574,Blast of Venom,Spell,hold,,
+SHM,54,4094,Anathema,Spell,hold,,
+SHM,54,21400,Eradicate Curse,Spell,hold,,
+SHM,55,1290,Chloroblast,Spell,hold,,
+SHM,55,1431,Form of the Great Bear,Spell,hold,,
+SHM,55,1526,Annul Magic,Spell,allow,Era vendor,19207
+SHM,55,1574,Spirit of the Howler,Spell,allow,Drop,19275
+SHM,55,1585,Talisman of Kragg,Spell,allow,Era vendor,19276
+SHM,55,1587,Torrent of Poison,Spell,allow,Exchange,19274
+SHM,55,8930,Idol of Malo,Spell,hold,,
+SHM,56,133,Paralyzing Earth,Spell,allow,Era vendor,15133|16240|16340|16444
+SHM,56,171,Celerity,Spell,allow,Era vendor,15171
+SHM,56,1575,Acumen,Spell,allow,Drop,19278
+SHM,56,1590,Bane of Nife,Spell,allow,Drop,19277
+SHM,56,2528,Regrowth of Dar Khura,Spell,hold,,
+SHM,56,21398,Eradicate Poison,Spell,hold,,
+SHM,57,1577,Malosini,Spell,allow,Era vendor,19282
+SHM,57,1579,Talisman of the Cat,Spell,allow,Drop,19280
+SHM,57,1580,Talisman of the Brute,Spell,allow,Drop,19281
+SHM,57,1593,Maniacal Strength,Spell,allow,Era vendor,19279
+SHM,57,6907,Spirit of the Jaguar,Spell,hold,,
+SHM,58,1332,Cannibalize IV,Spell,allow,Drop,19473
+SHM,58,1581,Talisman of the Rhino,Spell,allow,Drop,19284
+SHM,58,1582,Talisman of the Serpent,Spell,allow,Drop,19286
+SHM,58,1589,Tigir's Insects,Spell,allow,Drop,19285
+SHM,58,1596,Mortal Deftness,Spell,allow,Era vendor,19283
+SHM,58,2435,Kragg's Mending,Spell,hold,,
+SHM,58,2529,Talisman of Epuration,Spell,hold,,
+SHM,58,2886,Acumen of Dar Khura,Spell,hold,,
+SHM,59,1583,Talisman of the Raptor,Spell,allow,Drop,19289
+SHM,59,1591,Pox of Bertoxxulous,Spell,allow,Drop,19288
+SHM,59,1597,Unfailing Reverence,Spell,allow,Era vendor,19287
+SHM,59,1599,Voice of the Berserker,Spell,allow,Drop,19290
+SHM,59,4589,Incarnate Anew,Spell,hold,,
+SHM,60,1377,Primal Avatar,Spell,hold,,
+SHM,60,1432,Focus of Spirit,Spell,hold,,
+SHM,60,1576,Torpor,Spell,allow,Drop,19293
+SHM,60,1578,Malo,Spell,allow,Drop,19291
+SHM,60,1598,Avatar,Spell,allow,Drop,19292
+SHM,60,2112,Ancient: Feral Avatar,Spell,hold,,
+SHM,60,2113,Ancient: Scourge of Nife,Spell,hold,,
+SHM,60,2530,Khura's Focusing,Spell,hold,,
+NEC,51,1532,Dread of Night,Spell,allow,Era vendor,19202
+NEC,51,1620,Splurt,Spell,allow,Drop,19294
+NEC,51,1768,Sacrifice,Spell,allow,Drop,19421
+NEC,52,32,Plague,Spell,allow,Era vendor,15032
+NEC,52,1609,Manaskin,Spell,allow,Era vendor,19295
+NEC,52,1630,Defoliation,Spell,hold,,
+NEC,52,1716,Scent of Terris,Spell,allow,Drop,19408
+NEC,52,2546,Degeneration,Spell,hold,,
+NEC,52,3685,Comatose,Spell,hold,,
+NEC,53,131,Instill,Spell,allow,Era vendor,15131|16226|16320
+NEC,53,1526,Annul Magic,Spell,allow,Era vendor,19207
+NEC,53,1621,Minion of Shadows,Spell,hold,,
+NEC,53,1733,Convergence,Spell,hold,,
+NEC,53,32397,Convergence,Spell,hold,,
+NEC,54,1610,Shield of the Magi,Spell,allow,Era vendor,19300
+NEC,54,1613,Deflux,Spell,allow,Era vendor,19298
+NEC,54,1624,Thrall of Bones,Spell,hold,,
+NEC,54,1717,Shadowbond,Spell,allow,Drop,19409
+NEC,54,2547,Succussion of Shadows,Spell,hold,,
+NEC,54,3572,Torbas' Venom Blast,Spell,hold,,
+NEC,54,4097,Imprecation,Spell,hold,,
+NEC,54,7693,Focus Mass Simple Spellcaster's Empowering Essence,Spell,defer-shared,,
+NEC,55,1414,Augmentation of Death,Spell,hold,,
+NEC,55,1614,Chill Bones,Spell,allow,Drop,19302
+NEC,55,1625,Skin of the Shadow,Spell,allow,Era vendor,19301
+NEC,55,1626,Levant,Spell,hold,,
+NEC,55,1734,Infusion,Spell,allow,Drop,19424
+NEC,55,2015,Conglaciation of Bone,Spell,hold,,
+NEC,55,7681,Focus Spellcaster's Empowering Essence,Spell,defer-shared,,
+NEC,55,8934,Dark Rune,Spell,hold,,
+NEC,56,1527,Trepidation,Spell,allow,Era vendor,19220
+NEC,56,1611,Demi Lich,Spell,hold,,
+NEC,56,1615,Cessation of Cor,Spell,allow,Era vendor,19304
+NEC,56,1622,Servant of Bones,Spell,allow,Drop,19305
+NEC,56,1718,Sedulous Subversion,Spell,allow,Drop,19410
+NEC,56,2548,Crippling Claudication,Spell,hold,,
+NEC,56,6992,Eidolon Voice,Spell,hold,,
+NEC,56,9989,Form of Mottled Bone,Spell,hold,,
+NEC,57,1528,Exile Undead,Spell,allow,Era vendor,19214
+NEC,57,1616,Vexing Replenishment,Spell,allow,Era vendor,19306
+NEC,57,1773,Conjure Corpse,Spell,allow,Drop,19307
+NEC,57,6980,Unholy Voice,Spell,hold,,
+NEC,58,132,Immobilize,Spell,allow,Era vendor,15132|16233|16333
+NEC,58,1612,Quivering Veil of Xarn,Spell,allow,Drop,19309
+NEC,58,1617,Pyrocruor,Spell,allow,Era vendor,19308
+NEC,58,2549,Mind Wrack,Spell,hold,,
+NEC,58,4080,Guard of Calliav,Spell,hold,,
+NEC,58,4100,Reflect,Spell,hold,,
+NEC,59,1618,Touch of Night,Spell,allow,Era vendor,19310
+NEC,59,1619,Devouring Darkness,Spell,allow,Drop,19312
+NEC,59,1623,Emissary of Thule,Spell,allow,Drop,19311
+NEC,59,7694,Focus Mass Spellcaster's Empowering Essence,Spell,hold,,
+NEC,60,1393,Gangrenous Touch of Zum`uul,Spell,allow,Drop,19496
+NEC,60,1416,Arch Lich,Spell,hold,,
+NEC,60,1460,Death Peace,Spell,hold,,
+NEC,60,1530,Banishment of Shadows,Spell,hold,,
+NEC,60,1629,Enslave Death,Spell,allow,Drop,19313
+NEC,60,1735,Trucidation,Spell,hold,,
+NEC,60,2114,Ancient: Master of Death,Spell,hold,,
+NEC,60,2115,Ancient: Lifebane,Spell,hold,,
+NEC,60,2550,Zevfeer's Theft of Vitae,Spell,hold,,
+NEC,60,2885,Funeral Pyre of Kelador,Spell,hold,,
+NEC,60,7682,Focus Refined Spellcaster's Empowering Essence,Spell,hold,,
+WIZ,51,1631,Atol's Spectral Shackles,Spell,allow,Drop,19315
+WIZ,51,1634,Tishan's Discord,Spell,allow,Drop,19317
+WIZ,51,1637,Draught of Fire,Spell,allow,Era vendor,19316
+WIZ,51,1646,Pillar of Frost,Spell,allow,Drop,19318
+WIZ,51,8236,Undershore Portal,Spell,hold,,
+WIZ,51,8238,Undershore Gate,Spell,hold,,
+WIZ,51,8966,Arcstone Portal,Spell,hold,,
+WIZ,51,8968,Arcstone Gate,Spell,hold,,
+WIZ,52,1334,Translocate: Group,Spell,hold,,
+WIZ,52,1609,Manaskin,Spell,allow,Era vendor,19295
+WIZ,52,1627,Abscond,Spell,allow,Exchange,19320
+WIZ,52,1642,Lure of Frost,Spell,allow,Era vendor,19321
+WIZ,52,1649,Tears of Druzzil,Spell,allow,Drop,19319
+WIZ,52,3706,Frozen Harpoon,Spell,hold,,
+WIZ,52,4963,Natimbi Gate,Spell,hold,,
+WIZ,52,5734,Barindu Gate,Spell,hold,,
+WIZ,53,1526,Annul Magic,Spell,allow,Era vendor,19207
+WIZ,53,1650,Inferno of Al'Kabor,Spell,allow,Drop,19322
+WIZ,53,1653,Jyll's Static Pulse,Spell,allow,Era vendor,19323
+WIZ,53,6181,Bloodfields Gate,Spell,hold,,
+WIZ,54,1610,Shield of the Magi,Spell,allow,Era vendor,19300
+WIZ,54,1639,Voltaic Draught,Spell,allow,Era vendor,19325
+WIZ,54,1645,Pillar of Lightning,Spell,allow,Drop,19326
+WIZ,54,1656,Thunderbolt,Spell,allow,Exchange,19324
+WIZ,54,2557,Familiar,Spell,hold,,
+WIZ,54,3582,Elemental Cloak,Spell,hold,,
+WIZ,54,4070,Magi Ward,Spell,hold,,
+WIZ,54,4965,Natimbi Portal,Spell,hold,,
+WIZ,54,7693,Focus Mass Simple Spellcaster's Empowering Essence,Spell,defer-shared,,
+WIZ,55,1406,Improved Invisibility,Spell,defer-shared,,
+WIZ,55,1632,Plainsight,Spell,allow,Drop,19330
+WIZ,55,1638,Lure of Flame,Spell,allow,Era vendor,19327
+WIZ,55,1643,Draught of Jiva,Spell,allow,Drop,19328
+WIZ,55,1648,Tears of Solusek,Spell,allow,Exchange,19329
+WIZ,55,5732,Barindu Portal,Spell,hold,,
+WIZ,55,6183,Bloodfields Portal,Spell,hold,,
+WIZ,55,7681,Focus Spellcaster's Empowering Essence,Spell,defer-shared,,
+WIZ,55,8239,Translocate: Undershore,Spell,hold,,
+WIZ,55,8932,Fire Mark,Spell,hold,,
+WIZ,55,8969,Translocate: Arcstone,Spell,hold,,
+WIZ,56,1635,Markar's Discord,Spell,allow,Drop,19331
+WIZ,56,1651,Retribution of Al'Kabor,Spell,allow,Drop,19332
+WIZ,56,1654,Jyll's Zephyr of Ice,Spell,allow,Era vendor,19333
+WIZ,56,2558,Decession,Spell,hold,,
+WIZ,57,1628,Evacuate,Spell,allow,Drop,19336
+WIZ,57,1641,Draught of Ice,Spell,allow,Era vendor,19334
+WIZ,57,1644,Pillar of Flame,Spell,allow,Drop,19335
+WIZ,57,1720,Eye of Tallon,Spell,allow,Drop,19411
+WIZ,57,4068,Guard of Calrena,Spell,hold,,
+WIZ,57,4964,Translocate: Natimbi,Spell,hold,,
+WIZ,58,1633,Fetter,Spell,allow,Era vendor,19338|19398
+WIZ,58,1640,Lure of Lightning,Spell,allow,Era vendor,19337
+WIZ,58,1647,Tears of Prexus,Spell,allow,Drop,19339
+WIZ,58,1728,Manasink,Spell,allow,Drop,19414
+WIZ,58,2559,Spellshield,Spell,hold,,
+WIZ,58,4100,Reflect,Spell,hold,,
+WIZ,58,6182,Translocate: Bloodfields,Spell,hold,,
+WIZ,59,1636,Invert Gravity,Spell,allow,Drop,19341
+WIZ,59,1652,Vengeance of Al'Kabor,Spell,allow,Drop,19342
+WIZ,59,1655,Jyll's Wave of Heat,Spell,allow,Era vendor,19340
+WIZ,59,1722,Flaming Sword of Xuzl,Spell,allow,Drop,19344
+WIZ,59,7694,Focus Mass Spellcaster's Empowering Essence,Spell,hold,,
+WIZ,60,1310,Porlos' Fury,Spell,hold,,
+WIZ,60,1311,Hsagra's Wrath,Spell,hold,,
+WIZ,60,1426,Ice Spear of Solist,Spell,hold,,
+WIZ,60,1657,Winds of Gelid,Spell,allow,Drop,19343
+WIZ,60,1658,Sunstrike,Spell,allow,Drop,19345
+WIZ,60,1724,Disintegrate,Spell,allow,Drop,19415
+WIZ,60,1769,Lure of Ice,Spell,allow,Drop,19422
+WIZ,60,2116,Ancient: Destruction of Ice,Spell,hold,,
+WIZ,60,2117,Ancient: Greater Concussion,Spell,hold,,
+WIZ,60,2560,Greater Familiar,Spell,hold,,
+WIZ,60,2883,Elnerick's Electrical Rending,Spell,hold,,
+WIZ,60,2884,Garrison's Superior Sundering,Spell,hold,,
+WIZ,60,5735,Translocate: Barindu,Spell,hold,,
+WIZ,60,7682,Focus Refined Spellcaster's Empowering Essence,Spell,hold,,
+WIZ,60,10877,Translocate: Sunderock Springs,Spell,hold,,
+WIZ,60,10878,Sunderock Springs Portal,Spell,hold,,
+WIZ,60,10879,Sunderock Springs Gate,Spell,hold,,
+WIZ,60,27752,Teleport Primary Anchor ,Spell,hold,,
+WIZ,60,27756,Teleport Secondary Anchor ,Spell,hold,,
+WIZ,60,33099,Teleport Guild Hall Anchor,Spell,hold,,
+WIZ,60,41188,Teleport Guild Hall Anchor,Spell,hold,,
+MAG,51,112,Malosi,Spell,allow,Era vendor,15112
+MAG,51,1659,Scintillation,Spell,allow,Exchange,19346
+MAG,51,1671,Vocarate: Earth,Spell,allow,Era vendor,19350
+MAG,51,1680,Gift of Xev,Spell,hold,,
+MAG,51,2235,Summon Silken Mantle,Spell,hold,,
+MAG,52,1660,Char,Spell,allow,Era vendor,19349
+MAG,52,1666,Phantom Armor,Spell,allow,Era vendor,19352
+MAG,52,1673,Vocarate: Fire,Spell,allow,Exchange,19355
+MAG,52,1681,Bristlebane's Bundle,Spell,allow,Drop,19351
+MAG,52,2244,Summon Brilliant Bauble,Spell,hold,,
+MAG,52,2536,Transon's Elemental Infusion,Spell,hold,,
+MAG,52,3700,Elemental Empathy,Spell,hold,,
+MAG,53,1526,Annul Magic,Spell,allow,Era vendor,19207
+MAG,53,1668,Boon of Immolation,Spell,allow,Exchange,19368
+MAG,53,1674,Vocarate: Air,Spell,allow,Exchange,19357
+MAG,53,1682,Quiver of Marr,Spell,allow,Drop,19354
+MAG,53,2241,Summon Studded Ring,Spell,hold,,
+MAG,54,1610,Shield of the Magi,Spell,allow,Era vendor,19300
+MAG,54,1661,Scars of Sigil,Spell,allow,Drop,19358
+MAG,54,1672,Vocarate: Water,Spell,allow,Drop,19362
+MAG,54,1683,Bandoleer of Luclin,Spell,hold,,
+MAG,54,2238,Summon Ruby Bracelet,Spell,hold,,
+MAG,54,2537,Veil of Elements,Spell,hold,,
+MAG,54,2879,Phantasmal Armor,Spell,hold,,
+MAG,54,3582,Elemental Cloak,Spell,hold,,
+MAG,54,4011,Kindle,Spell,hold,,
+MAG,54,4029,Summon Iron Bracelet,Spell,hold,,
+MAG,54,5133,Elemental Draw,Spell,hold,,
+MAG,54,7693,Focus Mass Simple Spellcaster's Empowering Essence,Spell,defer-shared,,
+MAG,55,1405,Wrath of the Elements,Spell,hold,,
+MAG,55,1472,Burnout IV,Spell,hold,,
+MAG,55,1662,Sirocco,Spell,allow,Era vendor,19359
+MAG,55,1684,Pouch of Quellious,Spell,hold,,
+MAG,55,1770,Rage of Zomm,Spell,hold,,
+MAG,55,1771,Call of the Hero,Spell,allow,Drop,19360
+MAG,55,7681,Focus Spellcaster's Empowering Essence,Spell,defer-shared,,
+MAG,55,8933,Earthen Strength,Spell,hold,,
+MAG,56,1529,Exile Summoned,Spell,allow,Era vendor,19245
+MAG,56,1667,Cadeau of Flame,Spell,allow,Era vendor,19353
+MAG,56,1679,Dyzil's Deafening Decoy,Spell,hold,,
+MAG,56,1685,Muzzle of Mardu,Spell,allow,Drop,19363
+MAG,56,2538,Mass Mystical Transvergence,Spell,hold,,
+MAG,56,3188,Rod of Mystical Transvergence,Spell,hold,,
+MAG,57,1663,Shock of Steel,Spell,allow,Era vendor,19365
+MAG,57,1675,Greater Vocaration: Earth,Spell,allow,Era vendor,19366
+MAG,57,1720,Eye of Tallon,Spell,allow,Drop,19411
+MAG,58,1577,Malosini,Spell,allow,Era vendor,19282
+MAG,58,1670,Velocity,Spell,allow,Drop,19348
+MAG,58,1677,Greater Vocaration: Fire,Spell,allow,Drop,19367
+MAG,58,2539,Transon's Phantasmal Protection,Spell,hold,,
+MAG,58,4080,Guard of Calliav,Spell,hold,,
+MAG,58,4100,Reflect,Spell,hold,,
+MAG,59,1284,Valiant Companion,Spell,hold,,
+MAG,59,1664,Seeking Flame of Seukor,Spell,allow,Era vendor,19369
+MAG,59,1665,Manastorm,Spell,allow,Drop,19370
+MAG,59,1678,Greater Vocaration: Air,Spell,allow,Drop,19371
+MAG,59,1936,Manifest Elements,Spell,hold,,
+MAG,59,7694,Focus Mass Spellcaster's Empowering Essence,Spell,hold,,
+MAG,60,1394,Maelstrom of Electricity,Spell,hold,,
+MAG,60,1404,Monster Summoning III,Spell,hold,,
+MAG,60,1531,Banishment,Spell,allow,Drop,19262
+MAG,60,1669,Aegis of Ro,Spell,allow,Drop,15863
+MAG,60,1676,Greater Vocaration: Water,Spell,allow,Drop,19372
+MAG,60,1772,Mala,Spell,allow,Drop,19418
+MAG,60,2118,Ancient: Shock of Sun,Spell,hold,,
+MAG,60,2119,Ancient: Burnout Blaze,Spell,hold,,
+MAG,60,2540,Shock of Fiery Blades,Spell,hold,,
+MAG,60,2896,Transon's Elemental Renewal,Spell,hold,,
+MAG,60,4078,Wind of the Desert,Spell,hold,,
+MAG,60,7682,Focus Refined Spellcaster's Empowering Essence,Spell,hold,,
+ENC,51,1541,Wake of Tranquility,Spell,allow,Drop,19215
+ENC,51,2881,Everlasting Breath,Spell,defer-shared,,
+ENC,51,2894,Levitation,Spell,defer-shared,,
+ENC,52,1689,Rune V,Spell,allow,Era vendor,19377
+ENC,52,1690,Fascination,Spell,allow,Era vendor,19380
+ENC,52,1693,Clarity II,Spell,allow,Exchange,19379
+ENC,52,1696,Color Slant,Spell,allow,Drop,19378
+ENC,52,2566,Trickster's Augmentation,Spell,hold,,
+ENC,52,3697,Scryer's Trespass,Spell,hold,,
+ENC,52,4017,Illusion: Guktan,Spell,hold,,
+ENC,52,4077,Ordinance,Spell,hold,,
+ENC,53,1592,Cripple,Spell,allow,Drop,19269
+ENC,53,1697,Recant Magic,Spell,allow,Exchange,19381
+ENC,53,1705,Boltran's Agacerie,Spell,allow,Era vendor,19382
+ENC,53,1708,Aanya's Quickening,Spell,allow,Era vendor,19383
+ENC,54,1610,Shield of the Magi,Spell,allow,Era vendor,19300
+ENC,54,1691,Glamour of Kintaz,Spell,allow,Era vendor,19385
+ENC,54,1698,Dementia,Spell,hold,,
+ENC,54,2567,Beguiling Visage,Spell,hold,,
+ENC,54,2826,Illusion: Vah Shir,Spell,hold,,
+ENC,54,7694,Focus Mass Spellcaster's Empowering Essence,Spell,hold,,
+ENC,54,8036,Illusion: Orc,Spell,hold,,
+ENC,55,1409,Gift of Insight,Spell,hold,,
+ENC,55,1699,Wind of Tashani,Spell,allow,Drop,19387
+ENC,55,1714,Memory Flux,Spell,allow,Era vendor,19390
+ENC,55,1715,Largarn's Lamentation,Spell,allow,Drop,19388
+ENC,55,1723,Zumaik's Animation,Spell,hold,,
+ENC,55,4075,Protection of Alendar,Spell,hold,,
+ENC,55,4418,Illusion: Frost Bone,Spell,hold,,
+ENC,55,7682,Focus Refined Spellcaster's Empowering Essence,Spell,hold,,
+ENC,55,8931,Beguiler's Aura,Spell,hold,,
+ENC,56,1527,Trepidation,Spell,allow,Era vendor,19220
+ENC,56,1695,Gift of Pure Thought,Spell,allow,Drop,19401
+ENC,56,1700,Torment of Argli,Spell,allow,Drop,19391
+ENC,56,1701,Overwhelming Splendor,Spell,allow,Era vendor,19392
+ENC,56,1729,Augment,Spell,allow,Drop,19416
+ENC,56,2568,Horrifying Visage,Spell,hold,,
+ENC,57,1688,Enlightenment,Spell,allow,Drop,19396
+ENC,57,1702,Tashanian,Spell,allow,Era vendor,19394
+ENC,57,1711,Umbra,Spell,hold,,
+ENC,57,1712,Forlorn Deeds,Spell,allow,Drop,19395
+ENC,57,6983,Phobia,Spell,hold,,
+ENC,58,1633,Fetter,Spell,allow,Era vendor,19338|19398
+ENC,58,1709,Wondrous Rapidity,Spell,allow,Era vendor,19397
+ENC,58,1713,Bedlam,Spell,hold,,
+ENC,58,2016,Dementing Visions,Spell,hold,,
+ENC,58,2569,Glamorous Visage,Spell,hold,,
+ENC,58,4100,Reflect,Spell,hold,,
+ENC,59,1692,Rapture,Spell,allow,Era vendor,19403
+ENC,59,1703,Asphyxiate,Spell,allow,Drop,19402
+ENC,59,7695,Focus Mass Refined Spellcaster's Empowering Essence,Spell,hold,,
+ENC,60,1410,Gift of Brilliance,Spell,hold,,
+ENC,60,1704,Wind of Tashanian,Spell,allow,Drop,19405
+ENC,60,1707,Dictate,Spell,allow,Drop,19406
+ENC,60,1710,Visions of Grandeur,Spell,hold,,
+ENC,60,2120,Ancient: Eternal Rapture,Spell,hold,,
+ENC,60,2121,Ancient: Chaotic Visions,Spell,hold,,
+ENC,60,2570,Koadic's Endless Intellect,Spell,hold,,
+ENC,60,2895,Speed of the Brood,Spell,hold,,
+ENC,60,7683,Focus Intricate Spellcaster's Empowering Essence,Spell,hold,,
+BST,51,46,Ultravision,Spell,allow,Era vendor,15046|16224
+BST,51,63,Resist Disease,Spell,allow,Era vendor,15063
+BST,51,2640,Spirit of Wind,Spell,allow,Era vendor,7740
+BST,51,4585,Resistant Discipline,Combat,defer-shared,,
+BST,52,161,Health,Spell,allow,Era vendor,15161
+BST,52,435,Venom of the Snake,Spell,allow,Era vendor,15435
+BST,52,2177,Spiritual Radiance,Spell,continuity,Bypass vendor,19499
+BST,52,2622,Aid of Khurenz,Spell,continuity,Bypass vendor,7722
+BST,52,3690,Bond of the Wild,Spell,hold,,
+BST,53,152,Deftness,Spell,allow,Era vendor,15152
+BST,53,167,Talisman of Tnarg,Spell,allow,Era vendor,15167
+BST,53,2641,Spirit of the Storm,Spell,allow,Era vendor,7741
+BST,54,62,Resist Poison,Spell,allow,Era vendor,15062
+BST,54,153,Furious Strength,Spell,allow,Era vendor,15153
+BST,54,2623,Spirit of Omakin,Spell,continuity,Named drop,7723
+BST,54,2890,Spirit of Snow,Spell,continuity,Named drop,19531
+BST,54,3570,Ice Shard,Spell,continuity,Named drop,26957
+BST,54,4587,Fearless Discipline,Combat,defer-shared,,
+BST,55,145,Chloroplast,Spell,allow,Era vendor,15145
+BST,55,2624,Sha's Restoration,Spell,hold,,
+BST,55,2625,Omakin's Alacrity,Spell,continuity,Drop,7725
+BST,55,4671,Protective Spirit Discipline,Combat,continuity,Bypass vendor,66220
+BST,56,163,Incapacitate,Spell,allow,Era vendor,15163
+BST,56,431,Shifting Shield,Spell,allow,Era vendor,15431
+BST,56,2626,Spirit of Zehkes,Spell,continuity,Named drop,7726
+BST,56,2888,Spirit of Flame,Spell,continuity,Named drop,19530
+BST,57,15,Greater Healing,Spell,allow,Era vendor,15015
+BST,57,157,Dexterity,Spell,allow,Era vendor,15157
+BST,57,158,Stamina,Spell,allow,Era vendor,15158
+BST,58,49,Nullify Magic,Spell,allow,Era vendor,15049|16138|16225|16329|16435
+BST,58,168,Talisman of Altuna,Spell,allow,Era vendor,15168
+BST,58,2627,Spirit of Khurenz,Spell,continuity,Named drop,7727
+BST,58,4080,Guard of Calliav,Spell,hold,,
+BST,59,510,Blizzard Blast,Spell,allow,Era vendor,15510
+BST,59,2628,Sha's Ferocity,Spell,allow,Drop,7728
+BST,59,2629,Spiritual Purity,Spell,hold,,
+BST,60,170,Alacrity,Spell,allow,Era vendor,15170
+BST,60,2630,Spiritual Strength,Spell,allow,Drop,7730
+BST,60,2631,Spirit of Khati Sha,Spell,continuity,Named drop,7731
+BST,60,2941,Savagery,Spell,continuity,Named drop,19537
+BST,60,2942,Sha's Advantage,Spell,continuity,Named drop,19538
+BST,60,4678,Bestial Fury Discipline,Combat,continuity,Bypass vendor,66221
+BER,53,5039,Inspired Anger Discipline,Combat,continuity,Bypass vendor,59926
+BER,54,4930,Leg Slice,Combat,continuity,Era vendor,59885
+BER,54,5037,Cleaving Rage Discipline,Combat,continuity,Bypass vendor,59924
+BER,55,4948,Bloodseeker's Axe,Combat,continuity,Named drop,59903
+BER,55,8924,Aura of Rage,Combat,hold,,
+BER,56,5040,Reckless Discipline,Combat,continuity,Bypass vendor,59927
+BER,57,5029,Battle Cry of Dravel,Combat,continuity,Bypass vendor,59916
+BER,57,5035,Focused Fury Discipline,Combat,continuity,Bypass vendor,59922
+BER,58,5041,Blind Rage Discipline,Combat,continuity,Bypass vendor,59928
+BER,59,5038,Battle Focus Discipline,Combat,continuity,Bypass vendor,59925
+BER,60,4933,Head Crush,Combat,continuity,Bypass vendor,59888
+BER,60,4949,Battlerage Axe,Combat,continuity,Named drop,59904
+BER,60,5034,Burning Rage Discipline,Combat,continuity,Bypass vendor,59921

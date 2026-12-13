@@ -1,5 +1,6 @@
 #include "nightcap_progression.h"
 #include "common/personal_era_policy.h"
+#include "common/kunark_classes.h"
 #include "common/dungeon_catalog.h"
 #include "common/rulesys.h"
 #include "common/zone_store.h"
@@ -90,8 +91,14 @@ int LevelCap(Client *c, int existing) {
 bool AllowsSpell(Client *c, uint32_t id) {
 	if (!c) { return false; }
 	if (c->GetGM()) { return true; }
-	const int required=NightcapPersonalEra::RequiredSpellEra(id), era=EffectiveEra(c);
-	return required>=0 && required<=era && c->GetSpellMinLevel(id)<=LevelCap(c,c->GetLevel());
+	if (id > UINT16_MAX) { return false; }
+	const int minimum = c->GetSpellMinLevel(id);
+	const int cap = LevelCap(c, c->GetLevel());
+	if (minimum > cap) { return false; }
+	// Only a held Classic assignment can use the compatibility list. A shared
+	// ID never grants a higher-level class permission by itself.
+	if (minimum <= 50) { return NightcapPersonalEra::RequiredSpellEra(id) == 0; }
+	return cap > 50 && NightcapKunark::Allows(id, c->GetMulticlassList(), cap);
 }
 bool AllowsAA(Client *c, int id) { const int required=NightcapPersonalEra::RequiredAAEra(id); return c && (c->GetGM() || (required>=0 && required<=EffectiveEra(c))); }
 bool EvacuateIfLocked(Client *c) {

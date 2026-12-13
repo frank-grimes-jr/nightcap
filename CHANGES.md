@@ -1,3 +1,7 @@
+## December 12, 2026 · Kunark class permissions on test
+
+Stage 361 class assignments across all 16 classes and 12 additional Beastlord or Berserker rewards on specific public spawns. Preserve Classic access, custom content and global release lock. Native fixtures and isolated compilation passed. No runtime deployment or in-game acceptance. [Scope and QA](docs/spells/kunark/README.md).
+
 ## December 12, 2026 - Dungeon augment slots live on both servers
 
 Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. LocalDev and production independently verified after empty-server maintenance. The release retains personal progression. Owner in-game checks and public wiki publication remain pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
