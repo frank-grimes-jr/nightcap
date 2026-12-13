@@ -3,7 +3,7 @@
 #include "common/timer.h"
 
 // cache the skill cap max level in the database
-std::map<uint8_t, int32_t> skill_max_level = {};
+std::map<uint32_t, int32_t> skill_max_level = {};
 
 uint8 skill_cap_max_level = (
 	RuleI(Character, SkillCapMaxLevel) > 0 ?
@@ -66,7 +66,8 @@ uint8 SkillCaps::GetSkillTrainLevel(uint8 class_id, EQ::skills::SkillType skill_
 			(current_level * 1000) +
 			static_cast<uint32>(skill_id)
 		);
-		return m_skill_caps.find(key) != m_skill_caps.end();
+		const auto it = m_skill_caps.find(key);
+		return it != m_skill_caps.end() && it->second.cap > 0;
 	});
 }
 
@@ -141,6 +142,7 @@ void SkillCaps::LoadSkillCaps()
 	const auto &l = SkillCapsRepository::All(*m_content_database);
 
 	m_skill_caps.clear();
+	skill_max_level.clear();
 
 	for (const auto &e: l) {
 		if (
@@ -154,21 +156,10 @@ void SkillCaps::LoadSkillCaps()
 		const uint64_t key = (e.class_id * 1000000) + (e.level * 1000) + e.skill_id;
 		m_skill_caps[key] = e;
 
-		const int max_level_key = (e.class_id * 1000000) + e.skill_id;
-		auto      it            = skill_max_level.find(max_level_key);
-		if (it != skill_max_level.end()) {
-			// Key found, update the value if the new level is higher
-			if (e.level > it->second) {
-				it->second = e.level;
-			}
-			// we never want to exceed the defined rule skill cap max level
-			if (it->second > skill_cap_max_level) {
-				it->second = skill_cap_max_level;
-			}
-		}
-		else {
-			// Key not found, insert the new key-value pair
-			skill_max_level[max_level_key] = e.level;
+		// Keep the full class/skill key. Narrowing it aliases classes four apart.
+		auto &maximum = skill_max_level[(e.class_id * 1000000) + e.skill_id];
+		if (e.level > maximum) {
+			maximum = e.level > skill_cap_max_level ? skill_cap_max_level : e.level;
 		}
 	}
 

@@ -1,3 +1,4 @@
+#include "common/rulesys.h"
 #include "nightcap_progression.h"
 #include "zone/dungeon_service.h"
 #include "zone/earned_titles.h"
@@ -27,7 +28,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 #include "common/events/player_event_logs.h"
 #include "common/misc_functions.h"
 #include "common/nightcap_melee.h"
-#include "common/rulesys.h"
 #include "common/spdat.h"
 #include "common/spell_class_catalog.h"
 #include "common/strings.h"
@@ -5968,6 +5968,19 @@ bool Mob::HasDied() {
 	return Result;
 }
 
+// Keep the existing Beastlord fists-only exception for secondary classes.
+// A held melee class gets its level table and the same post-54 bonus in any slot.
+static bool UsesMeleeTable(const Mob &mob, bool unarmed)
+{
+	if (mob.IsWarriorClass()) { return true; }
+	if (!mob.IsClient() || mob.GetLevel() <= 50) { return false; }
+	for (const auto cls : {Class::Warrior, Class::Paladin, Class::Ranger, Class::ShadowKnight,
+		Class::Monk, Class::Bard, Class::Rogue, Class::Berserker}) {
+		if (mob.HasCombatClass(cls)) { return true; }
+	}
+	return unarmed && mob.HasCombatClass(Class::Beastlord);
+}
+
 const DamageTable &Mob::GetDamageTable(bool unarmed) const
 {
 	static const DamageTable dmg_table[] = {
@@ -6090,7 +6103,7 @@ const DamageTable &Mob::GetDamageTable(bool unarmed) const
 
 	const auto combat_class = GetHandToHandClass();
 	bool monk = combat_class == Class::Monk;
-	bool melee = IsWarriorClass() || monk || (unarmed && combat_class == Class::Beastlord);
+	const bool melee = monk || UsesMeleeTable(*this, unarmed);
 	// tables caped at 105 for now -- future proofed for a while at least :P
 	int level = std::min(static_cast<int>(GetLevel()), 105);
 
@@ -6201,7 +6214,7 @@ void Mob::ApplyDamageTable(DamageHitInfo &hit)
 	int percent = std::min(100 + extrapercent, damage_table.max_extra);
 	hit.damage_done = (hit.damage_done * percent) / 100;
 
-	if ((IsWarriorClass() || (unarmed && (GetHandToHandClass() == Class::Monk || GetHandToHandClass() == Class::Beastlord))) && GetLevel() > 54)
+	if (GetLevel() > 54 && UsesMeleeTable(*this, unarmed))
 		hit.damage_done++;
 	Log(Logs::Detail, Logs::Attack, "Damage table applied %d (max %d)", percent, damage_table.max_extra);
 }
@@ -6647,7 +6660,7 @@ void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttac
 			}
 		}
 	}
-	else if (hit.skill == EQ::skills::SkillFrenzy && GetClass() == Class::Berserker && GetLevel() > 50) {
+	else if (hit.skill == EQ::skills::SkillFrenzy && GetLevel() > 50 && HasCombatClass(Class::Berserker)) {
 		extra_mincap = 4 * GetLevel() / 5;
 	}
 
