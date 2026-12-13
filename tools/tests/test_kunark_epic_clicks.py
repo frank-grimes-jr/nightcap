@@ -8,6 +8,7 @@ class EpicClickTests(unittest.TestCase):
         spells = (native.CODE / "zone/spells.cpp").read_text(encoding="utf-8")
         mods = (native.CODE / "zone/client_mods.cpp").read_text(encoding="utf-8")
         inv = (native.CODE / "zone/inventory.cpp").read_text(encoding="utf-8")
+        haste = native.body(spells, "static bool IsShissarEpicTarget(")
         gate = native.body(spells, "bool Mob::CheckItemRaceClassDietyRestrictionsOnCast(")
         membership = native.body(mods, "bool Client::IsMulticlassMember(")
         equip = native.body(mods, "bool Client::CanEquipItem(")
@@ -17,6 +18,8 @@ class EpicClickTests(unittest.TestCase):
 #include <array>
 #include <cassert>
 #include <string>
+enum class CastingSlot { Item, Gem1, AltAbility };
+using uint16 = uint16_t;
 using uint8 = uint8_t;
 using uint32 = uint32_t;
 namespace EQ {
@@ -26,7 +29,7 @@ namespace item { enum { ItemEffectEquipClick=4, ItemEffectClick2=5 }; }
 struct ItemData {
     uint32 ID=0, Classes=0, Slots=0;
     const char *Name="test";
-    struct { int Type=5, Effect=0; } Click;
+    struct { int Type=5, Effect=0, Level2=50; } Click;
     bool IsEquipable(int race, uint8 cls) const {
         return race==1 && cls && (Classes & (1u<<(cls-1)));
     }
@@ -43,7 +46,10 @@ namespace fmt { template<class... T> std::string format(T...) { return {}; } }
 struct Client {
     EQ::ItemInstance instance;
     std::array<uint8,3> held{1,0,0};
-    int era=1, race=1;
+    int era=1, race=1, level=60;
+    bool player=true;
+    int GetLevel() const { return level; }
+    bool IsClient() const { return player; }
     auto GetMulticlassList() const { return held; }
     int GetClass() const { return held[0]; }
     int GetBaseRace() const { return race; }
@@ -65,7 +71,7 @@ struct Mob : Client {
 // Existing CanEarnEpic validates the integer before passing it to IsMulticlassMember.
 #pragma warning(disable:4244)
 #endif
-""" + membership + "\n" + equip + "\n" + earn + "\n" + gate + r"""
+""" + membership + "\n" + equip + "\n" + earn + "\n" + gate + "\n" + haste + r"""
 int main() {
     struct Case { uint8 owner; uint32 original, ascended; int effect; };
     const Case cases[] = {
@@ -86,12 +92,34 @@ int main() {
             assert(!click());
             m.held[index]=c.owner;
             assert(click());
+            Mob ally;
+            auto eligible=[&](){return IsShissarEpicTarget(&m,&ally,1939,CastingSlot::Item,slot);};
+            assert(eligible()==(c.owner==14));
+            if (c.owner==14) {
+                for (int level:{1,49,50,51,59,60}) {
+                    ally.level=level;
+                    assert(eligible()==(level>=50));
+                }
+                assert(IsShissarEpicTarget(&m,&m,1939,CastingSlot::Item,slot));
+                assert(!IsShissarEpicTarget(&m,nullptr,1939,CastingSlot::Item,slot));
+                assert(!IsShissarEpicTarget(&m,&ally,1939,CastingSlot::Gem1,slot));
+                assert(!IsShissarEpicTarget(&m,&ally,1939,CastingSlot::AltAbility,slot));
+                assert(!IsShissarEpicTarget(&m,&ally,1939,CastingSlot::Item,0xffffffff));
+                assert(!IsShissarEpicTarget(&m,&ally,1938,CastingSlot::Item,slot));
+                ally.player=false; assert(!eligible()); ally.player=true;
+                m.level=49; assert(!eligible()); m.level=50; assert(eligible());
+                item.ID=610650; assert(!eligible()); item.ID=id;
+                item.Click.Effect=1938; assert(!eligible()); item.Click.Effect=1939;
+                item.Click.Type=4; assert(!eligible()); item.Click.Type=5;
+                item.Click.Level2=1; assert(!eligible()); item.Click.Level2=50;
+                m.race=2; assert(!eligible()); m.race=1;
+            }
             assert(!m.CheckItemRaceClassDietyRestrictionsOnCast(0xffffffff));
             assert(!m.CheckItemRaceClassDietyRestrictionsOnCast(21));
-            m.era=0;
+            m.era=0; assert(!eligible());
             assert(click()==(index==0));
             m.era=1;
-            m.held[index]=1;
+            m.held[index]=1; assert(!eligible());
             assert(!click());
         }
         m.held={1,c.owner,4};
