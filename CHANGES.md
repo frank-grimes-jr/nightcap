@@ -1,3 +1,7 @@
+## December 13, 2026 · Multiclass epic click eligibility
+
+[Epic click follow-up](docs/quests/kunark-epics/clicks.md) allows the eight reviewed type 5 effects on original and dedicated Ascended items for eligible secondary and tertiary classes. All 48 permission checks passed in isolation. Local candidate only. Keep release on hold for Enchanter haste and loaded corpses.
+
 ## December 13, 2026 · Kunark Epic 1.0 candidate
 
 [Isolated Kunark QA](docs/quests/kunark-epics/kunark-qa.md) found primary-only epic clicks, an Enchanter level rejection and a loaded corpse initialization defect. Hold release. All 16 task histories passed. No shared unlock or gameplay changes.
