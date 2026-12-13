@@ -4,7 +4,7 @@ SELECT 'journal' AS check_name, 16-COUNT(*) AS missing FROM tasks
  AND cash_reward=0 AND exp_reward=0 AND reward_points=0 AND reward_method=2
 UNION ALL
 SELECT 'objectives',18-COUNT(*) FROM task_activities
- WHERE taskid BETWEEN 9851 AND 9866 AND goalmethod=2 AND step=0 AND goalcount=1
+ WHERE taskid BETWEEN 9851 AND 9866 AND goalmethod=2 AND step=IF(taskid IN (9854,9865),1,0) AND req_activity_id=-1 AND optional=0 AND goalcount=1
  AND (activityid=0 OR (activityid=1 AND taskid IN (9854,9865)))
 UNION ALL
 SELECT 'rewards',20-COUNT(*) FROM items WHERE (id, classes) IN
@@ -21,8 +21,13 @@ UNION ALL
 SELECT 'public placements',3-COUNT(*) FROM spawn2 WHERE version=0 AND (id,zone,spawngroupid,min_expansion,max_expansion) IN
  ((9805140,'emeraldjungle',21623,1,2),(674,'permafrost',3908,1,-1),(6015,'cauldron',362,1,-1))
 UNION ALL
-SELECT 'scabbard recipes',2-COUNT(*) FROM tradeskill_recipe WHERE id IN (99051,99052)
- AND tradeskill=75 AND nofail=1 AND enabled=1 AND min_expansion=1
+SELECT 'scabbard recipes',3-COUNT(*) FROM tradeskill_recipe
+ WHERE quest=0 AND replace_container=0 AND nofail=1 AND enabled=1
+ AND (id=9834 OR (id IN (99051,99052) AND tradeskill=75 AND min_expansion=1))
+UNION ALL
+SELECT 'original combine',6-COUNT(*) FROM tradeskill_recipe_entries
+ WHERE recipe_id=9834 AND (item_id,successcount,componentcount,iscontainer) IN
+ ((20667,0,1,0),(20670,0,1,0),(20671,0,1,0),(20672,0,1,0),(10908,1,0,0),(17859,0,0,1))
 UNION ALL
 SELECT 'split and rejoin',8-COUNT(*) FROM tradeskill_recipe_entries
  WHERE (recipe_id,item_id,successcount,componentcount,iscontainer) IN
