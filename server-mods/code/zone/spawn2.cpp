@@ -1,3 +1,4 @@
+#include "common/rulesys.h"
 #include "zone/dungeon_service.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2002 EQEMu Development Team (http://eqemu.org)
@@ -18,6 +19,7 @@
 */
 
 #include "spawn2.h"
+#include "common/kunark_rewards.h"
 
 #include "common/repositories/criteria/content_filter_criteria.h"
 #include "common/repositories/respawn_times_repository.h"
@@ -318,6 +320,16 @@ bool Spawn2::Process() {
 		npc->AddLootTable();
 		if (npc->DropsGlobalLoot()) {
 			npc->CheckGlobalLootTables();
+		}
+
+		// Only roll on fresh public spawns, never loot reloads or restored corpses.
+		const auto era = RuleI(Expansion, CurrentExpansion);
+		if (era >= 1 && !npc->IsResumedFromZoneSuspend()) {
+			const auto reward = NightcapKunark::Reward(
+				era, zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion(),
+				npc->GetSpawnPointID(), npc->GetNPCTypeID(), npc->GetLoottableID(),
+				[] { return zone->random.Int(1, 100); });
+			if (reward) { npc->AddItem(reward, 1, false); }
 		}
 
 		npc->SetSpawnGroupId(spawngroup_id_);

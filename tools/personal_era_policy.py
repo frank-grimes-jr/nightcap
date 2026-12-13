@@ -1,5 +1,6 @@
 """Compile reviewed personal-era manifests; never reads or changes a live server."""
 import argparse
+import kunark_classes
 import hashlib
 import json
 import re
@@ -94,10 +95,14 @@ def main():
     args = parser.parse_args()
     policy = validate(json.loads(CONFIG.read_text(encoding='utf8')))
     output = generate(policy)
+    roster = kunark_classes.generate()
     if args.check:
+        if kunark_classes.HEADER.read_text(encoding='utf8') != roster:
+            raise ValueError('Generated Kunark roster is stale')
         if HEADER.read_text(encoding='utf8') != output:
             raise ValueError('Generated personal-era header is stale')
     else:
+        kunark_classes.HEADER.write_text(roster, encoding='utf8', newline='\n')
         HEADER.write_text(output, encoding='utf8', newline='\n')
     if args.era is not None:
         check_release(policy, args.era, args.max_level)
