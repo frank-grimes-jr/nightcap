@@ -544,6 +544,11 @@ public:
 	bool TogglePaladinWeaponGrip(int32 slot_id);
 	void SortBags();
 	bool AscendPaladinEpic();
+	bool AscendLegacyEpic(uint32 original);
+	bool CanEarnEpic(int profession);
+	bool CanReceiveEpic(uint32 original);
+	bool GrantEpic(uint32 original);
+	void RecordEpic(uint32 original);
 	void ZoneForge(const std::string &request_id);
 	std::map<std::string, std::vector<std::pair<int16_t, uint32_t>>> m_zone_forge_quotes;
 	NPC *GetArmorPet(uint8 pet_class);

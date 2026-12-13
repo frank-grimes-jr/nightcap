@@ -20,6 +20,7 @@
 
 #include "spawn2.h"
 #include "common/kunark_rewards.h"
+#include "common/kunark_epics.h"
 
 #include "common/repositories/criteria/content_filter_criteria.h"
 #include "common/repositories/respawn_times_repository.h"
@@ -330,6 +331,11 @@ bool Spawn2::Process() {
 				npc->GetSpawnPointID(), npc->GetNPCTypeID(), npc->GetLoottableID(),
 				[] { return zone->random.Int(1, 100); });
 			if (reward) { npc->AddItem(reward, 1, false); }
+			const auto trial = KunarkEpics::TrialItem(
+				era, zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion(),
+				npc->GetSpawnPointID(), npc->GetNPCTypeID(), npc->GetLoottableID(),
+				[] { return zone->random.Int(1, 100); });
+			if (trial) { npc->AddItem(trial, 1, false); }
 		}
 
 		npc->SetSpawnGroupId(spawngroup_id_);

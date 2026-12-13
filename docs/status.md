@@ -1,3 +1,7 @@
+## December 13, 2026 · Kunark Epic 1.0 candidate
+
+Stage direct Ascended quest rewards, free held-class exchanges, 16 completion journals and temporary Beastlord and Berserker routes. Keep Kunark locked. Pair the native zone, quest scripts, guarded migration and rebuilt cache. No shared install or in-game acceptance. [Tests and QA](quests/kunark-epics/README.md).
+
 ## December 12, 2026 · Native skill progression on test
 
 Require a positive skill cap for training, isolate class maxima across reloads and apply post-50 melee tables and Frenzy floors by held class. Classic remains locked. No data migration or server installation. [Evidence and QA](spells/kunark/skills.md).

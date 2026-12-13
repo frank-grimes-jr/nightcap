@@ -346,6 +346,10 @@ public:
 	bool GrantAlternateAdvancementAbility(int aa_id, int points, bool ignore_cost);
 	void ResetAlternateAdvancementRank(int aa_id);
 	void RefreshMulticlassAAs();
+	bool CanEarnEpic(int id);
+	bool CanReceiveEpic(int id);
+	bool GrantEpic(int id);
+	void RecordEpic(int id);
 	int GetClass2();
 	int GetClass3();
 	void SetMulticlassSlot(int slot, int class_id);

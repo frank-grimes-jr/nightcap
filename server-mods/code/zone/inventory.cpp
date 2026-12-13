@@ -20,6 +20,8 @@
 #include "common/raid_augment.h"
 #include "zone/raid_augment_custody.h"
 #include "client.h"
+#include "common/kunark_epics.h"
+#include "nightcap_progression.h"
 
 #include "common/eqemu_logsys.h"
 #include "common/events/player_event_logs.h"
@@ -364,22 +366,80 @@ bool Client::HasTwinGripRecoverySpace()
 	return !queued || (tail <= EQ::invbag::CURSOR_BAG_END && !m_inv.GetItem(tail));
 }
 
+bool Client::CanEarnEpic(int profession)
+{
+	return profession >= 1 && profession <= 16 && IsMulticlassMember(profession) &&
+		(profession == 3 || NightcapProgression::EffectiveEra(this) >= 1);
+}
+
+bool Client::CanReceiveEpic(uint32 original)
+{
+	const auto *reward = KunarkEpics::Find(original);
+	if (!reward || !CanEarnEpic(reward->profession)) { return false; }
+	const auto *item = database.GetItem(reward->ascended);
+	if (!item || CheckLoreConflict(item)) {
+		Message(Chat::Yellow, "Your Ascended reward is unavailable or conflicts with an existing item.");
+		return false;
+	}
+	return true;
+}
+
+bool Client::GrantEpic(uint32 original)
+{
+	if (!CanReceiveEpic(original)) { return false; }
+	if (!SummonItem(KunarkEpics::Find(original)->ascended)) {
+		Message(Chat::Red, "Epic delivery failed. Contact a GM before repeating the turn-in.");
+		return false;
+	}
+	RecordEpic(original);
+	return true;
+}
+
+void Client::RecordEpic(uint32 original)
+{
+	const auto *reward = KunarkEpics::Find(original);
+	if (!reward || !CanEarnEpic(reward->profession)) { return; }
+	const int task = KunarkEpics::Task(reward->profession);
+	const int activity = KunarkEpics::Activity(original);
+	if (IsTaskActivityActive(task, activity)) { UpdateTaskActivity(task, activity, 1); }
+}
+
 bool Client::AscendPaladinEpic()
 {
+	return AscendLegacyEpic(10099);
+}
+
+bool Client::AscendLegacyEpic(uint32 original)
+{
 	using namespace NightcapPaladinGrip;
+	const auto *reward = KunarkEpics::Find(original);
+	// The Magician's Orb is summonable. Possession never proves the four-element turn-in.
+	if (!reward || reward->profession == 13 || !CanEarnEpic(reward->profession)) { return false; }
 	if (!client_data_loaded || !m_pet_armor_transfer_valid || IsDead() || IsEngaged() ||
 		GetAggroCount() > 0 || auto_attack || IsCasting() || IsStunned() || IsMezzed() || IsFeared() ||
 		IsAIControlled() || (trade && trade->With()) || GetTradeskillObject() || IsTrader() || IsBuyer()) {
-		Message(Chat::Yellow, "Ascend your Fiery Defender while safely out of combat and trading.");
+		Message(Chat::Yellow, "Ascend your epic while safely out of combat and trading.");
 		return false;
 	}
-	const auto *definition = database.GetItem(810099);
-	if (!definition) { return false; }
+	const auto *definition = database.GetItem(reward->ascended);
+	if (!definition || CheckLoreConflict(definition)) {
+		Message(Chat::Yellow, "Check your existing Ascended reward before exchanging this epic.");
+		return false;
+	}
+	int matches = 0;
+	for (int16 slot = EQ::invslot::GENERAL_BEGIN; slot <= EQ::invslot::GENERAL_END; ++slot) {
+		const auto *item = m_inv.GetItem(slot);
+		if (item && item->GetID() == original) { ++matches; }
+	}
+	if (matches != 1) {
+		Message(Chat::Yellow, "Place exactly one matching original epic in a top-level pack slot.");
+		return false;
+	}
 	for (int16 slot = EQ::invslot::GENERAL_BEGIN; slot <= EQ::invslot::GENERAL_END; ++slot) {
 		const auto *inst = m_inv.GetItem(slot);
-		if (!inst || inst->GetID() != 10099) { continue; }
-		if (inst->IsEvolving() || inst->IsScaling() || !PlainMetadata(inst->GetCustomDataString())) {
-			Message(Chat::Yellow, "This customized Fiery Defender cannot be exchanged automatically.");
+		if (!inst || inst->GetID() != original) { continue; }
+		if (inst->IsEvolving() || inst->IsScaling() || (original == 10099 ? !PlainMetadata(inst->GetCustomDataString()) : !inst->GetCustomDataString().empty())) {
+			Message(Chat::Yellow, "This customized epic cannot be exchanged automatically.");
 			return false;
 		}
 		try {
@@ -390,19 +450,20 @@ bool Client::AscendPaladinEpic()
 			const auto grip = inst->GetCustomDataString();
 			replacement.SetCustomDataString(grip);
 			// Empty metadata has no setters, so explicitly refresh the 2HS profile.
-			if (grip.empty()) { replacement.DeleteCustomData(Key); }
+			if (original == 10099 && grip.empty()) { replacement.DeleteCustomData(Key); }
 			for (uint8 i = 0; i < EQ::invaug::SOCKET_COUNT; ++i) {
 				if (inst->GetAugment(i)) {
 					// Preserve sockets only when the new definition has the same fit.
 					if (inst->GetItem()->AugSlotType[i] != definition->AugSlotType[i] ||
 						IsAugmentRestricted(replacement.GetItem()->ItemType, inst->GetAugment(i)->GetItem()->AugRestrict)) {
-						Message(Chat::Yellow, "Remove incompatible augments before ascending your Fiery Defender.");
+						Message(Chat::Yellow, "Remove incompatible augments before ascending your epic.");
 						return false;
 					}
 				}
 			}
-			const auto sql = AscendSQL(CharacterID(), slot, *inst);
-			if (sql.empty()) { return false; }
+			const auto where = InstanceWhere(CharacterID(), slot, *inst);
+			if (where.empty()) { return false; }
+			const auto sql = "UPDATE inventory SET item_id=" + std::to_string(reward->ascended) + where;
 			const auto result = database.QueryDatabase(sql, false);
 			if (!result.Success() || result.RowsAffected() != 1) {
 				QuarantineItemTransfer("Your epic exchange could not be confirmed. Reconnect to reload your inventory.");
@@ -413,14 +474,14 @@ bool Client::AscendPaladinEpic()
 				return false;
 			}
 			SendItemPacket(slot, m_inv.GetItem(slot), ItemPacketTrade);
-			Message(Chat::Green, "Your Fiery Defender is now Ascended. No essence or platinum is required.");
+			Message(Chat::Green, "Your epic is now Ascended. No essence or platinum is required.");
 			return true;
 		} catch (...) {
 			QuarantineItemTransfer("Your epic exchange needs to be reloaded. Reconnect before using it.");
 			return false;
 		}
 	}
-	Message(Chat::Yellow, "Place your original Fiery Defender in a top-level inventory slot, then ask to ascend it.");
+	Message(Chat::Yellow, "Place your original epic in a top-level inventory slot, then ask to ascend it.");
 	return false;
 }
 

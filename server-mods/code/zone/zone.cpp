@@ -646,6 +646,9 @@ void Zone::LoadNewMerchantData(uint32 merchantid) {
 	}
 
 	for (const auto& e : l) {
+		// Summon Orb is earned from the Master of Elements. Restocks must not sell it.
+		if (e.item == 19436 && (e.merchantid == 9902 || e.merchantid == 99312 ||
+			(e.merchantid >= 99251 && e.merchantid <= 99253))) { continue; }
 		MerchantList ml;
 		ml.id                = merchantid;
 		ml.item              = e.item;
@@ -699,6 +702,9 @@ void Zone::LoadMerchants()
 	uint32 npc_id = 0;
 
 	for (const auto& e : l) {
+		// Summon Orb is earned from the Master of Elements. Restocks must not sell it.
+		if (e.item == 19436 && (e.merchantid == 9902 || e.merchantid == 99312 ||
+			(e.merchantid >= 99251 && e.merchantid <= 99253))) { continue; }
 		if (npc_id != e.merchantid) {
 			ml = merchanttable.find(e.merchantid);
 			if (ml == merchanttable.end()) {

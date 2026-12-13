@@ -58,21 +58,11 @@ inline bool PlainMetadata(const std::string &data, uint32_t item_id = 0)
 }
 
 template <typename Item>
-std::string UpdateSQL(uint32_t character, int16_t slot, const Item &item, bool one_handed)
+std::string InstanceWhere(uint32_t character, int16_t slot, const Item &item)
 {
 	const auto before = item.GetCustomDataString();
-	if (!Supported(item.GetID()) || !PlainMetadata(before, item.GetID())) { return {}; }
-	std::string after = one_handed ? std::string(Key) + "^1^" : std::string{};
-	if (NightcapItemXP::Tier(item.GetID()) >= 0) {
-		auto metadata = NightcapItemXP::ReadMetadata(before, item.GetID(), static_cast<uint8_t>(NightcapItemXP::Tier(item.GetID())));
-		if (one_handed) { metadata.fields[Key] = "1"; }
-		else { metadata.fields.erase(Key); }
-		after = NightcapItemXP::Encode(metadata.fields);
-	}
-	if (before == after) { return {}; }
-	// Only fixed, validated metadata strings and decimal integers enter SQL.
-	// One InnoDB UPDATE is atomic; no delete/summon or read-then-write window.
-	std::string sql = "UPDATE inventory SET custom_data='" + after + "' WHERE character_id=" + std::to_string(character) +
+	if (!before.empty() && (!Supported(item.GetID()) || !PlainMetadata(before, item.GetID()))) { return {}; }
+	std::string sql = " WHERE character_id=" + std::to_string(character) +
 		" AND slot_id=" + std::to_string(slot) + " AND item_id=" + std::to_string(item.GetID()) +
 		" AND guid=" + std::to_string(uint32_t(item.GetSerialNumber())) +
 		" AND charges=" + std::to_string(item.GetCharges() < 0 ? 32767 : item.GetCharges()) +
@@ -87,6 +77,26 @@ std::string UpdateSQL(uint32_t character, int16_t slot, const Item &item, bool o
 		sql += " AND " + std::string(augments[i]) + "=" + std::to_string(item.GetAugmentItemID(i));
 	}
 	return sql;
+}
+
+template <typename Item>
+std::string UpdateSQL(uint32_t character, int16_t slot, const Item &item, bool one_handed)
+{
+	const auto before = item.GetCustomDataString();
+	if (!Supported(item.GetID()) || !PlainMetadata(before, item.GetID())) { return {}; }
+	std::string after = one_handed ? std::string(Key) + "^1^" : std::string{};
+	if (NightcapItemXP::Tier(item.GetID()) >= 0) {
+		auto metadata = NightcapItemXP::ReadMetadata(before, item.GetID(), static_cast<uint8_t>(NightcapItemXP::Tier(item.GetID())));
+		if (one_handed) { metadata.fields[Key] = "1"; }
+		else { metadata.fields.erase(Key); }
+		after = NightcapItemXP::Encode(metadata.fields);
+	}
+	if (before == after) { return {}; }
+	// Only fixed, validated metadata strings and decimal integers enter SQL.
+	// One InnoDB UPDATE is atomic; no delete/summon or read-then-write window.
+	std::string sql = "UPDATE inventory SET custom_data='" + after + "'";
+	const auto where = InstanceWhere(character, slot, item);
+	return where.empty() ? std::string{} : sql + where;
 }
 
 template <typename Item>

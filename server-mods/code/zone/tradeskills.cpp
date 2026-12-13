@@ -532,7 +532,9 @@ void Object::HandleCombine(Client* user, const NewCombine_Struct* in_combine, Ob
 	}
 
 	// Check if Combine would result in Lore conflict
-	if (user->CheckTradeskillLoreConflict(spec.recipe_id)) {
+	if ((spec.recipe_id == 9834 && !user->CanReceiveEpic(10908)) ||
+		((spec.recipe_id == 99051 || spec.recipe_id == 99052) && !user->CanEarnEpic(1)) ||
+		user->CheckTradeskillLoreConflict(spec.recipe_id)) {
 		auto outapp = new EQApplicationPacket(OP_TradeSkillCombine, 0);
 		user->QueuePacket(outapp);
 		safe_delete(outapp);
@@ -718,7 +720,9 @@ void Object::HandleAutoCombine(Client* user, const RecipeAutoCombine_Struct* rac
 	if (spec.replace_container) {
 		user->Message(Chat::Yellow, "This recipe consumes its container. Use Experiment with the exact materials."); return;
 	}
-	if (user->CheckTradeskillLoreConflict(spec.recipe_id)) { return; }
+	if ((spec.recipe_id == 9834 && !user->CanReceiveEpic(10908)) ||
+		((spec.recipe_id == 99051 || spec.recipe_id == 99052) && !user->CanEarnEpic(1)) ||
+		user->CheckTradeskillLoreConflict(spec.recipe_id)) { return; }
 	if (parse->PlayerHasQuestSub(EVENT_COMBINE_VALIDATE) &&
 		parse->EventPlayer(EVENT_COMBINE_VALIDATE, user, fmt::format("check_zone {}", zone->GetZoneID()), spec.recipe_id) != 0) {
 		user->Message(Chat::Emote, "You cannot make this combine because the location requirement has not been met."); return;
@@ -1104,6 +1108,12 @@ bool Client::TradeskillExecute(DBTradeskillRecipe_Struct *spec) {
 		itr = spec->onsuccess.begin();
 		while(itr != spec->onsuccess.end() && !spec->quest) {
 
+			// Only the original four-component quest earns credit. Rejoining blades never does.
+			if (spec->recipe_id == 9834 && itr->first == 10908) {
+				if (!GrantEpic(10908)) { return false; }
+				++itr;
+				continue;
+			}
 			item = database.GetItem(itr->first);
 			if (item) {
 				CheckItemDiscoverability(itr->first);
