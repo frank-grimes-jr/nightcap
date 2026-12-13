@@ -1,8 +1,8 @@
-#include "zone/dungeon_service.h"
 #include "common/cairnwright.h"
 #include "common/features.h"
 #include "common/epic05.h"
 #include "common/rulesys.h"
+#include "zone/dungeon_service.h"
 
 #ifdef EMBPERL_XS_CLASSES
 
@@ -11,6 +11,31 @@
 #include "zone/dynamic_zone.h"
 #include "zone/embperl.h"
 #include "zone/titles.h"
+
+bool Perl_Client_CanEarnEpic(Client* self, int id)
+{
+	return self && self->CanEarnEpic(id);
+}
+
+bool Perl_Client_CanReceiveEpic(Client* self, uint32 id)
+{
+	return self && self->CanReceiveEpic(id);
+}
+
+bool Perl_Client_GrantEpic(Client* self, uint32 id)
+{
+	return self && self->GrantEpic(id);
+}
+
+void Perl_Client_RecordEpic(Client* self, uint32 id)
+{
+	if (self) { self->RecordEpic(id); }
+}
+
+bool Perl_Client_AscendLegacyEpic(Client* self, uint32 id)
+{
+	return self && self->AscendLegacyEpic(id);
+}
 
 bool Perl_Client_AscendPaladinEpic(Client* self)
 {
@@ -3520,6 +3545,11 @@ void perl_register_client()
 	package.add("CharacterID", &Perl_Client_CharacterID);
 	package.add("DungeonAction", &Perl_Client_DungeonAction);
 	package.add("LivingEconomy", &Perl_Client_LivingEconomy);
+	package.add("CanEarnEpic", &Perl_Client_CanEarnEpic);
+	package.add("CanReceiveEpic", &Perl_Client_CanReceiveEpic);
+	package.add("GrantEpic", &Perl_Client_GrantEpic);
+	package.add("RecordEpic", &Perl_Client_RecordEpic);
+	package.add("AscendLegacyEpic", &Perl_Client_AscendLegacyEpic);
 	package.add("AscendPaladinEpic", &Perl_Client_AscendPaladinEpic);
 	package.add("Epic05Contract", &Perl_Client_Epic05Contract);
 	package.add("MarketAnnouncement", &Perl_Client_MarketAnnouncement);

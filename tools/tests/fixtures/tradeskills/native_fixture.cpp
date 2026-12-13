@@ -128,6 +128,8 @@ struct Client {
  Object* GetTradeskillObject() const {return world;}
  void SendItemPacket(int slot,const EQ::ItemInstance* item,int) {displayed[slot]={item->data.ID,item->charges};}
  int GetSkill(EQ::skills::SkillType) const {return skill;}
+ bool CanReceiveEpic(uint32) const {return false;}
+ bool CanEarnEpic(int) const {return false;}
  bool CheckTradeskillLoreConflict(uint32) const {return lore;}
  uint32 CharacterID() const {return 1;}
  uint32 GetID() const {return 42;}

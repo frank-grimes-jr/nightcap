@@ -16,11 +16,53 @@ class ProgressionTests(unittest.TestCase):
         fixture=fixture.replace('Item *GetAugment(uint8 i) {','Item *GetAugment(uint8 i) const {')
         fixture=fixture.replace('void DeleteCustomData(', 'void SetCustomDataString(const std::string &s){metadata=s;data.ItemType=s.empty()?1:0;}\n void DeleteCustomData(')
         fixture=fixture.replace('struct Inventory {', 'namespace EQ {using ItemInstance=Item;using ItemData=::ItemData;}\nstruct Inventory {\n Item stored;bool fail_put=false;\n int PutItem(int slot,const Item &i){if(fail_put)return -1;stored=i;slots[slot]=&stored;return slot;}')
-        fixture=fixture.replace('Reply reply;', 'ItemData target{810099}; bool missing=false;\n const ItemData *GetItem(unsigned id){assert(id==810099);return missing?nullptr:&target;}\n Reply reply;')
-        fixture=fixture.replace('bool TogglePaladinWeaponGrip(int32 slot_id);','bool AscendPaladinEpic();')
-        method=native.body((native.CODE/'zone/inventory.cpp').read_text(),'bool Client::AscendPaladinEpic(')
+        fixture=fixture.replace('Reply reply;', 'ItemData target{810099}; bool missing=false; const ItemData *GetItem(unsigned id){assert(id==target.ID);return missing?nullptr:&target;} Reply reply;')
+        fixture='#include "common/kunark_epics.h"\nusing uint32=uint32_t;\n'+fixture.replace('Yellow, Green','Yellow, Green, Red')
+        fixture=fixture.replace('bool TogglePaladinWeaponGrip(int32 slot_id);','''
+ bool AscendPaladinEpic(); bool AscendLegacyEpic(uint32);
+ bool CanEarnEpic(int); bool CanReceiveEpic(uint32); void RecordEpic(uint32); bool GrantEpic(uint32);
+ int held=3,era=0,saved_task=0,saved_activity=-1;unsigned given=0;bool conflict=false,deliver=true;
+ bool IsMulticlassMember(int c){return held==c;}
+ bool CheckLoreConflict(const ItemData*){return conflict;}
+ bool IsTaskActivityActive(int,int){return true;}
+ void UpdateTaskActivity(int t,int a,int count){assert(count==1);saved_task=t;saved_activity=a;}
+ bool SummonItem(unsigned id){given=id;return deliver;}
+ ''')
+        source=(native.CODE/'zone/inventory.cpp').read_text()
+        method='namespace NightcapProgression { int EffectiveEra(Client *c){return c->era;} }\n'
+        method+=source[source.index('bool Client::CanEarnEpic('):source.index('bool Client::TogglePaladinWeaponGrip(')]
         self.compile_run(fixture+method+r'''
 int main(){
+ for(const auto &r : KunarkEpics::Rewards){
+  Item original;original.data.ID=r.original;
+  Client c;c.m_inv.slots[23]=&original;database={};database.observed=&original;
+  database.target.ID=r.ascended;
+  c.held=0;assert(!c.CanReceiveEpic(r.original) && !c.AscendLegacyEpic(r.original));
+  c.held=r.profession;assert(c.CanEarnEpic(c.held)==(c.held==3));
+  c.era=1;c.conflict=true;assert(!c.GrantEpic(r.original) && !c.AscendLegacyEpic(r.original));
+  c.conflict=false;c.deliver=false;assert(!c.GrantEpic(r.original) && !c.saved_task);
+  c.deliver=true;assert(c.GrantEpic(r.original) && c.given==r.ascended);
+  assert(c.saved_task==9850+c.held && c.saved_activity==int(r.original==8496 || r.original==20488));
+  c.saved_task=0;c.m_inv.slots[24]=&original;
+  assert(!c.AscendLegacyEpic(r.original) && !database.queries);
+  c.m_inv.slots.erase(24);
+  assert(c.AscendLegacyEpic(r.original)==(r.profession!=13));
+  assert(!c.saved_task && database.queries==(r.profession==13?0:1));
+  if(r.profession!=13)assert(c.m_inv.GetItem(23)->GetID()==r.ascended);
+ }
+ for(auto &r:KunarkEpics::Trials){
+  auto drop=[&](int era,int instance,int version,unsigned spawn,unsigned npc,unsigned table,int roll){
+   return KunarkEpics::TrialItem(era,r.zone,instance,version,spawn,npc,table,[=]{return roll;});};
+  assert(drop(1,0,0,r.spawn,r.npc,r.table,r.chance)==r.item);
+  assert(!drop(0,0,0,r.spawn,r.npc,r.table,1));
+  assert(!drop(r.last+1,0,0,r.spawn,r.npc,r.table,1));
+  assert(!drop(1,1,0,r.spawn,r.npc,r.table,1));
+  assert(!drop(1,0,1,r.spawn,r.npc,r.table,1));
+  assert(!drop(1,0,0,0,r.npc,r.table,1));
+  assert(!drop(1,0,0,r.spawn,0,r.table,1));
+  assert(!drop(1,0,0,r.spawn,r.npc,0,1));
+  assert(!drop(1,0,0,r.spawn,r.npc,r.table,r.chance+1));
+ }
  for(bool one : {false,true}) {
   Item sword,aug; sword.augment=&aug;sword.metadata=one?"nightcap_paladin_grip^1^":"";
   sword.data.ItemType=one?0:1;
@@ -91,11 +133,10 @@ int main(){
         capture=json.loads((native.ROOT/'docs/items/paladin-weapon-grip/balance/production-reference-complete.json').read_text())
         for path in ['ecommons/Epic_Forgemaster.pl','poknowledge/Epic_Forgemaster.pl']:
             source=(native.ROOT/'server-mods/quests'/path).read_text()
-            baseline=capture['scripts'][path]['source'].replace('\r\n','\n')
-            # Every other class retains its original complete payment path.
-            code=lambda text: [l.split('#',1)[0].strip() for l in text[text.index('    my @id ='):].splitlines() if l.split('#',1)[0].strip()]
-            self.assertEqual(code(source), code(baseline))
-            self.assertNotIn('3  => [10099]',source)
+            self.assertNotIn('RemoveItem',source)
+            self.assertNotIn('quest::summonitem',source)
+            self.assertIn('CanEarnEpic',source)
+            self.assertIn('AscendLegacyEpic',source)
             self.assertIn('$npc->ReturnHandinItems($client);',source)
             self.assertIn('$client->AscendPaladinEpic();',source)
         binding=(native.CODE/'zone/perl_client.cpp').read_text()

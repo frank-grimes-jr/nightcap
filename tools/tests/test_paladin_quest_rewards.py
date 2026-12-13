@@ -25,6 +25,7 @@ package.preload.items=function() return assert(loadstring(HELPER))() end
 function run(source,ids,faction)
  DEPOPS=0
  local c={summons={},returned={},xp=0,money=0,dings=0,factions={},variables={}}
+ function c:RecordEpic(id) assert(id==10099 and self.summons[1]==810099) end
  function c:SummonItem(id) table.insert(self.summons,id) end
  function c:PushItemOnCursor(i) table.insert(self.returned,i) end
  function c:AddEXP(n) self.xp=self.xp+n end
@@ -103,10 +104,11 @@ class PaladinQuestRewards(unittest.TestCase):
             self.assertEqual(result['rewards'],[810099])
             self.assertEqual(result['returned'],[])
 
-    def test_source_edits_are_only_rewards_and_obsolete_heal_dialogue(self):
+    def test_source_edits_are_only_rewards_tracking_and_obsolete_heal_dialogue(self):
         for path in PATHS:
             expected=self.capture['scripts'][path]['source']
             expected=expected.replace('itemid = 5504,','itemid = 605504,').replace('SummonItem(5504)','SummonItem(605504)').replace('SummonItem(11050)','SummonItem(611050)').replace('SummonItem(10099)','SummonItem(810099)')
+            expected=expected.replace('SummonItem(810099); --fiery defender','SummonItem(810099); --fiery defender\n\t\te.other:RecordEpic(10099);')
             expected=expected.replace('The power of the blade can be called upon to heal you if need be.','Right-click the blade to switch between one-handed and two-handed grips.')
             self.assertEqual((ROOT/'server-mods/quests'/path).read_text(encoding='utf-8'),expected)
 

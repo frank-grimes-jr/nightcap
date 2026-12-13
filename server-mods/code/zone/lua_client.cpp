@@ -1346,6 +1346,26 @@ void Lua_Client::RefreshMulticlassAAs() {
 	self->SendAlternateAdvancementTable();
 }
 
+bool Lua_Client::CanEarnEpic(int id) {
+	Lua_Safe_Call_Bool();
+	return self->CanEarnEpic(id);
+}
+
+bool Lua_Client::CanReceiveEpic(int id) {
+	Lua_Safe_Call_Bool();
+	return self->CanReceiveEpic(id);
+}
+
+bool Lua_Client::GrantEpic(int id) {
+	Lua_Safe_Call_Bool();
+	return self->GrantEpic(id);
+}
+
+void Lua_Client::RecordEpic(int id) {
+	Lua_Safe_Call_Void();
+	return self->RecordEpic(id);
+}
+
 int Lua_Client::GetClass2() {
 	Lua_Safe_Call_Int();
 	return self->GetClass2();
@@ -4069,6 +4089,10 @@ luabind::scope lua_register_client() {
 	.def("ResetAllCastbarCooldowns", (void(Lua_Client::*)(void))&Lua_Client::ResetAllCastbarCooldowns)
 	.def("ResetAlternateAdvancementRank", &Lua_Client::ResetAlternateAdvancementRank)
 	.def("RefreshMulticlassAAs", &Lua_Client::RefreshMulticlassAAs)
+	.def("CanEarnEpic", &Lua_Client::CanEarnEpic)
+	.def("CanReceiveEpic", &Lua_Client::CanReceiveEpic)
+	.def("GrantEpic", &Lua_Client::GrantEpic)
+	.def("RecordEpic", &Lua_Client::RecordEpic)
 	.def("GetClass2", &Lua_Client::GetClass2)
 	.def("GetClass3", &Lua_Client::GetClass3)
 	.def("SetMulticlassSlot", &Lua_Client::SetMulticlassSlot)
