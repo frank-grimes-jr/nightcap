@@ -85,12 +85,13 @@ BEGIN NOT ATOMIC
  (9864,2,'Epic 1.0 - Enchanter','Finish the original Enchanter quest. This journal records new quest rewards only. Exchanges do not count.',0,1,2,''),
  (9865,2,'Epic 1.0 - Beastlord','Finish the original Beastlord quest. This journal records new quest rewards only. Exchanges do not count. Find Elder Animist Dumul near Scout Vyrak in Emerald Jungle until Shar Vahl opens.',0,1,2,''),
  (9866,2,'Epic 1.0 - Berserker','Finish the original Berserker quest. This journal records new quest rewards only. Exchanges do not count. Start with Keras at level 46.',0,1,2,'');
+ -- A shared nonzero step keeps both paired objectives active in either order.
  INSERT INTO task_activities (taskid,activityid,req_activity_id,step,activitytype,goalmethod,goalcount,target_name,description_override,zones,zone_version) VALUES
  (9851,0,-1,0,3,2,1,'Warrior epic','Combine the four original components in the Red Scabbard','-1',-1),
  (9852,0,-1,0,3,2,1,'Cleric epic','Complete the Avatar of Water turn-in in Timorous Deep','-1',-1),
  (9853,0,-1,0,3,2,1,'Paladin epic','Complete the Fiery Defender turn-in with Irak Altil in Fear','-1',-1),
- (9854,0,-1,0,3,2,1,'Ranger epic','Earn Swiftwind from Faelin in Burning Wood','-1',-1),
- (9854,1,-1,0,3,2,1,'Ranger epic','Earn Earthcaller from Xanuusus in North Karana','-1',-1),
+ (9854,0,-1,1,3,2,1,'Ranger epic','Earn Swiftwind from Faelin in Burning Wood','-1',-1),
+ (9854,1,-1,1,3,2,1,'Ranger epic','Earn Earthcaller from Xanuusus in North Karana','-1',-1),
  (9855,0,-1,0,3,2,1,'Shadow Knight epic','Complete the final hand-in to Marl Kastane in City of Mist','-1',-1),
  (9856,0,-1,0,3,2,1,'Druid epic','Return the scimitar and three cleansed spirits to Xanuusus in North Karana','-1',-1),
  (9857,0,-1,0,3,2,1,'Monk epic','Give Demon Fangs and the Book of Celestial Fists to Kaiaren in Trakanon''s Teeth','-1',-1),
@@ -101,8 +102,8 @@ BEGIN NOT ATOMIC
  (9862,0,-1,0,3,2,1,'Wizard epic','Deliver the Magically Sealed Bag to Solomen in the Temple of Solusek Ro','-1',-1),
  (9863,0,-1,0,3,2,1,'Magician epic','Deliver all four elements to the Master of Elements in the Plane of Sky','-1',-1),
  (9864,0,-1,0,3,2,1,'Enchanter epic','Give the Bundle of Staves to a sarnak imitator in Burning Wood','-1',-1),
- (9865,0,-1,0,3,2,1,'Beastlord epic','Present the sealed gilded chest to Dumul for the primary claw','-1',-1),
- (9865,1,-1,0,3,2,1,'Beastlord epic','Receive the secondary claw from the same turn-in','-1',-1),
+ (9865,0,-1,1,3,2,1,'Beastlord epic','Present the sealed gilded chest to Dumul for the primary claw','-1',-1),
+ (9865,1,-1,1,3,2,1,'Beastlord epic','Receive the secondary claw from the same turn-in','-1',-1),
  (9866,0,-1,0,3,2,1,'Berserker epic','Take the Medal of Mastery and the garbled tome to Keras in Lake of Ill Omen','-1',-1);
  COMMIT;
 END//
