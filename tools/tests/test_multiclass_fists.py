@@ -16,7 +16,7 @@ FIXTURE = r'''
 #include <stdexcept>
 using uint8 = uint8_t;
 using int64 = int64_t;
-namespace Class { enum { Wizard=12, Monk=7, Beastlord=15, MonkGM=27, BeastlordGM=35 }; }
+namespace Class { enum { Warrior=1, Paladin=3, Ranger=4, ShadowKnight=5, Bard=8, Rogue=9, Berserker=16, Wizard=12, Monk=7, Beastlord=15, MonkGM=27, BeastlordGM=35 }; }
 namespace Race { enum { Human=1, Iksar=128 }; }
 namespace EQ {
  namespace skills { enum { SkillHandtoHand=28, SkillDualWield=22 }; }
@@ -78,6 +78,7 @@ struct Mob {
  int GetSkill(int) const { return skill; }
  int GetItemIDAt(int) { return gloves; }
  bool IsMulticlassMember(int id) const { return id==base || id==second || id==third; }
+ bool HasCombatClass(int id) const { return client ? IsMulticlassMember(id) : base==id; }
  bool IsWarriorClass() const { return base==Class::Monk || base==Class::Beastlord; }
  bool HasSkill(int) const { return dual; }
  bool IsBerserkerTwinGripEquipped() const { return false; }
@@ -165,7 +166,7 @@ int main() {
 class MulticlassFists(unittest.TestCase):
     def test_native_fist_formulas(self):
         source = (ZONE / 'attack.cpp').read_text()
-        signatures = ['int Mob::GetHandToHandDamage(', 'int Mob::GetHandToHandDelay(', 'const DamageTable &Mob::GetDamageTable(',
+        signatures = ['static bool UsesMeleeTable(', 'int Mob::GetHandToHandDamage(', 'int Mob::GetHandToHandDelay(', 'const DamageTable &Mob::GetDamageTable(',
                       'int64 Mob::GetWeaponDamage(Mob *against, const EQ::ItemData *weapon_item)',
                       'int64 Mob::GetWeaponDamage(Mob *against, const EQ::ItemInstance *weapon_item, int64 *hate)']
         if 'uint8 Mob::GetHandToHandClass(' in source:

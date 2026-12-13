@@ -1,3 +1,7 @@
+## December 12, 2026 · Native skill progression on test
+
+Require a positive skill cap for training, isolate class maxima across reloads and apply post-50 melee tables and Frenzy floors by held class. Classic remains locked. No data migration or server installation. [Evidence and QA](docs/spells/kunark/skills.md).
+
 ## December 12, 2026 · Kunark class permissions on test
 
 Stage 361 class assignments across all 16 classes and 12 additional Beastlord or Berserker rewards on specific public spawns. Preserve Classic access, custom content and global release lock. Native fixtures and isolated compilation passed. No runtime deployment or in-game acceptance. [Scope and QA](docs/spells/kunark/README.md).
