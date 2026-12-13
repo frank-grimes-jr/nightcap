@@ -1971,6 +1971,7 @@ protected:
 	uint16 m_merchant_session_entity_id;
 
 private:
+	bool DoCastingChecksOnTarget(bool check_on_casting, int32 spell_id, Mob* spell_target, bool shissar_epic);
 	Mob* target;
 	EQ::InventoryProfile m_inv;
 	std::shared_ptr<HealRotation> m_target_of_heal_rotation;

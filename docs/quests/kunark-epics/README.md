@@ -1,5 +1,7 @@
 # Epic 1.0 candidate • December 13, 2026
 
+[Combined epic QA](resurrection.md) passed all three reported blocker checks in isolation. Corpse flags now default to false on direct construction. The database loader already restored them correctly. No shared unlock or deployment. Connected player acceptance remains open.
+
 Git test candidate. [All-class validation](validation.md). No test or production installation, global unlock or client release. [Decision](../../adr/0084-kunark-epics.md).
 
 ## Player behavior to verify
@@ -50,10 +52,10 @@ The four-element hand-in is required for the Ascended Orb. The server filters fi
 
 Compared 26 quest paths on both hosts, including absence of the new field script. The six changed translation units compiled separately against the retained Linux builder source. No linked game boot or player session. The isolated MariaDB rehearsal used public rows and schema-only character tables. Occupied task and repeat install failed closed. An injected spawn mismatch reverted the earlier update. Six new definitions, 16 journals, 18 objectives and eight split/rejoin recipe rows passed the read-only checks.
 
-Run from checkout root with tools and tools/tests on PYTHONPATH and lupa.lua51 available. The combined Python run passed 61 tests. The Perl and Lua runs use isolated quest fixtures.
+Run from checkout root with tools and tools/tests on PYTHONPATH and lupa.lua51 available. The combined Python run passed 63 tests. The Perl and Lua runs use isolated quest fixtures.
 
 ```
-python -m unittest test_kunark_epics test_paladin_progression test_paladin_weapon_grip test_paladin_grip_preflight test_paladin_quest_rewards test_kunark_classes test_kunark_skills test_personal_era_tasks test_tradeskill_auto test_tradeskill_stacks test_client_merchant_ui
+python -m unittest test_kunark_epic_resurrection test_kunark_epic_clicks test_kunark_epics test_paladin_progression test_paladin_weapon_grip test_paladin_grip_preflight test_paladin_quest_rewards test_kunark_classes test_kunark_skills test_personal_era_tasks test_tradeskill_auto test_tradeskill_stacks test_client_merchant_ui
 prove tools/tests/kunark_epics.t
 perl tools/tests/paladin_epic_quests.t ./server-mods/quests/ecommons/Epic_Forgemaster.pl ./server-mods/quests/poknowledge/Epic_Forgemaster.pl
 lua5.1 tools/tests/kunark_epics.lua

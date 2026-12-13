@@ -52,7 +52,9 @@ def harness(source, common):
     cast = function(source, "bool Mob::CastSpell(").split("{", 1)[1]
     cast = cast[:cast.index("\t//It appears that the Sanctuary")]
     finish = function(source, "bool Mob::SpellFinished(").split("{", 1)[1]
-    finish = finish[:finish.index("\t//Death Touch")]
+    # Keep the real target-selection branch independent of unrelated cast telemetry.
+    validity = finish[finish.index("if(!IsValidSpell(spell_id))"):finish.index("const bool raid_gem")]
+    finish = validity + finish[finish.index("const bool thj_resource"):finish.index("\t//Death Touch")]
     return r'''
 #include <algorithm>
 #include <cstdint>
@@ -103,7 +105,7 @@ struct Mob {
     void StopCastSpell(int,bool) {}
     bool DoCastingChecksOnCaster(int,int) { return true; }
     bool DoCastingChecksZoneRestrictions(bool,int) { return true; }
-    bool DoCastingChecksOnTarget(bool,int,Mob* mob) {
+    bool DoCastingChecksOnTarget(bool,int,Mob* mob,bool=false) {
         checked=mob;
         return mob && !(reject_npc && mob->IsNPC());
     }
@@ -114,6 +116,7 @@ struct Entities {
     Mob* entries[8]{};
     Mob* GetMobID(uint16 id) { return id<8 ? entries[id] : nullptr; }
 } entity_list;
+bool IsShissarEpicTarget(Mob*,Mob*,uint16,int,uint32) { return false; }
 Mob* rescue_target=nullptr;
 namespace NightcapDungeon {bool HighkeepHealTarget(Mob* mob){return mob==rescue_target;}}
 ''' + helper + r'''

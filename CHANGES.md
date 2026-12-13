@@ -1,4 +1,18 @@
+## December 13, 2026 · Epic resurrection and combined checks
+
+[Combined epic QA](docs/quests/kunark-epics/resurrection.md) passed all three reported blocker checks in isolation. Corpse flags now default to false on direct construction. The database loader already restored them correctly. No shared unlock or deployment. Connected player acceptance remains open.
+
+## December 13, 2026 · Enchanter epic haste
+
+[Speed of the Shissar](docs/quests/kunark-epics/shissar.md) now lands on eligible players from level 50 using the original or dedicated Ascended Enchanter epic. Both item versions and all three class positions passed isolated tests. Local candidate only. Loaded corpse initialization still blocks release.
+
+## December 13, 2026 · Multiclass epic click eligibility
+
+[Epic click follow-up](docs/quests/kunark-epics/clicks.md) allows the eight reviewed type 5 effects on original and dedicated Ascended items for eligible secondary and tertiary classes. All 48 permission checks passed in isolation. Local candidate only. Keep release on hold for Enchanter haste and loaded corpses.
+
 ## December 13, 2026 · Kunark Epic 1.0 candidate
+
+[Isolated Kunark QA](docs/quests/kunark-epics/kunark-qa.md) found primary-only epic clicks, an Enchanter level rejection and a loaded corpse initialization defect. Hold release. All 16 task histories passed. No shared unlock or gameplay changes.
 
 Git test candidate with direct Ascended quest rewards, free held-class exchanges, 16 completion journals and temporary Beastlord and Berserker routes. Keep Kunark locked. Use a shared nonzero step for Ranger and Beastlord so either reward can count first. All 16 completion definitions and 276 native diagnostic encounters checked. No balance retuning. Pair the native zone, quest scripts, guarded migration and rebuilt cache. No shared install or in-game acceptance. [Tests and QA](docs/quests/kunark-epics/README.md).
 
