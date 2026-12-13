@@ -74,5 +74,58 @@ int main() {
 """)
 
 
+    def test_acceptance_exact_xp_and_duplicate_reply(self):
+        source = (native.CODE / "zone/client_process.cpp").read_text(encoding="utf-8")
+        answer = native.body(source, "void Client::OPRezzAnswer(")
+        credit = answer[answer.index("const auto percent ="):answer.index("//Was sending")]
+        packet = (native.CODE / "zone/client_packet.cpp").read_text(encoding="utf-8")
+        handler = native.body(packet, "void Client::Handle_OP_RezzAnswer(")
+        guard = handler[handler.index("if (PendingRezzXP"):handler.index("OPRezzAnswer(")]
+        self.assertLess(handler.index("OPRezzAnswer("), handler.index("worldserver.RezzPlayer("))
+        native.FreeTradeTests.compile_run(self, r"""
+#include <cassert>
+#include <initializer_list>
+#include <cstdint>
+using uint64 = uint64_t;
+using uint32 = uint32_t;
+enum class ExpSource { Resurrection };
+struct Spell { int base_value[1]; } spells[2];
+struct Reply { int spellid; };
+int PendingRezzXP=10000, PendingRezzSpellID=1, completions=0;
+uint32 xp=299182600;
+bool IsRezzPending(){ return PendingRezzSpellID>0; }
+uint32 GetEXP(){ return xp; }
+int GetAAXP(){ return 0; }
+void SetEXP(ExpSource, uint32 value, int, bool){ xp=value; }
+void accept(Reply *r){
+    """ + guard + r"""
+    int SpellID=r->spellid;
+    """ + credit + r"""
+    PendingRezzXP=-1;
+    PendingRezzSpellID=0;
+    ++completions;
+}
+int main(){
+    Reply valid{1}, different{0};
+    spells[1].base_value[0]=96;
+    accept(&different);
+    assert(!completions && IsRezzPending());
+    accept(&valid);
+    assert(xp==299192200 && completions==1);
+    accept(&valid);
+    assert(xp==299192200 && completions==1);
+    for(int percent: {0, 50, 96, 100, 101}){
+        PendingRezzXP=10099; PendingRezzSpellID=1;
+        xp=299182600; spells[1].base_value[0]=percent;
+        accept(&valid);
+        assert(xp==299182600u+(percent>100?0:10099*percent/100));
+    }
+    PendingRezzXP=10000; PendingRezzSpellID=1;
+    xp=UINT32_MAX-1; spells[1].base_value[0]=100;
+    accept(&valid);
+    assert(xp==UINT32_MAX);
+}
+""")
+
 if __name__ == "__main__":
     unittest.main()

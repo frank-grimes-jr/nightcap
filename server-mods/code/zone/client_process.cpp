@@ -1137,10 +1137,12 @@ void Client::OPRezzAnswer(uint32 Action, uint32 SpellID, uint16 ZoneID, uint16 I
 			SetEndurance(GetMaxEndurance() / 20);
 		}
 
-		if(spells[SpellID].base_value[0] < 100 && spells[SpellID].base_value[0] > 0 && PendingRezzXP > 0) {
-			SetEXP(ExpSource::Resurrection, ((int)(GetEXP()+((float)((PendingRezzXP / 100) * spells[SpellID].base_value[0])))), GetAAXP(), true);
-		} else if (spells[SpellID].base_value[0] == 100 && PendingRezzXP > 0) {
-			SetEXP(ExpSource::Resurrection, (GetEXP() + PendingRezzXP), GetAAXP(), true);
+		// Do not round the character's accumulated XP through a float.
+		const auto percent = spells[SpellID].base_value[0];
+		if (PendingRezzXP > 0 && percent > 0 && percent <= 100) {
+			const uint64 restored = static_cast<uint64>(PendingRezzXP) * percent / 100;
+			const uint64 total = static_cast<uint64>(GetEXP()) + restored;
+			SetEXP(ExpSource::Resurrection, total > UINT32_MAX ? UINT32_MAX : static_cast<uint32>(total), GetAAXP(), true);
 		}
 
 		//Was sending the packet back to initiate client zone...
