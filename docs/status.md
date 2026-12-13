@@ -1,5 +1,7 @@
 ## December 13, 2026 · Kunark Epic 1.0 candidate
 
+[Isolated Kunark QA](quests/kunark-epics/kunark-qa.md) found primary-only epic clicks, an Enchanter level rejection and a loaded corpse initialization defect. Hold release. All 16 task histories passed. No shared unlock or gameplay changes.
+
 Git test candidate with direct Ascended quest rewards, free held-class exchanges, 16 completion journals and temporary Beastlord and Berserker routes. Keep Kunark locked. Use a shared nonzero step for Ranger and Beastlord so either reward can count first. All 16 completion definitions and 276 native diagnostic encounters checked. No balance retuning. Pair the native zone, quest scripts, guarded migration and rebuilt cache. No shared install or in-game acceptance. [Tests and QA](quests/kunark-epics/README.md).
 
 ## December 12, 2026 · Native skill progression on test
