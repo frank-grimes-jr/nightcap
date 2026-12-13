@@ -1,12 +1,12 @@
 # Twin Grip production release
 
-## December 12 Backstab candidate
+## December 12 Backstab on production
 
-The [Backstab button fix](../../combat/berserker-twin-grip/README.md#backstab-button-candidate) needs a new signed client and zone. It is awaiting in-game verification and production promotion. The December 6 client still has both original Backstab restrictions.
+Fully exit EverQuest and press **Play** for signed update 2026121201. The [paired release](backstab/README.md) fixes the normal button for trained Rogues and increases the Twin Grip two-handed piercing bonus to 40%. [Player checks](../../combat/berserker-twin-grip/README.md#backstab-button) remain open. The sections below record earlier releases.
 
 ## December 6 automatic Dual Wield
 
-The [automatic Dual Wield release](dual-wield/README.md) now supplies the Monk skill cap at the player's level for an equipped pair and selects separate hand animations. It keeps higher skill. Fully exit EQ and press **Play** for signed game release 2026120602. The next sections describe the earlier releases.
+The [automatic Dual Wield release](dual-wield/README.md) now supplies the Monk skill cap at the player's level for an equipped pair and selects separate hand animations. It keeps higher skill. The December 6 release used signed game 2026120602.
 
 ## December 6 direct equipment
 

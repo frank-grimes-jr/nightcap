@@ -141,13 +141,13 @@ special-attack submitter and then its stock skill-reuse sequence. The submitter
 still owns client target/state/animation behavior, and EQEmu still validates
 the packet, held classes, caps, range, reuse, damage, and skill-ups.
 
-The December 12 Twin Grip candidate also routes the trained Rogue Backstab
+Signed game 2026121201 also routes the trained Rogue Backstab
 hotbutton through that submitter for a current Twin Grip owner. A held Rogue
 with positive base skill passes the submitter’s class check. The primary type
 check recognizes a pair of equipped melee two-handers only for this Backstab
 call. The server still validates the pair and selects the damage source.
 Backstab keeps the shared combat timer. Pair proxy 0.14.5-dev with its 132-site
-catalog, updated AA text and the [matching zone](../docs/combat/berserker-twin-grip/README.md#backstab-button-candidate).
+catalog, updated AA text and the [matching zone](../docs/combat/berserker-twin-grip/README.md#backstab-button).
 
 The October 17 candidate gives those six attacks independent cooldowns while
 Monk is held. It hooks the shared native submitter entry so hotbuttons and native

@@ -1,0 +1,22 @@
+{
+  "public_before_sha256": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+  "origin_verified_files": 150,
+  "publisher_tests": [
+    "Ran 22 tests in 0.364s",
+    "",
+    "OK"
+  ],
+  "exact_signed_rehearsal_and_replay": true,
+  "services_used_in_rehearsal": "synthetic",
+  "origin_untouched": true,
+  "stage": "/mnt/archive/nightcap-releases/twin-backstab-20261212/client",
+  "private_stage_files": {
+    "publish.py": "a79b3bf0afed5d04d8b98a4f1d1debb632d631bdc2dc178cf7bbd7d53d77ef8f",
+    "test_publish.py": "a30d2095500b295c2ceffa613198de63ca5650e5c923ada27dbd6c4ba4478981",
+    "channel.json": "5cfd7b9a887467103c72ac93df4158dba4e1cd164de3d0f1ac31d3140e90c9c6",
+    "previous-channel.json": "5448cce1a133cd3e18191c51a3e804c65824642813ae5cafceae3f07af557ebe",
+    "dbstr_us.txt": "87991fb698eb35bf20d4cc7818ca1b434602a4d188e4c584d494bd2646f92823",
+    "dinput8.dll": "5806d5b5d426213d64e03bd27152ff7d4d56bcf65c6d0cce488d2eefff426858",
+    "nightcap-patch-sites.json": "6ed0632b2feaf7a923302ce3324ca1d3a3eea0edba9614031cb2d0d365ba32e6"
+  }
+}

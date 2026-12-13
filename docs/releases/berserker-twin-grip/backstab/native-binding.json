@@ -1,0 +1,31 @@
+{
+  "baseline_zone": "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b",
+  "zone": "bad2670aba7f377299d43f581a796ebf10dc89920862f3705582f11df7a5718d",
+  "unit": "zone/special_attacks.cpp",
+  "baseline_source": "074a98200ef53f32ae3326d634340190f446857b743ddb0f12c806b8b5e58f5f",
+  "candidate_source": "4fa0224f760eb1bf5677c10478000c7c989ac4e21a4c5dbebf62c305ffbc398f",
+  "baseline_object": "d844198828c1b08b285e2cf32f9881e5fe586d9e9b9db85d271a1566aab87f90",
+  "candidate_object": "a40ea6cdfc62f8b79f5c4cd50f86bdbb3dfb1df157f05ea924e018b9625a36c4",
+  "inputs": 145,
+  "retained": 144,
+  "reproduced_baseline": true,
+  "dependencies": "pass",
+  "startup": "expected missing configuration before DB",
+  "status": "PASS",
+  "main_gameplay_source": "29b9480d4fb79d623e760fdc7097af7536c2e609",
+  "active_image": "sha256:8757dafc7c9c30e7b638eda5ae633221c9aafe6b53b01434535067ae9a7a893a",
+  "reproduced_baseline_zone_sha256": "055ccc424a806df4d390c536f8b97d850b1147c292845ab29844cc198e1bc11b",
+  "host_binaries": {
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "shared_memory": "255d385170a6c13f6f646c680e4993e653cec3db12f348a505d153b60cca5e9c",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714",
+    "world": "7d064f3437c8198722c537a089a9df183bd877a25852c18bc3baf5ac99e51925",
+    "zone": "bad2670aba7f377299d43f581a796ebf10dc89920862f3705582f11df7a5718d"
+  },
+  "rounding_deployed_receipt_sha256": "eeac2a899b2786b0f34f003e43922b9cce54f21d7a383caafc57734ddea1f458",
+  "socket_manifest": "5a1e0339ef8bc05a1cf62397e8865f341b90f855f9585896b1442705c19b9ee9",
+  "caches": {
+    "items": "50e227956e415e28c1b4d1fbafc89de10fa276d3c31a7986db74cf9b4afd8853",
+    "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3"
+  }
+}
