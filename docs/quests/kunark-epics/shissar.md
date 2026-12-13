@@ -1,6 +1,6 @@
 # Speed of the Shissar • December 13, 2026
 
-Local follow-up to [the epic click checks](clicks.md). This resolves the Enchanter level rejection in the candidate. Loaded corpse initialization remains open.
+Local follow-up to [the epic click checks](clicks.md). This resolves the Enchanter level rejection in the candidate. See the [subsequent corpse investigation and combined checks](resurrection.md).
 
 ## Scope
 

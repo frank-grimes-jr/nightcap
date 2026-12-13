@@ -1,3 +1,7 @@
+## December 13, 2026 · Epic resurrection and combined checks
+
+[Combined epic QA](docs/quests/kunark-epics/resurrection.md) passed all three reported blocker checks in isolation. Corpse flags now default to false on direct construction. The database loader already restored them correctly. No shared unlock or deployment. Connected player acceptance remains open.
+
 ## December 13, 2026 · Enchanter epic haste
 
 [Speed of the Shissar](docs/quests/kunark-epics/shissar.md) now lands on eligible players from level 50 using the original or dedicated Ascended Enchanter epic. Both item versions and all three class positions passed isolated tests. Local candidate only. Loaded corpse initialization still blocks release.

@@ -1,6 +1,6 @@
 ## December 13, 2026 · Kunark Epic 1.0 candidate
 
-[Speed of the Shissar](quests/kunark-epics/shissar.md) now lands on eligible players from level 50 using the original or dedicated Ascended Enchanter epic. Both item versions and all three class positions passed isolated tests. Local candidate only. Loaded corpse initialization still blocks release.
+[Combined epic QA](quests/kunark-epics/resurrection.md) passed all three reported blocker checks in isolation. Corpse flags now default to false on direct construction. The database loader already restored them correctly. No shared unlock or deployment. Connected player acceptance remains open.
 
 Git test candidate with direct Ascended quest rewards, free held-class exchanges, 16 completion journals and temporary Beastlord and Berserker routes. Keep Kunark locked. Use a shared nonzero step for Ranger and Beastlord so either reward can count first. All 16 completion definitions and 276 native diagnostic encounters checked. No balance retuning. Pair the native zone, quest scripts, guarded migration and rebuilt cache. No shared install or in-game acceptance. [Tests and QA](quests/kunark-epics/README.md).
 

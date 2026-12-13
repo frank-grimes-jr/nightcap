@@ -277,8 +277,9 @@ private:
 	uint64                   m_rezzed_experience;
 	uint64                   m_gm_rezzed_experience;
 	uint64                   m_gm_exp;
-	bool                     m_rez;
-	bool                     m_become_npc;
+	// Constructors must be safe before the character loader restores saved state.
+	bool                     m_rez        = false;
+	bool                     m_become_npc = false;
 	int                      m_allowed_looters[MAX_LOOTERS];
 	Timer                    m_corpse_decay_timer;
 	Timer                    m_corpse_rezzable_timer;
