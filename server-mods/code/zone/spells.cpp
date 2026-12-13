@@ -1,3 +1,4 @@
+#include "../common/kunark_epics.h"
 #include "../common/nightcap_thj_behaviors.h"
 #include "common/cairnwright.h"
 #include "../common/quick_buff.h"
@@ -7878,7 +7879,16 @@ bool Mob::CheckItemRaceClassDietyRestrictionsOnCast(uint32 inventory_slot) {
 			}
 			return(false);
 		}
-		if ((itm->GetItem()->Click.Type == EQ::item::ItemEffectClick2) && !(itm->GetItem()->Classes & bitmask)) {
+		// Keep existing primary-class access. Recheck the held class and personal era
+		// on each epic click, including clicks from inventory after a class release.
+		const auto *item = itm->GetItem();
+		if (item->Click.Type == EQ::item::ItemEffectClick2 && !(item->Classes & bitmask)) {
+			const int owner = KunarkEpics::ClickOwner(item->ID, item->Click.Effect);
+			if (owner && item->Classes == (1u << (owner - 1)) &&
+				CastToClient()->CanEarnEpic(owner) && CastToClient()->CanEquipItem(item)) {
+				return true;
+			}
+
 			if (CastToClient()->ClientVersion() < EQ::versions::ClientVersion::SoF) {
 				std::string message = fmt::format(
 					"Attempted to click a race/class restricted effect on item_name [{}] item_id [{}] which they shouldn't be able to click!",

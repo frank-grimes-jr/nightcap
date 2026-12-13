@@ -37,6 +37,25 @@ inline constexpr const Reward *Find(uint32_t id)
 	return nullptr;
 }
 
+// Only the original and dedicated Ascended versions of the reviewed clicks.
+inline constexpr int ClickOwner(uint32_t item_id, int effect)
+{
+	uint32_t original = 0;
+	switch (effect) {
+	case 1524: original = 5532; break;
+	case 1926: original = 20490; break;
+	case 1940: original = 10652; break;
+	case 1932: original = 10651; break;
+	case 1938: original = 20544; break;
+	case 1931: original = 14341; break;
+	case 1936: original = 28034; break;
+	case 1939: original = 10650; break;
+	default: return 0;
+	}
+	const auto *reward = Find(original);
+	return reward && (item_id == original || item_id == reward->ascended) ? reward->profession : 0;
+}
+
 inline constexpr int Task(int profession) { return 9850 + profession; }
 inline constexpr int Activity(uint32_t id) { return id == 20488 || id == 8496 ? 1 : 0; }
 
