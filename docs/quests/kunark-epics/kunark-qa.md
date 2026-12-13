@@ -2,7 +2,9 @@
 
 **Hold for fixes.** Tested the 934989846 candidate using a private MariaDB copy, native diagnostics and synthetic characters. Shared LocalDev and production remained on expansion 0, cap 50, with zero tasks in the epic range. No game deployment, tuning, client changes or public wiki update. The [player checklist](README.md) remains open.
 
-## Release blockers
+## Original findings
+
+[Follow-up testing](resurrection.md) corrected the scope of the third finding and verified the combined fixes. The original hold above applies to the tested revision.
 
 1. All eight restricted click effects failed when the epic class was held outside the primary slot. The item equipped. Casting permission and the actual item-slot cast both returned false. In server-mods/code/zone/spells.cpp, Mob::CheckItemRaceClassDietyRestrictionsOnCast uses a single GetClass bit for type 5. Retest a narrow epic eligibility correction with all held slots, released classes, nonmembers and normal item restrictions.
 2. Speed of the Shissar (1939) failed for a primary Enchanter targeting self at 60 on both 10650 and 810650. All 16 spell class fields and GetSpellMinimumLevel returned 255. Mob::CheckSpellLevelRestriction rejected the targeted buff with message 197. Test an item-specific level policy with low-level recipients and unrelated buffs protected.
