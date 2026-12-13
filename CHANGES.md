@@ -1,3 +1,7 @@
+## December 13, 2026 · Private Kunark QA and equipment review
+
+[Local realm](docs/qa/kunark/README.md) separates test characters from both shared servers. The diagnostic build pairs the test overlay with the retained Plane of Hate spawn mapping. The [equipment audit](docs/qa/kunark/equipment.md) separates newer Veeshan’s Peak drops from the rest of the progression. No equipment changes, global unlock, production deployment or public wiki release.
+
 ## December 13, 2026 · Epic test branch and resurrection replies
 
 The first three epic fixes reached Git test at a11657b7e. [Response QA](docs/quests/kunark-epics/resurrection.md#response-qa) found two more issues. The follow-up preserves integer XP and ignores stale replies before completion. This affects all percentage resurrections. Classic stays locked at level 50 on both shared targets. No runtime deployment or connected acceptance.

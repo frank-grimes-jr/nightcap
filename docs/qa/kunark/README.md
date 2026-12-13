@@ -1,0 +1,33 @@
+# Nightcap Kunark QA • December 13, 2026
+
+This is a private workstation realm. Running the test checkout does not release Kunark. Keep the shared era manifest unchanged and the formal release validator closed. The test branch at f83b240e7 was used for the native overlay and the 26 quest replacements. This is a diagnostic build with one retained generated include and a different toolchain profile from production.
+
+## Use
+
+Private workspace E:/EQ_Local_Dev/_worktrees/kunark-catalog-20261212/artifacts/realm contains the two launchers kqatester.cmd and kqahealer.cmd. Use the same signed-in Windows user and Docker Desktop. Each launcher checks the private network, unique realm name, era, healthy runtime, relay process, ports and QA login destination. It displays that disposable account’s credential privately and launches a standalone copy of RoF2. Do not screen share the credential dialog. Use only Nightcap Kunark QA. No production character or account is present. Keep the two credentials and local launchers out of source control.
+
+Use Launch.ps1 -CheckOnly to bring up and check the private services without opening a client. The two test accounts are separate, with no GM status. Run clean login and manual quest checks on fresh characters before treating pre-seeded fixtures as equivalent to earned progression. No owner sign-off has been recorded.
+
+## Connected QA results
+
+The QA-only Hailstone playprobe reached world 127.0.0.2:9000, created two non-GM characters in East Commonlands, loaded zone profiles, camped and reconnected. The level 50 Warrior without credit was moved from Firiona Vie to East Commonlands. Both characters were then seeded with completed task 9840, level 60 and a safe Firiona Vie location on the disposable copy. Karnella (Warrior) and Seloria (Cleric) entered zone 84 together, received their level 60 profiles and camped normally. These are bare primary-class fixtures, not raid-ready builds or proof of earned quest completion.
+
+The Windows launcher health check and the loopback relay passed. The actual visible RoF2 UI, player input and resurrection prompt have not been accepted. Early startup checks ran before cache generation finished. A shell quoting issue in the first health script started a duplicate supervisor which exited. The corrected script checks the private supervisor process directly. Verified one supervisor, three workers, followed by successful concurrent logins. The spawn count logged by PopulateZoneSpawnList at line 623 of spawn2.cpp uses the respawn-timer vector, not the spawn list. Do not infer complete NPC coverage from the boot log or the client's first packet.
+
+The December 13 readback showed 16 epic journals on the private realm and zero on LocalDev and production. Shared expansion 0, both level caps 50. No public wiki update for this private test and audit. The wiki refresh check still reports prior source drift.
+
+## Private runtime
+
+- Separate Docker containers nc-krealm-game and nc-krealm-db, internal network nc-krealm-private, named volumes nc-krealm-tree and nc-krealm-peq. No database publication. Only 127.0.0.2 is used for the Windows game relay. Ports 5998, 9000, 7000–7007 and 7778 carry game UDP, with no public forwarding. The private relay sends fixed game ports over a Docker process stream to container loopback. Three workers were selected for two clients. The signed shared installations are unchanged.
+- The private database used an allowlisted gameplay dump and empty player schemas, global titles, the market routine and public settings, with freshly generated database and world identities. The QA market was disabled. The private fixture permits era 1 and both level caps 60. Personal credential 9840 remains required. No global era script was run. Check both shared expansion rules and personal caps again before any later promotion.
+- The private game tree combines the local maps, assets, modules and quests with the tested epic migration and scripts. All 26 expected preimages matched. All eight SQL checks returned zero. The full native build uses the retained December 5 source base plus test overlay. The repository dungeon catalog omits HateSpawnSourceSQL and expects 176 private zone 186 spawns. The retained generated catalog provides the mapping and matches the copied database count of 223. No dungeon rows were modified. Resolve that source discrepancy before considering a production build. Never promote this diagnostic as a production executable.
+- The private client validation build restricts the QA probe to the exact 127.0.0.2 and Nightcap Kunark QA pair. The normal Hailstone probe recognizes only its previously configured worlds. RoF2 uses the separate QA copy. No change to the launcher channel or the user’s regular clients.
+- Private directory evidence includes native.json, locks.txt, play.ps1, individual client traces, original and default-condition equipment tables, the HTML report, and the CSV export. Review the aggregate [equipment findings](equipment.md). Run python docs/qa/kunark/check_equipment.py artifacts/realm on the retained inputs.
+- To pause, camp both private characters, stop the private game supervisor with SIGTERM and wait for its workers, stop only nc-krealm-game and nc-krealm-db and confirm the relay has exited. Keep the containers and volumes. The launcher can start the retained containers again. Container recreation loses the private executable and relay staging. Do not run system-wide Docker cleanup. This installation is independent of akk-stack compose.
+
+## Bulk QA
+
+1. First test the gate from East Commonlands with the Ancient Chronicler, task 9840 and a fresh character. Verify Classic denial before earning the full credential and persistence after earning it. Check the owner’s preferred combinations first, then all classes and held slots in the [class catalog](../../spells/kunark/README.md).
+2. Run [all 16 final encounters and exchanges](../../quests/kunark-epics/README.md) with inventory pressure, relog and worn clicks. Use a second character in Timorous Deep for acceptance, decline, expiration and replay with both Sprinklers. Confirm exact XP and zone arrival. Test original and Ascended pet and focus effects.
+3. Compare baseline, dungeon, initial raid and Peak equipment in repeated encounters. Verify which Peak spawns are intended before tuning. Include corpse recovery, zone transitions and progression persistence.
+4. Batch Classic-compatible changes for production only after separate approval and paired release rehearsal. Keep any unlocked Kunark gameplay in a separate realm. No public wiki or gameplay release from this operation.
