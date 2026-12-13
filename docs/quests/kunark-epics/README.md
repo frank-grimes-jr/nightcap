@@ -1,5 +1,7 @@
 # Epic 1.0 candidate • December 13, 2026
 
+[Isolated Kunark QA](kunark-qa.md) found primary-only epic clicks, an Enchanter level rejection and a loaded corpse initialization defect. Hold release. All 16 task histories passed. No shared unlock or gameplay changes.
+
 Git test candidate. [All-class validation](validation.md). No test or production installation, global unlock or client release. [Decision](../../adr/0084-kunark-epics.md).
 
 ## Player behavior to verify
