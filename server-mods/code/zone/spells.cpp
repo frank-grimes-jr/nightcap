@@ -208,6 +208,24 @@ void NPC::SpellProcess()
 ///////////////////////////////////////////////////////////////////////////////
 // functions related to begin/finish casting, fizzling etc
 
+// Speed of the Shissar is item-only (all class spell levels are 255).
+// Retain a level-50 recipient floor for these two level-50 epic clicks.
+static bool IsShissarEpicTarget(Mob *caster, Mob *target, uint16 spell_id, CastingSlot slot, uint32 item_slot)
+{
+	if (spell_id != 1939 || slot != CastingSlot::Item || item_slot == 0xFFFFFFFF ||
+		!caster->IsClient() || !target || !target->IsClient() || target->GetLevel() < 50) {
+		return false;
+	}
+
+	auto *client = caster->CastToClient();
+	const auto *inst = client->GetInv().GetItem(item_slot);
+	const auto *item = inst ? inst->GetItem() : nullptr;
+	return item && item->Click.Type == EQ::item::ItemEffectClick2 && item->Click.Effect == spell_id &&
+		KunarkEpics::ClickOwner(item->ID, spell_id) == 14 && item->Classes == (1u << 13) &&
+		item->Click.Level2 == 50 && client->GetLevel() >= item->Click.Level2 &&
+		client->CanEarnEpic(14) && client->CanEquipItem(item);
+}
+
 //
 // only CastSpell and DoCastSpell should be setting casting_spell_id.
 // basically casting_spell_id is only set when casting a triggered spell from
@@ -276,7 +294,8 @@ bool Mob::CastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 
 	if (!DoCastingChecksOnCaster(spell_id, slot) ||
 		!DoCastingChecksZoneRestrictions(true, spell_id) ||
-		!DoCastingChecksOnTarget(true, spell_id, entity_list.GetMobID(target_id))) {
+		!DoCastingChecksOnTarget(true, spell_id, entity_list.GetMobID(target_id),
+			spell_id == 1939 && !aa_id && IsShissarEpicTarget(this, entity_list.GetMobID(target_id), spell_id, slot, item_slot))) {
 		StopCastSpell(spell_id, send_spellbar_enable);
 		return false;
 	}
@@ -830,6 +849,10 @@ bool Mob::DoCastingChecksZoneRestrictions(bool check_on_casting, int32 spell_id)
 
 
 bool Mob::DoCastingChecksOnTarget(bool check_on_casting, int32 spell_id, Mob *spell_target) {
+	return DoCastingChecksOnTarget(check_on_casting, spell_id, spell_target, false);
+}
+
+bool Mob::DoCastingChecksOnTarget(bool check_on_casting, int32 spell_id, Mob *spell_target, bool shissar_epic) {
 
 	/*
 		These are casting requirements or TARGETS that will cancel a spell before spell finishes casting or prevent spell from casting.
@@ -910,7 +933,7 @@ bool Mob::DoCastingChecksOnTarget(bool check_on_casting, int32 spell_id, Mob *sp
 		Prevent buffs from being cast on targets who don't meet level restriction
 	*/
 
-	if (!spell_target->CheckSpellLevelRestriction(this, spell_id)) {
+	if (!shissar_epic && !spell_target->CheckSpellLevelRestriction(this, spell_id)) {
 		return false;
 	}
 	/*
@@ -4460,7 +4483,10 @@ bool Mob::SpellOnTarget(
 		0, &args
 	);
 
-	if (!DoCastingChecksOnTarget(false, spell_id, spelltar)) {
+	const bool shissar_epic = spell_id == 1939 && !isproc && !reflect_effectiveness && !casting_spell_aa_id &&
+		casting_spell_id == spell_id && casting_spell_targetid == spelltar->GetID() &&
+		IsShissarEpicTarget(this, spelltar, spell_id, casting_spell_slot, casting_spell_inventory_slot);
+	if (!DoCastingChecksOnTarget(false, spell_id, spelltar, shissar_epic)) {
 		safe_delete(action_packet);
 		return false;
 	}
@@ -5011,7 +5037,7 @@ bool Mob::SpellOnTarget(
 	}
 
 	// make sure spelltar is high enough level for the buff
-	if (!spelltar->CheckSpellLevelRestriction(this, spell_id)) {
+	if (!shissar_epic && !spelltar->CheckSpellLevelRestriction(this, spell_id)) {
 		safe_delete(action_packet);
 		return false;
 	}
