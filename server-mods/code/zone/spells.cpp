@@ -1,4 +1,6 @@
 #include "../common/kunark_epics.h"
+#include "../common/kunark_sustain.h"
+#include "nightcap_progression.h"
 #include "../common/nightcap_thj_behaviors.h"
 #include "common/cairnwright.h"
 #include "../common/quick_buff.h"
@@ -1646,6 +1648,12 @@ void Mob::CastedSpellFinished(uint16 spell_id, uint32 target_id, CastingSlot slo
 				channelchance = 30 + GetSkill(EQ::skills::SkillChanneling) / 400.0f * 100;
 				channelchance -= attacked_count * 2;
 				channelchance += channelchance * channelbonuses / 100.0f;
+				if (IsClient() && slot < CastingSlot::MaxGems && attacked_count > 0 && !quick_buff) {
+					const int pieces = KunarkSustain::Equipped(CastToClient());
+					if (pieces && NightcapProgression::AllowsSpell(CastToClient(), spell_id)) {
+						channelchance = KunarkSustain::Channel(channelchance, pieces);
+					}
+				}
 			} else {
 				// NPCs are just hard to interrupt, otherwise they get pwned
 				channelchance = 85;

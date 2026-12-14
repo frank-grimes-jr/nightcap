@@ -1,3 +1,10 @@
+## December 14, 2026 · Private Kunark sustain
+
+[Private trial results](docs/qa/kunark/sustain.md) cover a zone-only change. Up to five
+reviewed upgrades improve combat mana, gem Channeling and Defensive or Evasive
+reuse while on a stock Kunark raid hate list. No new AA ranks or shared changes.
+Wizard Lure interruptions improved. Superior Healing did not. Player QA pending.
+
 ## December 14, 2026 · Private Kunark combat
 
 [Combat pass](docs/qa/kunark/combat.md) supersedes the earlier equipment and encounter baseline.

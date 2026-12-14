@@ -17,6 +17,10 @@
 */
 
 #include "nightcap_rest.h"
+#include "../common/kunark_sustain.h"
+#include "nightcap_progression.h"
+#include "entity.h"
+#include "npc.h"
 #include "client.h"
 
 #include "common/eqemu_logsys.h"
@@ -789,6 +793,27 @@ int64 Client::CalcBaseManaRegen()
 	return regen;
 }
 
+int KunarkSustain::Equipped(Client *c)
+{
+	if (!c || !zone || RuleI(Expansion, CurrentExpansion) != 1 || zone->GetInstanceVersion() != 0 ||
+		c->GetLevel() <= 50 || c->GetLevel() > 60 || !c->GetAggroCount()) {
+		return 0;
+	}
+	const auto area = zone->GetZoneID();
+	if (area < 86 || area > 108 || NightcapProgression::EffectiveEra(c) != 1) { return 0; }
+	for (const auto &entry : entity_list.GetNPCList()) {
+		auto *npc = entry.second;
+		if (!npc || !Raid(area, npc->GetNPCTypeID()) || !npc->CheckAggro(c)) { continue; }
+		int pieces = 0;
+		for (int slot = EQ::invslot::slotCharm; slot <= EQ::invslot::slotWaist; ++slot) {
+			auto *item = c->GetInv().GetItem(slot);
+			if (item && EligibleItem(item->GetID()) && ++pieces == 5) { break; }
+		}
+		return pieces;
+	}
+	return 0;
+}
+
 int64 Client::CalcManaRegen(bool bCombat)
 {
 	int64 regen = 0;
@@ -835,6 +860,7 @@ int64 Client::CalcManaRegen(bool bCombat)
 	int item_bonus = itembonuses.ManaRegen; // this is capped already
 	item_bonus += itembonuses.heroic_mana_regen;
 	regen += item_bonus;
+	regen += KunarkSustain::Mana(KunarkSustain::Equipped(this));
 
 	if (level <= 70 && regen > 65)
 		regen = 65;

@@ -1,0 +1,229 @@
+profile,policy,boss,version,wins,deaths,timeouts,seconds,boss_pct,mana,low_deaths,stun_deaths,heal_interrupts,heal_starts,nuke_interrupts,nuke_starts
+Monk,both,Druushk,before,0,0,3,600.0,10.4,291.0,0,0,,188,,0
+Monk,both,Druushk,after,0,0,3,600.0,10.4,1731.0,0,0,,188,,0
+Monk,both,Hoshkar,before,0,0,3,600.0,64.8,3493.0,0,0,,137,,0
+Monk,both,Hoshkar,after,0,0,3,600.0,64.8,4918.0,0,0,,137,,0
+Monk,both,Nexona,before,0,3,0,477.65,45.9,135.0,2,1,,196,,0
+Monk,both,Nexona,after,0,3,0,465.35,47.8,1300.0,1,2,,207,,0
+Monk,both,Phara Dar,before,0,0,3,600.0,43.6,3028.0,0,0,,162,,0
+Monk,both,Phara Dar,after,0,0,3,600.0,43.6,4483.0,0,0,,162,,0
+Monk,both,Silverwing,before,3,0,0,501.7,0.0,3836.0,0,0,,130,,0
+Monk,both,Silverwing,after,3,0,0,501.7,0.0,5021.0,0,0,,130,,0
+Monk,both,Xygoz,before,0,3,0,510.45,35.2,159.0,2,1,,179,,0
+Monk,both,Xygoz,after,0,2,1,596.55,22.9,128.0,1,1,,199,,0
+Monk,def,Druushk,before,0,0,3,600.0,30.6,1619.0,0,0,,172,,0
+Monk,def,Druushk,after,0,0,3,600.0,32.3,3089.0,0,0,,171,,0
+Monk,def,Hoshkar,before,0,0,3,600.0,68.6,4483.0,0,0,,121,,0
+Monk,def,Hoshkar,after,0,0,3,600.0,69.4,5969.0,0,0,,119,,0
+Monk,def,Nexona,before,0,3,0,565.8,50.8,92.0,2,2,,166,,0
+Monk,def,Nexona,after,0,1,2,600.0,47.2,1106.0,0,1,,174,,0
+Monk,def,Phara Dar,before,0,2,1,389.5,76.0,6391.0,0,2,,96,,0
+Monk,def,Phara Dar,after,0,2,1,389.5,76.0,7306.0,0,2,,96,,0
+Monk,def,Silverwing,before,1,0,2,600.0,2.4,4028.0,0,0,,125,,0
+Monk,def,Silverwing,after,0,0,3,600.0,4.3,5453.0,0,0,,124,,0
+Monk,def,Xygoz,before,0,2,1,432.55,57.6,2680.0,0,2,,163,,0
+Monk,def,Xygoz,after,0,2,1,432.55,57.6,3700.0,0,2,,162,,0
+Monk,def70,Druushk,before,0,0,3,600.0,30.8,432.0,0,0,,194,,0
+Monk,def70,Druushk,after,0,0,3,600.0,32.1,1902.0,0,0,,194,,0
+Monk,def70,Hoshkar,before,0,0,3,600.0,73.9,3074.0,0,0,,137,,0
+Monk,def70,Hoshkar,after,0,0,3,600.0,75.4,4646.0,0,0,,137,,0
+Monk,def70,Nexona,before,0,3,0,549.4,47.6,65.0,3,2,,216,,0
+Monk,def70,Nexona,after,0,1,2,600.0,44.5,245.0,1,0,,245,,0
+Monk,def70,Phara Dar,before,0,0,3,600.0,50.0,3726.0,0,0,,149,,0
+Monk,def70,Phara Dar,after,0,0,3,600.0,51.2,5181.0,0,0,,149,,0
+Monk,def70,Silverwing,before,2,0,1,598.7,0.0,3074.0,0,0,,143,,0
+Monk,def70,Silverwing,after,1,0,2,600.0,0.5,4692.0,0,0,,141,,0
+Monk,def70,Xygoz,before,0,3,0,575.0,36.6,175.0,2,0,,205,,0
+Monk,def70,Xygoz,after,0,0,3,600.0,35.9,832.0,0,0,,224,,0
+Monk,early,Druushk,before,0,0,3,600.0,14.5,140.0,0,0,,198,,0
+Monk,early,Druushk,after,0,0,3,600.0,14.6,1432.0,0,0,,201,,0
+Monk,early,Hoshkar,before,0,0,3,600.0,60.3,3028.0,0,0,,143,,0
+Monk,early,Hoshkar,after,0,0,3,600.0,60.3,4483.0,0,0,,143,,0
+Monk,early,Nexona,before,0,3,0,498.15,44.0,111.0,3,0,,210,,0
+Monk,early,Nexona,after,0,3,0,561.7,33.1,129.0,3,0,,239,,0
+Monk,early,Phara Dar,before,0,1,2,600.0,40.4,3726.0,0,1,,106,,0
+Monk,early,Phara Dar,after,0,1,2,600.0,40.4,5181.0,0,1,,106,,0
+Monk,early,Silverwing,before,3,0,0,517.8,0.0,3651.0,0,0,,129,,0
+Monk,early,Silverwing,after,3,0,0,517.8,0.0,4866.0,0,0,,129,,0
+Monk,early,Xygoz,before,0,3,0,523.75,35.6,159.0,2,1,,150,,0
+Monk,early,Xygoz,after,0,1,2,600.0,25.3,155.0,0,1,,170,,0
+Monk,evade,Druushk,before,0,0,3,600.0,34.2,2422.0,0,0,,155,,0
+Monk,evade,Druushk,after,0,0,3,600.0,33.5,4040.0,0,0,,150,,0
+Monk,evade,Hoshkar,before,0,0,3,600.0,69.2,5356.0,0,0,,103,,0
+Monk,evade,Hoshkar,after,0,0,3,600.0,72.2,6974.0,0,0,,102,,0
+Monk,evade,Nexona,before,0,1,2,600.0,49.9,478.0,0,1,,181,,0
+Monk,evade,Nexona,after,0,1,2,600.0,50.8,1785.0,0,1,,181,,0
+Monk,evade,Phara Dar,before,0,0,3,600.0,54.6,5274.0,0,0,,119,,0
+Monk,evade,Phara Dar,after,0,0,3,600.0,56.2,7056.0,0,0,,111,,0
+Monk,evade,Silverwing,before,0,0,3,600.0,1.7,5030.0,0,0,,112,,0
+Monk,evade,Silverwing,after,0,0,3,600.0,6.2,6485.0,0,0,,106,,0
+Monk,evade,Xygoz,before,0,3,0,444.85,51.5,3251.0,0,1,,135,,0
+Monk,evade,Xygoz,after,0,1,2,600.0,40.1,3252.0,0,0,,156,,0
+Monk,evade70,Druushk,before,0,0,3,600.0,30.1,1118.0,0,0,0,181,0,0
+Monk,evade70,Druushk,after,0,0,3,600.0,32.3,2834.0,0,0,0,174,0,0
+Monk,evade70,Hoshkar,before,0,0,3,600.0,71.3,4332.0,0,0,0,123,0,0
+Monk,evade70,Hoshkar,after,0,0,3,600.0,77.6,5996.0,0,0,0,118,0,0
+Monk,evade70,Nexona,before,0,3,0,369.0,65.8,3282.0,1,3,9,155,0,0
+Monk,evade70,Nexona,after,0,2,1,369.0,65.8,4182.0,0,2,11,165,0,0
+Monk,evade70,Phara Dar,before,0,1,2,600.0,59.8,4716.0,0,1,15,118,0,0
+Monk,evade70,Phara Dar,after,0,1,2,600.0,58.1,6675.0,0,1,16,117,0,0
+Monk,evade70,Silverwing,before,0,0,3,600.0,4.2,3575.0,0,0,0,135,0,0
+Monk,evade70,Silverwing,after,0,0,3,600.0,5.1,5062.0,0,0,0,130,0,0
+Monk,evade70,Xygoz,before,0,1,2,600.0,41.4,163.0,1,0,9,199,0,0
+Monk,evade70,Xygoz,after,0,0,3,600.0,43.5,1367.0,0,0,11,211,0,0
+Monk,later,Druushk,before,0,0,3,600.0,18.9,734.0,0,0,,183,,0
+Monk,later,Druushk,after,0,0,3,600.0,18.9,2174.0,0,0,,183,,0
+Monk,later,Hoshkar,before,0,0,3,600.0,62.9,3948.0,0,0,,127,,0
+Monk,later,Hoshkar,after,0,0,3,600.0,62.9,5388.0,0,0,,127,,0
+Monk,later,Nexona,before,0,3,0,223.8,76.9,6254.0,1,2,,114,,0
+Monk,later,Nexona,after,0,3,0,223.8,76.9,6794.0,0,3,,116,,0
+Monk,later,Phara Dar,before,0,1,2,600.0,48.5,3877.0,0,1,,99,,0
+Monk,later,Phara Dar,after,0,1,2,600.0,48.5,5317.0,0,1,,99,,0
+Monk,later,Silverwing,before,2,1,0,498.1,0.0,4279.0,0,0,,112,,0
+Monk,later,Silverwing,after,2,1,0,498.1,0.0,5464.0,0,0,,112,,0
+Monk,later,Xygoz,before,0,2,1,586.3,23.7,116.0,2,0,,203,,0
+Monk,later,Xygoz,after,0,0,3,600.0,23.7,970.0,0,0,,211,,0
+Monk,packet,Druushk,before,0,0,3,600.0,12.3,1444.0,0,0,0,173,0,0
+Monk,packet,Druushk,after,0,0,3,600.0,12.3,2899.0,0,0,0,173,0,0
+Monk,packet,Hoshkar,before,0,0,3,600.0,59.8,3785.0,0,0,0,130,0,0
+Monk,packet,Hoshkar,after,0,0,3,600.0,59.8,5225.0,0,0,0,130,0,0
+Monk,packet,Nexona,before,0,3,0,312.0,67.3,4408.0,1,2,9,120,0,0
+Monk,packet,Nexona,after,0,2,1,312.0,67.3,5143.0,0,2,9,124,0,0
+Monk,packet,Phara Dar,before,0,1,2,600.0,43.2,4704.0,0,1,13,116,0,0
+Monk,packet,Phara Dar,after,0,1,2,600.0,43.2,6159.0,0,1,13,116,0,0
+Monk,packet,Silverwing,before,3,0,0,492.0,0.0,4744.0,0,0,0,109,0,0
+Monk,packet,Silverwing,after,3,0,0,492.0,0.0,5899.0,0,0,0,109,0,0
+Monk,packet,Xygoz,before,0,3,0,551.45,32.2,128.0,2,1,8,143,0,0
+Monk,packet,Xygoz,after,0,1,2,600.0,25.4,1296.0,0,1,8,151,0,0
+Monk,resource,Druushk,before,0,0,3,600.0,15.1,1758.0,0,0,,168,,0
+Monk,resource,Druushk,after,0,0,3,600.0,15.1,3198.0,0,0,,168,,0
+Monk,resource,Hoshkar,before,0,0,3,600.0,62.8,3865.0,0,0,,124,,0
+Monk,resource,Hoshkar,after,0,0,3,600.0,62.8,5290.0,0,0,,124,,0
+Monk,resource,Nexona,before,0,3,0,352.6,62.7,3677.0,1,1,,137,,0
+Monk,resource,Nexona,after,0,2,1,352.6,62.7,4517.0,0,1,,140,,0
+Monk,resource,Phara Dar,before,0,2,1,530.95,47.4,5864.0,0,2,,109,,0
+Monk,resource,Phara Dar,after,0,2,1,530.95,47.4,7139.0,0,2,,109,,0
+Monk,resource,Silverwing,before,1,2,0,451.0,9.2,4660.0,0,0,,108,,0
+Monk,resource,Silverwing,after,1,2,0,451.0,9.2,5710.0,0,0,,108,,0
+Monk,resource,Xygoz,before,0,3,0,410.0,43.3,3668.0,1,2,,131,,0
+Monk,resource,Xygoz,after,0,2,1,410.0,43.3,4643.0,0,2,,133,,0
+Wizard,both,Druushk,before,0,3,0,293.15,41.6,122.0,2,0,,74,,53
+Wizard,both,Druushk,after,0,3,0,352.6,39.8,118.0,2,0,,83,,54
+Wizard,both,Hoshkar,before,0,3,0,346.45,49.8,161.0,2,0,,86,,68
+Wizard,both,Hoshkar,after,0,3,0,414.1,45.7,128.0,3,0,,98,,67
+Wizard,both,Nexona,before,0,3,0,196.8,71.7,3584.0,1,1,,89,,42
+Wizard,both,Nexona,after,0,3,0,323.9,53.3,173.0,2,1,,114,,46
+Wizard,both,Phara Dar,before,0,3,0,463.3,59.6,172.0,2,3,,126,,87
+Wizard,both,Phara Dar,after,0,3,0,252.05,64.1,2763.0,1,3,,87,,60
+Wizard,both,Silverwing,before,0,3,0,194.75,44.4,2465.0,1,0,,67,,65
+Wizard,both,Silverwing,after,0,3,0,381.3,16.7,130.0,2,0,,98,,68
+Wizard,both,Xygoz,before,0,3,0,127.1,75.9,5738.0,1,1,,66,,37
+Wizard,both,Xygoz,after,0,3,0,324.95,40.3,186.0,1,2,,100,,52
+Wizard,def,Druushk,before,0,3,0,248.05,42.7,157.0,2,0,,59,,77
+Wizard,def,Druushk,after,0,3,0,237.8,42.0,814.0,1,0,,54,,69
+Wizard,def,Hoshkar,before,0,3,0,264.45,43.8,176.0,2,0,,46,,92
+Wizard,def,Hoshkar,after,0,3,0,250.1,38.8,184.0,2,0,,45,,88
+Wizard,def,Nexona,before,0,3,0,34.85,94.4,8796.0,0,2,,21,,21
+Wizard,def,Nexona,after,0,3,0,34.85,94.4,8856.0,0,2,,21,,21
+Wizard,def,Phara Dar,before,0,3,0,135.3,87.5,6491.0,0,3,,40,,58
+Wizard,def,Phara Dar,after,0,3,0,135.3,87.5,6806.0,0,3,,36,,62
+Wizard,def,Silverwing,before,0,3,0,235.75,29.7,196.0,1,0,,45,,86
+Wizard,def,Silverwing,after,0,3,0,248.05,27.6,194.0,1,0,,48,,83
+Wizard,def,Xygoz,before,0,3,0,75.85,86.6,7346.0,1,2,,35,,42
+Wizard,def,Xygoz,after,0,3,0,75.85,86.6,7511.0,0,2,,29,,37
+Wizard,def70,Druushk,before,0,3,0,254.2,44.0,96.0,3,0,,67,,79
+Wizard,def70,Druushk,after,0,3,0,274.7,37.5,179.0,3,0,,70,,73
+Wizard,def70,Hoshkar,before,0,3,0,272.65,46.4,136.0,3,0,,59,,89
+Wizard,def70,Hoshkar,after,0,3,0,297.25,39.6,186.0,1,0,,61,,93
+Wizard,def70,Nexona,before,0,3,0,125.1,80.1,5422.0,0,1,,63,,47
+Wizard,def70,Nexona,after,0,3,0,295.2,63.6,1471.0,1,1,,101,,63
+Wizard,def70,Phara Dar,before,0,3,0,278.8,65.6,2320.0,0,3,,73,,92
+Wizard,def70,Phara Dar,after,0,3,0,334.15,62.1,1493.0,0,3,,82,,101
+Wizard,def70,Silverwing,before,0,3,0,272.65,32.9,131.0,2,0,,61,,86
+Wizard,def70,Silverwing,after,0,3,0,295.2,28.1,156.0,3,0,,65,,82
+Wizard,def70,Xygoz,before,0,3,0,297.25,48.3,91.0,2,1,,75,,75
+Wizard,def70,Xygoz,after,0,3,0,231.65,51.0,1740.0,1,2,,68,,69
+Wizard,early,Druushk,before,0,3,0,235.75,38.2,77.0,2,0,,60,,60
+Wizard,early,Druushk,after,0,3,0,252.15,36.8,176.0,2,0,,65,,61
+Wizard,early,Hoshkar,before,0,3,0,258.3,44.3,131.0,3,0,,61,,82
+Wizard,early,Hoshkar,after,0,3,0,268.55,38.9,164.0,3,0,,66,,78
+Wizard,early,Nexona,before,0,3,0,196.8,71.7,3584.0,0,2,,81,,44
+Wizard,early,Nexona,after,0,3,0,256.25,53.9,1208.0,1,2,,98,,53
+Wizard,early,Phara Dar,before,0,3,0,389.5,56.9,138.0,3,2,,105,,103
+Wizard,early,Phara Dar,after,0,3,0,252.05,64.1,2763.0,1,3,,78,,66
+Wizard,early,Silverwing,before,0,3,0,194.75,44.4,2465.0,1,0,,63,,69
+Wizard,early,Silverwing,after,0,3,0,266.5,17.8,169.0,3,0,,65,,81
+Wizard,early,Xygoz,before,0,3,0,127.1,75.9,5738.0,1,1,,59,,42
+Wizard,early,Xygoz,after,0,3,0,293.15,36.9,194.0,1,2,,86,,62
+Wizard,evade,Druushk,before,0,3,0,250.1,34.8,121.0,3,0,,52,,85
+Wizard,evade,Druushk,after,0,3,0,262.4,27.6,81.0,3,0,,50,,89
+Wizard,evade,Hoshkar,before,0,3,0,262.4,40.0,149.0,3,0,,41,,96
+Wizard,evade,Hoshkar,after,0,3,0,276.75,31.8,153.0,3,0,,40,,94
+Wizard,evade,Nexona,before,0,3,0,131.2,73.7,4936.0,1,1,,49,,46
+Wizard,evade,Nexona,after,0,3,0,131.2,73.7,5251.0,0,0,,40,,46
+Wizard,evade,Phara Dar,before,0,3,0,200.9,67.1,3381.0,1,2,,37,,65
+Wizard,evade,Phara Dar,after,0,3,0,200.9,70.6,4346.0,1,2,,42,,58
+Wizard,evade,Silverwing,before,0,3,0,231.65,24.4,166.0,2,0,,36,,89
+Wizard,evade,Silverwing,after,0,3,0,243.95,19.5,149.0,2,0,,38,,93
+Wizard,evade,Xygoz,before,0,3,0,118.9,68.2,4956.0,1,1,,49,,57
+Wizard,evade,Xygoz,after,0,3,0,118.9,68.2,5241.0,1,3,,39,,48
+Wizard,evade70,Druushk,before,0,3,0,256.25,41.5,126.0,3,0,0,66,13,78
+Wizard,evade70,Druushk,after,0,3,0,272.65,35.4,149.0,3,0,0,60,10,85
+Wizard,evade70,Hoshkar,before,0,3,0,295.2,43.2,149.0,2,0,0,54,20,93
+Wizard,evade70,Hoshkar,after,0,3,0,287.0,36.1,165.0,2,0,0,48,3,85
+Wizard,evade70,Nexona,before,0,3,0,143.5,76.0,4855.0,0,1,5,57,12,40
+Wizard,evade70,Nexona,after,0,3,0,302.45,47.2,158.0,2,1,12,108,15,70
+Wizard,evade70,Phara Dar,before,0,3,0,333.05,49.0,92.0,3,1,9,77,39,106
+Wizard,evade70,Phara Dar,after,0,3,0,379.25,51.5,92.0,3,3,15,92,30,101
+Wizard,evade70,Silverwing,before,0,3,0,241.9,24.5,141.0,3,0,0,44,9,86
+Wizard,evade70,Silverwing,after,0,3,0,270.6,14.7,171.0,2,0,0,47,2,85
+Wizard,evade70,Xygoz,before,0,3,0,268.55,48.9,172.0,2,1,9,73,22,61
+Wizard,evade70,Xygoz,after,0,3,0,282.9,39.5,184.0,2,0,8,89,16,77
+Wizard,later,Druushk,before,0,3,0,176.3,58.7,3037.0,1,0,,35,,47
+Wizard,later,Druushk,after,0,3,0,225.5,33.7,177.0,2,0,,58,,67
+Wizard,later,Hoshkar,before,0,3,0,229.6,40.2,146.0,2,0,,40,,72
+Wizard,later,Hoshkar,after,0,3,0,237.8,36.7,99.0,2,0,,47,,73
+Wizard,later,Nexona,before,0,3,0,88.15,85.8,7025.0,0,1,,40,,31
+Wizard,later,Nexona,after,0,3,0,88.15,85.8,7220.0,0,1,,40,,31
+Wizard,later,Phara Dar,before,0,3,0,108.65,86.8,6855.0,0,3,,29,,32
+Wizard,later,Phara Dar,after,0,3,0,55.35,88.7,7833.0,0,2,,25,,38
+Wizard,later,Silverwing,before,0,3,0,260.35,22.1,76.0,3,0,,64,,83
+Wizard,later,Silverwing,after,0,3,0,262.4,15.3,131.0,2,0,,60,,80
+Wizard,later,Xygoz,before,0,3,0,36.9,90.0,8510.0,0,2,,30,,24
+Wizard,later,Xygoz,after,0,3,0,54.4,83.5,7940.0,0,2,,25,,22
+Wizard,packet,Druushk,before,0,3,0,127.1,62.1,4737.0,0,0,0,40,10,46
+Wizard,packet,Druushk,after,0,3,0,102.5,69.4,5667.0,0,0,0,30,4,37
+Wizard,packet,Hoshkar,before,0,3,0,284.95,41.4,111.0,3,0,0,64,23,90
+Wizard,packet,Hoshkar,after,0,3,0,258.3,34.9,123.0,3,0,0,56,5,82
+Wizard,packet,Nexona,before,0,3,0,77.9,82.7,6734.0,0,1,2,25,8,23
+Wizard,packet,Nexona,after,0,3,0,80.5,82.7,6816.0,0,1,2,26,7,23
+Wizard,packet,Phara Dar,before,0,3,0,65.6,92.1,7988.0,0,3,4,20,9,19
+Wizard,packet,Phara Dar,after,0,3,0,65.6,92.1,8153.0,0,3,4,20,9,19
+Wizard,packet,Silverwing,before,0,3,0,264.45,27.2,86.0,3,0,0,66,14,80
+Wizard,packet,Silverwing,after,0,3,0,270.6,14.9,174.0,3,0,0,61,10,85
+Wizard,packet,Xygoz,before,0,3,0,75.85,80.9,6897.0,0,3,5,36,8,30
+Wizard,packet,Xygoz,after,0,3,0,75.85,80.9,7077.0,1,2,6,46,9,36
+Wizard,resource,Druushk,before,0,3,0,127.1,62.1,4737.0,1,0,,46,,42
+Wizard,resource,Druushk,after,0,3,0,102.5,69.4,5667.0,0,0,,30,,37
+Wizard,resource,Hoshkar,before,0,3,0,369.0,47.2,106.0,3,0,,89,,76
+Wizard,resource,Hoshkar,after,0,3,0,373.1,42.2,156.0,3,0,,86,,69
+Wizard,resource,Nexona,before,0,3,0,77.9,82.7,6734.0,0,1,,25,,23
+Wizard,resource,Nexona,after,0,3,0,80.5,82.7,6816.0,0,1,,26,,23
+Wizard,resource,Phara Dar,before,0,3,0,65.6,92.1,7988.0,0,3,,20,,19
+Wizard,resource,Phara Dar,after,0,3,0,65.6,92.1,8153.0,0,3,,20,,19
+Wizard,resource,Silverwing,before,0,3,0,362.85,24.6,93.0,3,0,,88,,67
+Wizard,resource,Silverwing,after,0,3,0,379.25,17.1,155.0,2,0,,91,,71
+Wizard,resource,Xygoz,before,0,3,0,75.85,80.9,6897.0,0,3,,36,,30
+Wizard,resource,Xygoz,after,0,3,0,75.85,80.9,7077.0,1,2,,53,,31
+Wizard,save70,Druushk,before,0,3,0,336.2,43.2,83.0,3,0,0,87,11,67
+Wizard,save70,Druushk,after,0,3,0,350.55,35.9,163.0,3,0,0,91,8,70
+Wizard,save70,Hoshkar,before,0,3,0,360.8,50.1,128.0,3,0,0,75,16,79
+Wizard,save70,Hoshkar,after,0,3,0,389.5,48.1,100.0,2,0,0,82,3,73
+Wizard,save70,Nexona,before,0,3,0,143.5,76.0,4855.0,0,1,5,57,12,40
+Wizard,save70,Nexona,after,0,3,0,328.0,52.4,142.0,2,2,10,118,13,61
+Wizard,save70,Phara Dar,before,0,3,0,440.75,58.5,160.0,2,3,17,99,33,89
+Wizard,save70,Phara Dar,after,0,3,0,502.25,53.9,161.0,3,2,17,122,25,87
+Wizard,save70,Silverwing,before,0,3,0,338.25,22.5,83.0,3,0,0,69,8,74
+Wizard,save70,Silverwing,after,0,3,0,395.65,16.2,136.0,3,0,0,78,2,73
+Wizard,save70,Xygoz,before,0,3,0,321.6,57.1,151.0,2,1,8,85,21,54
+Wizard,save70,Xygoz,after,0,3,0,354.65,45.1,129.0,3,0,9,119,12,65

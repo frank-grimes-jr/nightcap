@@ -25,6 +25,7 @@
 #include "common/misc_functions.h"
 #include "common/nightcap_spell_scaling.h"
 #include "nightcap_heroic_cast.h"
+#include "../common/kunark_sustain.h"
 #include "common/spdat.h"
 #include "zone/client.h"
 #include "zone/entity.h"
@@ -1010,6 +1011,9 @@ bool Client::UseDiscipline(uint32 spell_id, uint32 target) {
 	if (spell.recast_time > 0) {
 		uint32 reduced_recast = spell.recast_time / 1000;
 		auto focus = GetFocusEffect(focusReduceRecastTime, spell_id);
+		if (spell_id == 4499 || spell_id == 4503) {
+			focus = KunarkSustain::Recast(spell_id, focus, KunarkSustain::Equipped(this));
+		}
 		// do stupid stuff because custom servers.
 		// we really should be able to just do the -= focus but since custom servers could have shorter reuse timers
 		// we have to make sure we don't underflow the uint32 ...
