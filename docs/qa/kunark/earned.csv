@@ -1,0 +1,70 @@
+id,name,classes,slots,group,hp,mana,healamt,spelldmg,attack
+4968,Dreadscale Helm,16,4,armor,35,20,0,5,0
+4969,Dreadscale Breastplate,16,131072,armor,75,50,0,15,5
+4970,Dreadscale Vambraces,16,128,armor,35,20,0,5,0
+4971,Dreadscale Bracer,16,1536,armor,35,20,0,5,0
+4972,Dreadscale Gauntlets,16,4096,armor,35,20,0,5,5
+4973,Dreadscale Greaves,16,262144,armor,55,35,0,10,5
+4974,Dreadscale Boots,16,524288,armor,35,20,0,5,0
+4975,Dreadscale Mask,16,8,armor,35,20,0,5,0
+4976,Trooper Scale Helm,1,4,armor,40,0,0,0,5
+4977,Trooper Scale Breastplate,1,131072,armor,80,0,0,0,10
+4978,Trooper Scale Pauldron,1,64,armor,40,0,0,0,5
+4979,Trooper Scale Vambraces,1,128,armor,40,0,0,0,5
+4980,Trooper Scale Bracers,1,1536,armor,40,0,0,0,5
+4981,Trooper Scale Gauntlets,1,4096,armor,40,0,0,0,5
+4982,Trooper Scale Greaves,1,262144,armor,60,0,0,0,5
+4983,Trooper Scale Boots,1,524288,armor,40,0,0,0,5
+4984,Scaled Mystic Boots,512,524288,armor,25,35,5,0,0
+4985,Scaled Mystic Gauntlets,512,4096,armor,25,35,5,0,0
+4986,Scaled Mystic Vambraces,512,128,armor,25,35,5,0,0
+4987,Scaled Mystic Greaves,512,262144,armor,40,55,10,5,0
+4988,Scaled Mystic Bracers,512,1536,armor,25,35,5,0,0
+4989,Scaled Mystic Breastplate,512,131072,armor,55,75,15,5,0
+4990,Scaled Mystic Helm,512,4,armor,25,35,5,0,0
+4991,Scaled Mystic Cloak,512,256,armor,25,35,5,0,0
+4199,Shackle of Tynnonium,64,1536,chain,70,0,0,0,10
+5127,Greenmist,16,8192,chain,110,75,0,20,15
+5128,Lord of Pain's Khukri,16,8192,chain,65,45,0,15,5
+5148,SkyIron Cudgel of the Arisen,512,10240,chain,60,85,15,10,0
+5149,Skyiron Cudgel of the Ancients,512,10240,chain,110,150,35,25,0
+5723,Spirit Wracked Cord,65535,1728,chain,200,100,25,20,15
+5727,Regal Band of Bathezid,65535,98304,chain,170,100,15,15,10
+1613,Crescent Wrist Wraps,64,1536,dalnir,15,0,0,0,0
+1256,Tattered Tomb Shroud,1024,131072,dalnir,25,40,0,10,0
+1263,Robe of the Foci,8192,131072,dalnir,25,40,0,10,0
+10345,Obsidian Ring of Quintessence,65535,98304,citymist,35,40,10,10,0
+1284,Ruined Scaled Coif,33695,4,citymist,15,0,0,0,0
+1286,Ruined Scaled Neckguard,33695,32,citymist,15,0,0,0,0
+1288,Ruined Scaled Mantle,33695,64,citymist,15,0,0,0,0
+1290,Ruined Scaled Skirt,33695,1048576,citymist,15,0,0,0,0
+1287,Ruined Scaled Coat,33695,131072,citymist,25,0,0,0,5
+2731,Spectral Shroud,65535,256,kaesora,35,45,10,10,0
+2732,Mask of the Eight Eyes,50175,8,kaesora,40,20,5,0,5
+3250,Kunzar Mantle,33727,64,kaesora,40,20,5,0,5
+10869,Truesilver Mail Shirt,33167,131072,kaesora,45,15,5,0,5
+10873,Truesilver Mail Pants,33167,262144,kaesora,45,15,5,0,5
+1912,Gauntlets of Brute Strength,1,4096,frontier,45,0,0,0,5
+14715,Gauntlets of Potence,65535,4096,frontier,45,0,0,0,5
+1194,Mountain Death Belt,33031,1048576,frontier,45,0,0,0,5
+14758,Spiked Goblin Ring,65535,98304,frontier,45,0,0,0,5
+10078,Ring of the Stonechanters,65535,98304,frontier,40,55,15,10,0
+14713,Mantle of Mirth,65535,64,frontier,40,55,15,10,0
+14732,Shroud of Nature,40,131072,frontier,40,55,15,10,0
+14735,Choker of Majdd,65535,32,frontier,40,55,15,10,0
+3263,Goblin Forged Chainmail Coat,33695,131072,frontier,30,0,0,0,5
+3269,Goblin Forged Chainmail Gloves,33695,4096,frontier,30,0,0,0,5
+3270,Goblin Forged Iron Legplates,33695,262144,frontier,30,0,0,0,5
+14712,Bracer of Vajeen,40,1536,frontier,40,40,10,5,0
+14714,Earring of Essence,65535,18,frontier,40,40,10,5,0
+5724,Nathsar Bracer,50175,1536,chardok,60,0,0,0,10
+5743,Nathsar Gauntlets,50175,4096,chardok,60,0,0,0,10
+5781,Nathsar Leggings,50175,262144,chardok,60,0,0,0,10
+5809,Nathsar Breastplate,50175,131072,chardok,60,0,0,0,10
+5753,Girdle of Flayed Iksar,65535,1048576,chardok,60,0,0,0,10
+5794,Imperial Wardog Collar,65535,1050144,chardok,60,0,0,0,10
+67056,Sarnak Claw Earring,33089,18,chardok,60,0,0,0,10
+5773,Sarnak Prayer Beads,546,2048,chardok,50,65,15,10,0
+5802,Jade Meditation Hoop,32446,18,chardok,50,65,15,10,0
+5812,Earring of Woven Bark,40,18,chardok,50,65,15,10,0
+5813,Earring of Twisted Leaves,544,18,chardok,50,65,15,10,0

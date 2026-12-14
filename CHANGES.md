@@ -1,4 +1,9 @@
 
+## December 14, 2026 · Private Kunark earned rewards
+
+[Private installation and QA](docs/qa/kunark/earned.md) covers Ascended Iksar armor and chain rewards, Foob, the pauldron route, Crescent wraps, dungeon stat floors and scoped Brood faction gains. Pair the 14 scripts, guarded SQL and cache rebuild. Connected hand-ins remain pending. Shared Classic stays at expansion 0.
+
+
 ## December 13, 2026 · Private Kunark armor and keyless travel
 
 [Installed QA changes](docs/qa/kunark/progression.md) supersede the original Peak key checks. Improved 476 definitions across class armor and pre-Peak rewards. Pair the guarded progression migration, both player scripts and rebuilt item cache. Shared Classic remains locked at expansion 0. Keyless traversal and equipment acceptance are pending.
