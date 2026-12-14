@@ -1,4 +1,9 @@
 
+## December 14, 2026 · Private Kunark encounters
+
+[Encounter changes and spell review](docs/qa/kunark/pacing.md) pair the zone binary, Peak door script and guarded timers and Echo weights. Trophy odds are now 20% per eligible fresh boss. Dedicated quest pools yield one item. Boss stats and shared Classic remain unchanged. Physical door and combat QA remain open.
+
+
 ## December 14, 2026 · Private Kunark earned rewards
 
 [Private installation and QA](docs/qa/kunark/earned.md) covers Ascended Iksar armor and chain rewards, Foob, the pauldron route, Crescent wraps, dungeon stat floors and scoped Brood faction gains. Pair the 14 scripts, guarded SQL and cache rebuild. Connected hand-ins remain pending. Shared Classic stays at expansion 0.

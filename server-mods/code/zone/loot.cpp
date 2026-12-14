@@ -2,6 +2,7 @@
 
 #include "common/data_verification.h"
 #include "common/loot.h"
+#include "common/kunark_single_roll.h"
 #include "common/repositories/criteria/content_filter_criteria.h"
 #include "common/repositories/global_loot_repository.h"
 #include "zone/client.h"
@@ -99,7 +100,12 @@ void NPC::AddLootTable(uint32 loottable_id, bool is_global)
 
 	const uint32 global_loot_multiplier = RuleI(Zone, GlobalLootMultiplier);
 	for (auto    &lte: zone->GetLootTableEntries(loottable_id)) {
-		for (uint32 k = 1; k <= (lte.multiplier * global_loot_multiplier); k++) {
+		const bool single = NightcapKunark::SingleRoll(
+			RuleI(Expansion, CurrentExpansion), zone->GetZoneID(), zone->GetInstanceID(),
+			zone->GetInstanceVersion(), is_global, GetNPCTypeID(), loottable_id, lte.lootdrop_id
+		);
+		const uint32 attempts = lte.multiplier * global_loot_multiplier;
+		for (uint32 k = 1; k <= (single && attempts ? 1u : attempts); k++) {
 			const uint8 drop_limit   = lte.droplimit;
 			const uint8 minimum_drop = lte.mindrop;
 			const float probability  = lte.probability;
@@ -110,7 +116,8 @@ void NPC::AddLootTable(uint32 loottable_id, bool is_global)
 			}
 
 			if (probability != 0.0 && (probability == 100.0 || drop_chance <= probability)) {
-				AddLootDropTable(lte.lootdrop_id, drop_limit, minimum_drop);
+				// Retain the probability gate, but never produce a second copy.
+				AddLootDropTable(lte.lootdrop_id, single ? 1 : drop_limit, single && minimum_drop ? 1 : minimum_drop);
 			}
 		}
 	}

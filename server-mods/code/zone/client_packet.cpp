@@ -4781,6 +4781,13 @@ void Client::Handle_OP_ClickDoor(const EQApplicationPacket *app)
 
 	bool within_distance = distance < RuleI(Range, MaxDistanceToClickDoors);
 
+	// The original Peak seal must never take the linked-door fallback below.
+	if (!within_distance && zone->GetZoneID() == 108 && zone->GetInstanceVersion() == 0 &&
+		RuleI(Expansion, CurrentExpansion) == 1 &&
+		(currentdoor->GetDoorDBID() == 7818 || currentdoor->GetDoorDBID() == 7819)) {
+		return;
+	}
+
 	// These direct hub teleports are player clicks, never linked-door updates.
 	if (currentdoor->GetDoorDBID() >= 40600 && currentdoor->GetDoorDBID() <= 40621 &&
 		!(Distance(GetPosition(), currentdoor->GetPosition()) < RuleI(Range, MaxDistanceToClickDoors))) {
