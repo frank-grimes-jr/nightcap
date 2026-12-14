@@ -28,22 +28,11 @@ sub EVENT_CLICKDOOR {
     $client->Message(4,"The globe does not seem to do anything");
   }
   if($doorid == 135) {
-    # The original Ganak key is an additional route only for Kunark.
-    my $original = quest::get_rule("Expansion:CurrentExpansion") eq "1";
-    if ($original && !$client->KeyRingCheck(20884) && plugin::check_hasitem($client, 20884)) {
-      $client->KeyRingAdd(20884);
-    }
-    if(plugin::check_hasitem($client, 69311) && !$client->KeyRingCheck(69311)) {
-      $client->KeyRingAdd(69311);
-    }
-    if(plugin::check_hasitem($client, 69312) && !$client->KeyRingCheck(69312)) {
-      $client->KeyRingAdd(69312);
-    }
-    if(($original && $client->KeyRingCheck(20884)) || $client->KeyRingCheck(69311) || $client->KeyRingCheck(69312) || ($status > 99)) {
-      quest::movepc(108,1682,41,25.9); # Zone: veeshan
-    }
-    else {
-      $client->Message(13, "You lack the will to use this object!");
+    # Normal zone checks still enforce personal era and minimum level.
+    if (quest::get_rule("Expansion:CurrentExpansion") >= 1 || $status > 99) {
+      quest::movepc(108,1682,41,25.9);
+    } else {
+      $client->Message(13, "The way to Veeshan's Peak is sealed.");
     }
   }
 }

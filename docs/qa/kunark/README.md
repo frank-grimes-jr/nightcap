@@ -1,5 +1,10 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 13, 2026 · Private Kunark armor and keyless travel
+
+[Installed QA changes](progression.md) supersede the original Peak key checks. Improved 476 definitions across class armor and pre-Peak rewards. Pair the guarded progression migration, both player scripts and rebuilt item cache. Shared Classic remains locked at expansion 0. Keyless traversal and equipment acceptance are pending.
+
+
 ## December 13, 2026 · Original Peak and Kunark progression
 
 [Private QA result](original-peak.md) supersedes the initial Peak defaults. Restored the original encounter set on the isolated realm, accepted Ganak’s key on Skyfire door 135 during Kunark, added 45 focus or worn families and nine LORE chest trophies. Native headers, cache, quest and both private SQL migrations must travel together. Shared Classic, global locks and custom content stay unchanged. Epic and combat QA remain paused in the backlog.

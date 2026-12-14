@@ -1,5 +1,10 @@
 # Original Veeshan’s Peak and Kunark equipment
 
+## December 13, 2026 · Private Kunark armor and keyless travel
+
+[Installed QA changes](progression.md) supersede the original Peak key checks. Improved 476 definitions across class armor and pre-Peak rewards. Pair the guarded progression migration, both player scripts and rebuilt item cache. Shared Classic remains locked at expansion 0. Keyless traversal and equipment acceptance are pending.
+
+
 December 13, 2026. Installed on the isolated workstation realm only. Supersedes the Peak selection in the [initial equipment sample](equipment.md). No shared server rules, player rows, custom quests or Classic stats changed. The formal release validator stays closed.
 
 ## Balance decision

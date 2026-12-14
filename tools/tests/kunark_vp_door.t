@@ -13,7 +13,7 @@ my $file = shift @ARGV;
 do $file;
 die $@ if $@;
 die 'missing player event' unless defined &EVENT_CLICKDOOR;
-for my $case ([0,20884,0,0],[1,0,0,0],[1,20884,0,1],[2,20884,0,0],[1,69311,0,1],[2,69312,0,1],[1,0,100,1]) {
+for my $case ([0,20884,0,0],[0,69311,0,0],[1,0,0,1],[1,20884,0,1],[2,20884,0,1],[1,69311,0,1],[2,69312,0,1],[1,0,100,1]) {
     my $want;
     ($era,$held,$status,$want) = @$case;
     $client = bless {}, "Client";
@@ -24,6 +24,7 @@ for my $case ([0,20884,0,0],[1,0,0,0],[1,20884,0,1],[2,20884,0,0],[1,69311,0,1],
     is($denied, 1-$want, 'feedback');
     $held=0;
     EVENT_CLICKDOOR();
-    is($moves,2*$want,'keyring on second click');
+    is($moves,2*$want,'second click');
+    is_deeply({%$client},{},'no key grants');
 }
 done_testing;

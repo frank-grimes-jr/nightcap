@@ -1,0 +1,122 @@
+id,name,classes,slots,group,hp,mana,healamt,attack
+4515,Cobalt Helm,1,4,class,60,0,0,5
+4516,Cobalt Breastplate,1,131072,class,130,0,0,15
+4517,Cobalt Vambraces,1,128,class,60,0,0,5
+4518,Cobalt Bracer,1,1536,class,60,0,0,5
+4519,Cobalt Gauntlets,1,4096,class,60,0,0,5
+4520,Cobalt Greaves,1,262144,class,105,0,0,10
+4521,Cobalt Boots,1,524288,class,60,0,0,5
+4522,Blood Ember Helm,16,4,class,55,40,0,5
+4523,Blood Ember Breastplate,16,131072,class,115,90,0,10
+4524,Blood Ember Vambraces,16,128,class,55,40,0,5
+4525,Blood Ember Bracer,16,1536,class,55,40,0,5
+4526,Blood Ember Gauntlets,16,4096,class,55,40,0,5
+4527,Blood Ember Greaves,16,262144,class,95,70,0,10
+4528,Blood Ember Boots,16,524288,class,55,40,0,5
+4529,Jaundiced Bone Helm,512,4,class,45,60,10,0
+4530,Jaundiced Bone Breastplate,512,131072,class,100,135,30,0
+4531,Jaundiced Bone Vambraces,512,128,class,45,60,10,0
+4532,Jaundiced Bone Bracer,512,1536,class,45,60,10,0
+4533,Jaundiced Bone Gauntlets,512,4096,class,45,60,10,0
+4534,Jaundiced Bone Greaves,512,262144,class,85,105,25,0
+4535,Jaundiced Bone Boots,512,524288,class,45,60,10,0
+4536,Tolan's Darkwood Helm,8,4,class,55,40,5,5
+4537,Tolan's Darkwood Breastplate,8,131072,class,115,90,20,10
+4538,Tolan's Darkwood Vambraces,8,128,class,55,40,5,5
+4539,Tolan's Darkwood Bracer,8,1536,class,55,40,5,5
+4540,Tolan's Darkwood Gauntlets,8,4096,class,55,40,5,5
+4541,Tolan's Darkwood Greaves,8,262144,class,95,70,15,10
+4542,Tolan's Darkwood Boots,8,524288,class,55,40,5,5
+4543,Deepwater Helm,4,4,class,55,40,5,5
+4544,Deepwater Breastplate,4,131072,class,115,90,20,10
+4545,Deepwater Vambraces,4,128,class,55,40,5,5
+4546,Deepwater Bracer,4,1536,class,55,40,5,5
+4547,Deepwater Gauntlets,4,4096,class,55,40,5,5
+4548,Deepwater Greaves,4,262144,class,95,70,15,10
+4549,Deepwater Boots,4,524288,class,55,40,5,5
+4550,Mrylokar's Helm,256,4,class,60,0,0,5
+4551,Mrylokar's Breastplate,256,131072,class,130,0,0,15
+4552,Mrylokar's Vambraces,256,128,class,60,0,0,5
+4553,Mrylokar's Bracer,256,1536,class,60,0,0,5
+4554,Mrylokar's Gauntlets,256,4096,class,60,0,0,5
+4555,Mrylokar's Greaves,256,262144,class,105,0,0,10
+4556,Mrylokar's Boots,256,524288,class,60,0,0,5
+4557,Singing Steel Helm,128,4,class,55,40,0,5
+4558,Singing Steel Breastplate,128,131072,class,115,90,0,10
+4559,Singing Steel Vambraces,128,128,class,55,40,0,5
+4560,Singing Steel Bracer,128,1536,class,55,40,0,5
+4561,Singing Steel Gauntlets,128,4096,class,55,40,0,5
+4562,Singing Steel Greaves,128,262144,class,95,70,0,10
+4563,Singing Steel Boots,128,524288,class,55,40,0,5
+4564,Donal's Helm of Mourning,2,4,class,45,60,10,0
+4565,Donal's Chestplate of Mourning,2,131072,class,100,135,30,0
+4566,Donal's Vambraces of Mourning,2,128,class,45,60,10,0
+4567,Donal's Bracer of Mourning,2,1536,class,45,60,10,0
+4568,Donal's Gauntlets of Mourning,2,4096,class,45,60,10,0
+4569,Donal's Leggings of Mourning,2,262144,class,85,105,25,0
+4570,Donal's Boots of Mourning,2,524288,class,45,60,10,0
+4571,Elder Spiritist's Helm,32,4,class,45,60,10,0
+4572,Elder Spiritist's Breastplate,32,131072,class,100,135,30,0
+4573,Elder Spiritist's Vambraces,32,128,class,45,60,10,0
+4574,Elder Spiritist's Bracer,32,1536,class,45,60,10,0
+4575,Elder Spiritist's Gauntlets,32,4096,class,45,60,10,0
+4576,Elder Spiritist's Greaves,32,262144,class,85,105,25,0
+4577,Elder Spiritist's Boots,32,524288,class,45,60,10,0
+5460,Wild Lord's Crown,16384,4,class,55,40,5,5
+5461,Wild Lord's Tunic,16384,131072,class,115,90,20,10
+5462,Wild Lord's Sleeves,16384,128,class,55,40,5,5
+5463,Wild Lord's Bracer,16384,1536,class,55,40,5,5
+5464,Wild Lord's Gauntlets,16384,4096,class,55,40,5,5
+5465,Wild Lord's Trousers,16384,262144,class,95,70,15,10
+5466,Wild Lord's Sandals,16384,524288,class,55,40,5,5
+55494,Bracer of Wrath,32768,1536,class,60,0,0,5
+55495,Tunic of Wrath,32768,131072,class,130,0,0,15
+55496,Gloves of Wrath,32768,4096,class,60,0,0,5
+55497,Leggings of Wrath,32768,262144,class,105,0,0,10
+55498,Coif of Wrath,32768,4,class,60,0,0,5
+55499,Boots of Wrath,32768,524288,class,60,0,0,5
+55500,Sleeves of Wrath,32768,128,class,60,0,0,5
+1610,Crescent Headband,64,4,crescent,15,0,0,0
+1611,Crescent Gi,64,131072,crescent,35,0,0,5
+1612,Crescent Arm Wraps,64,128,crescent,15,0,0,0
+1614,Crescent Fighting Gloves,64,4096,crescent,15,0,0,0
+1615,Crescent Pants,64,262144,crescent,25,0,0,5
+1616,Crescent Slippers,64,524288,crescent,15,0,0,0
+1414,Helot Skull Helm,15360,4,silk,35,50,0,0
+1608,Froglok Bonecaster's Robe,15360,131072,silk,65,90,0,0
+1629,Ghostly Robes,15360,131072,silk,65,90,0,0
+5819,Tanned Iksar Hide Leggings,15360,262144,silk,55,75,0,0
+62227,Burned Bone Bracelet,15360,1536,silk,35,50,0,0
+1606,Mana Robe,15360,131072,raid,90,135,0,0
+1624,Tolapumj's Robe,15360,131072,raid,90,135,0,0
+1626,Poisoned Mantle,50143,64,raid,80,50,0,10
+1627,Cloak of Piety,65535,256,raid,75,100,25,0
+4132,Incarnadine Helm,17,4,raid,80,50,0,10
+4133,Incarnadine Breastplate,17,131072,raid,120,50,0,10
+4138,Incarnadine Boots,17,524288,raid,80,50,0,10
+4582,Ancient Shissar Gauntlet,15360,4096,raid,55,95,0,0
+5624,Palladium Axe,1,8192,raid,80,0,0,10
+5708,Di'zok Imperial Katana,32797,8192,raid,80,50,0,10
+5840,Argent Protector,32797,8192,raid,80,50,0,10
+5841,Shard of Night,16,8192,raid,80,50,0,10
+6478,Undead Dragon Sinew,65384,1728,raid,80,50,0,10
+6606,Runed Morning Star,1023,24576,raid,65,60,15,5
+6674,Diamond Encrusted Staff,2048,8192,raid,55,95,0,0
+6675,Nightshade Scented Staff,1024,8192,raid,55,95,0,0
+6676,Shissar Nullifier Staff,8192,8192,raid,55,95,0,0
+6677,Shissar Guardian Staff,4096,8192,raid,55,95,0,0
+6678,Waters of Impenetrable Aura,2,8192,raid,75,100,25,0
+6679,Lycanthropic Staff,32,8192,raid,75,100,25,0
+7276,Trakanon's Tooth,32665,8192,raid,80,50,0,10
+9206,Insignia Protector,15360,16384,raid,55,95,0,0
+10383,Rod of Oblations,15906,8192,raid,75,100,25,0
+11584,Dragon Hero Bracer,50143,1536,raid,80,50,0,10
+11585,Shield of the Red Dragon,959,16384,raid,100,60,15,5
+11586,Shield of the White Dragon,959,16384,raid,100,60,15,5
+11587,Shield of the Green Dragon,959,16384,raid,100,60,15,5
+11588,Shield of the Water Dragon,959,16384,raid,100,60,15,5
+11668,Vibrating Gauntlets of Infuse,2,4096,raid,75,100,25,0
+14709,Necklace of Superiority,65535,32,raid,65,60,15,5
+62233,Wrapped Leggings of the Berserker,16480,262144,raid,80,50,0,10
+62238,Meshed Mail of Audacity,33544,131072,raid,120,50,0,10
+62241,Acid Etched Girdle,65535,1048576,raid,65,60,15,5
