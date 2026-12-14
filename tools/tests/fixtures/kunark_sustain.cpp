@@ -22,4 +22,15 @@ int main()
 		assert(Recast(id, 20, 5) == 50 && Recast(id, 70, 10) == 70);
 	}
 	assert(Recast(4670, 0, 5) == 0 && Recast(5938, 0, 5) == 0);
+	assert(RemedyCost(167, 34.99f) == 134 && RemedyCost(167, 35) == 167 && RemedyCost(0, 1) == 0);
+	assert(EvasiveAccuracy(-1) == -1 && EvasiveAccuracy(100) == 122 && DefensiveOffset == 30);
+	for (int f = 0; f <= 125; ++f) {
+		for (int g = 0; g <= 125; ++g) {
+			int first = f, second = g;
+			LimitStun(first, second);
+			assert(first <= f && second <= g && first >= 0 && second >= 0);
+			assert(first * 100 + second * (100 - first) <= 8500);
+			if (f * 100 + g * (100 - f) <= 8500) { assert(first == f && second == g); }
+		}
+	}
 }

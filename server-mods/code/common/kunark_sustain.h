@@ -5,6 +5,7 @@
 #include <iterator>
 
 class Client;
+class Mob;
 namespace KunarkSustain {
 // Keep aligned with the reviewed item families in docs/qa/kunark/combat.csv.
 inline constexpr uint32_t Families[] = {
@@ -55,5 +56,26 @@ inline int Recast(uint32_t spell, int existing, int pieces)
 	return spell == 4499 || spell == 4503 ? std::max(existing, 10 * Points(pieces)) : existing;
 }
 
+// General and frontal stun saves roll independently. Cap the probability
+// of either succeeding, without increasing a weaker second save.
+inline void LimitStun(int &frontal, int &general)
+{
+	frontal = std::min(frontal, 85);
+	const int first = std::max(0, frontal);
+	general = std::min(general, (85 - first) * 100 / (100 - first));
+}
+
+inline int RemedyCost(int mana, float hp)
+{
+	return hp < 35 && mana > 0 ? mana - mana / 5 : mana;
+}
+
+inline int EvasiveAccuracy(int accuracy)
+{
+	return accuracy > 0 ? static_cast<int>(static_cast<int64_t>(accuracy) * 122 / 100) : accuracy;
+}
+
+inline constexpr int DefensiveOffset = 30;
+bool Encounter(Client *c, Mob *opponent);
 int Equipped(Client *c);
 }

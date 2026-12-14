@@ -793,25 +793,33 @@ int64 Client::CalcBaseManaRegen()
 	return regen;
 }
 
-int KunarkSustain::Equipped(Client *c)
+bool KunarkSustain::Encounter(Client *c, Mob *opponent)
 {
 	if (!c || !zone || RuleI(Expansion, CurrentExpansion) != 1 || zone->GetInstanceVersion() != 0 ||
 		c->GetLevel() <= 50 || c->GetLevel() > 60 || !c->GetAggroCount()) {
 		return 0;
 	}
 	const auto area = zone->GetZoneID();
-	if (area < 86 || area > 108 || NightcapProgression::EffectiveEra(c) != 1) { return 0; }
+	if (area < 86 || area > 108 || NightcapProgression::EffectiveEra(c) != 1) { return false; }
+	auto engaged = [area, c](Mob *npc) {
+		return npc && npc->IsNPC() && Raid(area, npc->GetNPCTypeID()) && npc->CheckAggro(c);
+	};
+	if (opponent) { return engaged(opponent); }
 	for (const auto &entry : entity_list.GetNPCList()) {
-		auto *npc = entry.second;
-		if (!npc || !Raid(area, npc->GetNPCTypeID()) || !npc->CheckAggro(c)) { continue; }
-		int pieces = 0;
-		for (int slot = EQ::invslot::slotCharm; slot <= EQ::invslot::slotWaist; ++slot) {
-			auto *item = c->GetInv().GetItem(slot);
-			if (item && EligibleItem(item->GetID()) && ++pieces == 5) { break; }
-		}
-		return pieces;
+		if (engaged(entry.second)) { return true; }
 	}
-	return 0;
+	return false;
+}
+
+int KunarkSustain::Equipped(Client *c)
+{
+	if (!Encounter(c, nullptr)) { return 0; }
+	int pieces = 0;
+	for (int slot = EQ::invslot::slotCharm; slot <= EQ::invslot::slotWaist; ++slot) {
+		auto *item = c->GetInv().GetItem(slot);
+		if (item && EligibleItem(item->GetID()) && ++pieces == 5) { break; }
+	}
+	return pieces;
 }
 
 int64 Client::CalcManaRegen(bool bCombat)

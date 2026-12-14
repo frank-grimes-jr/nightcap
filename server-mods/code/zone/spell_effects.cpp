@@ -31,6 +31,7 @@
 #include "common/misc_functions.h"
 #include "common/rulesys.h"
 #include "common/spdat.h"
+#include "common/kunark_sustain.h"
 #include "zone/bot.h"
 #include "zone/lua_parser.h"
 #include "zone/quest_parser_collection.h"
@@ -810,6 +811,9 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 					int stun_resist = itembonuses.StunResist+spellbonuses.StunResist;
 					if (IsClient() || IsBot()) {
 						stun_resist += aabonuses.StunResist;
+						if (IsClient() && caster && KunarkSustain::Encounter(CastToClient(), caster)) {
+							stun_resist = std::min(stun_resist, 85);
+						}
 					}
 
 					if (stun_resist <= 0 || zone->random.Int(0,99) >= stun_resist) {

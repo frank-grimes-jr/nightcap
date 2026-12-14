@@ -29,6 +29,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 #include "common/misc_functions.h"
 #include "common/nightcap_melee.h"
 #include "common/spdat.h"
+#include "common/kunark_sustain.h"
 #include "common/spell_class_catalog.h"
 #include "common/strings.h"
 #include "zone/bot.h"
@@ -412,6 +413,13 @@ bool Mob::CheckHitChance(Mob* other, DamageHitInfo &hit)
 	auto accuracy = hit.tohit;
 	if (accuracy == -1)
 		return true;
+
+	// Recover part of Evasive's accuracy penalty against the raid opponent only.
+	if (attacker->IsClient() && hit.skill != EQ::skills::SkillArchery &&
+		hit.skill != EQ::skills::SkillThrowing && attacker->FindBuff(4503) &&
+		KunarkSustain::Encounter(attacker->CastToClient(), defender)) {
+		accuracy = KunarkSustain::EvasiveAccuracy(accuracy);
+	}
 
 	// so now we roll!
 	// relevant dev quote:
@@ -1638,6 +1646,9 @@ void Mob::DoAttackWithWeaponModifiers(Mob *other, DamageHitInfo &hit, ExtraAttac
 				if (zone->random.Roll(RuleI(Combat, StunChance))) {
 					int stun_resist2 = other->spellbonuses.FrontalStunResist + other->itembonuses.FrontalStunResist + other->aabonuses.FrontalStunResist;
 					int stun_resist = other->spellbonuses.StunResist + other->itembonuses.StunResist + other->aabonuses.StunResist;
+					if (KunarkSustain::Encounter(other->CastToClient(), this)) {
+						KunarkSustain::LimitStun(stun_resist2, stun_resist);
+					}
 					if (zone->random.Roll(stun_resist2)) {
 						other->FilteredMessageString(
 							this,
@@ -4599,11 +4610,11 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 				// SpellEffect::FrontalStunResist description says any angle now a days
 				int stun_resist2 = spellbonuses.FrontalStunResist + itembonuses.FrontalStunResist +
 					aabonuses.FrontalStunResist;
+				int stun_resist = spellbonuses.StunResist + itembonuses.StunResist + aabonuses.StunResist;
+				if (IsClient() && attacker && KunarkSustain::Encounter(CastToClient(), attacker)) {
+					KunarkSustain::LimitStun(stun_resist2, stun_resist);
+				}
 				if (zone->random.Int(1, 100) > stun_resist2) {
-					// stun resist 2 failed
-					// time to check SpellEffect::StunResist and mod2 stun resist
-					int stun_resist =
-						spellbonuses.StunResist + itembonuses.StunResist + aabonuses.StunResist;
 					if (zone->random.Int(0, 100) >= stun_resist) {
 						// did stun
 						// nothing else to check!
@@ -5933,6 +5944,11 @@ void Mob::ApplyMeleeDamageMods(uint16 skill, int64 &damage, Mob *defender, Extra
 {
 	int64 damage_bonus_mod = 0;
 	damage_bonus_mod += GetMeleeDamageMod_SE(skill);
+	if (IsClient() && defender && skill != EQ::skills::SkillArchery &&
+		skill != EQ::skills::SkillThrowing && FindBuff(4499) &&
+		KunarkSustain::Encounter(CastToClient(), defender)) {
+		damage_bonus_mod += KunarkSustain::DefensiveOffset;
+	}
 	damage_bonus_mod += GetMeleeDmgPositionMod(defender);
 
 	if (opts) {

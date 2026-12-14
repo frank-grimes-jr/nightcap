@@ -1,0 +1,169 @@
+phase,profile,plan,boss,wins,deaths,timeouts,median_seconds,median_boss_hp_pct,median_final_mana
+pre,Monk,cap,All,3,1,14,600.0,18.13,4225.0
+pre,Monk,cap,Druushk,0,0,3,600.0,11.39,3005.0
+pre,Monk,cap,Hoshkar,0,0,3,600.0,59.85,5225.0
+pre,Monk,cap,Nexona,0,0,3,600.0,22.46,173.0
+pre,Monk,cap,Phara Dar,0,0,3,600.0,21.61,6132.0
+pre,Monk,cap,Silverwing,3,0,0,492.0,0.0,5899.0
+pre,Monk,cap,Xygoz,0,1,2,600.0,17.41,141.0
+pre,Monk,def,All,0,5,13,600.0,51.54,5443.5
+pre,Monk,def,Druushk,0,0,3,600.0,32.25,3089.0
+pre,Monk,def,Hoshkar,0,0,3,600.0,69.37,5969.0
+pre,Monk,def,Nexona,0,1,2,600.0,47.2,1106.0
+pre,Monk,def,Phara Dar,0,2,1,389.5,76.0,7306.0
+pre,Monk,def,Silverwing,0,0,3,600.0,4.31,5453.0
+pre,Monk,def,Xygoz,0,2,1,432.55,57.64,3700.0
+pre,Monk,dodge,All,0,0,18,600.0,39.67,5488.0
+pre,Monk,dodge,Druushk,0,0,3,600.0,34.54,4040.0
+pre,Monk,dodge,Hoshkar,0,0,3,600.0,80.84,6936.0
+pre,Monk,dodge,Nexona,0,0,3,600.0,42.38,1622.0
+pre,Monk,dodge,Phara Dar,0,0,3,600.0,45.62,6517.0
+pre,Monk,dodge,Silverwing,0,0,3,600.0,6.2,6338.0
+pre,Monk,dodge,Xygoz,0,0,3,600.0,38.19,2396.0
+pre,Monk,evade,All,0,2,16,600.0,47.46,6186.5
+pre,Monk,evade,Druushk,0,0,3,600.0,33.5,4040.0
+pre,Monk,evade,Hoshkar,0,0,3,600.0,72.16,6974.0
+pre,Monk,evade,Nexona,0,1,2,600.0,50.82,1785.0
+pre,Monk,evade,Phara Dar,0,0,3,600.0,56.24,7056.0
+pre,Monk,evade,Silverwing,0,0,3,600.0,6.2,6485.0
+pre,Monk,evade,Xygoz,0,1,2,600.0,40.06,3252.0
+pre,Monk,fast,All,3,3,12,600.0,18.52,4225.0
+pre,Monk,fast,Druushk,0,0,3,600.0,11.39,3005.0
+pre,Monk,fast,Hoshkar,0,0,3,600.0,59.85,5225.0
+pre,Monk,fast,Nexona,0,1,2,600.0,18.94,106.0
+pre,Monk,fast,Phara Dar,0,1,2,600.0,30.26,6102.0
+pre,Monk,fast,Silverwing,3,0,0,492.0,0.0,5899.0
+pre,Monk,fast,Xygoz,0,1,2,600.0,13.24,483.0
+pre,Monk,plain,All,3,4,11,600.0,32.27,5261.5
+pre,Monk,plain,Druushk,0,0,3,600.0,12.28,2899.0
+pre,Monk,plain,Hoshkar,0,0,3,600.0,59.85,5225.0
+pre,Monk,plain,Nexona,0,2,1,312.0,67.35,5143.0
+pre,Monk,plain,Phara Dar,0,1,2,600.0,43.21,6159.0
+pre,Monk,plain,Silverwing,3,0,0,492.0,0.0,5899.0
+pre,Monk,plain,Xygoz,0,1,2,600.0,25.41,1296.0
+pre,Monk,protect,All,0,3,15,600.0,41.91,5232.0
+pre,Monk,protect,Druushk,0,0,3,600.0,30.46,3032.0
+pre,Monk,protect,Hoshkar,0,0,3,600.0,69.37,5822.0
+pre,Monk,protect,Nexona,0,2,1,599.35,44.76,445.0
+pre,Monk,protect,Phara Dar,0,0,3,600.0,44.7,5811.0
+pre,Monk,protect,Silverwing,0,0,3,600.0,4.56,5453.0
+pre,Monk,protect,Xygoz,0,1,2,600.0,36.27,1546.0
+pre,Wizard,cap,All,0,18,0,358.75,40.33,126.0
+pre,Wizard,cap,Druushk,0,3,0,343.3,34.36,103.0
+pre,Wizard,cap,Hoshkar,0,3,0,403.85,40.4,121.0
+pre,Wizard,cap,Nexona,0,3,0,328.0,53.54,152.0
+pre,Wizard,cap,Phara Dar,0,3,0,385.4,47.02,150.0
+pre,Wizard,cap,Silverwing,0,3,0,387.45,14.46,129.0
+pre,Wizard,cap,Xygoz,0,3,0,341.15,38.52,85.0
+pre,Wizard,fast,All,0,18,0,356.7,41.01,122.5
+pre,Wizard,fast,Druushk,0,3,0,356.7,35.43,87.0
+pre,Wizard,fast,Hoshkar,0,3,0,397.7,46.88,91.0
+pre,Wizard,fast,Nexona,0,3,0,330.05,52.73,158.0
+pre,Wizard,fast,Phara Dar,0,3,0,432.55,47.68,110.0
+pre,Wizard,fast,Silverwing,0,3,0,387.45,13.58,113.0
+pre,Wizard,fast,Xygoz,0,3,0,332.1,40.82,150.0
+pre,Wizard,steady,All,0,18,0,355.68,46.61,140.5
+pre,Wizard,steady,Druushk,0,3,0,344.4,41.31,123.0
+pre,Wizard,steady,Hoshkar,0,3,0,389.5,46.88,146.0
+pre,Wizard,steady,Nexona,0,3,0,334.15,49.0,95.0
+pre,Wizard,steady,Phara Dar,0,3,0,405.9,47.68,158.0
+pre,Wizard,steady,Silverwing,0,3,0,391.55,13.78,162.0
+pre,Wizard,steady,Xygoz,0,3,0,325.95,46.42,111.0
+post,Monk,cap,All,3,2,13,600.0,18.92,4225.0
+post,Monk,cap,Druushk,0,0,3,600.0,11.39,3034.0
+post,Monk,cap,Hoshkar,0,0,3,600.0,59.85,5225.0
+post,Monk,cap,Nexona,0,1,2,600.0,22.46,542.0
+post,Monk,cap,Phara Dar,0,0,3,600.0,27.33,5642.0
+post,Monk,cap,Silverwing,3,0,0,492.0,0.0,5899.0
+post,Monk,cap,Xygoz,0,1,2,600.0,17.83,199.0
+post,Monk,def,All,3,5,10,600.0,43.22,5535.0
+post,Monk,def,Druushk,0,0,3,600.0,22.48,3089.0
+post,Monk,def,Hoshkar,0,0,3,600.0,64.28,5969.0
+post,Monk,def,Nexona,0,1,2,600.0,38.64,1106.0
+post,Monk,def,Phara Dar,0,2,1,389.5,68.7,7306.0
+post,Monk,def,Silverwing,3,0,0,548.75,0.0,5680.0
+post,Monk,def,Xygoz,0,2,1,432.55,48.53,3700.0
+post,Monk,dodge,All,3,0,15,600.0,26.7,5407.5
+post,Monk,dodge,Druushk,0,0,3,600.0,22.37,4691.0
+post,Monk,dodge,Hoshkar,0,0,3,600.0,71.71,6621.0
+post,Monk,dodge,Nexona,0,0,3,600.0,33.59,1620.0
+post,Monk,dodge,Phara Dar,0,0,3,600.0,30.04,6811.0
+post,Monk,dodge,Silverwing,3,0,0,549.7,0.0,6542.0
+post,Monk,dodge,Xygoz,0,0,3,600.0,24.82,2634.0
+post,Monk,evade,All,3,1,14,600.0,32.5,5430.5
+post,Monk,evade,Druushk,0,0,3,600.0,22.37,4483.0
+post,Monk,evade,Hoshkar,0,0,3,600.0,73.38,6621.0
+post,Monk,evade,Nexona,0,0,3,600.0,35.38,1875.0
+post,Monk,evade,Phara Dar,0,1,2,600.0,46.95,7056.0
+post,Monk,evade,Silverwing,3,0,0,548.5,0.0,6468.0
+post,Monk,evade,Xygoz,0,0,3,600.0,26.61,2690.0
+post,Monk,fast,All,3,3,12,600.0,18.52,4225.0
+post,Monk,fast,Druushk,0,0,3,600.0,11.39,3034.0
+post,Monk,fast,Hoshkar,0,0,3,600.0,59.85,5225.0
+post,Monk,fast,Nexona,0,1,2,600.0,18.94,164.0
+post,Monk,fast,Phara Dar,0,1,2,600.0,30.26,6131.0
+post,Monk,fast,Silverwing,3,0,0,492.0,0.0,5899.0
+post,Monk,fast,Xygoz,0,1,2,600.0,13.24,570.0
+post,Monk,plain,All,3,4,11,600.0,32.27,5261.5
+post,Monk,plain,Druushk,0,0,3,600.0,12.28,2899.0
+post,Monk,plain,Hoshkar,0,0,3,600.0,59.85,5225.0
+post,Monk,plain,Nexona,0,2,1,312.0,67.35,5143.0
+post,Monk,plain,Phara Dar,0,1,2,600.0,43.21,6159.0
+post,Monk,plain,Silverwing,3,0,0,492.0,0.0,5899.0
+post,Monk,plain,Xygoz,0,1,2,600.0,25.41,1296.0
+post,Monk,protect,All,3,2,13,600.0,32.89,5297.0
+post,Monk,protect,Druushk,0,0,3,600.0,20.84,3061.0
+post,Monk,protect,Hoshkar,0,0,3,600.0,64.28,5851.0
+post,Monk,protect,Nexona,0,1,2,600.0,35.31,503.0
+post,Monk,protect,Phara Dar,0,0,3,600.0,35.99,5869.0
+post,Monk,protect,Silverwing,3,0,0,554.5,0.0,5771.0
+post,Monk,protect,Xygoz,0,1,2,600.0,26.89,1637.0
+post,Wizard,cap,All,0,18,0,366.95,37.2,133.5
+post,Wizard,cap,Druushk,0,3,0,356.7,31.66,115.0
+post,Wizard,cap,Hoshkar,0,3,0,403.85,43.29,151.0
+post,Wizard,cap,Nexona,0,3,0,338.25,46.81,122.0
+post,Wizard,cap,Phara Dar,0,3,0,420.15,46.4,145.0
+post,Wizard,cap,Silverwing,0,3,0,397.7,15.31,169.0
+post,Wizard,cap,Xygoz,0,3,0,336.2,34.81,98.0
+post,Wizard,fast,All,0,18,0,351.58,34.98,133.0
+post,Wizard,fast,Druushk,0,3,0,340.3,35.11,133.0
+post,Wizard,fast,Hoshkar,0,3,0,405.9,38.29,118.0
+post,Wizard,fast,Nexona,0,3,0,299.3,47.78,136.0
+post,Wizard,fast,Phara Dar,0,3,0,460.85,39.98,148.0
+post,Wizard,fast,Silverwing,0,3,0,403.85,14.67,119.0
+post,Wizard,fast,Xygoz,0,3,0,315.7,34.6,111.0
+post,Wizard,steady,All,0,18,0,346.45,37.97,130.5
+post,Wizard,steady,Druushk,0,3,0,340.3,34.01,133.0
+post,Wizard,steady,Hoshkar,0,3,0,371.05,40.18,124.0
+post,Wizard,steady,Nexona,0,3,0,305.45,45.59,145.0
+post,Wizard,steady,Phara Dar,0,3,0,412.05,47.71,110.0
+post,Wizard,steady,Silverwing,0,3,0,389.5,14.67,145.0
+post,Wizard,steady,Xygoz,0,3,0,323.9,31.43,126.0
+long,Monk,dodge,All,6,6,6,743.38,10.16,4473.5
+long,Monk,dodge,Druushk,2,1,0,750.1,0.0,2752.0
+long,Monk,dodge,Hoshkar,0,0,3,900.0,52.68,5173.0
+long,Monk,dodge,Nexona,0,3,0,701.1,21.55,127.0
+long,Monk,dodge,Phara Dar,0,0,3,900.0,10.87,7645.0
+long,Monk,dodge,Silverwing,3,0,0,549.7,0.0,6542.0
+long,Monk,dodge,Xygoz,1,2,0,736.65,9.32,1676.0
+long,Monk,fast,All,6,7,5,651.9,7.43,2530.5
+long,Monk,fast,Druushk,3,0,0,685.3,0.0,1810.0
+long,Monk,fast,Hoshkar,0,0,3,900.0,41.7,3407.0
+long,Monk,fast,Nexona,0,3,0,604.95,17.34,154.0
+long,Monk,fast,Phara Dar,0,1,2,900.0,5.54,6684.0
+long,Monk,fast,Silverwing,3,0,0,492.0,0.0,5899.0
+long,Monk,fast,Xygoz,0,3,0,645.9,9.32,133.0
+long,Monk,mend,All,6,7,5,667.27,9.16,3108.5
+long,Monk,mend,Druushk,1,2,0,642.1,9.1,2372.0
+long,Monk,mend,Hoshkar,0,0,3,900.0,48.27,3353.0
+long,Monk,mend,Nexona,0,3,0,666.25,16.31,143.0
+long,Monk,mend,Phara Dar,1,0,2,900.0,4.86,5661.0
+long,Monk,mend,Silverwing,3,0,0,503.75,0.0,5364.0
+long,Monk,mend,Xygoz,1,2,0,639.85,9.31,116.0
+long,Monk,protect,All,5,7,6,754.0,12.81,4185.5
+long,Monk,protect,Druushk,2,1,0,789.7,0.0,1127.0
+long,Monk,protect,Hoshkar,0,0,3,900.0,51.41,4222.0
+long,Monk,protect,Nexona,0,3,0,606.8,34.28,112.0
+long,Monk,protect,Phara Dar,0,0,3,900.0,14.7,5399.0
+long,Monk,protect,Silverwing,3,0,0,554.5,0.0,5771.0
+long,Monk,protect,Xygoz,0,3,0,711.35,9.98,112.0

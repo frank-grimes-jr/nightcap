@@ -1,3 +1,10 @@
+## December 14, 2026 · Private Kunark raid trials
+
+[Combat results and rollback](docs/qa/kunark/raid-balance.md) cover the private zone update for
+stun stacking, emergency Remedy and discipline damage. Four dragons fell across
+72 extended trials after 360 matched fights. Nexona and Hoshkar remain open.
+No encounter edits or shared release. Saved VP login passed. Player QA pending.
+
 ## December 14, 2026 · Private Kunark sustain
 
 [Private trial results](docs/qa/kunark/sustain.md) cover a zone-only change. Up to five

@@ -523,6 +523,12 @@ bool Mob::DoCastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 	// We don't get actual mana cost here, that's done when we consume the mana
 	if (mana_cost == -1) {
 		mana_cost = spell.mana;
+		// Snapshot emergency eligibility at the gem request, before ordinary focus.
+		if (spell_id == 1518 && IsClient() && slot < CastingSlot::MaxGems &&
+			target_id == GetID() && GetHPRatio() < 35 &&
+			KunarkSustain::Encounter(CastToClient(), nullptr)) {
+			mana_cost = KunarkSustain::RemedyCost(mana_cost, GetHPRatio());
+		}
 	}
 
 	// mana is checked for clients on the frontend. we need to recheck it for NPCs though
