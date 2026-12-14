@@ -44,7 +44,7 @@ inline bool Raid(uint32_t zone_id, uint32_t npc)
 }
 
 inline int Points(int pieces) { return std::clamp(pieces, 0, 5); }
-inline int Mana(int pieces) { return 3 * Points(pieces); }
+inline int Mana(int pieces) { return 5 * Points(pieces); }
 inline float Channel(float chance, int pieces)
 {
 	// Never erase better AA or focus results. Movement still applies afterwards.
@@ -77,5 +77,32 @@ inline int EvasiveAccuracy(int accuracy)
 
 inline constexpr int DefensiveOffset = 30;
 bool Encounter(Client *c, Mob *opponent);
-int Equipped(Client *c);
+int Equipped(Client *c, Mob *opponent = nullptr);
+
+// Stock spells reviewed for the single-target Kunark rotations.
+inline bool Direct(uint16_t id)
+{
+	return id == 71 || id == 510 || id == 671 || id == 1586 || id == 1607 ||
+		id == 1613 || id == 1618 || id == 1637 || id == 1640 || id == 1658 ||
+		id == 1661 || id == 1663 || id == 1698 || id == 1769 || id == 1638;
+}
+inline bool Periodic(uint16_t id)
+{
+	return id == 259 || id == 436 || id == 1508 || id == 1590 || id == 1601 ||
+		id == 1615 || id == 1620;
+}
+inline bool Support(uint16_t id)
+{
+	return id == 9 || id == 15 || id == 17 || id == 95 || id == 96 || id == 1518 || id == 1519;
+}
+inline int Preserve(int cost, int pieces, bool support)
+{
+	return cost > 0 ? cost - cost * Points(pieces) * (support ? 3 : 5) / 100 : cost;
+}
+inline int64_t SpellDamage(int64_t value, int pieces)
+{
+	return value < 0 ? value + value * Points(pieces) * 4 / 100 : value;
+}
+inline int Melee(int pieces) { return Points(pieces) * 2; }
+inline bool Elemental(uint16_t id) { return id >= 1671 && id <= 1678; }
 }

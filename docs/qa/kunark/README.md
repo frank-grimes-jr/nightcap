@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 14, 2026 · Private Kunark combat and cures
+
+[Combined trials](combined.md) cover gear-based raid mana, spell and melee scaling,
+elemental pets and one-counter cure assistance. The private zone uses the same
+client and caches. Across 234 trials, only Monk and Necromancer variants killed
+Nexona. No boss changes or shared release. Manual QA remains open.
+
 ## December 14, 2026 · Private Kunark raid trials
 
 [Combat results and rollback](raid-balance.md) cover the private zone update for

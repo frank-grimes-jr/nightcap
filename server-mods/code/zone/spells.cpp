@@ -524,10 +524,16 @@ bool Mob::DoCastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 	if (mana_cost == -1) {
 		mana_cost = spell.mana;
 		// Snapshot emergency eligibility at the gem request, before ordinary focus.
-		if (spell_id == 1518 && IsClient() && slot < CastingSlot::MaxGems &&
-			target_id == GetID() && GetHPRatio() < 35 &&
-			KunarkSustain::Encounter(CastToClient(), nullptr)) {
-			mana_cost = KunarkSustain::RemedyCost(mana_cost, GetHPRatio());
+		if (IsClient() && slot < CastingSlot::MaxGems && mana_cost > 0) {
+			const bool support = target_id == GetID() && KunarkSustain::Support(spell_id);
+			auto *opponent = !support && (KunarkSustain::Direct(spell_id) || KunarkSustain::Periodic(spell_id))
+				? entity_list.GetMob(target_id) : nullptr;
+			if (support || opponent) {
+				if (support && spell_id == 1518 && KunarkSustain::Encounter(CastToClient(), nullptr)) {
+					mana_cost = KunarkSustain::RemedyCost(mana_cost, GetHPRatio());
+				}
+				mana_cost = KunarkSustain::Preserve(mana_cost, KunarkSustain::Equipped(CastToClient(), opponent), support);
+			}
 		}
 	}
 

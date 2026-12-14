@@ -5944,10 +5944,19 @@ void Mob::ApplyMeleeDamageMods(uint16 skill, int64 &damage, Mob *defender, Extra
 {
 	int64 damage_bonus_mod = 0;
 	damage_bonus_mod += GetMeleeDamageMod_SE(skill);
-	if (IsClient() && defender && skill != EQ::skills::SkillArchery &&
-		skill != EQ::skills::SkillThrowing && FindBuff(4499) &&
-		KunarkSustain::Encounter(CastToClient(), defender)) {
-		damage_bonus_mod += KunarkSustain::DefensiveOffset;
+	if (zone && defender && defender->IsNPC() && KunarkSustain::Raid(zone->GetZoneID(), defender->GetNPCTypeID()) &&
+		skill != EQ::skills::SkillArchery && skill != EQ::skills::SkillThrowing) {
+		if (IsClient()) {
+			damage_bonus_mod += KunarkSustain::Melee(KunarkSustain::Equipped(CastToClient(), defender));
+			if (FindBuff(4499) && KunarkSustain::Encounter(CastToClient(), defender)) {
+				damage_bonus_mod += KunarkSustain::DefensiveOffset;
+			}
+		} else if (IsNPC() && IsPet() && KunarkSustain::Elemental(CastToNPC()->GetPetSpellID())) {
+			auto *owner = GetNightcapPetOwner();
+			if (owner && owner->IsClient()) {
+				damage_bonus_mod += KunarkSustain::Melee(KunarkSustain::Equipped(owner->CastToClient(), defender));
+			}
+		}
 	}
 	damage_bonus_mod += GetMeleeDmgPositionMod(defender);
 

@@ -2104,6 +2104,14 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 							continue;
 						if (CalculatePoisonCounters(buffs[j].spellid) == 0)
 							continue;
+						// Finish one nearly cleared raid debuff without carrying extra counters forward.
+						if (caster == this && IsClient() && spell_id == 95 && effect_value > 0 &&
+							buffs[j].counters == static_cast<uint32>(effect_value + 1)) {
+							auto *source = entity_list.GetMob(buffs[j].casterid);
+							if (source && KunarkSustain::Equipped(CastToClient(), source) > 0) {
+								++effect_value;
+							}
+						}
 						if (effect_value >= static_cast<int>(buffs[j].counters)) {
 							if (caster) {
 								caster->Message(Chat::Spells,"You have cured your target of %s!",spells[buffs[j].spellid].name);
@@ -2137,6 +2145,14 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 							continue;
 						if (CalculateDiseaseCounters(buffs[j].spellid) == 0)
 							continue;
+						// Finish one nearly cleared raid debuff without carrying extra counters forward.
+						if (caster == this && IsClient() && spell_id == 96 && effect_value > 0 &&
+							buffs[j].counters == static_cast<uint32>(effect_value + 1)) {
+							auto *source = entity_list.GetMob(buffs[j].casterid);
+							if (source && KunarkSustain::Equipped(CastToClient(), source) > 0) {
+								++effect_value;
+							}
+						}
 						if (effect_value >= static_cast<int>(buffs[j].counters))
 						{
 							if (caster) {

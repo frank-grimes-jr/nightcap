@@ -811,9 +811,9 @@ bool KunarkSustain::Encounter(Client *c, Mob *opponent)
 	return false;
 }
 
-int KunarkSustain::Equipped(Client *c)
+int KunarkSustain::Equipped(Client *c, Mob *opponent)
 {
-	if (!Encounter(c, nullptr)) { return 0; }
+	if (!Encounter(c, opponent)) { return 0; }
 	int pieces = 0;
 	for (int slot = EQ::invslot::slotCharm; slot <= EQ::invslot::slotWaist; ++slot) {
 		auto *item = c->GetInv().GetItem(slot);

@@ -1,0 +1,235 @@
+plan,profile,primary,boss,seed,result,seconds,left_pct,mana,dps,net,melee,direct,dots,pet,cure,superior,remedy
+combinedruns,Magician,1661,Silverwing,1,npc_death,308.5,0.0,2154,559.2,497.6,58694,97812,0,13786,0,21,1
+combinedruns,Magician,1661,Silverwing,2,npc_death,318.4,0.0,1474,544.2,482.1,62128,94121,0,12595,0,24,0
+combinedruns,Magician,1661,Silverwing,3,npc_death,244.9,0.0,3364,688.9,626.8,49193,102665,0,13162,0,16,0
+combinedruns,Magician,1661,Phara Dar,1,npc_death,576.6,0.0,1302,447.5,332.1,83521,157536,0,8847,0,24,1
+combinedruns,Magician,1661,Phara Dar,2,timeout,900.0,2.9,1258,321.8,206.7,135688,135563,0,9505,0,38,0
+combinedruns,Magician,1661,Phara Dar,3,timeout,900.0,20.4,1135,284.5,169.4,145061,98791,0,5544,0,51,1
+combinedruns,Magician,1661,Xygoz,1,npc_death,555.2,0.0,318,337.3,260.3,86892,86612,0,7142,0,53,7
+combinedruns,Magician,1661,Xygoz,2,player_death,541.2,8.1,192,322.6,245.3,77251,85096,0,4165,0,59,1
+combinedruns,Magician,1661,Xygoz,3,npc_death,554.0,0.0,145,338.0,260.8,87707,82512,0,6747,0,55,8
+combinedruns,Magician,1661,Druushk,1,npc_death,379.3,0.0,1077,486.2,412.6,64149,108993,0,6842,0,34,1
+combinedruns,Magician,1661,Druushk,2,npc_death,323.9,0.0,1474,556.8,483.2,54941,102425,0,17096,0,27,1
+combinedruns,Magician,1661,Druushk,3,npc_death,541.3,0.0,154,363.1,289.1,91671,90902,0,9561,0,44,5
+combinedruns,Magician,1661,Nexona,1,player_death,537.1,12.0,97,331.8,249.9,85184,85370,0,1037,0,56,7
+combinedruns,Magician,1661,Nexona,2,player_death,538.4,21.0,142,305.5,223.7,81147,74936,0,279,0,60,5
+combinedruns,Magician,1661,Nexona,3,player_death,541.2,14.2,83,324.0,241.8,83534,83755,0,707,0,55,4
+combinedruns,Magician,1661,Hoshkar,1,npc_death,523.0,0.0,592,368.6,289.7,87864,95032,0,4732,9,39,0
+combinedruns,Magician,1661,Hoshkar,2,npc_death,499.85,0.0,616,381.6,303.1,82141,94041,0,9427,11,38,0
+combinedruns,Magician,1661,Hoshkar,3,npc_death,416.2,0.0,802,442.4,364.0,72160,97213,0,8879,7,29,0
+combinedruns,Monk,0,Silverwing,1,npc_death,464.75,0.0,7351,392.4,330.3,180938,0,0,0,0,35,1
+combinedruns,Monk,0,Silverwing,2,npc_death,478.9,0.0,7166,383.2,320.5,179915,0,0,0,0,36,3
+combinedruns,Monk,0,Silverwing,3,npc_death,430.75,0.0,7689,419.0,356.4,179759,0,0,0,0,31,1
+combinedruns,Monk,0,Phara Dar,1,npc_death,864.2,0.0,8451,336.6,221.6,287295,0,0,0,0,46,3
+combinedruns,Monk,0,Phara Dar,2,npc_death,862.65,0.0,9132,337.2,222.0,287295,0,0,0,0,40,2
+combinedruns,Monk,0,Phara Dar,3,timeout,900.0,1.1,8932,325.6,210.5,288028,0,0,0,0,44,1
+combinedruns,Monk,0,Xygoz,1,player_death,360.8,44.1,6677,300.8,223.9,105643,0,0,0,0,36,4
+combinedruns,Monk,0,Xygoz,2,npc_death,756.8,0.0,3824,268.6,190.9,198924,0,0,0,0,73,3
+combinedruns,Monk,0,Xygoz,3,npc_death,733.7,0.0,3538,274.5,196.9,196323,0,0,0,0,74,2
+combinedruns,Monk,0,Druushk,1,npc_death,632.5,0.0,4979,321.4,247.4,199695,0,0,0,0,61,0
+combinedruns,Monk,0,Druushk,2,npc_death,656.5,0.0,4374,312.4,238.4,200774,0,0,0,0,64,2
+combinedruns,Monk,0,Druushk,3,npc_death,632.75,0.0,4609,321.3,247.3,199695,0,0,0,0,61,2
+combinedruns,Monk,0,Nexona,1,npc_death,777.6,0.0,1204,278.4,196.1,212174,0,0,0,0,95,3
+combinedruns,Monk,0,Nexona,2,player_death,732.2,9.3,2955,271.5,188.9,192295,0,0,0,0,78,5
+combinedruns,Monk,0,Nexona,3,npc_death,772.8,0.0,1715,279.5,197.3,208790,0,0,0,0,89,1
+combinedruns,Monk,0,Hoshkar,1,npc_death,593.5,0.0,6026,334.5,255.3,193493,0,0,0,23,44,3
+combinedruns,Monk,0,Hoshkar,2,npc_death,537.85,0.0,7041,360.2,281.7,187972,0,0,0,12,38,1
+combinedruns,Monk,0,Hoshkar,3,npc_death,595.4,0.0,6127,333.5,254.5,191330,0,0,0,17,47,0
+combinedruns,Druid,671,Silverwing,1,npc_death,358.9,0.0,2236,490.2,427.7,70803,68962,30267,0,0,21,5
+combinedruns,Druid,671,Silverwing,2,npc_death,364.9,0.0,1959,483.1,420.7,73386,74699,28215,0,0,24,0
+combinedruns,Druid,671,Silverwing,3,npc_death,372.6,0.0,1665,474.2,412.0,76184,67508,30780,0,0,26,5
+combinedruns,Druid,671,Phara Dar,1,npc_death,798.6,0.0,1370,354.6,239.8,118012,104556,56216,0,0,29,8
+combinedruns,Druid,671,Phara Dar,2,npc_death,851.45,0.0,1257,340.0,224.9,123908,94553,65151,0,0,32,0
+combinedruns,Druid,671,Phara Dar,3,player_death,362.85,32.3,3309,471.4,357.6,77133,61722,29241,0,0,21,3
+combinedruns,Druid,671,Xygoz,1,player_death,610.9,10.2,159,289.3,212.4,93172,53515,25650,0,0,64,3
+combinedruns,Druid,671,Xygoz,2,player_death,336.2,36.2,2592,351.0,274.1,43914,46468,26163,0,0,31,6
+combinedruns,Druid,671,Xygoz,3,player_death,49.2,89.6,8868,383.3,306.9,5905,8114,4104,0,0,4,1
+combinedruns,Druid,671,Druushk,1,npc_death,488.5,0.0,497,394.1,320.4,75339,84909,30780,0,0,38,3
+combinedruns,Druid,671,Druushk,2,npc_death,579.7,0.0,65,343.7,270.0,87396,73736,35910,0,0,44,7
+combinedruns,Druid,671,Druushk,3,player_death,356.7,5.0,1826,489.9,416.7,60292,85210,29241,0,0,26,4
+combinedruns,Druid,671,Nexona,1,player_death,303.4,41.2,3726,377.9,295.5,44888,43681,24624,0,0,26,6
+combinedruns,Druid,671,Nexona,2,player_death,254.2,48.7,4204,390.6,308.0,33898,44439,19494,0,0,19,3
+combinedruns,Druid,671,Nexona,3,player_death,578.1,23.5,92,283.9,201.7,87128,46191,25650,0,0,52,13
+combinedruns,Druid,671,Hoshkar,1,npc_death,404.85,0.0,1462,452.5,374.2,72091,74867,31806,0,8,28,4
+combinedruns,Druid,671,Hoshkar,2,npc_death,352.3,0.0,2048,509.1,430.0,72501,76996,26163,0,5,24,1
+combinedruns,Druid,671,Hoshkar,3,npc_death,486.6,0.0,950,390.3,311.3,87071,66183,35910,0,5,32,3
+combinedruns,Shaman,510,Silverwing,1,npc_death,493.3,0.0,458,373.1,311.2,104704,59155,15768,0,0,34,0
+combinedruns,Shaman,510,Silverwing,2,npc_death,670.9,0.0,35,291.1,228.8,131370,49738,10512,0,0,35,8
+combinedruns,Shaman,510,Silverwing,3,npc_death,465.35,0.0,337,391.9,329.9,91603,63761,26280,0,0,32,0
+combinedruns,Shaman,510,Phara Dar,1,player_death,701.1,41.6,113,273.8,159.6,130823,40227,15768,0,0,46,3
+combinedruns,Shaman,510,Phara Dar,2,player_death,668.3,45.4,114,271.7,156.5,117851,50253,10512,0,0,44,4
+combinedruns,Shaman,510,Phara Dar,3,player_death,682.65,42.1,64,277.1,162.3,131228,40825,10512,0,0,43,7
+combinedruns,Shaman,510,Xygoz,1,player_death,518.65,40.0,103,244.2,167.2,82493,32184,10512,0,0,48,3
+combinedruns,Shaman,510,Xygoz,2,player_death,272.65,46.6,2041,360.6,283.0,43271,39384,10512,0,0,26,1
+combinedruns,Shaman,510,Xygoz,3,player_death,508.4,31.8,120,271.4,193.7,91130,25924,15768,0,0,50,5
+combinedruns,Shaman,510,Druushk,1,player_death,543.25,25.6,71,288.1,214.4,83553,50574,15768,0,0,37,8
+combinedruns,Shaman,510,Druushk,2,player_death,500.2,36.4,73,272.6,199.0,81703,40441,10512,0,0,40,3
+combinedruns,Shaman,510,Druushk,3,player_death,377.55,40.7,74,319.6,245.7,61271,48133,10512,0,0,34,2
+combinedruns,Shaman,510,Nexona,1,player_death,420.25,55.8,70,242.6,160.6,60929,24539,15768,0,0,46,7
+combinedruns,Shaman,510,Nexona,2,player_death,405.9,58.0,132,240.4,157.9,68527,26111,0,0,0,39,7
+combinedruns,Shaman,510,Nexona,3,player_death,426.4,39.8,61,297.3,215.3,74558,26051,21024,0,0,46,5
+combinedruns,Shaman,510,Hoshkar,1,player_death,584.25,21.0,103,283.6,204.8,106979,40018,15768,0,7,35,5
+combinedruns,Shaman,510,Hoshkar,2,player_death,697.0,24.2,131,244.0,164.8,129279,37824,0,0,8,40,6
+combinedruns,Shaman,510,Hoshkar,3,player_death,520.7,29.8,127,283.6,204.3,89424,44765,10512,0,5,35,5
+combinedruns,Necromancer,1613,Silverwing,1,npc_death,202.45,0.0,2061,820.2,758.2,34230,119904,11906,0,0,0,0
+combinedruns,Necromancer,1613,Silverwing,2,npc_death,185.6,0.0,2185,888.5,827.0,32517,118507,12404,0,0,0,0
+combinedruns,Necromancer,1613,Silverwing,3,npc_death,196.9,0.0,2532,841.3,779.6,36872,112944,15108,0,0,2,0
+combinedruns,Necromancer,1613,Phara Dar,1,npc_death,625.95,0.0,1336,420.3,305.9,76541,148766,36286,0,0,1,0
+combinedruns,Necromancer,1613,Phara Dar,2,npc_death,482.2,0.0,1400,511.8,397.1,64978,144800,36286,0,0,2,0
+combinedruns,Necromancer,1613,Phara Dar,3,npc_death,426.2,0.0,1314,564.3,449.3,56137,146631,32580,0,0,1,0
+combinedruns,Necromancer,1613,Xygoz,1,npc_death,259.5,0.0,1947,632.9,556.8,35013,107152,19867,0,0,11,0
+combinedruns,Necromancer,1613,Xygoz,2,npc_death,248.05,0.0,2152,658.3,582.5,38490,110048,12554,0,0,6,0
+combinedruns,Necromancer,1613,Xygoz,3,player_death,61.5,79.7,8052,553.8,477.3,7910,23168,2979,0,0,2,1
+combinedruns,Necromancer,1613,Druushk,1,npc_death,220.35,0.0,1657,783.8,710.2,31512,123564,16888,0,0,2,0
+combinedruns,Necromancer,1613,Druushk,2,npc_death,229.1,0.0,1686,755.8,683.1,33529,120482,17667,0,0,4,0
+combinedruns,Necromancer,1613,Druushk,3,npc_death,215.35,0.0,1974,799.8,726.7,32947,123608,15692,0,0,0,0
+combinedruns,Necromancer,1613,Nexona,1,npc_death,307.5,0.0,1449,577.2,495.9,43988,112944,16888,0,0,12,1
+combinedruns,Necromancer,1613,Nexona,2,npc_death,344.4,0.0,759,524.1,442.8,52044,107152,16888,0,0,21,0
+combinedruns,Necromancer,1613,Nexona,3,npc_death,362.1,0.0,584,502.6,421.2,49960,112944,16888,0,0,24,1
+combinedruns,Necromancer,1613,Hoshkar,1,npc_death,239.8,0.0,1613,709.8,631.8,36091,117549,15108,0,3,4,0
+combinedruns,Necromancer,1613,Hoshkar,2,npc_death,227.5,0.0,1971,744.0,665.9,41152,112264,15108,0,4,4,0
+combinedruns,Necromancer,1613,Hoshkar,3,npc_death,191.4,0.0,2303,869.3,791.5,32883,116917,15108,0,2,0,0
+combinedruns,Wizard,1640,Silverwing,1,npc_death,224.9,0.0,2201,745.0,682.5,41476,124612,0,0,0,13,2
+combinedruns,Wizard,1640,Silverwing,2,npc_death,238.9,0.0,2200,704.6,642.5,44218,123366,0,0,0,16,1
+combinedruns,Wizard,1640,Silverwing,3,npc_death,217.7,0.0,2735,766.2,705.1,44133,122667,0,0,0,11,1
+combinedruns,Wizard,1640,Phara Dar,1,npc_death,665.1,0.0,1424,401.8,287.9,91379,174414,0,0,0,20,0
+combinedruns,Wizard,1640,Phara Dar,2,npc_death,627.1,0.0,1291,420.3,305.4,86025,173159,0,0,0,20,0
+combinedruns,Wizard,1640,Phara Dar,3,npc_death,626.95,0.0,1298,420.4,305.4,80824,182017,0,0,0,15,2
+combinedruns,Wizard,1640,Xygoz,1,player_death,526.85,2.8,127,344.1,266.5,81247,97842,0,0,0,52,4
+combinedruns,Wizard,1640,Xygoz,2,player_death,574.0,1.7,86,324.3,247.4,81135,102096,0,0,0,50,7
+combinedruns,Wizard,1640,Xygoz,3,player_death,250.1,22.0,3368,527.4,450.4,41102,89334,0,0,0,20,4
+combinedruns,Wizard,1640,Druushk,1,player_death,260.5,8.6,2138,623.6,549.3,41124,119112,0,0,0,19,1
+combinedruns,Wizard,1640,Druushk,2,npc_death,265.3,0.0,1278,662.8,589.9,42504,131874,0,0,0,21,0
+combinedruns,Wizard,1640,Druushk,3,npc_death,373.3,0.0,810,492.8,419.2,54858,127620,0,0,0,30,1
+combinedruns,Wizard,1640,Nexona,1,player_death,164.0,55.8,5371,493.7,411.3,22714,55302,0,0,0,18,2
+combinedruns,Wizard,1640,Nexona,2,player_death,500.2,18.6,98,330.1,248.1,67115,93588,0,0,0,50,7
+combinedruns,Wizard,1640,Nexona,3,player_death,483.95,11.4,97,360.9,279.2,81627,89334,0,0,0,55,3
+combinedruns,Wizard,1640,Hoshkar,1,npc_death,266.0,0.0,1686,647.1,569.5,43355,128049,0,0,3,16,1
+combinedruns,Wizard,1640,Hoshkar,2,npc_death,324.35,0.0,1368,545.5,467.1,48584,127620,0,0,7,22,1
+combinedruns,Wizard,1640,Hoshkar,3,npc_death,256.2,0.0,1850,670.0,591.3,42109,127343,0,0,1,18,0
+combinedruns,Enchanter,71,Silverwing,1,npc_death,441.9,0.0,3353,410.1,347.4,90311,86513,0,0,0,30,1
+combinedruns,Enchanter,71,Silverwing,2,npc_death,453.25,0.0,3231,400.7,338.7,87695,88037,0,0,0,29,3
+combinedruns,Enchanter,71,Silverwing,3,npc_death,452.6,0.0,3248,401.3,339.2,99331,80081,0,0,0,35,0
+combinedruns,Enchanter,71,Phara Dar,1,npc_death,765.45,0.0,1238,365.4,250.2,126440,140748,0,0,0,37,1
+combinedruns,Enchanter,71,Phara Dar,2,player_death,705.55,26.3,1209,315.1,200.0,121476,93487,0,0,0,49,7
+combinedruns,Enchanter,71,Phara Dar,3,timeout,900.0,3.8,1290,319.8,204.7,144546,136622,0,0,0,42,2
+combinedruns,Enchanter,71,Xygoz,1,player_death,229.6,57.2,6405,344.7,269.6,32962,41769,0,0,0,20,1
+combinedruns,Enchanter,71,Xygoz,2,player_death,369.0,37.1,4027,322.8,246.4,58638,55335,0,0,0,36,3
+combinedruns,Enchanter,71,Xygoz,3,player_death,301.35,50.2,5063,315.3,238.8,51996,38594,0,0,0,29,4
+combinedruns,Enchanter,71,Druushk,1,player_death,725.7,1.0,72,287.4,213.6,115599,86324,0,0,0,60,3
+combinedruns,Enchanter,71,Druushk,2,npc_death,628.9,0.0,952,322.5,248.8,106199,88555,0,0,0,52,0
+combinedruns,Enchanter,71,Druushk,3,npc_death,549.7,0.0,1684,358.4,284.7,89389,99515,0,0,0,41,2
+combinedruns,Enchanter,71,Nexona,1,player_death,258.1,63.4,5573,296.8,216.1,36749,36174,0,0,0,24,3
+combinedruns,Enchanter,71,Nexona,2,player_death,666.25,16.6,57,273.5,191.0,108629,66997,0,0,0,72,8
+combinedruns,Enchanter,71,Nexona,3,player_death,377.2,41.5,3257,318.7,236.5,63704,48411,0,0,0,42,2
+combinedruns,Enchanter,71,Hoshkar,1,npc_death,540.9,0.0,2363,359.1,280.1,90326,92854,0,0,10,36,1
+combinedruns,Enchanter,71,Hoshkar,2,npc_death,576.05,0.0,1986,342.2,263.0,98399,95021,0,0,10,37,3
+combinedruns,Enchanter,71,Hoshkar,3,npc_death,587.7,0.0,2157,337.0,257.8,98641,95003,0,0,14,38,1
+altcombo,Druid,1607,Silverwing,1,npc_death,382.9,0.0,879,463.4,400.9,72931,76651,25650,0,0,24,5
+altcombo,Druid,1607,Silverwing,2,npc_death,266.2,0.0,2065,638.0,576.6,53744,94551,21545,0,0,14,2
+altcombo,Druid,1607,Silverwing,3,npc_death,297.7,0.0,2040,578.2,515.6,65114,83475,22059,0,0,20,0
+altcombo,Druid,1607,Phara Dar,1,timeout,900.0,11.5,1988,303.4,188.3,147850,79061,41040,0,0,38,3
+altcombo,Druid,1607,Phara Dar,2,player_death,791.3,26.8,87,292.1,177.1,145747,52429,30780,0,0,52,6
+altcombo,Druid,1607,Phara Dar,3,timeout,900.0,21.2,71,282.7,167.6,168914,55485,25650,0,0,57,11
+altcombo,Druid,1607,Xygoz,1,player_death,614.3,11.4,60,285.7,208.4,96284,54286,20520,0,0,50,12
+altcombo,Druid,1607,Xygoz,2,player_death,658.05,1.6,112,293.3,216.2,94095,74724,20520,0,0,51,12
+altcombo,Druid,1607,Xygoz,3,player_death,219.35,50.2,4756,404.9,327.8,34344,35565,17442,0,0,14,7
+altcombo,Druid,1607,Druushk,1,npc_death,564.1,0.0,810,351.6,277.4,91161,70521,30780,0,0,41,3
+altcombo,Druid,1607,Druushk,2,player_death,612.95,20.2,88,277.9,203.8,95344,50070,20520,0,0,45,12
+altcombo,Druid,1607,Druushk,3,npc_death,438.1,0.0,1088,431.2,357.2,75851,81533,30780,0,0,31,7
+altcombo,Druid,1607,Nexona,1,player_death,139.4,66.9,6694,444.5,362.0,22552,28415,10260,0,0,10,5
+altcombo,Druid,1607,Nexona,2,player_death,213.2,39.7,3906,513.4,431.3,28560,63232,16929,0,0,14,5
+altcombo,Druid,1607,Nexona,3,player_death,623.2,13.5,116,294.4,211.8,99551,47978,25650,0,0,59,12
+altcombo,Druid,1607,Hoshkar,1,player_death,205.0,40.6,4495,516.5,439.2,29567,60180,15390,0,3,10,2
+altcombo,Druid,1607,Hoshkar,2,npc_death,517.8,0.0,867,371.4,292.6,91834,77002,20520,0,3,33,2
+altcombo,Druid,1607,Hoshkar,3,npc_death,604.6,0.0,858,329.2,250.6,108482,63416,25650,0,9,36,4
+altcombo,Shaman,1586,Silverwing,1,npc_death,353.3,0.0,1993,496.9,434.5,74469,92975,0,0,0,24,3
+altcombo,Shaman,1586,Silverwing,2,npc_death,424.9,0.0,1758,423.9,361.3,89954,86111,0,0,0,25,4
+altcombo,Shaman,1586,Silverwing,3,player_death,342.1,7.4,2500,477.9,415.7,67027,91298,0,0,0,15,4
+altcombo,Shaman,1586,Phara Dar,1,player_death,817.95,24.4,109,291.9,177.0,161150,68796,0,0,0,55,11
+altcombo,Shaman,1586,Phara Dar,2,timeout,900.0,19.3,916,286.9,171.7,171884,78923,0,0,0,54,3
+altcombo,Shaman,1586,Phara Dar,3,timeout,900.0,21.1,495,283.0,167.9,165126,79283,0,0,0,58,5
+altcombo,Shaman,1586,Xygoz,1,player_death,188.6,66.6,5633,333.1,255.9,24345,34803,0,0,0,16,4
+altcombo,Shaman,1586,Xygoz,2,player_death,672.4,9.6,141,271.7,194.2,103897,67761,0,0,0,59,8
+altcombo,Shaman,1586,Xygoz,3,player_death,674.45,15.7,72,258.0,180.6,104323,59379,0,0,0,63,9
+altcombo,Shaman,1586,Druushk,1,player_death,651.9,6.7,88,297.8,224.0,102173,81672,0,0,0,48,7
+altcombo,Shaman,1586,Druushk,2,player_death,707.25,4.3,97,285.6,211.8,115313,80061,0,0,0,51,7
+altcombo,Shaman,1586,Druushk,3,player_death,686.75,1.7,93,298.1,224.1,116500,79404,0,0,0,52,7
+altcombo,Shaman,1586,Nexona,1,player_death,634.7,37.4,93,231.7,150.5,98960,37081,0,0,0,66,11
+altcombo,Shaman,1586,Nexona,2,player_death,73.8,84.1,8085,407.5,327.8,11009,18332,0,0,0,6,0
+altcombo,Shaman,1586,Nexona,3,player_death,223.45,56.0,4849,381.2,300.6,36331,47369,0,0,0,15,7
+altcombo,Shaman,1586,Hoshkar,1,npc_death,583.0,0.0,1316,338.9,259.9,107223,83733,0,0,8,36,3
+altcombo,Shaman,1586,Hoshkar,2,npc_death,592.45,0.0,1037,334.3,255.7,103650,90730,0,0,5,38,3
+altcombo,Shaman,1586,Hoshkar,3,player_death,735.95,6.2,103,271.9,193.1,122084,72863,0,0,15,50,5
+altcombo,Magician,1663,Silverwing,1,npc_death,334.6,0.0,2237,521.2,458.8,66185,85976,0,17823,0,17,8
+altcombo,Magician,1663,Silverwing,2,npc_death,354.1,0.0,1887,495.7,433.5,65232,91376,0,15252,0,22,3
+altcombo,Magician,1663,Silverwing,3,npc_death,319.3,0.0,1871,542.6,480.7,64676,94512,0,12600,0,22,3
+altcombo,Magician,1663,Phara Dar,1,player_death,799.5,35.9,631,269.0,153.5,153240,49294,0,3001,0,55,10
+altcombo,Magician,1663,Phara Dar,2,timeout,900.0,18.8,1967,288.0,172.9,136819,106025,0,6765,0,36,4
+altcombo,Magician,1663,Phara Dar,3,npc_death,834.2,0.0,1910,344.5,229.6,124237,145280,0,9787,0,26,1
+altcombo,Magician,1663,Xygoz,1,player_death,256.9,32.2,4642,458.1,381.3,37347,66859,0,8338,0,17,5
+altcombo,Magician,1663,Xygoz,2,npc_death,470.7,0.0,1014,383.9,307.0,73537,98750,0,3251,0,45,4
+altcombo,Magician,1663,Xygoz,3,player_death,643.7,36.8,53,219.3,141.9,104223,27737,0,4814,0,55,10
+altcombo,Magician,1663,Druushk,1,player_death,262.4,41.0,3736,425.6,351.8,46897,60092,0,3204,0,18,3
+altcombo,Magician,1663,Druushk,2,player_death,338.5,7.9,2097,498.8,425.7,49744,109282,0,5394,0,24,4
+altcombo,Magician,1663,Druushk,3,player_death,656.0,5.5,99,299.4,225.3,102158,78322,0,7845,0,47,9
+altcombo,Magician,1663,Nexona,1,player_death,276.75,51.2,4183,349.9,268.6,41489,50881,0,1534,0,20,10
+altcombo,Magician,1663,Nexona,2,player_death,637.55,15.4,79,284.7,202.3,102887,65809,0,279,0,56,9
+altcombo,Magician,1663,Nexona,3,player_death,556.55,30.7,140,271.7,189.9,88612,48774,0,1291,0,54,16
+altcombo,Magician,1663,Hoshkar,1,npc_death,362.3,0.0,1909,496.3,418.2,63610,105037,0,5285,4,21,6
+altcombo,Magician,1663,Hoshkar,2,player_death,371.05,17.7,2234,414.8,336.2,73532,68082,0,7887,4,23,1
+altcombo,Magician,1663,Hoshkar,3,player_death,387.45,5.8,2164,447.7,368.5,60312,102395,0,4145,6,25,5
+altcombo,Enchanter,1698,Silverwing,1,npc_death,411.75,0.0,2393,435.6,372.8,87919,87005,0,0,0,26,6
+altcombo,Enchanter,1698,Silverwing,2,npc_death,456.05,0.0,2519,399.1,336.6,92503,83609,0,0,0,30,1
+altcombo,Enchanter,1698,Silverwing,3,npc_death,447.7,0.0,2406,404.8,342.9,91531,84557,0,0,0,27,3
+altcombo,Enchanter,1698,Phara Dar,1,timeout,900.0,19.3,1936,286.8,171.6,150502,98008,0,0,0,45,6
+altcombo,Enchanter,1698,Phara Dar,2,player_death,377.2,43.0,4088,404.3,289.3,76910,71190,0,0,0,23,5
+altcombo,Enchanter,1698,Phara Dar,3,timeout,900.0,11.9,1902,302.5,187.4,132927,131259,0,0,0,36,3
+altcombo,Enchanter,1698,Xygoz,1,player_death,235.85,53.1,5572,362.7,287.6,35324,46545,0,0,0,18,8
+altcombo,Enchanter,1698,Xygoz,2,player_death,713.4,9.3,79,260.5,183.7,115919,60383,0,0,0,64,12
+altcombo,Enchanter,1698,Xygoz,3,player_death,311.6,47.5,4051,320.3,243.3,50620,41074,0,0,0,28,4
+altcombo,Enchanter,1698,Druushk,1,npc_death,706.9,0.0,60,295.2,221.4,111643,87489,0,0,0,50,11
+altcombo,Enchanter,1698,Druushk,2,npc_death,652.9,0.0,808,313.4,239.7,102097,97289,0,0,0,48,4
+altcombo,Enchanter,1698,Druushk,3,npc_death,711.35,0.0,265,294.0,220.0,122279,83191,0,0,0,55,11
+altcombo,Enchanter,1698,Nexona,1,player_death,233.7,62.8,5510,323.1,242.5,36445,36111,0,0,0,19,7
+altcombo,Enchanter,1698,Nexona,2,player_death,161.95,73.2,6840,330.9,252.1,22834,27819,0,0,0,14,4
+altcombo,Enchanter,1698,Nexona,3,player_death,125.05,76.2,7642,370.2,290.2,20531,24288,0,0,0,8,3
+altcombo,Enchanter,1698,Hoshkar,1,npc_death,620.3,0.0,1357,323.0,244.2,103933,87616,0,0,11,38,4
+altcombo,Enchanter,1698,Hoshkar,2,npc_death,778.35,0.0,213,273.6,194.6,131690,70210,0,0,11,57,2
+altcombo,Enchanter,1698,Hoshkar,3,npc_death,501.7,0.0,1985,380.4,302.0,90240,96204,0,0,11,31,2
+slowcombo,Shaman,1586,Silverwing,1,npc_death,475.75,0.0,1658,385.0,322.6,88752,90708,0,0,0,13,1
+slowcombo,Shaman,1586,Silverwing,2,npc_death,410.5,0.0,1629,436.0,373.9,87663,90561,0,0,0,11,0
+slowcombo,Shaman,1586,Silverwing,3,npc_death,446.5,0.0,1607,405.9,343.8,88976,90056,0,0,0,17,2
+slowcombo,Shaman,1586,Phara Dar,1,player_death,623.2,49.2,731,271.1,156.2,119204,46045,0,0,0,41,2
+slowcombo,Shaman,1586,Phara Dar,2,player_death,733.9,53.7,567,236.2,120.8,131183,37040,0,0,0,49,9
+slowcombo,Shaman,1586,Phara Dar,3,player_death,750.3,46.0,105,253.5,137.8,141520,42038,0,0,0,48,8
+slowcombo,Shaman,1586,Xygoz,1,player_death,627.35,2.1,98,302.2,225.4,90101,95086,0,0,0,35,3
+slowcombo,Shaman,1586,Xygoz,2,player_death,703.45,5.8,68,271.1,193.6,100638,82684,0,0,0,38,7
+slowcombo,Shaman,1586,Xygoz,3,player_death,343.3,5.9,2534,472.6,395.9,55113,104173,0,0,0,10,1
+slowcombo,Shaman,1586,Druushk,1,npc_death,553.3,0.0,881,356.9,282.8,90634,105344,0,0,0,26,0
+slowcombo,Shaman,1586,Druushk,2,npc_death,507.7,0.0,885,381.8,308.3,83621,107285,0,0,0,23,0
+slowcombo,Shaman,1586,Druushk,3,player_death,806.7,8.2,67,252.3,178.1,129856,70757,0,0,0,47,3
+slowcombo,Shaman,1586,Nexona,1,player_death,615.05,2.4,107,323.6,241.9,92911,99522,0,0,0,37,4
+slowcombo,Shaman,1586,Nexona,2,player_death,615.7,9.0,62,307.5,225.4,83292,100120,0,0,0,39,3
+slowcombo,Shaman,1586,Nexona,3,player_death,616.0,14.2,56,294.4,212.5,92704,82785,0,0,0,39,8
+slowcombo,Shaman,1586,Hoshkar,1,player_death,836.65,9.6,56,242.8,163.6,135996,62731,0,0,15,39,3
+slowcombo,Shaman,1586,Hoshkar,2,npc_death,652.15,0.0,818,311.1,232.3,109976,89204,0,0,12,26,2
+slowcombo,Shaman,1586,Hoshkar,3,npc_death,632.95,0.0,864,318.2,239.4,112658,86248,0,0,10,25,1
+slowcombo,Enchanter,71,Silverwing,1,npc_death,494.65,0.0,3456,372.4,310.3,93662,87599,0,0,0,15,2
+slowcombo,Enchanter,71,Silverwing,2,npc_death,681.7,0.0,885,287.6,225.2,129244,62400,0,0,0,35,2
+slowcombo,Enchanter,71,Silverwing,3,npc_death,446.8,0.0,3849,405.6,343.6,83687,96817,0,0,0,15,0
+slowcombo,Enchanter,71,Phara Dar,1,player_death,424.35,67.2,4123,262.0,147.8,80769,27473,0,0,0,26,6
+slowcombo,Enchanter,71,Phara Dar,2,timeout,900.0,43.1,105,236.2,121.1,170682,37523,0,0,0,54,11
+slowcombo,Enchanter,71,Phara Dar,3,timeout,900.0,29.9,202,264.3,149.2,179810,56629,0,0,0,60,3
+slowcombo,Enchanter,71,Xygoz,1,player_death,725.8,19.9,87,236.4,159.4,106213,58767,0,0,0,49,9
+slowcombo,Enchanter,71,Xygoz,2,npc_death,710.4,0.0,229,280.8,203.4,99543,94059,0,0,0,42,7
+slowcombo,Enchanter,71,Xygoz,3,npc_death,558.1,0.0,1936,336.4,258.9,84414,98174,0,0,0,26,8
+slowcombo,Enchanter,71,Druushk,1,player_death,262.9,72.0,5230,240.3,166.7,43198,19236,0,0,0,17,3
+slowcombo,Enchanter,71,Druushk,2,npc_death,846.45,0.0,54,258.8,184.9,134101,79061,0,0,0,48,8
+slowcombo,Enchanter,71,Druushk,3,npc_death,577.35,0.0,1670,344.9,271.1,84169,112035,0,0,0,25,2
+slowcombo,Enchanter,71,Nexona,1,player_death,256.25,77.8,5335,214.2,132.3,43047,11845,0,0,0,19,8
+slowcombo,Enchanter,71,Nexona,2,player_death,84.65,89.0,8278,274.5,197.7,14793,8443,0,0,0,6,4
+slowcombo,Enchanter,71,Nexona,3,player_death,378.85,54.6,4035,264.8,182.9,60567,37527,0,0,0,25,11
+slowcombo,Enchanter,71,Hoshkar,1,npc_death,583.6,0.0,2721,338.6,259.6,94667,100705,0,0,5,13,1
+slowcombo,Enchanter,71,Hoshkar,2,npc_death,556.4,0.0,2806,350.8,272.3,93464,101716,0,0,7,16,3
+slowcombo,Enchanter,71,Hoshkar,3,npc_death,600.0,0.0,1876,331.7,252.5,96826,101458,0,0,9,21,5

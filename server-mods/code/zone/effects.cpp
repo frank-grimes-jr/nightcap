@@ -158,6 +158,9 @@ int64 Mob::GetActSpellDamage(uint16 spell_id, int64 value, Mob* target) {
 			}
 
 			if (heroic) { value = GetNightcapHeroicSpellValue(spell_id, value, false); }
+			if (heroic && IsClient() && target && KunarkSustain::Direct(spell_id)) {
+				value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+			}
 
 			// legacy manaburn can crit, but is still held to the same cap
 			if (RuleB(Spells, LegacyManaburn) && spell_id == SPELL_MANA_BURN) {
@@ -215,6 +218,9 @@ int64 Mob::GetActSpellDamage(uint16 spell_id, int64 value, Mob* target) {
 	}
 
 	if (heroic) { value = GetNightcapHeroicSpellValue(spell_id, value, false); }
+	if (heroic && IsClient() && target && KunarkSustain::Direct(spell_id)) {
+		value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+	}
 
 	// Apply Manaburn Damage Cap
 	if (RuleB(Spells, LegacyManaburn) && spell_id == SPELL_MANA_BURN) {
@@ -390,6 +396,9 @@ int64 Mob::GetActDoTDamage(uint16 spell_id, int64 value, Mob* target, bool from_
 		value -= extra_dmg;
 	}
 
+	if (from_buff_tic && IsClient() && KunarkSustain::Periodic(spell_id)) {
+		value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+	}
 	return value;
 }
 
