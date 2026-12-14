@@ -1,3 +1,11 @@
+## December 14, 2026 · Private Kunark combat
+
+[Combat pass](docs/qa/kunark/combat.md) supersedes the earlier equipment and encounter baseline.
+Upgraded 122 stock families, tuned six original Peak dragons and eight Kunark
+elementals. Rebuild the item cache after applying or reversing. Private QA
+login and 780 native trials completed. Only Silverwing fell in Peak. Player
+acceptance pending. Shared Classic and custom content unchanged.
+
 
 ## December 14, 2026 · Private Kunark encounters
 

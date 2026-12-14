@@ -1,0 +1,1312 @@
+table,id,name,group,field,before,after
+items,201606,Mana Robe (Polished),raid,hp,55,90
+items,201606,Mana Robe (Polished),raid,mana,80,105
+items,201606,Mana Robe (Polished),raid,spelldmg,5,10
+items,201624,Tolapumj's Robe (Polished),raid,hp,55,90
+items,201624,Tolapumj's Robe (Polished),raid,mana,80,105
+items,201624,Tolapumj's Robe (Polished),raid,healamt,5,10
+items,201624,Tolapumj's Robe (Polished),raid,spelldmg,10,15
+items,201626,Poisoned Mantle (Polished),raid,hp,50,85
+items,201626,Poisoned Mantle (Polished),raid,mana,30,55
+items,201626,Poisoned Mantle (Polished),raid,attack,5,10
+items,201627,Cloak of Piety (Polished),raid,hp,45,80
+items,201627,Cloak of Piety (Polished),raid,mana,60,85
+items,201627,Cloak of Piety (Polished),raid,healamt,15,20
+items,201627,Cloak of Piety (Polished),raid,spelldmg,10,15
+items,201628,Shroud of Veeshan (Polished),peak,hp,75,125
+items,201628,Shroud of Veeshan (Polished),peak,mana,150,190
+items,201628,Shroud of Veeshan (Polished),peak,healamt,10,20
+items,201628,Shroud of Veeshan (Polished),peak,spelldmg,10,20
+items,204132,Incarnadine Helm (Polished),raid,hp,50,85
+items,204132,Incarnadine Helm (Polished),raid,mana,30,55
+items,204132,Incarnadine Helm (Polished),raid,spelldmg,5,10
+items,204132,Incarnadine Helm (Polished),raid,attack,5,10
+items,204133,Incarnadine Breastplate (Polished),raid,hp,70,105
+items,204133,Incarnadine Breastplate (Polished),raid,mana,30,55
+items,204133,Incarnadine Breastplate (Polished),raid,spelldmg,5,10
+items,204133,Incarnadine Breastplate (Polished),raid,attack,5,10
+items,204138,Incarnadine Boots (Polished),raid,hp,50,85
+items,204138,Incarnadine Boots (Polished),raid,mana,30,55
+items,204138,Incarnadine Boots (Polished),raid,attack,5,10
+items,204515,Cobalt Helm (Polished),class,hp,35,60
+items,204515,Cobalt Helm (Polished),class,attack,5,10
+items,204516,Cobalt Breastplate (Polished),class,hp,80,105
+items,204516,Cobalt Breastplate (Polished),class,attack,10,15
+items,204517,Cobalt Vambraces (Polished),class,hp,35,60
+items,204517,Cobalt Vambraces (Polished),class,attack,5,10
+items,204518,Cobalt Bracer (Polished),class,hp,35,60
+items,204518,Cobalt Bracer (Polished),class,attack,5,10
+items,204519,Cobalt Gauntlets (Polished),class,hp,35,60
+items,204519,Cobalt Gauntlets (Polished),class,attack,5,10
+items,204520,Cobalt Greaves (Polished),class,hp,65,90
+items,204520,Cobalt Greaves (Polished),class,attack,5,10
+items,204521,Cobalt Boots (Polished),class,hp,35,60
+items,204521,Cobalt Boots (Polished),class,attack,5,10
+items,204522,Blood Ember Helm (Polished),class,hp,35,60
+items,204522,Blood Ember Helm (Polished),class,mana,25,50
+items,204522,Blood Ember Helm (Polished),class,attack,5,10
+items,204523,Blood Ember Breastplate (Polished),class,hp,70,95
+items,204523,Blood Ember Breastplate (Polished),class,mana,55,80
+items,204523,Blood Ember Breastplate (Polished),class,attack,5,10
+items,204524,Blood Ember Vambraces (Polished),class,hp,35,60
+items,204524,Blood Ember Vambraces (Polished),class,mana,25,50
+items,204524,Blood Ember Vambraces (Polished),class,attack,5,10
+items,204525,Blood Ember Bracer (Polished),class,hp,35,60
+items,204525,Blood Ember Bracer (Polished),class,mana,25,50
+items,204525,Blood Ember Bracer (Polished),class,attack,5,10
+items,204526,Blood Ember Gauntlets (Polished),class,hp,35,60
+items,204526,Blood Ember Gauntlets (Polished),class,mana,25,50
+items,204526,Blood Ember Gauntlets (Polished),class,attack,5,10
+items,204527,Blood Ember Greaves (Polished),class,hp,55,80
+items,204527,Blood Ember Greaves (Polished),class,mana,40,65
+items,204527,Blood Ember Greaves (Polished),class,spelldmg,5,10
+items,204527,Blood Ember Greaves (Polished),class,attack,5,10
+items,204528,Blood Ember Boots (Polished),class,hp,35,60
+items,204528,Blood Ember Boots (Polished),class,mana,25,50
+items,204528,Blood Ember Boots (Polished),class,attack,5,10
+items,204529,Jaundiced Bone Helm (Polished),class,hp,25,50
+items,204529,Jaundiced Bone Helm (Polished),class,mana,35,60
+items,204529,Jaundiced Bone Helm (Polished),class,healamt,5,10
+items,204530,Jaundiced Bone Breastplate (Polished),class,hp,60,85
+items,204530,Jaundiced Bone Breastplate (Polished),class,mana,110,135
+items,204530,Jaundiced Bone Breastplate (Polished),class,healamt,20,25
+items,204530,Jaundiced Bone Breastplate (Polished),class,spelldmg,5,10
+items,204531,Jaundiced Bone Vambraces (Polished),class,hp,25,50
+items,204531,Jaundiced Bone Vambraces (Polished),class,mana,35,60
+items,204531,Jaundiced Bone Vambraces (Polished),class,healamt,5,10
+items,204532,Jaundiced Bone Bracer (Polished),class,hp,25,50
+items,204532,Jaundiced Bone Bracer (Polished),class,mana,35,60
+items,204532,Jaundiced Bone Bracer (Polished),class,healamt,5,10
+items,204533,Jaundiced Bone Gauntlets (Polished),class,hp,25,50
+items,204533,Jaundiced Bone Gauntlets (Polished),class,mana,35,60
+items,204533,Jaundiced Bone Gauntlets (Polished),class,healamt,5,10
+items,204534,Jaundiced Bone Greaves (Polished),class,hp,50,75
+items,204534,Jaundiced Bone Greaves (Polished),class,mana,100,125
+items,204534,Jaundiced Bone Greaves (Polished),class,healamt,15,20
+items,204534,Jaundiced Bone Greaves (Polished),class,spelldmg,5,10
+items,204535,Jaundiced Bone Boots (Polished),class,hp,25,50
+items,204535,Jaundiced Bone Boots (Polished),class,mana,35,60
+items,204535,Jaundiced Bone Boots (Polished),class,healamt,5,10
+items,204536,Tolan's Darkwood Helm (Polished),class,hp,35,60
+items,204536,Tolan's Darkwood Helm (Polished),class,mana,25,50
+items,204536,Tolan's Darkwood Helm (Polished),class,healamt,5,10
+items,204536,Tolan's Darkwood Helm (Polished),class,attack,5,10
+items,204537,Tolan's Darkwood Breastplate (Polished),class,hp,70,95
+items,204537,Tolan's Darkwood Breastplate (Polished),class,mana,55,80
+items,204537,Tolan's Darkwood Breastplate (Polished),class,healamt,10,15
+items,204537,Tolan's Darkwood Breastplate (Polished),class,spelldmg,5,10
+items,204537,Tolan's Darkwood Breastplate (Polished),class,attack,5,10
+items,204538,Tolan's Darkwood Vambraces (Polished),class,hp,35,60
+items,204538,Tolan's Darkwood Vambraces (Polished),class,mana,25,50
+items,204538,Tolan's Darkwood Vambraces (Polished),class,healamt,5,10
+items,204538,Tolan's Darkwood Vambraces (Polished),class,attack,5,10
+items,204539,Tolan's Darkwood Bracer (Polished),class,hp,35,60
+items,204539,Tolan's Darkwood Bracer (Polished),class,mana,25,50
+items,204539,Tolan's Darkwood Bracer (Polished),class,healamt,5,10
+items,204539,Tolan's Darkwood Bracer (Polished),class,attack,5,10
+items,204540,Tolan's Darkwood Gauntlets (Polished),class,hp,35,60
+items,204540,Tolan's Darkwood Gauntlets (Polished),class,mana,25,50
+items,204540,Tolan's Darkwood Gauntlets (Polished),class,healamt,5,10
+items,204540,Tolan's Darkwood Gauntlets (Polished),class,attack,5,10
+items,204541,Tolan's Darkwood Greaves (Polished),class,hp,55,80
+items,204541,Tolan's Darkwood Greaves (Polished),class,mana,40,65
+items,204541,Tolan's Darkwood Greaves (Polished),class,healamt,10,15
+items,204541,Tolan's Darkwood Greaves (Polished),class,spelldmg,5,10
+items,204541,Tolan's Darkwood Greaves (Polished),class,attack,5,10
+items,204542,Tolan's Darkwood Boots (Polished),class,hp,35,60
+items,204542,Tolan's Darkwood Boots (Polished),class,mana,25,50
+items,204542,Tolan's Darkwood Boots (Polished),class,healamt,5,10
+items,204542,Tolan's Darkwood Boots (Polished),class,attack,5,10
+items,204543,Deepwater Helm (Polished),class,hp,35,60
+items,204543,Deepwater Helm (Polished),class,mana,25,50
+items,204543,Deepwater Helm (Polished),class,healamt,5,10
+items,204543,Deepwater Helm (Polished),class,attack,5,10
+items,204544,Deepwater Breastplate (Polished),class,hp,70,95
+items,204544,Deepwater Breastplate (Polished),class,mana,70,95
+items,204544,Deepwater Breastplate (Polished),class,healamt,10,15
+items,204544,Deepwater Breastplate (Polished),class,spelldmg,5,10
+items,204544,Deepwater Breastplate (Polished),class,attack,5,10
+items,204545,Deepwater Vambraces (Polished),class,hp,35,60
+items,204545,Deepwater Vambraces (Polished),class,mana,25,50
+items,204545,Deepwater Vambraces (Polished),class,healamt,5,10
+items,204545,Deepwater Vambraces (Polished),class,attack,5,10
+items,204546,Deepwater Bracer (Polished),class,hp,35,60
+items,204546,Deepwater Bracer (Polished),class,mana,25,50
+items,204546,Deepwater Bracer (Polished),class,healamt,5,10
+items,204546,Deepwater Bracer (Polished),class,attack,5,10
+items,204547,Deepwater Gauntlets (Polished),class,hp,35,60
+items,204547,Deepwater Gauntlets (Polished),class,mana,25,50
+items,204547,Deepwater Gauntlets (Polished),class,healamt,5,10
+items,204547,Deepwater Gauntlets (Polished),class,attack,5,10
+items,204548,Deepwater Greaves (Polished),class,hp,70,95
+items,204548,Deepwater Greaves (Polished),class,mana,40,65
+items,204548,Deepwater Greaves (Polished),class,healamt,10,15
+items,204548,Deepwater Greaves (Polished),class,attack,5,10
+items,204549,Deepwater Boots (Polished),class,hp,35,60
+items,204549,Deepwater Boots (Polished),class,mana,25,50
+items,204549,Deepwater Boots (Polished),class,healamt,5,10
+items,204549,Deepwater Boots (Polished),class,attack,5,10
+items,204550,Mrylokar's Helm (Polished),class,hp,35,60
+items,204550,Mrylokar's Helm (Polished),class,attack,5,10
+items,204551,Mrylokar's Breastplate (Polished),class,hp,80,105
+items,204551,Mrylokar's Breastplate (Polished),class,attack,10,15
+items,204552,Mrylokar's Vambraces (Polished),class,hp,35,60
+items,204552,Mrylokar's Vambraces (Polished),class,attack,5,10
+items,204553,Mrylokar's Bracer (Polished),class,hp,35,60
+items,204553,Mrylokar's Bracer (Polished),class,attack,5,10
+items,204554,Mrylokar's Gauntlets (Polished),class,hp,35,60
+items,204554,Mrylokar's Gauntlets (Polished),class,attack,5,10
+items,204555,Mrylokar's Greaves (Polished),class,hp,70,95
+items,204555,Mrylokar's Greaves (Polished),class,attack,5,10
+items,204556,Mrylokar's Boots (Polished),class,hp,35,60
+items,204556,Mrylokar's Boots (Polished),class,attack,5,10
+items,204557,Singing Steel Helm (Polished),class,hp,35,60
+items,204557,Singing Steel Helm (Polished),class,mana,25,50
+items,204557,Singing Steel Helm (Polished),class,attack,5,10
+items,204558,Singing Steel Breastplate (Polished),class,hp,70,95
+items,204558,Singing Steel Breastplate (Polished),class,mana,55,80
+items,204558,Singing Steel Breastplate (Polished),class,attack,5,10
+items,204559,Singing Steel Vambraces (Polished),class,hp,35,60
+items,204559,Singing Steel Vambraces (Polished),class,mana,25,50
+items,204559,Singing Steel Vambraces (Polished),class,attack,5,10
+items,204560,Singing Steel Bracer (Polished),class,hp,35,60
+items,204560,Singing Steel Bracer (Polished),class,mana,25,50
+items,204560,Singing Steel Bracer (Polished),class,attack,5,10
+items,204561,Singing Steel Gauntlets (Polished),class,hp,35,60
+items,204561,Singing Steel Gauntlets (Polished),class,mana,25,50
+items,204561,Singing Steel Gauntlets (Polished),class,attack,5,10
+items,204562,Singing Steel Greaves (Polished),class,hp,55,80
+items,204562,Singing Steel Greaves (Polished),class,mana,40,65
+items,204562,Singing Steel Greaves (Polished),class,attack,5,10
+items,204563,Singing Steel Boots (Polished),class,hp,35,60
+items,204563,Singing Steel Boots (Polished),class,mana,25,50
+items,204563,Singing Steel Boots (Polished),class,attack,5,10
+items,204564,Donal's Helm of Mourning (Polished),class,hp,25,50
+items,204564,Donal's Helm of Mourning (Polished),class,mana,35,60
+items,204564,Donal's Helm of Mourning (Polished),class,healamt,5,10
+items,204565,Donal's Chestplate of Mourning (Polished),class,hp,60,85
+items,204565,Donal's Chestplate of Mourning (Polished),class,mana,110,135
+items,204565,Donal's Chestplate of Mourning (Polished),class,healamt,20,25
+items,204565,Donal's Chestplate of Mourning (Polished),class,spelldmg,5,10
+items,204566,Donal's Vambraces of Mourning (Polished),class,hp,25,50
+items,204566,Donal's Vambraces of Mourning (Polished),class,mana,35,60
+items,204566,Donal's Vambraces of Mourning (Polished),class,healamt,5,10
+items,204567,Donal's Bracer of Mourning (Polished),class,hp,25,50
+items,204567,Donal's Bracer of Mourning (Polished),class,mana,35,60
+items,204567,Donal's Bracer of Mourning (Polished),class,healamt,5,10
+items,204568,Donal's Gauntlets of Mourning (Polished),class,hp,25,50
+items,204568,Donal's Gauntlets of Mourning (Polished),class,mana,35,60
+items,204568,Donal's Gauntlets of Mourning (Polished),class,healamt,5,10
+items,204569,Donal's Leggings of Mourning (Polished),class,hp,50,75
+items,204569,Donal's Leggings of Mourning (Polished),class,mana,65,90
+items,204569,Donal's Leggings of Mourning (Polished),class,healamt,15,20
+items,204569,Donal's Leggings of Mourning (Polished),class,spelldmg,5,10
+items,204570,Donal's Boots of Mourning (Polished),class,hp,25,50
+items,204570,Donal's Boots of Mourning (Polished),class,mana,35,60
+items,204570,Donal's Boots of Mourning (Polished),class,healamt,5,10
+items,204571,Elder Spiritist's Helm (Polished),class,hp,25,50
+items,204571,Elder Spiritist's Helm (Polished),class,mana,35,60
+items,204571,Elder Spiritist's Helm (Polished),class,healamt,5,10
+items,204572,Elder Spiritist's Breastplate (Polished),class,hp,60,85
+items,204572,Elder Spiritist's Breastplate (Polished),class,mana,110,135
+items,204572,Elder Spiritist's Breastplate (Polished),class,healamt,20,25
+items,204572,Elder Spiritist's Breastplate (Polished),class,spelldmg,5,10
+items,204573,Elder Spiritist's Vambraces (Polished),class,hp,25,50
+items,204573,Elder Spiritist's Vambraces (Polished),class,mana,35,60
+items,204573,Elder Spiritist's Vambraces (Polished),class,healamt,5,10
+items,204574,Elder Spiritist's Bracer (Polished),class,hp,25,50
+items,204574,Elder Spiritist's Bracer (Polished),class,mana,35,60
+items,204574,Elder Spiritist's Bracer (Polished),class,healamt,5,10
+items,204575,Elder Spiritist's Gauntlets (Polished),class,hp,25,50
+items,204575,Elder Spiritist's Gauntlets (Polished),class,mana,35,60
+items,204575,Elder Spiritist's Gauntlets (Polished),class,healamt,5,10
+items,204576,Elder Spiritist's Greaves (Polished),class,hp,50,75
+items,204576,Elder Spiritist's Greaves (Polished),class,mana,75,100
+items,204576,Elder Spiritist's Greaves (Polished),class,healamt,15,20
+items,204576,Elder Spiritist's Greaves (Polished),class,spelldmg,5,10
+items,204577,Elder Spiritist's Boots (Polished),class,hp,25,50
+items,204577,Elder Spiritist's Boots (Polished),class,mana,35,60
+items,204577,Elder Spiritist's Boots (Polished),class,healamt,5,10
+items,204582,Ancient Shissar Gauntlet (Polished),raid,hp,35,70
+items,204582,Ancient Shissar Gauntlet (Polished),raid,mana,55,80
+items,204582,Ancient Shissar Gauntlet (Polished),raid,spelldmg,15,20
+items,204582,Ancient Shissar Gauntlet (Polished),raid,attack,2,7
+items,205460,Wild Lord's Crown (Polished),class,hp,35,60
+items,205460,Wild Lord's Crown (Polished),class,mana,25,50
+items,205460,Wild Lord's Crown (Polished),class,healamt,5,10
+items,205460,Wild Lord's Crown (Polished),class,spelldmg,5,10
+items,205460,Wild Lord's Crown (Polished),class,attack,5,10
+items,205461,Wild Lord's Tunic (Polished),class,hp,80,105
+items,205461,Wild Lord's Tunic (Polished),class,mana,55,80
+items,205461,Wild Lord's Tunic (Polished),class,healamt,10,15
+items,205461,Wild Lord's Tunic (Polished),class,spelldmg,5,10
+items,205461,Wild Lord's Tunic (Polished),class,attack,5,10
+items,205462,Wild Lord's Sleeves (Polished),class,hp,35,60
+items,205462,Wild Lord's Sleeves (Polished),class,mana,25,50
+items,205462,Wild Lord's Sleeves (Polished),class,healamt,5,10
+items,205462,Wild Lord's Sleeves (Polished),class,attack,5,10
+items,205463,Wild Lord's Bracer (Polished),class,hp,35,60
+items,205463,Wild Lord's Bracer (Polished),class,mana,25,50
+items,205463,Wild Lord's Bracer (Polished),class,healamt,5,10
+items,205463,Wild Lord's Bracer (Polished),class,attack,5,10
+items,205464,Wild Lord's Gauntlets (Polished),class,hp,35,60
+items,205464,Wild Lord's Gauntlets (Polished),class,mana,25,50
+items,205464,Wild Lord's Gauntlets (Polished),class,healamt,5,10
+items,205464,Wild Lord's Gauntlets (Polished),class,attack,5,10
+items,205465,Wild Lord's Trousers (Polished),class,hp,70,95
+items,205465,Wild Lord's Trousers (Polished),class,mana,40,65
+items,205465,Wild Lord's Trousers (Polished),class,healamt,10,15
+items,205465,Wild Lord's Trousers (Polished),class,spelldmg,5,10
+items,205465,Wild Lord's Trousers (Polished),class,attack,5,10
+items,205466,Wild Lord's Sandals (Polished),class,hp,35,60
+items,205466,Wild Lord's Sandals (Polished),class,mana,25,50
+items,205466,Wild Lord's Sandals (Polished),class,healamt,5,10
+items,205466,Wild Lord's Sandals (Polished),class,attack,5,10
+items,205624,Palladium Axe (Polished),raid,hp,50,85
+items,205624,Palladium Axe (Polished),raid,attack,5,10
+items,205636,Claw of Phara Dar (Polished),peak,hp,0,50
+items,205636,Claw of Phara Dar (Polished),peak,mana,0,40
+items,205636,Claw of Phara Dar (Polished),peak,attack,0,10
+items,205636,Claw of Phara Dar (Polished),peak,damage,16,25
+items,205638,Howling Cutlass (Polished),peak,hp,0,50
+items,205638,Howling Cutlass (Polished),peak,mana,0,40
+items,205638,Howling Cutlass (Polished),peak,spelldmg,5,15
+items,205638,Howling Cutlass (Polished),peak,attack,0,10
+items,205638,Howling Cutlass (Polished),peak,damage,13,21
+items,205708,Di'zok Imperial Katana (Polished),raid,hp,50,85
+items,205708,Di'zok Imperial Katana (Polished),raid,mana,40,65
+items,205708,Di'zok Imperial Katana (Polished),raid,healamt,5,10
+items,205708,Di'zok Imperial Katana (Polished),raid,spelldmg,5,10
+items,205708,Di'zok Imperial Katana (Polished),raid,attack,5,10
+items,205840,Argent Protector (Polished),raid,hp,50,85
+items,205840,Argent Protector (Polished),raid,mana,35,60
+items,205840,Argent Protector (Polished),raid,healamt,10,15
+items,205840,Argent Protector (Polished),raid,spelldmg,10,15
+items,205840,Argent Protector (Polished),raid,attack,5,10
+items,205841,Shard of Night (Polished),raid,hp,50,85
+items,205841,Shard of Night (Polished),raid,mana,35,60
+items,205841,Shard of Night (Polished),raid,spelldmg,5,10
+items,205841,Shard of Night (Polished),raid,attack,5,10
+items,206478,Undead Dragon Sinew (Polished),raid,hp,50,85
+items,206478,Undead Dragon Sinew (Polished),raid,mana,30,55
+items,206478,Undead Dragon Sinew (Polished),raid,attack,5,10
+items,206606,Runed Morning Star (Polished),raid,hp,40,75
+items,206606,Runed Morning Star (Polished),raid,mana,35,60
+items,206606,Runed Morning Star (Polished),raid,healamt,10,15
+items,206606,Runed Morning Star (Polished),raid,spelldmg,5,10
+items,206606,Runed Morning Star (Polished),raid,attack,5,10
+items,206674,Diamond Encrusted Staff (Polished),raid,hp,35,70
+items,206674,Diamond Encrusted Staff (Polished),raid,mana,70,95
+items,206674,Diamond Encrusted Staff (Polished),raid,spelldmg,10,15
+items,206675,Nightshade Scented Staff (Polished),raid,hp,35,70
+items,206675,Nightshade Scented Staff (Polished),raid,mana,75,100
+items,206675,Nightshade Scented Staff (Polished),raid,spelldmg,10,15
+items,206676,Shissar Nullifier Staff (Polished),raid,hp,35,70
+items,206676,Shissar Nullifier Staff (Polished),raid,mana,70,95
+items,206676,Shissar Nullifier Staff (Polished),raid,spelldmg,10,15
+items,206677,Shissar Guardian Staff (Polished),raid,hp,35,70
+items,206677,Shissar Guardian Staff (Polished),raid,mana,55,80
+items,206678,Waters of Impenetrable Aura (Polished),raid,hp,45,80
+items,206678,Waters of Impenetrable Aura (Polished),raid,mana,60,85
+items,206678,Waters of Impenetrable Aura (Polished),raid,healamt,15,20
+items,206679,Lycanthropic Staff (Polished),raid,hp,45,80
+items,206679,Lycanthropic Staff (Polished),raid,mana,60,85
+items,206679,Lycanthropic Staff (Polished),raid,healamt,15,20
+items,207276,Trakanon's Tooth (Polished),raid,hp,50,85
+items,207276,Trakanon's Tooth (Polished),raid,mana,30,55
+items,207276,Trakanon's Tooth (Polished),raid,attack,5,10
+items,209206,Insignia Protector (Polished),raid,hp,35,70
+items,209206,Insignia Protector (Polished),raid,mana,55,80
+items,209206,Insignia Protector (Polished),raid,healamt,10,15
+items,209206,Insignia Protector (Polished),raid,spelldmg,10,15
+items,210383,Rod of Oblations (Polished),raid,hp,45,80
+items,210383,Rod of Oblations (Polished),raid,mana,80,105
+items,210383,Rod of Oblations (Polished),raid,healamt,15,20
+items,210821,Veridix's Shortsword (Polished),peak,hp,0,50
+items,210821,Veridix's Shortsword (Polished),peak,mana,0,40
+items,210821,Veridix's Shortsword (Polished),peak,attack,0,10
+items,210821,Veridix's Shortsword (Polished),peak,damage,17,26
+items,210845,Robe of the Azure Sky (Polished),peak,hp,115,165
+items,210845,Robe of the Azure Sky (Polished),peak,mana,135,175
+items,210845,Robe of the Azure Sky (Polished),peak,healamt,15,25
+items,210845,Robe of the Azure Sky (Polished),peak,spelldmg,15,25
+items,210851,Shield of Elders (Polished),peak,hp,0,50
+items,210851,Shield of Elders (Polished),peak,mana,0,40
+items,210851,Shield of Elders (Polished),peak,healamt,10,20
+items,210851,Shield of Elders (Polished),peak,spelldmg,10,20
+items,210912,Yunnb's Earring (Polished),peak,hp,50,100
+items,210912,Yunnb's Earring (Polished),peak,mana,70,110
+items,210912,Yunnb's Earring (Polished),peak,healamt,10,20
+items,210912,Yunnb's Earring (Polished),peak,spelldmg,10,20
+items,210913,Crown of Rile (Polished),peak,hp,100,150
+items,210913,Crown of Rile (Polished),peak,mana,100,140
+items,210913,Crown of Rile (Polished),peak,healamt,15,25
+items,210913,Crown of Rile (Polished),peak,spelldmg,15,25
+items,210913,Crown of Rile (Polished),peak,attack,3,13
+items,210913,Crown of Rile (Polished),peak,focuseffect,-1,2341
+items,211584,Dragon Hero Bracer (Polished),raid,hp,50,85
+items,211584,Dragon Hero Bracer (Polished),raid,mana,30,55
+items,211584,Dragon Hero Bracer (Polished),raid,attack,5,10
+items,211585,Shield of the Red Dragon (Polished),raid,hp,60,95
+items,211585,Shield of the Red Dragon (Polished),raid,mana,35,60
+items,211585,Shield of the Red Dragon (Polished),raid,healamt,10,15
+items,211585,Shield of the Red Dragon (Polished),raid,attack,5,10
+items,211586,Shield of the White Dragon (Polished),raid,hp,60,95
+items,211586,Shield of the White Dragon (Polished),raid,mana,35,60
+items,211586,Shield of the White Dragon (Polished),raid,healamt,10,15
+items,211586,Shield of the White Dragon (Polished),raid,attack,5,10
+items,211587,Shield of the Green Dragon (Polished),raid,hp,60,95
+items,211587,Shield of the Green Dragon (Polished),raid,mana,35,60
+items,211587,Shield of the Green Dragon (Polished),raid,healamt,10,15
+items,211587,Shield of the Green Dragon (Polished),raid,attack,5,10
+items,211588,Shield of the Water Dragon (Polished),raid,hp,60,95
+items,211588,Shield of the Water Dragon (Polished),raid,mana,35,60
+items,211588,Shield of the Water Dragon (Polished),raid,healamt,10,15
+items,211588,Shield of the Water Dragon (Polished),raid,attack,5,10
+items,211668,Vibrating Gauntlets of Infuse (Polished),raid,hp,45,80
+items,211668,Vibrating Gauntlets of Infuse (Polished),raid,mana,70,95
+items,211668,Vibrating Gauntlets of Infuse (Polished),raid,healamt,15,20
+items,211668,Vibrating Gauntlets of Infuse (Polished),raid,spelldmg,10,15
+items,211668,Vibrating Gauntlets of Infuse (Polished),raid,focuseffect,-1,2341
+items,214709,Necklace of Superiority (Polished),raid,hp,40,75
+items,214709,Necklace of Superiority (Polished),raid,mana,35,60
+items,214709,Necklace of Superiority (Polished),raid,healamt,10,15
+items,214709,Necklace of Superiority (Polished),raid,spelldmg,5,10
+items,214709,Necklace of Superiority (Polished),raid,attack,5,10
+items,224616,Grey Suede Boots (Polished),peak,hp,35,85
+items,224616,Grey Suede Boots (Polished),peak,mana,0,40
+items,224616,Grey Suede Boots (Polished),peak,attack,0,10
+items,224617,Sword of the Shissar (Polished),peak,hp,35,85
+items,224617,Sword of the Shissar (Polished),peak,mana,0,40
+items,224617,Sword of the Shissar (Polished),peak,attack,0,10
+items,224617,Sword of the Shissar (Polished),peak,damage,19,25
+items,224629,Left Eye of Xygoz (Polished),peak,hp,0,50
+items,224629,Left Eye of Xygoz (Polished),peak,mana,110,150
+items,224629,Left Eye of Xygoz (Polished),peak,healamt,10,20
+items,224629,Left Eye of Xygoz (Polished),peak,spelldmg,10,20
+items,224648,Sword of Rile (Polished),peak,hp,70,120
+items,224648,Sword of Rile (Polished),peak,mana,0,40
+items,224648,Sword of Rile (Polished),peak,healamt,10,20
+items,224648,Sword of Rile (Polished),peak,spelldmg,10,20
+items,224648,Sword of Rile (Polished),peak,attack,0,10
+items,255494,Bracer of Wrath (Polished),class,hp,35,60
+items,255494,Bracer of Wrath (Polished),class,attack,5,10
+items,255495,Tunic of Wrath (Polished),class,hp,80,105
+items,255495,Tunic of Wrath (Polished),class,attack,10,15
+items,255496,Gloves of Wrath (Polished),class,hp,35,60
+items,255496,Gloves of Wrath (Polished),class,attack,5,10
+items,255497,Leggings of Wrath (Polished),class,hp,65,90
+items,255497,Leggings of Wrath (Polished),class,attack,5,10
+items,255498,Coif of Wrath (Polished),class,hp,35,60
+items,255498,Coif of Wrath (Polished),class,attack,5,10
+items,255499,Boots of Wrath (Polished),class,hp,35,60
+items,255499,Boots of Wrath (Polished),class,attack,5,10
+items,255500,Sleeves of Wrath (Polished),class,hp,35,60
+items,255500,Sleeves of Wrath (Polished),class,attack,5,10
+items,262233,Wrapped Leggings of the Berserker (Polished),raid,hp,70,105
+items,262233,Wrapped Leggings of the Berserker (Polished),raid,mana,30,55
+items,262233,Wrapped Leggings of the Berserker (Polished),raid,attack,5,10
+items,262238,Meshed Mail of Audacity (Polished),raid,hp,80,115
+items,262238,Meshed Mail of Audacity (Polished),raid,mana,55,80
+items,262238,Meshed Mail of Audacity (Polished),raid,healamt,5,10
+items,262238,Meshed Mail of Audacity (Polished),raid,spelldmg,5,10
+items,262238,Meshed Mail of Audacity (Polished),raid,attack,5,10
+items,262241,Acid Etched Girdle (Polished),raid,hp,70,105
+items,262241,Acid Etched Girdle (Polished),raid,mana,70,95
+items,262241,Acid Etched Girdle (Polished),raid,healamt,10,15
+items,262241,Acid Etched Girdle (Polished),raid,spelldmg,5,10
+items,262241,Acid Etched Girdle (Polished),raid,attack,5,10
+items,401606,Mana Robe (Exalted),raid,hp,70,130
+items,401606,Mana Robe (Exalted),raid,mana,110,150
+items,401606,Mana Robe (Exalted),raid,spelldmg,15,25
+items,401624,Tolapumj's Robe (Exalted),raid,hp,70,130
+items,401624,Tolapumj's Robe (Exalted),raid,mana,110,150
+items,401624,Tolapumj's Robe (Exalted),raid,healamt,10,15
+items,401624,Tolapumj's Robe (Exalted),raid,spelldmg,15,25
+items,401626,Poisoned Mantle (Exalted),raid,hp,65,125
+items,401626,Poisoned Mantle (Exalted),raid,mana,40,80
+items,401626,Poisoned Mantle (Exalted),raid,attack,10,20
+items,401627,Cloak of Piety (Exalted),raid,hp,60,120
+items,401627,Cloak of Piety (Exalted),raid,mana,80,120
+items,401627,Cloak of Piety (Exalted),raid,healamt,20,25
+items,401627,Cloak of Piety (Exalted),raid,spelldmg,20,30
+items,401628,Shroud of Veeshan (Exalted),peak,hp,95,185
+items,401628,Shroud of Veeshan (Exalted),peak,mana,185,255
+items,401628,Shroud of Veeshan (Exalted),peak,healamt,20,35
+items,401628,Shroud of Veeshan (Exalted),peak,spelldmg,20,40
+items,404132,Incarnadine Helm (Exalted),raid,hp,65,125
+items,404132,Incarnadine Helm (Exalted),raid,mana,40,80
+items,404132,Incarnadine Helm (Exalted),raid,spelldmg,10,20
+items,404132,Incarnadine Helm (Exalted),raid,attack,10,20
+items,404133,Incarnadine Breastplate (Exalted),raid,hp,95,155
+items,404133,Incarnadine Breastplate (Exalted),raid,mana,40,80
+items,404133,Incarnadine Breastplate (Exalted),raid,spelldmg,10,20
+items,404133,Incarnadine Breastplate (Exalted),raid,attack,10,20
+items,404133,Incarnadine Breastplate (Exalted),raid,shielding,0,1
+items,404138,Incarnadine Boots (Exalted),raid,hp,65,125
+items,404138,Incarnadine Boots (Exalted),raid,mana,40,80
+items,404138,Incarnadine Boots (Exalted),raid,attack,10,20
+items,404515,Cobalt Helm (Exalted),class,hp,50,90
+items,404515,Cobalt Helm (Exalted),class,attack,5,15
+items,404516,Cobalt Breastplate (Exalted),class,hp,105,145
+items,404516,Cobalt Breastplate (Exalted),class,attack,10,20
+items,404516,Cobalt Breastplate (Exalted),class,shielding,0,1
+items,404517,Cobalt Vambraces (Exalted),class,hp,50,90
+items,404517,Cobalt Vambraces (Exalted),class,attack,5,15
+items,404518,Cobalt Bracer (Exalted),class,hp,50,90
+items,404518,Cobalt Bracer (Exalted),class,attack,5,15
+items,404519,Cobalt Gauntlets (Exalted),class,hp,50,90
+items,404519,Cobalt Gauntlets (Exalted),class,attack,5,15
+items,404520,Cobalt Greaves (Exalted),class,hp,85,125
+items,404520,Cobalt Greaves (Exalted),class,attack,10,20
+items,404521,Cobalt Boots (Exalted),class,hp,50,90
+items,404521,Cobalt Boots (Exalted),class,attack,5,15
+items,404522,Blood Ember Helm (Exalted),class,hp,45,85
+items,404522,Blood Ember Helm (Exalted),class,mana,30,70
+items,404522,Blood Ember Helm (Exalted),class,attack,5,15
+items,404523,Blood Ember Breastplate (Exalted),class,hp,90,130
+items,404523,Blood Ember Breastplate (Exalted),class,mana,70,110
+items,404523,Blood Ember Breastplate (Exalted),class,attack,10,20
+items,404524,Blood Ember Vambraces (Exalted),class,hp,45,85
+items,404524,Blood Ember Vambraces (Exalted),class,mana,30,70
+items,404524,Blood Ember Vambraces (Exalted),class,attack,5,15
+items,404525,Blood Ember Bracer (Exalted),class,hp,45,85
+items,404525,Blood Ember Bracer (Exalted),class,mana,30,70
+items,404525,Blood Ember Bracer (Exalted),class,attack,5,15
+items,404526,Blood Ember Gauntlets (Exalted),class,hp,45,85
+items,404526,Blood Ember Gauntlets (Exalted),class,mana,30,70
+items,404526,Blood Ember Gauntlets (Exalted),class,attack,5,15
+items,404527,Blood Ember Greaves (Exalted),class,hp,75,115
+items,404527,Blood Ember Greaves (Exalted),class,mana,55,95
+items,404527,Blood Ember Greaves (Exalted),class,spelldmg,10,20
+items,404527,Blood Ember Greaves (Exalted),class,attack,10,20
+items,404528,Blood Ember Boots (Exalted),class,hp,45,85
+items,404528,Blood Ember Boots (Exalted),class,mana,30,70
+items,404528,Blood Ember Boots (Exalted),class,attack,5,15
+items,404529,Jaundiced Bone Helm (Exalted),class,hp,35,75
+items,404529,Jaundiced Bone Helm (Exalted),class,mana,50,90
+items,404529,Jaundiced Bone Helm (Exalted),class,healamt,10,15
+items,404530,Jaundiced Bone Breastplate (Exalted),class,hp,80,120
+items,404530,Jaundiced Bone Breastplate (Exalted),class,mana,135,175
+items,404530,Jaundiced Bone Breastplate (Exalted),class,healamt,25,30
+items,404530,Jaundiced Bone Breastplate (Exalted),class,spelldmg,10,20
+items,404531,Jaundiced Bone Vambraces (Exalted),class,hp,35,75
+items,404531,Jaundiced Bone Vambraces (Exalted),class,mana,50,90
+items,404531,Jaundiced Bone Vambraces (Exalted),class,healamt,10,15
+items,404532,Jaundiced Bone Bracer (Exalted),class,hp,35,75
+items,404532,Jaundiced Bone Bracer (Exalted),class,mana,50,90
+items,404532,Jaundiced Bone Bracer (Exalted),class,healamt,10,15
+items,404533,Jaundiced Bone Gauntlets (Exalted),class,hp,35,75
+items,404533,Jaundiced Bone Gauntlets (Exalted),class,mana,50,90
+items,404533,Jaundiced Bone Gauntlets (Exalted),class,healamt,10,15
+items,404534,Jaundiced Bone Greaves (Exalted),class,hp,70,110
+items,404534,Jaundiced Bone Greaves (Exalted),class,mana,125,165
+items,404534,Jaundiced Bone Greaves (Exalted),class,healamt,20,25
+items,404534,Jaundiced Bone Greaves (Exalted),class,spelldmg,5,15
+items,404535,Jaundiced Bone Boots (Exalted),class,hp,35,75
+items,404535,Jaundiced Bone Boots (Exalted),class,mana,50,90
+items,404535,Jaundiced Bone Boots (Exalted),class,healamt,10,15
+items,404536,Tolan's Darkwood Helm (Exalted),class,hp,45,85
+items,404536,Tolan's Darkwood Helm (Exalted),class,mana,30,70
+items,404536,Tolan's Darkwood Helm (Exalted),class,healamt,5,10
+items,404536,Tolan's Darkwood Helm (Exalted),class,attack,5,15
+items,404537,Tolan's Darkwood Breastplate (Exalted),class,hp,90,130
+items,404537,Tolan's Darkwood Breastplate (Exalted),class,mana,70,110
+items,404537,Tolan's Darkwood Breastplate (Exalted),class,healamt,15,20
+items,404537,Tolan's Darkwood Breastplate (Exalted),class,spelldmg,10,20
+items,404537,Tolan's Darkwood Breastplate (Exalted),class,attack,10,20
+items,404538,Tolan's Darkwood Vambraces (Exalted),class,hp,45,85
+items,404538,Tolan's Darkwood Vambraces (Exalted),class,mana,30,70
+items,404538,Tolan's Darkwood Vambraces (Exalted),class,healamt,5,10
+items,404538,Tolan's Darkwood Vambraces (Exalted),class,attack,5,15
+items,404539,Tolan's Darkwood Bracer (Exalted),class,hp,45,85
+items,404539,Tolan's Darkwood Bracer (Exalted),class,mana,30,70
+items,404539,Tolan's Darkwood Bracer (Exalted),class,healamt,5,10
+items,404539,Tolan's Darkwood Bracer (Exalted),class,attack,5,15
+items,404540,Tolan's Darkwood Gauntlets (Exalted),class,hp,45,85
+items,404540,Tolan's Darkwood Gauntlets (Exalted),class,mana,30,70
+items,404540,Tolan's Darkwood Gauntlets (Exalted),class,healamt,5,10
+items,404540,Tolan's Darkwood Gauntlets (Exalted),class,attack,5,15
+items,404541,Tolan's Darkwood Greaves (Exalted),class,hp,75,115
+items,404541,Tolan's Darkwood Greaves (Exalted),class,mana,55,95
+items,404541,Tolan's Darkwood Greaves (Exalted),class,healamt,15,20
+items,404541,Tolan's Darkwood Greaves (Exalted),class,spelldmg,5,15
+items,404541,Tolan's Darkwood Greaves (Exalted),class,attack,10,20
+items,404542,Tolan's Darkwood Boots (Exalted),class,hp,45,85
+items,404542,Tolan's Darkwood Boots (Exalted),class,mana,30,70
+items,404542,Tolan's Darkwood Boots (Exalted),class,healamt,5,10
+items,404542,Tolan's Darkwood Boots (Exalted),class,attack,5,15
+items,404543,Deepwater Helm (Exalted),class,hp,45,85
+items,404543,Deepwater Helm (Exalted),class,mana,30,70
+items,404543,Deepwater Helm (Exalted),class,healamt,5,10
+items,404543,Deepwater Helm (Exalted),class,attack,5,15
+items,404544,Deepwater Breastplate (Exalted),class,hp,90,130
+items,404544,Deepwater Breastplate (Exalted),class,mana,85,125
+items,404544,Deepwater Breastplate (Exalted),class,healamt,15,20
+items,404544,Deepwater Breastplate (Exalted),class,spelldmg,10,20
+items,404544,Deepwater Breastplate (Exalted),class,attack,10,20
+items,404545,Deepwater Vambraces (Exalted),class,hp,45,85
+items,404545,Deepwater Vambraces (Exalted),class,mana,30,70
+items,404545,Deepwater Vambraces (Exalted),class,healamt,5,10
+items,404545,Deepwater Vambraces (Exalted),class,attack,5,15
+items,404546,Deepwater Bracer (Exalted),class,hp,45,85
+items,404546,Deepwater Bracer (Exalted),class,mana,30,70
+items,404546,Deepwater Bracer (Exalted),class,healamt,5,10
+items,404546,Deepwater Bracer (Exalted),class,attack,5,15
+items,404547,Deepwater Gauntlets (Exalted),class,hp,45,85
+items,404547,Deepwater Gauntlets (Exalted),class,mana,30,70
+items,404547,Deepwater Gauntlets (Exalted),class,healamt,5,10
+items,404547,Deepwater Gauntlets (Exalted),class,attack,5,15
+items,404548,Deepwater Greaves (Exalted),class,hp,85,125
+items,404548,Deepwater Greaves (Exalted),class,mana,55,95
+items,404548,Deepwater Greaves (Exalted),class,healamt,10,15
+items,404548,Deepwater Greaves (Exalted),class,attack,10,20
+items,404549,Deepwater Boots (Exalted),class,hp,45,85
+items,404549,Deepwater Boots (Exalted),class,mana,30,70
+items,404549,Deepwater Boots (Exalted),class,healamt,5,10
+items,404549,Deepwater Boots (Exalted),class,attack,5,15
+items,404550,Mrylokar's Helm (Exalted),class,hp,50,90
+items,404550,Mrylokar's Helm (Exalted),class,attack,5,15
+items,404551,Mrylokar's Breastplate (Exalted),class,hp,105,145
+items,404551,Mrylokar's Breastplate (Exalted),class,attack,10,20
+items,404552,Mrylokar's Vambraces (Exalted),class,hp,50,90
+items,404552,Mrylokar's Vambraces (Exalted),class,attack,5,15
+items,404553,Mrylokar's Bracer (Exalted),class,hp,50,90
+items,404553,Mrylokar's Bracer (Exalted),class,attack,5,15
+items,404554,Mrylokar's Gauntlets (Exalted),class,hp,50,90
+items,404554,Mrylokar's Gauntlets (Exalted),class,attack,5,15
+items,404555,Mrylokar's Greaves (Exalted),class,hp,85,125
+items,404555,Mrylokar's Greaves (Exalted),class,attack,10,20
+items,404556,Mrylokar's Boots (Exalted),class,hp,50,90
+items,404556,Mrylokar's Boots (Exalted),class,attack,5,15
+items,404557,Singing Steel Helm (Exalted),class,hp,45,85
+items,404557,Singing Steel Helm (Exalted),class,mana,30,70
+items,404557,Singing Steel Helm (Exalted),class,attack,5,15
+items,404558,Singing Steel Breastplate (Exalted),class,hp,90,130
+items,404558,Singing Steel Breastplate (Exalted),class,mana,70,110
+items,404558,Singing Steel Breastplate (Exalted),class,attack,10,20
+items,404559,Singing Steel Vambraces (Exalted),class,hp,45,85
+items,404559,Singing Steel Vambraces (Exalted),class,mana,30,70
+items,404559,Singing Steel Vambraces (Exalted),class,attack,5,15
+items,404560,Singing Steel Bracer (Exalted),class,hp,45,85
+items,404560,Singing Steel Bracer (Exalted),class,mana,30,70
+items,404560,Singing Steel Bracer (Exalted),class,attack,5,15
+items,404561,Singing Steel Gauntlets (Exalted),class,hp,45,85
+items,404561,Singing Steel Gauntlets (Exalted),class,mana,30,70
+items,404561,Singing Steel Gauntlets (Exalted),class,attack,5,15
+items,404562,Singing Steel Greaves (Exalted),class,hp,75,115
+items,404562,Singing Steel Greaves (Exalted),class,mana,55,95
+items,404562,Singing Steel Greaves (Exalted),class,attack,10,20
+items,404563,Singing Steel Boots (Exalted),class,hp,45,85
+items,404563,Singing Steel Boots (Exalted),class,mana,30,70
+items,404563,Singing Steel Boots (Exalted),class,attack,5,15
+items,404564,Donal's Helm of Mourning (Exalted),class,hp,35,75
+items,404564,Donal's Helm of Mourning (Exalted),class,mana,50,90
+items,404564,Donal's Helm of Mourning (Exalted),class,healamt,10,15
+items,404565,Donal's Chestplate of Mourning (Exalted),class,hp,80,120
+items,404565,Donal's Chestplate of Mourning (Exalted),class,mana,135,175
+items,404565,Donal's Chestplate of Mourning (Exalted),class,healamt,25,30
+items,404565,Donal's Chestplate of Mourning (Exalted),class,spelldmg,10,20
+items,404565,Donal's Chestplate of Mourning (Exalted),class,shielding,0,1
+items,404566,Donal's Vambraces of Mourning (Exalted),class,hp,35,75
+items,404566,Donal's Vambraces of Mourning (Exalted),class,mana,50,90
+items,404566,Donal's Vambraces of Mourning (Exalted),class,healamt,10,15
+items,404567,Donal's Bracer of Mourning (Exalted),class,hp,35,75
+items,404567,Donal's Bracer of Mourning (Exalted),class,mana,50,90
+items,404567,Donal's Bracer of Mourning (Exalted),class,healamt,10,15
+items,404568,Donal's Gauntlets of Mourning (Exalted),class,hp,35,75
+items,404568,Donal's Gauntlets of Mourning (Exalted),class,mana,50,90
+items,404568,Donal's Gauntlets of Mourning (Exalted),class,healamt,10,15
+items,404569,Donal's Leggings of Mourning (Exalted),class,hp,70,110
+items,404569,Donal's Leggings of Mourning (Exalted),class,mana,85,125
+items,404569,Donal's Leggings of Mourning (Exalted),class,healamt,20,25
+items,404569,Donal's Leggings of Mourning (Exalted),class,spelldmg,5,15
+items,404570,Donal's Boots of Mourning (Exalted),class,hp,35,75
+items,404570,Donal's Boots of Mourning (Exalted),class,mana,50,90
+items,404570,Donal's Boots of Mourning (Exalted),class,healamt,10,15
+items,404571,Elder Spiritist's Helm (Exalted),class,hp,35,75
+items,404571,Elder Spiritist's Helm (Exalted),class,mana,50,90
+items,404571,Elder Spiritist's Helm (Exalted),class,healamt,10,15
+items,404572,Elder Spiritist's Breastplate (Exalted),class,hp,80,120
+items,404572,Elder Spiritist's Breastplate (Exalted),class,mana,135,175
+items,404572,Elder Spiritist's Breastplate (Exalted),class,healamt,25,30
+items,404572,Elder Spiritist's Breastplate (Exalted),class,spelldmg,10,20
+items,404573,Elder Spiritist's Vambraces (Exalted),class,hp,35,75
+items,404573,Elder Spiritist's Vambraces (Exalted),class,mana,50,90
+items,404573,Elder Spiritist's Vambraces (Exalted),class,healamt,10,15
+items,404574,Elder Spiritist's Bracer (Exalted),class,hp,35,75
+items,404574,Elder Spiritist's Bracer (Exalted),class,mana,50,90
+items,404574,Elder Spiritist's Bracer (Exalted),class,healamt,10,15
+items,404575,Elder Spiritist's Gauntlets (Exalted),class,hp,35,75
+items,404575,Elder Spiritist's Gauntlets (Exalted),class,mana,50,90
+items,404575,Elder Spiritist's Gauntlets (Exalted),class,healamt,10,15
+items,404576,Elder Spiritist's Greaves (Exalted),class,hp,70,110
+items,404576,Elder Spiritist's Greaves (Exalted),class,mana,95,135
+items,404576,Elder Spiritist's Greaves (Exalted),class,healamt,20,25
+items,404576,Elder Spiritist's Greaves (Exalted),class,spelldmg,5,15
+items,404577,Elder Spiritist's Boots (Exalted),class,hp,35,75
+items,404577,Elder Spiritist's Boots (Exalted),class,mana,50,90
+items,404577,Elder Spiritist's Boots (Exalted),class,healamt,10,15
+items,404582,Ancient Shissar Gauntlet (Exalted),raid,hp,45,105
+items,404582,Ancient Shissar Gauntlet (Exalted),raid,mana,75,115
+items,404582,Ancient Shissar Gauntlet (Exalted),raid,spelldmg,30,40
+items,404582,Ancient Shissar Gauntlet (Exalted),raid,attack,3,13
+items,405460,Wild Lord's Crown (Exalted),class,hp,45,85
+items,405460,Wild Lord's Crown (Exalted),class,mana,30,70
+items,405460,Wild Lord's Crown (Exalted),class,healamt,5,10
+items,405460,Wild Lord's Crown (Exalted),class,spelldmg,5,15
+items,405460,Wild Lord's Crown (Exalted),class,attack,5,15
+items,405461,Wild Lord's Tunic (Exalted),class,hp,100,140
+items,405461,Wild Lord's Tunic (Exalted),class,mana,70,110
+items,405461,Wild Lord's Tunic (Exalted),class,healamt,15,20
+items,405461,Wild Lord's Tunic (Exalted),class,spelldmg,10,20
+items,405461,Wild Lord's Tunic (Exalted),class,attack,10,20
+items,405462,Wild Lord's Sleeves (Exalted),class,hp,45,85
+items,405462,Wild Lord's Sleeves (Exalted),class,mana,30,70
+items,405462,Wild Lord's Sleeves (Exalted),class,healamt,5,10
+items,405462,Wild Lord's Sleeves (Exalted),class,attack,5,15
+items,405463,Wild Lord's Bracer (Exalted),class,hp,45,85
+items,405463,Wild Lord's Bracer (Exalted),class,mana,30,70
+items,405463,Wild Lord's Bracer (Exalted),class,healamt,5,10
+items,405463,Wild Lord's Bracer (Exalted),class,attack,5,15
+items,405464,Wild Lord's Gauntlets (Exalted),class,hp,45,85
+items,405464,Wild Lord's Gauntlets (Exalted),class,mana,30,70
+items,405464,Wild Lord's Gauntlets (Exalted),class,healamt,5,10
+items,405464,Wild Lord's Gauntlets (Exalted),class,attack,5,15
+items,405465,Wild Lord's Trousers (Exalted),class,hp,85,125
+items,405465,Wild Lord's Trousers (Exalted),class,mana,55,95
+items,405465,Wild Lord's Trousers (Exalted),class,healamt,15,20
+items,405465,Wild Lord's Trousers (Exalted),class,spelldmg,5,15
+items,405465,Wild Lord's Trousers (Exalted),class,attack,10,20
+items,405466,Wild Lord's Sandals (Exalted),class,hp,45,85
+items,405466,Wild Lord's Sandals (Exalted),class,mana,30,70
+items,405466,Wild Lord's Sandals (Exalted),class,healamt,5,10
+items,405466,Wild Lord's Sandals (Exalted),class,attack,5,15
+items,405624,Palladium Axe (Exalted),raid,hp,65,125
+items,405624,Palladium Axe (Exalted),raid,attack,10,20
+items,405636,Claw of Phara Dar (Exalted),peak,hp,0,90
+items,405636,Claw of Phara Dar (Exalted),peak,mana,0,70
+items,405636,Claw of Phara Dar (Exalted),peak,attack,0,20
+items,405636,Claw of Phara Dar (Exalted),peak,damage,20,31
+items,405638,Howling Cutlass (Exalted),peak,hp,0,90
+items,405638,Howling Cutlass (Exalted),peak,mana,0,70
+items,405638,Howling Cutlass (Exalted),peak,spelldmg,5,25
+items,405638,Howling Cutlass (Exalted),peak,attack,0,20
+items,405638,Howling Cutlass (Exalted),peak,damage,17,27
+items,405708,Di'zok Imperial Katana (Exalted),raid,hp,65,125
+items,405708,Di'zok Imperial Katana (Exalted),raid,mana,50,90
+items,405708,Di'zok Imperial Katana (Exalted),raid,healamt,10,15
+items,405708,Di'zok Imperial Katana (Exalted),raid,spelldmg,10,20
+items,405708,Di'zok Imperial Katana (Exalted),raid,attack,10,20
+items,405840,Argent Protector (Exalted),raid,hp,65,125
+items,405840,Argent Protector (Exalted),raid,mana,45,85
+items,405840,Argent Protector (Exalted),raid,healamt,15,20
+items,405840,Argent Protector (Exalted),raid,spelldmg,15,25
+items,405840,Argent Protector (Exalted),raid,attack,10,20
+items,405841,Shard of Night (Exalted),raid,hp,65,125
+items,405841,Shard of Night (Exalted),raid,mana,45,85
+items,405841,Shard of Night (Exalted),raid,spelldmg,10,20
+items,405841,Shard of Night (Exalted),raid,attack,10,20
+items,406478,Undead Dragon Sinew (Exalted),raid,hp,65,125
+items,406478,Undead Dragon Sinew (Exalted),raid,mana,40,80
+items,406478,Undead Dragon Sinew (Exalted),raid,attack,10,20
+items,406606,Runed Morning Star (Exalted),raid,hp,50,110
+items,406606,Runed Morning Star (Exalted),raid,mana,50,90
+items,406606,Runed Morning Star (Exalted),raid,healamt,10,15
+items,406606,Runed Morning Star (Exalted),raid,spelldmg,5,15
+items,406606,Runed Morning Star (Exalted),raid,attack,5,15
+items,406674,Diamond Encrusted Staff (Exalted),raid,hp,45,105
+items,406674,Diamond Encrusted Staff (Exalted),raid,mana,85,125
+items,406674,Diamond Encrusted Staff (Exalted),raid,spelldmg,20,30
+items,406675,Nightshade Scented Staff (Exalted),raid,hp,45,105
+items,406675,Nightshade Scented Staff (Exalted),raid,mana,95,135
+items,406675,Nightshade Scented Staff (Exalted),raid,spelldmg,15,25
+items,406676,Shissar Nullifier Staff (Exalted),raid,hp,45,105
+items,406676,Shissar Nullifier Staff (Exalted),raid,mana,85,125
+items,406676,Shissar Nullifier Staff (Exalted),raid,spelldmg,15,25
+items,406677,Shissar Guardian Staff (Exalted),raid,hp,45,105
+items,406677,Shissar Guardian Staff (Exalted),raid,mana,75,115
+items,406678,Waters of Impenetrable Aura (Exalted),raid,hp,60,120
+items,406678,Waters of Impenetrable Aura (Exalted),raid,mana,80,120
+items,406678,Waters of Impenetrable Aura (Exalted),raid,healamt,20,25
+items,406679,Lycanthropic Staff (Exalted),raid,hp,60,120
+items,406679,Lycanthropic Staff (Exalted),raid,mana,80,120
+items,406679,Lycanthropic Staff (Exalted),raid,healamt,20,25
+items,407276,Trakanon's Tooth (Exalted),raid,hp,65,125
+items,407276,Trakanon's Tooth (Exalted),raid,mana,40,80
+items,407276,Trakanon's Tooth (Exalted),raid,attack,10,20
+items,409206,Insignia Protector (Exalted),raid,hp,45,105
+items,409206,Insignia Protector (Exalted),raid,mana,75,115
+items,409206,Insignia Protector (Exalted),raid,healamt,15,20
+items,409206,Insignia Protector (Exalted),raid,spelldmg,15,25
+items,410383,Rod of Oblations (Exalted),raid,hp,60,120
+items,410383,Rod of Oblations (Exalted),raid,mana,100,140
+items,410383,Rod of Oblations (Exalted),raid,healamt,20,25
+items,410821,Veridix's Shortsword (Exalted),peak,hp,0,90
+items,410821,Veridix's Shortsword (Exalted),peak,mana,0,70
+items,410821,Veridix's Shortsword (Exalted),peak,attack,0,20
+items,410821,Veridix's Shortsword (Exalted),peak,damage,22,33
+items,410845,Robe of the Azure Sky (Exalted),peak,hp,145,235
+items,410845,Robe of the Azure Sky (Exalted),peak,mana,170,240
+items,410845,Robe of the Azure Sky (Exalted),peak,healamt,30,45
+items,410845,Robe of the Azure Sky (Exalted),peak,spelldmg,30,50
+items,410851,Shield of Elders (Exalted),peak,hp,0,90
+items,410851,Shield of Elders (Exalted),peak,mana,0,70
+items,410851,Shield of Elders (Exalted),peak,healamt,20,35
+items,410851,Shield of Elders (Exalted),peak,spelldmg,15,35
+items,410851,Shield of Elders (Exalted),peak,shielding,0,2
+items,410912,Yunnb's Earring (Exalted),peak,hp,60,150
+items,410912,Yunnb's Earring (Exalted),peak,mana,85,155
+items,410912,Yunnb's Earring (Exalted),peak,healamt,20,35
+items,410912,Yunnb's Earring (Exalted),peak,spelldmg,20,40
+items,410913,Crown of Rile (Exalted),peak,hp,125,215
+items,410913,Crown of Rile (Exalted),peak,mana,125,195
+items,410913,Crown of Rile (Exalted),peak,healamt,30,45
+items,410913,Crown of Rile (Exalted),peak,spelldmg,30,50
+items,410913,Crown of Rile (Exalted),peak,attack,7,27
+items,410913,Crown of Rile (Exalted),peak,shielding,0,2
+items,410913,Crown of Rile (Exalted),peak,focuseffect,-1,2341
+items,411584,Dragon Hero Bracer (Exalted),raid,hp,65,125
+items,411584,Dragon Hero Bracer (Exalted),raid,mana,40,80
+items,411584,Dragon Hero Bracer (Exalted),raid,attack,10,20
+items,411585,Shield of the Red Dragon (Exalted),raid,hp,80,140
+items,411585,Shield of the Red Dragon (Exalted),raid,mana,50,90
+items,411585,Shield of the Red Dragon (Exalted),raid,healamt,10,15
+items,411585,Shield of the Red Dragon (Exalted),raid,attack,5,15
+items,411585,Shield of the Red Dragon (Exalted),raid,shielding,0,1
+items,411586,Shield of the White Dragon (Exalted),raid,hp,80,140
+items,411586,Shield of the White Dragon (Exalted),raid,mana,50,90
+items,411586,Shield of the White Dragon (Exalted),raid,healamt,10,15
+items,411586,Shield of the White Dragon (Exalted),raid,attack,5,15
+items,411586,Shield of the White Dragon (Exalted),raid,shielding,0,1
+items,411587,Shield of the Green Dragon (Exalted),raid,hp,80,140
+items,411587,Shield of the Green Dragon (Exalted),raid,mana,50,90
+items,411587,Shield of the Green Dragon (Exalted),raid,healamt,10,15
+items,411587,Shield of the Green Dragon (Exalted),raid,attack,5,15
+items,411587,Shield of the Green Dragon (Exalted),raid,shielding,0,1
+items,411588,Shield of the Water Dragon (Exalted),raid,hp,80,140
+items,411588,Shield of the Water Dragon (Exalted),raid,mana,50,90
+items,411588,Shield of the Water Dragon (Exalted),raid,healamt,10,15
+items,411588,Shield of the Water Dragon (Exalted),raid,attack,5,15
+items,411588,Shield of the Water Dragon (Exalted),raid,shielding,0,1
+items,411668,Vibrating Gauntlets of Infuse (Exalted),raid,hp,60,120
+items,411668,Vibrating Gauntlets of Infuse (Exalted),raid,mana,85,125
+items,411668,Vibrating Gauntlets of Infuse (Exalted),raid,healamt,30,35
+items,411668,Vibrating Gauntlets of Infuse (Exalted),raid,spelldmg,15,25
+items,411668,Vibrating Gauntlets of Infuse (Exalted),raid,focuseffect,-1,2341
+items,414709,Necklace of Superiority (Exalted),raid,hp,50,110
+items,414709,Necklace of Superiority (Exalted),raid,mana,50,90
+items,414709,Necklace of Superiority (Exalted),raid,healamt,10,15
+items,414709,Necklace of Superiority (Exalted),raid,spelldmg,10,20
+items,414709,Necklace of Superiority (Exalted),raid,attack,5,15
+items,424616,Grey Suede Boots (Exalted),peak,hp,45,135
+items,424616,Grey Suede Boots (Exalted),peak,mana,0,70
+items,424616,Grey Suede Boots (Exalted),peak,attack,0,20
+items,424617,Sword of the Shissar (Exalted),peak,hp,45,135
+items,424617,Sword of the Shissar (Exalted),peak,mana,0,70
+items,424617,Sword of the Shissar (Exalted),peak,attack,0,20
+items,424617,Sword of the Shissar (Exalted),peak,damage,23,32
+items,424629,Left Eye of Xygoz (Exalted),peak,hp,0,90
+items,424629,Left Eye of Xygoz (Exalted),peak,mana,135,205
+items,424629,Left Eye of Xygoz (Exalted),peak,healamt,20,35
+items,424629,Left Eye of Xygoz (Exalted),peak,spelldmg,20,40
+items,424648,Sword of Rile (Exalted),peak,hp,85,175
+items,424648,Sword of Rile (Exalted),peak,mana,0,70
+items,424648,Sword of Rile (Exalted),peak,healamt,15,30
+items,424648,Sword of Rile (Exalted),peak,spelldmg,15,35
+items,424648,Sword of Rile (Exalted),peak,attack,0,20
+items,455494,Bracer of Wrath (Exalted),class,hp,50,90
+items,455494,Bracer of Wrath (Exalted),class,attack,5,15
+items,455495,Tunic of Wrath (Exalted),class,hp,105,145
+items,455495,Tunic of Wrath (Exalted),class,attack,10,20
+items,455496,Gloves of Wrath (Exalted),class,hp,50,90
+items,455496,Gloves of Wrath (Exalted),class,attack,5,15
+items,455497,Leggings of Wrath (Exalted),class,hp,85,125
+items,455497,Leggings of Wrath (Exalted),class,attack,10,20
+items,455498,Coif of Wrath (Exalted),class,hp,50,90
+items,455498,Coif of Wrath (Exalted),class,attack,5,15
+items,455499,Boots of Wrath (Exalted),class,hp,50,90
+items,455499,Boots of Wrath (Exalted),class,attack,5,15
+items,455500,Sleeves of Wrath (Exalted),class,hp,50,90
+items,455500,Sleeves of Wrath (Exalted),class,attack,5,15
+items,462233,Wrapped Leggings of the Berserker (Exalted),raid,hp,85,145
+items,462233,Wrapped Leggings of the Berserker (Exalted),raid,mana,40,80
+items,462233,Wrapped Leggings of the Berserker (Exalted),raid,attack,10,20
+items,462238,Meshed Mail of Audacity (Exalted),raid,hp,100,160
+items,462238,Meshed Mail of Audacity (Exalted),raid,mana,70,110
+items,462238,Meshed Mail of Audacity (Exalted),raid,healamt,10,15
+items,462238,Meshed Mail of Audacity (Exalted),raid,spelldmg,10,20
+items,462238,Meshed Mail of Audacity (Exalted),raid,attack,10,20
+items,462241,Acid Etched Girdle (Exalted),raid,hp,85,145
+items,462241,Acid Etched Girdle (Exalted),raid,mana,85,125
+items,462241,Acid Etched Girdle (Exalted),raid,healamt,15,20
+items,462241,Acid Etched Girdle (Exalted),raid,spelldmg,15,25
+items,462241,Acid Etched Girdle (Exalted),raid,attack,5,15
+items,601606,Mana Robe (Ascended),raid,hp,90,175
+items,601606,Mana Robe (Ascended),raid,mana,135,195
+items,601606,Mana Robe (Ascended),raid,spelldmg,20,35
+items,601624,Tolapumj's Robe (Ascended),raid,hp,90,175
+items,601624,Tolapumj's Robe (Ascended),raid,mana,135,195
+items,601624,Tolapumj's Robe (Ascended),raid,healamt,10,20
+items,601624,Tolapumj's Robe (Ascended),raid,spelldmg,20,35
+items,601626,Poisoned Mantle (Ascended),raid,hp,80,165
+items,601626,Poisoned Mantle (Ascended),raid,mana,50,110
+items,601626,Poisoned Mantle (Ascended),raid,attack,10,25
+items,601627,Cloak of Piety (Ascended),raid,hp,75,160
+items,601627,Cloak of Piety (Ascended),raid,mana,100,160
+items,601627,Cloak of Piety (Ascended),raid,healamt,25,35
+items,601627,Cloak of Piety (Ascended),raid,spelldmg,25,40
+items,601628,Shroud of Veeshan (Ascended),peak,hp,110,235
+items,601628,Shroud of Veeshan (Ascended),peak,mana,220,320
+items,601628,Shroud of Veeshan (Ascended),peak,healamt,25,45
+items,601628,Shroud of Veeshan (Ascended),peak,spelldmg,25,50
+items,604132,Incarnadine Helm (Ascended),raid,hp,80,165
+items,604132,Incarnadine Helm (Ascended),raid,mana,50,110
+items,604132,Incarnadine Helm (Ascended),raid,spelldmg,10,25
+items,604132,Incarnadine Helm (Ascended),raid,attack,10,25
+items,604133,Incarnadine Breastplate (Ascended),raid,hp,120,205
+items,604133,Incarnadine Breastplate (Ascended),raid,mana,50,110
+items,604133,Incarnadine Breastplate (Ascended),raid,spelldmg,10,25
+items,604133,Incarnadine Breastplate (Ascended),raid,attack,10,25
+items,604133,Incarnadine Breastplate (Ascended),raid,shielding,0,1
+items,604138,Incarnadine Boots (Ascended),raid,hp,80,165
+items,604138,Incarnadine Boots (Ascended),raid,mana,50,110
+items,604138,Incarnadine Boots (Ascended),raid,attack,10,25
+items,604515,Cobalt Helm (Ascended),class,hp,60,120
+items,604515,Cobalt Helm (Ascended),class,attack,5,20
+items,604516,Cobalt Breastplate (Ascended),class,hp,130,190
+items,604516,Cobalt Breastplate (Ascended),class,attack,15,30
+items,604516,Cobalt Breastplate (Ascended),class,shielding,0,1
+items,604517,Cobalt Vambraces (Ascended),class,hp,60,120
+items,604517,Cobalt Vambraces (Ascended),class,attack,5,20
+items,604518,Cobalt Bracer (Ascended),class,hp,60,120
+items,604518,Cobalt Bracer (Ascended),class,attack,5,20
+items,604519,Cobalt Gauntlets (Ascended),class,hp,60,120
+items,604519,Cobalt Gauntlets (Ascended),class,attack,5,20
+items,604520,Cobalt Greaves (Ascended),class,hp,105,165
+items,604520,Cobalt Greaves (Ascended),class,attack,10,25
+items,604521,Cobalt Boots (Ascended),class,hp,60,120
+items,604521,Cobalt Boots (Ascended),class,attack,5,20
+items,604522,Blood Ember Helm (Ascended),class,hp,55,115
+items,604522,Blood Ember Helm (Ascended),class,mana,40,100
+items,604522,Blood Ember Helm (Ascended),class,attack,5,20
+items,604523,Blood Ember Breastplate (Ascended),class,hp,115,175
+items,604523,Blood Ember Breastplate (Ascended),class,mana,90,150
+items,604523,Blood Ember Breastplate (Ascended),class,attack,10,25
+items,604524,Blood Ember Vambraces (Ascended),class,hp,55,115
+items,604524,Blood Ember Vambraces (Ascended),class,mana,40,100
+items,604524,Blood Ember Vambraces (Ascended),class,attack,5,20
+items,604525,Blood Ember Bracer (Ascended),class,hp,55,115
+items,604525,Blood Ember Bracer (Ascended),class,mana,40,100
+items,604525,Blood Ember Bracer (Ascended),class,attack,5,20
+items,604526,Blood Ember Gauntlets (Ascended),class,hp,55,115
+items,604526,Blood Ember Gauntlets (Ascended),class,mana,40,100
+items,604526,Blood Ember Gauntlets (Ascended),class,attack,5,20
+items,604527,Blood Ember Greaves (Ascended),class,hp,95,155
+items,604527,Blood Ember Greaves (Ascended),class,mana,70,130
+items,604527,Blood Ember Greaves (Ascended),class,spelldmg,15,30
+items,604527,Blood Ember Greaves (Ascended),class,attack,10,25
+items,604528,Blood Ember Boots (Ascended),class,hp,55,115
+items,604528,Blood Ember Boots (Ascended),class,mana,40,100
+items,604528,Blood Ember Boots (Ascended),class,attack,5,20
+items,604529,Jaundiced Bone Helm (Ascended),class,hp,45,105
+items,604529,Jaundiced Bone Helm (Ascended),class,mana,60,120
+items,604529,Jaundiced Bone Helm (Ascended),class,healamt,10,20
+items,604530,Jaundiced Bone Breastplate (Ascended),class,hp,100,160
+items,604530,Jaundiced Bone Breastplate (Ascended),class,mana,160,220
+items,604530,Jaundiced Bone Breastplate (Ascended),class,healamt,30,40
+items,604530,Jaundiced Bone Breastplate (Ascended),class,spelldmg,10,25
+items,604531,Jaundiced Bone Vambraces (Ascended),class,hp,45,105
+items,604531,Jaundiced Bone Vambraces (Ascended),class,mana,60,120
+items,604531,Jaundiced Bone Vambraces (Ascended),class,healamt,10,20
+items,604532,Jaundiced Bone Bracer (Ascended),class,hp,45,105
+items,604532,Jaundiced Bone Bracer (Ascended),class,mana,60,120
+items,604532,Jaundiced Bone Bracer (Ascended),class,healamt,10,20
+items,604533,Jaundiced Bone Gauntlets (Ascended),class,hp,45,105
+items,604533,Jaundiced Bone Gauntlets (Ascended),class,mana,60,120
+items,604533,Jaundiced Bone Gauntlets (Ascended),class,healamt,10,20
+items,604534,Jaundiced Bone Greaves (Ascended),class,hp,85,145
+items,604534,Jaundiced Bone Greaves (Ascended),class,mana,150,210
+items,604534,Jaundiced Bone Greaves (Ascended),class,healamt,25,35
+items,604534,Jaundiced Bone Greaves (Ascended),class,spelldmg,10,25
+items,604535,Jaundiced Bone Boots (Ascended),class,hp,45,105
+items,604535,Jaundiced Bone Boots (Ascended),class,mana,60,120
+items,604535,Jaundiced Bone Boots (Ascended),class,healamt,10,20
+items,604536,Tolan's Darkwood Helm (Ascended),class,hp,55,115
+items,604536,Tolan's Darkwood Helm (Ascended),class,mana,40,100
+items,604536,Tolan's Darkwood Helm (Ascended),class,healamt,5,15
+items,604536,Tolan's Darkwood Helm (Ascended),class,attack,5,20
+items,604537,Tolan's Darkwood Breastplate (Ascended),class,hp,115,175
+items,604537,Tolan's Darkwood Breastplate (Ascended),class,mana,90,150
+items,604537,Tolan's Darkwood Breastplate (Ascended),class,healamt,20,30
+items,604537,Tolan's Darkwood Breastplate (Ascended),class,spelldmg,10,25
+items,604537,Tolan's Darkwood Breastplate (Ascended),class,attack,10,25
+items,604538,Tolan's Darkwood Vambraces (Ascended),class,hp,55,115
+items,604538,Tolan's Darkwood Vambraces (Ascended),class,mana,40,100
+items,604538,Tolan's Darkwood Vambraces (Ascended),class,healamt,5,15
+items,604538,Tolan's Darkwood Vambraces (Ascended),class,attack,5,20
+items,604539,Tolan's Darkwood Bracer (Ascended),class,hp,55,115
+items,604539,Tolan's Darkwood Bracer (Ascended),class,mana,40,100
+items,604539,Tolan's Darkwood Bracer (Ascended),class,healamt,5,15
+items,604539,Tolan's Darkwood Bracer (Ascended),class,attack,5,20
+items,604540,Tolan's Darkwood Gauntlets (Ascended),class,hp,55,115
+items,604540,Tolan's Darkwood Gauntlets (Ascended),class,mana,40,100
+items,604540,Tolan's Darkwood Gauntlets (Ascended),class,healamt,5,15
+items,604540,Tolan's Darkwood Gauntlets (Ascended),class,attack,5,20
+items,604541,Tolan's Darkwood Greaves (Ascended),class,hp,95,155
+items,604541,Tolan's Darkwood Greaves (Ascended),class,mana,70,130
+items,604541,Tolan's Darkwood Greaves (Ascended),class,healamt,20,30
+items,604541,Tolan's Darkwood Greaves (Ascended),class,spelldmg,10,25
+items,604541,Tolan's Darkwood Greaves (Ascended),class,attack,10,25
+items,604542,Tolan's Darkwood Boots (Ascended),class,hp,55,115
+items,604542,Tolan's Darkwood Boots (Ascended),class,mana,40,100
+items,604542,Tolan's Darkwood Boots (Ascended),class,healamt,5,15
+items,604542,Tolan's Darkwood Boots (Ascended),class,attack,5,20
+items,604543,Deepwater Helm (Ascended),class,hp,55,115
+items,604543,Deepwater Helm (Ascended),class,mana,40,100
+items,604543,Deepwater Helm (Ascended),class,healamt,5,15
+items,604543,Deepwater Helm (Ascended),class,attack,5,20
+items,604544,Deepwater Breastplate (Ascended),class,hp,115,175
+items,604544,Deepwater Breastplate (Ascended),class,mana,100,160
+items,604544,Deepwater Breastplate (Ascended),class,healamt,20,30
+items,604544,Deepwater Breastplate (Ascended),class,spelldmg,10,25
+items,604544,Deepwater Breastplate (Ascended),class,attack,10,25
+items,604545,Deepwater Vambraces (Ascended),class,hp,55,115
+items,604545,Deepwater Vambraces (Ascended),class,mana,40,100
+items,604545,Deepwater Vambraces (Ascended),class,healamt,5,15
+items,604545,Deepwater Vambraces (Ascended),class,attack,5,20
+items,604546,Deepwater Bracer (Ascended),class,hp,55,115
+items,604546,Deepwater Bracer (Ascended),class,mana,40,100
+items,604546,Deepwater Bracer (Ascended),class,healamt,5,15
+items,604546,Deepwater Bracer (Ascended),class,attack,5,20
+items,604547,Deepwater Gauntlets (Ascended),class,hp,55,115
+items,604547,Deepwater Gauntlets (Ascended),class,mana,40,100
+items,604547,Deepwater Gauntlets (Ascended),class,healamt,5,15
+items,604547,Deepwater Gauntlets (Ascended),class,attack,5,20
+items,604548,Deepwater Greaves (Ascended),class,hp,100,160
+items,604548,Deepwater Greaves (Ascended),class,mana,70,130
+items,604548,Deepwater Greaves (Ascended),class,healamt,15,25
+items,604548,Deepwater Greaves (Ascended),class,attack,10,25
+items,604549,Deepwater Boots (Ascended),class,hp,55,115
+items,604549,Deepwater Boots (Ascended),class,mana,40,100
+items,604549,Deepwater Boots (Ascended),class,healamt,5,15
+items,604549,Deepwater Boots (Ascended),class,attack,5,20
+items,604550,Mrylokar's Helm (Ascended),class,hp,60,120
+items,604550,Mrylokar's Helm (Ascended),class,attack,5,20
+items,604551,Mrylokar's Breastplate (Ascended),class,hp,130,190
+items,604551,Mrylokar's Breastplate (Ascended),class,attack,15,30
+items,604552,Mrylokar's Vambraces (Ascended),class,hp,60,120
+items,604552,Mrylokar's Vambraces (Ascended),class,attack,5,20
+items,604553,Mrylokar's Bracer (Ascended),class,hp,60,120
+items,604553,Mrylokar's Bracer (Ascended),class,attack,5,20
+items,604554,Mrylokar's Gauntlets (Ascended),class,hp,60,120
+items,604554,Mrylokar's Gauntlets (Ascended),class,attack,5,20
+items,604555,Mrylokar's Greaves (Ascended),class,hp,105,165
+items,604555,Mrylokar's Greaves (Ascended),class,attack,10,25
+items,604556,Mrylokar's Boots (Ascended),class,hp,60,120
+items,604556,Mrylokar's Boots (Ascended),class,attack,5,20
+items,604557,Singing Steel Helm (Ascended),class,hp,55,115
+items,604557,Singing Steel Helm (Ascended),class,mana,40,100
+items,604557,Singing Steel Helm (Ascended),class,attack,5,20
+items,604558,Singing Steel Breastplate (Ascended),class,hp,115,175
+items,604558,Singing Steel Breastplate (Ascended),class,mana,90,150
+items,604558,Singing Steel Breastplate (Ascended),class,attack,10,25
+items,604559,Singing Steel Vambraces (Ascended),class,hp,55,115
+items,604559,Singing Steel Vambraces (Ascended),class,mana,40,100
+items,604559,Singing Steel Vambraces (Ascended),class,attack,5,20
+items,604560,Singing Steel Bracer (Ascended),class,hp,55,115
+items,604560,Singing Steel Bracer (Ascended),class,mana,40,100
+items,604560,Singing Steel Bracer (Ascended),class,attack,5,20
+items,604561,Singing Steel Gauntlets (Ascended),class,hp,55,115
+items,604561,Singing Steel Gauntlets (Ascended),class,mana,40,100
+items,604561,Singing Steel Gauntlets (Ascended),class,attack,5,20
+items,604562,Singing Steel Greaves (Ascended),class,hp,95,155
+items,604562,Singing Steel Greaves (Ascended),class,mana,70,130
+items,604562,Singing Steel Greaves (Ascended),class,attack,10,25
+items,604563,Singing Steel Boots (Ascended),class,hp,55,115
+items,604563,Singing Steel Boots (Ascended),class,mana,40,100
+items,604563,Singing Steel Boots (Ascended),class,attack,5,20
+items,604564,Donal's Helm of Mourning (Ascended),class,hp,45,105
+items,604564,Donal's Helm of Mourning (Ascended),class,mana,60,120
+items,604564,Donal's Helm of Mourning (Ascended),class,healamt,10,20
+items,604565,Donal's Chestplate of Mourning (Ascended),class,hp,100,160
+items,604565,Donal's Chestplate of Mourning (Ascended),class,mana,160,220
+items,604565,Donal's Chestplate of Mourning (Ascended),class,healamt,30,40
+items,604565,Donal's Chestplate of Mourning (Ascended),class,spelldmg,15,30
+items,604565,Donal's Chestplate of Mourning (Ascended),class,shielding,0,1
+items,604566,Donal's Vambraces of Mourning (Ascended),class,hp,45,105
+items,604566,Donal's Vambraces of Mourning (Ascended),class,mana,60,120
+items,604566,Donal's Vambraces of Mourning (Ascended),class,healamt,10,20
+items,604567,Donal's Bracer of Mourning (Ascended),class,hp,45,105
+items,604567,Donal's Bracer of Mourning (Ascended),class,mana,60,120
+items,604567,Donal's Bracer of Mourning (Ascended),class,healamt,10,20
+items,604568,Donal's Gauntlets of Mourning (Ascended),class,hp,45,105
+items,604568,Donal's Gauntlets of Mourning (Ascended),class,mana,60,120
+items,604568,Donal's Gauntlets of Mourning (Ascended),class,healamt,10,20
+items,604569,Donal's Leggings of Mourning (Ascended),class,hp,85,145
+items,604569,Donal's Leggings of Mourning (Ascended),class,mana,105,165
+items,604569,Donal's Leggings of Mourning (Ascended),class,healamt,25,35
+items,604569,Donal's Leggings of Mourning (Ascended),class,spelldmg,10,25
+items,604570,Donal's Boots of Mourning (Ascended),class,hp,45,105
+items,604570,Donal's Boots of Mourning (Ascended),class,mana,60,120
+items,604570,Donal's Boots of Mourning (Ascended),class,healamt,10,20
+items,604571,Elder Spiritist's Helm (Ascended),class,hp,45,105
+items,604571,Elder Spiritist's Helm (Ascended),class,mana,60,120
+items,604571,Elder Spiritist's Helm (Ascended),class,healamt,10,20
+items,604572,Elder Spiritist's Breastplate (Ascended),class,hp,100,160
+items,604572,Elder Spiritist's Breastplate (Ascended),class,mana,160,220
+items,604572,Elder Spiritist's Breastplate (Ascended),class,healamt,30,40
+items,604572,Elder Spiritist's Breastplate (Ascended),class,spelldmg,10,25
+items,604573,Elder Spiritist's Vambraces (Ascended),class,hp,45,105
+items,604573,Elder Spiritist's Vambraces (Ascended),class,mana,60,120
+items,604573,Elder Spiritist's Vambraces (Ascended),class,healamt,10,20
+items,604574,Elder Spiritist's Bracer (Ascended),class,hp,45,105
+items,604574,Elder Spiritist's Bracer (Ascended),class,mana,60,120
+items,604574,Elder Spiritist's Bracer (Ascended),class,healamt,10,20
+items,604575,Elder Spiritist's Gauntlets (Ascended),class,hp,45,105
+items,604575,Elder Spiritist's Gauntlets (Ascended),class,mana,60,120
+items,604575,Elder Spiritist's Gauntlets (Ascended),class,healamt,10,20
+items,604576,Elder Spiritist's Greaves (Ascended),class,hp,85,145
+items,604576,Elder Spiritist's Greaves (Ascended),class,mana,110,170
+items,604576,Elder Spiritist's Greaves (Ascended),class,healamt,25,35
+items,604576,Elder Spiritist's Greaves (Ascended),class,spelldmg,10,25
+items,604577,Elder Spiritist's Boots (Ascended),class,hp,45,105
+items,604577,Elder Spiritist's Boots (Ascended),class,mana,60,120
+items,604577,Elder Spiritist's Boots (Ascended),class,healamt,10,20
+items,604582,Ancient Shissar Gauntlet (Ascended),raid,hp,55,140
+items,604582,Ancient Shissar Gauntlet (Ascended),raid,mana,95,155
+items,604582,Ancient Shissar Gauntlet (Ascended),raid,spelldmg,40,55
+items,604582,Ancient Shissar Gauntlet (Ascended),raid,attack,5,20
+items,605460,Wild Lord's Crown (Ascended),class,hp,55,115
+items,605460,Wild Lord's Crown (Ascended),class,mana,40,100
+items,605460,Wild Lord's Crown (Ascended),class,healamt,10,20
+items,605460,Wild Lord's Crown (Ascended),class,spelldmg,5,20
+items,605460,Wild Lord's Crown (Ascended),class,attack,5,20
+items,605461,Wild Lord's Tunic (Ascended),class,hp,120,180
+items,605461,Wild Lord's Tunic (Ascended),class,mana,90,150
+items,605461,Wild Lord's Tunic (Ascended),class,healamt,20,30
+items,605461,Wild Lord's Tunic (Ascended),class,spelldmg,10,25
+items,605461,Wild Lord's Tunic (Ascended),class,attack,10,25
+items,605462,Wild Lord's Sleeves (Ascended),class,hp,55,115
+items,605462,Wild Lord's Sleeves (Ascended),class,mana,40,100
+items,605462,Wild Lord's Sleeves (Ascended),class,healamt,5,15
+items,605462,Wild Lord's Sleeves (Ascended),class,attack,5,20
+items,605463,Wild Lord's Bracer (Ascended),class,hp,55,115
+items,605463,Wild Lord's Bracer (Ascended),class,mana,40,100
+items,605463,Wild Lord's Bracer (Ascended),class,healamt,5,15
+items,605463,Wild Lord's Bracer (Ascended),class,attack,5,20
+items,605464,Wild Lord's Gauntlets (Ascended),class,hp,55,115
+items,605464,Wild Lord's Gauntlets (Ascended),class,mana,40,100
+items,605464,Wild Lord's Gauntlets (Ascended),class,healamt,5,15
+items,605464,Wild Lord's Gauntlets (Ascended),class,attack,5,20
+items,605465,Wild Lord's Trousers (Ascended),class,hp,100,160
+items,605465,Wild Lord's Trousers (Ascended),class,mana,70,130
+items,605465,Wild Lord's Trousers (Ascended),class,healamt,20,30
+items,605465,Wild Lord's Trousers (Ascended),class,spelldmg,10,25
+items,605465,Wild Lord's Trousers (Ascended),class,attack,10,25
+items,605466,Wild Lord's Sandals (Ascended),class,hp,55,115
+items,605466,Wild Lord's Sandals (Ascended),class,mana,40,100
+items,605466,Wild Lord's Sandals (Ascended),class,healamt,5,15
+items,605466,Wild Lord's Sandals (Ascended),class,attack,5,20
+items,605624,Palladium Axe (Ascended),raid,hp,80,165
+items,605624,Palladium Axe (Ascended),raid,attack,10,25
+items,605636,Claw of Phara Dar (Ascended),peak,hp,0,125
+items,605636,Claw of Phara Dar (Ascended),peak,mana,0,100
+items,605636,Claw of Phara Dar (Ascended),peak,attack,0,25
+items,605636,Claw of Phara Dar (Ascended),peak,damage,24,38
+items,605638,Howling Cutlass (Ascended),peak,hp,0,125
+items,605638,Howling Cutlass (Ascended),peak,mana,0,100
+items,605638,Howling Cutlass (Ascended),peak,spelldmg,10,35
+items,605638,Howling Cutlass (Ascended),peak,attack,0,25
+items,605638,Howling Cutlass (Ascended),peak,damage,20,33
+items,605708,Di'zok Imperial Katana (Ascended),raid,hp,80,165
+items,605708,Di'zok Imperial Katana (Ascended),raid,mana,60,120
+items,605708,Di'zok Imperial Katana (Ascended),raid,healamt,10,20
+items,605708,Di'zok Imperial Katana (Ascended),raid,spelldmg,10,25
+items,605708,Di'zok Imperial Katana (Ascended),raid,attack,10,25
+items,605840,Argent Protector (Ascended),raid,hp,80,165
+items,605840,Argent Protector (Ascended),raid,mana,50,110
+items,605840,Argent Protector (Ascended),raid,healamt,20,30
+items,605840,Argent Protector (Ascended),raid,spelldmg,20,35
+items,605840,Argent Protector (Ascended),raid,attack,10,25
+items,605841,Shard of Night (Ascended),raid,hp,80,165
+items,605841,Shard of Night (Ascended),raid,mana,50,110
+items,605841,Shard of Night (Ascended),raid,spelldmg,10,25
+items,605841,Shard of Night (Ascended),raid,attack,10,25
+items,606478,Undead Dragon Sinew (Ascended),raid,hp,80,165
+items,606478,Undead Dragon Sinew (Ascended),raid,mana,50,110
+items,606478,Undead Dragon Sinew (Ascended),raid,attack,10,25
+items,606606,Runed Morning Star (Ascended),raid,hp,65,150
+items,606606,Runed Morning Star (Ascended),raid,mana,60,120
+items,606606,Runed Morning Star (Ascended),raid,healamt,15,25
+items,606606,Runed Morning Star (Ascended),raid,spelldmg,10,25
+items,606606,Runed Morning Star (Ascended),raid,attack,5,20
+items,606674,Diamond Encrusted Staff (Ascended),raid,hp,55,140
+items,606674,Diamond Encrusted Staff (Ascended),raid,mana,100,160
+items,606674,Diamond Encrusted Staff (Ascended),raid,spelldmg,25,40
+items,606675,Nightshade Scented Staff (Ascended),raid,hp,55,140
+items,606675,Nightshade Scented Staff (Ascended),raid,mana,110,170
+items,606675,Nightshade Scented Staff (Ascended),raid,spelldmg,25,40
+items,606676,Shissar Nullifier Staff (Ascended),raid,hp,55,140
+items,606676,Shissar Nullifier Staff (Ascended),raid,mana,100,160
+items,606676,Shissar Nullifier Staff (Ascended),raid,spelldmg,20,35
+items,606677,Shissar Guardian Staff (Ascended),raid,hp,55,140
+items,606677,Shissar Guardian Staff (Ascended),raid,mana,95,155
+items,606678,Waters of Impenetrable Aura (Ascended),raid,hp,75,160
+items,606678,Waters of Impenetrable Aura (Ascended),raid,mana,100,160
+items,606678,Waters of Impenetrable Aura (Ascended),raid,healamt,25,35
+items,606679,Lycanthropic Staff (Ascended),raid,hp,75,160
+items,606679,Lycanthropic Staff (Ascended),raid,mana,100,160
+items,606679,Lycanthropic Staff (Ascended),raid,healamt,25,35
+items,607276,Trakanon's Tooth (Ascended),raid,hp,80,165
+items,607276,Trakanon's Tooth (Ascended),raid,mana,50,110
+items,607276,Trakanon's Tooth (Ascended),raid,attack,10,25
+items,609206,Insignia Protector (Ascended),raid,hp,55,140
+items,609206,Insignia Protector (Ascended),raid,mana,95,155
+items,609206,Insignia Protector (Ascended),raid,healamt,20,30
+items,609206,Insignia Protector (Ascended),raid,spelldmg,20,35
+items,610383,Rod of Oblations (Ascended),raid,hp,75,160
+items,610383,Rod of Oblations (Ascended),raid,mana,120,180
+items,610383,Rod of Oblations (Ascended),raid,healamt,25,35
+items,610821,Veridix's Shortsword (Ascended),peak,hp,0,125
+items,610821,Veridix's Shortsword (Ascended),peak,mana,0,100
+items,610821,Veridix's Shortsword (Ascended),peak,attack,0,25
+items,610821,Veridix's Shortsword (Ascended),peak,damage,26,40
+items,610845,Robe of the Azure Sky (Ascended),peak,hp,170,295
+items,610845,Robe of the Azure Sky (Ascended),peak,mana,200,300
+items,610845,Robe of the Azure Sky (Ascended),peak,healamt,40,60
+items,610845,Robe of the Azure Sky (Ascended),peak,spelldmg,40,65
+items,610851,Shield of Elders (Ascended),peak,hp,0,125
+items,610851,Shield of Elders (Ascended),peak,mana,0,100
+items,610851,Shield of Elders (Ascended),peak,healamt,30,50
+items,610851,Shield of Elders (Ascended),peak,spelldmg,20,45
+items,610851,Shield of Elders (Ascended),peak,shielding,0,2
+items,610912,Yunnb's Earring (Ascended),peak,hp,70,195
+items,610912,Yunnb's Earring (Ascended),peak,mana,100,200
+items,610912,Yunnb's Earring (Ascended),peak,healamt,30,50
+items,610912,Yunnb's Earring (Ascended),peak,spelldmg,30,55
+items,610913,Crown of Rile (Ascended),peak,hp,150,275
+items,610913,Crown of Rile (Ascended),peak,mana,150,250
+items,610913,Crown of Rile (Ascended),peak,healamt,40,60
+items,610913,Crown of Rile (Ascended),peak,spelldmg,40,65
+items,610913,Crown of Rile (Ascended),peak,attack,10,35
+items,610913,Crown of Rile (Ascended),peak,shielding,0,2
+items,610913,Crown of Rile (Ascended),peak,focuseffect,-1,2341
+items,611584,Dragon Hero Bracer (Ascended),raid,hp,80,165
+items,611584,Dragon Hero Bracer (Ascended),raid,mana,50,110
+items,611584,Dragon Hero Bracer (Ascended),raid,attack,10,25
+items,611585,Shield of the Red Dragon (Ascended),raid,hp,100,185
+items,611585,Shield of the Red Dragon (Ascended),raid,mana,60,120
+items,611585,Shield of the Red Dragon (Ascended),raid,healamt,15,25
+items,611585,Shield of the Red Dragon (Ascended),raid,attack,5,20
+items,611585,Shield of the Red Dragon (Ascended),raid,shielding,0,1
+items,611586,Shield of the White Dragon (Ascended),raid,hp,100,185
+items,611586,Shield of the White Dragon (Ascended),raid,mana,60,120
+items,611586,Shield of the White Dragon (Ascended),raid,healamt,15,25
+items,611586,Shield of the White Dragon (Ascended),raid,attack,5,20
+items,611586,Shield of the White Dragon (Ascended),raid,shielding,0,1
+items,611587,Shield of the Green Dragon (Ascended),raid,hp,100,185
+items,611587,Shield of the Green Dragon (Ascended),raid,mana,60,120
+items,611587,Shield of the Green Dragon (Ascended),raid,healamt,15,25
+items,611587,Shield of the Green Dragon (Ascended),raid,attack,5,20
+items,611587,Shield of the Green Dragon (Ascended),raid,shielding,0,1
+items,611588,Shield of the Water Dragon (Ascended),raid,hp,100,185
+items,611588,Shield of the Water Dragon (Ascended),raid,mana,60,120
+items,611588,Shield of the Water Dragon (Ascended),raid,healamt,15,25
+items,611588,Shield of the Water Dragon (Ascended),raid,attack,5,20
+items,611588,Shield of the Water Dragon (Ascended),raid,shielding,0,1
+items,611668,Vibrating Gauntlets of Infuse (Ascended),raid,hp,75,160
+items,611668,Vibrating Gauntlets of Infuse (Ascended),raid,mana,100,160
+items,611668,Vibrating Gauntlets of Infuse (Ascended),raid,healamt,40,50
+items,611668,Vibrating Gauntlets of Infuse (Ascended),raid,spelldmg,20,35
+items,611668,Vibrating Gauntlets of Infuse (Ascended),raid,focuseffect,-1,2341
+items,614709,Necklace of Superiority (Ascended),raid,hp,65,150
+items,614709,Necklace of Superiority (Ascended),raid,mana,60,120
+items,614709,Necklace of Superiority (Ascended),raid,healamt,15,25
+items,614709,Necklace of Superiority (Ascended),raid,spelldmg,10,25
+items,614709,Necklace of Superiority (Ascended),raid,attack,5,20
+items,624616,Grey Suede Boots (Ascended),peak,hp,50,175
+items,624616,Grey Suede Boots (Ascended),peak,mana,0,100
+items,624616,Grey Suede Boots (Ascended),peak,attack,0,25
+items,624617,Sword of the Shissar (Ascended),peak,hp,50,175
+items,624617,Sword of the Shissar (Ascended),peak,mana,0,100
+items,624617,Sword of the Shissar (Ascended),peak,attack,0,25
+items,624617,Sword of the Shissar (Ascended),peak,damage,28,39
+items,624629,Left Eye of Xygoz (Ascended),peak,hp,0,125
+items,624629,Left Eye of Xygoz (Ascended),peak,mana,160,260
+items,624629,Left Eye of Xygoz (Ascended),peak,healamt,25,45
+items,624629,Left Eye of Xygoz (Ascended),peak,spelldmg,25,50
+items,624648,Sword of Rile (Ascended),peak,hp,100,225
+items,624648,Sword of Rile (Ascended),peak,mana,0,100
+items,624648,Sword of Rile (Ascended),peak,healamt,20,40
+items,624648,Sword of Rile (Ascended),peak,spelldmg,20,45
+items,624648,Sword of Rile (Ascended),peak,attack,0,25
+items,655494,Bracer of Wrath (Ascended),class,hp,60,120
+items,655494,Bracer of Wrath (Ascended),class,attack,5,20
+items,655495,Tunic of Wrath (Ascended),class,hp,130,190
+items,655495,Tunic of Wrath (Ascended),class,attack,15,30
+items,655496,Gloves of Wrath (Ascended),class,hp,60,120
+items,655496,Gloves of Wrath (Ascended),class,attack,5,20
+items,655497,Leggings of Wrath (Ascended),class,hp,105,165
+items,655497,Leggings of Wrath (Ascended),class,attack,10,25
+items,655498,Coif of Wrath (Ascended),class,hp,60,120
+items,655498,Coif of Wrath (Ascended),class,attack,5,20
+items,655499,Boots of Wrath (Ascended),class,hp,60,120
+items,655499,Boots of Wrath (Ascended),class,attack,5,20
+items,655500,Sleeves of Wrath (Ascended),class,hp,60,120
+items,655500,Sleeves of Wrath (Ascended),class,attack,5,20
+items,662233,Wrapped Leggings of the Berserker (Ascended),raid,hp,100,185
+items,662233,Wrapped Leggings of the Berserker (Ascended),raid,mana,50,110
+items,662233,Wrapped Leggings of the Berserker (Ascended),raid,attack,10,25
+items,662238,Meshed Mail of Audacity (Ascended),raid,hp,120,205
+items,662238,Meshed Mail of Audacity (Ascended),raid,mana,80,140
+items,662238,Meshed Mail of Audacity (Ascended),raid,healamt,10,20
+items,662238,Meshed Mail of Audacity (Ascended),raid,spelldmg,10,25
+items,662238,Meshed Mail of Audacity (Ascended),raid,attack,10,25
+items,662241,Acid Etched Girdle (Ascended),raid,hp,100,185
+items,662241,Acid Etched Girdle (Ascended),raid,mana,100,160
+items,662241,Acid Etched Girdle (Ascended),raid,healamt,20,30
+items,662241,Acid Etched Girdle (Ascended),raid,spelldmg,20,35
+items,662241,Acid Etched Girdle (Ascended),raid,attack,5,20
+npc_types,563,SumAirR13,pet,hp,2410,3000
+npc_types,563,SumAirR13,pet,mindmg,32,40
+npc_types,563,SumAirR13,pet,maxdmg,60,70
+npc_types,564,SumAirR14,pet,hp,2700,3400
+npc_types,564,SumAirR14,pet,mindmg,40,50
+npc_types,564,SumAirR14,pet,maxdmg,72,85
+npc_types,578,SumEarthR13,pet,hp,3200,4000
+npc_types,578,SumEarthR13,pet,mindmg,34,40
+npc_types,578,SumEarthR13,pet,maxdmg,62,75
+npc_types,579,SumEarthR14,pet,hp,3300,4100
+npc_types,579,SumEarthR14,pet,mindmg,42,50
+npc_types,579,SumEarthR14,pet,maxdmg,74,90
+npc_types,593,SumFireR13,pet,hp,1900,2400
+npc_types,593,SumFireR13,pet,mindmg,16,20
+npc_types,593,SumFireR13,pet,maxdmg,40,50
+npc_types,594,SumFireR14,pet,hp,2080,2600
+npc_types,594,SumFireR14,pet,mindmg,19,25
+npc_types,594,SumFireR14,pet,maxdmg,52,60
+npc_types,610,SumWaterR13,pet,hp,2350,2950
+npc_types,610,SumWaterR13,pet,mindmg,32,40
+npc_types,610,SumWaterR13,pet,maxdmg,60,70
+npc_types,611,SumWaterR14,pet,hp,2450,3050
+npc_types,611,SumWaterR14,pet,mindmg,40,50
+npc_types,611,SumWaterR14,pet,maxdmg,72,85
+npc_types,108509,Silverwing,dragon,hp_regen_rate,768,380
+npc_types,108509,Silverwing,dragon,CR,128,105
+npc_types,108509,Silverwing,dragon,FR,128,110
+npc_types,108510,Phara_Dar,dragon,hp_regen_rate,958,700
+npc_types,108510,Phara_Dar,dragon,CR,128,120
+npc_types,108510,Phara_Dar,dragon,FR,128,120
+npc_types,108511,Xygoz,dragon,hp_regen_rate,722,470
+npc_types,108511,Xygoz,dragon,CR,128,100
+npc_types,108511,Xygoz,dragon,FR,128,110
+npc_types,108512,Druushk,dragon,hp_regen_rate,782,450
+npc_types,108512,Druushk,dragon,CR,128,100
+npc_types,108512,Druushk,dragon,FR,128,115
+npc_types,108513,Nexona,dragon,hp_regen_rate,762,500
+npc_types,108513,Nexona,dragon,CR,128,110
+npc_types,108513,Nexona,dragon,FR,128,100
+npc_types,108517,Hoshkar,dragon,hp_regen_rate,758,480
+npc_types,108517,Hoshkar,dragon,CR,128,110
+npc_types,108517,Hoshkar,dragon,FR,128,105
