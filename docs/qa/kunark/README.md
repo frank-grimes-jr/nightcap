@@ -1,6 +1,10 @@
 # Nightcap Kunark QA • December 13, 2026
 
-This is a private workstation realm. Running the test checkout does not release Kunark. Keep the shared era manifest unchanged and the formal release validator closed. The test branch at f83b240e7 was used for the native overlay and the 26 quest replacements. This is a diagnostic build with one retained generated include and a different toolchain profile from production.
+## December 13, 2026 · Original Peak and Kunark progression
+
+[Private QA result](original-peak.md) supersedes the initial Peak defaults. Restored the original encounter set on the isolated realm, accepted Ganak’s key on Skyfire door 135 during Kunark, added 45 focus or worn families and nine LORE chest trophies. Native headers, cache, quest and both private SQL migrations must travel together. Shared Classic, global locks and custom content stay unchanged. Epic and combat QA remain paused in the backlog.
+
+The original installation below is the baseline for this private workstation realm. Running the test checkout does not release Kunark. Keep the shared era manifest unchanged and the formal release validator closed. The test branch at f83b240e7 was used for the native overlay and the 26 quest replacements. This is a diagnostic build with one retained generated include and a different toolchain profile from production.
 
 ## Use
 

@@ -38,6 +38,15 @@ int main() {
  assert(!IncomingTrophies{}.Conflict(c, &chest, &frost));
  assert(IncomingTrophies{}.Conflict(c, &chest, &prism) == 963200);
  c.owned.clear();
+ static_assert(NightcapRaidAug::IsReward(963220) && NightcapRaidAug::IsReward(963228));
+ static_assert(!NightcapRaidAug::IsReward(963216) && !NightcapRaidAug::IsReward(963219) && !NightcapRaidAug::IsReward(963229));
+ Item peak{{963228,0}}, first{{963220,0}};
+ IncomingTrophies batch;
+ assert(!batch.Conflict(c, &peak));
+ assert(!batch.Conflict(c, &first));
+ assert(!batch.Conflict(c, &prism));
+ assert(batch.Conflict(c, &peak) == 963228);
+ assert(batch.Conflict(c, &first) == 963220);
  IncomingTrophies trade;
  assert(!trade.Conflict(c, &prism));
  assert(!trade.Conflict(c, &bag));

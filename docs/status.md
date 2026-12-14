@@ -1,3 +1,7 @@
+## December 13, 2026 · Original Peak and Kunark progression
+
+[Private QA result](qa/kunark/original-peak.md) supersedes the initial Peak defaults. Restored the original encounter set on the isolated realm, accepted Ganak’s key on Skyfire door 135 during Kunark, added 45 focus or worn families and nine LORE chest trophies. Native headers, cache, quest and both private SQL migrations must travel together. Shared Classic, global locks and custom content stay unchanged. Epic and combat QA remain paused in the backlog.
+
 ## December 13, 2026 · Private Kunark QA and equipment review
 
 [Local realm](qa/kunark/README.md) separates test characters from both shared servers. The diagnostic build pairs the test overlay with the retained Plane of Hate spawn mapping. The [equipment audit](qa/kunark/equipment.md) separates newer Veeshan’s Peak drops from the rest of the progression. No equipment changes, global unlock, production deployment or public wiki release.

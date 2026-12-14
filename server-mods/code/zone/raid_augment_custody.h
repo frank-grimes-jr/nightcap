@@ -22,7 +22,7 @@ public:
 	}
 
 private:
-	std::bitset<Prism - First + 1> seen;
+	std::bitset<KunarkLast - First + 1> seen;
 
 	template<class Item, class Predicate>
 	static uint32_t Visit(const Item *item, const Predicate &match)
