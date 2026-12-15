@@ -1,5 +1,10 @@
 # Kunark armor continuity · December 15, 2026
 
+**Combat correction.** Use the [saved-grip retest](followup.md) for Fiery
+Avenger and Executioner's Blade comparisons. The earlier combat fixture
+could equip a shield alongside default two-handed stats. The armor
+definitions and socket tests are unaffected.
+
 **Installed on Nightcap Kunark QA only.** The shared worlds remain at expansion 0
 with both level caps 50. The private realm uses expansion 1 and both caps 60.
 The private supervisor rebuilt the cache and passed its health check. The private

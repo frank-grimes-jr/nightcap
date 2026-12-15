@@ -1,5 +1,11 @@
 # Six-dragon paired trials · December 15, 2026
 
+**Correction.** The [follow-up](followup.md) supersedes results involving
+Fiery Avenger with a shield, Executioner's Blade with a shield and the
+unrefitted Deepwater Helm. The historical probe matched IDs and sockets but
+lost saved grip metadata and allowed an illegal hand combination. Retain
+these rows only for historical comparisons. Do not use the 22/30 baseline.
+
 **Private QA only. Keep encounters unchanged.** The strongest follow-up is a
 matched AA purchase-order study for Paladin/Warrior/Monk with the same gear.
 Class, resource and damage differences are large enough to change the apparent

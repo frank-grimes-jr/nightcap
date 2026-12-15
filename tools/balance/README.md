@@ -1,5 +1,16 @@
 # Nightcap balance tooling
 
+### Replay of equipped hands
+
+The native fixture defaults to the original item profile. On supported Paladin
+primaries, pass `"grip1": true` only when the saved instance has
+`nightcap_paladin_grip=1`. Read that flag locally and leave unrelated player
+metadata out of fixtures. Inspect `item_type`, `damage` and `delay` in the
+equipment export. A shield requires a compatible primary. The ordinary
+equipment fixture loads before AA purchase and cannot validate Twin Grip.
+Use the separate Twin Grip controls for a pair of two-handed weapons.
+See the [private Kunark follow-up](../../docs/qa/kunark/followup.md).
+
 Python 3 standard library; no package installation or root npm command needed.
 Run from this directory:
 

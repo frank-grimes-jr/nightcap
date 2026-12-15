@@ -5,6 +5,7 @@
 #include "zone/npc.h"
 #include "common/json/json.hpp"
 #include "common/item_instance.h"
+#include "common/paladin_weapon_grip.h"
 #include "common/rulesys.h"
 #include "common/ptimer.h"
 #include "native_runtime.h"
@@ -169,6 +170,19 @@ public:
 				|| !(item->GetItem()->Slots & (uint32(1) << slot))) {
 				throw std::runtime_error("Invalid equipped item " + std::to_string(id));
 			}
+			// The saved grip changes the instance before socket and hand checks.
+			if (entry.value("grip1", false)) {
+				const auto *profile = NightcapPaladinGrip::FindProfile(id);
+				if (slot != EQ::invslot::slotPrimary || !profile) {
+					throw std::runtime_error("Unsupported one-handed grip");
+				}
+				item->SetCustomData(NightcapPaladinGrip::Key, std::string("1"));
+				const auto *data = item->GetItem();
+				if (data->ItemType != EQ::item::ItemType1HSlash ||
+					data->Damage != profile->one_hand_damage || data->Delay != profile->one_hand_delay) {
+					throw std::runtime_error("Saved grip did not resolve to its native profile");
+				}
+			}
 			check_lore(item->GetItem());
 			for (const auto &augment : entry.value("augments",json::array())) {
 				const int socket = augment.at("socket").get<int>();
@@ -187,6 +201,12 @@ public:
 				throw std::runtime_error("Inventory rejected item " + std::to_string(id));
 			}
 		}
+		const auto *main = GetInv().GetItem(EQ::invslot::slotPrimary);
+		const auto *off = GetInv().GetItem(EQ::invslot::slotSecondary);
+		// This fixture loads equipment before AA purchases and cannot prove Twin Grip.
+		if (off && (off->GetItem()->IsType2HWeapon() || (main && main->GetItem()->IsType2HWeapon()))) {
+			throw std::runtime_error("Unsupported two-handed weapon and offhand combination");
+		}
 		CalcBonuses();
 	}
 
@@ -201,6 +221,7 @@ public:
 				if (const auto *aug = item->GetAugment(socket)) { augments.push_back({{"socket",socket},{"id",aug->GetID()}}); }
 			}
 			result.push_back({{"slot",slot},{"id",item->GetID()},{"augments",augments},
+				{"item_type",item->GetItem()->ItemType},{"damage",item->GetItem()->Damage},{"delay",item->GetItem()->Delay},
 				{"recommended_level",item->GetItemRecommendedLevel(true)},{"required_level",item->GetItemRequiredLevel(true)}});
 		}
 		return result;

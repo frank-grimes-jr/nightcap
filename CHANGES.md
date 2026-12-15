@@ -1,3 +1,10 @@
+## December 15, 2026 · Saved grip and VP combat corrections
+
+[Corrected trials](docs/qa/kunark/followup.md) replace the earlier worn result with
+16/30. The QA loader honors saved one-handed grip and rejects unsupported
+offhands. Retested 89 legal plans across six dragons. No gameplay changes,
+global unlock, client update, deployment or player-facing wiki impact.
+
 ## December 15, 2026 · Private Kunark six-dragon trials
 
 [Paired results](docs/qa/kunark/paired.md) cover 119 plans, 3,570 fights and 55 practice controls.

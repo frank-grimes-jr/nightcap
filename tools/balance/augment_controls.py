@@ -42,6 +42,14 @@ def verify_equipment(inputs, report):
              for e in entries])
         if normalize(wanted['equipment']) != normalize(observed['equipped_items']):
             raise ValueError('Native equipment/socket state differs from requested loadout')
+        equipped = {item['slot']: item for item in observed['equipped_items']}
+        for entry in wanted['equipment']:
+            if entry.get('grip1') and (entry['slot'] != 13 or equipped[13].get('item_type') != 0):
+                raise ValueError('Missing or incorrect one-handed grip readback')
+        # Native 2HS, 2HB and 2HP cannot accompany a shield.
+        if 14 in equipped and equipped[14].get('item_type') == 8:
+            if equipped.get(13, {}).get('item_type') in (1, 4, 35):
+                raise ValueError('Two-handed weapon paired with shield')
 
 
 def verify(inputs, report):
