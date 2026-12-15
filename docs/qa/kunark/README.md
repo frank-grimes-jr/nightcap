@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 15, 2026 · Private Kunark class armor and combat
+
+[Gear and combat trials](ladder.md) cover guarded stock armor and
+jewelry adjustments, AA prerequisite order, resistance debuffs, pets and
+skill pacing. Scratch database only. Rebuild the item cache after a change
+and refresh zones. No shared unlock, client pairing or public wiki change.
+
 ## December 15, 2026 · Kunark gear acquisition and combat
 
 [Acquisition retest](obtainable.md) validates spell access, traced

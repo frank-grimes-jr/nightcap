@@ -1,0 +1,25 @@
+--- a/prepare_c.cpp
++++ b/steady_c.cpp
+@@ -1492,0 +1493,7 @@
++const int weaken=input.value("weaken",0);
++uint32 next_weaken=0;
++const int weaken_slot=can ? 7 : 6;
++if(weaken){
++ if(c->GetSpellMinLevel(weaken)>60 || (can && care7))throw std::runtime_error("Invalid resistance slot or class");
++ c->GetPP().mem_spells[weaken_slot]=weaken;
++}
+@@ -1556 +1563 @@
+- if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),false,true),false) && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
++ if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),false,true),false) && ms>=combat_start+5000 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
+@@ -1560 +1567 @@
+- stream->incoming.push_back(packet);next6=ms+500;spend10(2);
++ stream->incoming.push_back(packet);next6=ms+6000;spend10(2);
+@@ -1609 +1616 @@
+- const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
++ const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
+@@ -1613 +1620 @@
+-						static_cast<EQ::spells::CastingSlot>(urgent ? 2 : spell == heal ? 1 : spell==96 ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : 0));
++						static_cast<EQ::spells::CastingSlot>(urgent ? 2 : spell == heal ? 1 : spell==96 ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : spell==weaken ? weaken_slot : 0));
+@@ -1615 +1622 @@
+- if(advance9 && spell==can)nextcan=ms+6500; if(advance9 && spell==debuff)nextdebuff=ms+45000; if(advance9 && secondary && spell==secondary)retry=ms+input.value("dot_retry_ms",18000); attempts.push_back({{"ms",ms},{"spell",spell},{"accepted",accepted}});
++ if(advance9 && spell==weaken)next_weaken=ms+30000; if(advance9 && spell==can)nextcan=ms+6500; if(advance9 && spell==debuff)nextdebuff=ms+45000; if(advance9 && secondary && spell==secondary)retry=ms+input.value("dot_retry_ms",18000); attempts.push_back({{"ms",ms},{"spell",spell},{"accepted",accepted}});

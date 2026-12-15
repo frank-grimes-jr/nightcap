@@ -1,0 +1,325 @@
+id,name,classes,slots,hp,mana,healamt,spelldmg,attack,mr,fr,cr,pr,dr
+4515,Cobalt Helm,1,4,25,0,0,0,0,0,0,0,0,0
+4516,Cobalt Breastplate,1,131072,50,0,0,0,5,0,0,0,0,0
+4517,Cobalt Vambraces,1,128,25,0,0,0,0,0,0,0,0,0
+4518,Cobalt Bracer,1,1536,25,0,0,0,0,0,0,0,0,0
+4519,Cobalt Gauntlets,1,4096,25,0,0,0,0,0,0,0,0,0
+4520,Cobalt Greaves,1,262144,40,0,0,0,5,0,0,0,0,0
+4521,Cobalt Boots,1,524288,25,0,0,0,0,0,0,0,0,0
+4522,Blood Ember Helm,16,4,20,15,0,0,0,0,0,0,0,0
+4523,Blood Ember Breastplate,16,131072,45,35,0,0,5,0,0,0,0,0
+4524,Blood Ember Vambraces,16,128,20,15,0,0,0,0,0,0,0,0
+4525,Blood Ember Bracer,16,1536,20,15,0,0,0,0,0,0,0,0
+4526,Blood Ember Gauntlets,16,4096,20,15,0,0,0,0,0,0,0,0
+4527,Blood Ember Greaves,16,262144,40,30,0,0,5,0,0,0,0,0
+4528,Blood Ember Boots,16,524288,20,15,0,0,0,0,0,0,0,0
+4529,Jaundiced Bone Helm,512,4,20,25,5,0,0,0,0,0,0,0
+4530,Jaundiced Bone Breastplate,512,131072,40,80,10,0,0,0,0,0,0,0
+4531,Jaundiced Bone Vambraces,512,128,20,25,5,0,0,0,0,0,0,0
+4532,Jaundiced Bone Bracer,512,1536,20,25,5,0,0,0,0,0,0,0
+4533,Jaundiced Bone Gauntlets,512,4096,20,25,5,0,0,0,0,0,0,0
+4534,Jaundiced Bone Greaves,512,262144,35,75,10,0,0,0,0,0,0,0
+4535,Jaundiced Bone Boots,512,524288,20,25,5,0,0,0,0,0,0,0
+4536,Tolan's Darkwood Helm,8,4,20,15,0,0,0,0,0,0,0,0
+4537,Tolan's Darkwood Breastplate,8,131072,45,35,10,0,5,0,0,0,0,0
+4538,Tolan's Darkwood Vambraces,8,128,20,15,0,0,0,0,0,0,0,0
+4539,Tolan's Darkwood Bracer,8,1536,20,15,0,0,0,0,0,0,0,0
+4540,Tolan's Darkwood Gauntlets,8,4096,20,15,0,0,0,0,0,0,0,0
+4541,Tolan's Darkwood Greaves,8,262144,40,30,5,0,5,0,0,0,0,0
+4542,Tolan's Darkwood Boots,8,524288,20,15,0,0,0,0,0,0,0,0
+4543,Deepwater Helm,4,4,20,15,0,0,0,0,0,0,0,0
+4544,Deepwater Breastplate,4,131072,45,50,10,0,5,0,0,0,0,0
+4545,Deepwater Vambraces,4,128,20,15,0,0,0,0,0,0,0,0
+4546,Deepwater Bracer,4,1536,20,15,0,0,0,0,0,0,0,0
+4547,Deepwater Gauntlets,4,4096,20,15,0,0,0,0,0,0,0,0
+4548,Deepwater Greaves,4,262144,50,30,5,0,5,0,0,0,0,0
+4549,Deepwater Boots,4,524288,20,15,0,0,0,0,0,0,0,0
+4550,Mrylokar's Helm,256,4,25,0,0,0,0,0,0,0,0,0
+4551,Mrylokar's Breastplate,256,131072,50,0,0,0,5,0,0,0,0,0
+4552,Mrylokar's Vambraces,256,128,25,0,0,0,0,0,0,0,0,0
+4553,Mrylokar's Bracer,256,1536,25,0,0,0,0,0,0,0,0,0
+4554,Mrylokar's Gauntlets,256,4096,25,0,0,0,0,0,0,0,0,0
+4555,Mrylokar's Greaves,256,262144,50,0,0,0,5,0,0,0,0,0
+4556,Mrylokar's Boots,256,524288,25,0,0,0,0,0,0,0,0,0
+4557,Singing Steel Helm,128,4,20,15,0,0,0,0,0,0,0,0
+4558,Singing Steel Breastplate,128,131072,45,35,0,0,5,0,0,0,0,0
+4559,Singing Steel Vambraces,128,128,20,15,0,0,0,0,0,0,0,0
+4560,Singing Steel Bracer,128,1536,20,15,0,0,0,0,0,0,0,0
+4561,Singing Steel Gauntlets,128,4096,20,15,0,0,0,0,0,0,0,0
+4562,Singing Steel Greaves,128,262144,40,30,0,0,5,0,0,0,0,0
+4563,Singing Steel Boots,128,524288,20,15,0,0,0,0,0,0,0,0
+4564,Donal's Helm of Mourning,2,4,20,25,5,0,0,0,0,0,0,0
+4565,Donal's Chestplate of Mourning,2,131072,40,80,10,0,0,0,0,0,0,0
+4566,Donal's Vambraces of Mourning,2,128,20,25,5,0,0,0,0,0,0,0
+4567,Donal's Bracer of Mourning,2,1536,20,25,5,0,0,0,0,0,0,0
+4568,Donal's Gauntlets of Mourning,2,4096,20,25,5,0,0,0,0,0,0,0
+4569,Donal's Leggings of Mourning,2,262144,35,40,10,0,0,0,0,0,0,0
+4570,Donal's Boots of Mourning,2,524288,20,25,5,0,0,0,0,0,0,0
+4571,Elder Spiritist's Helm,32,4,20,25,5,0,0,0,0,0,0,0
+4572,Elder Spiritist's Breastplate,32,131072,40,80,10,0,0,0,0,0,0,0
+4573,Elder Spiritist's Vambraces,32,128,20,25,5,0,0,0,0,0,0,0
+4574,Elder Spiritist's Bracer,32,1536,20,25,5,0,0,0,0,0,0,0
+4575,Elder Spiritist's Gauntlets,32,4096,20,25,5,0,0,0,0,0,0,0
+4576,Elder Spiritist's Greaves,32,262144,35,55,10,0,0,0,0,0,0,0
+4577,Elder Spiritist's Boots,32,524288,20,25,5,0,0,0,0,0,0,0
+5460,Wild Lord's Crown,16384,4,20,15,0,0,0,4,4,0,0,0
+5461,Wild Lord's Tunic,16384,131072,60,35,10,0,5,0,0,0,0,0
+5462,Wild Lord's Sleeves,16384,128,20,15,0,0,0,0,0,0,0,0
+5463,Wild Lord's Bracer,16384,1536,20,15,0,0,0,0,0,0,0,0
+5464,Wild Lord's Gauntlets,16384,4096,20,15,0,0,0,0,0,0,0,0
+5465,Wild Lord's Trousers,16384,262144,50,30,5,0,5,0,0,0,0,0
+5466,Wild Lord's Sandals,16384,524288,20,15,0,0,0,0,0,0,0,0
+11584,Dragon Hero Bracer,50143,1536,30,20,0,0,5,10,0,0,5,5
+14709,Necklace of Superiority,65535,32,25,25,5,0,0,5,5,5,5,5
+14714,Earring of Essence,65535,18,30,15,5,0,0,10,0,0,0,0
+55494,Bracer of Wrath,32768,1536,25,0,0,0,0,0,0,0,0,0
+55495,Tunic of Wrath,32768,131072,55,0,0,0,5,0,0,0,0,0
+55496,Gloves of Wrath,32768,4096,25,0,0,0,0,0,0,0,0,0
+55497,Leggings of Wrath,32768,262144,40,0,0,0,5,0,0,0,0,0
+55498,Coif of Wrath,32768,4,25,0,0,0,0,0,0,0,0,0
+55499,Boots of Wrath,32768,524288,25,0,0,0,0,0,0,0,0,0
+55500,Sleeves of Wrath,32768,128,25,0,0,0,0,0,0,0,0,0
+62234,Splendid Copper Stud,65535,18,50,50,0,0,0,5,0,5,0,0
+204515,Cobalt Helm (Polished),1,4,60,0,0,0,10,0,0,0,0,0
+204516,Cobalt Breastplate (Polished),1,131072,105,0,0,0,15,0,0,0,0,0
+204517,Cobalt Vambraces (Polished),1,128,60,0,0,0,10,0,0,0,0,0
+204518,Cobalt Bracer (Polished),1,1536,60,0,0,0,10,0,0,0,0,0
+204519,Cobalt Gauntlets (Polished),1,4096,60,0,0,0,10,0,0,0,0,0
+204520,Cobalt Greaves (Polished),1,262144,90,0,0,0,10,0,0,0,0,0
+204521,Cobalt Boots (Polished),1,524288,60,0,0,0,10,0,0,0,0,0
+204522,Blood Ember Helm (Polished),16,4,60,50,0,0,10,0,0,0,0,0
+204523,Blood Ember Breastplate (Polished),16,131072,95,80,0,0,10,0,0,0,0,0
+204524,Blood Ember Vambraces (Polished),16,128,60,50,0,0,10,0,0,0,0,0
+204525,Blood Ember Bracer (Polished),16,1536,60,50,0,0,10,0,0,0,0,0
+204526,Blood Ember Gauntlets (Polished),16,4096,60,50,0,0,10,0,0,0,0,0
+204527,Blood Ember Greaves (Polished),16,262144,80,65,0,10,10,0,0,0,0,0
+204528,Blood Ember Boots (Polished),16,524288,60,50,0,0,10,0,0,0,0,0
+204529,Jaundiced Bone Helm (Polished),512,4,50,60,10,0,0,0,0,0,0,0
+204530,Jaundiced Bone Breastplate (Polished),512,131072,85,135,25,10,0,0,0,0,0,0
+204531,Jaundiced Bone Vambraces (Polished),512,128,50,60,10,0,0,0,0,0,0,0
+204532,Jaundiced Bone Bracer (Polished),512,1536,50,60,10,0,0,0,0,0,0,0
+204533,Jaundiced Bone Gauntlets (Polished),512,4096,50,60,10,0,0,0,0,0,0,0
+204534,Jaundiced Bone Greaves (Polished),512,262144,75,125,20,10,0,0,0,0,0,0
+204535,Jaundiced Bone Boots (Polished),512,524288,50,60,10,0,0,0,0,0,0,0
+204536,Tolan's Darkwood Helm (Polished),8,4,60,50,10,0,10,0,0,0,0,0
+204537,Tolan's Darkwood Breastplate (Polished),8,131072,95,80,15,10,10,0,0,0,0,0
+204538,Tolan's Darkwood Vambraces (Polished),8,128,60,50,10,0,10,0,0,0,0,0
+204539,Tolan's Darkwood Bracer (Polished),8,1536,60,50,10,0,10,0,0,0,0,0
+204540,Tolan's Darkwood Gauntlets (Polished),8,4096,60,50,10,0,10,0,0,0,0,0
+204541,Tolan's Darkwood Greaves (Polished),8,262144,80,65,15,10,10,0,0,0,0,0
+204542,Tolan's Darkwood Boots (Polished),8,524288,60,50,10,0,10,0,0,0,0,0
+204543,Deepwater Helm (Polished),4,4,60,50,10,0,10,0,0,0,0,0
+204544,Deepwater Breastplate (Polished),4,131072,95,95,15,10,10,0,0,0,0,0
+204545,Deepwater Vambraces (Polished),4,128,60,50,10,0,10,0,0,0,0,0
+204546,Deepwater Bracer (Polished),4,1536,60,50,10,0,10,0,0,0,0,0
+204547,Deepwater Gauntlets (Polished),4,4096,60,50,10,0,10,0,0,0,0,0
+204548,Deepwater Greaves (Polished),4,262144,95,65,15,0,10,0,0,0,0,0
+204549,Deepwater Boots (Polished),4,524288,60,50,10,0,10,0,0,0,0,0
+204550,Mrylokar's Helm (Polished),256,4,60,0,0,0,10,0,0,0,0,0
+204551,Mrylokar's Breastplate (Polished),256,131072,105,0,0,0,15,0,0,0,0,0
+204552,Mrylokar's Vambraces (Polished),256,128,60,0,0,0,10,0,0,0,0,0
+204553,Mrylokar's Bracer (Polished),256,1536,60,0,0,0,10,0,0,0,0,0
+204554,Mrylokar's Gauntlets (Polished),256,4096,60,0,0,0,10,0,0,0,0,0
+204555,Mrylokar's Greaves (Polished),256,262144,95,0,0,0,10,0,0,0,0,0
+204556,Mrylokar's Boots (Polished),256,524288,60,0,0,0,10,0,0,0,0,0
+204557,Singing Steel Helm (Polished),128,4,60,50,0,0,10,0,0,0,0,0
+204558,Singing Steel Breastplate (Polished),128,131072,95,80,0,0,10,0,0,0,0,0
+204559,Singing Steel Vambraces (Polished),128,128,60,50,0,0,10,0,0,0,0,0
+204560,Singing Steel Bracer (Polished),128,1536,60,50,0,0,10,0,0,0,0,0
+204561,Singing Steel Gauntlets (Polished),128,4096,60,50,0,0,10,0,0,0,0,0
+204562,Singing Steel Greaves (Polished),128,262144,80,65,0,0,10,0,0,0,0,0
+204563,Singing Steel Boots (Polished),128,524288,60,50,0,0,10,0,0,0,0,0
+204564,Donal's Helm of Mourning (Polished),2,4,50,60,10,0,0,0,0,0,0,0
+204565,Donal's Chestplate of Mourning (Polished),2,131072,85,135,25,10,0,0,0,0,0,0
+204566,Donal's Vambraces of Mourning (Polished),2,128,50,60,10,0,0,0,0,0,0,0
+204567,Donal's Bracer of Mourning (Polished),2,1536,50,60,10,0,0,0,0,0,0,0
+204568,Donal's Gauntlets of Mourning (Polished),2,4096,50,60,10,0,0,0,0,0,0,0
+204569,Donal's Leggings of Mourning (Polished),2,262144,75,90,20,10,0,0,0,0,0,0
+204570,Donal's Boots of Mourning (Polished),2,524288,50,60,10,0,0,0,0,0,0,0
+204571,Elder Spiritist's Helm (Polished),32,4,50,60,10,0,0,0,0,0,0,0
+204572,Elder Spiritist's Breastplate (Polished),32,131072,85,135,25,10,0,0,0,0,0,0
+204573,Elder Spiritist's Vambraces (Polished),32,128,50,60,10,0,0,0,0,0,0,0
+204574,Elder Spiritist's Bracer (Polished),32,1536,50,60,10,0,0,0,0,0,0,0
+204575,Elder Spiritist's Gauntlets (Polished),32,4096,50,60,10,0,0,0,0,0,0,0
+204576,Elder Spiritist's Greaves (Polished),32,262144,75,100,20,10,0,0,0,0,0,0
+204577,Elder Spiritist's Boots (Polished),32,524288,50,60,10,0,0,0,0,0,0,0
+205460,Wild Lord's Crown (Polished),16384,4,60,50,10,10,10,5,5,0,0,0
+205461,Wild Lord's Tunic (Polished),16384,131072,105,80,15,10,10,0,0,0,0,0
+205462,Wild Lord's Sleeves (Polished),16384,128,60,50,10,0,10,0,0,0,0,0
+205463,Wild Lord's Bracer (Polished),16384,1536,60,50,10,0,10,0,0,0,0,0
+205464,Wild Lord's Gauntlets (Polished),16384,4096,60,50,10,0,10,0,0,0,0,0
+205465,Wild Lord's Trousers (Polished),16384,262144,95,65,15,10,10,0,0,0,0,0
+205466,Wild Lord's Sandals (Polished),16384,524288,60,50,10,0,10,0,0,0,0,0
+211584,Dragon Hero Bracer (Polished),50143,1536,85,55,0,0,10,13,0,0,7,7
+214709,Necklace of Superiority (Polished),65535,32,75,60,15,10,10,7,7,7,7,7
+214714,Earring of Essence (Polished),65535,18,40,25,5,5,0,13,0,0,0,0
+255494,Bracer of Wrath (Polished),32768,1536,60,0,0,0,10,0,0,0,0,0
+255495,Tunic of Wrath (Polished),32768,131072,105,0,0,0,15,0,0,0,0,0
+255496,Gloves of Wrath (Polished),32768,4096,60,0,0,0,10,0,0,0,0,0
+255497,Leggings of Wrath (Polished),32768,262144,90,0,0,0,10,0,0,0,0,0
+255498,Coif of Wrath (Polished),32768,4,60,0,0,0,10,0,0,0,0,0
+255499,Boots of Wrath (Polished),32768,524288,60,0,0,0,10,0,0,0,0,0
+255500,Sleeves of Wrath (Polished),32768,128,60,0,0,0,10,0,0,0,0,0
+262234,Splendid Copper Stud (Polished),65535,18,70,70,5,5,0,7,0,7,0,0
+404515,Cobalt Helm (Exalted),1,4,90,0,0,0,15,0,0,0,0,0
+404516,Cobalt Breastplate (Exalted),1,131072,145,0,0,0,20,0,0,0,0,0
+404517,Cobalt Vambraces (Exalted),1,128,90,0,0,0,15,0,0,0,0,0
+404518,Cobalt Bracer (Exalted),1,1536,90,0,0,0,15,0,0,0,0,0
+404519,Cobalt Gauntlets (Exalted),1,4096,90,0,0,0,15,0,0,0,0,0
+404520,Cobalt Greaves (Exalted),1,262144,125,0,0,0,20,0,0,0,0,0
+404521,Cobalt Boots (Exalted),1,524288,90,0,0,0,15,0,0,0,0,0
+404522,Blood Ember Helm (Exalted),16,4,85,70,0,0,15,0,0,0,0,0
+404523,Blood Ember Breastplate (Exalted),16,131072,130,110,0,0,20,0,0,0,0,0
+404524,Blood Ember Vambraces (Exalted),16,128,85,70,0,0,15,0,0,0,0,0
+404525,Blood Ember Bracer (Exalted),16,1536,85,70,0,0,15,0,0,0,0,0
+404526,Blood Ember Gauntlets (Exalted),16,4096,85,70,0,0,15,0,0,0,0,0
+404527,Blood Ember Greaves (Exalted),16,262144,115,95,0,20,20,0,0,0,0,0
+404528,Blood Ember Boots (Exalted),16,524288,85,70,0,0,15,0,0,0,0,0
+404529,Jaundiced Bone Helm (Exalted),512,4,75,90,15,0,0,0,0,0,0,0
+404530,Jaundiced Bone Breastplate (Exalted),512,131072,120,175,30,20,0,0,0,0,0,0
+404531,Jaundiced Bone Vambraces (Exalted),512,128,75,90,15,0,0,0,0,0,0,0
+404532,Jaundiced Bone Bracer (Exalted),512,1536,75,90,15,0,0,0,0,0,0,0
+404533,Jaundiced Bone Gauntlets (Exalted),512,4096,75,90,15,0,0,0,0,0,0,0
+404534,Jaundiced Bone Greaves (Exalted),512,262144,110,165,25,15,0,0,0,0,0,0
+404535,Jaundiced Bone Boots (Exalted),512,524288,75,90,15,0,0,0,0,0,0,0
+404536,Tolan's Darkwood Helm (Exalted),8,4,85,70,10,0,15,0,0,0,0,0
+404537,Tolan's Darkwood Breastplate (Exalted),8,131072,130,110,20,20,20,0,0,0,0,0
+404538,Tolan's Darkwood Vambraces (Exalted),8,128,85,70,10,0,15,0,0,0,0,0
+404539,Tolan's Darkwood Bracer (Exalted),8,1536,85,70,10,0,15,0,0,0,0,0
+404540,Tolan's Darkwood Gauntlets (Exalted),8,4096,85,70,10,0,15,0,0,0,0,0
+404541,Tolan's Darkwood Greaves (Exalted),8,262144,115,95,20,15,20,0,0,0,0,0
+404542,Tolan's Darkwood Boots (Exalted),8,524288,85,70,10,0,15,0,0,0,0,0
+404543,Deepwater Helm (Exalted),4,4,85,70,10,0,15,0,0,0,0,0
+404544,Deepwater Breastplate (Exalted),4,131072,130,125,20,20,20,0,0,0,0,0
+404545,Deepwater Vambraces (Exalted),4,128,85,70,10,0,15,0,0,0,0,0
+404546,Deepwater Bracer (Exalted),4,1536,85,70,10,0,15,0,0,0,0,0
+404547,Deepwater Gauntlets (Exalted),4,4096,85,70,10,0,15,0,0,0,0,0
+404548,Deepwater Greaves (Exalted),4,262144,125,95,15,0,20,0,0,0,0,0
+404549,Deepwater Boots (Exalted),4,524288,85,70,10,0,15,0,0,0,0,0
+404550,Mrylokar's Helm (Exalted),256,4,90,0,0,0,15,0,0,0,0,0
+404551,Mrylokar's Breastplate (Exalted),256,131072,145,0,0,0,20,0,0,0,0,0
+404552,Mrylokar's Vambraces (Exalted),256,128,90,0,0,0,15,0,0,0,0,0
+404553,Mrylokar's Bracer (Exalted),256,1536,90,0,0,0,15,0,0,0,0,0
+404554,Mrylokar's Gauntlets (Exalted),256,4096,90,0,0,0,15,0,0,0,0,0
+404555,Mrylokar's Greaves (Exalted),256,262144,125,0,0,0,20,0,0,0,0,0
+404556,Mrylokar's Boots (Exalted),256,524288,90,0,0,0,15,0,0,0,0,0
+404557,Singing Steel Helm (Exalted),128,4,85,70,0,0,15,0,0,0,0,0
+404558,Singing Steel Breastplate (Exalted),128,131072,130,110,0,0,20,0,0,0,0,0
+404559,Singing Steel Vambraces (Exalted),128,128,85,70,0,0,15,0,0,0,0,0
+404560,Singing Steel Bracer (Exalted),128,1536,85,70,0,0,15,0,0,0,0,0
+404561,Singing Steel Gauntlets (Exalted),128,4096,85,70,0,0,15,0,0,0,0,0
+404562,Singing Steel Greaves (Exalted),128,262144,115,95,0,0,20,0,0,0,0,0
+404563,Singing Steel Boots (Exalted),128,524288,85,70,0,0,15,0,0,0,0,0
+404564,Donal's Helm of Mourning (Exalted),2,4,75,90,15,0,0,0,0,0,0,0
+404565,Donal's Chestplate of Mourning (Exalted),2,131072,120,175,30,20,0,0,0,0,0,0
+404566,Donal's Vambraces of Mourning (Exalted),2,128,75,90,15,0,0,0,0,0,0,0
+404567,Donal's Bracer of Mourning (Exalted),2,1536,75,90,15,0,0,0,0,0,0,0
+404568,Donal's Gauntlets of Mourning (Exalted),2,4096,75,90,15,0,0,0,0,0,0,0
+404569,Donal's Leggings of Mourning (Exalted),2,262144,110,125,25,15,0,0,0,0,0,0
+404570,Donal's Boots of Mourning (Exalted),2,524288,75,90,15,0,0,0,0,0,0,0
+404571,Elder Spiritist's Helm (Exalted),32,4,75,90,15,0,0,0,0,0,0,0
+404572,Elder Spiritist's Breastplate (Exalted),32,131072,120,175,30,20,0,0,0,0,0,0
+404573,Elder Spiritist's Vambraces (Exalted),32,128,75,90,15,0,0,0,0,0,0,0
+404574,Elder Spiritist's Bracer (Exalted),32,1536,75,90,15,0,0,0,0,0,0,0
+404575,Elder Spiritist's Gauntlets (Exalted),32,4096,75,90,15,0,0,0,0,0,0,0
+404576,Elder Spiritist's Greaves (Exalted),32,262144,110,135,25,15,0,0,0,0,0,0
+404577,Elder Spiritist's Boots (Exalted),32,524288,75,90,15,0,0,0,0,0,0,0
+405460,Wild Lord's Crown (Exalted),16384,4,85,70,10,15,15,7,7,0,0,0
+405461,Wild Lord's Tunic (Exalted),16384,131072,140,110,20,20,20,0,0,0,0,0
+405462,Wild Lord's Sleeves (Exalted),16384,128,85,70,10,0,15,0,0,0,0,0
+405463,Wild Lord's Bracer (Exalted),16384,1536,85,70,10,0,15,0,0,0,0,0
+405464,Wild Lord's Gauntlets (Exalted),16384,4096,85,70,10,0,15,0,0,0,0,0
+405465,Wild Lord's Trousers (Exalted),16384,262144,125,95,20,15,20,0,0,0,0,0
+405466,Wild Lord's Sandals (Exalted),16384,524288,85,70,10,0,15,0,0,0,0,0
+411584,Dragon Hero Bracer (Exalted),50143,1536,125,80,0,0,20,17,0,0,8,8
+414709,Necklace of Superiority (Exalted),65535,32,110,90,15,20,15,8,8,8,8,8
+414714,Earring of Essence (Exalted),65535,18,50,30,10,5,0,17,0,0,0,0
+455494,Bracer of Wrath (Exalted),32768,1536,90,0,0,0,15,0,0,0,0,0
+455495,Tunic of Wrath (Exalted),32768,131072,145,0,0,0,20,0,0,0,0,0
+455496,Gloves of Wrath (Exalted),32768,4096,90,0,0,0,15,0,0,0,0,0
+455497,Leggings of Wrath (Exalted),32768,262144,125,0,0,0,20,0,0,0,0,0
+455498,Coif of Wrath (Exalted),32768,4,90,0,0,0,15,0,0,0,0,0
+455499,Boots of Wrath (Exalted),32768,524288,90,0,0,0,15,0,0,0,0,0
+455500,Sleeves of Wrath (Exalted),32768,128,90,0,0,0,15,0,0,0,0,0
+462234,Splendid Copper Stud (Exalted),65535,18,85,85,10,10,0,8,0,8,0,0
+604515,Cobalt Helm (Ascended),1,4,120,0,0,0,20,0,0,0,0,0
+604516,Cobalt Breastplate (Ascended),1,131072,190,0,0,0,30,0,0,0,0,0
+604517,Cobalt Vambraces (Ascended),1,128,120,0,0,0,20,0,0,0,0,0
+604518,Cobalt Bracer (Ascended),1,1536,120,0,0,0,20,0,0,0,0,0
+604519,Cobalt Gauntlets (Ascended),1,4096,120,0,0,0,20,0,0,0,0,0
+604520,Cobalt Greaves (Ascended),1,262144,165,0,0,0,25,0,0,0,0,0
+604521,Cobalt Boots (Ascended),1,524288,120,0,0,0,20,0,0,0,0,0
+604522,Blood Ember Helm (Ascended),16,4,115,100,0,0,20,0,0,0,0,0
+604523,Blood Ember Breastplate (Ascended),16,131072,175,150,0,0,25,0,0,0,0,0
+604524,Blood Ember Vambraces (Ascended),16,128,115,100,0,0,20,0,0,0,0,0
+604525,Blood Ember Bracer (Ascended),16,1536,115,100,0,0,20,0,0,0,0,0
+604526,Blood Ember Gauntlets (Ascended),16,4096,115,100,0,0,20,0,0,0,0,0
+604527,Blood Ember Greaves (Ascended),16,262144,155,130,0,30,25,0,0,0,0,0
+604528,Blood Ember Boots (Ascended),16,524288,115,100,0,0,20,0,0,0,0,0
+604529,Jaundiced Bone Helm (Ascended),512,4,105,120,20,0,0,0,0,0,0,0
+604530,Jaundiced Bone Breastplate (Ascended),512,131072,160,220,40,25,0,0,0,0,0,0
+604531,Jaundiced Bone Vambraces (Ascended),512,128,105,120,20,0,0,0,0,0,0,0
+604532,Jaundiced Bone Bracer (Ascended),512,1536,105,120,20,0,0,0,0,0,0,0
+604533,Jaundiced Bone Gauntlets (Ascended),512,4096,105,120,20,0,0,0,0,0,0,0
+604534,Jaundiced Bone Greaves (Ascended),512,262144,145,210,35,25,0,0,0,0,0,0
+604535,Jaundiced Bone Boots (Ascended),512,524288,105,120,20,0,0,0,0,0,0,0
+604536,Tolan's Darkwood Helm (Ascended),8,4,115,100,15,0,20,0,0,0,0,0
+604537,Tolan's Darkwood Breastplate (Ascended),8,131072,175,150,30,25,25,0,0,0,0,0
+604538,Tolan's Darkwood Vambraces (Ascended),8,128,115,100,15,0,20,0,0,0,0,0
+604539,Tolan's Darkwood Bracer (Ascended),8,1536,115,100,15,0,20,0,0,0,0,0
+604540,Tolan's Darkwood Gauntlets (Ascended),8,4096,115,100,15,0,20,0,0,0,0,0
+604541,Tolan's Darkwood Greaves (Ascended),8,262144,155,130,30,25,25,0,0,0,0,0
+604542,Tolan's Darkwood Boots (Ascended),8,524288,115,100,15,0,20,0,0,0,0,0
+604543,Deepwater Helm (Ascended),4,4,115,100,15,0,20,0,0,0,0,0
+604544,Deepwater Breastplate (Ascended),4,131072,175,160,30,25,25,0,0,0,0,0
+604545,Deepwater Vambraces (Ascended),4,128,115,100,15,0,20,0,0,0,0,0
+604546,Deepwater Bracer (Ascended),4,1536,115,100,15,0,20,0,0,0,0,0
+604547,Deepwater Gauntlets (Ascended),4,4096,115,100,15,0,20,0,0,0,0,0
+604548,Deepwater Greaves (Ascended),4,262144,160,130,25,0,25,0,0,0,0,0
+604549,Deepwater Boots (Ascended),4,524288,115,100,15,0,20,0,0,0,0,0
+604550,Mrylokar's Helm (Ascended),256,4,120,0,0,0,20,0,0,0,0,0
+604551,Mrylokar's Breastplate (Ascended),256,131072,190,0,0,0,30,0,0,0,0,0
+604552,Mrylokar's Vambraces (Ascended),256,128,120,0,0,0,20,0,0,0,0,0
+604553,Mrylokar's Bracer (Ascended),256,1536,120,0,0,0,20,0,0,0,0,0
+604554,Mrylokar's Gauntlets (Ascended),256,4096,120,0,0,0,20,0,0,0,0,0
+604555,Mrylokar's Greaves (Ascended),256,262144,165,0,0,0,25,0,0,0,0,0
+604556,Mrylokar's Boots (Ascended),256,524288,120,0,0,0,20,0,0,0,0,0
+604557,Singing Steel Helm (Ascended),128,4,115,100,0,0,20,0,0,0,0,0
+604558,Singing Steel Breastplate (Ascended),128,131072,175,150,0,0,25,0,0,0,0,0
+604559,Singing Steel Vambraces (Ascended),128,128,115,100,0,0,20,0,0,0,0,0
+604560,Singing Steel Bracer (Ascended),128,1536,115,100,0,0,20,0,0,0,0,0
+604561,Singing Steel Gauntlets (Ascended),128,4096,115,100,0,0,20,0,0,0,0,0
+604562,Singing Steel Greaves (Ascended),128,262144,155,130,0,0,25,0,0,0,0,0
+604563,Singing Steel Boots (Ascended),128,524288,115,100,0,0,20,0,0,0,0,0
+604564,Donal's Helm of Mourning (Ascended),2,4,105,120,20,0,0,0,0,0,0,0
+604565,Donal's Chestplate of Mourning (Ascended),2,131072,160,220,40,30,0,0,0,0,0,0
+604566,Donal's Vambraces of Mourning (Ascended),2,128,105,120,20,0,0,0,0,0,0,0
+604567,Donal's Bracer of Mourning (Ascended),2,1536,105,120,20,0,0,0,0,0,0,0
+604568,Donal's Gauntlets of Mourning (Ascended),2,4096,105,120,20,0,0,0,0,0,0,0
+604569,Donal's Leggings of Mourning (Ascended),2,262144,145,165,35,25,0,0,0,0,0,0
+604570,Donal's Boots of Mourning (Ascended),2,524288,105,120,20,0,0,0,0,0,0,0
+604571,Elder Spiritist's Helm (Ascended),32,4,105,120,20,0,0,0,0,0,0,0
+604572,Elder Spiritist's Breastplate (Ascended),32,131072,160,220,40,25,0,0,0,0,0,0
+604573,Elder Spiritist's Vambraces (Ascended),32,128,105,120,20,0,0,0,0,0,0,0
+604574,Elder Spiritist's Bracer (Ascended),32,1536,105,120,20,0,0,0,0,0,0,0
+604575,Elder Spiritist's Gauntlets (Ascended),32,4096,105,120,20,0,0,0,0,0,0,0
+604576,Elder Spiritist's Greaves (Ascended),32,262144,145,170,35,25,0,0,0,0,0,0
+604577,Elder Spiritist's Boots (Ascended),32,524288,105,120,20,0,0,0,0,0,0,0
+605460,Wild Lord's Crown (Ascended),16384,4,115,100,20,20,20,8,8,0,0,0
+605461,Wild Lord's Tunic (Ascended),16384,131072,180,150,30,25,25,0,0,0,0,0
+605462,Wild Lord's Sleeves (Ascended),16384,128,115,100,15,0,20,0,0,0,0,0
+605463,Wild Lord's Bracer (Ascended),16384,1536,115,100,15,0,20,0,0,0,0,0
+605464,Wild Lord's Gauntlets (Ascended),16384,4096,115,100,15,0,20,0,0,0,0,0
+605465,Wild Lord's Trousers (Ascended),16384,262144,160,130,30,25,25,0,0,0,0,0
+605466,Wild Lord's Sandals (Ascended),16384,524288,115,100,15,0,20,0,0,0,0,0
+611584,Dragon Hero Bracer (Ascended),50143,1536,165,110,0,0,25,20,0,0,10,10
+614709,Necklace of Superiority (Ascended),65535,32,150,120,25,25,20,10,10,10,10,10
+614714,Earring of Essence (Ascended),65535,18,60,40,10,5,0,20,0,0,0,0
+655494,Bracer of Wrath (Ascended),32768,1536,120,0,0,0,20,0,0,0,0,0
+655495,Tunic of Wrath (Ascended),32768,131072,190,0,0,0,30,0,0,0,0,0
+655496,Gloves of Wrath (Ascended),32768,4096,120,0,0,0,20,0,0,0,0,0
+655497,Leggings of Wrath (Ascended),32768,262144,165,0,0,0,25,0,0,0,0,0
+655498,Coif of Wrath (Ascended),32768,4,120,0,0,0,20,0,0,0,0,0
+655499,Boots of Wrath (Ascended),32768,524288,120,0,0,0,20,0,0,0,0,0
+655500,Sleeves of Wrath (Ascended),32768,128,120,0,0,0,20,0,0,0,0,0
+662234,Splendid Copper Stud (Ascended),65535,18,100,100,15,15,0,10,0,10,0,0
