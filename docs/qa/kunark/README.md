@@ -1,5 +1,11 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 15, 2026 · Private Kunark armor
+
+[Armor tests and rollback](continuity.md) cover 304 private item definitions with type 22
+sockets, including 44 with new effects. Rebuilt and verified the private cache.
+No shared release, client patch, boss or class changes. Player acceptance is open.
+
 ## December 14, 2026 · Private Kunark combat and cures
 
 [Combined trials](combined.md) cover gear-based raid mana, spell and melee scaling,
