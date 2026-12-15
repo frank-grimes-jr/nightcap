@@ -1,0 +1,8 @@
+--- a/steady_c.cpp
++++ b/matched_c.cpp
+@@ -687 +687 @@
+-			if (!eligible || !IsBeneficialSpell(id) || (!IsBuffSpell(id) && id!=1676 && id!=1574 && id!=1678 && id!=2631)) {
++			if (!eligible || !IsBeneficialSpell(id) || (!IsBuffSpell(id) && id!=1676 && id!=1574 && id!=1678 && id!=2631 && id!=1622)) {
+@@ -1321 +1321 @@
+-		if (!eligible || !IsBeneficialSpell(id) || (!IsBuffSpell(id) && id!=1676 && id!=1574 && id!=1678 && id!=2631)) {
++		if (!eligible || !IsBeneficialSpell(id) || (!IsBuffSpell(id) && id!=1676 && id!=1574 && id!=1678 && id!=2631 && id!=1622)) {

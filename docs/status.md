@@ -1,3 +1,10 @@
+## December 15, 2026 · Matched Kunark combat trials
+
+[Matched plans and results](qa/kunark/matched.md) compare nine trios in the
+same pre-VP gear, legal AA purchase orders and paced combat. Corrected
+Servant of Bones preparation in the private probe and measured Xygoz
+silence and Nexona acid. No shared release, client or public wiki change.
+
 ## December 15, 2026 · Private Kunark class armor and combat
 
 [Gear and combat trials](qa/kunark/ladder.md) cover guarded stock armor and
