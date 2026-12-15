@@ -1,5 +1,11 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 15, 2026 · Private Kunark six-dragon trials
+
+[Paired results](paired.md) cover 119 plans, 3,570 fights and 55 practice controls.
+Corrected QA equipment, Monk selection and ranged positioning. Separated duplicate
+damage focus sources. No gameplay or release changes. Connected QA is open.
+
 ## December 15, 2026 · Private Kunark armor
 
 [Armor tests and rollback](continuity.md) cover 304 private item definitions with type 22

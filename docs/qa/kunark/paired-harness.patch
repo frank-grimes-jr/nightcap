@@ -1,0 +1,36 @@
+diff --git a/review7_h.cpp b/review7_h.cpp
+--- a/review7_h.cpp
++++ b/review7_h.cpp
+@@ -942 +942 @@
+-				if (!supported || input.value("runtime_probe",false)) {
++				if ((!supported && !(policy=="melee_heal" && build.at("profile")=="access" && build.at("classes")==json::array({1,2,7}))) || input.value("runtime_probe",false)) {
+diff --git a/review7_c.cpp b/review7_c.cpp
+--- a/review7_c.cpp
++++ b/review7_c.cpp
+@@ -1424 +1424 @@
+- int pet_alive7=0,pet_low7=0,pet_heals7=0,pet_first7=-1; const bool care7=input.value("care7",false); if(care7){if(c->GetSpellMinLevel(15)>c->GetLevel())throw std::runtime_error("Heal not eligible"); c->GetPP().mem_spells[7]=15;} const int special6=input.value("special6",0), pet6=input.value("pet6",10);
++ int pet_alive7=0,pet_low7=0,pet_heals7=0,pet_first7=-1; const int pet_hp8=input.value("pet_hp8",55),owner_hp8=input.value("owner_hp8",70),pool8=input.value("pool8",1500); const bool care7=input.value("care7",false); if(care7){if(c->GetSpellMinLevel(15)>c->GetLevel())throw std::runtime_error("Heal not eligible"); c->GetPP().mem_spells[7]=15;} const int special6=input.value("special6",0), pet6=input.value("pet6",10);
+@@ -1444 +1444,13 @@
+- if(!c->CheckLosFN(npc))throw std::runtime_error("No pull LOS");}
++ bool ok=false;
++ for(int n=0;n<16 && !ok;n++){
++ float angle=n*0.39269908f;
++ c->SetPosition(p[0]+75*cosf(angle),p[1]+75*sinf(angle),p[2]);
++ c->SetHeading(c->CalculateHeadingToTarget(p[0],p[1]));
++ if(!c->CheckLosFN(npc) || c->CombatRange(npc)) continue;
++ bool partial=false, stuck=false; PathfinderOptions options;
++ options.flags=PathingNotDisabled & ~PathingZoneLine & ~PathingPortal;
++ options.offset=c->GetZOffset(); options.step_size=RuleR(Pathing,NavmeshStepSize);
++ auto path=zone->pathing->FindPath(glm::vec3(c->GetPosition()),glm::vec3(npc->GetPosition()),partial,stuck,options);
++ ok=!partial && !stuck && !path.empty() && !std::any_of(path.begin(),path.end(),[](const auto &n){return n.teleport;});
++ }
++ if(!ok)throw std::runtime_error("No reachable pull LOS");}
+@@ -1514 +1526 @@
+-const bool moving = return_to_melee && movement.Step(c,npc,stream,50);
++const bool moving = return_to_melee && (!input.value("stand8",false) || ms>15000) && movement.Step(c,npc,stream,50);
+@@ -1525 +1537 @@
+- if(ms>=song6 && c->GetHPRatio()>75 && !c->IsCasting() && !c->IsStunned() && !c->IsMezzed()){
++ if(ms>=song6 && c->GetHPRatio()>input.value("song_hp8",75) && !c->IsCasting() && !c->IsStunned() && !c->IsMezzed()){
+@@ -1566 +1578 @@
+- if(companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<55 && c->GetHPRatio()>70 && c->GetMana()>1500 && c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }
++ if(companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<pet_hp8 && c->GetHPRatio()>owner_hp8 && c->GetMana()>pool8 && c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }
