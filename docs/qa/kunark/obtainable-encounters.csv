@@ -1,0 +1,30 @@
+npc,boss,list,spell,name,resist,adjust,minlevel,maxlevel,type,priority
+32040,Lord_Nagafen,25,861,Lava Breath,2,0,1,255,1,0
+32040,Lord_Nagafen,25,981,Dragon Roar,1,0,1,255,1,0
+72003,Cazic_Thule,116,1308,Avatar Snare,0,0,0,255,1,0
+72090,a_dracoliche,36,32,Plague,5,0,1,255,256,10
+72090,a_dracoliche,36,133,Paralyzing Earth,1,0,1,255,1,10
+72090,a_dracoliche,36,365,Infectious Cloud,5,0,1,255,256,10
+72090,a_dracoliche,36,549,Screaming Terror,1,0,1,255,1,10
+72090,a_dracoliche,36,2545,Insidious Retrogression,5,0,1,255,256,10
+72090,a_dracoliche,36,3571,Torbas' Poison Blast,4,0,1,255,1,10
+73057,Lady_Vox,141,952,Frosty Death,3,0,0,255,1,0
+73057,Lady_Vox,141,981,Dragon Roar,1,0,1,255,1,0
+76007,Innoruuk,138,808,Avatar Power,0,0,0,255,1,0
+86014,Gorenaire,80,789,Dragon Fear,1,-150,1,255,1,0
+86014,Gorenaire,80,845,Freezing Breath,3,-150,0,255,1,0
+89154,Trakanon,46,855,Trakanon's Touch,0,0,0,255,1,0
+89154,Trakanon,46,856,Blinding Fear,0,0,1,255,1,0
+89154,Trakanon,46,857,Poison Breath,4,-150,0,255,1,0
+91093,Talendor,95,789,Dragon Fear,1,-150,0,255,1,0
+91093,Talendor,95,843,Immolating Breath,2,0,0,255,1,0
+94009,Severilous,142,789,Dragon Fear,1,-150,0,255,1,0
+96089,Faydedar,121,789,Dragon Fear,1,-150,1,255,1,0
+96089,Faydedar,121,861,Lava Breath,2,0,0,255,1,0
+108509,Silverwing,722,835,Chaos Breath,1,-150,1,255,1,1
+108510,Phara_Dar,723,837,Stun Breath,1,0,0,255,1,1
+108510,Phara_Dar,723,5163,Force Breath,6,-150,1,255,1,1
+108511,Xygoz,724,840,Mesmerizing Breath,1,-150,0,255,1,0
+108512,Druushk,725,839,Lightning Breath,1,0,0,255,1,1
+108513,Nexona,726,838,Stream of Acid,2,-150,0,255,1,0
+108517,Hoshkar,727,836,Diseased Cloud,5,-150,1,255,1,1

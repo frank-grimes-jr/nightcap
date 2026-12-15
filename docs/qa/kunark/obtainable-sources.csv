@@ -1,0 +1,31 @@
+base,name,era,zone,npc,entry_pct,table_pct,spawn_weight
+1547,Eye of Cazic-Thule,0,fearplane,Cazic_Thule,10,100,100
+1554,Brain of Cazic-Thule,0,fearplane,Cazic_Thule,10,100,100
+1557,Shawl of Protection,0,fearplane,a_dracoliche,1.37,100,100
+1627,Cloak of Piety,1,sebilis,Trakanon,7,100,100
+4543,Deepwater Helm,1,sebilis,crypt_caretaker,38,100,20
+4544,Deepwater Breastplate,1,sebilis,Trakanon,6,100,100
+4545,Deepwater Vambraces,1,sebilis,Emperor_Chottal,22,100,25
+4546,Deepwater Bracer,1,sebilis,frenzied_pox_scarab,25,100,16
+4547,Deepwater Gauntlets,1,karnor,skeletal_scryer,5,100,25
+4548,Deepwater Greaves,1,karnor,#Venril_Sathir,8,100,100
+4549,Deepwater Boots,1,karnor,skeletal_warlord,6,100,5
+4564,Donal's Helm of Mourning,1,sebilis,froglok_commander,8,100,20
+4565,Donal's Chestplate of Mourning,1,sebilis,Trakanon,6,100,100
+4566,Donal's Vambraces of Mourning,1,sebilis,froglok_ostiary,25,100,20
+4569,Donal's Leggings of Mourning,1,karnor,#Venril_Sathir,8,100,100
+4917,Indicolite Boots,0,hateplane,Grandmaster_R`Tal,7,100,50
+5754,Fester,1,chardok,Foreman_Mirt`akk,5,100,20
+10366,Djarn's Amethyst Ring,0,soldungb,Efreeti_Lord_Djarn,25,100,25
+11584,Dragon Hero Bracer,1,dreadlands,Gorenaire,15,100,100
+11588,Shield of the Water Dragon,1,timorous,Faydedar,10,100,100
+11668,Vibrating Gauntlets of Infuse,1,chardok,Overking_Bathezid,10,100,100
+14709,Necklace of Superiority,1,charasis,#The_Undertaker_Lord,75,100,25
+14714,Earring of Essence,1,droga,Soothsayer_Dregzak,25,100,35
+62234,Splendid Copper Stud,1,charasis,#The_Undertaker_Lord,25,100,25
+62240,Vile Long Sword of Krissuz,1,charasis,#The_Crypt_Devourer,20,100,34
+62241,Acid Etched Girdle,1,charasis,Drusella_Sathir,16,100,100
+62290,Shaped Amber Ring of Soldiery,0,hole,#a_temple_researcher,27.5,100,33
+62292,Steel Bracer of Law,0,hole,#an_ancient_construct,33,100,50
+80382,Decayed Froglok Eye,0,gukbottom,a_guk_ghoul_knight,3.064,100,34
+80394,Shard of Incandescent Power,0,soldungb,a_kobold_guardian,5.298,100,100

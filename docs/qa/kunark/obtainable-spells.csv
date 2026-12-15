@@ -1,0 +1,51 @@
+spell,class,level,route,scroll,source
+9,CLR,30,Classic,0,Existing class catalog
+15,CLR,20,Classic,0,Existing class catalog
+15,PAL,36,Classic,0,Existing class catalog
+20,CLR,45,Classic,0,Existing class catalog
+20,PAL,60,Era vendor,15020,Kunark catalog
+32,SHM,49,Classic,0,Existing class catalog
+60,CLR,33,Classic,0,Existing class catalog
+61,CLR,38,Classic,0,Existing class catalog
+62,CLR,30,Classic,0,Existing class catalog
+63,CLR,36,Classic,0,Existing class catalog
+63,PAL,50,Classic,0,Existing class catalog
+64,CLR,43,Classic,0,Existing class catalog
+64,PAL,55,Era vendor,15064,Kunark catalog
+71,ENC,32,Classic,0,Existing class catalog
+96,CLR,28,Classic,0,Existing class catalog
+96,PAL,56,Era vendor,15096,Kunark catalog
+174,ENC,26,Classic,0,Existing class catalog
+270,BST,20,Classic,0,Existing class catalog
+302,ENC,9,Classic,0,Existing class catalog
+314,PAL,60,Era vendor,15314,Kunark catalog
+436,SHM,49,Classic,0,Existing class catalog
+488,CLR,41,Classic,0,Existing class catalog
+488,PAL,58,Era vendor,15488,Kunark catalog
+510,BST,59,Era vendor,15510,Kunark catalog
+510,SHM,44,Classic,0,Existing class catalog
+665,DRU,40,Classic,0,Existing class catalog
+671,DRU,48,Classic,0,Existing class catalog
+673,ENC,43,Classic,0,Existing class catalog
+754,SHM,38,Classic,0,Existing class catalog
+1518,CLR,51,Era vendor,19201,Kunark catalog
+1539,CLR,55,Drop,19216,chardok a_Security_Advisor
+1543,CLR,54,Drop,19212,chardok judicator_of_Di`zok
+1574,SHM,55,Drop,19275,skyfire a_skyfire_drake
+1588,SHM,51,Era vendor,19265,Kunark catalog
+1590,SHM,56,Drop,19277,sebilis myconid_spore_king
+1592,ENC,53,Drop,19269,trakanon Throkkok
+1600,DRU,52,Era vendor,19237,Kunark catalog
+1601,DRU,53,Era vendor,19239,Kunark catalog
+1605,DRU,55,Drop,19252,skyfire Talendor
+1613,NEC,54,Era vendor,19298,Kunark catalog
+1615,NEC,56,Era vendor,19304,Kunark catalog
+1617,NEC,58,Era vendor,19308,Kunark catalog
+1620,NEC,51,Drop,19294,chardok a_Sarnak_aruspex
+1661,MAG,54,Drop,19358,trakanon Keeper_Sepsis
+1663,MAG,57,Era vendor,19365,Kunark catalog
+1678,MAG,59,Drop,19371,sebilis Tolapumj
+2631,BST,60,Named drop,7731,Prince Selrach or Trakanon (KunarkRewards)
+4499,WAR,55,Era vendor,66403,Kunark catalog
+4503,WAR,52,Era vendor,66400,Kunark catalog
+4670,WAR,59,Era vendor,66407,Kunark catalog

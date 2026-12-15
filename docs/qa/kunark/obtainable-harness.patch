@@ -1,0 +1,36 @@
+--- a/eleven_c.cpp
++++ b/eleven_c.cpp
+@@ -1524,0 +1525,2 @@
++ fprintf(stderr,"RES11 %d %d %d %d %d\n",(int)c->GetMR(),(int)c->GetFR(),(int)c->GetCR(),(int)c->GetPR(),(int)c->GetDR());
++ int left11=-1;
+@@ -1528 +1530,9 @@
+-		if(water){
++		if(secondary) {
++ int rem=-1;
++ for(int j=0;j<npc->GetMaxTotalSlots();++j) {
++  auto &buff=npc->GetBuffs()[j];
++  if(buff.spellid==secondary){rem=buff.ticsremaining;break;}
++ }
++ if(rem!=left11){fprintf(stderr,"DOT11 %u %d\n",ms-combat_start,rem);left11=rem;}
++}
++if(water){
+@@ -1596 +1606 @@
+- const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>78 && c->GetMana()*100<c->GetMaxMana()*60 ? can : nuke;
++ const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
+@@ -1602 +1612 @@
+- if(advance9 && spell==can)nextcan=ms+6500; if(advance9 && spell==debuff)nextdebuff=ms+45000; if(advance9 && secondary && spell==secondary)retry=ms+18000; attempts.push_back({{"ms",ms},{"spell",spell},{"accepted",accepted}});
++ if(advance9 && spell==can)nextcan=ms+6500; if(advance9 && spell==debuff)nextdebuff=ms+45000; if(advance9 && secondary && spell==secondary)retry=ms+input.value("dot_retry_ms",18000); attempts.push_back({{"ms",ms},{"spell",spell},{"accepted",accepted}});
+--- a/eleven_spells.cpp
++++ b/eleven_spells.cpp
+@@ -4957,0 +4958 @@
++				if((IsClient() && spelltar->IsNPC()) || (IsNPC() && spelltar->IsClient()))fprintf(stderr,"RESIST11 %d %d\n",(int)spell_id,(int)IsClient());
+@@ -5073,0 +5075 @@
++			if((IsClient() && spelltar->IsNPC()) || (IsNPC() && spelltar->IsClient()))fprintf(stderr,"DELIVER11 %d %d %d\n",(int)spell_id,(int)IsClient(),(int)spell_effectiveness);
+--- a/prepare_c.cpp
++++ b/prepare_c.cpp
+@@ -1365 +1365,4 @@
+-				} else if (++retries >= 3) { throw std::runtime_error("Preparation spell failed three native attempts"); }
++				} else {
++                    if (++retries >= 12) { throw std::runtime_error("Preparation unavailable for spell "+std::to_string(id)); }
++                    ready=ms+std::max<uint32>(800,spells[id].recovery_time);
++                }

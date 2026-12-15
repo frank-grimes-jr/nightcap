@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 15, 2026 · Kunark gear acquisition and combat
+
+[Acquisition retest](obtainable.md) validates spell access, traced
+stock drops, all five resistances and complete DoT windows. Rehearsed a
+four-row armor classification fix for Donal's Vambraces. Isolated QA only.
+No gameplay deployment, shared unlock, client change or public wiki impact.
+
 ## December 15, 2026 · Paced VP trials and resistance checks
 
 [Six-dragon retest](paced.md) shares a decision interval across

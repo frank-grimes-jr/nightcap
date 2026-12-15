@@ -1,5 +1,10 @@
 # Paced Veeshan's Peak trials · December 15, 2026
 
+**Follow-up.** Use the [acquisition retest](obtainable.md) for first-clear
+estimates. This earlier Enchanter used held Dementia and is excluded from
+current recommendations. Older comparisons include Fabled armor and
+special loot pools outside the new stock route filter.
+
 **Keep the six bosses unchanged.** The stronger first test is preparation
 for silence. No confirmed server defect warranted changing player power.
 These isolated simulations supersede unpaced results for timing questions.
