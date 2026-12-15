@@ -1,0 +1,209 @@
+boss,id,name,slots,itemtype,hp,mana,haste,focuseffect,worneffect,augslot1type,augslot2type,augslot3type,augslot4type,augslot5type,augslot6type
+108509,1602,Robe of Asphyxiation,131072,10,0,0,0,3537,-1,7,21,22,0,0,0
+108509,5606,Executioner's Blade,8192,1,0,0,0,-1,2191,4,20,0,0,0,0
+108509,6670,Hammer of the Dragonborn,8192,4,0,60,0,3501,-1,4,20,0,0,0,0
+108509,6673,Dragon Spine Staff,8192,4,0,65,0,3501,-1,4,20,0,0,0,0
+108509,7204,Dragon Claw Main Gauche,16384,2,0,0,0,-1,-1,4,20,0,0,0,0
+108509,10846,Lyran's Mystical Lute,24576,24,0,0,0,-1,-1,7,0,0,0,0,0
+108509,24604,Robe of Smothering,131072,10,0,60,0,3525,-1,7,21,22,0,0,0
+108509,24606,Blued Flower Katana,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,24608,The Scimitar of Lifestealing,8192,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,201602,Robe of Asphyxiation (Polished),131072,10,0,0,0,3537,-1,7,21,22,0,0,0
+108509,205606,Executioner's Blade (Polished),8192,1,0,0,0,-1,2191,4,20,0,0,0,0
+108509,206670,Hammer of the Dragonborn (Polished),8192,4,0,80,0,3501,-1,4,20,0,0,0,0
+108509,206673,Dragon Spine Staff (Polished),8192,4,0,90,0,3501,-1,4,20,0,0,0,0
+108509,207204,Dragon Claw Main Gauche (Polished),16384,2,0,0,0,-1,-1,4,20,0,0,0,0
+108509,210846,Lyran's Mystical Lute (Polished),24576,24,0,0,0,-1,-1,7,0,0,0,0,0
+108509,224604,Robe of Smothering (Polished),131072,10,0,80,0,3525,-1,7,21,22,0,0,0
+108509,224606,Blued Flower Katana (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,224608,The Scimitar of Lifestealing (Polished),8192,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,401602,Robe of Asphyxiation (Exalted),131072,10,0,0,0,3537,-1,7,21,22,0,0,0
+108509,405606,Executioner's Blade (Exalted),8192,1,0,0,0,-1,2191,4,20,0,0,0,0
+108509,406670,Hammer of the Dragonborn (Exalted),8192,4,0,100,0,3501,-1,4,20,0,0,0,0
+108509,406673,Dragon Spine Staff (Exalted),8192,4,0,110,0,3501,-1,4,20,0,0,0,0
+108509,407204,Dragon Claw Main Gauche (Exalted),16384,2,0,0,0,-1,-1,4,20,0,0,0,0
+108509,410846,Lyran's Mystical Lute (Exalted),24576,24,0,0,0,-1,-1,7,0,0,0,0,0
+108509,424604,Robe of Smothering (Exalted),131072,10,0,100,0,3525,-1,7,21,22,0,0,0
+108509,424606,Blued Flower Katana (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,424608,The Scimitar of Lifestealing (Exalted),8192,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,601602,Robe of Asphyxiation (Ascended),131072,10,0,0,0,3537,-1,7,21,22,0,0,0
+108509,605606,Executioner's Blade (Ascended),8192,1,0,0,0,-1,2191,4,20,0,0,0,0
+108509,606670,Hammer of the Dragonborn (Ascended),8192,4,0,120,0,3501,-1,4,20,0,0,0,0
+108509,606673,Dragon Spine Staff (Ascended),8192,4,0,130,0,3501,-1,4,20,0,0,0,0
+108509,607204,Dragon Claw Main Gauche (Ascended),16384,2,0,0,0,-1,-1,4,20,0,0,0,0
+108509,610846,Lyran's Mystical Lute (Ascended),24576,24,0,0,0,-1,-1,7,0,0,0,0,0
+108509,624604,Robe of Smothering (Ascended),131072,10,0,120,0,3525,-1,7,21,22,0,0,0
+108509,624606,Blued Flower Katana (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108509,624608,The Scimitar of Lifestealing (Ascended),8192,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,1628,Shroud of Veeshan,256,10,55,110,0,2347,-1,7,0,0,0,0,0
+108510,5636,Claw of Phara Dar,16384,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,10845,Robe of the Azure Sky,131072,10,85,100,0,3525,-1,7,21,22,0,0,0
+108510,10851,Shield of Elders,16384,8,0,0,0,-1,2687,7,20,0,0,0,0
+108510,10859,Katana of Flowing Water,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,10912,Yunnb's Earring,18,10,35,50,0,2359,-1,7,0,0,0,0,0
+108510,10913,Crown of Rile,4,10,75,75,0,-1,1299,7,21,22,0,0,0
+108510,24648,Sword of Rile,8192,1,50,0,0,-1,-1,4,20,0,0,0,0
+108510,201628,Shroud of Veeshan (Polished),256,10,125,190,0,2347,-1,7,0,0,0,0,0
+108510,205636,Claw of Phara Dar (Polished),16384,0,50,40,0,-1,-1,4,20,0,0,0,0
+108510,210845,Robe of the Azure Sky (Polished),131072,10,165,175,0,3525,-1,7,21,22,0,0,0
+108510,210851,Shield of Elders (Polished),16384,8,50,40,0,-1,2687,7,20,0,0,0,0
+108510,210859,Katana of Flowing Water (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,210912,Yunnb's Earring (Polished),18,10,100,110,0,2359,-1,7,0,0,0,0,0
+108510,210913,Crown of Rile (Polished),4,10,150,140,0,2341,1299,7,21,22,0,0,0
+108510,224648,Sword of Rile (Polished),8192,1,120,40,0,-1,-1,4,20,0,0,0,0
+108510,401628,Shroud of Veeshan (Exalted),256,10,185,255,0,2347,-1,7,0,0,0,0,0
+108510,405636,Claw of Phara Dar (Exalted),16384,0,90,70,0,-1,-1,4,20,0,0,0,0
+108510,410845,Robe of the Azure Sky (Exalted),131072,10,235,240,0,3525,-1,7,21,22,0,0,0
+108510,410851,Shield of Elders (Exalted),16384,8,90,70,0,-1,2687,7,20,0,0,0,0
+108510,410859,Katana of Flowing Water (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,410912,Yunnb's Earring (Exalted),18,10,150,155,0,2359,-1,7,0,0,0,0,0
+108510,410913,Crown of Rile (Exalted),4,10,215,195,0,2341,1299,7,21,22,0,0,0
+108510,424648,Sword of Rile (Exalted),8192,1,175,70,0,-1,-1,4,20,0,0,0,0
+108510,601628,Shroud of Veeshan (Ascended),256,10,235,320,0,2347,-1,7,0,0,0,0,0
+108510,605636,Claw of Phara Dar (Ascended),16384,0,125,100,0,-1,-1,4,20,0,0,0,0
+108510,610845,Robe of the Azure Sky (Ascended),131072,10,295,300,0,3525,-1,7,21,22,0,0,0
+108510,610851,Shield of Elders (Ascended),16384,8,125,100,0,-1,2687,7,20,0,0,0,0
+108510,610859,Katana of Flowing Water (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108510,610912,Yunnb's Earring (Ascended),18,10,195,200,0,2359,-1,7,0,0,0,0,0
+108510,610913,Crown of Rile (Ascended),4,10,275,250,0,2341,1299,7,21,22,0,0,0
+108510,624648,Sword of Rile (Ascended),8192,1,225,100,0,-1,-1,4,20,0,0,0,0
+108511,5603,Frozen Zweihander,8192,1,0,0,0,-1,-1,4,20,0,0,0,0
+108511,7205,Spear of Constriction,10240,2,0,60,0,-1,-1,4,20,0,0,0,0
+108511,10894,Smoldering Cudgel,8192,3,0,50,0,-1,-1,4,20,0,0,0,0
+108511,24627,Robe of Invocation,131072,10,0,70,0,-1,-1,7,21,0,0,0,0
+108511,24628,Staff of Null,8192,4,0,85,0,-1,-1,4,20,0,0,0,0
+108511,24629,Left Eye of Xygoz,24576,11,0,80,0,-1,46,7,0,0,0,0,0
+108511,24631,Malevolent Runeblade,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,24649,Razor Fang of Xygoz,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,205603,Frozen Zweihander (Polished),8192,1,0,0,0,-1,-1,4,20,0,0,0,0
+108511,207205,Spear of Constriction (Polished),10240,2,0,80,0,-1,-1,4,20,0,0,0,0
+108511,210894,Smoldering Cudgel (Polished),8192,3,0,70,0,-1,-1,4,20,0,0,0,0
+108511,224627,Robe of Invocation (Polished),131072,10,0,95,0,-1,-1,7,21,0,0,0,0
+108511,224628,Staff of Null (Polished),8192,4,0,115,0,-1,-1,4,20,0,0,0,0
+108511,224629,Left Eye of Xygoz (Polished),24576,11,50,150,0,-1,46,7,0,0,0,0,0
+108511,224631,Malevolent Runeblade (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,224649,Razor Fang of Xygoz (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,405603,Frozen Zweihander (Exalted),8192,1,0,0,0,-1,-1,4,20,0,0,0,0
+108511,407205,Spear of Constriction (Exalted),10240,2,0,100,0,-1,-1,4,20,0,0,0,0
+108511,410894,Smoldering Cudgel (Exalted),8192,3,0,85,0,-1,-1,4,20,0,0,0,0
+108511,424627,Robe of Invocation (Exalted),131072,10,0,120,0,-1,-1,7,21,0,0,0,0
+108511,424628,Staff of Null (Exalted),8192,4,0,145,0,-1,-1,4,20,0,0,0,0
+108511,424629,Left Eye of Xygoz (Exalted),24576,11,90,205,0,-1,46,7,0,0,0,0,0
+108511,424631,Malevolent Runeblade (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,424649,Razor Fang of Xygoz (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,605603,Frozen Zweihander (Ascended),8192,1,0,0,0,-1,-1,4,20,0,0,0,0
+108511,607205,Spear of Constriction (Ascended),10240,2,0,120,0,-1,-1,4,20,0,0,0,0
+108511,610894,Smoldering Cudgel (Ascended),8192,3,0,100,0,-1,-1,4,20,0,0,0,0
+108511,624627,Robe of Invocation (Ascended),131072,10,0,140,0,-1,-1,7,21,0,0,0,0
+108511,624628,Staff of Null (Ascended),8192,4,0,170,0,-1,-1,4,20,0,0,0,0
+108511,624629,Left Eye of Xygoz (Ascended),24576,11,125,260,0,-1,46,7,0,0,0,0,0
+108511,624631,Malevolent Runeblade (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108511,624649,Razor Fang of Xygoz (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,10821,Veridix's Shortsword,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,24635,Skullcrusher of Kragg,24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108512,24636,Blood Orchid Katana,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,24637,Shissar Focus Staff,8192,3,0,60,0,-1,-1,4,20,0,0,0,0
+108512,24639,Maelstrom,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,24640,Shissar Deathspeaker Staff,8192,4,25,85,0,-1,-1,4,20,0,0,0,0
+108512,24641,Katana of Endurance,24576,0,20,0,0,-1,-1,4,20,0,0,0,0
+108512,24642,Sarnak Summoners Staff,8192,4,0,100,0,-1,-1,4,20,0,0,0,0
+108512,210821,Veridix's Shortsword (Polished),24576,0,50,40,0,-1,-1,4,20,0,0,0,0
+108512,224635,Skullcrusher of Kragg (Polished),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108512,224636,Blood Orchid Katana (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,224637,Shissar Focus Staff (Polished),8192,3,0,80,0,-1,-1,4,20,0,0,0,0
+108512,224639,Maelstrom (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,224640,Shissar Deathspeaker Staff (Polished),8192,4,35,115,0,-1,-1,4,20,0,0,0,0
+108512,224641,Katana of Endurance (Polished),24576,0,30,0,0,-1,-1,4,20,0,0,0,0
+108512,224642,Sarnak Summoners Staff (Polished),8192,4,0,135,0,-1,-1,4,20,0,0,0,0
+108512,410821,Veridix's Shortsword (Exalted),24576,0,90,70,0,-1,-1,4,20,0,0,0,0
+108512,424635,Skullcrusher of Kragg (Exalted),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108512,424636,Blood Orchid Katana (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,424637,Shissar Focus Staff (Exalted),8192,3,0,100,0,-1,-1,4,20,0,0,0,0
+108512,424639,Maelstrom (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,424640,Shissar Deathspeaker Staff (Exalted),8192,4,45,145,0,-1,-1,4,20,0,0,0,0
+108512,424641,Katana of Endurance (Exalted),24576,0,35,0,0,-1,-1,4,20,0,0,0,0
+108512,424642,Sarnak Summoners Staff (Exalted),8192,4,0,170,0,-1,-1,4,20,0,0,0,0
+108512,610821,Veridix's Shortsword (Ascended),24576,0,125,100,0,-1,-1,4,20,0,0,0,0
+108512,624635,Skullcrusher of Kragg (Ascended),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108512,624636,Blood Orchid Katana (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,624637,Shissar Focus Staff (Ascended),8192,3,0,120,0,-1,-1,4,20,0,0,0,0
+108512,624639,Maelstrom (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108512,624640,Shissar Deathspeaker Staff (Ascended),8192,4,50,170,0,-1,-1,4,20,0,0,0,0
+108512,624641,Katana of Endurance (Ascended),24576,0,40,0,0,-1,-1,4,20,0,0,0,0
+108512,624642,Sarnak Summoners Staff (Ascended),8192,4,0,200,0,-1,-1,4,20,0,0,0,0
+108513,5165,Star of the Guardian,24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108513,5638,Howling Cutlass,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108513,6200,Bo Staff of Trorsmang,8192,4,0,0,0,-1,2191,4,20,0,0,0,0
+108513,14754,Pulsating Gem,24608,10,0,0,0,-1,-1,7,0,0,0,0,0
+108513,24621,Sprinkler of Suffering,8192,3,0,50,0,-1,-1,4,20,0,0,0,0
+108513,24622,Nightfall,24576,2,25,0,0,-1,2191,4,20,0,0,0,0
+108513,24623,Robe of Adversity,131072,10,0,55,0,3513,-1,7,21,22,0,0,0
+108513,24624,Blackstone Maul,8192,4,0,0,0,-1,-1,4,20,0,0,0,0
+108513,205165,Star of the Guardian (Polished),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108513,205638,Howling Cutlass (Polished),24576,0,50,40,0,-1,-1,4,20,0,0,0,0
+108513,206200,Bo Staff of Trorsmang (Polished),8192,4,0,0,0,-1,2191,4,20,0,0,0,0
+108513,214754,Pulsating Gem (Polished),24608,10,0,0,0,-1,-1,7,0,0,0,0,0
+108513,224621,Sprinkler of Suffering (Polished),8192,3,0,70,0,-1,-1,4,20,0,0,0,0
+108513,224622,Nightfall (Polished),24576,2,35,0,0,-1,2191,4,20,0,0,0,0
+108513,224623,Robe of Adversity (Polished),131072,10,0,75,0,3513,-1,7,21,22,0,0,0
+108513,224624,Blackstone Maul (Polished),8192,4,0,0,0,-1,-1,4,20,0,0,0,0
+108513,405165,Star of the Guardian (Exalted),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108513,405638,Howling Cutlass (Exalted),24576,0,90,70,0,-1,-1,4,20,0,0,0,0
+108513,406200,Bo Staff of Trorsmang (Exalted),8192,4,0,0,0,-1,2191,4,20,0,0,0,0
+108513,414754,Pulsating Gem (Exalted),24608,10,0,0,0,-1,-1,7,0,0,0,0,0
+108513,424621,Sprinkler of Suffering (Exalted),8192,3,0,85,0,-1,-1,4,20,0,0,0,0
+108513,424622,Nightfall (Exalted),24576,2,45,0,0,-1,2191,4,20,0,0,0,0
+108513,424623,Robe of Adversity (Exalted),131072,10,0,95,0,3513,-1,7,21,22,0,0,0
+108513,424624,Blackstone Maul (Exalted),8192,4,0,0,0,-1,-1,4,20,0,0,0,0
+108513,605165,Star of the Guardian (Ascended),24576,3,0,0,0,-1,-1,4,20,0,0,0,0
+108513,605638,Howling Cutlass (Ascended),24576,0,125,100,0,-1,-1,4,20,0,0,0,0
+108513,606200,Bo Staff of Trorsmang (Ascended),8192,4,0,0,0,-1,2191,4,20,0,0,0,0
+108513,614754,Pulsating Gem (Ascended),24608,10,0,0,0,-1,-1,7,0,0,0,0,0
+108513,624621,Sprinkler of Suffering (Ascended),8192,3,0,100,0,-1,-1,4,20,0,0,0,0
+108513,624622,Nightfall (Ascended),24576,2,50,0,0,-1,2191,4,20,0,0,0,0
+108513,624623,Robe of Adversity (Ascended),131072,10,0,110,0,3513,-1,7,21,22,0,0,0
+108513,624624,Blackstone Maul (Ascended),8192,4,0,0,0,-1,-1,4,20,0,0,0,0
+108517,7200,Feverblade - Bane of the Shissar,24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,7201,Blade of Falling Stars,24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,10821,Veridix's Shortsword,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108517,10892,Shissar Apothic Staff,8192,4,0,0,0,3501,-1,4,20,0,0,0,0
+108517,10914,Shissar Protection Staff,8192,4,0,0,0,3537,-1,4,20,0,0,0,0
+108517,24609,Fatesealer,24576,3,75,75,0,-1,-1,4,20,0,0,0,0
+108517,24610,Robe of Burning Rage,131072,10,0,40,0,-1,-1,7,21,0,0,0,0
+108517,24613,Veldrak's Shortblade,24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108517,24615,Shissar Elementalist`s Cane,8192,3,0,60,0,3513,-1,4,20,0,0,0,0
+108517,24616,Grey Suede Boots,524288,10,25,0,41,-1,-1,7,21,22,0,0,0
+108517,24617,Sword of the Shissar,24576,0,25,0,0,-1,-1,4,20,0,0,0,0
+108517,207200,Feverblade - Bane of the Shissar (Polished),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,207201,Blade of Falling Stars (Polished),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,210821,Veridix's Shortsword (Polished),24576,0,50,40,0,-1,-1,4,20,0,0,0,0
+108517,210892,Shissar Apothic Staff (Polished),8192,4,0,0,0,3501,-1,4,20,0,0,0,0
+108517,210914,Shissar Protection Staff (Polished),8192,4,0,0,0,3537,-1,4,20,0,0,0,0
+108517,224609,Fatesealer (Polished),24576,3,100,100,0,-1,-1,4,20,0,0,0,0
+108517,224610,Robe of Burning Rage (Polished),131072,10,0,55,0,-1,-1,7,21,0,0,0,0
+108517,224613,Veldrak's Shortblade (Polished),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108517,224615,Shissar Elementalist`s Cane (Polished),8192,3,0,80,0,3513,-1,4,20,0,0,0,0
+108517,224616,Grey Suede Boots (Polished),524288,10,85,40,48,-1,-1,7,21,22,0,0,0
+108517,224617,Sword of the Shissar (Polished),24576,0,85,40,0,-1,-1,4,20,0,0,0,0
+108517,407200,Feverblade - Bane of the Shissar (Exalted),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,407201,Blade of Falling Stars (Exalted),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,410821,Veridix's Shortsword (Exalted),24576,0,90,70,0,-1,-1,4,20,0,0,0,0
+108517,410892,Shissar Apothic Staff (Exalted),8192,4,0,0,0,3501,-1,4,20,0,0,0,0
+108517,410914,Shissar Protection Staff (Exalted),8192,4,0,0,0,3537,-1,4,20,0,0,0,0
+108517,424609,Fatesealer (Exalted),24576,3,125,125,0,-1,-1,4,20,0,0,0,0
+108517,424610,Robe of Burning Rage (Exalted),131072,10,0,70,0,-1,-1,7,21,0,0,0,0
+108517,424613,Veldrak's Shortblade (Exalted),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108517,424615,Shissar Elementalist`s Cane (Exalted),8192,3,0,100,0,3513,-1,4,20,0,0,0,0
+108517,424616,Grey Suede Boots (Exalted),524288,10,135,70,55,-1,-1,7,21,22,0,0,0
+108517,424617,Sword of the Shissar (Exalted),24576,0,135,70,0,-1,-1,4,20,0,0,0,0
+108517,607200,Feverblade - Bane of the Shissar (Ascended),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,607201,Blade of Falling Stars (Ascended),24576,2,0,0,0,-1,-1,4,20,0,0,0,0
+108517,610821,Veridix's Shortsword (Ascended),24576,0,125,100,0,-1,-1,4,20,0,0,0,0
+108517,610892,Shissar Apothic Staff (Ascended),8192,4,0,0,0,3501,-1,4,20,0,0,0,0
+108517,610914,Shissar Protection Staff (Ascended),8192,4,0,0,0,3537,-1,4,20,0,0,0,0
+108517,624609,Fatesealer (Ascended),24576,3,150,150,0,-1,-1,4,20,0,0,0,0
+108517,624610,Robe of Burning Rage (Ascended),131072,10,0,80,0,-1,-1,7,21,0,0,0,0
+108517,624613,Veldrak's Shortblade (Ascended),24576,0,0,0,0,-1,-1,4,20,0,0,0,0
+108517,624615,Shissar Elementalist`s Cane (Ascended),8192,3,0,120,0,3513,-1,4,20,0,0,0,0
+108517,624616,Grey Suede Boots (Ascended),524288,10,175,100,62,-1,-1,7,21,22,0,0,0
+108517,624617,Sword of the Shissar (Ascended),24576,0,175,100,0,-1,-1,4,20,0,0,0,0

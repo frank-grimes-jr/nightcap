@@ -1,0 +1,96 @@
+--- a/ten_c.cpp
++++ b/ten_c.cpp
+@@ -1263 +1263 @@
+-	bool pending = false;
++	public: bool HasQueued() const {return pending;} private: bool pending = false;
+@@ -1470 +1470 @@
+-	const uint16 heal = input.value("heal_spell",c->GetSpellMinLevel(9) <= c->GetLevel() ? 9 : 15); if((heal!=9 && heal!=15 && heal!=17 && heal!=1518 && heal!=1519) || c->GetSpellMinLevel(heal)>c->GetLevel()) throw std::runtime_error("Ineligible diagnostic heal");
++	if(nuke && c->GetSpellMinLevel(nuke)>60)throw std::runtime_error("Illegal nuke");const uint16 heal = input.value("heal_spell",c->GetSpellMinLevel(9) <= c->GetLevel() ? 9 : 15); if((heal!=9 && heal!=15 && heal!=17 && heal!=1518 && heal!=1519) || c->GetSpellMinLevel(heal)>c->GetLevel()) throw std::runtime_error("Ineligible diagnostic heal");
+@@ -1520,0 +1521,4 @@
++ const uint32 pace10=input.value("pace10",800);
++ uint32 decision10=combat_start+pace10;
++ json inputs10=json::array();
++ fprintf(stderr,"PULL10\n");
+@@ -1530,2 +1534,8 @@
+-		if (melee_heal && melee_specials && !moving) { monk_actions.Queue(c,npc,stream,heal); }
+-		if(special6>0 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
++		bool ready10 = ms>=decision10 && !moving && !c->IsCasting() && !c->IsStunned() && !c->IsMezzed() && !c->IsFeared() && !c->IsAIControlled();
++ if (ready10) decision10=ms+pace10;
++ auto spend10=[&](int kind){ if (!ready10)throw std::runtime_error("Multiple inputs"); ready10=false;inputs10.push_back({ms-combat_start,kind}); };
++ const bool mend10=(wpm || (qa_setting("QA_MEND",0) && c->IsMulticlassMember(7))) && c->GetHPRatio()<75 && c->GetSkill(EQ::skills::SkillMend)>0 && c->GetPTimers().Expired(&database,pTimerMend,false);
++ const bool attack10=ready10 && !mend10 && (c->GetHPRatio()>=qa_setting("QA_HEAL",55) || c->GetMana()<spells[heal].mana) && !(c->GetAAByAAID(300) && c->GetHPRatio()<qa_setting("QA_TEN",80) && aa_actions.events.empty() && ms>=next_request);
++ if (attack10 && melee_heal && melee_specials) { monk_actions.Queue(c,npc,stream,heal); }
++		if(monk_actions.HasQueued())spend10(1);
++ if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),false,true),false) && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
+@@ -1535 +1545 @@
+- stream->incoming.push_back(packet);next6=ms+500;
++ stream->incoming.push_back(packet);next6=ms+500;spend10(2);
+@@ -1540 +1550 @@
+- if(ms>=song6 && c->GetHPRatio()>input.value("song_hp8",75) && !c->IsCasting() && !c->IsStunned() && !c->IsMezzed()){
++ if(ready10 && ms>=song6 && c->GetHPRatio()>input.value("song_hp8",75) && !c->IsCasting() && !c->IsStunned() && !c->IsMezzed()){
+@@ -1544 +1554 @@
+- bool started=c->CastSpell(song,c->GetID(),static_cast<EQ::spells::CastingSlot>(7));
++ spend10(3);bool started=c->CastSpell(song,c->GetID(),static_cast<EQ::spells::CastingSlot>(7));
+@@ -1547 +1557 @@
+- const bool request_mend = (wpm || (qa_setting("QA_MEND",0) && c->IsMulticlassMember(7))) && !moving && !c->IsCasting() && c->GetHPRatio()<75 &&
++ const bool request_mend = ready10 && (wpm || (qa_setting("QA_MEND",0) && c->IsMulticlassMember(7))) && !moving && !c->IsCasting() && c->GetHPRatio()<75 &&
+@@ -1550 +1560 @@
+-			mend.push_back({{"ms",ms},{"hp_before_pulse",c->GetHP()},{"expected_noncritical_heal",c->GetNightcapHealingReceived(c->GetMaxHP()/4)}});
++			spend10(4);mend.push_back({{"ms",ms},{"hp_before_pulse",c->GetHP()},{"expected_noncritical_heal",c->GetNightcapHealingReceived(c->GetMaxHP()/4)}});
+@@ -1568 +1578 @@
+-		if (!moving && !c->IsCasting() && !c->IsFeared() && !c->IsStunned() && !c->IsMezzed() && ms >= next_request) {
++		if (ready10 && !moving && !c->IsCasting() && !c->IsFeared() && !c->IsStunned() && !c->IsMezzed() && ms >= next_request) {
+@@ -1575 +1585 @@
+-   bool ok=c->UseDiscipline(id,c->GetID());
++   spend10(5); bool ok=c->UseDiscipline(id,c->GetID());
+@@ -1577 +1587 @@
+-   if(ok){ next_request=ms+250;continue; }
++   next_request=ms+250;prior_cast=c->CastingSpellID();continue;
+@@ -1581,2 +1591,2 @@
+- if(companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<pet_hp8 && c->GetHPRatio()>owner_hp8 && c->GetMana()>pool8 && c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }
+- else if (!aa_actions.Step(c,next_request)) {
++ if(companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<pet_hp8 && c->GetHPRatio()>owner_hp8 && c->GetMana()>pool8  ){spend10(6);if(c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }}
++ else if (aa_actions.Step(c,next_request)) {spend10(7);}else {
+@@ -1584 +1594 @@
+- const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : debuff && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>78 && c->GetMana()*100<c->GetMaxMana()*60 ? can : nuke;
++ const uint16 spell=urgent ? fast : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>78 && c->GetMana()*100<c->GetMaxMana()*60 ? can : nuke;
+@@ -1587 +1597 @@
+-					const bool accepted = c->CastSpell(spell,(urgent || spell == heal || spell==96 || spell==can) ? c->GetID() : npc->GetID(),
++					spend10(spell+100);const bool accepted = c->CastSpell(spell,(urgent || spell == heal || spell==96 || spell==can) ? c->GetID() : npc->GetID(),
+@@ -1600 +1610 @@
+-		{"pet_alive7",pet_alive7},{"pet_low7",pet_low7},{"pet_heals7",pet_heals7},{"pet_first7",pet_first7},{"songs6",songs6},{"samples6",samples6},{"stunAA",c->GetAABonusesPtr()->StunResist},{"stunItem",c->GetStunResist()},{"discs",dlog},{"initial_end",opening_end},{"final_end",c->GetEndurance()},{"mend_requests",mend},{"healing_scope","HealDamage calls exclude direct SetHP Mend and regeneration; Mend pulse HP can include other Client::Process activity"},
++		{"inputs10",inputs10},{"pet_alive7",pet_alive7},{"pet_low7",pet_low7},{"pet_heals7",pet_heals7},{"pet_first7",pet_first7},{"songs6",songs6},{"samples6",samples6},{"stunAA",c->GetAABonusesPtr()->StunResist},{"stunItem",c->GetStunResist()},{"discs",dlog},{"initial_end",opening_end},{"final_end",c->GetEndurance()},{"mend_requests",mend},{"healing_scope","HealDamage calls exclude direct SetHP Mend and regeneration; Mend pulse HP can include other Client::Process activity"},
+--- a/aware_c.cpp
++++ b/aware_c.cpp
+@@ -1269 +1269 @@
+-			|| (c->GetHPRatio() < 55 && c->GetMana() >= spells[healing_spell].mana)
++			|| (!c->IsSilenced() && c->GetHPRatio() < 55 && c->GetMana() >= spells[healing_spell].mana)
+@@ -1508 +1508 @@
+-		{"npc_hp",npc->GetHP()},{"npc_mana",npc->GetMana()},{"slow",npc->FindBuff(1588)},{"malo",npc->FindBuff(1578)},{"bane",npc->FindBuff(1590)},{"npc_casting",npc->CastingSpellID()},
++		{"npc_hp",npc->GetHP()},{"npc_mana",npc->GetMana()},{"silenced",c->IsSilenced()},{"slow",npc->FindBuff(1588)},{"malo",npc->FindBuff(1578)},{"bane",npc->FindBuff(1590)},{"npc_casting",npc->CastingSpellID()},
+@@ -1538 +1538,3 @@
+- const bool attack10=ready10 && !mend10 && (c->GetHPRatio()>=qa_setting("QA_HEAL",55) || c->GetMana()<spells[heal].mana) && !(c->GetAAByAAID(300) && c->GetHPRatio()<qa_setting("QA_TEN",80) && aa_actions.events.empty() && ms>=next_request);
++ const bool silent10=c->IsSilenced();
++ const bool disc10=main_disc && !c->HasDiscBuff() && dlog.size()<10 && ms>=next_request && (c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+1,false) || (c->GetHPRatio()<40 && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false)));
++ const bool attack10=!disc10 && ready10 && !mend10 && (silent10 || c->GetHPRatio()>=qa_setting("QA_HEAL",55) || c->GetMana()<spells[heal].mana) && (silent10 || !(c->GetAAByAAID(300) && c->GetHPRatio()<qa_setting("QA_TEN",80) && aa_actions.events.empty() && ms>=next_request));
+@@ -1591 +1593 @@
+- if(companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<pet_hp8 && c->GetHPRatio()>owner_hp8 && c->GetMana()>pool8  ){spend10(6);if(c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }}
++ if(!c->IsSilenced() && companion7 && companion7->GetHP()>0 && companion7->GetHPRatio()<pet_hp8 && c->GetHPRatio()>owner_hp8 && c->GetMana()>pool8  ){spend10(6);if(c->CastSpell(15,companion7->GetID(),static_cast<EQ::spells::CastingSlot>(7))){ ++pet_heals7; next_request=ms+250; }}
+@@ -1596 +1598 @@
+-				if (spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= (urgent ? 114 : spells[spell].mana) + ((urgent || spell==heal || spell==96 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
++				if (!c->IsSilenced() && spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= (urgent ? 114 : spells[spell].mana) + ((urgent || spell==heal || spell==96 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
+--- a/meter_attack.cpp
++++ b/meter_attack.cpp
+@@ -4293 +4293 @@
+-                if(spell_id==1613 && attacker->IsClient()) fprintf(stderr,"TAP9 %lld %lld %lld %lld\n",(long long)damage,(long long)healed,(long long)(attacker->GetHP()-hp9),(long long)(attacker->GetMaxHP()-hp9));
++                if((spell_id==1613 || spell_id==447 || spell_id==525 || spell_id==1618) && attacker->IsClient()) fprintf(stderr,"TAP9 %lld %lld %lld %lld\n",(long long)damage,(long long)healed,(long long)(attacker->GetHP()-hp9),(long long)(attacker->GetMaxHP()-hp9));
+--- a/ten_spells.cpp
++++ b/ten_spells.cpp
+@@ -3017 +3017 @@
+-			SetMana(before_mana - mana_used);
++			SetMana(before_mana - mana_used);if(IsClient())fprintf(stderr,"MANA10 %d %lld\n",(int)spell_id,(long long)(before_mana-GetMana()));
+--- a/dot_h.cpp
++++ b/dot_h.cpp
+@@ -957 +957 @@
+-                const bool study=build.at("profile")=="access" && policy=="caster_heal" && (c->IsMulticlassMember(2) || c->IsMulticlassMember(10)) && dd>0 && dd<2000 && c->GetSpellMinLevel(dd)<=60;
++                const bool study=build.at("profile")=="access" && policy=="caster_heal" && (c->IsMulticlassMember(2) || c->IsMulticlassMember(10)) && ((dd>0 && dd<2000 && c->GetSpellMinLevel(dd)<=60) || (dd==0 && build.at("classes")==json::array({1,2,10}) && input.at("encounter").value("secondary",0)==1590));

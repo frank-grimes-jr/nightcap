@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 15, 2026 · Paced VP trials and resistance checks
+
+[Six-dragon retest](paced.md) shares a decision interval across
+abilities and skips blocked casts during silence. Audited four reward
+tiers and measured paid mana and effective healing in private QA.
+No gameplay, client, shared unlock, deployment or player-facing wiki changes.
+
 ## December 15, 2026 · Saved grip and VP combat corrections
 
 [Corrected trials](followup.md) replace the earlier worn result with
