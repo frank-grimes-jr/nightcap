@@ -1,0 +1,27 @@
+--- a/role_attack.cpp
++++ b/mixed_attack.cpp
+@@ -4365 +4365 @@
+-					client->IsMulticlassMember(Class::Monk));
++					false);
+@@ -6760 +6760 @@
+-					client->IsMulticlassMember(Class::Monk));
++					hit.skill != EQ::skills::SkillBackstab && client->IsMulticlassMember(Class::Monk));
+@@ -6768 +6768 @@
+-					client->IsMulticlassMember(Class::Monk));
++					false);
+--- a/role_effects.cpp
++++ b/mixed_effects.cpp
+@@ -165 +165 @@
+-				const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
++				const int points = KunarkRoles::Points(pieces, false);
+@@ -229 +229 @@
+-		const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
++		const int points = KunarkRoles::Points(pieces, false);
+@@ -411 +411 @@
+-		const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
++		const int points = KunarkRoles::Points(pieces, false);
+--- a/pressure_spells.cpp
++++ b/mixed_spells.cpp
+@@ -542 +542 @@
+-				const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
++				const int points = KunarkRoles::Points(pieces, support && client->IsMulticlassMember(Class::Monk));

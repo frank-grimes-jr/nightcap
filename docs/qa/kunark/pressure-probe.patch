@@ -1,0 +1,70 @@
+--- a/window_c.cpp
++++ b/pressure_c.cpp
+@@ -0,0 +1 @@
++#include "kunark_roles.h"
+@@ -1391 +1392 @@
+-	const bool melee_heal = combat_policy == "melee_heal" || wpm;
++	const bool melee_heal = combat_policy == "melee_heal" || wpm || input.value("hybrid16",false);
+@@ -1472 +1473 @@
+-	const uint16 nuke = wpm ? 216 : melee_heal ? 0 : input.value("nuke_spell",732);
++	const uint16 nuke = wpm ? 216 : melee_heal && !input.value("hybrid16",false) ? 0 : input.value("nuke_spell",732);
+@@ -1484,0 +1486,11 @@
++const bool pressure16=input.value("pressure16",false);
++const bool fix16=input.value("fix16",false);
++auto healPrice16 = [&](uint16 id) {
++	int cost=spells[id].mana;
++	if(!fix16)return id==1518 ? 114 : cost;
++	int pieces=KunarkSustain::Equipped(c,nullptr);
++	if(id==1518 && KunarkSustain::Encounter(c,nullptr))
++		cost=KunarkSustain::RemedyCost(cost,c->GetHPRatio());
++	cost=KunarkSustain::Preserve(cost,pieces,true);
++	return KunarkRoles::Cost(id,cost,KunarkRoles::Points(pieces,c->IsMulticlassMember(Class::Monk)),true,c->GetHPRatio()<70);
++};
+@@ -1565 +1577,2 @@
+- const bool attack10=!disc10 && ready10 && !mend10 && (silent10 || c->GetHPRatio()>=qa_setting("QA_HEAL",55) || c->GetMana()<spells[heal].mana) && (silent10 || !(c->GetAAByAAID(300) && c->GetHPRatio()<qa_setting("QA_TEN",80) && aa_actions.events.empty() && ms>=next_request));
++ const int threshold16=pressure16 ? (c->FindBuff(838) ? 85 : 80) : qa_setting("QA_HEAL",55);
++ const bool attack10=!disc10 && ready10 && !mend10 && (silent10 || c->GetHPRatio()>=threshold16 || c->GetMana()<healPrice16(heal)) && (silent10 || !(c->GetAAByAAID(300) && c->GetHPRatio()<qa_setting("QA_TEN",80) && aa_actions.events.empty() && ms>=next_request));
+@@ -1568 +1581 @@
+- if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),false,true),false) && ms>=combat_start+5000 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
++ if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),c->IsMulticlassMember(Class::Monk),true),false) && ms>=combat_start+5000 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
+@@ -1572 +1585 @@
+- stream->incoming.push_back(packet);next6=ms+6000;spend10(2);
++ stream->incoming.push_back(packet);next6=ms+(fix16 && special6==8 ? pace10 : 6000);spend10(2);
+@@ -1620,4 +1633,9 @@
+-				const bool urgent=fast && c->GetHPRatio()<35;
+- const bool light=adaptive && c->GetMana()>=1200 && c->GetHPRatio()<70 &&
+- (c->FindBuff(838) || c->GetHPRatio()<55 || npc->CastingSpellID()==840);
+- const uint16 spell=urgent ? fast : light ? 1519 : c->GetHPRatio() < qa_setting("QA_HEAL",55) ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
++				auto readyHeal16=[&](uint16 id){
++	auto *timer=c->GetPTimers().Get(pTimerSpellStart+id);
++	return (!timer || !timer->GetRemainingTime()) && c->GetMana()>=healPrice16(id);
++ };
++ const bool urgent=fast && c->GetHPRatio()<(pressure16 ? 50 : 35) && (!fix16 || readyHeal16(fast));
++ const bool light=adaptive && (!fix16 || readyHeal16(1519)) && c->GetMana()>=1200 && c->GetHPRatio()<70 &&
++ (c->FindBuff(838) || c->GetHPRatio()<55 || (pressure16 && !c->FindBuff(838) && c->GetHPRatio()<65));
++ const bool fallback16=fix16 && c->GetHPRatio()<threshold16 && !readyHeal16(heal) && fast && readyHeal16(fast);
++ const uint16 spell=(urgent || fallback16) ? fast : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
+@@ -1625,3 +1643,3 @@
+-				if (!c->IsSilenced() && spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= (urgent ? 114 : spells[spell].mana) + ((urgent || spell==heal || spell==96 || spell==1519 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
+-					spend10(spell+100);const bool accepted = c->CastSpell(spell,(urgent || spell == heal || spell==96 || spell==1519 || spell==can) ? c->GetID() : npc->GetID(),
+-						static_cast<EQ::spells::CastingSlot>(urgent ? 2 : spell == heal ? 1 : (spell==96 || spell==1519) ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : spell==weaken ? weaken_slot : 0));
++				if (!c->IsSilenced() && spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= ((spell==heal || spell==1519 || spell==fast) ? healPrice16(spell) : spells[spell].mana) + ((spell==fast || spell==heal || spell==96 || spell==1519 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
++					spend10(spell+100);const bool accepted = c->CastSpell(spell,(spell==fast || spell == heal || spell==96 || spell==1519 || spell==can) ? c->GetID() : npc->GetID(),
++						static_cast<EQ::spells::CastingSlot>(spell==fast ? 2 : spell == heal ? 1 : (spell==96 || spell==1519) ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : spell==weaken ? weaken_slot : 0));
+--- a/role_spells.cpp
++++ b/pressure_spells.cpp
+@@ -1386,0 +1387,2 @@
++	if (IsClient() && CastingSpellID()) fprintf(stderr,"BREAK16 %d %d %d %d %d %d\n",CastingSpellID(),message,IsSilenced(),IsStunned(),IsFeared(),(int)GetHPRatio());
++
+--- a/pressure_c.cpp
++++ b/rotation_c.cpp
+@@ -1485,0 +1486 @@
++uint32 next_other16=0;
+@@ -1579 +1580,6 @@
+- if (attack10 && melee_heal && melee_specials) { monk_actions.Queue(c,npc,stream,heal); }
++ const bool other16=attack10 && input.value("hybrid16",false) && !c->IsCasting() && !c->IsStunned() &&
++	!c->IsFeared() && !c->IsMezzed() && ms>=next_other16 && ms>=next_request &&
++	(special6==8 ? c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(EQ::skills::SkillBackstab,true,true),false) :
++	(!silent10 && c->GetMana()>=spells[nuke].mana+qa_setting("QA_RESERVE",0)));
++ if(other16)next_other16=ms+(special6==8 ? 1000 : 12000);
++ if (attack10 && !other16 && melee_heal && melee_specials) { monk_actions.Queue(c,npc,stream,heal); }

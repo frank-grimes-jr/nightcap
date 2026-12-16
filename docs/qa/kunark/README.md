@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Kunark controller and mixed AA retest
+
+[Private retest](pressure.md) corrects heal affordability, instant
+breath handling, Backstab input timing and mixed Monk action and AA
+priorities. 1,560 fights. Earlier healing and lifting the mixed exclusion
+did not improve wins. Hold combat tuning. No shared or client changes.
+
 ## December 16, 2026 - Private Kunark raid scaling candidate
 
 [Monk benchmark and six-dragon retest](candidate.md) covers earned
