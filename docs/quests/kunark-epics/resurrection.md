@@ -1,4 +1,4 @@
-# Combined epic QA • December 13, 2026
+# Combined epic QA â€¢ December 13, 2026
 
 All three previously reported issues passed their isolated regression checks in the local candidate. This supersedes the blocker status in [the first Kunark run](kunark-qa.md), [class eligibility](clicks.md) and [Speed of the Shissar](shissar.md). The original results remain evidence for their own revisions.
 
@@ -38,6 +38,14 @@ The follow-up changes Client::OPRezzAnswer in client_process.cpp to multiply bef
 Run python docs/quests/kunark-epics/check_answers.py artifacts/epics/accept against the retained evidence. The private native diagnostic a3b350e7b4ce5554a87e39ebd1fc5d5dd0cc867f21fb9cd64e48cfbdc7363464 used the affected handler bodies on the retained build base. Two synthetic Client objects used the zone world-message handler over local loopback in memory and the recipient packet queue. No network world, login service, or GUI. Eligibility used the isolated era rule. All 24 cases covered 5532 and 805532, all three Cleric slots, direct and reloaded corpses and both decisions. All 12 accepts credited exactly 9,600 XP, persisted the spent state and requested one move to Karnor 102 at (-772,-91,9.75). All 12 declines retained 10,000 recoverable XP with no move. Replaying every response added no XP, move or completion. No assertion of actual zone arrival.
 
 The diagnostic reran 48 click controls including Magician pet ownership, 48 Shissar checks and all 16 final journals plus two paired deliveries, with 18 histories and zero active tasks. Script and reward delivery remain separate. The previous encounter results still have the limitations in [Kunark QA](kunark-qa.md). Wiki impact covers resurrection credit and epic access on release. No public release or ledger advance.
+
+## Connected probe follow-up · December 16
+
+[Two-client evidence](../../qa/kunark/summit.md) covers staged saved
+corpses with both Sprinklers. Cross-zone acceptance restored 96% XP
+and moved the recipient. Declining 805532 preserved the opportunity
+for a later accepted cast. Natural deaths, expired offers, duplicate
+replies and owner client acceptance remain open.
 
 ## Remaining player QA
 
