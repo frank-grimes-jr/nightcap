@@ -1,5 +1,12 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Kunark private release rehearsal
+
+[VP gear and resurrection tests](summit.md) cover 1,980 pulls
+and two connected Cleric item variants. Ten Ascended pieces with
+Trakanon's trophy won 59 of 60 direct pulls on Warrior/Cleric/Monk.
+The global release policy remains closed. No public wiki impact.
+
 ## December 16, 2026 - Private Kunark sustain and recovery
 
 [Six-dragon recovery trials](recovery.md) add native Drain Soul

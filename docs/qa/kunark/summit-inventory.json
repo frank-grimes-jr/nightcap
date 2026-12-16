@@ -1,0 +1,25 @@
+{
+  "policy_exit": {
+    "0": 0,
+    "1": 1
+  },
+  "scope": "private QA inputs only",
+  "sha256_lf": {
+    "config/personal-era-policy.json": "7a96dd58ef1c4b1fe03998b9d233d7648d3983563ed5204bc57a78f8ac2d3be2",
+    "docs/qa/kunark/earned.py": "284c3cdf89785c73a60127630502c5c58bbb7567e24153519eca704f0e31a93f",
+    "docs/qa/kunark/ladder.py": "30144b211f75eafe79f3237513574162e47ba173fcc7f42437acf09b3d8c9088",
+    "docs/qa/kunark/pacing.py": "625f3d21066d5022bcc8085057a4edf042fd8b44eebfcfd3a624b5f134acec8e",
+    "docs/qa/kunark/progression.py": "f337aa912df19244986757caf972b78a30bb29f9de4040b02f026f7ddb33c5d7",
+    "docs/qa/kunark/vambraces.py": "b39149710b37c1aa8d0e1d95adb15730a62cbd210ec50ebe113d6d6cdbc04e1d",
+    "era.json": "cfc3fd30d159acfa4987df49f74309b7c204e98f6845fa6fa856a8d5242ba01b",
+    "server-mods/code/common/cairnwright.h": "3950e2c2dd0feda2288eb5261149258cb6f0c87a69b94d381ea47a120170a43c",
+    "server-mods/code/common/nightcap_aa_policy.h": "0c15363df0ffc60da63e4c14af52d9ff10ae884532332d6e9ae29ff40e5a13ca",
+    "server-mods/code/common/personal_era_policy.h": "d9f3dd35d381d79678e0f5645cef0ba14ebdb90fc40a2e17fac904811bc3eaf7",
+    "server-mods/code/common/spell_class_catalog.h": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+    "server-mods/sql/2026-12-13-kunark-epics.sql": "1b6fb10bddb95b0be2469af64f1c916eb8b8be7872488d3bbaf47ec2980b8417",
+    "server-mods/sql/2026-12-13-kunark-qa-gear.sql": "bed665dc3cf204e4f4090307498bba5b9406603267ce8f403ae8463d8a17b27f",
+    "server-mods/sql/2026-12-13-kunark-qa-peak.sql": "2318823388d79b36986d1187e0b6c4ef633b3e4498b38b8851f45177c0290fe5",
+    "tools/personal_era_policy.py": "788a1ff7fd53d00af458d1a3a99d24183506152dd526e9a9ad51b16615228c3d"
+  },
+  "unlock_task": 9840
+}

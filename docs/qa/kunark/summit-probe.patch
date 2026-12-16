@@ -1,0 +1,51 @@
+--- a/sustain22_c.cpp
++++ b/tools23_c.cpp
+@@ -1583,0 +1584,4 @@
++  if(input.value("duet23",false)){
++   if(c->GetSpellMinLevel(714)>60 || weaken || secondary)throw std::runtime_error("Psalm gem conflict");
++   c->GetPP().mem_spells[4]=714;
++  }
+@@ -1624 +1628 @@
+- if(chant21 && attack10 && !silent10 && ms>=next_request && ms>=song6 && !c->FindBuff(1759) && c->GetHPRatio()>75){
++ if(chant21 && attack10 && !silent10 && ms>=next_request && ms>=song6 && (!c->FindBuff(1759) || (input.value("duet23",false) && !c->FindBuff(714))) && c->GetHPRatio()>75){
+@@ -1626,2 +1630,3 @@
+-  bool started=c->CastSpell(1759,c->GetID(),static_cast<EQ::spells::CastingSlot>(7));
+-  attempts.push_back({{"ms",ms},{"spell",1759},{"accepted",started}});
++  const uint16 tune23=c->FindBuff(1759) ? 714 : 1759;
++  bool started=c->CastSpell(tune23,c->GetID(),static_cast<EQ::spells::CastingSlot>(tune23==714 ? 4 : 7));
++  attempts.push_back({{"ms",ms},{"spell",tune23},{"accepted",started}});
+--- a/sustain22_attack.cpp
++++ b/tools23_attack.cpp
+@@ -5214 +5214,4 @@
+-							ExecWeaponProc(nullptr, aa_spell_id, on);
++							{ const auto pre23=GetHP();
++                        ExecWeaponProc(nullptr, aa_spell_id, on);
++                        if(IsClient() && aa_spell_id==13504)
++                            fprintf(stderr,"BLESS23 %lld %lld\n",(long long)(GetMaxHP()-pre23),(long long)(GetHP()-pre23)); }
+@@ -5499 +5502,4 @@
+-						ExecWeaponProc(nullptr, aa_spell_id, on);
++						{ const auto pre23=GetHP();
++                        ExecWeaponProc(nullptr, aa_spell_id, on);
++                        if(IsClient() && aa_spell_id==13504)
++                            fprintf(stderr,"BLESS23 %lld %lld\n",(long long)(GetMaxHP()-pre23),(long long)(GetHP()-pre23)); }
+--- a/fixed22.py
++++ b/fixed23.py
+@@ -4 +4 @@
+-for group in ['pulse22']:
++for group in ['kit23']:
+@@ -6,2 +6,2 @@
+-  if Path(str(f)+'.fixed22').exists():
+-   r,ids=json.loads(Path(str(f)+'.fixed22').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
++  if Path(str(f)+'.counts23').exists():
++   r,ids=json.loads(Path(str(f)+'.counts23').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
+@@ -134 +134,3 @@
+-  Path(str(f)+'.fixed22').write_text(json.dumps([out[-1],ids]))
++  procs23=[tuple(map(int,m)) for m in re.findall(r'BLESS23 (-?\d+) (-?\d+)',log)]
++  out[-1].update(blessings=len(procs23),blessing_hp=sum(j[1] for j in procs23),blessing_zero=sum(j[1]==0 for j in procs23),psalm=casts[714],psalm_samples=sum(has21(j,714) for j in tr),both_songs=sum(has21(j,1759) and has21(j,714) for j in tr))
++  Path(str(f)+'.counts23').write_text(json.dumps([out[-1],ids]))
+@@ -139 +141 @@
+-with open('score22.csv','w',newline='') as f:
++with open('score23.csv','w',newline='') as f:
+@@ -141 +143 @@
+-Path('score22-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))
++Path('score23-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))
