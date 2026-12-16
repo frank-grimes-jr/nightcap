@@ -1,0 +1,45 @@
+--- a/study_c.cpp
++++ b/sustain22_c.cpp
+@@ -923 +923 @@
+-			if (r->base_ability->id==6001 && c->GetHPRatio()>=38) continue;
++			if (r->base_ability->id==6001 && c->GetHPRatio()>=qa_setting("QA_HAND22",38)) continue;
+@@ -1619 +1619 @@
+- const bool rescue17=emergency17 && c->GetHPRatio()<(input.value("rescue20",hold19 || react18) && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
++ const bool rescue17=emergency17 && c->GetHPRatio()<(input.value("rescue20",hold19 || react18) && c->IsSilenced() ? 65 : input.value("fort22",40)) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
+@@ -1621 +1621 @@
+- const int threshold16=input.value("early21",false) && c->FindBuff(838) ? 80 : pressure16 ? (c->FindBuff(838) ? 85 : 80) : qa_setting("QA_HEAL",55);
++ const int threshold16=input.value("economy22",false) && c->GetMana()<1800 ? 55 : input.value("early21",false) && c->FindBuff(838) ? 80 : pressure16 ? (c->FindBuff(838) ? 85 : 80) : qa_setting("QA_HEAL",55);
+@@ -1699 +1699 @@
+- const bool light=adaptive && (!fix16 || readyHeal16(1519)) && c->GetMana()>=1200 && c->GetHPRatio()<70 &&
++ const bool light=adaptive && (!fix16 || readyHeal16(1519)) && c->GetMana()>=input.value("light_floor22",1200) && c->GetHPRatio()<70 &&
+@@ -1704 +1704 @@
+- const uint16 spell=(urgent || fallback16) ? fast : sustain19 ? hot19 : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : ms>=nuke_ready17 ? nuke : 0;
++ const uint16 spell=(urgent || fallback16) ? fast : sustain19 ? hot19 : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : ms>=nuke_ready17 && (nuke!=447 || c->GetHPRatio()<input.value("tap_hp22",101)) ? nuke : 0;
+--- a/original_attack.cpp
++++ b/sustain22_attack.cpp
+@@ -4294 +4294 @@
+-                if(spell_id==1613 && attacker->IsClient()) fprintf(stderr,"TAP9 %lld %lld %lld %lld\n",(long long)damage,(long long)healed,(long long)(attacker->GetHP()-hp9),(long long)(attacker->GetMaxHP()-hp9));
++                if((spell_id==1613 || spell_id==447) && attacker->IsClient()) fprintf(stderr,"TAP9 %lld %lld %lld %lld\n",(long long)damage,(long long)healed,(long long)(attacker->GetHP()-hp9),(long long)(attacker->GetMaxHP()-hp9));
+--- a/fixed21.py
++++ b/fixed22.py
+@@ -4 +4 @@
+-for group in ['study21']:
++for group in ['pulse22']:
+@@ -6,2 +6,2 @@
+-  if Path(str(f)+'.fixed21').exists():
+-   r,ids=json.loads(Path(str(f)+'.fixed21').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
++  if Path(str(f)+'.fixed22').exists():
++   r,ids=json.loads(Path(str(f)+'.fixed22').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
+@@ -131,2 +131,4 @@
+-   out[-1].update(taps=len(hits),tap_damage=sum(j['hp_before']-j['hp_after'] for j in hits),tap_requested=sum(j['requested'] for j in matched),tap_restored=sum(j['healed'] for j in matched),tap_missing=-1)
+-  Path(str(f)+'.fixed21').write_text(json.dumps([out[-1],ids]))
++   assert len(taps)==len(hits) and tsum(1)==sum(j['requested'] for j in matched) and tsum(2)==sum(j['healed'] for j in matched),(k,boss,seed,len(taps),len(hits),tsum(2),sum(j['healed'] for j in matched))
++  recoveries=[min([i['ms']-t for i in heal21 if i['ms']>t] or [-1]) for t in fortend]
++  out[-1].update(tap_full=sum(j[3]==0 for j in taps),tap_zero=sum(j[2]==0 for j in taps),fort_recovered=sum(0<i<=10000 for i in recoveries),post_ms=sum(min(10000,end-t) for t in fortend),at300_mana=next((j['player_mana'] for j in tr if j['ms']==300000),-1),at600_mana=next((j['player_mana'] for j in tr if j['ms']==600000),-1),first_low=next((j['ms'] for j in tr if j['player_mana']<200),-1),after900_hp=sum(i['healed'] for i in heal21 if i['ms']>900000),after900_loss=sum(max(0,i['lost_hp']) for i in incoming if 900000<i['ms']<=end))
++  Path(str(f)+'.fixed22').write_text(json.dumps([out[-1],ids]))
+@@ -137 +139 @@
+-with open('score21.csv','w',newline='') as f:
++with open('score22.csv','w',newline='') as f:
+@@ -139 +141 @@
+-Path('score21-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))
++Path('score22-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))

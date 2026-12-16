@@ -1,3 +1,10 @@
+## December 16, 2026 - Private Kunark sustain and recovery
+
+[Six-dragon recovery trials](docs/qa/kunark/recovery.md) add native Drain Soul
+healing measurements and test 1,200 fights across two seed sets. The
+95% HP trigger reduced wasted healing. Low-mana wins did not repeat.
+No shared gameplay or public wiki change.
+
 ## December 16, 2026 - Private Kunark extended fights and class abilities
 
 [Combat windows](docs/qa/kunark/windows.md) covers 720 native fights, fixes private
