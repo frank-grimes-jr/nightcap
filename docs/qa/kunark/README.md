@@ -1,5 +1,13 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Repeatable private Kunark QA
+
+The [Kunark QA skill](../../../tools/skills/nightcap-kunark-qa/SKILL.md) audits recorded
+studies and private snapshots, plans six-dragon trials and resumes interrupted
+batches by input hash. Run tools/tests/test_kunark_workflow.py for recovery
+and matrix checks. The native callback requires the matching private probe.
+Internal tooling only. No reload, client pairing or player wiki impact.
+
 ## December 16, 2026 - Private Kunark progression and timing trials
 
 [Six-dragon study](step.md) corrects Shaman slow scheduling in
