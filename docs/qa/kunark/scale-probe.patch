@@ -1,0 +1,31 @@
+--- a/entry_c.cpp
++++ b/scale_c.cpp
+@@ -1438 +1438,7 @@
+- const int emergency17=warrior17 ? 4670 : 0;
++ const bool rescue18=input.value("rescue18",false);
++ if(rescue18 && (!c->IsMulticlassMember(1) || (main_disc!=4515 && main_disc!=4673)))
++    throw std::runtime_error("Requires Warrior with Rogue opener");
++ const int emergency17=(warrior17 || rescue18) ? 4670 : 0;
++ const int mana_floor18=input.value("mana_floor18",0);
++ const int mana_high18=input.value("mana_high18",0);
++ const bool react18=input.value("react18",false);
+@@ -1589 +1595 @@
+- const bool rescue17=emergency17 && c->GetHPRatio()<40 && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
++ const bool rescue17=emergency17 && c->GetHPRatio()<(react18 && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
+@@ -1656 +1662 @@
+- const bool urgent=fast && c->GetHPRatio()<(pressure16 ? 50 : 35) && (!fix16 || readyHeal16(fast));
++ const bool urgent=fast && c->GetHPRatio()<(react18 && c->FindBuff(838) ? 48 : pressure16 ? 50 : 35) && (!fix16 || readyHeal16(fast));
+@@ -1665 +1671,6 @@
+-					if(accepted && spell==nuke)nuke_ready17=ms+interval17;
++					if(accepted && spell==nuke){
++    int gap18=interval17;
++    if(mana_floor18 && c->GetMana()*100<c->GetMaxMana()*mana_floor18)gap18=10000;
++    else if(mana_high18 && c->GetMana()*100<c->GetMaxMana()*mana_high18)gap18=6500;
++    nuke_ready17=ms+gap18;
++ }
+--- a/client_mods.cpp
++++ b/scale_mods.cpp
+@@ -816,0 +817,3 @@
++	// Negative control only. Does not affect actual items or aggro.
++	static const bool suppress = std::getenv("QA_NO_PIECES18") != nullptr;
++	if (suppress) { return 0; }

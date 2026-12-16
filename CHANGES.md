@@ -1,3 +1,10 @@
+## December 16, 2026 - Private Kunark equipment and ability controls
+
+[Scaling study](docs/qa/kunark/scale.md) isolates earned bonuses and fixes the
+private controller's Warrior rescue coverage with Rogue openers. Across
+1,500 fights, identical upgraded kits won 3/120 with piece count suppressed
+and 21/120 with the normal bonuses. No shared gameplay or wiki release.
+
 ## December 16, 2026 - Pre-VP equipment and defense tests
 
 [Isolated entry study](docs/qa/kunark/entry.md) adds native non-Warrior defensive
