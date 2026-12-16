@@ -1,4 +1,4 @@
-# Kunark integration rehearsal ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· December 16, 2026
+# Kunark integration rehearsal ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· December 16, 2026
 
 **Hold global activation.** Main 708980675 was merged with private QA
 5f9956b66 at 661e95149. The signed Twin Grip client and production
@@ -149,8 +149,9 @@ and temporary volume removal are controller receipts.
 
 ## Required before a production decision
 
-Rehearse the full sequence against a fresh sanitized Classic copy,
-including the saved VP overrides and post-play recovery. Use the
+[Fresh content and rollback](clean.md) subsequently passed with the
+LocalDev Classic tables and modeled VP overrides. Still verify the
+target-specific installer and post-play recovery. Use the
 existing earned-access rule. Verify an earned quest and a continuous
 VP clear on a matched client, then obtain acceptance for promotion.
 The current personal policy deliberately rejects era 1.

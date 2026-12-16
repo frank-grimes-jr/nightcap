@@ -1,3 +1,10 @@
+## December 16, 2026 - Fresh Classic migration and rollback
+
+[Isolated content rehearsal](qa/kunark/clean.md) handles two saved VP
+values, six unset focuses and 237 lower starting stat lines. All 324
+gear targets and 30 restored and replayed table checksums matched.
+No live changes, player acceptance, client update or public wiki impact.
+
 ## December 16, 2026 - Isolated Kunark release rehearsal
 
 [Integrated candidate](qa/kunark/rehearsal.md) reconciles the main release,

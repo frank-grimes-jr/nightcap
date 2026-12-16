@@ -29,6 +29,21 @@ class TestContinuity(unittest.TestCase):
             if old[1:] != new[1:]:
                 self.assertEqual(old[1:], [-1, 0, -1, 0])
 
+    def test_fresh_classic_preserves_the_six_unset_focus_rows(self):
+        changed = set()
+        for row in continuity.load():
+            before, after = continuity.states(row, fresh_classic=True)
+            if (before, after) == continuity.states(row):
+                continue
+            self.assertEqual(before[1:], after[1:])
+            self.assertEqual(before[1:3], [-1, 0])
+            self.assertEqual((before[0], after[0]), (0, 22))
+            changed.add(int(row["id"]))
+        self.assertEqual(changed, {210913, 211668, 410913, 411668, 610913, 611668})
+        bad = next(r for r in continuity.load() if int(r["id"]) in changed)
+        with self.assertRaises(ValueError):
+            continuity.states(dict(bad, focustype="6"), fresh_classic=True)
+
     def test_effects(self):
         effects = read("effects")
         self.assertEqual(Counter(int(v["effect"]) for v in effects),

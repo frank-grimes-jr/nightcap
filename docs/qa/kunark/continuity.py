@@ -17,20 +17,30 @@ def load():
     return list(csv.DictReader(data.decode().splitlines()))
 
 
-def states(row):
-    return (
+# Earlier QA copies contained an inactive focus ID.
+# The fresh Classic import has no focus on these six rows. Keep each input intact.
+UNSET_FOCUS = {base + offset for base in (10913, 11668) for offset in (200000, 400000, 600000)}
+
+
+def states(row, *, fresh_classic=False):
+    old, new = (
         [0] + [int(row[k]) for k in ("oldfocus", "oldft", "oldworn", "oldwt")],
         [int(row[k]) for k in FIELDS],
     )
+    if fresh_classic and int(row["id"]) in UNSET_FOCUS:
+        if old[1:3] != [2341, 0] or new[1:3] != [2341, 0]:
+            raise ValueError("Unexpected focus change on socket-only item")
+        old[1] = new[1] = -1
+    return old, new
 
 
-def render(host, reverse=False, commit=False):
+def render(host, reverse=False, commit=False, *, fresh_classic=False):
     if not re.fullmatch("[a-f0-9]{12}", host):
         raise ValueError("Expected the private container hostname")
     rows = load()
     statements = []
     for row in rows:
-        old, new = states(row)
+        old, new = states(row, fresh_classic=fresh_classic)
         if reverse:
             old, new = new, old
         fixed = ["slots", "classes", "augslot3visible", "augslot3unk2", "clickeffect",
@@ -65,6 +75,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("host")
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--fresh-classic", action="store_true")
     parser.add_argument("--commit", action="store_true")
     args = parser.parse_args()
-    print(render(args.host, args.reverse, args.commit))
+    print(render(args.host, args.reverse, args.commit, fresh_classic=args.fresh_classic))

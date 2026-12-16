@@ -26,6 +26,20 @@ def scores(rows):
 
 
 class Ladder(unittest.TestCase):
+    def test_classic_bridge(self):
+        clean = ladder.fresh_snapshot()
+        stock = ladder.snapshot()
+        target = ladder.candidate(stock)
+        self.assertEqual(sum(clean[i] != stock[i] for i in stock), 237)
+        self.assertEqual(sum(clean[i] != target[i] for i in stock), 323)
+        for i, row in clean.items():
+            for key in ladder.FIELDS:
+                self.assertGreaterEqual(target[i][key], row[key])
+        for reverse in (True, False):
+            sql = ladder.sql(reverse, fresh_classic=True)
+            self.assertIn("@ok=323", sql)
+            self.assertIn("NOT EXISTS(SELECT 1 FROM character_data)", sql)
+
     def test_scope(self):
         old = ladder.snapshot()
         new = ladder.candidate(old)

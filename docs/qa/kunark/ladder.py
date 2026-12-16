@@ -1,5 +1,7 @@
 """Stock Kunark only. Generate one reversible, snapshot-guarded MariaDB update."""
 import csv
+import hashlib
+import io
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -46,9 +48,29 @@ def candidate(stock):
     return result
 
 
-def sql(reverse=False):
+def fresh_snapshot():
+    data = (ROOT / "ladder-classic.csv").read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(data).hexdigest() != "d6a802e784b57d0eab7666ac408a213fffb7cf5049d533bd5fe95287f312282d":
+        raise ValueError("Unreviewed Classic preimage")
+    live = {int(r["id"]): {k: v if k == "name" else int(v) for k, v in r.items()}
+            for r in csv.DictReader(io.StringIO(data.decode()))}
+    stock = snapshot()
+    if live.keys() != stock.keys():
+        raise ValueError("Different item families")
+    for i, row in stock.items():
+        for field, value in row.items():
+            if value == live[i][field]:
+                continue
+            if i < 200000 or field not in FIELDS[:5] or live[i][field] > value:
+                raise ValueError(f"Unexpected Classic drift at {i}/{field}")
+    return live
+
+
+def sql(reverse=False, *, fresh_classic=False):
     before = snapshot()
     after = candidate(before)
+    if fresh_classic:
+        before = fresh_snapshot()
     if reverse:
         before, after = after, before
     keys = ["classes", "slots"] + FIELDS

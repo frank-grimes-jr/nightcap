@@ -28,7 +28,11 @@ def review():
              "docs/releases/quick-buff-20261112/retained-native-overlay.patch",
              "docs/qa/kunark/ladder.py", "docs/qa/kunark/ladder-stock.csv",
              "docs/qa/kunark/vambraces.py", "docs/qa/kunark/continuity-items.csv",
-             "docs/qa/kunark/earned_quests.py"]
+             "docs/qa/kunark/earned_quests.py", "docs/qa/kunark/continuity.py",
+             "docs/qa/kunark/ladder-classic.csv", "docs/qa/kunark/saved_peak.py",
+             "docs/qa/kunark/progression.py", "docs/qa/kunark/earned.py",
+             "docs/qa/kunark/pacing.py", "docs/qa/kunark/preflight.py",
+             "docs/qa/kunark/vp_conditions.py"]
     return {path: policy.source_hash(ROOT / path) for path in paths}
 
 
