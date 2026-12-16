@@ -461,7 +461,11 @@ bool Client::AscendLegacyEpic(uint32 original)
 					}
 				}
 			}
-			const auto where = InstanceWhere(CharacterID(), slot, *inst);
+			// SharedDatabase leaves the definition color on instances loaded from a
+			// zero-color row. Only accept that equivalent encoding when both definitions agree.
+			const bool default_color = NightcapProgression::EffectiveEra(this) >= 1 &&
+				inst->GetColor() == inst->GetItem()->Color && inst->GetColor() == definition->Color;
+			const auto where = InstanceWhere(CharacterID(), slot, *inst, default_color);
 			if (where.empty()) { return false; }
 			const auto sql = "UPDATE inventory SET item_id=" + std::to_string(reward->ascended) + where;
 			const auto result = database.QueryDatabase(sql, false);

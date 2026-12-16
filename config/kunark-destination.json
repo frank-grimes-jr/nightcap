@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "era": 1,
+  "credential": 9840,
+  "cap": 60,
+  "classic_spells": 1308,
+  "existing_aa_ranks": 2112,
+  "added_aa_ranks": [],
+  "next_era": null,
+  "class_decisions": {
+    "WAR": {
+      "allow": 9,
+      "continuity": 0,
+      "hold": 4,
+      "defer-shared": 0
+    },
+    "CLR": {
+      "allow": 32,
+      "continuity": 0,
+      "hold": 29,
+      "defer-shared": 0
+    },
+    "PAL": {
+      "allow": 16,
+      "continuity": 0,
+      "hold": 19,
+      "defer-shared": 2
+    },
+    "RNG": {
+      "allow": 8,
+      "continuity": 0,
+      "hold": 14,
+      "defer-shared": 11
+    },
+    "SHD": {
+      "allow": 18,
+      "continuity": 0,
+      "hold": 23,
+      "defer-shared": 6
+    },
+    "DRU": {
+      "allow": 33,
+      "continuity": 0,
+      "hold": 52,
+      "defer-shared": 0
+    },
+    "MNK": {
+      "allow": 8,
+      "continuity": 0,
+      "hold": 2,
+      "defer-shared": 0
+    },
+    "BRD": {
+      "allow": 19,
+      "continuity": 0,
+      "hold": 18,
+      "defer-shared": 2
+    },
+    "ROG": {
+      "allow": 6,
+      "continuity": 0,
+      "hold": 2,
+      "defer-shared": 0
+    },
+    "SHM": {
+      "allow": 37,
+      "continuity": 0,
+      "hold": 24,
+      "defer-shared": 2
+    },
+    "NEC": {
+      "allow": 29,
+      "continuity": 0,
+      "hold": 32,
+      "defer-shared": 2
+    },
+    "WIZ": {
+      "allow": 38,
+      "continuity": 0,
+      "hold": 42,
+      "defer-shared": 3
+    },
+    "MAG": {
+      "allow": 32,
+      "continuity": 0,
+      "hold": 36,
+      "defer-shared": 2
+    },
+    "ENC": {
+      "allow": 28,
+      "continuity": 0,
+      "hold": 30,
+      "defer-shared": 2
+    },
+    "BST": {
+      "allow": 22,
+      "continuity": 14,
+      "hold": 4,
+      "defer-shared": 2
+    },
+    "BER": {
+      "allow": 0,
+      "continuity": 12,
+      "hold": 1,
+      "defer-shared": 0
+    }
+  },
+  "inputs": {
+    "config/personal-era-policy.json": "7a96dd58ef1c4b1fe03998b9d233d7648d3983563ed5204bc57a78f8ac2d3be2",
+    "server-mods/code/common/personal_era_policy.h": "d9f3dd35d381d79678e0f5645cef0ba14ebdb90fc40a2e17fac904811bc3eaf7",
+    "config/kunark-classes.csv": "d71a1623c327a9c85035582d5acc8f2f1bd6d7e39188da92f66c3288bc07dfb4",
+    "server-mods/code/common/kunark_classes.h": "601258c4e20b8b01edf3ed847e5e12a29dc024345918265fc93ad6a0d5f10d45",
+    "server-mods/code/common/spell_class_catalog.h": "e0fc9829099e79194297d56adf4e243abb44866a7e376e951f4d252b9a6cb082",
+    "server-mods/code/common/nightcap_aa_policy.h": "0c15363df0ffc60da63e4c14af52d9ff10ae884532332d6e9ae29ff40e5a13ca",
+    "server-mods/code/common/cairnwright.h": "3950e2c2dd0feda2288eb5261149258cb6f0c87a69b94d381ea47a120170a43c"
+  }
+}

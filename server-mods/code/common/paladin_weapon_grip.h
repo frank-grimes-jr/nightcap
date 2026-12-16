@@ -58,7 +58,7 @@ inline bool PlainMetadata(const std::string &data, uint32_t item_id = 0)
 }
 
 template <typename Item>
-std::string InstanceWhere(uint32_t character, int16_t slot, const Item &item)
+std::string InstanceWhere(uint32_t character, int16_t slot, const Item &item, bool default_color = false)
 {
 	const auto before = item.GetCustomDataString();
 	if (!before.empty() && (!Supported(item.GetID()) || !PlainMetadata(before, item.GetID()))) { return {}; }
@@ -66,7 +66,8 @@ std::string InstanceWhere(uint32_t character, int16_t slot, const Item &item)
 		" AND slot_id=" + std::to_string(slot) + " AND item_id=" + std::to_string(item.GetID()) +
 		" AND guid=" + std::to_string(uint32_t(item.GetSerialNumber())) +
 		" AND charges=" + std::to_string(item.GetCharges() < 0 ? 32767 : item.GetCharges()) +
-		" AND color=" + std::to_string(item.GetColor()) +
+		(default_color ? " AND (color=0 OR color=" + std::to_string(item.GetColor()) + ")" :
+			" AND color=" + std::to_string(item.GetColor())) +
 		" AND instnodrop=" + std::to_string(item.IsAttuned() ? 1 : 0) +
 		" AND BINARY COALESCE(custom_data,'')=BINARY '" + before + "'" +
 		" AND ornament_icon=" + std::to_string(item.GetOrnamentationIcon()) +

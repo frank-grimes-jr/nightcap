@@ -11,7 +11,7 @@ class ProgressionTests(unittest.TestCase):
     def test_free_exchange_preserves_identity_fields_and_handles_failures(self):
         fixture=(native.ROOT/'tools/tests/fixtures/paladin_weapon_grip.cpp').read_text().split('// PRODUCTION_HANDLER')[0]
         fixture=fixture.replace('constexpr int slotPrimary=13, slotSecondary=14;', 'constexpr int slotPrimary=13, slotSecondary=14, GENERAL_BEGIN=23, GENERAL_END=32;')
-        fixture=fixture.replace('struct ItemData { int ItemType=1;', 'struct ItemData { unsigned ID=10099, AugSlotType[6]={7,7,7,7,7,7}; int ItemType=1;')
+        fixture=fixture.replace('struct ItemData { int ItemType=1;', 'struct ItemData { unsigned ID=10099, Color=7, AugSlotType[6]={7,7,7,7,7,7}; int ItemType=1;')
         fixture=fixture.replace('return id;}','return data.ID;}')
         fixture=fixture.replace('Item *GetAugment(uint8 i) {','Item *GetAugment(uint8 i) const {')
         fixture=fixture.replace('void DeleteCustomData(', 'void SetCustomDataString(const std::string &s){metadata=s;data.ItemType=s.empty()?1:0;}\n void DeleteCustomData(')
@@ -48,7 +48,16 @@ int main(){
   c.m_inv.slots.erase(24);
   assert(c.AscendLegacyEpic(r.original)==(r.profession!=13));
   assert(!c.saved_task && database.queries==(r.profession==13?0:1));
-  if(r.profession!=13)assert(c.m_inv.GetItem(23)->GetID()==r.ascended);
+  if(r.profession!=13){
+   assert(c.m_inv.GetItem(23)->GetID()==r.ascended);
+   assert(database.sql.find(" AND (color=0 OR color=7)")!=std::string::npos);
+   assert(database.sql.find(" AND guid=")!=std::string::npos);
+   c.m_inv.slots[23]=&original;
+   database.queries=0;original.color=17;
+   assert(c.AscendLegacyEpic(r.original));
+   assert(database.sql.find(" AND color=17 AND ")!=std::string::npos);
+   assert(database.sql.find("color=0 OR")==std::string::npos);
+  }
  }
  for(auto &r:KunarkEpics::Trials){
   auto drop=[&](int era,int instance,int version,unsigned spawn,unsigned npc,unsigned table,int roll){
@@ -62,6 +71,13 @@ int main(){
   assert(!drop(1,0,0,r.spawn,0,r.table,1));
   assert(!drop(1,0,0,r.spawn,r.npc,0,1));
   assert(!drop(1,0,0,r.spawn,r.npc,r.table,r.chance+1));
+ }
+ for(int mode=0;mode<2;mode++){
+  Item sword;Client c;c.m_inv.slots[23]=&sword;database={};database.observed=&sword;
+  if(mode==0)c.era=0;else{c.era=1;database.target.Color=29;}
+  assert(c.AscendPaladinEpic());
+  assert(database.sql.find(" AND color=7 AND ")!=std::string::npos);
+  assert(database.sql.find("color=0 OR")==std::string::npos);
  }
  for(bool one : {false,true}) {
   Item sword,aug; sword.augment=&aug;sword.metadata=one?"nightcap_paladin_grip^1^":"";

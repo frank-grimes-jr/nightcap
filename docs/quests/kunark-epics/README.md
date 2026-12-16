@@ -1,5 +1,16 @@
 # Epic 1.0 candidate • December 13, 2026
 
+## Private integration follow-up · December 16
+
+[Release rehearsal](../../qa/kunark/rehearsal.md) supersedes the older
+connected coverage. All class trackers accepted, 17 exchanges passed
+and the Master of Elements recorded the Magician completion. Only
+actual quest grants advance the tracker. Legacy exchange remains
+separate. A saved color of zero no longer causes a false transfer
+quarantine for eligible Kunark originals with matching default colors.
+Owner acceptance and the remaining connected class routes are open.
+
+
 ## December 13, 2026 · Epic test branch and resurrection replies
 
 The first three epic fixes reached Git test at a11657b7e. [Response QA](resurrection.md#response-qa) found two more issues. The follow-up preserves integer XP and ignores stale replies before completion. This affects all percentage resurrections. Classic stays locked at level 50 on both shared targets. No runtime deployment or connected acceptance.

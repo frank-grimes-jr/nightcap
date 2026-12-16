@@ -1,5 +1,15 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Isolated Kunark release rehearsal
+
+[Integrated candidate](rehearsal.md) reconciles the main release,
+checks the class manifest and fixes disconnects on undyed Kunark epic
+exchanges. Rebuild the zone with the matched stack. No client change.
+All 16 epic journals were accepted. The four-element hand-in and 17
+exchanges passed with staged items. Production saved VP conditions
+need paired migration and rollback. Global unlock remains closed.
+No shared gameplay or public wiki release.
+
 ## December 16, 2026 - Kunark private release rehearsal
 
 [VP gear and resurrection tests](summit.md) cover 1,980 pulls

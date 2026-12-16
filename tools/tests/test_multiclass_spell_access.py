@@ -1,8 +1,27 @@
 import subprocess
 import tempfile
+import time
+from contextlib import contextmanager
 import unittest
 from pathlib import Path
 from test_gameplay_policies import ROOT, ZONE, function
+
+
+@contextmanager
+def spell_gate_workspace():
+    # A just-exited Windows compiler can briefly retain its working directory.
+    workspace = tempfile.TemporaryDirectory(prefix='nightcap-spell-gate-')
+    try:
+        yield workspace.name
+    finally:
+        for attempt in range(21):
+            try:
+                workspace.cleanup()
+                break
+            except PermissionError as exc:
+                if getattr(exc, 'winerror', None) != 32 or attempt == 20:
+                    raise
+                time.sleep(0.1)
 
 
 class SpellAccess(unittest.TestCase):
@@ -50,7 +69,7 @@ int main() {
         self.compile_and_run('#include <initializer_list>\n'+fixture+body+controls)
 
     def compile_and_run(self, code, standard='c++17'):
-        with tempfile.TemporaryDirectory(prefix='nightcap-spell-gate-') as tmp:
+        with spell_gate_workspace() as tmp:
             out=Path(tmp)
             (out/'test.cpp').write_text(code)
             include=ROOT/'server-mods/code/common'
