@@ -1,6 +1,7 @@
 """Exercise the private QA workflow without running the game or accessing a database."""
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -22,6 +23,21 @@ class KunarkWorkflow(unittest.TestCase):
 
     def check_matrix(self, rows):
         return run.reconcile(self.plans, rows, paired.DRAGONS, paired.SEEDS)
+
+    def test_agent_team(self):
+        skill = ROOT / "tools/skills/nightcap-kunark-qa"
+        routing = (skill / "SKILL.md").read_text(encoding="utf8")
+        roles = {"director", "equipment", "aa", "combat", "encounters", "auditor"}
+        for role in roles:
+            name = f"kunark_{role}"
+            profile = skill / "profiles" / (name + ".toml")
+            settings = tomllib.loads(profile.read_text(encoding="utf8"))
+            self.assertEqual(settings["name"], name)
+            self.assertIn(name, routing)
+            self.assertTrue(settings["description"])
+            self.assertIn("evidence", settings["developer_instructions"])
+            if role != "director":
+                self.assertEqual(settings["sandbox_mode"], "read-only")
 
     def test_recorded_matrix(self):
         result = self.check_matrix(self.rows)

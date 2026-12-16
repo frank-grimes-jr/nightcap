@@ -1,3 +1,11 @@
+## December 16, 2026 - Kunark QA agent team
+
+Invoke $nightcap-kunark-qa to coordinate equipment, AA, combat and encounter
+analysis followed by independent regression review. The director owns edits
+and scratch operations. Profiles live under tools/skills/nightcap-kunark-qa/profiles.
+Run tools/tests/test_kunark_workflow.py to check routing and recovery.
+Internal workflow only. No server reload, client change or public wiki impact.
+
 ## December 16, 2026 - Repeatable private Kunark QA
 
 The [Kunark QA skill](../tools/skills/nightcap-kunark-qa/SKILL.md) audits recorded

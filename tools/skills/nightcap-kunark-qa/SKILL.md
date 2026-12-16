@@ -7,6 +7,16 @@ description: Continue Nightcap private Kunark testing, investigate and fix confi
 
 Own the whole requested cycle. A status or evidence-only request ends after inspection. For continued testing, take all compatible outstanding leads together, choose the next experiments yourself, fix confirmed issues within scope and retest. Do not stop at a list of recommendations. Carry new actionable findings into the next pass until the requested questions are answered, reproducible evidence supports a hold, or further work requires unavailable access or genuine owner judgment.
 
+## Run the agent team
+
+For a full investigation, the main agent takes the kunark_director role by reading profiles/kunark_director.toml. If already delegated as that director, coordinate directly. Never spawn a second director. A status request only needs inspection.
+
+The owner requests parallel specialist work. Start the relevant named subagents with a shared brief containing the checkout, HEAD, dirty inputs, latest study paths, question, protected scope and requested evidence. Use kunark_equipment for gear, kunark_aa for legal spend, kunark_combat for rotations and kunark_encounters for boss outcomes. Use all four on full cycles. Respect the available thread limit. Queue remaining roles in waves. If a named type has not loaded, use a default subagent with the corresponding profiles/*.toml instructions and the same read-only limits. If capacity is exhausted, perform pending checks sequentially and disclose any loss of independence.
+
+Only the director may edit or operate the private realm. If delegated, the parent retains oversight and explicitly transfers exclusive ownership before any service or fixture work. Check external activity before setup. The batch lock only covers the batch. Keep ownership through restoration. Analysts receive frozen evidence and never touch the realm. On a revision or input change, repeat affected work against a single consistent snapshot.
+
+After results and cleanup, give kunark_auditor a fresh context with the raw evidence and acceptance criteria. Collect its independent counts before sharing the conclusions for comparison. Resolve failures, repeat affected trials and resubmit. Include outstanding UNVERIFIED claims in the report. Preserve evidence-only, native, connected and deployment boundaries. Do not ask the owner to arbitrate ordinary analyst disagreements.
+
 ## Reconstruct current state
 
 Use nightcap-development, its operations reference and checkout AGENTS.md. Locate the newest relevant checkout with git worktree list, starting at E:/EQ_Local_Dev/_worktrees/kunark-catalog-20261212. Inspect HEAD, dirty files, docs/qa/kunark/README.md, latest linked studies, current user direction, active scratch processes and newest artifacts/realm/balance/round* files. Prefer current evidence over round numbers. Resolve already-tested leads before scheduling. If a worker owns the scratch pair, continue offline, coordinate through its receipts and wait for safe access. Never reset another run.
