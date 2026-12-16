@@ -1,4 +1,4 @@
-# Personal-era progression candidate
+# Personal-era progression live QA
 
 Implemented the first normal Quest-window expansion credential and separate
 personal access checks for zones, level caps, ordinary spells and curated AAs.
@@ -20,11 +20,12 @@ difference or expand the actual test-server AA pool.
 
 Not included: future expansion boss lists, unreviewed Kunark spell/AA additions,
 automatic server-era release, retroactive title-counter credit, additional item
-or stat rewards, public wiki publication, or production progression deployment.
+or stat rewards, or public wiki publication.
 Only Classic is marked release-ready; future release manifests must be reviewed.
 
-Native shipping-source reconstruction, build and independent preservation review
-pass; see the native evidence README. Still open: paired LocalDev runtime
-installation and independent verification, then visible Quest-window and encounter
-acceptance. The test QA spike is in docs/quests/personal-era/README.md. Promotion
-was authorized by the owner on December 9 for live QA; player acceptance remains open.
+On December 12, main, LocalDev and production received source 803faaa19.
+Independent verification passed on 12 workers per server. The operator tests
+cover the bounded two-file command and corrected payload permissions. See
+[release evidence](../quests/personal-era/release-status.md). The 625-page
+wiki build and 20 tests passed. The historical refresh backlog of 3,571
+changed sources remains open. Owner in-game acceptance is pending.

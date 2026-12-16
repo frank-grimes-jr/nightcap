@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026121201,
+    "date": "2026-12-12",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "The Backstab button now works for Rogues using Twin Grip with two swords or mauls. Two-handed piercers gain 40% Backstab damage. One-handed piercers keep +25% and two-handed slashing and blunt keep -25%. Fully exit EverQuest and press Play."
+      }
+    ]
+  },
+  {
     "release": 2026120602,
     "date": "2026-12-06",
     "changes": [

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source": "803faaa19eef00402519d8854ad3e661ca7c9293",
+  "manifest": "3c289e2cf3b0645948d9b6e681a3a5e256a2dd8b4072d1ece778fa89e3e29bc5",
+  "prepared_sha256": "5a46b848e7db32e543e635cab14b2dc74bd8ca5941a2e3c79cec12af20530a28",
+  "deployed_sha256": "0b8bf5b3b916f766daca1a680700d78630387c8bc65b92dc73260dba044fa0e7",
+  "image": "sha256:15f0da3065a629fda8d5807753785cf264ceeb0912af828fadaee36cf97e2f86",
+  "started": "2026-12-12T21:21:36.793858248Z",
+  "task_sql_sha256": "a0e004c98e5b60b9eebf1de21d1fe001771fbeafb94c2f42fc34b49ce8f906d0",
+  "player_qa": "open",
+  "stage": "E:/EQ_Local_Dev/_worktrees/expansion-unlock-20261207/artifacts/personal-progression/successor-local-v3",
+  "zone": "cbb5f75c5918ee9473a9f58f80cc560a8a84b0f93c23add070269ff581831dcb",
+  "workers": 12,
+  "independent_sha256": "a585e3af204017c861a98b381b8c2b35ac2cb30d6a4c1650f0a07bd68e31a062"
+}

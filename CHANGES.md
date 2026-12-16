@@ -214,13 +214,25 @@ Require a positive skill cap for training, isolate class maxima across reloads a
 
 Stage 361 class assignments across all 16 classes and 12 additional Beastlord or Berserker rewards on specific public spawns. Preserve Classic access, custom content and global release lock. Native fixtures and isolated compilation passed. No runtime deployment or in-game acceptance. [Scope and QA](docs/spells/kunark/README.md).
 
+## December 12, 2026 · Twin Grip Backstab live on production
+
+RoF2 could silently block Backstab when Rogue was a secondary class or when Primary held a two-hander. The normal button now accepts a trained Rogue with a Twin Grip pair. Two-handed piercing grants +40% to base and minimum damage, one-handed piercing grants +25%, and Twin Grip slashing and blunt retain the 25% penalty. Shared reuse and frontal AA requirements still apply.
+
+Fully exit EverQuest and press **Play** for signed update 2026121201. The paired production zone, 12 workers, player state, progression, item and spell caches and all 150 hosted files passed verification. No SQL or AA repurchase. LocalDev was unchanged. In-game acceptance and public wiki publication remain open. [Deployment](docs/releases/berserker-twin-grip/backstab/README.md) · [Player checks](docs/combat/berserker-twin-grip/README.md#backstab-button)
+
 ## December 12, 2026 - Dungeon augment slots live on both servers
 
 Add visible Classic sockets to 390 equippable dungeon rewards across all qualities, preserving item IDs, graphics, stats and player rows. Six armor positions accept hunt augments. Bags remain unchanged. The item cache and matching zone contract must ship together. Temporary SQL replay and inverse, 41 dungeon tests, the native insert/swap check and five stat tests pass. LocalDev and production independently verified after empty-server maintenance. The release retains personal progression. Owner in-game checks and public wiki publication remain pending. [Scope and QA](docs/dungeons/sockets-20261209/README.md).
 
-## December 12, 2026 · Twin Grip Backstab candidate
+## December 12, 2026 - The Road to Kunark is live for QA
 
-The RoF2 Backstab button could silently reject a Rogue skill learned from another class slot. It also required a one-handed piercer in Primary even with two eligible two-handers equipped. The paired candidate lets trained Rogues use the button with Twin Grip and raises the two-handed piercing bonus to 40%. One-handed piercers keep +25%. Twin Grip slashing and blunt keep −25%. Requires the matching proxy, catalog, AA text and zone. Production installation, player QA and public wiki publication remain open. [Evidence and player checks](docs/combat/berserker-twin-grip/README.md#backstab-button-candidate)
+Level 50 characters can accept the progression quest from the Ancient Chronicler
+in East Commonlands. Defeat Nagafen, Vox, public Master Yael and either Innoruuk
+or Cazic-Thule after accepting, then return and hail. The Quest window tracks
+progress. Completion earns personal eligibility when Kunark releases. Classic
+remains capped at 50. LocalDev and production passed independent checks with
+12 workers each. No client update is required. Player acceptance and public wiki
+publication remain open. [Release evidence and QA](docs/quests/personal-era/release-status.md).
 
 ## December 9, 2026 - Progression image payload permissions
 

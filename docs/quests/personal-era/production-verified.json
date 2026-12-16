@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source": "803faaa19eef00402519d8854ad3e661ca7c9293",
+  "manifest": "24209ae498cf8e240b49e49a068d2c8b9e136397b9644058710a99624c892f24",
+  "prepared_sha256": "1a92b9182a6f394569f98b712fc6bc411f260fd21222386b9fbccb8e254a9b8f",
+  "deployed_sha256": "71a038b83521a9a681469f93dfad4bc86f53161f05e9572df736c409357393fd",
+  "image": "sha256:0d388306a8593f2f63bfa525383847d731b219eefc7168f9a75968d242f72320",
+  "started": "2026-12-12T21:45:28.462815705Z",
+  "task_sql_sha256": "a0e004c98e5b60b9eebf1de21d1fe001771fbeafb94c2f42fc34b49ce8f906d0",
+  "player_qa": "open",
+  "stage": "/mnt/archive/nightcap-releases/personal-era-20261212-production-v1",
+  "zone": "df9ec74f49be431fd5b26df7cdb1e301463de23aaa0f797e0c4dce416e75ea1f",
+  "workers": 12,
+  "independent_sha256": "49e8f97f3ab09104633e298b7a6ccd01c70a17829f53ed966cb4b4f89abc344a"
+}
