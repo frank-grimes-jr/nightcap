@@ -1,5 +1,13 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Pre-VP equipment and defense tests
+
+[Isolated entry study](entry.md) adds native non-Warrior defensive
+options to the test controller. Checked gear routes, resist tradeoffs,
+caster reserves and 1,800 to 3,402 spent AA over 1,770 fights. Target
+Silverwing first. Xygoz and Nexona remain unbeaten. No shared gameplay,
+boss, era, client or wiki release.
+
 ## December 16, 2026 - Kunark controller and mixed AA retest
 
 [Private retest](pressure.md) corrects heal affordability, instant

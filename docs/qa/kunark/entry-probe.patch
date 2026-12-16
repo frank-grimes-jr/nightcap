@@ -1,0 +1,37 @@
+--- a/rotation_c.cpp
++++ b/entry_c.cpp
+@@ -1436,0 +1437,5 @@
++ const bool warrior17=main_disc==4499 || main_disc==4503;
++ const int emergency17=warrior17 ? 4670 : 0;
++ const int disc_hp17=input.value("disc_hp17",100);
++ const int interval17=input.value("interval17",0);
++ uint32 nuke_ready17=0;
+@@ -1441 +1446,6 @@
+-  if(main_disc!=4499 && main_disc!=4503)throw std::runtime_error("Unknown test");
++  if(!(warrior17 && c->IsMulticlassMember(1)) &&
++     !((main_disc==4510 || main_disc==4502) && c->IsMulticlassMember(7)) &&
++     !((main_disc==4515 || main_disc==4673) && c->IsMulticlassMember(9)))
++      throw std::runtime_error("Unheld discipline");
++  if(spells[main_disc].timer_id!=1 || (emergency17 && spells[emergency17].timer_id!=2))
++      throw std::runtime_error("Unexpected native timer");
+@@ -1443 +1453 @@
+-  c->GetPP().disciplines.values[1]=4670;
++  if(emergency17)c->GetPP().disciplines.values[1]=emergency17;
+@@ -1577 +1587,4 @@
+- const bool disc10=main_disc && !c->HasDiscBuff() && dlog.size()<10 && ms>=next_request && (c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+1,false) || (c->GetHPRatio()<40 && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false)));
++ const bool primary17=main_disc && (disc_hp17==100 || c->GetHPRatio()<=disc_hp17) &&
++  c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+1,false);
++ const bool rescue17=emergency17 && c->GetHPRatio()<40 && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
++ const bool disc10=main_disc && !c->HasDiscBuff() && dlog.size()<10 && ms>=next_request && (primary17 || rescue17);
+@@ -1628,2 +1641,2 @@
+-  if(c->GetHPRatio()<40 && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false))id=4670;
+-  else if(c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+1,false))id=main_disc;
++  if(rescue17)id=emergency17;
++  else if(primary17)id=main_disc;
+@@ -1647 +1660 @@
+- const uint16 spell=(urgent || fallback16) ? fast : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : nuke;
++ const uint16 spell=(urgent || fallback16) ? fast : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : ms>=nuke_ready17 ? nuke : 0;
+@@ -1652 +1665,2 @@
+-					const bool advance9=accepted || !input.value("accept_only",false);
++					if(accepted && spell==nuke)nuke_ready17=ms+interval17;
++ const bool advance9=accepted || !input.value("accept_only",false);
