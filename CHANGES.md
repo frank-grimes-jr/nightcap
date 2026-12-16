@@ -6,6 +6,13 @@ batches by input hash. Run tools/tests/test_kunark_workflow.py for recovery
 and matrix checks. The native callback requires the matching private probe.
 Internal tooling only. No reload, client pairing or player wiki impact.
 
+## December 16, 2026 - Private Kunark input timing and class comparison
+
+[Pre-VP study](docs/qa/kunark/timing.md) separates idle checks from attempted
+actions in the private controller. Tested all eight Exalted configurations,
+silence rescue, fire resistance and five matched foundations across 1,920
+native fights. No player-facing change or deployment.
+
 ## December 16, 2026 - Private Kunark progression and timing trials
 
 [Six-dragon study](docs/qa/kunark/step.md) corrects Shaman slow scheduling in

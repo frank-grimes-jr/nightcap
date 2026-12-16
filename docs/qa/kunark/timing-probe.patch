@@ -1,0 +1,12 @@
+--- a/slow_c.cpp
++++ b/idle_c.cpp
+@@ -1601,2 +1601,4 @@
+- if (ready10) decision10=ms+pace10;
+- auto spend10=[&](int kind){ if (!ready10)throw std::runtime_error("Multiple inputs"); ready10=false;inputs10.push_back({ms-combat_start,kind}); };
++ // An idle check is not a submitted input. Keep the full interval after every attempt.
++ const bool poll20=input.value("poll20",false);
++ if (ready10) decision10=ms+(poll20 ? 200 : pace10);
++ auto spend10=[&](int kind){ if (!ready10)throw std::runtime_error("Multiple inputs"); decision10=ms+pace10;ready10=false;inputs10.push_back({ms-combat_start,kind}); };
+@@ -1609 +1611 @@
+- const bool rescue17=emergency17 && c->GetHPRatio()<((hold19 || react18) && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
++ const bool rescue17=emergency17 && c->GetHPRatio()<(input.value("rescue20",hold19 || react18) && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
