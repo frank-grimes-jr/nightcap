@@ -1,5 +1,13 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Earned Kunark access and rollback
+
+[Private progression and recovery](earned-run.md) verifies all four
+kill credits and the final hail. Use cold_install.py including combat
+after pacing. The earlier nine-stage check omitted it. Classic recovery
+preserved earned progress. Block content removal on occupied Kunark
+sockets and new rewards. Global release remains closed.
+
 ## December 16, 2026 - Fresh Classic migration and rollback
 
 [Isolated content rehearsal](clean.md) handles two saved VP

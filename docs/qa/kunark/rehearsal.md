@@ -1,4 +1,4 @@
-# Kunark integration rehearsal ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· December 16, 2026
+# Kunark integration rehearsal ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· December 16, 2026
 
 **Hold global activation.** Main 708980675 was merged with private QA
 5f9956b66 at 661e95149. The signed Twin Grip client and production
@@ -147,11 +147,10 @@ Independent offline review verified the source pins, client outcomes,
 reward rows, suite reports and inverse checksums. The post-boot check
 and temporary volume removal are controller receipts.
 
-## Required before a production decision
+## Later verification
 
-[Fresh content and rollback](clean.md) subsequently passed with the
-LocalDev Classic tables and modeled VP overrides. Still verify the
-target-specific installer and post-play recovery. Use the
-existing earned-access rule. Verify an earned quest and a continuous
-VP clear on a matched client, then obtain acceptance for promotion.
-The current personal policy deliberately rejects era 1.
+See [earned progression and production content replay](earned-run.md).
+Use cold_install.py for the complete order. The Classic fixture in
+clean.md alone does not match combat. The current personal policy
+deliberately rejects era 1. Shared activation and owner acceptance
+remain outstanding.

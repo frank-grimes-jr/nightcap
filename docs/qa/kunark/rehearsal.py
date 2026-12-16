@@ -32,7 +32,12 @@ def review():
              "docs/qa/kunark/ladder-classic.csv", "docs/qa/kunark/saved_peak.py",
              "docs/qa/kunark/progression.py", "docs/qa/kunark/earned.py",
              "docs/qa/kunark/pacing.py", "docs/qa/kunark/preflight.py",
-             "docs/qa/kunark/vp_conditions.py"]
+             "docs/qa/kunark/vp_conditions.py", "docs/qa/kunark/combat.py",
+             "docs/qa/kunark/combat.csv", "docs/qa/kunark/cold_install.py",
+             "docs/qa/kunark/postplay.py",
+             "server-mods/sql/2026-12-13-kunark-epics.sql",
+             "server-mods/sql/2026-12-13-kunark-qa-gear.sql",
+             "server-mods/sql/2026-12-13-kunark-qa-peak.sql"]
     return {path: policy.source_hash(ROOT / path) for path in paths}
 
 

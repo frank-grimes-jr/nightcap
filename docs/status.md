@@ -1,3 +1,13 @@
+## December 16, 2026 - Earned Kunark access and rollback
+
+[Private progression and recovery](qa/kunark/earned-run.md) verifies all four
+kill credits and the final hail. Use cold_install.py including combat
+after pacing. The earlier nine-stage check omitted it. Classic recovery
+preserved earned progress. Block content removal on occupied Kunark
+sockets and new rewards. A separate level-60 character opened both VP
+doors after five guardian kills with retries. Closed maintenance retained
+the occupied socket. Global release remains closed.
+
 ## December 16, 2026 - Fresh Classic migration and rollback
 
 [Isolated content rehearsal](qa/kunark/clean.md) handles two saved VP

@@ -1,4 +1,4 @@
-# Fresh Classic migration check · December 16
+# Fresh Classic migration check Â· December 16
 
 This follows the [seeded game rehearsal](rehearsal.md). A second database
 on an isolated container with networking disabled used Classic LocalDev
@@ -8,7 +8,13 @@ multiplier 4. Public VP saved values were modeled from the read-only
 production observation. No player data or login profiles were imported.
 The content source was LocalDev. This was not a production snapshot.
 
-## Order for the isolated cold test
+**Superseded for installation.** This nine-stage control intentionally
+remains available for comparison. It omitted the previously tested
+combat changes. Use [the full rehearsal](earned-run.md) and cold_install.py
+for the candidate. The alternative fresh_classic inputs below do not
+apply after the combat migration.
+
+## Historical order for the isolated cold test
 
 1. Confirm zero characters, no saved VP spawns, events or timers,
    dormant defaults and a matched untouched public pair. Freeze the
