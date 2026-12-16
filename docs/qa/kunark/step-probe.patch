@@ -1,0 +1,83 @@
+--- a/scale_c.cpp
++++ b/final_c.cpp
+@@ -1429,0 +1430,6 @@
++ fprintf(stderr,"START19 %u\n",combat_start);
++ const int hold19=input.value("hold19",0);
++ bool saw19=false;
++ const int hot19=input.value("hot19",0);
++ uint32 retry19=0;
++
+@@ -1507 +1513,2 @@
+-	if(!fix16)return id==1518 ? 114 : cost;
++	if(id==1522 || id==1444)return cost;
++ if(!fix16)return id==1518 ? 114 : cost;
+@@ -1518,0 +1526,5 @@
++ if(hot19){
++   if((hot19!=1522 && hot19!=1444) || c->GetSpellMinLevel(hot19)>60 || cleanse || adaptive)
++     throw std::runtime_error("Invalid HoT gem");
++   c->GetPP().mem_spells[3]=hot19;
++ }
+@@ -1593 +1605,3 @@
+- const bool primary17=main_disc && (disc_hp17==100 || c->GetHPRatio()<=disc_hp17) &&
++ if(silent10)saw19=true;
++ const bool open19=!hold19 || (hold19==1 && saw19 && !silent10) || (hold19==2 && silent10) || ms-combat_start>=60000;
++ const bool primary17=main_disc && open19 && (disc_hp17==100 || c->GetHPRatio()<=disc_hp17) &&
+@@ -1595 +1609 @@
+- const bool rescue17=emergency17 && c->GetHPRatio()<(react18 && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
++ const bool rescue17=emergency17 && c->GetHPRatio()<((hold19 || react18) && c->IsSilenced() ? 65 : 40) && c->GetPTimers().Expired(&database,pTimerDisciplineReuseStart+2,false);
+@@ -1666 +1680,3 @@
+- const uint16 spell=(urgent || fallback16) ? fast : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : ms>=nuke_ready17 ? nuke : 0;
++ const bool sustain19=hot19 && ms>=retry19 && c->FindBuff(838) && !c->FindBuff(hot19) &&
++   c->GetHPRatio()>=65 && c->GetMana()>=spells[hot19].mana+900 && readyHeal16(hot19);
++ const uint16 spell=(urgent || fallback16) ? fast : sustain19 ? hot19 : light ? 1519 : c->GetHPRatio() < threshold16 ? heal : cleanse && c->FindBuff(836) ? 96 : weaken && ms>=next_weaken && !npc->FindBuff(weaken) && c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0) ? weaken : debuff && c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0) && ms>=nextdebuff && !npc->FindBuff(debuff) ? debuff : secondary && c->GetMana()>=spells[secondary].mana+qa_setting("QA_RESERVE",0) && ms>=retry && !npc->FindBuff(secondary) ? secondary : can && ms>=nextcan && c->GetHPRatio()>input.value("can_hp",78) && c->GetMana()*100<c->GetMaxMana()*input.value("can_mana",60) ? can : ms>=nuke_ready17 ? nuke : 0;
+@@ -1668,4 +1684,5 @@
+-				if (!c->IsSilenced() && spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= ((spell==heal || spell==1519 || spell==fast) ? healPrice16(spell) : spells[spell].mana) + ((spell==fast || spell==heal || spell==96 || spell==1519 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
+-					spend10(spell+100);const bool accepted = c->CastSpell(spell,(spell==fast || spell == heal || spell==96 || spell==1519 || spell==can) ? c->GetID() : npc->GetID(),
+-						static_cast<EQ::spells::CastingSlot>(spell==fast ? 2 : spell == heal ? 1 : (spell==96 || spell==1519) ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : spell==weaken ? weaken_slot : 0));
+-					if(accepted && spell==nuke){
++				if (!c->IsSilenced() && spell && (!timer || timer->GetRemainingTime() == 0) && c->GetMana() >= ((spell==heal || spell==1519 || spell==fast) ? healPrice16(spell) : spells[spell].mana) + ((spell==fast || spell==heal || spell==hot19 || spell==96 || spell==1519 || spell==can) ? 0 : qa_setting("QA_RESERVE",0))) {
++					spend10(spell+100);const bool accepted = c->CastSpell(spell,(spell==fast || spell == heal || spell==hot19 || spell==96 || spell==1519 || spell==can) ? c->GetID() : npc->GetID(),
++						static_cast<EQ::spells::CastingSlot>(spell==fast ? 2 : spell == heal ? 1 : (spell==hot19 || spell==96 || spell==1519) ? 3 : spell==secondary ? 4 : spell==debuff ? 5 : spell==can ? 6 : spell==weaken ? weaken_slot : 0));
++					if(accepted && spell==hot19)retry19=ms+6500;
++ if(accepted && spell==nuke){
+--- a/final_c.cpp
++++ b/slow_c.cpp
+@@ -1613 +1613,7 @@
+- const bool other16=attack10 && input.value("hybrid16",false) && !c->IsCasting() && !c->IsStunned() &&
++ // Let a pending, affordable Shaman debuff reach the existing spell selector.
++ const bool reserve19=input.value("slow_first19",false) && attack10 && !silent10 &&
++    ms>=next_request && ((weaken && ms>=next_weaken && !npc->FindBuff(weaken) &&
++    c->GetMana()>=spells[weaken].mana+qa_setting("QA_RESERVE",0)) ||
++    (debuff && ms>=nextdebuff && !npc->FindBuff(debuff) &&
++    c->GetMana()>=spells[debuff].mana+qa_setting("QA_RESERVE",0)));
++ const bool other16=!reserve19 && attack10 && input.value("hybrid16",false) && !c->IsCasting() && !c->IsStunned() &&
+@@ -1618 +1624 @@
+- if (attack10 && !other16 && melee_heal && melee_specials) { monk_actions.Queue(c,npc,stream,heal); }
++ if (attack10 && !reserve19 && !other16 && melee_heal && melee_specials) { monk_actions.Queue(c,npc,stream,heal); }
+@@ -1620 +1626 @@
+- if(attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),c->IsMulticlassMember(Class::Monk),true),false) && ms>=combat_start+5000 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
++ if(!reserve19 && attack10 && ready10 && special6>0 && c->GetPTimers().Expired(&database,EQ::skills::CombatAbilityTimer(static_cast<EQ::skills::SkillType>(special6),c->IsMulticlassMember(Class::Monk),true),false) && ms>=combat_start+5000 && ms>=next6 && !c->IsCasting() && !c->IsStunned() && !c->IsFeared() && !c->IsMezzed() && c->CheckLosFN(npc) && (special6==7 ? !c->CombatRange(npc) : c->CombatRange(npc))){
+--- a/client_mods.cpp
++++ b/step_mods.cpp
+@@ -817,0 +818 @@
++	int normal = 0;
+@@ -820,3 +821,8 @@
+-		if (item && EligibleItem(item->GetID()) && ++pieces == 5) { break; }
+-	}
+-	return pieces;
++		if (!item) { continue; }
++		const auto id = item->GetID();
++		if (id < 200000 && EligibleItem(id + 200000)) { ++normal; }
++		if (EligibleItem(id) && ++pieces == 5) { break; }
++	}
++	// Isolated comparison. Give one point for three Normal pieces below four.
++	static const bool bridge19 = std::getenv("QA_BRIDGE19") != nullptr;
++	return pieces + (bridge19 && normal >= 3 && pieces < 4 ? 1 : 0);
+--- a/special_attacks.cpp
++++ b/step_special.cpp
+@@ -873,0 +874,5 @@
++	if (IsClient()) {
++		fprintf(stderr,"STAB19 %u %d %d %d %d %d %d %d %d\n", Timer::GetCurrentTime(), bIsBehind,
++			bCanFrontalBS, !!(aabonuses.FrontalBackstabMinDmg || itembonuses.FrontalBackstabMinDmg || spellbonuses.FrontalBackstabMinDmg),
++			FindBuff(4503), FindBuff(4499), FindBuff(4673), FindBuff(4515), FindBuff(4670));
++	}

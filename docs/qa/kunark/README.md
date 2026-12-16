@@ -1,5 +1,11 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Private Kunark progression and timing trials
+
+[Six-dragon study](step.md) corrects Shaman slow scheduling in
+the QA controller. 1,410 native fights and 280 replay comparisons support
+retaining earned bonuses. No gameplay changes or wiki release.
+
 ## December 16, 2026 - Private Kunark equipment and ability controls
 
 [Scaling study](scale.md) isolates earned bonuses and fixes the
