@@ -1,0 +1,65 @@
+--- a/idle_c.cpp
++++ b/study_c.cpp
+@@ -633 +633 @@
+-	const std::set<int> supported = {300,308,38,169,515,131,625};
++	const std::set<int> supported = {300,308,38,169,515,131,625,6001};
+@@ -904,0 +905 @@
++        if (qa_setting("QA_LOH21",0)) abilities.push_back(6001);
+@@ -922 +923,2 @@
+-			if (sustain && c->GetHPRatio() >= qa_setting("QA_TEN",80)) { continue; }
++			if (r->base_ability->id==6001 && c->GetHPRatio()>=38) continue;
++            if (sustain && c->GetHPRatio() >= qa_setting("QA_TEN",80)) { continue; }
+@@ -1273,0 +1276 @@
++            if (std::getenv("QA_TOP21") && skill!=EQ::skills::SkillFlyingKick && skill!=EQ::skills::SkillTigerClaw && skill!=EQ::skills::SkillEagleStrike) continue;
+@@ -1397 +1400 @@
+-	if ((npc_id != 89173 && npc_id != 89144 && npc_id != 89177 && npc_id != 89154 && npc_id != 102112 && (npc_id < 108509 || npc_id > 108517)) || duration < 1000 || duration > 900000
++	if ((npc_id != 89173 && npc_id != 89144 && npc_id != 89177 && npc_id != 89154 && npc_id != 102112 && (npc_id < 108509 || npc_id > 108517)) || duration < 1000 || duration > 1800000
+@@ -1576,0 +1580,5 @@
++ const bool chant21=input.value("chant21",false);
++ if(chant21){
++  if(!c->IsMulticlassMember(8) || c->GetSpellMinLevel(1759)>60 || care7)throw std::runtime_error("Cantata eligibility");
++  c->GetPP().mem_spells[7]=1759;
++ }
+@@ -1613 +1621 @@
+- const int threshold16=pressure16 ? (c->FindBuff(838) ? 85 : 80) : qa_setting("QA_HEAL",55);
++ const int threshold16=input.value("early21",false) && c->FindBuff(838) ? 80 : pressure16 ? (c->FindBuff(838) ? 85 : 80) : qa_setting("QA_HEAL",55);
+@@ -1615,0 +1624,6 @@
++ if(chant21 && attack10 && !silent10 && ms>=next_request && ms>=song6 && !c->FindBuff(1759) && c->GetHPRatio()>75){
++  spend10(3);
++  bool started=c->CastSpell(1759,c->GetID(),static_cast<EQ::spells::CastingSlot>(7));
++  attempts.push_back({{"ms",ms},{"spell",1759},{"accepted",started}});
++  song6=ms+6000;
++ }
+--- a/read20.py
++++ b/fixed21.py
+@@ -4 +4 @@
+-for group in ['wave20','idle20','equal20']:
++for group in ['study21']:
+@@ -6,2 +6,2 @@
+-  if Path(str(f)+'.metrics').exists():
+-   r,ids=json.loads(Path(str(f)+'.metrics').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
++  if Path(str(f)+'.fixed21').exists():
++   r,ids=json.loads(Path(str(f)+'.fixed21').read_bytes());out.append(r);assert sets.setdefault(r['plan'],ids)==ids;continue
+@@ -118 +118,15 @@
+-  Path(str(f)+'.metrics').write_text(json.dumps([out[-1],ids]))
++  def has21(i,num):return any(a['spell']==num for a in i['aa_state']['buffs'])
++  fortend=[b['ms'] for a,b in zip(tr,tr[1:]) if has21(a,4670) and not has21(b,4670)]
++  after=sum(max(0,i['lost_hp']) for i in incoming if i['spell']==65535 and any(t<i['ms']<=t+10000 for t in fortend))
++  heal21=[j for j in e['player_ledger']['healing'] if 0<j['ms']<=end and j['healed']>0]
++  waits=[min([j['ms']-t for j in heal21 if j['ms']>t] or [-1]) for t in fortend]
++  snap=next((j for j in tr if j['ms']==900000),None)
++  loh=[j for j in e['activated_aa']['actions'] if j['ability_id']==6001]
++  out[-1].update(limit=en['duration_ms']//1000,at900_hp=snap['npc_hp'] if snap else -1,at900_mana=snap['player_mana'] if snap else -1,fort_ends=len(fortend),post_melee=after,post_heal=waits[0] if waits else -1,fort_silent=sum(i['silenced'] and i['ms'] in fortend for i in tr),acid_gaps=sum(has21(j,838) and not has21(m,838) for j,m in zip(tr,tr[1:])),acid_heals=sum(i['healed'] for i in heal21 if has21(tr[min(len(tr)-1,i['ms']//500)],838)),loh_attempt=len(loh),loh_start=sum(i['started'] for i in loh),loh_hp=sum(max(0,i['after']['hp']-i['before']['hp']) for i in loh),chant=casts[1759],chant_samples=sum(has21(j,1759) for j in tr),thorn_samples=sum(has21(j,519) for j in tr),tiger=d[52],eagle=d[23],roundkick=d[38],dragon=d[21])
++  if nuke==447:
++   hits=[j for j in e['damage_ledger'] if j['spell']==447 and j['source']==pl and 0<j['ms']<=end and j['hp_after']<j['hp_before']]
++   stamp=co.Counter(i['ms'] for i in hits)
++   matched=[i for i in e['player_ledger']['healing'] if i['ms'] in stamp]
++   assert co.Counter(i['ms'] for i in matched)==stamp,(k,boss,seed,len(hits),len(matched))
++   out[-1].update(taps=len(hits),tap_damage=sum(j['hp_before']-j['hp_after'] for j in hits),tap_requested=sum(j['requested'] for j in matched),tap_restored=sum(j['healed'] for j in matched),tap_missing=-1)
++  Path(str(f)+'.fixed21').write_text(json.dumps([out[-1],ids]))
+@@ -123 +137 @@
+-with open('score20.csv','w',newline='') as f:
++with open('score21.csv','w',newline='') as f:
+@@ -125 +139 @@
+-Path('score20-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))
++Path('score21-ranks.json').write_text(json.dumps(sets,sort_keys=True,indent=1))

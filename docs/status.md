@@ -1,3 +1,9 @@
+## December 16, 2026 - Private Kunark extended fights and class abilities
+
+[Combat windows](qa/kunark/windows.md) covers 720 native fights, fixes private
+healing attribution and adds explicit extended trial validation. Four of
+five timeouts became victories. No gameplay change or wiki publication.
+
 ## December 16, 2026 - Kunark QA agent team
 
 Invoke $nightcap-kunark-qa to coordinate equipment, AA, combat and encounter

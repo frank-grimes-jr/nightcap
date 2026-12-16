@@ -7,9 +7,9 @@ import paired
 import matched
 
 
-def summarize(rows):
-    plans = paired.group_trials(rows)
-    for score in paired.score(rows):
+def summarize(rows, *, extended=()):
+    plans = paired.group_trials(rows, extended=extended)
+    for score in paired.score(rows, extended=extended):
         group = plans[score["plan"]]
         for boss in ["all", *paired.DRAGONS]:
             series = [r for r in group if boss == "all" or r["boss"] == boss]

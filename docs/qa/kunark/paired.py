@@ -15,7 +15,7 @@ def read(name):
         return list(csv.DictReader(stream))
 
 
-def group_trials(rows):
+def group_trials(rows, *, extended=()):
     expected = Counter((boss, str(seed)) for boss in DRAGONS for seed in SEEDS)
     plans = defaultdict(list)
     for row in rows:
@@ -32,14 +32,15 @@ def group_trials(rows):
             result = row["outcome"]
             if result not in ("timeout", "npc_death", "player_death"):
                 raise ValueError(f"Unrecognized combat outcome in {plan}")
-            if not 0 < float(row["seconds"]) <= 900 or (
-                    result == "timeout" and float(row["seconds"]) != 900):
+            limit = 1800 if plan in extended else 900
+            if not 0 < float(row["seconds"]) <= limit or (
+                    result == "timeout" and float(row["seconds"]) != limit):
                 raise ValueError(f"Invalid duration in {plan}")
     return plans
 
 
-def score(rows):
-    for name, series in sorted(group_trials(rows).items()):
+def score(rows, *, extended=()):
+    for name, series in sorted(group_trials(rows, extended=extended).items()):
         wins = Counter(r["boss"] for r in series if r["outcome"] == "npc_death")
         outcomes = Counter(r["outcome"] for r in series)
         yield dict(plan=name, aa=series[0]["aa"],

@@ -32,8 +32,8 @@ def order(catalog, original):
     return ladder.prioritize(sorted(ids, key=weight), chain, needs)
 
 
-def summarize(rows):
-    for score in check_matched.summarize(rows):
+def summarize(rows, *, extended=()):
+    for score in check_matched.summarize(rows, extended=extended):
         if score["boss"] == "all":
             group = [r for r in rows if r["plan"] == score["plan"]]
 
