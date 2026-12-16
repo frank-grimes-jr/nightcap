@@ -1,3 +1,10 @@
+## December 16, 2026 - Kunark role equipment and AA audit
+
+[Private combat diagnostics](docs/qa/kunark/roles.md) correct incomplete AA
+candidates and Divine Light accounting, isolate Monk and Rogue ranks,
+and compare class gear and healing under pressure. No shared gameplay
+change, era unlock, client pairing or public wiki change.
+
 ## December 15, 2026 · Matched Kunark combat trials
 
 [Matched plans and results](docs/qa/kunark/matched.md) compare nine trios in the
