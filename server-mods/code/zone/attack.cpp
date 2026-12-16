@@ -30,6 +30,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 #include "common/nightcap_melee.h"
 #include "common/spdat.h"
 #include "common/kunark_sustain.h"
+#include "../common/kunark_roles.h"
 #include "common/spell_class_catalog.h"
 #include "common/strings.h"
 #include "zone/bot.h"
@@ -4353,6 +4354,17 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 			entity_list.AddTempPetsToHateListOnOwnerDamage(this, attacker, spell_id);
 		}
 
+		if (damage > 0 && IsNPC() && IsPet() && attacker && attacker->IsNPC() &&
+			KunarkRoles::Pet(CastToNPC()->GetPetSpellID())) {
+			auto *owner = GetNightcapPetOwner();
+			if (owner && owner->IsClient()) {
+				auto *client = owner->CastToClient();
+				const int points = KunarkRoles::Points(KunarkSustain::Equipped(client, attacker),
+					client->IsMulticlassMember(Class::Monk));
+				damage = KunarkRoles::PetIncoming(damage, points);
+			}
+		}
+
 		//see if any runes want to reduce this damage
 		if (!IsValidSpell(spell_id)) {
 			if (IsClient()) {
@@ -6724,6 +6736,37 @@ void Mob::CommonOutgoingHitSuccess(Mob* defender, DamageHitInfo &hit, ExtraAttac
 	// this appears where they do special attack dmg mods
 	if (IsClient() && RuleB(Combat, NightcapHeroicMeleeScaling) && NightcapMelee::IsWeaponSkill(hit.skill)) {
 		hit.damage_done = NightcapMelee::ScaleHeroicHit(hit.damage_done, GetHeroicSTR());
+	}
+
+	// One earned bonus per successful hit, before target mitigation.
+	if (hit.damage_done > 0 && zone && defender->IsNPC() &&
+		KunarkSustain::Raid(zone->GetZoneID(), defender->GetNPCTypeID())) {
+		if (IsClient()) {
+			auto *client = CastToClient();
+			int amount = 0;
+			if (hit.skill == EQ::skills::SkillBackstab) {
+				amount = 150;
+			} else if (hit.skill == EQ::skills::SkillKick || hit.skill == EQ::skills::SkillBash ||
+				hit.skill == EQ::skills::SkillFrenzy) {
+				amount = 50;
+			} else if (NightcapMelee::IsWeaponSkill(hit.skill) &&
+				hit.skill != EQ::skills::SkillArchery && hit.skill != EQ::skills::SkillThrowing) {
+				amount = client->IsMulticlassMember(Class::Beastlord) ? 25 : 20;
+			}
+			if (amount) {
+				const int points = KunarkRoles::Points(KunarkSustain::Equipped(client, defender),
+					client->IsMulticlassMember(Class::Monk));
+				hit.damage_done = KunarkRoles::Strike(hit.damage_done, points, amount);
+			}
+		} else if (IsNPC() && IsPet() && KunarkRoles::Pet(CastToNPC()->GetPetSpellID())) {
+			auto *owner = GetNightcapPetOwner();
+			if (owner && owner->IsClient()) {
+				auto *client = owner->CastToClient();
+				const int points = KunarkRoles::Points(KunarkSustain::Equipped(client, defender),
+					client->IsMulticlassMember(Class::Monk));
+				hit.damage_done = KunarkRoles::Strike(hit.damage_done, points, 20);
+			}
+		}
 	}
 
 	int spec_mod = 0;

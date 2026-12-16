@@ -1,5 +1,14 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 16, 2026 - Private Kunark raid scaling candidate
+
+[Monk benchmark and six-dragon retest](candidate.md) covers earned
+melee, caster, pet and emergency healing bonuses for builds without Monk.
+All 330 controls matched. The other 1,410 trials gained 34 Silverwing wins
+and no wins elsewhere. Hold for further QA. Scratch data restored and
+workers stopped. Zone rebuild required. No client change, shared release,
+global unlock or public wiki update.
+
 ## December 16, 2026 - Kunark role equipment and AA audit
 
 [Private combat diagnostics](roles.md) correct incomplete AA

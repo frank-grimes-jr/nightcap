@@ -26,6 +26,7 @@
 #include "common/nightcap_spell_scaling.h"
 #include "nightcap_heroic_cast.h"
 #include "../common/kunark_sustain.h"
+#include "../common/kunark_roles.h"
 #include "common/spdat.h"
 #include "zone/client.h"
 #include "zone/entity.h"
@@ -158,8 +159,12 @@ int64 Mob::GetActSpellDamage(uint16 spell_id, int64 value, Mob* target) {
 			}
 
 			if (heroic) { value = GetNightcapHeroicSpellValue(spell_id, value, false); }
-			if (heroic && IsClient() && target && KunarkSustain::Direct(spell_id)) {
-				value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+			if (heroic && IsClient() && target && (KunarkSustain::Direct(spell_id) || KunarkRoles::Direct(spell_id))) {
+				auto *client = CastToClient();
+				const int pieces = KunarkSustain::Equipped(client, target);
+				const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
+				if (KunarkSustain::Direct(spell_id)) { value = KunarkSustain::SpellDamage(value, pieces); }
+				if (KunarkRoles::Direct(spell_id)) { value = KunarkRoles::Spell(value, points, false); }
 			}
 
 			// legacy manaburn can crit, but is still held to the same cap
@@ -218,8 +223,12 @@ int64 Mob::GetActSpellDamage(uint16 spell_id, int64 value, Mob* target) {
 	}
 
 	if (heroic) { value = GetNightcapHeroicSpellValue(spell_id, value, false); }
-	if (heroic && IsClient() && target && KunarkSustain::Direct(spell_id)) {
-		value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+	if (heroic && IsClient() && target && (KunarkSustain::Direct(spell_id) || KunarkRoles::Direct(spell_id))) {
+		auto *client = CastToClient();
+		const int pieces = KunarkSustain::Equipped(client, target);
+		const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
+		if (KunarkSustain::Direct(spell_id)) { value = KunarkSustain::SpellDamage(value, pieces); }
+		if (KunarkRoles::Direct(spell_id)) { value = KunarkRoles::Spell(value, points, false); }
 	}
 
 	// Apply Manaburn Damage Cap
@@ -397,7 +406,11 @@ int64 Mob::GetActDoTDamage(uint16 spell_id, int64 value, Mob* target, bool from_
 	}
 
 	if (from_buff_tic && IsClient() && KunarkSustain::Periodic(spell_id)) {
-		value = KunarkSustain::SpellDamage(value, KunarkSustain::Equipped(CastToClient(), target));
+		auto *client = CastToClient();
+		const int pieces = KunarkSustain::Equipped(client, target);
+		const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
+		value = KunarkSustain::SpellDamage(value, pieces);
+		value = KunarkRoles::Spell(value, points, true);
 	}
 	return value;
 }

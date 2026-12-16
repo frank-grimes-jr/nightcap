@@ -1,5 +1,7 @@
+#include "common/rulesys.h"
 #include "../common/kunark_epics.h"
 #include "../common/kunark_sustain.h"
+#include "../common/kunark_roles.h"
 #include "nightcap_progression.h"
 #include "../common/nightcap_thj_behaviors.h"
 #include "common/cairnwright.h"
@@ -526,13 +528,19 @@ bool Mob::DoCastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 		// Snapshot emergency eligibility at the gem request, before ordinary focus.
 		if (IsClient() && slot < CastingSlot::MaxGems && mana_cost > 0) {
 			const bool support = target_id == GetID() && KunarkSustain::Support(spell_id);
-			auto *opponent = !support && (KunarkSustain::Direct(spell_id) || KunarkSustain::Periodic(spell_id))
+			auto *opponent = !support && (KunarkSustain::Direct(spell_id) || KunarkRoles::Direct(spell_id) || KunarkSustain::Periodic(spell_id))
 				? entity_list.GetMob(target_id) : nullptr;
 			if (support || opponent) {
 				if (support && spell_id == 1518 && KunarkSustain::Encounter(CastToClient(), nullptr)) {
 					mana_cost = KunarkSustain::RemedyCost(mana_cost, GetHPRatio());
 				}
-				mana_cost = KunarkSustain::Preserve(mana_cost, KunarkSustain::Equipped(CastToClient(), opponent), support);
+				auto *client = CastToClient();
+				const int pieces = KunarkSustain::Equipped(client, opponent);
+				if (support || KunarkSustain::Direct(spell_id) || KunarkSustain::Periodic(spell_id)) {
+					mana_cost = KunarkSustain::Preserve(mana_cost, pieces, support);
+				}
+				const int points = KunarkRoles::Points(pieces, client->IsMulticlassMember(Class::Monk));
+				mana_cost = KunarkRoles::Cost(spell_id, mana_cost, points, support, GetHPRatio() < 70);
 			}
 		}
 	}
