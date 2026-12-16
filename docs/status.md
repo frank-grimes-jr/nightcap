@@ -1,3 +1,10 @@
+## December 16, 2026 - Signed client startup and recovery policy
+
+[Private signed entry](qa/kunark/signed-entry.md) verified release 2026121201
+and the level-50 non-GM starting state. Authenticated play remains open.
+Use closed maintenance and forward recovery after Kunark rewards exist.
+No global activation, gameplay or public wiki change.
+
 ## December 16, 2026 - Earned Kunark access and rollback
 
 [Private progression and recovery](qa/kunark/earned-run.md) verifies all four
