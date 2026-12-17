@@ -17,6 +17,8 @@ class Destination(unittest.TestCase):
         self.assertEqual(sum(sum(v.values()) for v in data["class_decisions"].values()), 727)
         policy = json.loads(target.CONFIG.read_bytes())
         check_release(policy, 0, 50)
+        check_release(policy, 1, 60)
+        policy['eras'][1]['destination'] = ''
         with self.assertRaises(ValueError):
             check_release(policy, 1, 60)
 

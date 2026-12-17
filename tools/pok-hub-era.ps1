@@ -13,7 +13,11 @@ function Assert-PokHubEra {
     if ([int]$parts[0] -eq 0 -and [int]$parts[1] -eq 0) { return }
     if ([int]$parts[0] -ne 16) { throw 'Incomplete or conflicting PoK arrival hub; era apply stopped before changes.' }
     $policy = Get-Content -LiteralPath $PolicyPath -Raw | ConvertFrom-Json
-    if ($Era.expansion -ne $policy.expansion -or $Era.max_level -lt 1 -or $Era.max_level -gt $policy.max_level) {
+    # The arrival hub remains the reviewed Classic starter list. Kunark rewards
+    # and class access come from the separate earned progression catalog.
+    $keepStarterStock = $Era.expansion -eq 1 -and $Era.max_level -eq 60 -and
+        $policy.expansion -eq 0 -and $policy.max_level -eq 50 -and [int]$parts[1] -eq 1747
+    if (-not $keepStarterStock -and ($Era.expansion -ne $policy.expansion -or $Era.max_level -lt 1 -or $Era.max_level -gt $policy.max_level)) {
         throw 'Review and extend the PoK class merchant catalog for this expansion before applying the era.'
     }
     $identities = @($policy.merchants | ForEach-Object {

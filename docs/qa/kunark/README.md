@@ -1,5 +1,15 @@
 # Nightcap Kunark QA • December 13, 2026
 
+## December 17, 2026 - Owner-led production QA
+
+The owner requested earned access for all characters and will perform
+in-game QA. Source targets Kunark 1/60 with task 9840 required per
+character. The original 1,308 spell IDs, 2,112 AA ranks and Classic
+arrival merchants remain intact. Keep production at 12 zone workers.
+See docs/qa/kunark/release.md for controls. Deployment and player
+acceptance remain separate from this source change.
+
+
 ## December 16, 2026 - Signed client startup and recovery policy
 
 [Private signed entry](signed-entry.md) verified release 2026121201

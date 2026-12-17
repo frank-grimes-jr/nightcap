@@ -20,12 +20,15 @@ class PersonalEraPolicy(unittest.TestCase):
         check_release(self.policy, 0, 50)
 
     def test_no_unreviewed_future_release_or_cap(self):
-        for era in (-1, 1, 2, 6, 99):
+        for era in (-1, 2, 6, 99):
             with self.subTest(era=era), self.assertRaises(ValueError):
                 check_release(self.policy, era)
         with self.assertRaises(ValueError):
             check_release(self.policy, 0, 60)
-        self.policy['eras'][1]['release_ready'] = True
+        check_release(self.policy, 1, 60)
+        with self.assertRaises(ValueError):
+            check_release(self.policy, 1, 50)
+        self.policy['eras'][1]['credential'] = 0
         with self.assertRaises(ValueError):
             validate(self.policy)
 

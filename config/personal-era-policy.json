@@ -28,9 +28,9 @@
       "era": 1,
       "name": "Kunark",
       "level_cap": 60,
-      "release_ready": false,
+      "release_ready": true,
       "credential": 9840,
-      "remaining": "Review destination spell/AA additions and next-expansion quest before server release"
+      "destination": "config/kunark-destination.json"
     }
   ],
   "spells": [

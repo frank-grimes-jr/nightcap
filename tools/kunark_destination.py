@@ -46,4 +46,4 @@ def verify(candidate):
 
 if __name__ == "__main__":
     verify(json.loads(MANIFEST.read_bytes()))
-    print("Kunark destination verified offline. Global activation remains disabled.")
+    print("Kunark destination verified offline. Task 9840 required for personal access.")

@@ -15,13 +15,10 @@ def review():
     kunark_destination.verify(json.loads(kunark_destination.MANIFEST.read_bytes()))
     data = policy.validate(json.loads(policy.CONFIG.read_bytes()))
     policy.check_release(data, 0, 50)
-    try:
-        policy.check_release(data, 1, 60)
-    except ValueError as exc:
-        if "Destination era lacks" not in str(exc):
-            raise
-    else:
-        raise ValueError("Global release lock unexpectedly changed")
+    policy.check_release(data, 1, 60)
+    era = json.loads((ROOT / "era.json").read_bytes())
+    if (era["expansion"], era["max_level"], era["name"]) != (1, 60, "Kunark"):
+        raise ValueError("Expected earned Kunark destination")
     kunark_catalog.catalog()
     paths = ["era.json", "config/kunark-destination.json", "tools/kunark_catalog.py",
              "tools/kunark_destination.py", "tools/personal_era_policy.py",
@@ -48,4 +45,4 @@ if __name__ == "__main__":
     for path, digest in receipt["sources"].items():
         if policy.source_hash(ROOT / path) != digest:
             raise ValueError(f"Review changed file {path}")
-    print("Private rehearsal source pins verified. Global release remains closed.")
+    print("Reviewed release inputs match. No server state checked.")

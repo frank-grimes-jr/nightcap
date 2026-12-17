@@ -24,8 +24,10 @@ def validate(policy, root=ROOT):
         raise ValueError('Only the reviewed Classic/Kunark credential is implemented')
     if [e['level_cap'] for e in eras] != [50, 60]:
         raise ValueError('Unreviewed personal level caps')
-    if not eras[0]['release_ready'] or eras[1]['release_ready']:
-        raise ValueError('Kunark needs a reviewed complete release manifest before enablement')
+    if (any(e.get('release_ready') is not True for e in eras)
+            or eras[0]['credential'] is not None or eras[1]['credential'] != 9840
+            or eras[1].get('destination') != 'config/kunark-destination.json'):
+        raise ValueError('Missing reviewed Kunark destination or credential')
     expected_sources = {'server-mods/code/common/spell_class_catalog.h',
                         'server-mods/code/common/nightcap_aa_policy.h',
                         'server-mods/code/common/cairnwright.h'}
@@ -61,6 +63,13 @@ def check_release(policy, era, max_level=None):
         raise ValueError('Destination era lacks a reviewed complete personal-progression manifest')
     if max_level is not None and max_level != rows[era]['level_cap']:
         raise ValueError('Server level cap differs from reviewed personal-era manifest')
+
+
+    if era == 1:
+        import kunark_destination as target
+        if policy != json.loads(CONFIG.read_bytes()):
+            raise ValueError('Unreviewed Kunark policy')
+        target.verify(json.loads(target.MANIFEST.read_bytes()))
 
 
 def generate(policy):

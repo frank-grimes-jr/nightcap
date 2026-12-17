@@ -1,6 +1,6 @@
 {
   "policy_inputs": {
-    "config/kunark-destination.json": "24f1312f371d74024192f5711d82aa1ad687839965213978004b7f6719642a8a",
+    "config/kunark-destination.json": "8e20873312dd96c754c687dca8fb564449b141020808705d4e1c36655081696c",
     "docs/qa/kunark/cold_install.py": "402ccd4b6fb88c3869b4b78213fe8cf17e43fba89f51c30f2090b1d2fc387ccf",
     "docs/qa/kunark/combat.csv": "a073c4d6ec3e711f472be92205dee96549006b43a8204d94f7c29aec06f1b56e",
     "docs/qa/kunark/combat.py": "016d9c80e05bbf204e8b8fd7220c9d79c3e8768ef292571ef7ba6c82e854fc9a",
@@ -19,13 +19,13 @@
     "docs/qa/kunark/vambraces.py": "b39149710b37c1aa8d0e1d95adb15730a62cbd210ec50ebe113d6d6cdbc04e1d",
     "docs/qa/kunark/vp_conditions.py": "462e8ed86fe4931c113a8f66158397299783f1631c5ad6282cb303a69707eb3f",
     "docs/releases/quick-buff-20261112/retained-native-overlay.patch": "dd8980d6f1727be5be33cbec4935370c75d5cafec03c5f070d1e3f0ec03e86d5",
-    "era.json": "cfc3fd30d159acfa4987df49f74309b7c204e98f6845fa6fa856a8d5242ba01b",
+    "era.json": "a670ff520d0ca0b8bbb395bedbeefc37caf95c26638f47a239c0a4faada82d0e",
     "server-mods/sql/2026-12-13-kunark-epics.sql": "1b6fb10bddb95b0be2469af64f1c916eb8b8be7872488d3bbaf47ec2980b8417",
     "server-mods/sql/2026-12-13-kunark-qa-gear.sql": "bed665dc3cf204e4f4090307498bba5b9406603267ce8f403ae8463d8a17b27f",
     "server-mods/sql/2026-12-13-kunark-qa-peak.sql": "2318823388d79b36986d1187e0b6c4ef633b3e4498b38b8851f45177c0290fe5",
     "tools/kunark_catalog.py": "2daafd8711d1b2f527353c5eb96529c2019952c62222e394866f6055f275af15",
-    "tools/kunark_destination.py": "e6deaa7284b47117295f7a7fbe9b8d33c3b3b4906c48805bb89f7b997907c71c",
-    "tools/personal_era_policy.py": "788a1ff7fd53d00af458d1a3a99d24183506152dd526e9a9ad51b16615228c3d"
+    "tools/kunark_destination.py": "ca309466e348494a788823bc4f5b87887443622abee3c772776686b9821fde12",
+    "tools/personal_era_policy.py": "3e50c2d03ec2d931962a30e572139ba2098cfbec47fe968e1be06dc0758e46e8"
   },
   "sources": {
     "server-mods/code/common/dungeon_catalog.h": "79a9fff27e1a94276626498d323a64977863a8b7f27b158d3cc50cf7c4b0e023",

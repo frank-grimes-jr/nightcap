@@ -1,7 +1,7 @@
 {
-  "expansion": 0,
-  "name": "Classic",
-  "max_level": 50,
+  "expansion": 1,
+  "name": "Kunark",
+  "max_level": 60,
   "aa_open": true,
   "sympathetic_policy": "config/sympathetic-eras.json",
   "aa_policy": "config/aa-policy.json",
