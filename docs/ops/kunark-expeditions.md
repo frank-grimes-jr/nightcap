@@ -28,7 +28,7 @@ modes for the ten lists in config/kunark-expeditions.json, including pets,
 epic encounters, loot, death and corpse recovery. Hail the East Commonlands
 Waypoint Master. Compare locked, unlocked and level 55 characters. Confirm
 one recall link per discovered zone, title separation, and the VP door seal.
-Public wiki refresh and owner in-game confirmation remain pending.
+Owner in-game confirmation remains pending.
 
 ## December 17 verification
 
@@ -43,3 +43,5 @@ Karnor crystal coordinates x 373, y -74 and 123, z 2.5. Journals 9746/9747.
 Do not reuse old checksums of spawn2, spawnentry, npc_types, tasks or
 task_activities as a current baseline. Wiki source reviewed with the October
 ledger drift kept separate. Actual gameplay and public wiki refresh pending.
+
+Public guide verified in 20261217-kunark-expeditions-v2. See docs/releases/kunark-wiki-2/.

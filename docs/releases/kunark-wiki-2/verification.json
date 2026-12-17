@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "release": "20261217-kunark-expeditions-v2",
+  "previous_release": "20261217-earned-kunark-v1",
+  "files": 661,
+  "rollback_rehearsed": true,
+  "private_downloads_preserved": true,
+  "service_ids_start_times_preserved": true,
+  "nginx_reload_required": false,
+  "layout": 330,
+  "live-layout": 75,
+  "https_matches": 662,
+  "manifest_sha256": "956707db2de5eaef9944cf2e94b9e03d9131a158a7f67faf8ce665443aaa93bf"
+}

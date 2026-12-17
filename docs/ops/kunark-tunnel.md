@@ -30,7 +30,7 @@ and reopened gateway. Live zone SHA256
 All 1,957 merchant rows match the rehearsal. Verified each added item,
 spell ID, class mask and base price against the snapshot. Purchase UI and
 in-game acceptance pending. Wiki tunnel source updated. Historical refresh
-ledger drift remains and the public wiki was not republished.
+ledger drift remains.
 
 December 17 read-only audit of all 26 expansion 1 version 0 zones: no
 Instance Keeper spawns, managed catalog entries, waypoint crystal 999240
@@ -47,3 +47,5 @@ before placing Keepers. Verify both modes, public discovery and gated recall.
 Protect title 100 because global/999240.pl counts the entire catalog.
 Discovery text points to Plane of Knowledge while Waypoint Master 999239
 is in East Commonlands. No travel or instance changes in this release.
+
+Public guide verified in 20261217-kunark-expeditions-v2. See docs/releases/kunark-wiki-2/.

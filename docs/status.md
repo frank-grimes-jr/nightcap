@@ -1,3 +1,9 @@
+## December 17, 2026 - Kunark wiki published and verified
+
+20261217-kunark-expeditions-v2 covers the 16 tunnel vendors, personal access,
+Keeper resets, boss lists and waypoint coordinates. Verified 661 public files
+plus the homepage. See docs/releases/kunark-wiki-2/ for checks and exceptions.
+
 ## December 17, 2026 - Kunark expeditions and exploration (live)
 
 Ten earned dungeons, 20 journals and 26 public attunements. The original
