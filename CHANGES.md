@@ -1,3 +1,9 @@
+## December 17, 2026 - Legacy Instance Keeper recovery
+
+An existing private allocation could hide Raid and Grind and create another
+untracked instance on reset. Managed Keepers now offer a confirmed departure
+and mode selection. See docs/ops/kunark-keepers.md for verification.
+
 ## December 17, 2026 - Kunark in the patcher
 
 Published signed game channel 2026121701. Latest update covers The Road to

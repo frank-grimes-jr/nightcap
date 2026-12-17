@@ -736,30 +736,64 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 		auto run=Personal(c->CharacterID(),d->zone);
 		const bool inspecting=action=="hail" || action.rfind("hail,",0)==0 || action.rfind("hail ",0)==0 || action=="status";
 		if (inspecting) { JournalHistory(c); }
-		// Existing native allocations retain their original quest flow. Do this
-		// before Enter/Join handling, including after feature disablement.
+		// Keep old reservations reachable without invoking the Perl allocator.
+		// Reset releases only the caller's membership. Never delete the instance.
 		auto legacy=[&](uint32_t character) {
-			const auto id=database.GetInstanceID(d->zone,character,0);
-			if (!id) { return false; }
-			auto allocation=Query(fmt::format("SELECT notes FROM instance_list WHERE id={}",id));
-			return allocation.RowCount()==1 && std::string(allocation.begin()[0]).rfind("nc-dungeon:",0)!=0;
+			return Query(fmt::format(
+				"SELECT i.id,i.start_time FROM instance_list i JOIN instance_list_player p ON p.id=i.id "
+				"WHERE p.charid={} AND i.zone={} AND i.version=0 AND i.never_expires=0 "
+				"AND i.start_time+i.duration>{} AND COALESCE(i.notes,'')='' FOR UPDATE",
+				character,d->zone,Now()));
 		};
-		if (run.id.empty() && action!="claim rewards") {
-			if (legacy(c->CharacterID())) {
-				if (d->zone==760 || d->zone==113 || d->zone==186) { throw std::runtime_error("An old curated-zone allocation must expire before a curated run can begin."); }
-				return false;
+		if (run.id.empty() && action!="claim rewards" && native_id && !native_managed) {
+			const auto character=c->CharacterID();
+			Transaction tx;
+			Query("SELECT id FROM nightcap_dungeon_state WHERE id=1 FOR UPDATE");
+			auto reservation=legacy(character);
+			if (reservation.RowCount()!=1 || Strings::ToUnsignedInt(reservation.begin()[0])!=native_id) {
+				throw std::runtime_error("This reservation cannot be reset here.");
 			}
-			if (!native_managed && action=="join" && c->GetGroup()) {
-				auto leader=Query("SELECT id FROM character_data WHERE name="+Q(c->GetGroup()->GetLeaderName()));
-				if (leader.RowCount()==1 && legacy(Strings::ToUnsignedInt(leader.begin()[0]))) {
-						if (d->zone==760 || d->zone==113 || d->zone==186) { throw std::runtime_error("The leader's old curated-zone allocation must expire before a curated run can begin."); }
-					return false;
+			const auto token=fmt::format("legacy:{}:{}:{}",d->zone,native_id,reservation.begin()[1]);
+			if (action=="confirm reset") {
+				auto it=confirmations.find(character);
+				if (it==confirmations.end() || it->second.first!=token || it->second.second<std::time(nullptr)) {
+					throw std::runtime_error("Choose Reset again to confirm this reservation.");
 				}
+				confirmations.erase(it);
+				if (!enabled || !Enabled() || !StorageReady() || !CatalogReady() || zone->GetInstanceID() ||
+					c->IsDead() || c->IsEngaged() || c->IsCasting() || c->IsAIControlled() || c->IsLooting()) {
+					throw std::runtime_error("Return to the public Keeper out of combat before resetting.");
+				}
+				if (Query(fmt::format("SELECT id FROM character_corpses WHERE instance_id={} AND charid={} AND is_buried=0 FOR UPDATE",native_id,character)).RowCount()) {
+					throw std::runtime_error("Recover your corpse before leaving this instance.");
+				}
+				auto removed=Query(fmt::format("DELETE FROM instance_list_player WHERE id={} AND charid={}",native_id,character));
+				if (removed.RowsAffected()!=1) { throw std::runtime_error("Reservation changed. Hail again."); }
+				tx.Commit();
+				c->Message(Chat::White,"Reservation released. Hail again or choose %s or %s.",Saylink::Silent("raid","Raid").c_str(),Saylink::Silent("grind","Grind").c_str());
+				return true;
 			}
+			tx.Commit();
+			if (action=="enter" && d->zone!=760 && d->zone!=113 && d->zone!=186 && d->zone!=76) {
+				if (zone->GetInstanceID() || c->IsDead() || c->IsEngaged() || c->IsCasting() || c->IsAIControlled() || c->IsLooting()) { return true; }
+				const auto destination=GetZoneVersionWithFallback(d->zone,0);
+				if (!destination) { throw std::runtime_error("Dungeon destination unavailable."); }
+				c->Message(Chat::Yellow,"This old instance gives no Raid or Kunark quest credit.");
+				c->MovePC(d->zone,native_id,destination->safe_x,destination->safe_y,destination->safe_z,destination->safe_heading);
+				return true;
+			}
+			if (!enabled) { throw std::runtime_error("New dungeon runs are paused."); }
+			if (action=="reset" || action=="raid" || action=="grind") {
+				confirmations[character]={token,std::time(nullptr)+30};
+				c->Message(Chat::Yellow,"Leave your old instance? Only your access will be removed. %s, then choose a mode.",Saylink::Silent("confirm reset","Confirm Reset").c_str());
+				return true;
+			}
+			c->Message(Chat::Yellow,"Old instance active. No Kunark credit there. Choose %s for boss credit or %s for farming. %s releases your old access after confirmation.",
+				Saylink::Silent("raid","Raid").c_str(),Saylink::Silent("grind","Grind").c_str(),Saylink::Silent("reset","Reset").c_str());
+			return true;
 		}
 		if (!enabled && run.id.empty() && !native_managed && action!="claim rewards") {
-			if (d->zone==760 || d->zone==113 || d->zone==186) { throw std::runtime_error("New curated dungeon runs are paused."); }
-			return false;
+			throw std::runtime_error("New dungeon runs are paused.");
 		}
 		if (action=="claim rewards") { Claim(c); return true; }
 		if (native_managed && run.id.empty()) { c->Message(Chat::Yellow,"This managed run has expired or been retired. Earned rewards remain claimable."); return true; }
@@ -797,7 +831,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 			Query(fmt::format("DELETE FROM instance_list_player WHERE id={}",run.instance));
 			// Keep the native allocation until its original expiry. It cannot be
 			// reused while a dormant/old zone process still has this generation.
-			tx.Commit(); c->Message(Chat::White,"Run reset. Choose Raid or Grind to create a new run."); return true;
+			tx.Commit(); c->Message(Chat::White,"Run reset. Choose %s or %s to create a new run.",Saylink::Silent("raid","Raid").c_str(),Saylink::Silent("grind","Grind").c_str()); return true;
 		}
 		if (action=="raid" || action=="grind" || action=="join" || action=="enter") {
 			if (zone->GetInstanceID()) { c->Message(Chat::Yellow,"You are already inside an instance."); return true; }
