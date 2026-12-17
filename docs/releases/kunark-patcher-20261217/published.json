@@ -1,0 +1,8 @@
+{
+  "release": 2026121701,
+  "channel_sha256": "65c728c5cdcb562ccfcee5beeb2b9f17d414017c168094aae10fc10110603b55",
+  "assets_preserved": 150,
+  "services_unchanged": true,
+  "desktop_starter_guide_unchanged": true,
+  "patch_history_preserved": true
+}

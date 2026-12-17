@@ -1,5 +1,35 @@
 [
   {
+    "release": 2026121701,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Kunark is live! Earn access on each character to explore Kunark, level to 60 and unlock new spells, disciplines and epic quests."
+      },
+      {
+        "kind": "feature",
+        "text": "Before your first kill, hail the Ancient Chronicler in the East Commonlands tunnel. Accept The Road to Kunark and check your Quest window for four objectives."
+      },
+      {
+        "kind": "feature",
+        "text": "Defeat Lord Nagafen in Solusek B, Lady Vox in Permafrost and Master Yael in the public version of The Hole. For the fourth objective, defeat either Innoruuk in Hate or Cazic-Thule in Fear."
+      },
+      {
+        "kind": "feature",
+        "text": "Stay alive and within 200 units when each boss falls. Public kills and personally credited Raid kills count. Master Yael is public only. Grind kills do not count."
+      },
+      {
+        "kind": "feature",
+        "text": "Hail the Ancient Chronicler again with all four objectives complete to unlock Kunark. Each character earns access separately."
+      },
+      {
+        "kind": "fix",
+        "text": "Instance Keepers once again offer new runs, including Plane of Hate. Choose Raid or Grind to start a run and Enter to return to it."
+      }
+    ]
+  },
+  {
     "release": 2026121201,
     "date": "2026-12-12",
     "changes": [

@@ -1,3 +1,9 @@
+## December 17, 2026 - Kunark in the patcher
+
+Published signed game channel 2026121701. Latest update covers The Road to
+Kunark, boss credit, the final hail and restored keeper access. Notes only.
+See docs/releases/kunark-patcher-20261217/ for verification and recovery.
+
 ## December 17, 2026 - Instance Keepers after Kunark (live)
 
 Restore managed run creation on Classic and Kunark servers. The old Classic-only
