@@ -1,4 +1,4 @@
-## December 17, 2026 - Earned Kunark tunnel stock
+## December 17, 2026 - Earned Kunark tunnel stock (live)
 
 Append the 210 reviewed merchant assignments to their class lists. Listing
 and purchase require personal Kunark access. See docs/ops/kunark-tunnel.md.
