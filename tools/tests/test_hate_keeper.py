@@ -57,7 +57,7 @@ int main() {
     def test_entry_uses_target_zone_and_checks_access_before_writes(self):
         source=(ROOT/'server-mods/code/zone/dungeon_service.cpp').read_text()
         keeper=native.body(source,'bool Keeper(')
-        self.assertIn('KeeperDungeon(zone->GetZoneID(),zone->GetInstanceID(),keeper->GetNPCTypeID())',keeper)
+        self.assertIn('Expeditions::Keeper(zone->GetZoneID(),zone->GetInstanceID(),keeper->GetNPCTypeID())',keeper)
         self.assertIn('c->CanEnterZone(d->name,0)',keeper)
         self.assertLess(keeper.index('c->CanEnterZone(d->name,0)'),keeper.index('auto legacy='))
         self.assertIn('GetZoneVersionWithFallback(d->zone,0)',keeper)

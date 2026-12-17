@@ -1,0 +1,257 @@
+[
+  {
+    "zone": 102,
+    "short": "karnor",
+    "name": "Karnor's Castle",
+    "band": 3,
+    "keeper": 997950,
+    "bosses": [
+      {
+        "spawn": 16667,
+        "npc": 102124,
+        "name": "Hangnail"
+      },
+      {
+        "spawn": 16675,
+        "npc": 102084,
+        "name": "Construct of Sathir"
+      },
+      {
+        "spawn": 16731,
+        "npc": 102106,
+        "name": "Verix Kyloxs remains"
+      },
+      {
+        "spawn": 16786,
+        "npc": 102112,
+        "name": "Venril Sathir"
+      }
+    ]
+  },
+  {
+    "zone": 89,
+    "short": "sebilis",
+    "name": "The Ruins of Sebilis",
+    "band": 3,
+    "keeper": 997951,
+    "bosses": [
+      {
+        "spawn": 18364,
+        "npc": 89172,
+        "name": "Arch Duke Iatol"
+      },
+      {
+        "spawn": 18358,
+        "npc": 89144,
+        "name": "Emperor Chottal"
+      },
+      {
+        "spawn": 18193,
+        "npc": 89000,
+        "name": "Tolapumj"
+      },
+      {
+        "spawn": 18439,
+        "npc": 89154,
+        "name": "Trakanon"
+      }
+    ]
+  },
+  {
+    "zone": 105,
+    "short": "charasis",
+    "name": "The Howling Stones",
+    "band": 3,
+    "keeper": 997952,
+    "bosses": [
+      {
+        "spawn": 12257,
+        "npc": 105160,
+        "name": "The Undertaker Lord"
+      },
+      {
+        "spawn": 12247,
+        "npc": 105157,
+        "name": "Mortiferous Protector"
+      },
+      {
+        "spawn": 12359,
+        "npc": 105116,
+        "name": "The Crypt Feaster"
+      },
+      {
+        "spawn": 12465,
+        "npc": 105153,
+        "name": "Drusella Sathir"
+      }
+    ]
+  },
+  {
+    "zone": 103,
+    "short": "chardok",
+    "name": "Chardok",
+    "band": 3,
+    "keeper": 997953,
+    "bosses": [
+      {
+        "spawn": 21215,
+        "npc": 103085,
+        "name": "Councilman Buzdarloan III"
+      },
+      {
+        "spawn": 21199,
+        "npc": 103080,
+        "name": "Prince Selrach Di`zok"
+      },
+      {
+        "spawn": 21129,
+        "npc": 103055,
+        "name": "Queen Velazul Di`zok"
+      },
+      {
+        "spawn": 21130,
+        "npc": 103056,
+        "name": "Overking Bathezid"
+      }
+    ]
+  },
+  {
+    "zone": 90,
+    "short": "citymist",
+    "name": "The City of Mist",
+    "band": 3,
+    "keeper": 997954,
+    "bosses": [
+      {
+        "spawn": 3265793,
+        "npc": 90220,
+        "name": "Captain of the Guard"
+      },
+      {
+        "spawn": 3265706,
+        "npc": 90204,
+        "name": "Wraith of Jaxion"
+      },
+      {
+        "spawn": 3265732,
+        "npc": 90010,
+        "name": "a black reaver"
+      }
+    ]
+  },
+  {
+    "zone": 97,
+    "short": "kurn",
+    "name": "Kurn's Tower",
+    "band": 1,
+    "keeper": 997955,
+    "bosses": [
+      {
+        "spawn": 21715,
+        "npc": 97074,
+        "name": "Crackling Bones"
+      },
+      {
+        "spawn": 16837,
+        "npc": 97029,
+        "name": "a burynai flesh reaper"
+      },
+      {
+        "spawn": 16853,
+        "npc": 97075,
+        "name": "Bargynn"
+      }
+    ]
+  },
+  {
+    "zone": 88,
+    "short": "kaesora",
+    "name": "Kaesora",
+    "band": 2,
+    "keeper": 997956,
+    "bosses": [
+      {
+        "spawn": 16547,
+        "npc": 88090,
+        "name": "strathbone runelord"
+      },
+      {
+        "spawn": 16560,
+        "npc": 88089,
+        "name": "reaver of Xalgoz"
+      },
+      {
+        "spawn": 16554,
+        "npc": 88073,
+        "name": "Xalgoz"
+      }
+    ]
+  },
+  {
+    "zone": 104,
+    "short": "dalnir",
+    "name": "The Crypt of Dalnir",
+    "band": 2,
+    "keeper": 997957,
+    "bosses": [
+      {
+        "spawn": 12701,
+        "npc": 104079,
+        "name": "lumpy goo"
+      },
+      {
+        "spawn": 12750,
+        "npc": 104043,
+        "name": "gyrating goo"
+      },
+      {
+        "spawn": 12744,
+        "npc": 104077,
+        "name": "The Kly"
+      }
+    ]
+  },
+  {
+    "zone": 81,
+    "short": "droga",
+    "name": "Mines of Droga",
+    "band": 2,
+    "keeper": 997958,
+    "bosses": [
+      {
+        "spawn": 3264930,
+        "npc": 81197,
+        "name": "a goblin interrogator"
+      },
+      {
+        "spawn": 3265278,
+        "npc": 81200,
+        "name": "Soothsayer Dregzak"
+      },
+      {
+        "spawn": 3264871,
+        "npc": 81187,
+        "name": "Chief RokGus"
+      }
+    ]
+  },
+  {
+    "zone": 107,
+    "short": "nurga",
+    "name": "Mines of Nurga",
+    "band": 2,
+    "keeper": 997959,
+    "bosses": [
+      {
+        "spawn": 3264855,
+        "npc": 107179,
+        "name": "a sleeping ogre"
+      },
+      {
+        "spawn": 3264766,
+        "npc": 107171,
+        "name": "Overseer Dlubish"
+      }
+    ]
+  }
+]

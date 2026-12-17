@@ -21,7 +21,7 @@ class DungeonJournal(unittest.TestCase):
 #include <stdexcept>
 #include <string>
 #include <vector>
-#include "common/dungeon_catalog.h"
+#include "zone/kunark_expeditions.h"
 using namespace NightcapDungeon;
 enum class TaskType{Quest=2};constexpr int MAXACTIVEQUESTS=19;
 template<class...T>void LogError(const char*,T...){}
@@ -91,9 +91,9 @@ int main(){
 #include <set>
 #include <string>
 #include <vector>
-#include "common/dungeon_catalog.h"
+#include "zone/kunark_expeditions.h"
 using namespace NightcapDungeon;
-enum class Mode { Grind=0, Raid=1 };enum class TaskType{Quest=2};
+enum class TaskType{Quest=2};
 constexpr int MAXACTIVEQUESTS=19;
 namespace Chat {constexpr int Yellow=15;}
 template<class...T>void LogError(const char*,T...){}
@@ -184,7 +184,7 @@ int main(){
 #include <limits>
 #include <string>
 #include <vector>
-#include "common/dungeon_catalog.h"
+#include "zone/kunark_expeditions.h"
 enum class TaskType { Quest=2 };
 enum class TaskActivityType { None=0, Kill=2 };
 enum TaskMethodType { METHODSINGLEID=0, METHODQUEST=2 };
@@ -229,7 +229,7 @@ namespace Ashen { constexpr unsigned Task=9801;
 }
 int main() {
  using namespace NightcapDungeon;
- for (const auto &d:Dungeons) for (int mode=0;mode<2;++mode) {
+ for (const auto &d:Expeditions::Catalog) for (int mode=0;mode<2;++mode) {
   TaskInformation task;task.activity_count=d.count+1;
   ActivityState states[20];
   auto original=GetActiveElements(task.activity_information,states,task.activity_count);
@@ -240,7 +240,7 @@ int main() {
    assert(task.activity_information[i].zones=="76;186");
    assert((task.activity_information[i].zone_ids==std::vector<int>{76,186}));
   }
-  for(const auto &b:Bosses) if(b.zone==d.zone) {
+  for(const auto &b:Expeditions::Objectives) if(b.zone==d.zone) {
    const auto &a=task.activity_information[b.objective-1];
    assert(a.activity_type==TaskActivityType::Kill);
    assert(a.goal_method==METHODQUEST);
@@ -265,7 +265,7 @@ int main() {
   }
  }
  TaskInformation unrelated;unrelated.activity_count=6;unrelated.description="untouched";
- ConfigureJournalTask(9699,unrelated);ConfigureJournalTask(9700+2*DungeonCount,unrelated);
+ ConfigureJournalTask(9699,unrelated);ConfigureJournalTask(9700+2*Expeditions::Catalog.size(),unrelated);
  assert(unrelated.description=="untouched");
  TaskInformation malformed;malformed.activity_count=2;malformed.description="malformed";
  ConfigureJournalTask(9701,malformed);assert(malformed.description=="malformed");
@@ -281,6 +281,7 @@ int main() {
 #include <cassert>
 #include <string>
 #include <sstream>
+#include "common/personal_era_policy.h"
 #include <vector>
 #include <iterator>
 enum class TaskType { Quest=2 };

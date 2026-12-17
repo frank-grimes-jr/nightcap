@@ -1,3 +1,8 @@
+## December 17, 2026 - Kunark expeditions and exploration
+
+Ten earned dungeons, 20 journals and 26 public attunements. The original
+Explorer catalog remains separate. See docs/ops/kunark-expeditions.md.
+
 ## December 17, 2026 - Earned Kunark tunnel stock (live)
 
 Append the 210 reviewed merchant assignments to their class lists. Listing

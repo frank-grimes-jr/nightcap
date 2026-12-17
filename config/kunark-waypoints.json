@@ -1,0 +1,381 @@
+[
+  {
+    "id": 78,
+    "zone": "fieldofbone",
+    "crystal": [
+      1006,
+      451,
+      63.81
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 79,
+    "zone": "warslikswood",
+    "crystal": [
+      -476.0,
+      -1445.0,
+      196.46
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 81,
+    "zone": "droga",
+    "crystal": [
+      376,
+      1388,
+      2.5
+    ],
+    "keepers": [
+      [
+        368,
+        1396,
+        2.5
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 82,
+    "zone": "cabwest",
+    "crystal": [
+      751.0,
+      -791.0,
+      2.5
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 83,
+    "zone": "swampofnohope",
+    "crystal": [
+      2937.0,
+      2745.0,
+      4.18
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 84,
+    "zone": "firiona",
+    "crystal": [
+      1424.0,
+      -2384.0,
+      -3.38
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 85,
+    "zone": "lakeofillomen",
+    "crystal": [
+      3329,
+      -418,
+      111.75
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 86,
+    "zone": "dreadlands",
+    "crystal": [
+      -1956,
+      686,
+      25.56
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 87,
+    "zone": "burningwood",
+    "crystal": [
+      -837.0,
+      -4934.0,
+      199.06
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 88,
+    "zone": "kaesora",
+    "crystal": [
+      43,
+      372,
+      98.47
+    ],
+    "keepers": [
+      [
+        36,
+        376,
+        98.47
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 89,
+    "zone": "sebilis",
+    "crystal": [
+      8.0,
+      234.0,
+      38.5
+    ],
+    "keepers": [
+      [
+        -8.0,
+        234.0,
+        38.5
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 90,
+    "zone": "citymist",
+    "crystal": [
+      -862,
+      -22,
+      2.5
+    ],
+    "keepers": [
+      [
+        -870,
+        -30,
+        2.5
+      ],
+      [
+        -870,
+        22,
+        2.5
+      ]
+    ],
+    "secondary": [
+      [
+        -862,
+        30,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": 91,
+    "zone": "skyfire",
+    "crystal": [
+      -4302.0,
+      -1148.0,
+      38.66
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 92,
+    "zone": "frontiermtns",
+    "crystal": [
+      -4270.0,
+      -617.0,
+      113.76
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 93,
+    "zone": "overthere",
+    "crystal": [
+      1466.0,
+      -3508.0,
+      308.7
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 94,
+    "zone": "emeraldjungle",
+    "crystal": [
+      4656.0,
+      -1207.0,
+      0.69
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 95,
+    "zone": "trakanon",
+    "crystal": [
+      1470.0,
+      3860.0,
+      -341.97
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 96,
+    "zone": "timorous",
+    "crystal": [
+      2210.0,
+      -5384.0,
+      4.12
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 97,
+    "zone": "kurn",
+    "crystal": [
+      79,
+      -268,
+      2.5
+    ],
+    "keepers": [
+      [
+        71,
+        -276,
+        2.5
+      ],
+      [
+        -71,
+        -288,
+        2.5
+      ]
+    ],
+    "secondary": [
+      [
+        -63,
+        -280,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": 102,
+    "zone": "karnor",
+    "crystal": [
+      373,
+      -74,
+      2.5
+    ],
+    "keepers": [
+      [
+        373,
+        -90,
+        2.5
+      ],
+      [
+        373,
+        107,
+        2.5
+      ]
+    ],
+    "secondary": [
+      [
+        373,
+        123,
+        2.5
+      ]
+    ]
+  },
+  {
+    "id": 103,
+    "zone": "chardok",
+    "crystal": [
+      914,
+      -92,
+      102.47
+    ],
+    "keepers": [
+      [
+        914,
+        -108,
+        102.47
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 104,
+    "zone": "dalnir",
+    "crystal": [
+      75,
+      6,
+      2.5
+    ],
+    "keepers": [
+      [
+        87,
+        10,
+        2.5
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 105,
+    "zone": "charasis",
+    "crystal": [
+      8.0,
+      16.0,
+      -5.5
+    ],
+    "keepers": [
+      [
+        -8.0,
+        16.0,
+        -5.5
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 106,
+    "zone": "cabeast",
+    "crystal": [
+      -425.0,
+      1346.0,
+      2.5
+    ],
+    "keepers": [],
+    "secondary": []
+  },
+  {
+    "id": 107,
+    "zone": "nurga",
+    "crystal": [
+      -1803,
+      -2243,
+      2.5
+    ],
+    "keepers": [
+      [
+        -1791,
+        -2211,
+        2.5
+      ]
+    ],
+    "secondary": []
+  },
+  {
+    "id": 108,
+    "zone": "veeshan",
+    "crystal": [
+      1664,
+      32,
+      24.5
+    ],
+    "keepers": [],
+    "secondary": []
+  }
+]

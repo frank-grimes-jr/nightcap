@@ -1,3 +1,5 @@
+#include "zone/kunark_expeditions.h"
+#include "zone/nightcap_progression.h"
 #include "common/raid_augment_sources.h"
 #include "zone/dungeon_service.h"
 #include "zone/earned_titles.h"
@@ -118,7 +120,7 @@ Run ReadRun(const std::string &where, bool lock = false) {
 	if (rows.RowCount()!=1) { throw std::runtime_error("ambiguous dungeon run"); }
 	auto r=rows.begin(); Run result;
 	result.id=r[0]; result.instance=Strings::ToUnsignedInt(r[1]); result.start=Strings::ToUnsignedInt(r[2]);
-	result.dungeon=FindDungeon(Strings::ToUnsignedInt(r[3])); result.owner=Strings::ToUnsignedInt(r[4]);
+	result.dungeon=Expeditions::Lookup(Strings::ToUnsignedInt(r[3])); result.owner=Strings::ToUnsignedInt(r[4]);
 	result.mode=static_cast<Mode>(Strings::ToUnsignedInt(r[5])); result.seed=std::stoull(r[6]); result.expiry=std::stoull(r[7]);
 	if (!NightcapLoot::ValidDropID(result.id) || !result.dungeon || !result.dungeon->count ||
 		std::stoull(r[8])!=Revision || unsigned(result.mode)>1) { throw std::runtime_error("dungeon catalog mismatch"); }
@@ -138,7 +140,7 @@ bool HateAllocation(uint32_t character, uint32_t destination, bool lock=false) {
 }
 const Boss *Objective(uint32_t spawn, uint32_t npc) {
 	if (!current.dungeon) { return nullptr; }
-	for (const auto &b : Bosses) { if (b.zone==current.dungeon->zone && b.spawn==spawn && b.npc==npc) { return &b; } }
+	for (const auto &b : Expeditions::Objectives) { if (b.zone==current.dungeon->zone && b.spawn==spawn && b.npc==npc) { return &b; } }
 	return nullptr;
 }
 bool Enabled() {
@@ -210,7 +212,7 @@ void JournalHistory(Client *c) {
 			"GROUP BY r.zone_id,r.mode",c->CharacterID()));
 		auto state=c->GetTaskState();
 		for (auto row : rows) {
-			const auto d=FindDungeon(Strings::ToUnsignedInt(row[0]));
+			const auto d=Expeditions::Lookup(Strings::ToUnsignedInt(row[0]));
 			const auto mode=Strings::ToUnsignedInt(row[1]);
 			if (!d || mode>1) { continue; }
 			const auto task=9700+d->index*2+mode;
@@ -244,7 +246,7 @@ void ShowChecklist(Client *c, const Run &run) {
 	const auto remaining=run.expiry>now ? (run.expiry-now)/60 : 0;
 	c->Message(Chat::White,"%s - %s: %u/%u bosses credited, %llu minutes remaining. Open Tasks and select this run for your checklist.",
 		run.dungeon->name,run.mode==Mode::Raid ? "Raid" : "Grind",static_cast<unsigned>(done.size()),run.dungeon->count,static_cast<unsigned long long>(remaining));
-	for (const auto &b : Bosses) {
+	for (const auto &b : Expeditions::Objectives) {
 		if (b.zone==run.dungeon->zone) { c->Message(Chat::White,"[%s] %s%s",done.count(b.objective) ? "Complete" : "Required",b.name,
 			run.mode==Mode::Raid && b.final && !done.count(b.objective) ? " (unlocks after all minibosses)" : ""); }
 	}
@@ -260,8 +262,8 @@ void Process() { Vigil::Tick(); Ashen::Tick(); Highkeep::Tick(); Lantern::Tick()
 void ConfigureJournalTask(int task_id, TaskInformation &task) {
 	Vigil::Configure(task_id,task);
 	Ashen::Configure(task_id,task);
-	if (task_id<9700 || task_id>=9700+static_cast<int>(DungeonCount*2)) { return; }
-	const auto &d=Dungeons[(task_id-9700)/2];
+	if (task_id<9700 || task_id>=9700+static_cast<int>(Expeditions::Catalog.size()*2)) { return; }
+	const auto &d=Expeditions::Catalog[(task_id-9700)/2];
 	if (task.type!=TaskType::Quest || task.activity_count!=static_cast<int>(d.count+1)) { return; }
 	const bool raid=(task_id-9700)%2==1;
 	task.description="Defeat every named boss below with personal encounter credit. Open Tasks and select this run to see your checklist. "
@@ -271,7 +273,7 @@ void ConfigureJournalTask(int task_id, TaskInformation &task) {
 	task.description+=raid ? "Raid: defeat all minibosses to unlock the final boss. Enemies do not respawn." :
 		"Grind: missed bosses can be credited on later respawns.";
 	task.reward="One personal completion item per run; pending rewards remain available through the Instance Keeper.";
-	for (const auto &b : Bosses) {
+	for (const auto &b : Expeditions::Objectives) {
 		if (b.zone!=d.zone) { continue; }
 		auto &activity=task.activity_information[b.objective-1];
 		activity.activity_type=TaskActivityType::Kill;
@@ -320,7 +322,7 @@ bool Boot() {
 	current={}; healthy=true; deaths.clear(); objectives.clear(); respawns.clear(); death_times.clear(); confirmations.clear();
 	try { Lantern::Boot(); } catch (...) { Lantern::owned=zone && zone->GetInstanceVersion()==NightcapLantern::SceneVersion; Lantern::operational=false; }
 	if (Lantern::owned) { current={}; return true; }
-	if (!zone || !zone->GetInstanceID() || !FindDungeon(zone->GetZoneID())) { return true; }
+	if (!zone || !zone->GetInstanceID() || !Expeditions::Lookup(zone->GetZoneID())) { return true; }
 	try {
 		// Uninstalled feature and legacy native instances retain normal behavior.
 		auto native=Query(fmt::format("SELECT notes FROM instance_list WHERE id={}",zone->GetInstanceID()));
@@ -349,7 +351,7 @@ bool SelectSpawn(uint32_t spawn, uint32_t &npc) {
 	if (!healthy || current.expiry<=Now() || (current.mode==Mode::Raid && deaths.count(spawn))) { return false; }
 	if (Highkeep::Active() && (spawn==10156 || spawn==10109 || spawn==10210 || spawn==10132)) { return false; }
 	if (current.mode==Mode::Grind && RespawnDelay(spawn)>0) { return false; }
-	for (const auto &b : Bosses) {
+	for (const auto &b : Expeditions::Objectives) {
 		if (b.zone!=current.dungeon->zone) { continue; }
 		if (b.spawn==spawn) {
 			if (b.final && current.mode==Mode::Raid && objectives.size()+1<current.dungeon->count) { return false; }
@@ -358,13 +360,13 @@ bool SelectSpawn(uint32_t spawn, uint32_t &npc) {
 	}
 	// The canonical objective point owns every required NPC, including the final
 	// gate. Other random entries cannot bypass it or create duplicate objectives.
-	for (const auto &b : Bosses) { if (b.zone==current.dungeon->zone && b.npc==npc) { return false; } }
+	for (const auto &b : Expeditions::Objectives) { if (b.zone==current.dungeon->zone && b.npc==npc) { return false; } }
 	for (const auto &excluded : ExcludedNPCs) { if (excluded.zone==current.dungeon->zone && excluded.npc==npc) { return false; } }
 	return true;
 }
 bool RequiredSpawn(uint32_t spawn) {
 	if (!Managed()) { return false; }
-	for (const auto &b : Bosses) { if (b.zone==current.dungeon->zone && b.spawn==spawn) { return true; } }
+	for (const auto &b : Expeditions::Objectives) { if (b.zone==current.dungeon->zone && b.spawn==spawn) { return true; } }
 	return false;
 }
 uint32_t RespawnDelay(uint32_t spawn) {
@@ -380,6 +382,11 @@ void PrivateSpawns(std::vector<Spawn2Repository::Spawn2> &spawns) {
 	if (Lantern::owned) { spawns.clear(); return; }
 	if (!Managed()) { return; }
 	Highkeep::Layout(spawns);
+	if (Expeditions::Kunark(*current.dungeon)) {
+		spawns.erase(std::remove_if(spawns.begin(),spawns.end(),[](const auto &s) {
+			return s.spawngroupID==999240;
+		}),spawns.end());
+	}
 	for (auto &s : spawns) { if (RequiredSpawn(s.id)) { s._condition=0; s.cond_value=0; } }
 	const auto private_count=PrivateSpawnCount(current.dungeon->zone);
 	if (!private_count) { return; }
@@ -632,7 +639,7 @@ void JournalForRun(Client *c, const Run *selected) {
 			const auto actual=state->GetTaskActivityDoneCountFromTaskID(task,i-1);
 			if (done.count(i) && actual==0) {
 				state->UpdateTaskActivity(c,task,i-1,1,true);
-				for (const auto &b : Bosses) {
+				for (const auto &b : Expeditions::Objectives) {
 					if (b.zone==run.dungeon->zone && b.objective==i) { c->Message(Chat::Yellow,"Boss credited: %s (%u/%u required bosses). The dungeon is still in progress.",
 						b.name,static_cast<unsigned>(done.size()),run.dungeon->count); }
 				}
@@ -659,7 +666,7 @@ void Connected(Client *c) {
 		if (Managed()) {
 			auto admitted=ReadRun("r.run_id="+Q(current.id),true);
 			auto member=Query(fmt::format("SELECT character_id FROM nightcap_dungeon_members WHERE run_id={} AND character_id={}",Q(current.id),c->CharacterID()));
-			if (admitted.id.empty() || admitted.expiry<=Now() || !member.RowCount()) {
+			if ((Expeditions::Kunark(*current.dungeon) && NightcapProgression::EffectiveEra(c)<1) || admitted.id.empty() || admitted.expiry<=Now() || !member.RowCount()) {
 				tx.Commit(); c->Message(Chat::Yellow,"This dungeon run is no longer available."); c->GoToBind(); return;
 			}
 		}
@@ -686,8 +693,8 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 	if (!zone || !keeper) { return false; }
 	if (Highkeep::Action(c,keeper,action)) { return true; }
 	if (Vigil::Action(c,keeper,action) || Ashen::Action(c,keeper,action)) { return true; }
-	auto d=KeeperDungeon(zone->GetZoneID(),zone->GetInstanceID(),keeper->GetNPCTypeID());
-	if (!d) { return keeper->GetNPCTypeID()==998812 || keeper->GetNPCTypeID()==998820 || keeper->GetNPCTypeID()==998860; }
+	auto d=Expeditions::Keeper(zone->GetZoneID(),zone->GetInstanceID(),keeper->GetNPCTypeID());
+	if (!d) { return (keeper->GetNPCTypeID()>=997950 && keeper->GetNPCTypeID()<=997959) || keeper->GetNPCTypeID()==998812 || keeper->GetNPCTypeID()==998820 || keeper->GetNPCTypeID()==998860; }
 	// False means the Perl legacy implementation may mutate instance_list.
 	// Invalid input must be consumed, never translated into legacy permission.
 	if (!c || !c->Connected() || !c->ClientDataLoaded()) { return true; }
@@ -705,7 +712,10 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 			}
 			const auto destination=HateDestination(own_old,own_new,join_old);
 			if (!destination) { throw std::runtime_error("Overlapping Hate allocations require reconciliation; neither run was changed."); }
-			d=FindDungeon(destination);
+			d=Expeditions::Lookup(destination);
+		}
+		if (Expeditions::Kunark(*d) && NightcapProgression::EffectiveEra(c)<1) {
+			c->Message(Chat::Yellow,"Complete The Road to Kunark first."); return true;
 		}
 		if (d->zone==760 && action!="claim rewards" && (!Vigil::Installed() || c->GetLevel()<50)) {
 			throw std::runtime_error("Chapterhouse requires level 50 and an active curated expedition release.");
@@ -727,7 +737,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 		auto table=database.QueryDatabase(std::string("SELECT enabled FROM nightcap_dungeon_state WHERE id=1"),false);
 		if (!table.Success() || !table.RowCount()) {
 			if (d->zone==760 || d->zone==113 || d->zone==186) { throw std::runtime_error("Curated campaign storage is unavailable."); }
-			if (native_managed || Managed()) { throw std::runtime_error("Managed dungeon storage is unavailable."); }
+			if (Expeditions::Kunark(*d) || native_managed || Managed()) { throw std::runtime_error("Managed dungeon storage is unavailable."); }
 			auto installed=Query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='nightcap_dungeon_state'");
 			if (std::string(installed.begin()[0])!="0") { throw std::runtime_error("Dungeon feature state is unavailable."); }
 			return false;
@@ -881,7 +891,9 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 					Q(run.id),run.instance,run.start,d->zone,run.owner,unsigned(run.mode),run.seed,Revision,run.expiry));
 				Highkeep::Create(run);
 				Enroll(run,c->CharacterID());
-				if (run.mode==Mode::Raid) {
+				// Kunark keeps its native boss loot and personal ledger reward.
+				// No synthetic exclusive Classic item IDs beyond the existing catalog.
+				if (run.mode==Mode::Raid && !Expeditions::Kunark(*d)) {
 					const auto order=BossOrder(run.seed); const auto count=BossCount(Roll(run.seed,0,3,10000));
 					for (unsigned i=0;i<count;++i) {
 						const auto item=FinalBossItem(d->index,d->band,order[i],RollQuality(Mode::Raid,Roll(run.seed,0,10+i,10000)));

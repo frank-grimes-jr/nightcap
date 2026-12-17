@@ -50,7 +50,7 @@ int main() {
         function=native.body(source,'bool SelectSpawn(')
         native.FreeTradeTests.compile_run(self,r'''
 #include "common/dungeon_policy.h"
-#include "common/dungeon_catalog.h"
+#include "zone/kunark_expeditions.h"
 #include <set>
 #include <cassert>
 using namespace NightcapDungeon;
@@ -70,18 +70,18 @@ namespace Lantern { bool owned=false; }
 namespace Highkeep { bool rescue=false; bool Active() { return rescue; } }
 '''+function+r'''
 int main() {
- for (const auto &d : Dungeons) {
+ for (const auto &d : Expeditions::Catalog) {
   current.dungeon=&d; deaths.clear(); objectives.clear();
   for (unsigned mode=0;mode<2;++mode) {
    current.mode=Mode(mode); objectives.clear();
-   for (const auto &b : Bosses) if (b.zone==d.zone) {
+   for (const auto &b : Expeditions::Objectives) if (b.zone==d.zone) {
     uint32_t id=1;
     assert(SelectSpawn(b.spawn,id)==(!b.final || !mode));
     if (!b.final || !mode) assert(id==b.npc);
     id=b.npc; assert(!SelectSpawn(1,id));
    }
-   for (const auto &b : Bosses) if (b.zone==d.zone && !b.final) objectives.insert(b.objective);
-   for (const auto &b : Bosses) if (b.zone==d.zone && b.final) {
+   for (const auto &b : Expeditions::Objectives) if (b.zone==d.zone && !b.final) objectives.insert(b.objective);
+   for (const auto &b : Expeditions::Objectives) if (b.zone==d.zone && b.final) {
     uint32_t id=1; assert(SelectSpawn(b.spawn,id) && id==b.npc);
     deaths.insert(b.spawn); assert(SelectSpawn(b.spawn,id)==!mode); deaths.clear();
     delay=1; assert(SelectSpawn(b.spawn,id)==bool(mode)); delay=0;
