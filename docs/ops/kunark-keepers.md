@@ -62,3 +62,11 @@ copy. Wrong boss and repeat attempts changed zero rows. No player identifiers
 or operational SQL are published. Wiki review found historical drift. Existing
 mode and eligibility guidance remains applicable. Document the legacy reset
 prompt in the next player guide refresh. Zone restart only, no client update.
+
+Live legacy-keepers-20261217-v2 from 9a98d3e7d. Verified the stopped backup
+and one missed objective. The initial verifier reused the binary digest variable
+for the quest comparison and reverted the image with admissions closed. Separate
+variables verified both images without replaying the correction. Verified the
+new zone, 15 processes, caches, 722 SQL contracts, persisted counters and open
+gateway. Seven keeper and four lifecycle tests passed. Owner gameplay QA pending.
+Dungeon guide source updated, public refresh pending.

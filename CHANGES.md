@@ -1,4 +1,4 @@
-## December 17, 2026 - Legacy Instance Keeper recovery
+## December 17, 2026 - Legacy Instance Keeper recovery (live)
 
 An existing private allocation could hide Raid and Grind and create another
 untracked instance on reset. Managed Keepers now offer a confirmed departure
