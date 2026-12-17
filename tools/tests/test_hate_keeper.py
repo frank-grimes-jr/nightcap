@@ -6,6 +6,33 @@ import test_free_trade as native
 ROOT=Path(__file__).resolve().parents[2]
 
 class HateKeeper(unittest.TestCase):
+    def test_managed_runs_in_released_eras(self):
+        source=(ROOT/'server-mods/code/zone/dungeon_service.cpp').read_text()
+        gate=native.body(source,'bool Enabled()')
+        self.assertIn('WHERE id=1 AND enabled=1 AND revision={}',gate)
+        native.FreeTradeTests.compile_run(self,r'''
+#include "common/dungeon_policy.h"
+#include <cassert>
+using namespace NightcapDungeon;
+struct WorldContentService {
+ int era=0;
+ static WorldContentService *Instance() { static WorldContentService s; return &s; }
+ int GetCurrentExpansion() const { return era; }
+};
+int rows=1;
+struct Result { int RowCount() const { return rows; } };
+namespace fmt { int format(const char*,uint64_t rev) { assert(rev==Revision); return 0; } }
+Result Query(int) { return {}; }
+'''+gate+r'''
+int main() {
+ for (int era=-1;era<=10;++era) {
+  WorldContentService::Instance()->era=era;
+  for (rows=0;rows<=2;++rows)
+   assert(Enabled()==(rows==1 && (era==0 || era==1)));
+ }
+}
+''')
+
     def test_host_and_destination_are_distinct(self):
         native.FreeTradeTests.compile_run(self,r'''
 #include "common/dungeon_policy.h"

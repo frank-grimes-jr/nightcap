@@ -143,7 +143,10 @@ const Boss *Objective(uint32_t spawn, uint32_t npc) {
 }
 bool Enabled() {
 	auto r=Query(fmt::format("SELECT revision FROM nightcap_dungeon_state WHERE id=1 AND enabled=1 AND revision={}",Revision));
-	return r.RowCount()==1 && WorldContentService::Instance()->GetCurrentExpansion()==0;
+	if (r.RowCount()!=1) { return false; }
+	// This is the server era. Character admission remains in CanEnterZone.
+	const auto era=WorldContentService::Instance()->GetCurrentExpansion();
+	return era==0 || era==1;
 }
 void Enroll(const Run &run, uint32_t character) {
 	auto exists=Query(fmt::format("SELECT character_id FROM nightcap_dungeon_members WHERE run_id={} AND character_id={}",Q(run.id),character));

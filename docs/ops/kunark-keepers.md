@@ -1,0 +1,36 @@
+# Instance Keepers on Kunark
+
+December 17, 2026. Source candidate based on 87e07d3c5. Live acceptance pending.
+
+Production reported expansion 1, dungeon state enabled at revision 2026101601,
+and no active Hate allocation. East Commonlands keeper 998812 resolves to
+hateplaneb (186). Legacy 76 remains reserved for existing runs. The Classic-only
+Enabled() check returned false before a new run could reach allocation.
+server-mods/code/zone/dungeon_service.cpp now accepts server eras 0 and 1.
+Leave storage, content, level, personal admission, group and reset checks in place.
+
+## Evidence
+
+- Six test_hate_keeper*.py cases passed including the compiled gate matrix.
+- All 722 schema and content checks from the retained build matched live SQL.
+- test_dungeon_*.py had the same 11 failures on main and candidate with local
+  Docker access. The local metadata test requires Docker. All 31 passed in a
+  separate harness supplying 46b8d2ebf:era.json for historical Classic generation
+  and common/personal_era_policy.h for the extracted journal test. Neither
+  workaround changed the checkout, server configuration or deployed data.
+- Unmodified relink reproduced the live zone SHA256
+  b6e4e07455f9533ea1c17ba36d38cd8673d7df978a58cb44294fec426c5559a4.
+  Replacing only the keeper translation unit produced
+  1e456a188899262af3b1a8266d11dccdd11c2dd8407edbe940c7f42f5e146e68.
+  Retain the paired production catalog. No client, quest or SQL update.
+- Wiki refresh reported historical drift. This restores documented keeper
+  behavior without changing the player instructions or catalog.
+
+## Release and owner QA
+
+Use a closed, empty game restart with the matching zone binary. Retain the
+prior image and player data. Verify worker health and active era before reopening.
+At level 46+ in public East Commonlands near -346, -1570 hail the Hate keeper.
+Choose Raid or Grind to start, check Status and use Enter after leaving to verify
+the same run. Verify Join as a group member and rejection below level 46.
+Check an ordinary managed keeper offers both modes. Do not reset active runs.
