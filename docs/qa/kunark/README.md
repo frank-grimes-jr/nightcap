@@ -3,11 +3,12 @@
 ## December 17, 2026 - Owner-led production QA
 
 The owner requested earned access for all characters and will perform
-in-game QA. Source targets Kunark 1/60 with task 9840 required per
+in-game QA. Production now runs Kunark 1/60 with task 9840 required per
 character. The original 1,308 spell IDs, 2,112 AA ranks and Classic
 arrival merchants remain intact. Keep production at 12 zone workers.
-See docs/qa/kunark/release.md for controls. Deployment and player
-acceptance remain separate from this source change.
+GitHub dev, test and main reached 877dee66b before installation. The
+server reopened with all seven saved-state checks unchanged. See
+docs/qa/kunark/release.md for deployment and outstanding owner QA.
 
 
 ## December 16, 2026 - Signed client startup and recovery policy

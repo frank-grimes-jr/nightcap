@@ -1,5 +1,10 @@
 # The Road to Kunark live QA
 
+December 17 supersedes the Classic release restriction below. Production
+now permits earned Kunark access. See [verification and player checks](../../qa/kunark/release.md).
+
+## December 12 baseline
+
 The owner authorized live QA. Source `803faaa19` is on main and test. The
 [LocalDev receipt](local-verified.json) and [production receipt](production-verified.json)
 identify the exact release directories, manifests, binaries and independent checks.
