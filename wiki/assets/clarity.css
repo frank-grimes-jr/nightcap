@@ -85,3 +85,26 @@ body[data-page=recent-changes] .reading-time { display:none; }
 @media(max-width:760px) { .layout { display:block; }.sidebar { position:static; height:auto; padding:.5rem .75rem; }.sidebar-categories { display:block; }.sidebar-categories .side-label { display:none; }.sidebar-categories nav { display:flex; flex-wrap:wrap; gap:.25rem .75rem; }.sidebar-categories { margin:.25rem 0; }.sidebar-categories nav a { padding:.25rem; }.personal-tools { margin-top:.5rem; }.page-tabs { flex-wrap:wrap; }.page-tabs a { padding:.6rem .75rem; }.reading-layout { display:block; }.contents { width:auto; position:static; max-height:none; margin:1rem 0; }.contents ol { columns:2; }.feature-row { grid-template-columns:1fr; gap:.5rem; }.welcome-copy { padding:1.25rem; }.welcome h2 { font-size:1.5rem; }.journey-panel { grid-template-columns:1fr; }.journey-intro { border-right:0; border-bottom:1px solid var(--line); }.article-list li { grid-template-columns:1fr; gap:.25rem; }}
 @media(max-width:400px) { .contents ol { columns:1; }.page-tabs a { font-size:.8rem; padding:.6rem; }.welcome-secondary { display:block; margin:.75rem 0 0; }}
 @media print { .guide-topic>.topic-body,.change-entry>.change-body { display:block; }.archived-update { display:none; }}
+
+
+/* Let long guide titles and stat lines wrap at any text size. */
+.layout > *, .reading-layout > *, main, article, .wiki-portal, .title-row, .article-list li {min-width:0}
+article, .title-row h1, .subtitle, .contents, .article-list li {overflow-wrap:anywhere}
+.article-list li {break-inside:avoid;display:block;height:auto}
+.contents {position:static;max-height:none;overflow:visible;float:none}
+article .k-lead {background:#f2f6fa;border-left:4px solid #426989;padding:14px 18px;margin:12px 0 20px}
+.k-grid,.k-links {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin:16px 0;align-items:stretch}
+.k-links {grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px}
+.k-links a,.k-panel,.k-item {min-width:0;overflow-wrap:anywhere;border:1px solid #c8d3dc;background:#fafcfd;padding:14px 16px}
+.k-links a {text-align:center;font-weight:bold;padding:10px 8px}
+.k-links a:hover {background:#e8f1fa}
+.k-panel h3,.k-item h3 {margin:0 0 6px;font-size:17px;line-height:1.35}
+.k-panel p,.k-item p {margin:6px 0}
+.k-panel code {white-space:normal;overflow-wrap:anywhere}
+.k-item {margin:14px 0}
+.k-item dl {display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;margin:10px 0 0}
+.k-item dt,.k-item dd {margin:0;line-height:1.55}
+.k-item dt {font-weight:bold}
+.k-tag {color:#245b48;font-weight:bold}
+.k-steps li {padding:3px 0}
+@media(max-width:560px){.k-item dl {display:block}.k-item dd{margin-bottom:8px}.k-panel,.k-item{padding:12px}.contents{min-width:0;display:block}}

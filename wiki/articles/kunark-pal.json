@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-pal",
+  "title": "Paladin in Kunark",
+  "summary": "Class epic and level 51–60 learning routes for Paladin characters.",
+  "body": "<p><a href=\"kunark-classes.html\">Spells and disciplines</a> · <a href=\"kunark-epics.html\">Epic quests</a></p><h2 id=\"epic\">Epic reward</h2><h3>Paladin</h3><p><strong>Fiery Defender (Ascended)</strong></p><p>Irak Altil in the Plane of Fear. The Fiery Defender route also works in Classic. Keep your saved grip when exchanging an original.</p><p>Say <code>track fiery defender</code>. For exchanges, say <code>ascend fiery defender</code>.</p><h2 id=\"level-52\">Level 52</h2><ul><li><strong>Force</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li><li><strong>Frenzied Strength</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li></ul><h2 id=\"level-54\">Level 54</h2><ul><li><strong>Instill</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Vessel Mortyr (Cabilis East)</li><li><strong>Expel Undead</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Lord Vizaroth (Cabilis East)</li></ul><h2 id=\"level-55\">Level 55</h2><ul><li><strong>Resist Magic</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Vessel Migron (Cabilis East)</li><li><strong>Divine Favor</strong> · spell · Merchant — Drizel Maxton (Firiona Vie) / Scribe Rikik (The Rathe Mountains)</li><li><strong>Restoration</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li></ul><h2 id=\"level-56\">Level 56</h2><ul><li><strong>Yaulp III</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li><li><strong>Counteract Disease</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Grazik Plaguebringer (Cabilis East)</li></ul><h2 id=\"level-57\">Level 57</h2><ul><li><strong>Superior Healing</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li></ul><h2 id=\"level-58\">Level 58</h2><ul><li><strong>Nullify Magic</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Ellona (Butcherblock Mountains)</li><li><strong>Symbol of Naltron</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li></ul><h2 id=\"level-59\">Level 59</h2><ul><li><strong>Resurrection</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li></ul><h2 id=\"level-60\">Level 60</h2><ul><li><strong>Shield of Words</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li><li><strong>Resolution</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Serelis Dawnmere (East Commonlands)</li><li><strong>Yaulp IV</strong> · spell · Drop — judicator of Di’zok (Chardok) / a forest giant ancient (The Burning Wood)</li></ul>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

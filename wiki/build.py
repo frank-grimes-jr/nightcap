@@ -67,7 +67,7 @@ def render(title, description, body, page, category='Reference', status='Referen
 <div class="layout"><aside class="sidebar"><details class="navigation" open><summary>Wiki navigation</summary><nav aria-label="Wiki">{navigation}</nav>
 <div class="sidebar-categories"><p class="side-label">TOOLS &amp; DIRECTORIES</p><nav aria-label="Tools and directories">{category_nav}</nav></div></details>
 <div class="personal-tools" hidden><button type="button" data-open-saved>☆ Saved guides <span data-saved-count>0</span></button><button type="button" data-theme-toggle aria-pressed="false">☼ Light mode</button></div>
-<div class="era-note"><span class="side-label">THE CURRENT CHAPTER</span><strong>Classic, reimagined.</strong><span>Level cap 50 · Three classes</span><span>Solo preferred. Friends welcome.</span><a href="features.html">Discover Nightcap →</a></div></aside>
+<div class="era-note"><span class="side-label">THE CURRENT CHAPTER</span><strong><a href="kunark.html">Kunark</a></strong><span>Classic 50 · Earned cap 60</span><span>Solo preferred. Friends welcome.</span><a href="features.html">Discover Nightcap →</a></div></aside>
 <div class="page"><nav class="page-tabs" aria-label="Wiki sections">{tabs}</nav>
 <main id="content" tabindex="-1"><div class="breadcrumb"><a href="index.html">Nightcap Wiki</a><span aria-hidden="true"> / </span>{'Features' if page=='features' else 'Change Log' if page=='recent-changes' else breadcrumb}</div>
 <div class="title-row"><h1>{e(title)}</h1>{badge}</div><p class="subtitle">{e(description)}</p><div class="article-tools" hidden><button type="button" data-save-page aria-pressed="false">☆ Save this guide</button><span class="reading-time"></span></div>

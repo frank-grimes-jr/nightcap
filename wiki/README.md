@@ -1,5 +1,7 @@
 # Official Nightcap Wiki
 
+See the [December 17 production source and publication record](../docs/releases/kunark-wiki/README.md). The full repository preview includes separate unpublished work.
+
 Target: `https://wiki.nightcapgame.org/`. Publication state and host setup are in
 [the runbook](../docs/ops/nightcap-wiki.md). The private player guide remains a
 separate site. A public wiki does not grant accounts or game access.

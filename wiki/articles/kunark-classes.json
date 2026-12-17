@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-classes",
+  "title": "Kunark spells and disciplines",
+  "summary": "Find level 51–60 abilities for your three classes.",
+  "body": "<p>Choose a class for its level list. You can learn a spell or discipline when a class you hold qualifies and you reach its level. Scribe the scroll or learn the tome. A level alone does not put it in your book.</p><div class=\"k-links\"><a href=\"kunark-war.html\">Warrior</a><a href=\"kunark-clr.html\">Cleric</a><a href=\"kunark-pal.html\">Paladin</a><a href=\"kunark-rng.html\">Ranger</a><a href=\"kunark-shd.html\">Shadow Knight</a><a href=\"kunark-dru.html\">Druid</a><a href=\"kunark-mnk.html\">Monk</a><a href=\"kunark-brd.html\">Bard</a><a href=\"kunark-rog.html\">Rogue</a><a href=\"kunark-shm.html\">Shaman</a><a href=\"kunark-nec.html\">Necromancer</a><a href=\"kunark-wiz.html\">Wizard</a><a href=\"kunark-mag.html\">Magician</a><a href=\"kunark-enc.html\">Enchanter</a><a href=\"kunark-bst.html\">Beastlord</a><a href=\"kunark-ber.html\">Berserker</a></div><h2 id=\"sources\">Finding a scroll or tome</h2><p>Some abilities are sold, others come from drops or a spell exchange. A vendor may require faction or class access. The listed sellers and enemies are examples from active-era records. Stock and spawns can vary. A spell may appear under more than one class at different levels.</p><h2 id=\"aa\">Alternate advancement</h2><p>Kunark adds no new AA ranks to the existing pool. Keep class and prerequisite requirements in mind. Turn off Recommended in the AA window to see more choices. If all experience goes to AAs, lower that percentage to earn levels.</p><p><a href=\"kunark-epics.html\">Epic quests</a> · <a href=\"kunark.html\">Kunark guide</a></p>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

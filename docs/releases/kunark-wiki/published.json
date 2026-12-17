@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "release": "20261217-earned-kunark-v1",
+  "previous_release": "20261127-ascended-seven-v1",
+  "files": 661,
+  "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+  "rollback_rehearsed": true,
+  "private_downloads_preserved": true,
+  "service_ids_start_times_preserved": true,
+  "nginx_reload_required": false
+}

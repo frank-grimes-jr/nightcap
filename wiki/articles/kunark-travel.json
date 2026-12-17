@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-travel",
+  "title": "Travel in Kunark",
+  "summary": "Druid rings, keyless entrances and the zones you can visit.",
+  "body": "<p>Finish <a href=\"personal-progression.html\">The Road to Kunark</a> first. In East Commonlands, speak to <strong>Khalure Ser’Tiras</strong> in the tunnel travel area and select <strong>Dreadlands</strong> from the Druid Rings. Merrin handles city travel.</p><h2 id=\"doors\">Which keys do I need?</h2><ul><li><strong>Old Sebilis</strong> — Enter from Trakanon’s Teeth without a key.</li><li><strong>Charasis (Howling Stones)</strong> — Enter from The Overthere. The six wing doors stay unlocked.</li><li><strong>Veeshan’s Peak</strong> — Enter from Skyfire Mountains at level 55 or above. Neither Ganak’s key nor a Cipher is needed. The inner hall still has a dragon seal.</li></ul><p>You can still pursue the old key quests. A key cannot replace personal access.</p><h2 id=\"directory\">Zone directory</h2><ul><li>Cabilis East</li><li>Cabilis West</li><li>Chardok</li><li>Firiona Vie</li><li>Frontier Mountains</li><li>Kaesora</li><li>Karnor&#x27;s Castle</li><li>Kurn&#x27;s Tower</li><li>Lake of Ill Omen</li><li>Mines of Droga</li><li>Mines of Nurga</li><li>The Burning Wood</li><li>The City of Mist</li><li>The Crypt of Dalnir</li><li>The Dreadlands</li><li>The Emerald Jungle</li><li>The Field of Bone</li><li>The Howling Stones</li><li>The Overthere</li><li>The Ruins of Sebilis</li><li>The Skyfire Mountains</li><li>The Swamp of No Hope</li><li>The Warsliks Woods</li><li>Timorous Deep</li><li>Trakanon&#x27;s Teeth</li><li>Veeshan&#x27;s Peak · level 55</li></ul><p><a href=\"kunark-raids.html\">Raid targets and Veeshan’s Peak</a> · <a href=\"kunark.html\">Kunark guide</a></p>",
+  "category": "World",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

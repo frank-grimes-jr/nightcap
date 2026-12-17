@@ -1,18 +1,20 @@
 {
   "slug": "ascension",
-  "title": "Ascension quest",
-  "summary": "Reforge a supported original class epic.",
-  "body": "<p>Paladins receive Ascended Fiery Defender from their epic quest; see the free exchange for existing Defenders below. Other supported class epics use the paid recipe described here.</p>\n        <ul class=\"quest-facts\"><li><strong>Start:</strong> Epic Forgemaster, in the tunnel’s tradeskill workshop.</li><li><strong>Bring:</strong> Your supported class epic, unequipped in inventory, plus exactly 8 Essence of Ascension and 100,000 platinum.</li><li><strong>Finish:</strong> Hand in the essence and platinum together. The forge consumes the original epic and grants its Ascended version.</li><li><strong>Know before you go:</strong> Eligibility uses your starting class, not your extra classes. It supports thirteen other original class-epic weapon sets, excluding Paladin, Beastlord and Berserker. If a Ranger carries both supported epics, both are reforged. You must already have the epic and materials; this does not provide the original epic quest.</li></ul><p>See <a href=\"tunnel.html\">the tunnel guide</a> for services and <a href=\"travel.html\">travel options</a> for your next destination.</p><aside class=\"archived-update\" id=\"thj-behavior-candidate\"><p>This update is in <a href=\"recent-changes.html#ascension--thj-behavior-candidate\">Change Log →</a></p></aside>\n<h2 id=\"paladin-grip-preview\">Paladin epic — direct Ascended reward</h2><p><strong>Live testing:</strong> the Paladin epic quest awards Ascended Fiery Defender directly, without an extra essence or platinum requirement. Existing normal Defender owners can place the sword in a top-level inventory slot and say <strong>ascend fiery defender</strong> to the Epic Forgemaster for a free exchange preserving grip, augments, charges, binding, color and ornaments. Do not hand over the sword or payment. Other classes keep the paid recipe described above. New quest rewards start in 2HS; exchanged weapons keep their grip. <a href=\"equipment.html#paladin-weapon-grip\">Weapon stats and grip instructions</a>.</p>",
+  "title": "Epic Ascension",
+  "summary": "How to exchange an original epic and track a new reward.",
+  "body": "<p>Hail the <strong>Epic Forgemaster</strong> in the East Commonlands tradeskill workshop. Any held class can qualify. Complete The Road to Kunark first, except for the Paladin path. Choose the tracking phrase before finishing the quest to record new rewards in your Quest window.</p><p>Quest completions award Ascended epics directly. For an existing original, put a single matching item in a top-level inventory slot, outside a bag. Unequip it and leave combat. Say the exchange phrase to the Forgemaster. <strong>No payment or trade window is needed.</strong> If refused, check duplicates, sockets and lore conflicts. Check inventory before retrying.</p><p>For eligible epic clicks, the matching class can be in your second or third slot. Race, level and equipment requirements still apply. Keeping an epic after releasing its class does not preserve access to that class’s click.</p><h2 id=\"thj-behavior-candidate\">Find your class</h2><p><a href=\"kunark-epics.html\">Epic quests</a> lists all 16 final encounters and the exact words to use. Magicians earn their Orb from the Master of Elements.</p><h2 id=\"paladin-grip-preview\">Fiery Defender</h2><p>Paladins can say <code>ascend fiery defender</code> for the free exchange. Existing Defender grips carry over. No automatic conversion occurs.</p>",
   "category": "Quests",
   "status": "Live testing",
-  "updated": "2026-10-28",
   "sources": [
-    "index.html at origin/main 19951a8",
-    "docs/status.md at origin/main 19951a8",
-    "docs/releases/thj-behaviors-20261019/; candidate only, not deployed or owner accepted",
-    "docs/releases/thj-behaviors-20261019/deployment: owner-authorized main/server release; signed game 2026101902; gameplay and balance acceptance pending",
-    "docs/releases/wiki-clarity-20261024/README.md",
-    "docs/bazaar/seller-panel/deployed.json, evidence.json and deployment/wiki-public-verification.json; combined October26 main/runtime/client2026102601/wiki release verified, native owner acceptance open",
-    "docs/items/paladin-weapon-grip/balance/release/: approved paired release; publish only after verified runtime/client activation; owner gameplay acceptance open"
-  ]
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
 }

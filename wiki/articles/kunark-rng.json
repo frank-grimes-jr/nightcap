@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-rng",
+  "title": "Ranger in Kunark",
+  "summary": "Class epic and level 51–60 learning routes for Ranger characters.",
+  "body": "<p><a href=\"kunark-classes.html\">Spells and disciplines</a> · <a href=\"kunark-epics.html\">Epic quests</a></p><h2 id=\"epic\">Epic reward</h2><h3>Ranger</h3><p><strong>Swiftwind (Ascended) and Earthcaller (Ascended)</strong></p><p>Faelin Bloodbriar in Burning Wood and Xanuusus in North Karana. Check the journal for both blades.</p><p>Say <code>track swiftwind</code>. For exchanges, say <code>ascend swiftwind</code> or <code>ascend earthcaller</code>.</p><h2 id=\"level-51\">Level 51</h2><ul><li><strong>Ensnare</strong> · spell · Merchant — Faelira Willowbend (East Commonlands) / Raciel Sanherb (Firiona Vie)</li></ul><h2 id=\"level-55\">Level 55</h2><ul><li><strong>Resist Cold</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Vessel Grymm (Cabilis East)</li><li><strong>Chloroplast</strong> · spell · Merchant — Ellona (Butcherblock Mountains) / Vessel Migron (Cabilis East)</li></ul><h2 id=\"level-56\">Level 56</h2><ul><li><strong>Chill Sight</strong> · spell · Merchant — Selkira Nightglass (East Commonlands) / Weltria Ostriss (Erudin)</li></ul><h2 id=\"level-57\">Level 57</h2><ul><li><strong>Greater Healing</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Vessel Mortyr (Cabilis East)</li></ul><h2 id=\"level-58\">Level 58</h2><ul><li><strong>Nullify Magic</strong> · spell · Merchant — Clockwork Merchant (Ak&#x27;Anon) / Ellona (Butcherblock Mountains)</li><li><strong>Shield of Spikes</strong> · spell · Merchant — Ellona (Butcherblock Mountains) / Faelira Willowbend (East Commonlands)</li></ul><h2 id=\"level-60\">Level 60</h2><ul><li><strong>Thorncoat</strong> · spell · Merchant — Faelira Willowbend (East Commonlands) / Raciel Sanherb (Firiona Vie)</li></ul>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "kunark",
+  "title": "The Ruins of Kunark",
+  "summary": "From the East Commonlands tunnel to Phara Dar.",
+  "body": "<p class=\"k-lead\">At <strong>level 50</strong>, hail the <strong>Ancient Chronicler</strong> in East Commonlands. Accept <a href=\"personal-progression.html\">The Road to Kunark</a> before you hunt. Complete the quest on each character to enter Kunark and raise that character’s level cap to <strong>60</strong>.</p><div class=\"k-grid\"><section class=\"k-panel\"><h3><a href=\"personal-progression.html\">The Road to Kunark</a></h3><p>Start at 50. Check the four objectives and the final hail.</p></section><section class=\"k-panel\"><h3><a href=\"kunark-travel.html\">Travel and zones</a></h3><p>Find the Dreadlands ring and keyless dungeon entrances.</p></section><section class=\"k-panel\"><h3><a href=\"kunark-classes.html\">Spells and disciplines</a></h3><p>Look up your level, class and learning route.</p></section><section class=\"k-panel\"><h3><a href=\"kunark-epics.html\">Epic quests</a></h3><p>Track rewards and exchange an original epic for free.</p></section><section class=\"k-panel\"><h3><a href=\"kunark-equipment.html\">Kunark equipment</a></h3><p>Compare four qualities and find raid bonuses.</p></section><section class=\"k-panel\"><h3><a href=\"kunark-raids.html\">Raid targets and Veeshan’s Peak</a></h3><p>Choose a chest trophy and break the inner seal.</p></section></div><h2 id=\"first\">Your first trip</h2><p>After your final hail, ask Khalure in the tunnel for the Dreadlands ring. If your experience bar is standing still, check the AA window. Set some experience aside for regular levels. Your existing class choices, spellbook and AA ranks carry over.</p><p>Start with a class below. Each page lists its epic, eligible spells or combat abilities and the levels at which you can learn them. Check all three held classes.</p><div class=\"k-links\"><a href=\"kunark-war.html\">Warrior</a><a href=\"kunark-clr.html\">Cleric</a><a href=\"kunark-pal.html\">Paladin</a><a href=\"kunark-rng.html\">Ranger</a><a href=\"kunark-shd.html\">Shadow Knight</a><a href=\"kunark-dru.html\">Druid</a><a href=\"kunark-mnk.html\">Monk</a><a href=\"kunark-brd.html\">Bard</a><a href=\"kunark-rog.html\">Rogue</a><a href=\"kunark-shm.html\">Shaman</a><a href=\"kunark-nec.html\">Necromancer</a><a href=\"kunark-wiz.html\">Wizard</a><a href=\"kunark-mag.html\">Magician</a><a href=\"kunark-enc.html\">Enchanter</a><a href=\"kunark-bst.html\">Beastlord</a><a href=\"kunark-ber.html\">Berserker</a></div><h2 id=\"path\">Planning an upgrade</h2><p>For a healer, compare Healing Amount and mana on armor, then look for a casting focus. For melee, check ATK, weapon damage and delay alongside HP and resists. At 55, you can use the first three chest trophies and enter the original Veeshan’s Peak. Its six dragon trophies require 60.</p>",
+  "category": "World",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

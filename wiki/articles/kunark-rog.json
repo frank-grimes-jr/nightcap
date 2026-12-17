@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-rog",
+  "title": "Rogue in Kunark",
+  "summary": "Class epic and level 51–60 learning routes for Rogue characters.",
+  "body": "<p><a href=\"kunark-classes.html\">Spells and disciplines</a> · <a href=\"kunark-epics.html\">Epic quests</a></p><h2 id=\"epic\">Epic reward</h2><h3>Rogue</h3><p><strong>Ragebringer (Ascended)</strong></p><p>Follow the East Karana or Kithicor trail into Highpass Hold. Find Anson and summon Stanos.</p><p>Say <code>track ragebringer</code>. For exchanges, say <code>ascend ragebringer</code>.</p><h2 id=\"level-53\">Level 53</h2><ul><li><strong>Counterattack Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul><h2 id=\"level-54\">Level 54</h2><ul><li><strong>Deadeye Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul><h2 id=\"level-55\">Level 55</h2><ul><li><strong>Nimble Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul><h2 id=\"level-57\">Level 57</h2><ul><li><strong>Kinesthetics Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul><h2 id=\"level-58\">Level 58</h2><ul><li><strong>Blinding Speed Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul><h2 id=\"level-59\">Level 59</h2><ul><li><strong>Duelist Discipline</strong> · combat tome · Merchant — Scribe Florgg (The Rathe Mountains)</li></ul>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

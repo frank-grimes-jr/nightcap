@@ -1,14 +1,20 @@
 {
   "slug": "personal-progression",
-  "title": "Personal expansion progression",
-  "summary": "Earn the next expansion through a quest tracked separately for each character.",
-  "category": "Character",
+  "title": "The Road to Kunark",
+  "summary": "Level 50 • Ancient Chronicler • East Commonlands",
+  "body": "<p class=\"k-lead\"><strong>Accept the quest before killing any bosses.</strong> Hail the Ancient Chronicler in the East Commonlands tunnel and choose The Road to Kunark. Open the Quest window and confirm that the four objectives are active.</p><h2 id=\"road-to-kunark\">Four objectives</h2><ol class=\"k-steps\"><li><strong>Lord Nagafen</strong> in Nagafen’s Lair (Solusek B).</li><li><strong>Lady Vox</strong> in Permafrost.</li><li><strong>Master Yael</strong> in the public version of The Hole.</li><li><strong>Innoruuk</strong> in the Plane of Hate <strong>or Cazic-Thule</strong> in the Plane of Fear. Choose either one.</li></ol><p>Stay alive and within 200 units at the kill. Eligible public kills and personally credited Raid objectives count. Master Yael is public only. Pet-assisted kills count. Grind kills do not. Phinigel is optional.</p><h2 id=\"personal-and-server\">Return for the final hail</h2><p>When all four counters are complete, return to the Ancient Chronicler and hail again. Check for completion before leaving. If the record fails, keep the quest and hail again.</p><p>Kunark access is per character. Completion unlocks the zones, raises the cap from 50 to 60 and opens eligible class abilities as you level. It awards no immediate levels, items or AA ranks. Other characters still need their own quest.</p><h2 id=\"preserved\">If the route is still locked</h2><p>Check the journal for an unfinished objective or a missing final hail. Veeshan’s Peak also requires level 55. If your quest is recorded as complete and a route is still blocked, report the zone and message. Existing Classic spell and AA requirements still apply.</p><p>Continue to <a href=\"kunark-travel.html\">Travel and zones</a> or the <a href=\"kunark.html\">Kunark guide</a>.</p>",
+  "category": "Quests",
   "status": "Live testing",
   "sources": [
-    "docs/quests/personal-era/README.md",
-    "docs/adr/0082-personal-era-progression.md",
-    "config/personal-era-policy.json"
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
   ],
-  "body": "<p><strong>Live testing.</strong> Kunark is open for characters who finish The Road to Kunark. Each character starts with a level cap of 50.</p><h2 id=\"road-to-kunark\">The Road to Kunark</h2><p>At level 50, the Ancient Chronicler in East Commonlands offers a progression quest in the ordinary Quest window. Accept it, then defeat Nagafen, Vox, Master Yael, and either Innoruuk or Cazic-Thule. Return and hail the Chronicler to finish. Phinigel is not required.</p><p>Eligible public kills and personally credited Raid objectives can count; Yael is public-only. Stay alive and within 200 units with the quest active. Pet-assisted kills count. Grind does not.</p><h2 id=\"personal-and-server\">Your progress and the server release</h2><p>Completion is per character. Completion opens Kunark zones, raises your level cap to 60 and lets you learn eligible spells and disciplines for your held classes. If you want to gain levels, make sure some experience goes to normal leveling. There is no additional item, XP or stat reward.</p><h2 id=\"preserved\">Your existing character</h2><p>Current approved Classic spells and AAs remain available with their existing class and level requirements. Learned spells stay in your book. Custom content, item effects and sympathetic healing remain separate. The quest does not automatically grant spells or AA ranks.</p><p>Later expansions require their own reviewed content and progression requirements.</p>",
-  "updated": "2026-12-12"
+  "updated": "2026-12-17"
 }

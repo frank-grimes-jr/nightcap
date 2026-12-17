@@ -47,10 +47,8 @@ running and 12 zone workers. Image and cache SHA-256 values follow.
 Keep stopped backups and release receipts private. After play, use closed
 maintenance with forward recovery. Preserve earned inventory, tasks, XP
 and matching definitions. Do not restore an earlier character snapshot.
-LocalDev and the isolated client were not switched. The wiki sources for
-personal progression, Features and Recent changes reflect the opening.
-Wiki review still reports older catalog drift. No public wiki publication.
-Reconcile affected items, zones and loot before publishing.
+LocalDev and the isolated client were not switched. The [public wiki release](../../releases/kunark-wiki/README.md) was
+verified separately. Owner gameplay remains open.
 
 ## Owner QA
 

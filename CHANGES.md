@@ -1,5 +1,14 @@
 ## December 16, 2026 - Signed client startup and recovery policy
 
+## December 17, 2026 - Official Kunark wiki published
+
+Release 20261217-earned-kunark-v1 documents task 9840, levels 51–60,
+class progression, epic exchanges, gear, faction, travel and original
+Veeshan’s Peak. All 661 files and the root matched publicly over HTTPS.
+See docs/releases/kunark-wiki/README.md for the scoped public source,
+layout checks and rollback. No gameplay switch or client update.
+
+
 ## December 17, 2026 - Earned Kunark release policy
 
 The owner requested earned access for all characters and will perform
