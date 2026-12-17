@@ -1,6 +1,12 @@
 # Instance Keepers on Kunark
 
-December 17, 2026. Source candidate based on 87e07d3c5. Live acceptance pending.
+December 17, 2026. Production release kunark-keepers-20261217-v1 from c8e821bfb.
+Closed admissions and confirmed zero players before the stopped backup.
+Verified the running zone hash below, unchanged world, shared_memory and
+item and spell caches, unchanged player progression, inventory, spells,
+AAs, tasks and faction digests, Kunark rules and 223 Hate spawn records.
+All 15 processes passed verification and the gateway reopened. Owner
+entry, re-entry and group acceptance remain pending.
 
 Production reported expansion 1, dungeon state enabled at revision 2026101601,
 and no active Hate allocation. East Commonlands keeper 998812 resolves to

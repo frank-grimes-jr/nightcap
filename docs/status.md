@@ -1,4 +1,4 @@
-## December 17, 2026 - Instance Keepers after Kunark (candidate)
+## December 17, 2026 - Instance Keepers after Kunark (live)
 
 Restore managed run creation on Classic and Kunark servers. The old Classic-only
 check paused new Hate, Kael and Chapterhouse runs and could send other keepers
