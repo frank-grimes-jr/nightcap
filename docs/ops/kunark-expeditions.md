@@ -29,3 +29,17 @@ epic encounters, loot, death and corpse recovery. Hail the East Commonlands
 Waypoint Master. Compare locked, unlocked and level 55 characters. Confirm
 one recall link per discovered zone, title separation, and the VP door seal.
 Public wiki refresh and owner in-game confirmation remain pending.
+
+## December 17 verification
+
+Live kunark-expeditions-20261217-v1 from 90d6c5854. Stopped backup verified.
+Zone SHA256 00c20a25f04ef70f575d68094d0f0e593a0ccc4d49b23239d895fec3f61b56fc.
+17 native and catalog cases, 29 Perl checks. Insert and reversal rehearsed
+in isolated MariaDB. Verified 33 spawn/objective pairs, 20 journals with
+86 activities, 13 Keepers and 29 markers covering 26 destinations, both
+script hashes, 722 previous SQL contracts, 210 tunnel additions, unchanged
+player digests, caches, world and shared_memory, 15 processes, gateway open.
+Karnor crystal coordinates x 373, y -74 and 123, z 2.5. Journals 9746/9747.
+Do not reuse old checksums of spawn2, spawnentry, npc_types, tasks or
+task_activities as a current baseline. Wiki source reviewed with the October
+ledger drift kept separate. Actual gameplay and public wiki refresh pending.

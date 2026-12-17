@@ -1,4 +1,4 @@
-## December 17, 2026 - Kunark expeditions and exploration
+## December 17, 2026 - Kunark expeditions and exploration (live)
 
 Ten earned dungeons, 20 journals and 26 public attunements. The original
 Explorer catalog remains separate. See docs/ops/kunark-expeditions.md.
