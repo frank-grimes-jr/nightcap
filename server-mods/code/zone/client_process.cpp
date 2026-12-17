@@ -1,3 +1,4 @@
+#include "common/tunnel_kunark.h"
 #include "zone/nightcap_progression.h"
 #include "../common/item_trade_policy.h"
 #include "../common/cairnwright.h"
@@ -879,6 +880,11 @@ void Client::BulkSendMerchantInventory(int merchant_id, int npcid) {
 	for (const auto& ml : merchant_list) {
 		if (slot_id > merchant_slots) {
 			break;
+		}
+
+		if (NightcapTunnel::IsKunarkStock(merchant_id, ml.slot) && NightcapProgression::EffectiveEra(this) < 1) {
+			if (ml.slot >= slot_id) { slot_id = ml.slot + 1; }
+			continue;
 		}
 
 		auto bucket_name = ml.bucket_name;

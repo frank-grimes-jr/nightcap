@@ -1,3 +1,4 @@
+#include "common/tunnel_kunark.h"
 #include "zone/nightcap_progression.h"
 #include "common/visible_ornaments.h"
 #include "common/imitate_death.h"
@@ -14222,6 +14223,11 @@ void Client::Handle_OP_ShopPlayerBuy(const EQApplicationPacket *app)
 		}
 
 		if (mp->itemslot == ml.slot) {
+			if (NightcapTunnel::IsKunarkStock(merchantid, ml.slot) && NightcapProgression::EffectiveEra(this) < 1) {
+				Message(Chat::Yellow, "Complete The Road to Kunark before purchasing this entry.");
+				SendMerchantEnd();
+				return;
+			}
 			item_id = ml.item;
 			break;
 		}

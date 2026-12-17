@@ -1,3 +1,8 @@
+## December 17, 2026 - Earned Kunark tunnel stock
+
+Append the 210 reviewed merchant assignments to their class lists. Listing
+and purchase require personal Kunark access. See docs/ops/kunark-tunnel.md.
+
 ## December 17, 2026 - Legacy Instance Keeper recovery (live)
 
 An existing private allocation could hide Raid and Grind and create another
