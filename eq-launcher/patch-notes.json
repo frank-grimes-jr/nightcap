@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026121704,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Buy a 200-slot Sale Satchel from Bartholomew Packwell in East Commonlands. Sell All checks only that bag. Confirm the count and price before selling. Food, drink and spell supplies stay put."
+      }
+    ]
+  },
+  {
     "release": 2026121702,
     "date": "2026-12-17",
     "changes": [

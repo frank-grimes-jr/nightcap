@@ -7,17 +7,17 @@ skill-up rolls. No character or server changes. Verified all 150 public
 files and the signature. Fully exit EQ and press Play. Player QA remains open.
 See [the DEV evidence and in-game checks](ops/safe-fall/README.md).
 
-## December 17, 2026 - Sale Satchel (candidate)
+## December 17, 2026 - Sale Satchel live for QA
 
-Sell All reviews one manually filled 200-slot Sale Satchel at a merchant.
-No general inventory sale path remains in this candidate. The 30-second
-prompt shows physical units, sold and retained slots, and exact coin. Keep
-food, drink, spell components and casting focus items. Only a matching Sell
-response can commit. Packwell gains offer 23 in East Commonlands.
+Production now restricts Sell All and #sellall to the manually filled
+200-slot Sale Satchel. Packwell offers it in East Commonlands. The new
+30-second prompt shows physical units, sold and retained slots and exact
+coin. Food, drink, spell components and casting focus items stay put.
 
-The isolated 200-stack transaction, neighboring slot and failure checks
-passed. The installed game, live database, signed merchant XML and public
-wiki have not been changed by this feature. See [pairing and player checks](ops/sale-satchel.md).
+Verified supervised startup, existing item records, player state, signed
+game 2026121704 and public wiki 20261217-sale-satchel-v1. Manual merchant,
+slot 200 and relog checks remain open. See [player checks](ops/sale-satchel.md)
+and [release evidence](ops/sale-satchel-live.json).
 
 ## December 17, 2026 - Matron Restora live for QA
 

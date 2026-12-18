@@ -1,0 +1,72 @@
+{
+  "release": 2026121704,
+  "channel": "23aa18a5a81cdecd185d350474dfdb4415a5e098fc849a7d7454ea715e0666b4",
+  "merchant": {
+    "name": "Bartholomew Packwell",
+    "merchant_id": 99225,
+    "slot": 23
+  },
+  "wiki": "20261217-sale-satchel-v1",
+  "objects": 661,
+  "services_preserved": true,
+  "assets_verified": 150,
+  "assets_preserved": 149,
+  "state_matches": [
+    "aa",
+    "bag",
+    "book",
+    "currency",
+    "faction",
+    "progress",
+    "quest",
+    "rules",
+    "shared",
+    "stock",
+    "task"
+  ],
+  "previous_records": 324814,
+  "items": "e8d081245a99821a26ddc37ce51240959f67096b1e628cf7bcf4c8cc04eae194",
+  "spells": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+  "image": "sha256:de6f79ec537381bc645bf2a58135b6c02b44d5dcc29736e127178dde66c70081",
+  "workers": 15,
+  "players": 0,
+  "source": "2fefc0b207abdce97eac051a575d8c95df0dbfe1",
+  "binaries": {
+    "zone": "91336e85da0490145d35af427bbe3d61cd52ce733ef6e1ab6d330205bd7fb74f",
+    "world": "c3be4d5f85355c659d46d55dcdbd8b1addf8c36bfed88cc03165159a6c4cdfcf",
+    "shared_memory": "1d21724c7ee906d28dd35cd3bc5de626a2dd410e1b17c6ec106df865b5388992",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "rehearsal": "29f92cf94df7b9f8bef9fa6e6d2d7ad00dc0635527f4e6ad61a8b4513bb36cd3",
+  "health": "healthy",
+  "gateway_running": true,
+  "backup_verified": true,
+  "player_acceptance": "pending",
+  "previous_release": 2026121702,
+  "item_id": 900629,
+  "merchant_xml_sha256": "685836966cc66261a10eb4ee0711fdb6076eada9228d06e6933a649520656951",
+  "release_overlay_sha256": "1047e8bbd1435b89937a2b01117b177687287cc524eee31293b84608d40bb042",
+  "sql_sha256": "23d6fb87b979d30309f10e60d985b63ce89af1b906f333a4b832e34fe4de2ff8",
+  "wiki_archive_sha256": "ffa4173873d6666b7e9abbaf1165787e19f512be0c3309ab21ae1bea3ca79dd5",
+  "previous_wiki": "20261217-restora-v1",
+  "public_client": {
+    "changed_assets": 1,
+    "channel_sha256": "23aa18a5a81cdecd185d350474dfdb4415a5e098fc849a7d7454ea715e0666b4",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 150,
+    "release": 2026121704,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 300805628
+  },
+  "public_wiki": {
+    "live": true,
+    "layouts": 30,
+    "search": true,
+    "hashes": 662
+  },
+  "native_source": "2fefc0b20 plus retained release overlay",
+  "player_qa": "Manual purchase, slot 200, popup, cancellation, supply protection, sale and relog pending"
+}

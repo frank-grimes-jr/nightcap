@@ -1,7 +1,30 @@
 # Sale Satchel and confirmed bulk sales
 
-December 17, 2026. Source candidate. No deployment, client publication or
-player acceptance is implied. [Design decision](../adr/0085-sale-satchel.md).
+December 17, 2026. Live for owner QA. [Design decision](../adr/0085-sale-satchel.md)
+and [production evidence](sale-satchel-live.json). Player acceptance is pending.
+
+## Production release
+
+The owner authorized main and live testing for this release. Gameplay source
+2fefc0b20 is on main. Build from the December 16 release tree, include
+the current tunnel merchant and expedition files and retain the production
+dungeon_catalog.h overlay for HateSpawnSourceSQL and 223 Plane of Hate
+spawns. See [the retained header delta](../releases/quick-buff-20261112/retained-native-overlay.patch).
+Replacing that header with the unmodified Git copy breaks the full link.
+
+On OVH, sale-satchel-20261217-v1 rebuilt world, zone and shared_memory.
+The private cache rehearsal preserved 324,814 existing records. The release
+closed admissions, drained pending sessions and rechecked zero players.
+A clean whole-game stop preceded the verified database and cache backup.
+The new item, stock and receipt table were installed together for startup.
+Checks covered all prior items, the new 200-slot LORE bag, unchanged spells,
+player inventories, currency, progression and all 15 native workers before
+admissions reopened. The old handler must stay retired.
+
+Signed game 2026121704 updates only the merchant XML relative to 2026121702.
+It preserves the Safe Fall proxy and catalog, the rest of the 150-file
+inventory, patch history and desktop channel. 2026121703 was a private
+candidate superseded before publication. Never ship it.
 
 ## Player behavior
 
@@ -34,7 +57,7 @@ unpriced items and other ineligible goods stay put.
   `tools/client_gameplay_assets.py` and the existing proxy hook. Package
   through signed launcher delivery after the server is safe. The previous
   server still executes inventory-wide sales even with the new XML. The
-  candidate server makes the old button safe too. Restart the client through
+  live server makes the old button safe too. Restart the client through
   Play. The generated XML from the installed default measured SHA-256
   `685836966cc66261a10eb4ee0711fdb6076eada9228d06e6933a649520656951`.
 - Only a matching response for the same character session and merchant may
@@ -50,8 +73,8 @@ unpriced items and other ineligible goods stay put.
   the command or deploy a safe forward fix if needed. Never roll back to
   the broad sell-all handler. The earlier bag pricing script is historical
   and its 22-row stock guard will reject this layout.
-- Production read-only preflight found all 22 offers, no existing receipt
-  table and zero conflicting references for 900629. Recheck before activation.
+- To redeploy, recheck item references and stock before activation. Once
+  the table exists, preserve its receipts even if the offer is retired.
 
 ## Automated checks
 
@@ -80,7 +103,7 @@ reinstatement, rollback, receipt and owner checks. A full 200-row sale credited
 fixture excluded empty satchel slots and partial stacks. Merchant layout,
 free trade and LORE regressions passed.
 
-## In-game QA before promotion
+## Outstanding live QA
 
 1. Use a disposable character in East Commonlands. At Bartholomew Packwell,
    verify 22 previous offers plus Sale Satchel. Buy one, verify the actual
@@ -104,12 +127,11 @@ free trade and LORE regressions passed.
 
 ## Wiki
 
-Six article changes cover Home, Features, Commands, Equipment, Tunnel and
-Recent changes. For the current public predecessor use
-`tools/sale_satchel_wiki.py PATH_TO_PRIVATE_COPY_OF_WIKI` on a copy of
-Restora v1, which includes Kunark expeditions v2. No generated
-equipment, item-value or zone catalog entry covers Packwell's bag stock.
-The 654-page staged build and search and equipment checks passed. Three
-pre-existing language failures remain in combat and Kunark equipment.
-The older integrated wiki also built and passed its 20 wiki/refresh tests.
-Keep October 24 review drift open. No wiki publication.
+20261217-sale-satchel-v1 supersedes 20261217-restora-v1. The release used
+tools/sale_satchel_wiki.py against the verified public predecessor. Home,
+Features, Commands, Equipment, Tunnel, Recent changes and search changed.
+No numeric catalog entry covers Packwell's bag stock. The publication kept
+654 pages and 661 files. The deployment tests, public hashes, search and
+layout checks passed. The October 24 review backlog and three pre-existing
+language failures in Combat and Kunark equipment remain open. Preserve
+separate unpublished changes when preparing future guide releases.
