@@ -1,8 +1,9 @@
-## December 18, 2026 - Tunnel travel approved for live testing
+## December 18, 2026 - Kunark tunnel travel live for testing
 
-The Kunark guides and five waypoint groups passed scripted travel and
-terrain checks. Shared realm installation, [in-game checks](ops/kunark-travel.md)
-and public wiki publication remain pending. No native or client change.
+OVH runs the seven travel scripts from 2443ad8e8. All twelve zone workers
+acknowledged the quest reload. No service restart or client download.
+[Player checks](ops/kunark-travel.md) remain open. The travel guide is
+staged privately. This deployment excludes Reliquary and Fiery Defender.
 
 ## December 17, 2026 - Nightcap Recall live for QA
 

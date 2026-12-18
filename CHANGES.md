@@ -4,7 +4,7 @@ Khalure and Khaleid offer distinct Dreadlands, Skyfire Mountains and
 Emerald Jungle landings. Merrin adds Field of Bone. Require earned Kunark
 on each request and retain Khaleid's deployed level 46 Fear route.
 The Waypoint Master groups discovered destinations by continent and still
-accepts zone names. Install all seven scripts together. See the
+accepts zone names. OVH loaded all seven scripts for owner testing. See the
 [travel checks and player steps](docs/ops/kunark-travel.md).
 
 ## December 17, 2026 - Nightcap Recall live for QA

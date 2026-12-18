@@ -1,0 +1,43 @@
+{
+  "revision": "2443ad8e8af5af0881b84a4caf6af0302b4d70c6",
+  "backup": "/opt/nightcap/backups/kunark-travel-20261218-v1",
+  "waypoints": 100,
+  "kunark": 26,
+  "services": 5,
+  "processes": 15,
+  "original": {
+    "plugins/tunnel_travel.pl": "b3e9307c8fa65baaf93fb12ea4423849b063d89c604e9fd18c012a80fc216774",
+    "plugins/tunnel_residents.pl": "c730b0f15cfea215637f837839c8ab5cd6461af814cc058f3c219d712aaff062",
+    "plugins/tunnel_spires.pl": "a99e76bed1c70d033dc588f003ebf8984ed8498f171ffcba5cc67691b50abff9",
+    "quests/ecommons/Waypoint_Master.pl": "a98efd29a8791924b13f4d7048f9685f00240e38a75a774017fd2ee0e6dce4a0",
+    "plugins/tunnel_resident_data.pl": "822b694d63ed23de43b37499c644f18aae2e45d4f55258dd3d1ee943630be6c1",
+    "plugins/tunnel_spire_data.pl": "8ccbf8061b4cbc2b957a3a7f56715102973a22628af2159be56d1f2bf8a57507",
+    "plugins/tunnel_travel_data.pl": "945dd266a4ae400486571004adc4b537bac289fab2a763065cd6bd3b983de1ea"
+  },
+  "hashes": {
+    "plugins/tunnel_resident_data.pl": "c02484323fe88c1f2ec2d40d8d3996e797c0ec6e0ad3d60f039995d08b7bf84b",
+    "plugins/tunnel_residents.pl": "3c2107607768485c50f8c6248ad7d51381f949853a35ec0a482faf8018dd4c91",
+    "plugins/tunnel_spire_data.pl": "6311bf0bba5405ec9122ec523de9b1b232c66b04bf6617a3481eb2b0d8360db8",
+    "plugins/tunnel_spires.pl": "50c8da73b0644f472ebf4e1ae9a6da9a7bdecdc45e3ae2a858f19273bc266a73",
+    "plugins/tunnel_travel.pl": "cdb08a5962ff3823f29b134961ac41157066c13a575796ea9f8ba4906fccce7a",
+    "plugins/tunnel_travel_data.pl": "c1ed0b2be22f4d71990657d1bf2ac1e6ca7c207e35728efe53840511719b8942",
+    "quests/ecommons/Waypoint_Master.pl": "7e5dd8296cf7b6d86c46871b676a23bf7e992c5419e46ced10e4aff1ebd69d7e"
+  },
+  "players_before": 0,
+  "since": "2026-12-18T18:33:02.813138+00:00",
+  "acknowledgments": 12,
+  "errors": 0,
+  "unchanged": true,
+  "reset_timers": false,
+  "installed_tests": 93,
+  "verified_utc": "2026-12-18T18:33:10.053637+00:00",
+  "followup": {
+    "checked_utc": "2026-12-18T18:34:15.146685+00:00",
+    "acknowledgments": 12,
+    "errors": 0,
+    "unchanged": true,
+    "wiki": "releases/20261217-recall-v1"
+  },
+  "player_acceptance": "pending",
+  "public_wiki": "private travel updates only"
+}

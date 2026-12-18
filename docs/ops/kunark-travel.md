@@ -1,8 +1,28 @@
 # East Commonlands travel
 
-December 18, 2026. Approved for live testing from d58087480. Apply travel
-alone to the Recall release. Keep Reliquary and Fiery Defender on test.
-Server activation, player acceptance and wiki publication are separate.
+December 18, 2026. OVH live for owner testing from main 2443ad8e8,
+isolated from d58087480. Reliquary and Fiery Defender were excluded.
+[Deployment receipt](kunark-travel-live.json). Player acceptance remains open.
+
+## Production verification
+
+The live era ceiling was 1. Verified four NPC bindings, all 100 destinations,
+the four terrain hashes, six source spells and door 2055. The first private
+fixtures lacked the directory settings and the global crystal quest. Both
+were included before activation. The staged and installed Perl checks
+each passed 93 assertions. No SQLite installation on the host was required.
+
+The operator took the deployment and GM locks and verified zero players.
+It retained the exact originals and candidates under
+/opt/nightcap/backups/kunark-travel-20261218-v1. All seven
+host and container hashes matched. At 2026-12-18T18:33:02.813138+00:00 the
+operator sent the supported Quest 22 reload without resetting timers.
+Observed 12 acknowledgments and zero quest errors. The follow-up verified
+all five services and fifteen native process lifetimes unchanged.
+
+For recovery compare all seven current files to the receipt before swapping
+the retained originals under the same locks. Stop on any later changes.
+Repeat the no-timer-reset reload and verify health. Preserve all player state.
 
 ## What changes
 
@@ -104,13 +124,13 @@ Geometry checks cannot establish visible placement or combat safety.
 ## Wiki review
 
 Stage tools/kunark_travel_wiki.py against a fresh private copy of the
-current guide. Keep the test labels until a verified deployment. The Git
+current guide. The copy reflects installed routes for live testing. The Git
 mirror lacks the two Kunark articles. Do not publish its older site build.
 
-The Recall 20261217-recall-v1 receipt matched all 661 files. Against the
-private Reliquary guide with and without Fiery Defender, the travel update
-changes only Home, Features, Tunnel,
-Travel, Waypoints, Kunark, Travel in Kunark, Change Log and search. No
+The Recall 20261217-recall-v1 receipt matched all 661 files. The private
+main build excludes the other test features. Travel changes only Home,
+Features, Tunnel, Travel, Waypoints, Kunark, Travel in Kunark, Change Log
+and search. The public guide remains on Recall v1. No
 commands, catalog values, zone pages, items or client instructions change.
 The 654-page guide built and the wiki, refresh, search and equipment tests
 passed. Three existing language failures in Combat and Kunark equipment
