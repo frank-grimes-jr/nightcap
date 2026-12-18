@@ -7,8 +7,8 @@ sub tunnel_spire_hail {
     return unless $client->GetZoneID()==22 && $client->GetInstanceID()==0;
     my $distance=($client->GetX()-$npc->GetX())**2+($client->GetY()-$npc->GetY())**2+($client->GetZ()-$npc->GetZ())**2;
     return if $distance>10000;
-    my $era=quest::get_rule('Expansion:CurrentExpansion');
-    unless (defined $era && $era =~ /\A\d+\z/ && $era<=30) {
+    my $era=plugin::tunnel_travel_era($client);
+    unless (defined $era) {
         quest::say('The paths are uncertain just now. Please try again later.'); return;
     }
     my @routes=grep { $_->{era}<=$era && $_->{min_level}<=$client->GetLevel() } @{plugin::tunnel_spire_catalog()};

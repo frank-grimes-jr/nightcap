@@ -1,3 +1,9 @@
+## December 18, 2026 - Tunnel travel test candidate
+
+The Kunark guides and five waypoint groups passed scripted travel and
+terrain checks. Shared realm installation, [in-game checks](ops/kunark-travel.md)
+and public wiki publication remain pending. No native or client change.
+
 ## December 18, 2026 - Fiery Defender test candidate
 
 Kirak Vil, the Freeport water step and the Keeper's graveyard placement

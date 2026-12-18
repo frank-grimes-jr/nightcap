@@ -38,6 +38,7 @@ if (defined $runtime) {
     do $main::travel_plugin or die $@ || $!;
     package quest;
     our @said;
+    sub get_rule { 0 }
     sub say { push @said,$_[0]; }
     sub saylink { return '['.$_[0].']'; }
     package TravelNPC;

@@ -1,3 +1,12 @@
+## December 18, 2026 - Kunark tunnel travel and waypoint menus
+
+Khalure and Khaleid offer distinct Dreadlands, Skyfire Mountains and
+Emerald Jungle landings. Merrin adds Field of Bone. Require earned Kunark
+on each request and retain Khaleid's deployed level 46 Fear route.
+The Waypoint Master groups discovered destinations by continent and still
+accepts zone names. Install all seven scripts together. See the
+[travel checks and player steps](docs/ops/kunark-travel.md).
+
 ## December 18, 2026 - Fiery Defender and The Hole
 
 Kirak Vil engages the Paladin who speaks the challenge. Both water quests

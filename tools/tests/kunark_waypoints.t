@@ -20,6 +20,7 @@ our ($client,$npc,$zonesn,$instanceid,$text,$name,$level,$era,$earned,$found,$to
     sub rows_affected {1}
     sub fetch_hashref {
         my $s=shift;
+        return {earned=>$main::earned} if $s->{q}=~/COUNT.*completed_tasks/;
         return $main::earned ? {ok=>1} : undef if $s->{q}=~/completed_tasks/;
         if ($s->{q}=~/LOWER/) {
             $main::sql=$s->{q};
@@ -28,6 +29,9 @@ our ($client,$npc,$zonesn,$instanceid,$text,$name,$level,$era,$earned,$found,$to
         }
         return {found=>$main::found,total=>$main::total};
     }
+    package plugin;
+    do "$FindBin::Bin/../../server-mods/plugins/personal_era.pl" or die $@||$!;
+    do "$FindBin::Bin/../../server-mods/plugins/tunnel_travel.pl" or die $@||$!;
     package quest;
     sub get_rule {$main::era}
     sub enabletitle {$main::title=$_[0]}
