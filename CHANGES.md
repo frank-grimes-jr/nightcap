@@ -1,3 +1,13 @@
+## December 18, 2026 - Fiery Defender and The Hole
+
+Kirak Vil engages the Paladin who speaks the challenge. Both water quests
+use held Paladin membership. Move Keeper of the Tombs to the west graveyard
+and preserve the public checkpoint and timers. Pair the three Lua scripts
+with the Kunark bindings, guarded SQL and corrected optional map labels.
+The [zone audit](docs/quests/fiery-defender/AUDIT.md) documents remaining
+population differences. [Activation and QA](docs/quests/fiery-defender/README.md)
+are pending. No shared gameplay deployment or guide publication.
+
 ## December 18, 2026 - Packwell's Reliquary for test
 
 Packwell offers a dedicated 40-slot click-item bag. The Clickies window

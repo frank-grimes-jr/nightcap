@@ -1,3 +1,12 @@
+## December 18, 2026 - Fiery Defender test candidate
+
+Kirak Vil, the Freeport water step and the Keeper's graveyard placement
+passed isolated checks. Both shared environments retain their old content.
+Review the [installation and player tests](quests/fiery-defender/README.md)
+and the [Hole audit](quests/fiery-defender/AUDIT.md) before activation.
+Private guide and map updates are staged. The rest of the hybrid population
+is unchanged, including other epic placements and expedition objectives.
+
 ## December 18, 2026 - Packwell's Reliquary test candidate
 
 The 40-slot Reliquary includes click shortcuts, a persistent journal

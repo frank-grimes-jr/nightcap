@@ -1,0 +1,36 @@
+{
+  "files": {
+    "points.tsv": "5d5aa1e28b486d25fdec812da1eb057f681f7a3dfa3b0276036422e975fe3bd6",
+    "grids.tsv": "7c6ce8e24faa017aa324ae12ed081d4ce994690a75713859cbb422d2548a099d",
+    "reference.html": "f9d2ef0450f07123ee2853276b805179e8adae6f6e0ceeca65d9a3ad5d24e436"
+  },
+  "points": 524,
+  "reference": 370,
+  "gated": [
+    15837,
+    15983,
+    16074,
+    16076,
+    16077
+  ],
+  "results": {
+    "same names": 106,
+    "different": 68,
+    "unpaired": 233,
+    "partial": 115,
+    "service": 2
+  },
+  "unpaired_reference": 81,
+  "active_routes": 57,
+  "patrol_points": 57,
+  "waypoints": 3125,
+  "short_routes": [],
+  "pool_totals": {
+    "100": 524
+  },
+  "paired_by_radius": {
+    "5": 273,
+    "12": 289,
+    "25": 304
+  }
+}

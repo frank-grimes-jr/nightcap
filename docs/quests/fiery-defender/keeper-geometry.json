@@ -1,0 +1,416 @@
+{
+  "map": {
+    "map": "/tmp/nightcap-master-yael-geometry-20261206-v1/hole.map",
+    "points": [
+      {
+        "label": "home-16075",
+        "samples": [
+          {
+            "dx": 0.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -671.71875,
+            "headroom": 80.0
+          },
+          {
+            "dx": 4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -671.71875,
+            "headroom": 80.0
+          },
+          {
+            "dx": -4.0,
+            "dy": 0.0,
+            "ground_hit": true,
+            "ground_z": -671.71875,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": 4.0,
+            "ground_hit": true,
+            "ground_z": -671.71875,
+            "headroom": 80.0
+          },
+          {
+            "dx": 0.0,
+            "dy": -4.0,
+            "ground_hit": true,
+            "ground_z": -671.71875,
+            "headroom": 80.0
+          }
+        ],
+        "x": 567.0,
+        "y": 803.0,
+        "z": -670.0
+      }
+    ],
+    "segments": [
+      {
+        "blocked": false,
+        "from": [
+          591,
+          793,
+          -663
+        ],
+        "label": "[591, 793, -667]",
+        "to": [
+          567,
+          803,
+          -666
+        ]
+      },
+      {
+        "blocked": true,
+        "from": [
+          576,
+          734,
+          -665
+        ],
+        "label": "[576, 734, -669]",
+        "to": [
+          567,
+          803,
+          -666
+        ]
+      },
+      {
+        "blocked": true,
+        "from": [
+          591,
+          754,
+          -663
+        ],
+        "label": "[591, 754, -667]",
+        "to": [
+          567,
+          803,
+          -666
+        ]
+      },
+      {
+        "blocked": false,
+        "from": [
+          570,
+          805,
+          -664
+        ],
+        "label": "[570, 805, -668]",
+        "to": [
+          567,
+          803,
+          -666
+        ]
+      }
+    ]
+  },
+  "routes": [
+    [
+      {
+        "complete": true,
+        "direction": "outward",
+        "label": "home-16075",
+        "length": 26.172504425048828,
+        "nodes": [
+          {
+            "position": [
+              591.0,
+              793.0,
+              -667.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      },
+      {
+        "complete": true,
+        "direction": "return",
+        "label": "home-16075",
+        "length": 26.172504425048828,
+        "nodes": [
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              591.0,
+              793.0,
+              -667.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      }
+    ],
+    [
+      {
+        "complete": true,
+        "direction": "outward",
+        "label": "home-16075",
+        "length": 74.36161804199219,
+        "nodes": [
+          {
+            "position": [
+              576.0,
+              734.0,
+              -669.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.8375244140625,
+              792.925048828125,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.03759765625,
+              799.3250122070312,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      },
+      {
+        "complete": true,
+        "direction": "return",
+        "label": "home-16075",
+        "length": 74.36161041259766,
+        "nodes": [
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.03759765625,
+              799.3250122070312,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.8375244140625,
+              792.925048828125,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              576.0,
+              734.0,
+              -669.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      }
+    ],
+    [
+      {
+        "complete": true,
+        "direction": "outward",
+        "label": "home-16075",
+        "length": 57.18971252441406,
+        "nodes": [
+          {
+            "position": [
+              591.0,
+              754.0,
+              -667.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.03759765625,
+              799.3250122070312,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      },
+      {
+        "complete": true,
+        "direction": "return",
+        "label": "home-16075",
+        "length": 57.18971252441406,
+        "nodes": [
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              575.03759765625,
+              799.3250122070312,
+              -671.346435546875
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              591.0,
+              754.0,
+              -667.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      }
+    ],
+    [
+      {
+        "complete": true,
+        "direction": "outward",
+        "label": "home-16075",
+        "length": 4.123105525970459,
+        "nodes": [
+          {
+            "position": [
+              570.0,
+              805.0,
+              -668.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      },
+      {
+        "complete": true,
+        "direction": "return",
+        "label": "home-16075",
+        "length": 4.123105525970459,
+        "nodes": [
+          {
+            "position": [
+              567.0,
+              803.0,
+              -670.0
+            ],
+            "teleport": false
+          },
+          {
+            "position": [
+              570.0,
+              805.0,
+              -668.0
+            ],
+            "teleport": false
+          }
+        ],
+        "partial": false,
+        "stuck": false,
+        "teleports": 0
+      }
+    ]
+  ],
+  "approaches": [
+    [
+      591,
+      793,
+      -667
+    ],
+    [
+      576,
+      734,
+      -669
+    ],
+    [
+      591,
+      754,
+      -667
+    ],
+    [
+      570,
+      805,
+      -668
+    ]
+  ],
+  "hashes": {
+    "map_sha256": "0ef90649ca040a99aa2bee06864a68e9e3e65d41a081e903723ec0d935252e93",
+    "nav_sha256": "7d646ad734f05d86bb7ae829c6255d7f7e4ed4470770456ac7770e09e3fde399",
+    "map_probe_sha256": "02e84903a678cd319d6b3a1b5d1b7701b6383f4f5d95e82d63d995563b6c6484",
+    "nav_probe_sha256": "f96be9e802ed4fc9dbba6c286205545652bc8bf0bbf78f863759f9979c71b236"
+  },
+  "coverage": {
+    "home": 524,
+    "home-review": 5,
+    "grid": 3125,
+    "grid-review": 53
+  }
+}

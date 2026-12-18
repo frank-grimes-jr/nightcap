@@ -1,0 +1,525 @@
+spawn	loc_y	loc_x	loc_z	grid	waypoints	pool_total	nightcap_names	result	distance	reference_names
+15699	557.0	-1013.0	-76.88	0	0	100	an_elemental_warrior	same names	2.34	an_elemental_warrior
+15700	435.0	-551.0	-76.88	0	0	100	an_elemental_warrior	different	2.34	a_rock_golem
+15701	441.25	-549.75	-76.88	0	0	100	an_elemental_warrior	unpaired	-	-
+15702	461.0	-970.0	-78.88	0	0	100	an_elemental_warrior	same names	2.34	an_elemental_warrior
+15703	461.0	-1013.0	-78.88	0	0	100	an_elemental_warrior	same names	2.34	an_elemental_warrior
+15704	339.0	-291.0	-192.0	0	0	100	an_elemental_warrior	different	1.41	an_elemental_visier
+15705	406.0	-972.0	-79.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior	partial	1.8	an_elemental_warrior
+15706	424.0	-332.0	-192.0	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15707	345.0	-931.0	-94.88	0	0	100	an_elemental_warrior	different	2.34	an_elemental_crusader
+15708	313.0	-929.0	-96.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior	partial	1.8	an_elemental_warrior
+15709	347.0	-734.0	-106.88	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15710	453.0	-724.0	-104.5	0	0	100	an_elemental_channeler|an_elemental_monstrosity|an_elemental_warrior	different	1.8	an_elemental_crusader
+15711	274.0	-332.0	-192.0	0	0	100	an_elemental_channeler|an_elemental_monstrosity|an_elemental_warrior	partial	1.41	an_elemental_channeler
+15712	427.0	-723.0	-103.88	0	0	100	an_elemental_monstrosity|an_elemental_warrior	different	2.34	a_rock_golem
+15713	478.0	-595.0	-77.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior	different	1.8	an_elemental_crusader
+15714	406.0	-594.0	-77.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior|an_elemental_wizard|bejeweled_elemental|gibartik|stonegrinder_minion	partial	1.8	an_elemental_crusader|stonegrinder_minion
+15715	347.0	-339.0	-192.0	0	0	100	an_elemental_monstrosity|an_elemental_warrior|an_elemental_wizard|bejeweled_elemental|gibartik|stonegrinder_minion	partial	1.41	an_elemental_wizard
+15716	453.0	-310.0	-76.88	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15717	428.0	-256.0	-98.88	0	0	100	a_flighty_fiend|an_elemental_harvester|an_elemental_monstrosity|an_elemental_warrior	different	2.34	an_elemental_crusader
+15718	381.0	-129.0	-212.5	0	0	100	a_flighty_fiend|an_elemental_harvester|an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15719	455.0	-322.0	-192.0	0	0	100	a_flighty_fiend|an_elemental_harvester|an_elemental_monstrosity|an_elemental_warrior	partial	1.41	a_flighty_fiend
+15720	360.0	-283.0	-106.88	0	0	100	a_ratman_warrior|an_elemental_channeler|an_elemental_warrior|slizik_the_mighty	partial	2.34	an_elemental_channeler
+15722	482.0	-256.0	-100.88	0	0	100	a_ratman_warrior|an_elemental_channeler|an_elemental_warrior|slizik_the_mighty	different	2.34	an_elemental_crusader
+15723	507.0	-341.0	-106.88	0	0	100	a_ratman_warrior|an_elemental_channeler|an_elemental_warrior|slizik_the_mighty	unpaired	-	-
+15724	372.0	-85.0	-211.88	0	0	100	a_ratman_warrior|an_elemental_channeler|an_elemental_warrior|slizik_the_mighty	partial	2.91	a_ratman_guard|a_ratman_warrior|slizik_the_mighty
+15725	476.0	-262.0	-192.0	0	0	100	a_ratman_warrior|an_elemental_channeler|an_elemental_warrior|slizik_the_mighty	unpaired	-	-
+15726	340.0	-250.0	-107.5	0	0	100	an_elemental_crusader|an_elemental_deceiver|an_elemental_monstrosity|an_elemental_warrior	partial	1.8	an_elemental_deceiver
+15727	432.88	-993.13	-78.9	1	563	100	an_elemental_warrior	unpaired	-	-
+15728	492.5	-281.38	-88.88	2	51	100	an_elemental_warrior	unpaired	-	-
+15729	260.88	-210.38	-187.9	3	47	100	an_elemental_warrior	unpaired	-	-
+15730	-195.0	214.38	-293.88	0	0	100	tzitzi_the_crazed	unpaired	-	-
+15731	614.0	-152.0	-232.75	0	0	100	a_citybound_spirit	unpaired	-	-
+15732	521.0	-210.0	-222.5	0	0	100	a_citybound_spirit	different	1.12	a_rock_golem
+15733	543.0	-211.0	-230.75	0	0	100	a_citybound_spirit	unpaired	-	-
+15734	554.0	-168.0	-230.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	different	1.03	an_elemental_crusader
+15735	593.0	-110.0	-232.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	unpaired	-	-
+15736	573.0	-152.0	-232.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	unpaired	-	-
+15737	514.0	-159.0	-230.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	unpaired	-	-
+15738	572.0	-243.0	-232.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	unpaired	-	-
+15739	616.0	-222.0	-232.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	partial	1.03	a_rock_golem
+15740	496.0	-224.0	-218.75	0	0	100	a_citybound_spirit|a_rock_golem|gibartik|stonegrinder_minion	partial	1.03	a_rock_golem
+15741	572.0	-200.0	-232.75	0	0	100	a_citybound_spirit	unpaired	-	-
+15742	246.63	-175.63	-209.9	4	47	100	an_elemental_crusader	unpaired	-	-
+15743	739.75	536.25	-679.25	5	50	100	a_broken_construct	unpaired	-	-
+15744	532.88	817.63	-682.75	6	58	100	a_broken_construct	unpaired	-	-
+15745	365.0	513.25	-639.3	7	33	100	a_broken_construct	unpaired	-	-
+15746	1057.25	506.88	-604.25	8	54	100	a_broken_construct	unpaired	-	-
+15747	641.0	535.0	-657.0	0	0	100	a_templebound_spirit|a_wanderer|commander_yarik	partial	0.0	a_wanderer|commander_yarik
+15748	641.0	511.0	-657.0	0	0	100	a_templebound_spirit|a_wanderer	partial	0.0	a_wanderer|commander_yarik
+15749	333.75	475.88	-638.8	9	46	100	a_broken_construct	unpaired	-	-
+15750	196.38	513.0	-611.25	10	53	100	a_broken_construct	unpaired	-	-
+15751	842.0	706.38	-849.25	11	57	100	a_broken_construct	different	4.12	a_rock_golem
+15752	1025.88	506.75	-604.25	12	66	100	a_broken_construct	unpaired	-	-
+15753	92.63	77.38	-345.38	13	51	100	a_destroyed_construct|an_elemental_capturer	unpaired	-	-
+15754	83.5	-146.5	-275.38	14	62	100	a_destroyed_construct|an_elemental_capturer	partial	4.57	an_elemental_capturer
+15755	-30.0	-76.0	-293.38	0	0	100	a_destroyed_construct|an_elemental_capturer	different	5.63	an_elemental_warrior
+15756	-20.0	415.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city|an_elemental_visier	partial	1.07	an_elemental_visier
+15757	-131.0	297.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city|an_elemental_visier	partial	1.07	a_rock_golem
+15758	71.0	516.0	-322.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city|an_elemental_visier	unpaired	-	-
+15759	25.0	581.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city|an_elemental_visier	unpaired	-	-
+15760	47.0	577.0	-398.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city|an_elemental_visier	different	0.63	an_elemental_channeler
+15761	9.75	797.0	-373.63	15	8	100	a_spirit_of_the_old_city	different	4.58	a_rock_golem
+15762	-6.88	485.0	-346.63	16	9	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.95	a_rock_golem
+15763	202.88	835.25	-471.38	17	52	100	a_broken_construct	unpaired	-	-
+15764	538.38	745.88	-681.25	18	42	100	a_broken_construct	different	4.23	an_elemental_harvester|stonesoul_the_unmoving
+15765	1001.5	548.38	-640.3	19	67	100	a_broken_construct	unpaired	-	-
+15766	660.88	888.88	-737.25	20	59	100	a_broken_construct	unpaired	-	-
+15767	836.63	1023.13	-821.25	21	52	100	a_broken_construct	unpaired	-	-
+15768	182.0	321.0	-347.63	0	0	100	a_spirit_of_the_old_city	different	0.37	an_elemental_crusader
+15769	134.63	976.13	-415.4	22	48	100	a_ruined_construct	different	11.84	an_elemental_channeler
+15770	-173.88	219.38	-291.38	23	49	100	a_ruined_construct	unpaired	-	-
+15771	147.75	713.5	-345.4	24	55	100	a_ruined_construct	unpaired	-	-
+15772	-77.5	-10.0	-345.4	25	50	100	a_destroyed_construct	unpaired	-	-
+15773	92.5	217.13	-331.38	26	60	100	a_destroyed_construct	unpaired	-	-
+15774	222.88	-2.5	-344.38	27	61	100	a_destroyed_construct	unpaired	-	-
+15775	133.75	42.88	-345.38	28	59	100	a_destroyed_construct	unpaired	-	-
+15776	-77.88	42.13	-345.38	29	53	100	a_destroyed_construct	unpaired	-	-
+15777	307.13	421.5	-330.38	30	56	100	a_destroyed_construct	unpaired	-	-
+15778	29.0	-11.0	-275.38	0	0	100	a_destroyed_construct	different	8.16	an_elemental_warrior
+15779	63.0	104.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15780	-90.0	-45.0	-315.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15781	231.0	91.0	-326.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15782	50.139	268.272	-382.716	31	53	100	a_ratman_guard	unpaired	-	-
+15783	-94.0	18.0	-315.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15784	-111.0	149.0	-315.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15785	62.0	-62.0	-231.63	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15786	-99.0	76.0	-315.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15787	-120.0	65.0	-346.63	0	0	100	a_spirit_of_the_ruins|an_elemental_harvester|stonesoul_the_unmoving	partial	1.07	an_elemental_harvester
+15788	121.0	209.0	-332.63	0	0	100	a_spirit_of_the_ruins|an_elemental_harvester|stonesoul_the_unmoving	unpaired	-	-
+15789	-120.0	88.0	-346.63	0	0	100	a_spirit_of_the_ruins|an_elemental_capturer|muck_covered_elemental|rocksoul	partial	1.07	an_elemental_capturer
+15790	-166.0	0.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15791	-104.0	-74.0	-290.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15792	-73.88	-106.0	-275.38	32	8	100	a_destroyed_construct|a_flighty_fiend	unpaired	-	-
+15793	-7.0	5.0	-275.38	0	0	100	a_destroyed_construct|a_flighty_fiend	partial	3.95	a_flighty_fiend
+15794	-53.0	-95.0	-299.38	0	0	100	a_destroyed_construct|a_flighty_fiend	unpaired	-	-
+15795	-9.0	-245.88	-275.38	33	5	100	a_destroyed_construct|a_rock_golem|an_elemental_capturer	different	3.59	a_flighty_fiend
+15796	-74.0	-62.0	-273.63	0	0	100	a_destroyed_construct|a_rock_golem|an_elemental_capturer	partial	1.97	an_elemental_capturer
+15797	-8.0	-72.0	-293.38	0	0	100	a_destroyed_construct|a_rock_golem|an_elemental_capturer	different	2.15	an_elemental_warrior
+15798	-7.0	-95.0	-299.38	0	0	100	a_destroyed_construct|a_rock_golem|an_elemental_capturer	different	11.16	an_elemental_warrior
+15799	176.63	-222.88	-246.5	34	8	100	a_destroyed_construct|an_old_construct	different	3.83	an_elemental_crusader
+15800	-36.0	231.0	-304.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15801	-151.0	429.0	-339.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15802	62.0	388.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15803	18.0	387.0	-332.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15804	-36.0	301.0	-304.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15805	-10.5	343.5	-344.38	35	49	100	a_ratman_inhabitant|a_ruined_construct	unpaired	-	-
+15806	48.0	271.0	-273.5	0	0	100	a_ruined_gargoyle	unpaired	-	-
+15807	-6.0	400.0	-321.5	0	0	100	a_ruined_gargoyle	unpaired	-	-
+15808	-60.0	428.0	-322.5	0	0	100	a_ruined_gargoyle	unpaired	-	-
+15809	-108.0	258.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.07	a_rock_golem
+15810	-107.0	273.0	-304.63	0	0	100	a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	partial	1.07	an_elemental_harvester
+15811	-60.0	204.0	-304.63	0	0	100	a_spirit_of_the_old_city	different	7.08	an_elemental_crusader
+15812	-78.0	234.0	-304.63	0	0	100	a_spirit_of_the_old_city|gibartik|stonegrinder_minion	unpaired	-	-
+15813	262.0	373.0	-345.63	0	0	100	a_spirit_of_the_old_city|gibartik|stonegrinder_minion	partial	0.37	an_elemental_crusader|stonegrinder_minion
+15814	-48.0	275.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	4.02	a_rock_golem
+15815	-45.0	344.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15816	70.0	600.0	-398.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15817	-48.0	256.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.07	a_rock_golem
+15818	-223.0	206.0	-292.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15819	152.0	682.0	-398.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15820	-62.63	265.63	-302.8	36	61	100	a_ratman_inhabitant	unpaired	-	-
+15821	-107.63	218.0	-267.5	37	60	100	a_ratman_inhabitant	unpaired	-	-
+15822	-61.0	468.88	-346.63	0	0	100	a_flighty_fiend|a_spirit_of_the_old_city	partial	4.92	a_flighty_fiend
+15823	-60.0	438.0	-346.63	0	0	100	a_spirit_of_the_old_city|an_elemental_visier	unpaired	-	-
+15824	21.0	388.0	-346.63	0	0	100	a_spirit_of_the_old_city|an_elemental_visier	unpaired	-	-
+15825	173.0	557.0	-372.63	0	0	100	a_spirit_of_the_old_city|an_elemental_visier	partial	0.63	an_elemental_visier
+15826	-48.0	474.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15827	180.0	256.0	-332.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15828	149.0	215.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15829	200.0	211.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15830	187.0	174.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15831	23.0	-64.0	-300.63	0	0	100	a_spirit_of_the_ruins	different	4.49	an_elemental_crusader
+15832	160.0	145.0	-346.63	0	0	100	a_spirit_of_the_ruins	different	3.02	an_elemental_crusader
+15833	31.0	80.0	-345.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15834	18.0	38.0	-345.63	0	0	100	a_spirit_of_the_ruins|an_elemental_visier	partial	0.37	an_elemental_visier
+15835	-56.0	102.0	-345.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15836	398.0	-203.0	-108.75	0	0	100	ikurenm_the_sly	same names	1.6	ikurenm_the_sly
+15838	191.0	91.0	-326.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15839	78.0	-40.0	-315.5	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15840	-77.0	-62.0	-231.63	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15841	119.0	185.0	-332.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15842	116.0	202.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15843	156.0	47.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15844	-66.0	69.0	-369.63	0	0	100	a_spirit_of_the_ruins|an_elemental_capturer	partial	1.18	an_elemental_capturer
+15845	169.0	-38.0	-345.63	0	0	100	a_spirit_of_the_ruins|an_elemental_capturer	unpaired	-	-
+15846	-2.0	105.0	-345.63	0	0	100	a_spirit_of_the_ruins|an_elemental_deceiver	partial	1.07	an_elemental_deceiver
+15847	-14.0	65.0	-345.63	0	0	100	a_spirit_of_the_ruins	different	1.07	an_elemental_warrior
+15848	238.0	873.0	-468.88	0	0	100	jaeil_the_wretched	same names	0.12	jaeil_the_wretched
+15849	596.0	332.0	-890.38	0	0	100	echo_of_nortlav	unpaired	-	-
+15850	104.75	523.63	-321.38	38	60	100	a_ruined_construct	unpaired	-	-
+15851	-50.5	-85.75	-300.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15852	717.0	421.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15853	712.0	482.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15854	684.0	679.0	-870.25	0	0	100	a_broken_gargoyle	unpaired	-	-
+15855	648.0	490.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15856	790.0	566.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15857	710.0	562.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15858	648.0	554.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15859	520.0	789.0	-679.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15860	222.0	693.0	-486.75	0	0	100	a_broken_gargoyle	unpaired	-	-
+15861	-2.88	810.88	-358.63	0	0	100	a_broken_gargoyle	unpaired	-	-
+15862	901.0	861.0	-847.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15863	630.38	481.13	-903.25	0	0	100	a_stone_ward	unpaired	-	-
+15864	668.63	492.0	-903.25	0	0	100	a_stone_ward	unpaired	-	-
+15865	-60.0	481.0	-322.5	0	0	100	a_ruined_gargoyle	unpaired	-	-
+15866	-88.0	147.0	-273.5	0	0	100	a_ruined_gargoyle	unpaired	-	-
+15867	-31.0	293.0	-244.75	0	0	100	a_spirit_of_the_old_city|an_elemental_capturer|rocksoul	partial	1.03	an_elemental_capturer
+15868	-123.0	299.0	-268.75	0	0	100	a_spirit_of_the_old_city	different	1.03	an_elemental_crusader
+15869	-228.0	327.0	-292.63	0	0	100	a_flighty_fiend|a_spirit_of_the_old_city	partial	1.07	a_flighty_fiend
+15870	-151.0	299.0	-268.75	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.03	a_rock_golem
+15871	-79.0	296.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.07	a_rock_golem
+15872	-61.0	327.0	-304.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.07	a_rock_golem
+15873	91.0	374.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15874	256.0	21.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15875	208.0	49.0	-341.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15876	-224.5	285.5	-291.38	39	63	100	a_ratman_inhabitant	unpaired	-	-
+15877	210.0	18.63	-341.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.73	a_rock_golem
+15878	144.0	190.0	-332.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	unpaired	-	-
+15879	209.0	60.0	-345.63	0	0	100	a_spirit_of_the_ruins|an_elemental_channeler	partial	0.37	an_elemental_channeler
+15880	114.0	36.0	-332.63	0	0	100	a_spirit_of_the_ruins|an_elemental_channeler	unpaired	-	-
+15881	221.0	59.0	-345.63	0	0	100	a_spirit_of_the_ruins|an_elemental_visier	partial	0.37	an_elemental_visier
+15882	-18.0	273.0	-354.63	0	0	100	a_chest	different	1.07	a_mimic
+15883	-30.0	261.0	-354.63	0	0	100	a_chest	different	1.07	a_mimic
+15884	-9.0	261.0	-354.63	0	0	100	a_chest	different	1.07	a_mimic
+15885	47.0	275.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15886	94.0	239.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15887	71.0	251.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	partial	0.37	a_rock_golem
+15888	169.0	-15.0	-345.63	0	0	100	a_rock_golem|a_spirit_of_the_ruins	unpaired	-	-
+15889	47.0	-47.0	-346.63	0	0	100	a_spirit_of_the_ruins|an_elemental_visier	partial	1.07	an_elemental_visier
+15890	47.0	-35.0	-346.63	0	0	100	a_spirit_of_the_ruins|an_elemental_wizard|bejeweled_elemental	partial	1.07	an_elemental_wizard
+15891	645.75	132.5	-778.38	0	0	100	a_dormant_watcher	unpaired	-	-
+15892	420.0	-190.0	-211.88	0	0	100	an_elemental_warrior|caradon	partial	3.08	caradon
+15893	420.0	-154.0	-211.88	0	0	100	an_elemental_crusader|an_elemental_warrior	unpaired	-	-
+15894	318.0	-129.0	-212.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15895	365.0	-159.0	-212.5	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+15896	362.0	-184.0	-211.88	0	0	100	an_elemental_warrior	unpaired	-	-
+15897	371.38	-297.75	-106.9	40	50	100	an_elemental_warrior	unpaired	-	-
+15898	364.0	-210.5	-211.88	41	58	100	an_elemental_warrior	unpaired	-	-
+15899	342.13	-182.88	-212.5	42	63	100	an_elemental_monstrosity	unpaired	-	-
+15900	558.0	-971.0	-78.0	0	0	100	an_elemental_monstrosity	different	1.41	an_elemental_warrior
+15901	216.0	-62.5	-345.0	0	0	100	polzin_mrid	same names	1.12	polzin_mrid
+15902	14.0	-42.0	-275.38	0	0	100	a_destroyed_construct|a_flighty_fiend	unpaired	-	-
+15903	-42.0	-12.0	-275.38	0	0	100	a_destroyed_construct|a_flighty_fiend	different	3.55	an_elemental_warrior
+15904	-56.0	-72.0	-293.38	0	0	100	a_destroyed_construct|a_flighty_fiend	partial	2.15	a_flighty_fiend
+15905	-26.0	-42.0	-275.38	0	0	100	a_destroyed_construct|a_rock_golem	unpaired	-	-
+15906	325.5	292.25	-344.38	43	38	100	a_destroyed_construct|a_rock_golem	unpaired	-	-
+15907	-5.0	-107.0	-275.38	0	0	100	a_destroyed_construct|a_rock_golem	unpaired	-	-
+15908	-6.88	-143.0	-275.38	44	9	100	a_destroyed_construct|a_rock_golem	partial	2.1	a_rock_golem
+15909	113.0	-62.0	-287.38	0	0	100	a_destroyed_construct|a_rock_golem	different	10.75	an_elemental_crusader
+15910	741.38	516.5	-653.25	45	65	100	a_broken_construct	unpaired	-	-
+15911	706.5	1024.38	-793.25	46	32	100	a_broken_construct	unpaired	-	-
+15912	718.0	454.0	-654.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15913	670.88	552.88	-654.5	0	0	100	a_templebound_spirit|a_wanderer	unpaired	-	-
+15914	730.0	515.0	-569.63	0	0	100	a_templebound_spirit|a_wanderer	different	0.63	a_revenant
+15915	744.0	422.0	-654.5	0	0	100	a_templebound_spirit|a_wanderer	partial	0.5	a_wanderer|commander_yarik
+15916	706.88	550.88	-654.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15917	932.0	607.0	-573.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant
+15918	809.88	445.88	-654.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15919	835.0	546.88	-660.5	47	75	100	a_templebound_spirit	unpaired	-	-
+15920	296.0	222.0	-345.63	0	0	100	a_spirit_of_the_ruins	different	0.37	an_elemental_warrior
+15921	299.0	186.0	-345.63	0	0	100	a_spirit_of_the_ruins	different	0.37	an_elemental_warrior
+15922	349.75	374.63	-344.38	48	61	100	a_destroyed_construct	unpaired	-	-
+15923	-6.0	-93.0	-275.38	0	0	100	a_destroyed_construct|an_old_construct	unpaired	-	-
+15924	-51.0	344.0	-344.38	0	0	100	a_ruined_construct	unpaired	-	-
+15925	-20.0	353.0	-343.38	0	0	100	a_ruined_construct	unpaired	-	-
+15926	-36.0	400.0	-344.38	0	0	100	a_ruined_construct	unpaired	-	-
+15927	-22.0	335.0	-345.63	0	0	100	a_ruined_construct|an_ancient_construct	unpaired	-	-
+15928	250.0	420.0	-331.63	0	0	100	a_spirit_of_the_old_city|an_elemental_deceiver	partial	3.18	an_elemental_deceiver
+15929	-8.0	385.0	-344.38	0	0	100	a_ruined_construct	unpaired	-	-
+15930	249.0	391.0	-345.63	0	0	100	a_spirit_of_the_old_city	different	0.37	an_elemental_crusader
+15931	107.0	46.0	-346.63	0	0	100	a_spirit_of_the_ruins|an_elemental_wizard|bejeweled_elemental	partial	0.37	an_elemental_wizard
+15932	759.0	499.0	-569.0	0	0	100	urwenae_the_cold	same names	0.0	urwenae_the_cold
+15933	782.0	524.0	-569.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant|niltoth_the_unholy
+15934	864.0	524.0	-569.63	0	0	100	a_templebound_spirit|niltoth_the_unholy	different	0.63	a_revenant
+15935	878.88	525.0	-569.63	0	0	100	a_templebound_spirit|irslak_the_wretched	different	1.08	a_revenant
+15936	928.0	503.0	-569.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant
+15937	952.0	424.0	-573.63	0	0	100	a_templebound_spirit|initiate_sirlis	different	0.63	the_ghost_of_kindle
+15938	825.0	552.0	-660.5	0	0	100	a_templebound_spirit|initiate_sirlis	partial	0.5	a_revenant|initiate_sirlis
+15939	933.0	443.0	-573.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant
+15940	972.0	443.0	-573.63	0	0	100	a_temple_researcher|a_templebound_spirit|irslak_the_wretched	partial	0.63	a_revenant|irslak_the_wretched
+15941	970.0	513.63	-569.63	0	0	100	a_templebound_spirit	different	3.68	a_revenant
+15942	1038.0	533.0	-581.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant
+15943	982.0	534.0	-617.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15944	1072.0	549.0	-629.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15945	876.0	504.0	-660.5	0	0	100	a_templebound_spirit|a_wanderer	partial	0.5	a_wanderer|ulrik_the_devout
+15946	879.0	545.0	-660.5	0	0	100	a_temple_researcher|a_templebound_spirit|irslak_the_wretched	different	0.5	a_revenant
+15947	826.0	497.0	-660.5	0	0	100	a_templebound_spirit	different	0.5	a_revenant
+15948	797.0	501.0	-660.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15949	780.5	548.0	-660.5	0	0	100	a_temple_researcher|a_templebound_spirit|a_wanderer	partial	3.54	a_wanderer|commander_yarik
+15950	733.0	530.88	-654.5	0	0	100	a_templebound_spirit|niltoth_the_unholy	different	0.51	a_revenant
+15951	733.0	503.0	-654.5	0	0	100	a_templebound_spirit|irslak_the_wretched	different	0.5	a_revenant
+15952	-88.0	176.0	-304.0	0	0	100	the_ghost_of_kindle	unpaired	-	-
+15953	62.0	-93.0	-231.63	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15954	-76.0	-94.0	-231.63	0	0	100	a_destroyed_gargoyle|an_old_gargoyle	unpaired	-	-
+15955	64.0	481.0	-346.63	0	0	100	a_spirit_of_the_old_city|an_elemental_capturer|rocksoul	partial	5.01	an_elemental_capturer
+15956	99.0	443.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15957	762.0	818.0	-749.75	0	0	100	a_broken_gargoyle	unpaired	-	-
+15958	838.0	849.0	-847.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15959	66.0	-49.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15960	73.0	-69.0	-346.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15961	-178.0	285.0	-298.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	1.07	a_rock_golem
+15962	110.0	599.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15963	35.0	78.0	-332.63	0	0	100	a_spirit_of_the_ruins	different	0.37	an_elemental_crusader
+15964	762.0	450.0	-653.25	0	0	100	a_fallen_erudite|ghost_of_glohnor	same names	0.75	a_fallen_erudite|ghost_of_glohnor
+15965	-16.0	267.0	-244.13	0	0	100	high_scale_kirn	unpaired	-	-
+15966	-124.0	232.0	-268.75	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15967	-152.0	232.0	-268.75	0	0	100	a_spirit_of_the_old_city|an_elemental_harvester	partial	1.03	an_elemental_harvester
+15968	82.0	520.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15969	144.0	527.0	-322.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.37	a_rock_golem
+15970	105.0	353.0	-332.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+15971	144.0	555.0	-322.63	0	0	100	a_spirit_of_the_old_city|an_elemental_wizard	partial	0.37	an_elemental_wizard
+15972	217.0	212.0	-332.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15973	-131.0	231.88	-304.63	0	0	100	a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	partial	1.07	an_elemental_harvester
+15974	26.0	727.0	-346.63	0	0	100	a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	unpaired	-	-
+15975	158.0	687.0	-346.63	0	0	100	a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	unpaired	-	-
+15976	48.0	145.0	-273.5	0	0	100	a_ruined_gargoyle|an_ancient_gargoyle	unpaired	-	-
+15977	158.0	89.0	-330.0	0	0	100	a_spirit_of_the_ruins|an_elemental_harvester	partial	0.0	an_elemental_harvester
+15978	146.0	36.0	-332.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+15979	245.0	461.0	-331.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15980	77.0	353.0	-332.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15981	111.0	340.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15982	65.0	387.0	-332.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+15984	789.0	482.0	-637.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15985	190.0	825.0	-469.5	0	0	100	a_broken_gargoyle	unpaired	-	-
+15986	108.0	1000.0	-410.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15987	725.0	786.0	-763.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15988	761.0	524.0	-595.38	0	0	100	a_broken_gargoyle	unpaired	-	-
+15989	783.0	466.0	-675.5	0	0	100	a_fallen_erudite|a_fallen_heretic	partial	0.5	a_fallen_erudite|ghost_of_glohnor
+15990	803.0	515.0	-679.0	0	0	100	a_fallen_erudite|a_fallen_heretic	partial	0.0	a_fallen_erudite|ghost_of_glohnor
+15991	766.0	493.0	-679.0	0	0	100	a_fallen_erudite|a_fallen_heretic	partial	0.0	a_fallen_erudite|ghost_of_glohnor
+15992	766.0	536.0	-679.0	0	0	100	a_fallen_erudite|a_fallen_heretic|an_elemental_harvester|ghost_of_glohnor	partial	0.0	a_fallen_erudite|ghost_of_glohnor
+15993	760.0	573.88	-565.63	0	0	100	a_templebound_spirit|initiate_sirlis	different	0.64	a_revenant
+15994	762.0	475.0	-565.63	0	0	100	a_templebound_spirit	different	0.63	a_revenant
+15995	729.0	535.88	-568.75	0	0	100	a_templebound_spirit	different	0.76	a_revenant
+15996	952.0	625.0	-573.63	0	0	100	a_templebound_spirit|niltoth_the_unholy	different	0.63	a_revenant
+15997	971.0	606.0	-573.63	0	0	100	a_templebound_spirit|irslak_the_wretched	different	0.63	a_revenant
+15998	846.88	476.88	-654.5	0	0	100	a_templebound_spirit	unpaired	-	-
+15999	38.5	620.88	-371.38	49	55	100	a_ruined_construct	unpaired	-	-
+16000	-35.0	366.63	-343.4	50	30	100	a_ruined_construct	unpaired	-	-
+16001	116.13	527.75	-321.38	51	62	100	a_ruined_construct	unpaired	-	-
+16002	111.63	453.63	-345.4	52	35	100	a_ruined_construct	unpaired	-	-
+16003	29.13	560.25	-397.38	53	61	100	a_ruined_construct	different	4.02	an_elemental_channeler
+16004	-311.0	228.0	-292.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16005	-236.0	299.88	-292.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16006	-236.0	229.0	-292.63	0	0	100	a_flighty_fiend|a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	partial	1.07	an_elemental_harvester
+16007	291.88	443.88	-331.63	0	0	100	a_flighty_fiend|a_spirit_of_the_old_city|an_elemental_harvester|stonesoul_the_unmoving	partial	0.41	a_flighty_fiend
+16008	170.0	556.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16009	195.0	581.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	unpaired	-	-
+16010	321.0	367.0	-331.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.37	a_rock_golem
+16011	159.0	595.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16012	66.0	596.0	-346.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	4.14	a_rock_golem
+16013	62.0	686.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16014	26.0	700.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16015	53.0	555.0	-346.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16016	111.0	596.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16017	159.0	595.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16018	66.0	596.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16019	62.0	686.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16020	158.0	687.0	-372.63	0	0	100	a_spirit_of_the_old_city|an_elemental_capturer	unpaired	-	-
+16021	292.0	376.0	-331.63	0	0	100	a_spirit_of_the_old_city|an_elemental_capturer	partial	0.37	an_elemental_capturer|muck_covered_elemental
+16022	52.0	727.0	-372.63	0	0	100	a_spirit_of_the_old_city|gibartik	different	0.63	an_elemental_crusader
+16023	52.0	556.0	-372.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16024	50.0	579.0	-372.63	0	0	100	a_spirit_of_the_old_city	different	0.63	an_elemental_warrior
+16025	174.0	704.0	-398.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16026	174.0	725.0	-398.63	0	0	100	a_spirit_of_the_old_city|an_elemental_channeler	partial	0.63	an_elemental_channeler
+16027	26.0	555.0	-398.63	0	0	100	a_spirit_of_the_old_city|an_elemental_channeler	unpaired	-	-
+16028	171.0	555.0	-398.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16029	196.0	581.0	-398.63	0	0	100	a_spirit_of_the_old_city|an_elemental_deceiver	partial	0.63	an_elemental_deceiver
+16030	29.0	711.0	-398.63	0	0	100	a_spirit_of_the_old_city	different	6.43	a_revenant
+16031	152.0	600.0	-398.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16032	70.0	682.0	-398.63	0	0	100	a_spirit_of_the_old_city|an_elemental_visier	partial	3.22	an_elemental_visier
+16033	258.38	499.0	-331.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.53	a_rock_golem
+16034	308.0	487.0	-331.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.37	a_rock_golem
+16035	335.5	471.0	-331.63	0	0	100	a_spirit_of_the_old_city	unpaired	-	-
+16036	318.88	427.88	-331.63	0	0	100	a_rock_golem|a_spirit_of_the_old_city	partial	0.41	a_rock_golem
+16037	-11.0	98.0	-332.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+16038	24.0	40.0	-332.63	0	0	100	a_spirit_of_the_ruins|an_elemental_capturer|rocksoul	partial	0.37	an_elemental_capturer
+16039	22.0	104.0	-369.63	0	0	100	a_spirit_of_the_ruins	unpaired	-	-
+16040	27.0	64.0	-369.63	0	0	100	a_spirit_of_the_ruins	different	0.63	an_elemental_warrior
+16041	750.0	209.63	-893.38	0	0	100	(unnamed)	unpaired	-	-
+16042	695.0	228.25	-905.13	0	0	100	a_fallen_adventurer	unpaired	-	-
+16043	696.0	207.0	-907.0	0	0	100	a_fallen_adventurer	different	9.27	a_flighty_fiend
+16044	750.5	228.88	-891.88	0	0	100	a_fallen_adventurer	unpaired	-	-
+16045	624.88	224.0	-907.63	0	0	100	a_fallen_adventurer	unpaired	-	-
+16046	726.63	160.88	-895.5	0	0	100	a_fallen_adventurer	unpaired	-	-
+16047	237.63	-527.63	-163.63	0	0	100	(unnamed)	unpaired	-	-
+16048	353.75	-295.75	-188.63	0	0	100	(unnamed)	unpaired	-	-
+16049	297.88	-296.5	-192.13	0	0	100	(unnamed)	unpaired	-	-
+16050	437.5	-730.88	-105.13	0	0	100	(unnamed)	unpaired	-	-
+16051	452.5	-573.5	-78.13	0	0	100	(unnamed)	unpaired	-	-
+16052	135.88	457.75	-346.0	0	0	100	(unnamed)|a_ruined_construct	unpaired	-	-
+16053	174.63	-130.88	-238.13	0	0	100	(unnamed)	different	10.94	a_rock_golem
+16054	520.88	514.25	-681.88	0	0	100	(unnamed)	unpaired	-	-
+16055	110.88	486.0	-346.0	0	0	100	(unnamed)	unpaired	-	-
+16056	27.75	438.25	-347.0	0	0	100	(unnamed)	unpaired	-	-
+16057	858.88	1031.63	-820.88	0	0	100	(unnamed)	unpaired	-	-
+16058	716.38	179.0	-905.75	0	0	100	(unnamed)	unpaired	-	-
+16059	629.5	322.0	-897.0	0	0	100	(unnamed)	unpaired	-	-
+16060	558.0	-311.0	-192.0	0	0	100	a_massive_construct	unpaired	-	-
+16061	384.0	-361.0	-187.0	0	0	100	a_massive_construct	unpaired	-	-
+16062	426.0	-696.0	-177.0	0	0	100	a_massive_construct	unpaired	-	-
+16063	184.0	-313.0	-192.0	54	12	100	a_massive_construct	unpaired	-	-
+16064	558.0	-688.0	-159.0	55	11	100	a_massive_construct	unpaired	-	-
+16065	614.0	-591.0	-128.0	56	2	100	a_massive_construct	unpaired	-	-
+16066	328.0	-573.0	-184.0	57	21	100	a_massive_construct	unpaired	-	-
+16067	628.0	-443.0	-120.0	0	0	100	a_massive_construct	unpaired	-	-
+16068	495.0	-302.0	-192.0	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+16069	516.0	-262.0	-192.0	0	0	100	an_elemental_monstrosity|an_elemental_warrior	unpaired	-	-
+16070	309.0	-350.0	-136.0	0	0	100	a_crumbling_gargoyle	unpaired	-	-
+16071	265.0	-321.0	-136.0	0	0	100	a_crumbling_gargoyle	unpaired	-	-
+16072	487.0	-278.0	-132.0	0	0	100	an_elemental_monstrosity	unpaired	-	-
+16073	5.63	377.13	-364.0	0	0	100	a_ratman_inhabitant	unpaired	-	-
+16075	803	567	-670	0	0	100	keeper_of_the_tombs	same names	4.12	keeper_of_the_tombs
+16078	638.5	456.38	-905.13	0	0	100	echo_of_nortlav	unpaired	-	-
+21756	-34.0	219.0	-239.7	0	0	100	kejar_the_mighty	same names	0.3	kejar_the_mighty
+21757	95.0	470.0	-322.1	0	0	100	an_elemental_deceiver|an_elemental_harvester|stonesoul_the_unmoving	partial	0.9	an_elemental_harvester
+21758	168.0	491.0	-322.1	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	0.9	an_elemental_harvester
+21759	279.0	499.0	-329.5	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	0.5	an_elemental_harvester
+21760	452.0	-201.0	-182.0	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	1.0	an_elemental_harvester
+21761	478.0	-282.0	-192.0	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	1.0	an_elemental_harvester
+21762	544.0	-217.0	-192.0	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	1.0	an_elemental_harvester
+21763	593.0	-103.0	-230.1	0	0	100	an_elemental_harvester|stonesoul_the_unmoving	partial	0.9	an_elemental_harvester
+21764	-54.0	-63.0	-276.1	0	0	100	a_rock_golem|an_elemental_capturer	unpaired	-	-
+21765	-54.0	81.0	-369.0	0	0	100	an_elemental_capturer|muck_covered_elemental	partial	0.0	an_elemental_capturer
+21766	32.0	713.0	-372.0	0	0	100	an_elemental_capturer|muck_covered_elemental	partial	0.0	an_elemental_capturer
+21767	65.0	664.0	-372.0	0	0	100	an_elemental_capturer|rocksoul	same names	0.0	an_elemental_capturer|rocksoul
+21768	81.0	252.0	-342.2	0	0	100	an_elemental_capturer|muck_covered_elemental|rocksoul	partial	0.8	an_elemental_capturer
+21769	85.0	287.0	-382.0	0	0	100	a_rock_golem|an_elemental_capturer|rocksoul	partial	0.0	an_elemental_capturer
+21770	180.0	561.0	-398.0	0	0	100	an_elemental_capturer	same names	0.0	an_elemental_capturer
+21771	195.0	703.0	-372.0	0	0	100	an_elemental_capturer|rocksoul	partial	0.0	an_elemental_capturer
+21772	210.0	245.0	-346.1	0	0	100	an_elemental_capturer|muck_covered_elemental	partial	0.9	an_elemental_capturer|rocksoul
+21773	232.0	382.0	-341.3	0	0	100	an_elemental_capturer|muck_covered_elemental	partial	0.7	an_elemental_capturer
+21774	374.0	560.0	-639.1	0	0	100	an_elemental_capturer|rocksoul	partial	0.9	an_elemental_capturer
+21775	461.0	-234.0	-144.1	0	0	100	an_elemental_capturer|muck_covered_elemental	partial	0.9	an_elemental_capturer
+21776	534.0	-239.0	-192.0	0	0	100	an_elemental_capturer|muck_covered_elemental|rocksoul	partial	1.0	an_elemental_capturer
+21777	-165.0	-29.0	-310.0	0	0	100	a_ratman_warrior	same names	6.16	a_ratman_warrior
+21778	359.0	-109.0	-211.0	0	0	100	a_ratman_warrior	same names	3.0	a_ratman_warrior
+21779	384.0	-108.0	-211.0	0	0	100	a_ratman_warrior	same names	3.0	a_ratman_warrior
+21780	754.0	591.0	-667.0	0	0	100	a_fallen_erudite	partial	1.0	a_fallen_erudite|ghost_of_glohnor
+21781	793.0	591.0	-667.0	0	0	100	a_fallen_erudite	partial	1.0	a_fallen_erudite|ghost_of_glohnor
+21782	839.0	471.0	-653.3	0	0	100	a_fallen_erudite	partial	0.7	a_fallen_erudite|ghost_of_glohnor
+21783	-208.0	320.0	-291.0	0	0	100	a_flighty_fiend	same names	0.0	a_flighty_fiend
+21784	-21.0	-83.0	-276.0	0	0	100	a_flighty_fiend	same names	1.0	a_flighty_fiend
+21785	30.0	355.0	-382.0	0	0	100	a_flighty_fiend	same names	0.0	a_flighty_fiend
+21786	292.0	455.0	-331.1	0	0	100	a_flighty_fiend	unpaired	-	-
+21787	358.0	543.0	-639.9	0	0	100	a_flighty_fiend	same names	0.1	a_flighty_fiend
+21788	425.177	-342.388	-190.81	0	0	100	a_flighty_fiend	same names	3.11	a_flighty_fiend
+21789	592.0	-228.0	-232.1	0	0	100	a_flighty_fiend	same names	0.9	a_flighty_fiend
+21790	-145.0	399.0	-335.3	0	0	100	an_elemental_wizard	same names	0.7	an_elemental_wizard
+21791	-84.0	-85.0	-271.7	0	0	100	an_elemental_wizard	same names	0.3	an_elemental_wizard
+21792	-48.0	-190.0	-276.1	0	0	100	an_elemental_wizard|bejeweled_elemental	same names	0.9	an_elemental_wizard|bejeweled_elemental
+21793	20.0	483.0	-346.1	0	0	100	an_elemental_wizard|bejeweled_elemental	partial	0.9	an_elemental_wizard
+21794	41.0	372.0	-332.1	0	0	100	an_elemental_wizard|bejeweled_elemental	partial	0.9	an_elemental_wizard
+21795	115.0	209.0	-346.1	0	0	100	an_elemental_wizard|bejeweled_elemental	partial	0.9	an_elemental_wizard
+21796	346.0	574.0	-638.0	0	0	100	an_elemental_wizard|bejeweled_elemental	partial	1.0	an_elemental_wizard
+21797	477.0	-184.0	-180.0	0	0	100	an_elemental_wizard	unpaired	-	-
+21798	599.0	-131.0	-232.1	0	0	100	an_elemental_wizard|bejeweled_elemental	same names	0.9	an_elemental_wizard|bejeweled_elemental
+21799	703.0	556.0	-654.624	0	0	100	a_wanderer|commander_yarik	same names	0.62	a_wanderer|commander_yarik
+21812	-302.0	284.0	-293.3	0	0	100	an_elemental_harvester	partial	10.4	an_elemental_harvester|stonesoul_the_unmoving
+21813	-95.0	281.0	-304.1	0	0	100	an_elemental_harvester	unpaired	-	-
+21814	-52.0	-106.0	-300.1	0	0	100	an_elemental_harvester	partial	0.9	an_elemental_harvester|stonesoul_the_unmoving
+21815	31.0	66.0	-332.0	0	0	100	an_elemental_harvester	same names	1.0	an_elemental_harvester
+21816	93.0	689.0	-372.0	0	0	100	an_elemental_harvester	same names	0.0	an_elemental_harvester
+21817	94.0	249.0	-345.1	0	0	100	an_elemental_harvester	same names	0.9	an_elemental_harvester
+21818	97.0	183.0	-332.1	0	0	100	an_elemental_harvester	same names	0.9	an_elemental_harvester
+21819	181.0	205.0	-346.1	0	0	100	an_elemental_harvester	same names	0.9	an_elemental_harvester
+21820	193.0	703.0	-398.0	0	0	100	an_elemental_harvester	same names	0.0	an_elemental_harvester
+21821	681.0	556.0	-654.624	0	0	100	a_wanderer	partial	0.62	a_wanderer|commander_yarik
+21822	733.0	625.0	-668.592	0	0	100	a_wanderer	partial	0.59	a_wanderer|commander_yarik
+21823	734.0	576.0	-668.592	0	0	100	a_wanderer	partial	0.59	a_wanderer|commander_yarik
+21824	800.0	488.0	-653.9	0	0	100	a_wanderer|ulrik_the_devout	partial	0.1	a_wanderer|commander_yarik
+21825	859.0	480.0	-653.9	0	0	100	a_wanderer	partial	0.1	a_wanderer|commander_yarik
+21826	-282.0	271.0	-285.3	0	0	100	a_rock_golem	same names	0.7	a_rock_golem
+21827	-278.0	258.0	-285.3	0	0	100	a_rock_golem	same names	0.7	a_rock_golem
+21828	-177.0	246.0	-298.1	0	0	100	a_rock_golem|retseth_tretse	partial	0.9	a_rock_golem
+21829	-81.0	266.0	-302.8	0	0	100	a_rock_golem	same names	3.2	a_rock_golem
+21830	20.0	282.0	-382.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21831	25.0	572.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21832	30.0	336.0	-382.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21833	33.0	-67.0	-276.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21834	38.0	568.0	-394.2	0	0	100	a_rock_golem|an_elemental_channeler	partial	0.8	a_rock_golem
+21835	40.0	345.0	-384.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21836	42.0	562.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21837	42.0	564.0	-372.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21838	45.0	703.0	-372.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21839	58.0	261.0	-340.0	0	0	100	a_rock_golem	same names	3.0	a_rock_golem
+21840	63.0	-102.0	-276.0	0	0	100	a_rock_golem	same names	1.0	a_rock_golem
+21841	63.0	398.0	-346.0	0	0	100	a_rock_golem	same names	1.0	a_rock_golem
+21842	72.0	514.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21843	74.0	458.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21844	79.0	524.0	-322.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21845	98.0	492.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21846	100.0	490.0	-322.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21847	103.0	689.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21848	104.0	205.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21849	105.0	149.0	-347.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21850	109.0	217.0	-332.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21851	112.0	177.0	-332.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21852	114.0	633.0	-398.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21853	114.0	642.0	-342.4	0	0	100	a_rock_golem	same names	0.6	a_rock_golem
+21854	149.0	76.0	-333.0	0	0	100	a_rock_golem	same names	8.94	a_rock_golem
+21855	145.0	539.0	-322.6	0	0	100	a_rock_golem	same names	10.33	a_rock_golem
+21856	160.0	644.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21857	171.0	449.0	-334.1	0	0	100	a_rock_golem	same names	5.97	a_rock_golem
+21858	177.0	720.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21859	180.0	500.0	-322.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21860	194.0	168.0	-342.3	0	0	100	a_rock_golem	same names	0.7	a_rock_golem
+21861	221.0	276.0	-346.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21862	245.0	456.0	-331.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21863	252.0	370.0	-345.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21864	252.0	436.0	-331.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21865	321.0	501.0	-331.6	0	0	100	a_rock_golem	unpaired	-	-
+21866	412.0	-304.0	-140.4	0	0	100	a_rock_golem	same names	0.6	a_rock_golem
+21867	413.0	-286.0	-187.5	0	0	100	a_rock_golem	same names	0.5	a_rock_golem
+21868	504.0	740.0	-681.9	0	0	100	a_rock_golem	same names	0.1	a_rock_golem
+21869	513.0	784.0	-681.9	0	0	100	a_rock_golem	same names	0.1	a_rock_golem
+21870	516.0	-186.0	-224.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21871	536.0	-159.0	-225.0	0	0	100	a_rock_golem	same names	0.0	a_rock_golem
+21872	545.0	725.0	-681.9	0	0	100	a_rock_golem	same names	0.1	a_rock_golem
+21873	587.0	-132.0	-232.1	0	0	100	a_rock_golem	same names	0.9	a_rock_golem
+21874	623.0	464.0	-905.8	0	0	100	a_rock_golem	same names	0.2	a_rock_golem
+21875	-36.0	303.0	-242.7	0	0	100	an_elemental_deceiver	same names	0.3	an_elemental_deceiver
+21876	26.0	570.0	-372.0	0	0	100	an_elemental_deceiver	same names	0.0	an_elemental_deceiver
+21877	31.0	720.0	-398.0	0	0	100	an_elemental_deceiver	same names	0.0	an_elemental_deceiver
+21878	44.0	235.0	-345.1	0	0	100	an_elemental_deceiver	same names	0.9	an_elemental_deceiver
+21879	192.0	706.0	-346.1	0	0	100	an_elemental_deceiver	same names	0.9	an_elemental_deceiver
+21880	197.0	725.0	-394.2	0	0	100	an_elemental_deceiver	same names	0.8	an_elemental_deceiver
+21881	263.0	6.0	-340.7	0	0	100	an_elemental_deceiver	same names	0.3	an_elemental_deceiver
+21882	456.0	-259.0	-144.1	0	0	100	an_elemental_deceiver	same names	0.9	an_elemental_deceiver
+21883	488.0	-186.0	-192.0	0	0	100	an_elemental_deceiver	same names	1.0	an_elemental_deceiver
+21884	498.0	-195.0	-192.1	0	0	100	an_elemental_deceiver	unpaired	-	-
+21885	676.0	102.0	-905.2	0	0	100	nortlav_the_scalekeeper	same names	0.8	nortlav_the_scalekeeper
+21886	984.0	521.0	-591.0	0	0	100	niltoth_the_unholy	different	2.0	a_revenant
+21887	-31.0	64.0	-340.5	0	0	100	stonegrinder_minion	different	0.5	an_elemental_crusader
+21888	517.0	-299.0	-188.3	0	0	100	stonegrinder_minion	different	0.7	an_elemental_crusader
+21889	18.0	48.0	-345.0	0	0	100	an_elemental_visier	same names	1.0	an_elemental_visier
+21890	21.0	270.0	-382.0	0	0	100	an_elemental_visier	same names	0.0	an_elemental_visier
+21891	491.0	-321.0	-140.4	0	0	100	an_elemental_visier	same names	0.6	an_elemental_visier
+21892	505.0	-303.0	-144.1	0	0	100	an_elemental_visier	same names	0.9	an_elemental_visier
+21893	850.0	1044.0	-821.9	0	0	100	an_elemental_visier	same names	0.1	an_elemental_visier
+21894	-28.0	267.0	-244.1	0	0	100	an_elemental_channeler	same names	0.9	an_elemental_channeler
+21895	6.0	-41.0	-276.0	0	0	100	an_elemental_channeler	same names	1.0	an_elemental_channeler
+21896	65.0	606.0	-372.0	0	0	100	an_elemental_channeler	same names	0.0	an_elemental_channeler
+21897	98.0	533.0	-320.5	0	0	100	an_elemental_channeler	same names	0.5	an_elemental_channeler
+21898	110.0	636.0	-368.3	0	0	100	an_elemental_channeler	same names	0.7	an_elemental_channeler
+21899	112.0	202.0	-332.1	0	0	100	an_elemental_channeler	same names	0.9	an_elemental_channeler
+21900	144.0	686.0	-398.0	0	0	100	an_elemental_channeler	same names	0.0	an_elemental_channeler
+21901	172.0	726.0	-372.0	0	0	100	an_elemental_channeler	same names	0.0	an_elemental_channeler
+21902	198.0	554.0	-369.0	0	0	100	an_elemental_channeler	same names	0.0	an_elemental_channeler
+21903	591.0	-216.0	-232.1	0	0	100	an_elemental_channeler	same names	0.9	an_elemental_channeler
+21904	851.0	514.0	-679.9	0	0	100	dartain_the_lost	same names	0.1	dartain_the_lost
+21905	-28.0	247.0	-240.3	0	0	100	schnozz_the_flighty	same names	0.7	schnozz_the_flighty
+21906	516.0	535.0	-681.0	0	0	100	irslak_the_wretched	different	1.0	a_revenant
+58660	44.741	387.418	-346.747	0	0	100	a_ratman_guard	unpaired	-	-
+58661	42.373	368.266	-346.747	0	0	100	a_ratman_guard	unpaired	-	-
+76517	554.012	-226.238	-231.617	0	0	100	lost_spirit	unpaired	-	-
+250540	486.0	-233.7	-219.4	0	0	100	julei_direaxe	unpaired	-	-
+251556	406.0	-1014.0	-78.0	0	0	100	an_elemental_monstrosity|an_elemental_warrior	partial	3.16	an_elemental_warrior
+258591	407.0	-745.0	-107.0	0	0	100	the_home	unpaired	-	-
+258592	232.0	-148.0	-225.0	0	0	100	the_banners	different	5.2	a_flighty_fiend
+258593	161.0	-120.0	-238.0	0	0	100	the_summoned	unpaired	-	-
+3266083	640.0	-1050.0	-80.0	0	0	100	a_waypoint	service	-	-
+9100009	624.0	-1050.0	-78.969	0	0	100	instance_keeper	service	-	-
+9310000	733.0	210.0	-892.9	0	0	100	master_yael	same names	0.1	master_yael
