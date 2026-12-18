@@ -14,6 +14,23 @@ from audit_hole import parse_reference
 from kunark_hole import DOC, rows
 
 
+def epic_drops(guards, fights, guaranteed, attempts=4):
+    """Expected item rolls before distribution, given the captured OVH rules.
+
+    Tables 12313 and 1921 have a single 35% item in pools 10815 and 3679.
+    Neither is on the public single-roll list. GuardTome fills only a miss.
+    """
+    chance = .35
+    miss = (1 - chance) ** attempts
+    return dict(
+        loot_attempts=attempts,
+        dusty_tomes_per_hour=round(guards * (attempts * chance + (miss if guaranteed else 0)), 4),
+        guards_with_tome_per_hour=round(guards * (1 if guaranteed else 1 - miss), 4),
+        red_scales_per_hour=round(fights * attempts * chance, 4),
+        fights_with_scales_per_hour=round(fights * (1 - miss), 4),
+    )
+
+
 def calculate(inputs, profiles):
     before = list(csv.DictReader((inputs / "points.tsv").read_text(encoding="utf-8-sig").splitlines(),
                                  delimiter="\t"))
@@ -52,8 +69,7 @@ def calculate(inputs, profiles):
             total['level_55_plus'] += w*(int(r['level'])>=55)
         for k in ('hp', 'max_hit'):
             total['mean_'+k] = total.pop(k) / total['level_2_plus']
-        return dict(dusty_tomes_per_hour=round(hourly[39024]*(1 if pools is new else .35),4),
-                    red_scale_opportunities_per_hour=round((hourly[39042]+hourly[39205])*.35,4),
+        return dict(**epic_drops(hourly[39024], hourly[39042] + hourly[39205], pools is new),
                     occupants={k:round(v,2) for k,v in sorted(total.items())},
                     rolls_per_hour={str(i):round(hourly[i],4) for i in
                                     [39024,39041,39042,39063,39069,39080,39082,39116,39138,39161,39205]})

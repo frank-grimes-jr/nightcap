@@ -1,0 +1,67 @@
+{
+  "revision": "fc44d13db235bee2c89f10928fa013cd03c5dc28",
+  "backup": "activation-1797625221201457259",
+  "image": "sha256:f1c66ac18a22527905b00cb261c1fbf8f1d32cd6eff5b0c50f6e70c1bbd19523",
+  "prior": "sha256:2e4b92500781e73ef0741702069e6b9c73155c94982f700a8d3d98a5982f0ba9",
+  "players": 0,
+  "binaries": {
+    "zone": "d3ce87b01f17830c6d4321c8aa2ff233632ae3616fca3ffee0f3ad326bc0030a",
+    "world": "c3be4d5f85355c659d46d55dcdbd8b1addf8c36bfed88cc03165159a6c4cdfcf",
+    "shared_memory": "1d21724c7ee906d28dd35cd3bc5de626a2dd410e1b17c6ec106df865b5388992",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "workers": 15,
+  "before_market": 178,
+  "after_market": 179,
+  "protected": [
+    "aa",
+    "bag",
+    "book",
+    "cash",
+    "checkpoints",
+    "dungeons",
+    "faction",
+    "hole_saves",
+    "hole_timers",
+    "original_npcs",
+    "progress",
+    "quest",
+    "rules",
+    "runs",
+    "satchel",
+    "shared",
+    "stock",
+    "task",
+    "tasks",
+    "trades",
+    "travel"
+  ],
+  "quests": {
+    "quests/nektulos/Kirak_Vil.lua": "a1383d088a4d52c8709db61356f7d5003a915e777b0fef292826daa945cb2743",
+    "quests/freeporteast/peasant_woman.lua": "de7175cec53716d5d59930c4b99a5df89a1c0f2718b63dbbbf3faf67c5373acb",
+    "quests/freportw/peasant_woman.lua": "de7175cec53716d5d59930c4b99a5df89a1c0f2718b63dbbbf3faf67c5373acb"
+  },
+  "source": {
+    "points": 1200,
+    "grids": 3125
+  },
+  "checked_at": "2026-12-18T20:23:54.728743+00:00",
+  "live_utc": "2026-12-18T20:24:00.590751+00:00",
+  "backup_bytes": 70114701,
+  "release_directory": "/opt/nightcap/releases/kunark-hole-20261218-v1",
+  "manifest_sha256": "66a6c720eb5cf13c052420470804b9561235128c09a36ac2dedb181e9378ef5b",
+  "operator_sha256": "e3112b05b9048b26f5fbaa11cb5ecb068c80f4b55722227e239bb552150444de",
+  "services": {
+    "game": "healthy",
+    "gateway": "running",
+    "db": "healthy",
+    "web": "running",
+    "tunnel": "running"
+  },
+  "game_restarts": 0,
+  "prior_zone": "643e884b39aea9e9ba8077fa9e87cc188389d56a23c702a4f24f185ae3f85628",
+  "qa": "Operational verification. Owner gameplay acceptance pending.",
+  "client": "No signed client or map changes.",
+  "wiki": "Private guide only."
+}

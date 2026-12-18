@@ -1,8 +1,11 @@
 {
   "reference_homes_matching_all_names": 369,
   "before": {
-    "dusty_tomes_per_hour": 6.1687,
-    "red_scale_opportunities_per_hour": 0.14,
+    "loot_attempts": 4,
+    "dusty_tomes_per_hour": 24.675,
+    "guards_with_tome_per_hour": 14.4788,
+    "red_scales_per_hour": 0.56,
+    "fights_with_scales_per_hour": 0.3286,
     "occupants": {
       "casters": 91.74,
       "homes": 524.0,
@@ -26,8 +29,11 @@
     }
   },
   "candidate": {
-    "dusty_tomes_per_hour": 6.0,
-    "red_scale_opportunities_per_hour": 0.14,
+    "loot_attempts": 4,
+    "dusty_tomes_per_hour": 9.471,
+    "guards_with_tome_per_hour": 6.0,
+    "red_scales_per_hour": 0.56,
+    "fights_with_scales_per_hour": 0.3286,
     "occupants": {
       "casters": 175.0,
       "homes": 373.0,

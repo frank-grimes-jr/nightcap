@@ -1,6 +1,11 @@
 # Fiery Defender · December 18, 2026
 
-Candidate based on integrated source 537e75268. No shared database, zone, quest, signed client or public guide was changed. The [zone audit](AUDIT.md) covers the rest of the public Hole. Other encounters retain their existing definitions.
+OVH live for owner testing on December 18 from main fc44d13db. See the
+[paired public Hole release](../kunark-hole/README.md). The [original audit](AUDIT.md)
+describes the predecessor. The server now also requires the public layout binary
+and six NPC profiles. The steps below describe the Paladin component only.
+Use the combined runbook for production recovery. The player guide and maps
+remain private. Gameplay acceptance is pending.
 
 ## Scope
 

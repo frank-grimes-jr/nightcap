@@ -1,21 +1,13 @@
-## December 18, 2026 - Public Hole population and epic camps
+## December 18, 2026 - Public Hole and Fiery Defender live on OVH
 
-Restore 369 pre-revamp homes plus four Nightcap exceptions in the public
-Hole. Keep private Raid and Grind layouts, Master Yael and the Keeper
-contracts. Handle old checkpoints without transferring loot to a different
-NPC. Pair the zone build with the Keeper fix and six new NPC profiles.
-See [the migration, balance notes and player checks](docs/quests/kunark-hole/README.md).
-No shared install or player acceptance recorded.
-
-## December 18, 2026 - Fiery Defender and The Hole
-
-Kirak Vil engages the Paladin who speaks the challenge. Both water quests
-use held Paladin membership. Move Keeper of the Tombs to the west graveyard
-and preserve the public checkpoint and timers. Pair the three Lua scripts
-with the Kunark bindings, guarded SQL and corrected optional map labels.
-The [zone audit](docs/quests/fiery-defender/AUDIT.md) documents remaining
-population differences. [Activation and QA](docs/quests/fiery-defender/README.md)
-are pending. No shared gameplay deployment or guide publication.
+Main fc44d13db deployed for owner testing. Public Kunark uses 369 historical
+homes and four exceptions. Raid and Grind retain their five objectives.
+Moved the Keeper with his saved loot, restored Kirak's challenge and fixed
+Paladin eligibility in both Freeports. Paired the new zone with six profiles
+and three Lua scripts. Production rolls loot four times. The guard tops up
+a miss and can drop multiple Tomes. See the [release checks and recovery
+notes](docs/quests/kunark-hole/README.md) and [Paladin steps](docs/quests/fiery-defender/README.md).
+Player acceptance and public guide and optional map distribution are open.
 
 ## December 18, 2026 - Kunark tunnel travel and waypoint menus
 

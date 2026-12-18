@@ -10,6 +10,7 @@ import test_free_trade as native
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import kunark_hole as hole
+from kunark_hole_balance import epic_drops
 
 
 class PublicHole(unittest.TestCase):
@@ -67,6 +68,16 @@ class PublicHole(unittest.TestCase):
         self.assertEqual(self.rows[15711]['variance'], '0')
         self.assertEqual(self.rows[9310000]['variance'], '43200')
         self.assertEqual(self.rows[16075]['variance'], '34560')
+
+    def test_ovh_loot_attempts_and_guard_floor(self):
+        old = epic_drops(17.625, .4, False)
+        new = epic_drops(6, .4, True)
+        self.assertEqual(old['dusty_tomes_per_hour'], 24.675)
+        self.assertEqual(new['dusty_tomes_per_hour'], 9.471)
+        self.assertEqual(new['guards_with_tome_per_hour'], 6)
+        self.assertEqual(old['red_scales_per_hour'], .56)
+        self.assertEqual(old['fights_with_scales_per_hour'], new['fights_with_scales_per_hour'])
+        self.assertEqual(epic_drops(6, .4, True, 1)['dusty_tomes_per_hour'], 6)
 
     def test_public_policy_native(self):
         native.FreeTradeTests.compile_run(self, r'''
