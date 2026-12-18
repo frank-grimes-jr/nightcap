@@ -6,14 +6,25 @@ in General and on the hotkey. The launcher repairs stale saved captions
 without assigning a slot. Pair the zone, quest, signed game strings and
 desktop launcher. See [checks and rollout](docs/ops/recall/README.md).
 
-## December 17, 2026 - Merchant Sell All safety (candidate)
+## December 17, 2026 - Multiclass Safe Fall (signed game 2026121702 published)
 
-Move Sell All to the lower right and require explicit confirmation. Only
-the 200-slot Sale Satchel from Bartholomew Packwell is eligible. Automatic
-placement and bag sorting skip it. Preserve supply protections. Compare
-the exact contents again before committing the sale, receipts and proceeds
-together. New item, cache, merchant stock, receipt table, native build and
-merchant XML must ship together. See [the rollout and QA guide](docs/ops/sale-satchel.md).
+The RoF2 landing check skipped damage reduction and skill practice when
+only an extra class granted Safe Fall. Check the trained skill and the held
+class cap at the current level. Keep native damage, bonuses and server
+skill-up rolls. No character or server changes. Verified all 150 public
+files and the signature. Fully exit EQ and press Play. Player QA remains open.
+See [the DEV evidence and in-game checks](docs/ops/safe-fall/README.md).
+
+## December 17, 2026 - Sale Satchel live for QA
+
+Sell All now reviews only the 200-slot Sale Satchel sold by Bartholomew
+Packwell in East Commonlands. Fill it manually. The relocated button and
+#sellall show the quantity and payment before committing. Keep supplies
+protected and save individual sale receipts with the payment. The OVH
+release preserved all prior item records and player inventory and currency.
+Signed game 2026121704 retains Safe Fall. Fully exit and use Play to update.
+The [rollout and QA guide](docs/ops/sale-satchel.md) covers the required
+release overlay, wiki publication and outstanding player checks.
 
 ## December 17, 2026 - Matron Restora live for QA
 

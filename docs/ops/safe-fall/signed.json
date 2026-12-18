@@ -1,0 +1,18 @@
+{
+  "archive_sha256": {
+    "dinput8.dll": "a65576fd16bd24a47e8fd408720d4e1f782649a4aa2e35433655f2a70ddbd9a0",
+    "nightcap-patch-sites.json": "a3976ee5b026156d95cbb2a0a700ba8d809954bc5607b7fa856a8c25150d9602"
+  },
+  "assets_preserved": 148,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 2,
+  "channel_sha256": "279472b5960e839e89dfb36f310d718330078336ac5250ff4592b4ad08af065e",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "65c728c5cdcb562ccfcee5beeb2b9f17d414017c168094aae10fc10110603b55",
+  "previous_release": 2026121701,
+  "release": 2026121702,
+  "signature": "verified against shipped production key",
+  "status": "signed_candidate_not_published",
+  "unchanged_asset_urls_preserved": true
+}

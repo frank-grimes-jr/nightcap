@@ -1,5 +1,35 @@
 [
   {
+    "release": 2026121705,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Nightcap Recall is free from level 1 and stays with you after AA resets. Press V, open General, select Nightcap Recall and choose Hotkey. The launcher repairs old Unknown labels in place."
+      }
+    ]
+  },
+  {
+    "release": 2026121704,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Buy a 200-slot Sale Satchel from Bartholomew Packwell in East Commonlands. Sell All checks only that bag. Confirm the count and price before selling. Food, drink and spell supplies stay put."
+      }
+    ]
+  },
+  {
+    "release": 2026121702,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Safe Fall now reduces fall damage and can improve with use when a second or third class grants the skill. A long fall can still hurt. Fully exit EverQuest and press Play."
+      }
+    ]
+  },
+  {
     "release": 2026121701,
     "date": "2026-12-17",
     "changes": [
@@ -501,7 +531,7 @@
     "changes": [
       {
         "kind": "feature",
-        "text": "Raid \u0026 Grind dungeons are live! Explore seven Classic dungeons solo or with a group of up to six, with new boss objectives and custom rewards."
+        "text": "Raid & Grind dungeons are live! Explore seven Classic dungeons solo or with a group of up to six, with new boss objectives and custom rewards."
       },
       {
         "kind": "feature",
@@ -541,7 +571,7 @@
       },
       {
         "kind": "feature",
-        "text": "Use Keeper Claim Rewards if a full inventory prevents delivery. Earned claims and permanent completion counts survive run expiry or reset. The Raid \u0026 Grind guide on wiki.nightcapgame.org lists every required boss."
+        "text": "Use Keeper Claim Rewards if a full inventory prevents delivery. Earned claims and permanent completion counts survive run expiry or reset. The Raid & Grind guide on wiki.nightcapgame.org lists every required boss."
       }
     ]
   },
