@@ -242,6 +242,119 @@ static void OffhandDualWield(BYTE* image,BYTE* player) {
     profile[0x3374]=7;
     Check(RunOffhand(image+0x18343D,character.data()),"stock Monk offhand allowed without multiclass metadata");
 }
+// Run the pinned landing path from the skill argument through the final
+// damage clamp. Preserve GetSkill, the raw profile read and the native send
+// branch. Replace transport, not the decision to send a practice message.
+static int fall_level, fall_bonus, fall_sends;
+static int __fastcall FallLevel(void*,void*) { return fall_level; }
+static int __fastcall FallBonus(void*,void*,int effect,int,int,int,int) {
+    Check(effect==228,"native Safe Fall bonus");
+    return fall_bonus;
+}
+static WORD __fastcall FallOpcode(void*,void*,int opcode,int) {
+    Check(opcode==0x2219,"native OP_SafeFallSuccess");
+    return static_cast<WORD>(opcode);
+}
+static bool __fastcall FallSend(void*,void*,int type,const WORD* packet,int size) {
+    Check(type==4 && size==2 && *packet==0x2219,"one native practice packet");
+    ++fall_sends;
+    return true;
+}
+static void __cdecl FallCleanup(int) {}
+static __declspec(naked) int __cdecl Land(BYTE*,void*,int) {
+    __asm {
+        push edi
+        push esi
+        push ebp
+        mov edi,[esp+20]
+        mov ebp,[esp+24]
+        xor eax,eax
+        call dword ptr [esp+16]
+        pop ebp
+        pop esi
+        pop edi
+        ret
+    }
+}
+static void SafeFallLanding(BYTE* image,BYTE* player) {
+    using namespace nightcap::client_ui;
+    std::vector<BYTE> manager(0x180000,0),definition(0x200,0),profile(0x3500,0);
+    uintptr_t vtable[32]={},zone[4]={};
+    vtable[0x68/4]=reinterpret_cast<uintptr_t>(&FallLevel);
+    vtable[0x4c/4]=reinterpret_cast<uintptr_t>(&NoCharacter);
+    zone[1]=reinterpret_cast<uintptr_t>(vtable);
+    purchase_profile=profile.data();
+    profile[0x3374]=3;
+    int& raw=*reinterpret_cast<int*>(profile.data()+0x30A0+39*4);
+    raw=5;
+    *reinterpret_cast<void**>(image+0xA64610)=manager.data();
+    *reinterpret_cast<void**>(manager.data()+39*4)=definition.data();
+    auto cap=[&](int cls,int level,int value) {
+        *reinterpret_cast<int*>(manager.data()+0x190+((cls*100+39)*101+level)*4)=value;
+    };
+    *reinterpret_cast<int*>(definition.data()+0x24+7*4)=1;
+    *reinterpret_cast<int*>(definition.data()+0x24+9*4)=10;
+    *reinterpret_cast<int*>(definition.data()+0x24+8*4)=20;
+    cap(7,100,505); cap(7,51,260); cap(7,1,10);
+    cap(9,100,440); cap(9,10,55);
+    cap(8,100,390); cap(8,20,105);
+    Jump(image+0x3DB210,reinterpret_cast<void*>(&PurchaseProfile));
+    Jump(image+0x44BD0,reinterpret_cast<void*>(&NoSkillBonus));
+    Jump(image+0x38990,reinterpret_cast<void*>(&FallBonus));
+    Jump(image+0x3D03C0,reinterpret_cast<void*>(&FallOpcode));
+    Jump(image+0x4C51F0,reinterpret_cast<void*>(&FallSend));
+    Jump(image+0x4DB151,reinterpret_cast<void*>(&FallCleanup));
+    *reinterpret_cast<void**>(image+0x9D25AC)=player;
+    const BYTE result[]={0x8b,0xc6,0xc3}; // return ESI before restoring the outer frame
+    memcpy(image+0x5AE25,result,sizeof(result));
+    Check(FlushInstructionCache(GetCurrentProcess(),image,0x500000)!=0,"landing fixture cache");
+    *reinterpret_cast<uint32_t*>(player+0x148)=7;
+    fall_level=51;
+    auto expect=[&](int damage,int remaining,int sends,const char* message) {
+        fall_sends=0;
+        const int actual=Land(image+0x5AD34,zone,damage);
+        if (actual!=remaining || fall_sends!=sends)
+            std::cerr << "Damage " << actual << ", practice messages " << fall_sends << "\n";
+        Check(actual==remaining && fall_sends==sends,message);
+    };
+    state.Clear();
+    Check(state.Consume("[NCUI1]S|1|19|22|0|7|3|1|7|Palwar"),"landing identity");
+    using Skill=int (__thiscall*)(void*,int);
+    Check(reinterpret_cast<Skill>(image+0x49FE0)(zone,39)==0,"stock Paladin hides Safe Fall 5");
+    expect(30,25,1,"third-slot Monk reduces damage and practices once");
+    expect(5,0,1,"fully absorbed fall still practices once");
+    fall_bonus=20;
+    expect(30,24,1,"native bonus scales raw skill once");
+    fall_bonus=0;
+    Check(raw==5 && profile[0x3374]==3,"landing does not edit skill or class");
+    raw=0;
+    expect(30,30,0,"no skill grant");
+    raw=5;
+    *reinterpret_cast<uint32_t*>(player+0x148)=8;
+    expect(30,30,0,"stale character");
+    *reinterpret_cast<uint32_t*>(player+0x148)=7;
+    profile[0x3374]=2;
+    expect(30,30,0,"mismatched primary");
+    profile[0x3374]=3;
+    Check(state.Consume("[NCUI1]S|2|19|22|0|7|3|1|0|Palwar"),"release Monk");
+    expect(30,30,0,"released class with stale skill");
+    Check(state.Consume("[NCUI1]S|3|19|22|0|7|3|7|0|Palwar"),"second slot Monk");
+    fall_level=1;
+    raw=1;
+    expect(30,29,1,"starting Monk skill");
+    Check(state.Consume("[NCUI1]S|4|19|22|0|7|3|9|8|Palwar"),"held Rogue and Bard");
+    fall_level=9;
+    expect(30,30,0,"no future cap");
+    fall_level=10;
+    expect(30,29,1,"Rogue unlock");
+    fall_level=20;
+    expect(30,29,1,"Bard unlock");
+    state.Clear();
+    expect(30,30,0,"missing identity");
+    profile[0x3374]=7;
+    expect(30,29,1,"native primary Monk still works without metadata");
+    std::cout << "PASS: native Safe Fall damage, bonus, practice packets and class changes\n";
+}
 int main(int argc,char** argv) {
     Check(argc==2||(argc==3&&!strcmp(argv[2],"--offhand-only")),"usage: trainer-native eqgame.exe [--offhand-only]");
     using namespace nightcap::client_ui;
@@ -281,6 +394,7 @@ int main(int argc,char** argv) {
     SkillNativeABI(image,player);
     if(argc!=3) PurchaseCurrentCap(image,player);
     OffhandDualWield(image,player);
+    SafeFallLanding(image,player);
     VirtualFree(image,0,MEM_RELEASE);
     std::cout << "PASS: native trainer comparison, held/released classes, identity and ABI\n";
 }

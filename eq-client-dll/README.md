@@ -141,6 +141,11 @@ special-attack submitter and then its stock skill-reuse sequence. The submitter
 still owns client target/state/animation behavior, and EQEmu still validates
 the packet, held classes, caps, range, reuse, damage, and skill-ups.
 
+The [Safe Fall correction](../docs/ops/safe-fall/README.md) pairs proxy
+0.14.6-dev with the 133-site catalog. Only the landing call uses the extra
+class fallback for skill 39. The client still uses its own raw skill,
+bonus, damage clamp and practice message. No zone change is required.
+
 Signed game 2026121201 also routes the trained Rogue Backstab
 hotbutton through that submitter for a current Twin Grip owner. A held Rogue
 with positive base skill passes the submitter’s class check. The primary type

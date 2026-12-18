@@ -1,3 +1,11 @@
+## December 17, 2026 - Multiclass Safe Fall (DEV verified, publication pending)
+
+The RoF2 landing check skipped damage reduction and skill practice when
+only an extra class granted Safe Fall. Check the trained skill and the held
+class cap at the current level. Keep native damage, bonuses and server
+skill-up rolls. No character or server changes. The signed client pair passed the private rehearsal. Publication and player QA remain open.
+See [the DEV evidence and in-game checks](docs/ops/safe-fall/README.md).
+
 ## December 17, 2026 - Merchant Sell All safety (candidate)
 
 Move Sell All to the lower right and require explicit confirmation. Only

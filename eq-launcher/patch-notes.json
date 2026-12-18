@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026121702,
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Safe Fall now reduces fall damage and can improve with use when a second or third class grants the skill. A long fall can still hurt. Fully exit EverQuest and press Play."
+      }
+    ]
+  },
+  {
     "release": 2026121701,
     "date": "2026-12-17",
     "changes": [

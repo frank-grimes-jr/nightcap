@@ -86,37 +86,57 @@ inline int __fastcall TrainerScopedCapHook(void* manager, void*, void* character
     return trainer_skill_cap(manager,character,level,queried_class,skill,flag_a,flag_b,flag_c);
 }
 
+// These two callers need the same held-class check after a native miss.
+// Call only inside the hook's guarded client-memory access.
+inline int HeldBaseSkill(void* character, int skill) {
+    using BaseSkill=int (__thiscall *)(void*,int,int);
+    if (!CurrentIdentity()) { RequestRefresh(); return 0; }
+    const auto raw=reinterpret_cast<BaseSkill>(base+kCharacterGetBaseSkillRva);
+    const int value=raw(character,skill,0);
+    if (value<=0) return 0;
+    // Follow the same virtual-base/profile/level path as native GetSkill
+    // at 0x44A077..0x44A0A4. A future class unlock cannot preserve stale
+    // skill after releasing the class that enabled it at this level.
+    BYTE* zone=static_cast<BYTE*>(character);
+    const auto offsets=*reinterpret_cast<uintptr_t*>(zone+4);
+    BYTE* player_base=zone+*reinterpret_cast<int*>(offsets+4)+4;
+    using Profile=void* (__thiscall *)(void*);
+    const auto profile=reinterpret_cast<Profile>(base+kSpellMenuProfileRva)(player_base+4);
+    if (!profile || *(static_cast<BYTE*>(profile)+0x3374)!=state.PrimaryClass()) return 0;
+    using Level=int (__thiscall *)(void*);
+    const auto vtable=*reinterpret_cast<uintptr_t**>(player_base);
+    const int level=reinterpret_cast<Level>(vtable[0x68/sizeof(uintptr_t)])(player_base);
+    if (level<1 || level>100) return 0;
+    void* manager=*reinterpret_cast<void**>(base+0xA64610);
+    if (!manager) return 0;
+    const auto mask=state.ClassMask();
+    // Require both a server grant and a current held-class native cap.
+    for(int cls=1;cls<=16;++cls)
+        if ((mask&(1u<<(cls-1))) && trainer_skill_cap(manager,nullptr,level,cls,skill,1,1,1)>0)
+            return value;
+    return 0;
+}
+
 inline BYTE __fastcall OffhandDualWieldHook(void* character, void*, int skill) {
     using HasSkill=BYTE (__thiscall *)(void*,int);
-    using BaseSkill=int (__thiscall *)(void*,int,int);
     __try {
         const auto native=reinterpret_cast<HasSkill>(base+kCharacterHasSkillRva);
         const BYTE stock=native(character,skill);
         if (stock || skill!=22) return stock;
-        if (!CurrentIdentity()) { RequestRefresh(); return 0; }
-        const auto raw=reinterpret_cast<BaseSkill>(base+kCharacterGetBaseSkillRva);
-        if (raw(character,skill,0)<=0) return 0;
-        // Follow the same virtual-base/profile/level path as native GetSkill
-        // at 0x44A077..0x44A0A4. A future class unlock cannot preserve stale
-        // Dual Wield after releasing the class that enabled it at this level.
-        BYTE* zone=static_cast<BYTE*>(character);
-        const auto offsets=*reinterpret_cast<uintptr_t*>(zone+4);
-        BYTE* player_base=zone+*reinterpret_cast<int*>(offsets+4)+4;
-        using Profile=void* (__thiscall *)(void*);
-        const auto profile=reinterpret_cast<Profile>(base+kSpellMenuProfileRva)(player_base+4);
-        if (!profile || *(static_cast<BYTE*>(profile)+0x3374)!=state.PrimaryClass()) return 0;
-        using Level=int (__thiscall *)(void*);
-        const auto vtable=*reinterpret_cast<uintptr_t**>(player_base);
-        const int level=reinterpret_cast<Level>(vtable[0x68/sizeof(uintptr_t)])(player_base);
-        if (level<1 || level>100) return 0;
-        void* manager=*reinterpret_cast<void**>(base+0xA64610);
-        if (!manager) return 0;
-        const auto mask=state.ClassMask();
-        // Require both a server grant and a current held-class native cap.
-        for(int cls=1;cls<=16;++cls)
-            if ((mask&(1u<<(cls-1))) && trainer_skill_cap(manager,nullptr,level,cls,skill,1,1,1)>0)
-                return 1;
-        return 0;
+        return HeldBaseSkill(character,skill)>0;
+    } __except(EXCEPTION_EXECUTE_HANDLER) { return 0; }
+}
+
+// The landing caller tests GetSkill(39) before reading raw Safe Fall,
+// applying the native bonus and sending OP_SafeFallSuccess. Keep all three
+// operations in RoF2, including its zero-damage clamp and one practice send.
+inline int __fastcall SafeFallSkillHook(void* character, void*, int skill) {
+    using GetSkill=int (__thiscall *)(void*,int);
+    __try {
+        const auto native=reinterpret_cast<GetSkill>(base+kCharacterGetSkillRva);
+        const int stock=native(character,skill);
+        if (stock>0 || skill!=39) return stock;
+        return HeldBaseSkill(character,skill);
     } __except(EXCEPTION_EXECUTE_HANDLER) { return 0; }
 }
 
@@ -136,6 +156,8 @@ inline bool InstallTrainer() {
             memcmp(reinterpret_cast<void*>(base+kTrainerAtCapRva), kExpectedTrainerAtCap, sizeof(kExpectedTrainerAtCap)) ||
             memcmp(reinterpret_cast<void*>(base+kTrainerAtCapCallRva), kExpectedTrainerAtCapCall, sizeof(kExpectedTrainerAtCapCall)) ||
             memcmp(reinterpret_cast<void*>(base+kTrainerCurrentCapCallRva), kExpectedTrainerCurrentCapCall, sizeof(kExpectedTrainerCurrentCapCall)) ||
+            memcmp(reinterpret_cast<void*>(base+kSafeFallSkillCallRva), kExpectedSafeFallSkillCall, sizeof(kExpectedSafeFallSkillCall)) ||
+            memcmp(reinterpret_cast<void*>(base+kCharacterGetSkillRva), kExpectedCharacterGetSkill, sizeof(kExpectedCharacterGetSkill)) ||
             memcmp(reinterpret_cast<void*>(base+kOffhandDualWieldCallRva), kExpectedOffhandDualWieldCall, sizeof(kExpectedOffhandDualWieldCall)) ||
             memcmp(reinterpret_cast<void*>(base+kCharacterHasSkillRva), kExpectedCharacterHasSkill, sizeof(kExpectedCharacterHasSkill)) ||
             memcmp(reinterpret_cast<void*>(base+kCharacterGetBaseSkillRva), kExpectedCharacterGetBaseSkill, sizeof(kExpectedCharacterGetBaseSkill)) ||
@@ -160,6 +182,7 @@ inline bool InstallTrainer() {
     return WriteVerifiedPatch(reinterpret_cast<BYTE*>(base+kTrainerClassRva), expected, replacement, sizeof(replacement)) &&
         TrainerCall(kTrainerAtCapCallRva,kExpectedTrainerAtCapCall,reinterpret_cast<void*>(&TrainerAtCapHook)) &&
         TrainerCall(kTrainerCurrentCapCallRva,kExpectedTrainerCurrentCapCall,reinterpret_cast<void*>(&TrainerScopedCapHook)) &&
+        TrainerCall(kSafeFallSkillCallRva,kExpectedSafeFallSkillCall,reinterpret_cast<void*>(&SafeFallSkillHook)) &&
         TrainerCall(kOffhandDualWieldCallRva,kExpectedOffhandDualWieldCall,reinterpret_cast<void*>(&OffhandDualWieldHook)) &&
         TrainerCall(kTrainerBuyCapRva, kExpectedTrainerBuyCap, reinterpret_cast<void*>(&TrainerSkillCapHook)) &&
         TrainerCall(kTrainerDisplayCapRva, kExpectedTrainerDisplayCap, reinterpret_cast<void*>(&TrainerSkillCapHook)) &&
