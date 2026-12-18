@@ -4,6 +4,7 @@ use Test::More;
 our $root=shift @ARGV or die 'Expected server-mods root';
 {
     package plugin;
+    do "$main::root/plugins/tunnel_travel.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_spire_data.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_spires.pl" or die $@ || $!;
     package quest;
@@ -31,8 +32,17 @@ our $root=shift @ARGV or die 'Expected server-mods root';
 my $npc=bless {},'SpireNPC';
 my $c=bless {moves=>[]},'SpireClient';
 plugin::tunnel_spire_hail($c,$npc,'Hail');
-is(scalar(()=join(' ',@quest::said)=~/\[spire /g),9,'nine Classic destinations');
+is(scalar(()=join(' ',@quest::said)=~/\[spire /g),10,'ten Classic destinations');
 like(join(' ',@quest::said),qr/\[spire airplane\]/,'Plane of Sky offered at 46+');
+like(join(' ',@quest::said),qr/\[spire fearplane\]/,'Plane of Fear offered at 46+');
+{
+    local @quest::said;
+    my $entry=bless {moves=>[],level=>46},'SpireClient';
+    plugin::tunnel_spire_hail($entry,$npc,'Hail');
+    like(join(' ',@quest::said),qr/\[spire fearplane\]/,'Fear offered at exactly level 46');
+    plugin::tunnel_spire_hail($entry,$npc,'spire fearplane');
+    is_deeply($entry->{moves},[[72,1282,-1139,5,0]],'Fear enters public zone 72 at its configured safe point');
+}
 unlike(join(' ',@quest::said),qr/spire (hateplane|nexus|dreadlands|toxxulia|northro|commonlands)/,'no unlisted planes, later-era or replacement-zone routes');
 {
     local @quest::said;my $low=bless {moves=>[],level=>45},'SpireClient';
@@ -40,9 +50,14 @@ unlike(join(' ',@quest::said),qr/spire (hateplane|nexus|dreadlands|toxxulia|nort
     unlike(join(' ',@quest::said),qr/airplane/,'Plane of Sky hidden below 46');
     plugin::tunnel_spire_hail($low,$npc,'spire airplane');
     is(scalar @{$low->{moves}},0,'Plane of Sky refused below 46');
+    unlike(join(' ',@quest::said),qr/fearplane/,'Plane of Fear hidden below 46');
+    plugin::tunnel_spire_hail($low,$npc,'spire fearplane');
+    is(scalar @{$low->{moves}},0,'forged Fear request refused below 46');
 }
+my ($fear)=grep { $_->{zone} eq 'fearplane' } @{plugin::tunnel_spire_catalog()};
+like($fear->{label}//'',qr/Plane of Fear.*dangerous/,'Fear menu warns about danger');
 like(join(' ',@quest::said),qr/dangerous temple/,'temple landing is clearly labelled');
-for my $r (@{plugin::tunnel_spire_catalog()}) {
+for my $r (grep { !$_->{era} } @{plugin::tunnel_spire_catalog()}) {
     $c->{cooldown}=0;plugin::tunnel_spire_hail($c,$npc,'spire '.$r->{zone});
     is_deeply($c->{moves}[-1],[@$r{qw(zone_id x y z heading)}],$r->{zone}.' uses exact catalog landing');
 }
@@ -56,6 +71,7 @@ is(scalar @{$c->{moves}},$count,'forged/stale/malformed commands never travel');
 for my $state ({zone=>202},{instance=>1},{x=>101},{hp=>0},{combat=>1},{casting=>1},{stunned=>1},{mezzed=>1},{feared=>1}) {
     my $blocked=bless {moves=>[],%$state},'SpireClient';
     plugin::tunnel_spire_hail($blocked,$npc,'spire tox');
+    plugin::tunnel_spire_hail($blocked,$npc,'spire fearplane');
     is(scalar @{$blocked->{moves}},0,'zone/instance/range/recovery guard');
 }
 for my $era (undef,'',-1,'bad',31,"0\n") {
@@ -67,5 +83,5 @@ is(scalar @{$c->{moves}},$count,'Khalure cannot dispatch wizard travel');
 $KhaleidQuest::client=$c;$KhaleidQuest::npc=$npc;KhaleidQuest::EVENT_ITEM();
 is($npc->{returned},1,'items and money return through native API');
 $npc->{id}=999527;@quest::said=();$KhaleidQuest::text='Hail';KhaleidQuest::EVENT_SAY();
-is(scalar(()=join(' ',@quest::said)=~/\[spire /g),9,'numeric quest adapter exposes the wizard menu');
+is(scalar(()=join(' ',@quest::said)=~/\[spire /g),10,'numeric quest adapter exposes the wizard menu');
 done_testing();

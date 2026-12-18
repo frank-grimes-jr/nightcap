@@ -1,3 +1,9 @@
+## December 18, 2026 - Tunnel travel approved for live testing
+
+The Kunark guides and five waypoint groups passed scripted travel and
+terrain checks. Shared realm installation, [in-game checks](ops/kunark-travel.md)
+and public wiki publication remain pending. No native or client change.
+
 ## December 17, 2026 - Nightcap Recall live for QA
 
 The free rank loads per character, including first login and zone transfers.

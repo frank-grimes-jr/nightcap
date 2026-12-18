@@ -13,8 +13,8 @@ sub tunnel_resident_hail {
         my $lines=plugin::tunnel_dialogue($identity);
         quest::say($lines->[int(rand(@$lines))]); return;
     }
-    my $era=quest::get_rule('Expansion:CurrentExpansion');
-    unless (defined $era && $era =~ /^\d+$/ && $era<=30) {
+    my $era=plugin::tunnel_travel_era($client);
+    unless (defined $era) {
         quest::say('The paths are uncertain just now. Please try again later.'); return;
     }
     my $lavastorm_ready=(quest::get_data('nightcap:classic_lavastorm_client_ready') || '') eq '1';
@@ -22,7 +22,7 @@ sub tunnel_resident_hail {
         $_->{era}<=$era && $_->{min_level}<=$client->GetLevel() &&
         ($_->{zone} ne 'lavastorm' || $lavastorm_ready)
     } @{plugin::tunnel_ring_catalog()};
-    if ($text =~ /^ring ([a-z]+)$/) {
+    if ($text =~ /\Aring ([a-z]+)\z/) {
         my $destination=$1;
         my ($ring)=grep { $_->{zone} eq $destination } @rings;
         unless ($ring) { quest::say('That ring is not available right now.'); return; }

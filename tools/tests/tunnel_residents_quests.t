@@ -4,9 +4,11 @@ use Test::More;
 our $root=shift @ARGV or die 'Expected server-mods root';
 {
     package plugin;
+    do "$main::root/plugins/tunnel_travel.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_chatter.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_resident_data.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_residents.pl" or die $@ || $!;
+    sub personal_era_completed { $_[0]==42 }
     package quest;
     our $era=0;
     our $lavastorm_ready='1';
@@ -22,6 +24,7 @@ our $root=shift @ARGV or die 'Expected server-mods root';
     sub GetX { return 0; } sub GetY { return 0; } sub GetZ { return 0; }
     sub ReturnHandinItems { $_[0]->{returned}++; }
     package ResidentClient;
+    sub CharacterID { 42 }
     sub GetZoneID { return $_[0]->{zone}//22; }
     sub GetInstanceID { return $_[0]->{instance}//0; }
     sub GetX { return $_[0]->{x}//0; } sub GetY { return 0; } sub GetZ { return 0; }

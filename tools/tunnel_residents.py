@@ -38,6 +38,9 @@ RINGS=[
     dict(zone='steamfont',label='Steamfont Mountains',era=0,spell=557,x=1668,y=-1779,z=-104),
     dict(zone='misty',label='Misty Thicket',era=0,spell=558,x=-1896,y=-490,z=120),
     dict(zone='dreadlands',label='Dreadlands',era=1,spell=1517,x=7717,y=2484,z=1051),
+    # Wind of the North lands 10.75 units above the ground. Use 4.75 for NPC travel.
+    dict(zone='skyfire',label='Skyfire Mountains',era=1,spell=1736,x=2732,y=-3186,z=-167),
+    dict(zone='emeraldjungle',label='Emerald Jungle',era=1,spell=1737,x=3500,y=-3100,z=-340),
     dict(zone='iceclad',label='Iceclad Ocean',era=2,spell=1434,x=4925,y=-630,z=113),
     dict(zone='greatdivide',label='Great Divide',era=2,spell=1438,x=3651,y=-3766,z=-237),
     dict(zone='wakening',label='Wakening Lands',era=2,spell=1398,x=-3032,y=-3040,z=28),
