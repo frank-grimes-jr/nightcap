@@ -1,7 +1,7 @@
 """Compile actual skill methods from the repository or a retained source tree.
 
 Use --source-root PATH containing zone/client.h, client.cpp and mob.cpp (and
-attack.cpp when the dual-wield method calls GetHandToHandClass).
+attack.cpp when the dual-wield method calls GetHandToHandClass), plus client_packet.cpp.
 Cap rows are a small explicit fixture; no database, server or client is modified.
 """
 import argparse
@@ -26,7 +26,7 @@ FIXTURE = r'''
 #include <vector>
 using uint8=uint8_t; using uint16=uint16_t; using uint32=uint32_t; using int16=int16_t;
 namespace EQ {
-namespace skills { enum SkillType { Skill1HPiercing=36, Skill2HPiercing=77, SkillDualWield=22, SkillKick=30, SkillHandtoHand=28, SkillOffense=33, SkillSpecialize=43, HIGHEST_SKILL=77 }; }
+namespace skills { enum SkillType { Skill1HPiercing=36, Skill2HPiercing=77, SkillDualWield=22, SkillKick=30, SkillSafeFall=39, SkillHandtoHand=28, SkillOffense=33, SkillSpecialize=43, HIGHEST_SKILL=77 }; }
 namespace versions { enum class ClientVersion { RoF2 }; }
 namespace invslot { enum { slotPrimary,slotSecondary }; }
 struct ItemData { bool two=false; bool IsType2HWeapon() const { return two; } };
@@ -39,13 +39,23 @@ enum { EVENT_USE_SKILL,EVENT_SKILL_UP };
 namespace fmt { template<class... T> std::string format(const char*,T...) { return "fixture"; } }
 #define LogSkills(...) ((void)0)
 enum Rule { SkillUpMaximumChancePercentage,SkillUpMinimumChancePercentage,SkillUpModifier,MaxLevel };
-int rule(Rule r) { return r==MaxLevel ? 50 : 100; }
+int rule(Rule r) {
+ if(r==MaxLevel) return 60;
+ if(r==SkillUpMinimumChancePercentage) return 2;
+ if(r==SkillUpMaximumChancePercentage) return 25;
+ return 100;
+}
 #define RuleI(category,name) rule(name)
 struct SkillCaps {
  struct Row { uint16 cap; };
  static SkillCaps* Instance() { static SkillCaps value; return &value; }
  Row GetSkillCap(uint8 cls, EQ::skills::SkillType skill,uint8 level) {
   using namespace EQ::skills;
+  // LocalDev Monk Safe Fall rows at the tested levels.
+  if(skill==SkillSafeFall && cls==Class::Monk) {
+   if(level==51) return {260};
+   if(level==60) return {305};
+  }
   if(skill==SkillSpecialize) return {uint16(cls==12 ? 200 : 0)};
   // Preserve the previous test's dated native Monk/Beastlord/Wizard cap matrix.
   const uint16 caps[3][3][3]={{{10,20,270},{12,19,252},{5,10,230}},{{10,20,250},{0,0,210},{5,10,200}},{{3,6,150},{0,0,0},{4,8,140}}};
@@ -64,7 +74,8 @@ namespace PlayerEvent { enum { SKILL_UP }; struct SkillUpEvent { uint32 skill_id
 struct PlayerEventLogs { static PlayerEventLogs* Instance() { static PlayerEventLogs p;return &p; } bool IsEventEnabled(int) {return false;} };
 struct Parser { bool PlayerHasQuestSub(int) {return false;} template<class... T> void EventPlayer(T...) {} } parser;
 auto* parse=&parser;
-struct Zone { struct Random { double Real(int,int) {return 0;} } random; } zone_value;
+struct EQApplicationPacket {};
+struct Zone { struct Random { double roll=0; int attempts=0; double Real(int,int) {++attempts;return roll;} } random; } zone_value;
 auto* zone=&zone_value;
 struct Client;
 struct Mob {
@@ -103,7 +114,8 @@ struct Client:Mob {
  uint16 GetSkill(EQ::skills::SkillType) const override;
  bool CanHaveSkill(EQ::skills::SkillType) const;
  bool HasSkill(EQ::skills::SkillType) const;
- bool CheckIncreaseSkill(EQ::skills::SkillType,Mob*,int);
+ void Handle_OP_SafeFallSuccess(const EQApplicationPacket*);
+ bool CheckIncreaseSkill(EQ::skills::SkillType,Mob*,int=0);
  void AddSkill(EQ::skills::SkillType,uint16);
 };
 const Client* Mob::CastToClient() const {return static_cast<const Client*>(this);}
@@ -127,6 +139,26 @@ int main(int argc,char** argv) {
     p.m_pp.skills[skill]=p.MaxSkill(skill);
     check(!p.CheckIncreaseSkill(skill,nullptr,0),"skill advanced beyond current cap");
    }
+  } else if(scenario=="safe_fall") {
+   EQApplicationPacket packet;
+   p.level=51;
+   p.m_pp.skills[SkillSafeFall]=5;
+   check(p.MaxSkill(SkillSafeFall)==260,"held Monk Safe Fall cap");
+   zone->random.roll=98;
+   p.Handle_OP_SafeFallSuccess(&packet);
+   check(zone->random.attempts==1 && p.saves==0,"one unsuccessful practice roll");
+   zone->random.roll=0;
+   p.Handle_OP_SafeFallSuccess(&packet);
+   check(p.GetRawSkill(SkillSafeFall)==6 && p.saves==1 && zone->random.attempts==2,"practice adds one on success");
+   p.m_pp.skills[SkillSafeFall]=260;
+   p.Handle_OP_SafeFallSuccess(&packet);
+   p.m_pp.skills[SkillSafeFall]=5;
+   p.held={3,1};
+   p.Handle_OP_SafeFallSuccess(&packet);
+   p.held={3,7};
+   p.m_pp.skills[SkillSafeFall]=0;
+   p.Handle_OP_SafeFallSuccess(&packet);
+   check(zone->random.attempts==2 && p.saves==1,"no roll at cap, after release or without a trained skill");
   } else if(scenario=="add") {
    p.AddSkill(SkillKick,1);check(p.GetRawSkill(SkillKick)==2,"AddSkill must not clamp held Kick to primary zero");
    p.AddSkill(SkillDualWield,100);check(p.GetRawSkill(SkillDualWield)==47,"AddSkill must clamp to held current cap");
@@ -205,6 +237,8 @@ class SkillProgressionTests(unittest.TestCase):
             "bool Client::HasSkill(", "bool Client::CheckIncreaseSkill(", "void Client::AddSkill(",
         ):
             code += function(client, signature)
+        packets = (SOURCE_ROOT / "zone/client_packet.cpp").read_text(encoding="utf-8")
+        code += function(packets, "void Client::Handle_OP_SafeFallSuccess(")
         dual_wield = function(mob, "bool Mob::CanThisClassDualWield(")
         if "GetHandToHandClass()" in dual_wield:
             attack = (SOURCE_ROOT / "zone/attack.cpp").read_text()
@@ -227,7 +261,7 @@ class SkillProgressionTests(unittest.TestCase):
             raise AssertionError(result.stdout + result.stderr)
 
     def test_native_skill_progression(self):
-        for scenario in ("caps", "advance", "add", "raw", "fists", "weapons", "membership", "guards", "legacy_caps"):
+        for scenario in ("caps", "advance", "safe_fall", "add", "raw", "fists", "weapons", "membership", "guards", "legacy_caps"):
             with self.subTest(scenario=scenario):
                 result = subprocess.run([self.binary, scenario], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
