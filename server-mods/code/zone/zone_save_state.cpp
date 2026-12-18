@@ -1,4 +1,5 @@
 #include "zone/dungeon_service.h"
+#include "zone/kunark_hole_zone.h"
 #include "zone/advanced_loot.h"
 #include "zone_save_state.h"
 
@@ -435,6 +436,13 @@ bool Zone::LoadZoneState(
 	);
 	}
 
+	const bool public_hole = KunarkHole::Enabled(zone);
+	if (public_hole) {
+		KunarkHole::Restore(spawn_states);
+	} else if (zoneid == 39 && !zone->GetInstanceID() && !zone->GetInstanceVersion()) {
+		KunarkHole::DiscardPublicGroups(spawn_states);
+	}
+
 	if (spawn_states.empty()) {
 		LogInfo("No zone state spawns found for zone [{}] instance [{}]", GetShortName(), zone->GetInstanceID());
 		return false;
@@ -477,6 +485,7 @@ bool Zone::LoadZoneState(
 	}
 
 	NightcapDungeon::PrivateSpawns(spawn2s);
+	if (public_hole) { KunarkHole::Layout(spawn2s); }
 	// spawn2
 	for (auto &s: spawn_states) {
 		if (s.spawngroup_id == 0 || s.is_corpse || s.is_zone) {
@@ -560,6 +569,7 @@ bool Zone::LoadZoneState(
 	);
 
 	NightcapDungeon::PrivateSpawns(zone_spawns);
+	if (public_hole) { KunarkHole::Layout(zone_spawns); }
 	for (auto &s: zone_spawns) {
 		bool found = false;
 		for (auto &ss: spawn_states) {

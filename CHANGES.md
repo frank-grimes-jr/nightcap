@@ -1,3 +1,22 @@
+## December 18, 2026 - Public Hole population and epic camps
+
+Restore 369 pre-revamp homes plus four Nightcap exceptions in the public
+Hole. Keep private Raid and Grind layouts, Master Yael and the Keeper
+contracts. Handle old checkpoints without transferring loot to a different
+NPC. Pair the zone build with the Keeper fix and six new NPC profiles.
+See [the migration, balance notes and player checks](docs/quests/kunark-hole/README.md).
+No shared install or player acceptance recorded.
+
+## December 18, 2026 - Fiery Defender and The Hole
+
+Kirak Vil engages the Paladin who speaks the challenge. Both water quests
+use held Paladin membership. Move Keeper of the Tombs to the west graveyard
+and preserve the public checkpoint and timers. Pair the three Lua scripts
+with the Kunark bindings, guarded SQL and corrected optional map labels.
+The [zone audit](docs/quests/fiery-defender/AUDIT.md) documents remaining
+population differences. [Activation and QA](docs/quests/fiery-defender/README.md)
+are pending. No shared gameplay deployment or guide publication.
+
 ## December 18, 2026 - Kunark tunnel travel and waypoint menus
 
 Khalure and Khaleid offer distinct Dreadlands, Skyfire Mountains and

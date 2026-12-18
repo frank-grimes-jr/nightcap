@@ -1,3 +1,20 @@
+## December 18, 2026 - Public Hole restoration candidate
+
+The [Kunark Hole runbook](quests/kunark-hole/README.md) covers public
+population, private objectives, epic checks, timers and recovery. The
+native link, 33 regressions, isolated SQL rollback, terrain and local
+route checks passed. Pair the zone binary and SQL after Fiery Defender.
+Shared installation, in-game balance checks and publication remain open.
+
+## December 18, 2026 - Fiery Defender test candidate
+
+Kirak Vil, the Freeport water step and the Keeper's graveyard placement
+passed isolated checks. Both shared environments retain their old content.
+Review the [installation and player tests](quests/fiery-defender/README.md)
+and the [Hole audit](quests/fiery-defender/AUDIT.md) before activation.
+Private guide and map updates are staged. The rest of the hybrid population
+is unchanged, including other epic placements and expedition objectives.
+
 ## December 18, 2026 - Kunark tunnel travel live for testing
 
 OVH runs the seven travel scripts from 2443ad8e8. All twelve zone workers

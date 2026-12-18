@@ -1,0 +1,53 @@
+{
+  "reference_homes_matching_all_names": 369,
+  "before": {
+    "dusty_tomes_per_hour": 6.1687,
+    "red_scale_opportunities_per_hour": 0.14,
+    "occupants": {
+      "casters": 91.74,
+      "homes": 524.0,
+      "level_2_plus": 498.5,
+      "level_55_plus": 81.02,
+      "mean_hp": 8250.5,
+      "mean_max_hit": 161.16
+    },
+    "rolls_per_hour": {
+      "39024": 17.625,
+      "39041": 0.1538,
+      "39042": 0.4,
+      "39063": 5.625,
+      "39069": 1.5,
+      "39080": 5.625,
+      "39082": 2.4562,
+      "39116": 0.0208,
+      "39138": 0.0139,
+      "39161": 5.625,
+      "39205": 0
+    }
+  },
+  "candidate": {
+    "dusty_tomes_per_hour": 6.0,
+    "red_scale_opportunities_per_hour": 0.14,
+    "occupants": {
+      "casters": 175.0,
+      "homes": 373.0,
+      "level_2_plus": 369.0,
+      "level_55_plus": 9.8,
+      "mean_hp": 6815.99,
+      "mean_max_hit": 153.5
+    },
+    "rolls_per_hour": {
+      "39024": 6.0,
+      "39041": 0.1538,
+      "39042": 0,
+      "39063": 5.625,
+      "39069": 1.5,
+      "39080": 5.625,
+      "39082": 2.4,
+      "39116": 0.0208,
+      "39138": 0.0139,
+      "39161": 5.625,
+      "39205": 0.4
+    }
+  }
+}
