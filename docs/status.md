@@ -1,3 +1,11 @@
+## December 18, 2026 - Public Hole restoration candidate
+
+The [Kunark Hole runbook](quests/kunark-hole/README.md) covers public
+population, private objectives, epic checks, timers and recovery. The
+native link, 33 regressions, isolated SQL rollback, terrain and local
+route checks passed. Pair the zone binary and SQL after Fiery Defender.
+Shared installation, in-game balance checks and publication remain open.
+
 ## December 18, 2026 - Tunnel travel test candidate
 
 The Kunark guides and five waypoint groups passed scripted travel and

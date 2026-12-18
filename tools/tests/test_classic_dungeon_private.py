@@ -17,7 +17,7 @@ class PrivateSky(unittest.TestCase):
             ('spawn_id','group_id','npc_id','x','y','z','heading','respawn','grid_id'))+','+json.dumps(str(policies.get(r['spawn_id'],{}).get('variance',0)))+'}' for r in hate)
         function=native.body((ROOT/'server-mods/code/zone/dungeon_service.cpp').read_text(),'void PrivateSpawns(')
         code=r'''
-#include "common/dungeon_catalog.h"
+#include "zone/kunark_expeditions.h"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -55,6 +55,19 @@ bool Managed(){return managed;}
 namespace Highkeep {void Layout(std::vector<Spawn2Repository::Spawn2>&){}}
 bool RequiredSpawn(uint32_t id){for(const auto &b:Bosses)if(b.zone==71 && b.spawn==id)return true;return false;}
 '''+function+'\nint main(){result.rows={'+values+r'''};
+ // A fresh or resumed private Hole keeps every original point location and group.
+ current.dungeon=FindDungeon(39);
+ std::vector<Spawn2Repository::Spawn2> hole;
+ for(const auto &b:Bosses) if(b.zone==39) {
+  auto point=Spawn2Repository::NewEntity();point.id=b.spawn;point.spawngroupID=123;
+  point.x=-100;point.y=150;point.z=-10;hole.push_back(point);
+ }
+ assert(hole.size()==5);
+ for(unsigned boot=0;boot<2;++boot) {
+  PrivateSpawns(hole);assert(healthy && hole.size()==5);
+  for(const auto &p:hole)assert(p.spawngroupID==123 && p.x==-100 && p.y==150 && p.z==-10);
+ }
+ current.dungeon=FindDungeon(71);
  // Checkpoint may have no dynamic Sirran (normal native managed reload).
  // Private canonical points must reconstruct every service on either boot.
  for(unsigned boot=0;boot<2;++boot){

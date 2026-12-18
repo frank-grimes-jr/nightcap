@@ -1,5 +1,6 @@
 #include "common/rulesys.h"
 #include "zone/dungeon_service.h"
+#include "zone/kunark_hole_zone.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2002 EQEMu Development Team (http://eqemu.org)
 
@@ -154,6 +155,32 @@ uint32 Spawn2::despawnTimer(uint32 despawn_timer)
 
 }
 
+// These groups exist only inside a public pre-revamp Hole. They are also
+// reconstructed after #reload spawngroups, which clears the normal cache.
+static SpawnGroup *RegisterHolePool(const KunarkHole::Pool &pool)
+{
+	auto &groups = zone->spawn_group_list;
+	if (auto existing = groups.GetSpawnGroup(pool.group)) {
+		return existing;
+	}
+	char name[] = "Nightcap Hole";
+	auto group = std::make_unique<SpawnGroup>(pool.group, name, 0, 0, 0, 0, 0, 0, 45000, 0, 100, 15000, false);
+	for (const auto &entry : pool.entries) {
+		if (!entry.npc) {
+			continue;
+		}
+		const auto type = content_db.LoadNPCTypesData(entry.npc);
+		if (!type || type->npc_id != entry.npc) {
+			LogError("Missing public Hole NPC [{}]. Check the matching content migration.", entry.npc);
+			return nullptr;
+		}
+		auto member = std::make_unique<SpawnEntry>(entry.npc, entry.chance, 1, type->spawn_limit, 0, 0);
+		group->AddSpawnEntry(member);
+	}
+	groups.AddSpawnGroup(group);
+	return groups.GetSpawnGroup(pool.group);
+}
+
 bool Spawn2::Process() {
 	IsDespawned = false;
 
@@ -184,7 +211,9 @@ bool Spawn2::Process() {
 		/**
 		 * Wait for init grids timer because we bulk load this data before trying to fetch it individually
 		 */
-		if (spawn_group == nullptr && zone->GetInitgridsTimer().Check()) {
+		if (!spawn_group && KunarkHole::FindPool(spawngroup_id_) && KunarkHole::Enabled(zone)) {
+			spawn_group = RegisterHolePool(*KunarkHole::FindPool(spawngroup_id_));
+		} else if (spawn_group == nullptr && zone->GetInitgridsTimer().Check()) {
 			content_db.LoadSpawnGroupsByID(spawngroup_id_, &zone->spawn_group_list);
 			spawn_group = zone->spawn_group_list.GetSpawnGroup(spawngroup_id_);
 		}
@@ -321,6 +350,10 @@ bool Spawn2::Process() {
 		npc->AddLootTable();
 		if (npc->DropsGlobalLoot()) {
 			npc->CheckGlobalLootTables();
+		}
+
+		if (spawn2_id == 15782 && KunarkHole::Enabled(zone)) {
+			KunarkHole::GuardTome(*npc, spawn2_id, spawngroup_id_);
 		}
 
 		// Only roll on fresh public spawns, never loot reloads or restored corpses.
@@ -554,6 +587,15 @@ bool ZoneDatabase::PopulateZoneSpawnList(uint32 zoneid, LinkedList<Spawn2*> &spa
 	);
 
 	NightcapDungeon::PrivateSpawns(spawns);
+	if (KunarkHole::Enabled(zone)) {
+		for (const auto &pool : KunarkHole::Pools) {
+			if (!RegisterHolePool(pool)) {
+				return false;
+			}
+		}
+		KunarkHole::Layout(spawns);
+		KunarkHole::TimersForPublicHole(spawn_times);
+	}
 	std::vector<uint32> spawn2_ids;
 	for (auto &s: spawns) {
 		spawn2_ids.push_back(s.id);
