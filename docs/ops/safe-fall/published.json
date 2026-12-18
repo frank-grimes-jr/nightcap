@@ -1,0 +1,70 @@
+{
+  "source_commit": "a0ddbde43bf69efda9014d2ddfc82d455c7e2dc1",
+  "dev_test_merge": "b8b2b6a6058878f2dd1394558fb590f3db510e8c",
+  "localdev": {
+    "cap_rows": 152,
+    "rules": {
+      "MaxLevel": 50,
+      "SkillUpMaximumChancePercentage": 25,
+      "SkillUpMinimumChancePercentage": 2,
+      "SkillUpModifier": 100
+    },
+    "native_fixture_sha256": "e1f2a165fbdd10d515ec70a51c4b416ef7033de9e0cec558e3131c53c4601c20",
+    "result": "PASS 1600 DEV level, held class and slot combinations"
+  },
+  "rehearsal": {
+    "origin_verified_files": 150,
+    "publisher_tests": [
+      "Ran 20 tests in 0.233s",
+      "",
+      "OK"
+    ],
+    "exact_signed_rehearsal_and_replay": true,
+    "services_used_in_rehearsal": "synthetic"
+  },
+  "production_services_unchanged": 5,
+  "public": {
+    "changed_assets": 2,
+    "channel_sha256": "279472b5960e839e89dfb36f310d718330078336ac5250ff4592b4ad08af065e",
+    "existing_assets_preserved": 148,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 150,
+    "release": 2026121702,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 300805611,
+    "public_control_sha256": {
+      "launcher-channel.json": "ed6f1fb889cb12ab82403c238a200fa2d644c2d3032b2e340ea29ffd37b603d7",
+      "nightcap-friends.zip": "bad2fd8d91c74c41e3be84c8e3a985159c1b2eb980c4fddce47780b2a310f452"
+    },
+    "desktop_url": "https://play.nightcapgame.org/launcher/2026112202/nightcap-desktop.exe",
+    "desktop_sha256": "e632198ccd12b080b4cc2469baf1ef33ef92e5d70db7ac91ade3079e539be195",
+    "launcher_channel_url": "https://play.nightcapgame.org/launcher-channel.json",
+    "friends_zip_url": "https://play.nightcapgame.org/nightcap-friends.zip",
+    "starter_sha256": "4b3794eb6944979b0267316a9d88f2a91fed19453d4e25e14132b9ad7ebf1394",
+    "desktop_release": 2026112202,
+    "desktop_version": "0.8.0",
+    "verified_utc": "2026-12-18T01:28:52+00:00",
+    "game_channel_url": "https://play.nightcapgame.org/channel.json",
+    "predecessor_sha256": "65c728c5cdcb562ccfcee5beeb2b9f17d414017c168094aae10fc10110603b55",
+    "changed_descriptors": [
+      {
+        "path": "dinput8.dll",
+        "sha256": "a65576fd16bd24a47e8fd408720d4e1f782649a4aa2e35433655f2a70ddbd9a0",
+        "size": 683520,
+        "url": "https://play.nightcapgame.org/release/2026121702/dinput8.dll",
+        "required": true
+      },
+      {
+        "path": "nightcap-patch-sites.json",
+        "sha256": "a3976ee5b026156d95cbb2a0a700ba8d809954bc5607b7fa856a8c25150d9602",
+        "size": 11704,
+        "url": "https://play.nightcapgame.org/release/2026121702/nightcap-patch-sites.json",
+        "required": true
+      }
+    ],
+    "launcher_notes_match_signed_history": true,
+    "in_game_acceptance": "pending"
+  },
+  "wiki": "Staged only, four articles based on 20261217-restora-v1"
+}
