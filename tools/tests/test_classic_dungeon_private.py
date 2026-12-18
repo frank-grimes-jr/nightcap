@@ -11,13 +11,18 @@ class PrivateSky(unittest.TestCase):
         rows=json.loads((ROOT/'docs/dungeons/classic-expansion-20261022/install-rows.json').read_text())['nightcap_dungeon_spawns']
         values=',\n'.join('{'+','.join(json.dumps(str(r[k])) for k in
             ('spawn_id','group_id','npc_id','x','y','z','heading','respawn','grid_id'))+',"0"}' for r in rows)
-        hate=json.loads((ROOT/'docs/dungeons/hate-layout-20261029/population.json').read_text())['rows']
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools'))
+        from hate_layout import deployed_population
+        hate,sources=deployed_population()
+        self.assertEqual((len(hate),len(sources)),(223,47))
         policies={r['id']:r for r in json.loads((ROOT/'docs/dungeons/hate-layout-20261029/spawn-policy.json').read_text())}
         hate_values=',\n'.join('{'+','.join(json.dumps(str(r[k])) for k in
-            ('spawn_id','group_id','npc_id','x','y','z','heading','respawn','grid_id'))+','+json.dumps(str(policies.get(r['spawn_id'],{}).get('variance',0)))+'}' for r in hate)
+            ('spawn_id','group_id','npc_id','x','y','z','heading','respawn','grid_id'))+','+json.dumps(str(policies.get(sources.get(r['spawn_id'],r['spawn_id']),{}).get('variance',0)))+'}' for r in hate)
         function=native.body((ROOT/'server-mods/code/zone/dungeon_service.cpp').read_text(),'void PrivateSpawns(')
         code=r'''
 #include "zone/kunark_expeditions.h"
+#include "zone/hate_grind.h"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -32,7 +37,7 @@ namespace Spawn2Repository {
 }
 namespace Strings {uint32_t ToUnsignedInt(const char *s){return std::stoul(s);}}
 namespace Lantern {bool owned=false;}
-constexpr auto HateSpawnSourceSQL="fixture";
+
 namespace fmt {std::string format(const char *,const char *,uint32_t id){assert(id==71 || id==76 || id==186);return "private";}}
 struct Result {
  std::vector<std::array<std::string,10>> rows;
@@ -49,7 +54,7 @@ struct Groups {std::set<uint32_t> ids;bool GetSpawnGroup(uint32_t id){return ids
 struct Zone {Groups spawn_group_list;} z;
 Zone *zone=&z;
 struct {void LoadSpawnGroupsByID(uint32_t id,Groups *g){g->ids.insert(id);}} content_db;
-struct {const Dungeon *dungeon=FindDungeon(71);} current;
+struct {const Dungeon *dungeon=FindDungeon(71);Mode mode=Mode::Grind;} current;
 bool managed=true,healthy=true;
 bool Managed(){return managed;}
 namespace Highkeep {void Layout(std::vector<Spawn2Repository::Spawn2>&){}}
@@ -97,15 +102,37 @@ bool RequiredSpawn(uint32_t id){for(const auto &b:Bosses)if(b.zone==71 && b.spaw
  }
  healthy=true;current.dungeon=FindDungeon(186);
  result.rows={'''+hate_values+r'''};
- for(unsigned load=0;load<2;++load){
+ std::vector<Spawn2Repository::Spawn2> raid;
+ for (auto mode : {Mode::Raid,Mode::Grind}) {
+  current.mode=mode;
   std::vector<Spawn2Repository::Spawn2> next(3);
   next[0].id=1996;next[0].zone="hateplane";next[0].z=197;
-  next[1].id=186001;next[1].zone="hateplaneb";
-  PrivateSpawns(next);PrivateSpawns(next);
-  assert(healthy && next.size()==PrivateSpawnCount(186));std::set<uint32_t> ids;
-  for(const auto &s:next){assert(s.zone=="hateplaneb" && s.z<15 && ids.insert(s.id).second);}
-  for(const auto &s:next)if(s.id==1996 || s.id==2059 || s.id==2168)assert(s.variance==77760);
-  assert(ids.count(1996) && ids.count(2172) && ids.count(9100012) && !ids.count(186001));
+  next[1].id=58862;next[1].zone="hateplaneb";
+  for (unsigned load=0;load<3;++load) {
+   // Fresh boot, previous 223-point checkpoint, and repeated load.
+   if(load==1)next=raid;
+   PrivateSpawns(next);
+   assert(healthy && PrivateSpawnCount(186)==223 && next.size()==(mode==Mode::Grind ? 224u : 223u));
+   std::set<uint32_t> ids;
+   for(const auto &s:next){
+    assert(s.zone=="hateplaneb" && ids.insert(s.id).second);
+    if(s.id==1996 || s.id==2059 || s.id==2168)assert(s.variance==77760);
+    if(s.id==1996)assert(s.z>69);
+    if(s.id==1846)assert(s.spawngroupID==2039 && s.x==-214 && s.y==-615);
+   }
+   assert(ids.count(1846) && ids.count(1996) && ids.count(2172) && ids.count(9100012) && !ids.count(58862));
+   if(mode==Mode::Raid){assert(!ids.count(9458862));raid=next;continue;}
+   for(size_t i=0;i<raid.size();++i){
+    const auto &r=raid[i];const auto &g=next[i];
+    assert(r.id==g.id && r.spawngroupID==g.spawngroupID && r.pathgrid==g.pathgrid);
+    assert(r.x==g.x && r.y==g.y && r.z==g.z && r.heading==g.heading);
+    assert(r.respawntime==g.respawntime && r.variance==g.variance);
+   }
+   const auto &s=next.back();
+   assert(s.id==9458862 && s.spawngroupID==48315 && zone->spawn_group_list.GetSpawnGroup(48315));
+   assert(s.x==-300 && s.y==-645 && s.z==3 && s.heading==311);
+   assert(s.respawntime==43200 && s.variance==4320 && !s.pathgrid && !s._condition && s.cond_value==1);
+  }
  }
  result.rows.pop_back();std::vector<Spawn2Repository::Spawn2> incomplete(2);
  PrivateSpawns(incomplete);assert(!healthy && incomplete.empty());

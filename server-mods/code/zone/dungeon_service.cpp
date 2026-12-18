@@ -2,6 +2,7 @@
 #include "zone/nightcap_progression.h"
 #include "common/raid_augment_sources.h"
 #include "zone/dungeon_service.h"
+#include "zone/hate_grind.h"
 #include "zone/earned_titles.h"
 #include "common/dungeon_catalog.h"
 #include "common/chapterhouse_policy.h"
@@ -338,6 +339,19 @@ bool Boot() {
 		for (auto r : Query("SELECT spawn_id,respawn_at,died_at FROM nightcap_dungeon_respawns WHERE run_id="+Q(current.id))) {
 			respawns[Strings::ToUnsignedInt(r[0])]=std::stoull(r[1]); death_times[Strings::ToUnsignedInt(r[0])]=std::stoull(r[2]);
 		}
+		// A Grind allocation lasts 12 hours and its owner can reset it early.
+		// Keep the original roll across that owner's runs without sharing kills,
+		// corpse rights, or any other spawn's timer with the new allocation.
+		if (HateGrind::Enabled(current.dungeon->zone, current.mode)) {
+			auto prior = Query(fmt::format(
+				"SELECT MAX(t.respawn_at) FROM nightcap_dungeon_runs r "
+				"JOIN nightcap_dungeon_respawns t ON t.run_id=r.run_id "
+				"WHERE r.zone_id=186 AND r.mode=0 AND r.owner_id={} AND t.spawn_id={} AND t.respawn_at>{}",
+				current.owner, HateGrind::Spawn, Millis()));
+			if (prior.begin()[0]) {
+				respawns[HateGrind::Spawn] = std::stoull(prior.begin()[0]);
+			}
+		}
 		LogInfo("Dungeon loaded run [{}] instance [{}] mode [{}] deaths [{}]",current.id,current.instance,unsigned(current.mode),deaths.size());
 		return true;
 	} catch (const std::exception &e) { healthy=false; LogError("Dungeon boot refused: [{}]",e.what()); return false; }
@@ -351,6 +365,9 @@ bool SelectSpawn(uint32_t spawn, uint32_t &npc) {
 	if (!healthy || current.expiry<=Now() || (current.mode==Mode::Raid && deaths.count(spawn))) { return false; }
 	if (Highkeep::Active() && (spawn==10156 || spawn==10109 || spawn==10210 || spawn==10132)) { return false; }
 	if (current.mode==Mode::Grind && RespawnDelay(spawn)>0) { return false; }
+	if (current.dungeon->zone == 186 && (spawn == HateGrind::Spawn || npc == HateGrind::NPCType)) {
+		return HateGrind::Enabled(current.dungeon->zone, current.mode) && HateGrind::Matches(spawn, npc);
+	}
 	for (const auto &b : Expeditions::Objectives) {
 		if (b.zone!=current.dungeon->zone) { continue; }
 		if (b.spawn==spawn) {
@@ -414,6 +431,23 @@ void PrivateSpawns(std::vector<Spawn2Repository::Spawn2> &spawns) {
 			spawns.push_back(s);
 		}
 		if (rows.RowCount()!=private_count) { throw std::runtime_error("Private dungeon population incomplete"); }
+		// Append only after validating the complete shared Raid/Grind catalog.
+		// Both saved-point reconstruction and missing-point recovery use this path.
+		if (HateGrind::Enabled(current.dungeon->zone, current.mode)) {
+			auto s = Spawn2Repository::NewEntity();
+			s.id = HateGrind::Spawn;
+			s.spawngroupID = HateGrind::Group;
+			s.zone = current.dungeon->name;
+			s.version = 0;
+			s.x = -300.0f;
+			s.y = -645.0f;
+			s.z = 3.0f;
+			s.heading = 311.0f;
+			s.respawntime = 43200;
+			s.variance = 4320;
+			s.cond_value = 1;
+			spawns.push_back(s);
+		}
 		for (const auto &s : spawns) {
 			if (!zone->spawn_group_list.GetSpawnGroup(s.spawngroupID)) { content_db.LoadSpawnGroupsByID(s.spawngroupID,&zone->spawn_group_list); }
 			if (!zone->spawn_group_list.GetSpawnGroup(s.spawngroupID)) { throw std::runtime_error("Private dungeon spawn group missing"); }

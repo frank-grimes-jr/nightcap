@@ -8,6 +8,7 @@
 #include "zone/client.h"
 #include "zone/entity.h"
 #include "zone/dungeon_service.h"
+#include "zone/hate_grind.h"
 #include "zone/global_loot_manager.h"
 #include "zone/mob.h"
 #include "zone/quest_parser_collection.h"
@@ -55,6 +56,16 @@ void NPC::AddLootTable(uint32 loottable_id, bool is_global)
 	};
 
 	if (!WorldContentService::Instance()->DoesPassContentFiltering(content_flags)) {
+		return;
+	}
+
+	// This optional private epic camp grants one ordinary quest drop. Avoid
+	// multiplying the breastplate or importing public gear and global rolls.
+	if (NightcapDungeon::HateGrind::Matches(GetSpawnPointID(), GetNPCTypeID()) &&
+		zone->GetZoneID() == 186 && NightcapDungeon::Managed()) {
+		if (!is_global && loottable_id == 2681) {
+			AddLootDropTable(5041, 1, 1);
+		}
 		return;
 	}
 
