@@ -1,4 +1,4 @@
-"""Stage the Recall guide changes on a private copy of the public Restora source."""
+"""Stage the Recall guide changes on a private copy of the public Sale Satchel source."""
 import hashlib
 import json
 from pathlib import Path
@@ -6,9 +6,9 @@ import shutil
 import sys
 
 
-def stage(source, dest):
+def stage(source, dest, predecessor):
     dist = source / "wiki/dist"
-    manifest = json.loads((source.parent / "20261217-restora-v1.tar.json").read_bytes())
+    manifest = json.loads(predecessor.read_bytes())
     actual = {p.relative_to(dist).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in dist.rglob("*") if p.is_file()}
     if actual != manifest or len(actual) != 661:

@@ -1,7 +1,10 @@
 # Nightcap Recall
 
-December 17, 2026. Candidate for owner testing. No live server change,
-signed release or wiki publication. One local saved hotkey was repaired.
+December 17, 2026. Live for owner testing. Fully exit EQ and the desktop,
+reopen the normal Nightcap starter and choose Play. The signed desktop
+and game channels both serve 2026121705. The desktop version still reads
+0.8.0. Its release counter and executable digest identify the update.
+See [release evidence](live.json). Visible in-game acceptance remains open.
 
 ## Findings
 
@@ -58,7 +61,7 @@ the rank. These counts do not reproduce a recent grant failure in game.
    and the rebuilt desktop launcher through their separate signed channels.
    A notes-only update cannot repair the saved caption. Pair the class-17
    capable Hailstone build from `docs/qa/cairnwright-hailstone/nightcap-preview.patch`
-   for that optional client. The old public preview filters out class 17.
+   for that optional client. Desktop 2026121705 includes this preview.
 3. Roll back with a compatible zone and its paired prior Lua grant, keeping
    all earned ranks. Use higher signed counters for client corrections.
    With the game closed, recover only an affected caption from its matching
@@ -66,11 +69,12 @@ the rank. These counts do not reproduce a recent grant failure in game.
 
 ## Automated evidence
 
-- The two changed native units compiled and linked in private QA against the
-  December 16 retained build. The result is a test link only. The separate
-  Sale Satchel candidate changes the Client layout. Both changed units
-  also compiled against the integrated test headers from 2fefc0b20.
-  A full matched build is required before activation.
+- The production control relink reproduced the live Sale Satchel zone
+  byte for byte. Recompile aa.cpp and exp.cpp with the matching headers.
+  The sole client.h addition is a nonvirtual method declaration. The
+  production image adds one layer replacing zone. World, shared_memory,
+  loginserver and ucs kept their hashes. The matching global_player.lua
+  was installed while the game was down.
 - `tools/tests/verify_aa_tbs_native.py` passed 12,672 eligibility checks.
   All 17 primary classes passed simulated missing grant, reconnect and refund.
   The fixture also checks failed commits, wrong price and denied progression.
@@ -91,22 +95,25 @@ the rank. These counts do not reproduce a recent grant failure in game.
 
 ## Wiki review
 
-Run `wiki.py` here with the Restora v1 release directory and a new private
-destination. Verify all 661 predecessor hashes. Build the destination wiki
-and check its 654 pages. The seven affected articles are Travel, Getting
+Run `wiki.py` here with the Sale Satchel source root containing wiki/,
+a new private destination and the 20261217-sale-satchel-v1.tar.json
+manifest. All 661 predecessor hashes matched. The build produced 654
+pages. The seven affected articles are Travel, Getting
 Started, Commands, Combat, Features, Home and Recent changes. No item,
 zone catalog, numeric data or command syntax changes. Historical notices
-stay dated. Reconcile any later publication before release.
+stay dated. Published 20261217-recall-v1 after both signed updates.
+Verified all 661 HTTPS objects and the root page, 35 layout checks,
+Recall search and the Features link. Only seven pages and search changed.
 
 Five Node suites passed. Python passed 24 of 27 checks with the same three
 inherited language failures in Combat, search and Kunark Equipment.
 `check_refresh.py --ref HEAD --include-worktree` still reports the October 24
-review backlog. Keep the ledger unchanged. Do not publish ahead of gameplay
-and client delivery.
+review backlog. Keep the ledger unchanged. The separately staged Safe Fall
+guide will need to use the new predecessor.
 
 ## In-game acceptance
 
-1. Fully exit EQ and press Play with the paired test builds. Make two level 1
+1. Restart the launcher with EQ closed and press Play. Make two level 1
    characters on one ordinary account and another on a second account.
    At first entry in East Commonlands, press V, select General, clear
    Can Purchase and Recommended AA. Each character must already own exactly

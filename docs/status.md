@@ -1,9 +1,10 @@
-## December 17, 2026 - Nightcap Recall (candidate)
+## December 17, 2026 - Nightcap Recall live for QA
 
 The free rank loads per character, including first login and zone transfers.
-Players place the hotkey themselves. One local saved caption was repaired.
-The server, signed client releases and staged wiki still need rollout and
-in-game acceptance. See [verification and player QA](ops/recall/README.md).
+Players place the hotkey themselves. OVH runs the paired zone and quest.
+The signed game and desktop channels both serve 2026121705. The public
+guide is 20261217-recall-v1. Fresh accounts, existing hotbars, relog,
+zoning and refunds still need [in-game verification](ops/recall/README.md).
 
 ## December 17, 2026 - Multiclass Safe Fall (signed game 2026121702 published)
 

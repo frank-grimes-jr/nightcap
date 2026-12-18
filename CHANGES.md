@@ -1,10 +1,11 @@
-## December 17, 2026 - Nightcap Recall (candidate)
+## December 17, 2026 - Nightcap Recall live for QA
 
 Grant the free travel rank before the first profile, preserve it during
 refunds and resend ownership when replacing the AA list. Use Nightcap Recall
 in General and on the hotkey. The launcher repairs stale saved captions
-without assigning a slot. Pair the zone, quest, signed game strings and
-desktop launcher. See [checks and rollout](docs/ops/recall/README.md).
+without assigning a slot. Production paired the zone and quest with game
+and desktop release 2026121705. Exit EQ and reopen the launcher before Play.
+See [checks and rollout](docs/ops/recall/README.md).
 
 ## December 17, 2026 - Multiclass Safe Fall (signed game 2026121702 published)
 

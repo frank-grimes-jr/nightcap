@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-17",
+  "source": "f7711b8cb5a9c4f984998339acd18b9052396c58",
+  "stage": "Live for owner testing",
+  "owner_acceptance": "Pending in game",
+  "production": {
+    "release": "recall-20261217-v1",
+    "previous": "sale-satchel-20261217-v1",
+    "image": "sha256:2e4b92500781e73ef0741702069e6b9c73155c94982f700a8d3d98a5982f0ba9",
+    "zone_control_sha256": "91336e85da0490145d35af427bbe3d61cd52ce733ef6e1ab6d330205bd7fb74f",
+    "zone_sha256": "643e884b39aea9e9ba8077fa9e87cc188389d56a23c702a4f24f185ae3f85628",
+    "global_player_lua_sha256": "03a5725cbdd66c4136d203c127f9fa9856606833d90dba48d35fb08d831c3c28",
+    "players_before_stop": 0,
+    "stopped_backup_verified": true,
+    "workers": 15,
+    "restarts": 0,
+    "gateway_reopened": true,
+    "matched_state": [
+      "aa",
+      "bag",
+      "book",
+      "currency",
+      "faction",
+      "progress",
+      "quest",
+      "recall",
+      "rules",
+      "sale",
+      "shared",
+      "stock",
+      "task"
+    ],
+    "unchanged_caches": [
+      "items",
+      "spells"
+    ],
+    "sql_migration": false
+  },
+  "signed_game": {
+    "previous": 2026121704,
+    "release": 2026121705,
+    "channel_sha256": "0eb8da9f0e13fa3b541d8002fcb1fbb67857144e2f23cc42750e236d5518e047",
+    "changed": [
+      "dbstr_us.txt"
+    ],
+    "preserved": 149,
+    "verified_files": 150,
+    "verified_bytes": 300805625,
+    "history_preserved": true
+  },
+  "signed_desktop": {
+    "previous": 2026112202,
+    "release": 2026121705,
+    "version": "0.8.0",
+    "channel_sha256": "031a1a62e7f6768f50cd868d0e57c02b1223a7ad65e305e608c913137dadf3c9",
+    "desktop_sha256": "942e55365d7757f7e92f7293d4bf82191de94457677a6c341d280fc92aaac05b",
+    "preview_source_sha256": "b90ec8a5f56305cd7936999c3803e1d88f681df1da9cd0a9055490b59f46d75f",
+    "verified_with_production_policy": true,
+    "starter_unchanged": true,
+    "isolated_upgrade": "2026121704 to 2026121705. Prepared launch twice. Only the stale caption changed. One byte-exact backup. Game not started."
+  },
+  "wiki": {
+    "previous": "20261217-sale-satchel-v1",
+    "release": "20261217-recall-v1",
+    "manifest_sha256": "94e173f5ae2834eb6286a31fdd6bf90878bac89d3e368b4fd58d6973054ee166",
+    "rollback_rehearsed": true,
+    "public_urls_verified": 662,
+    "layout_checks": 35,
+    "search_and_travel_link": true,
+    "unchanged_files": 653,
+    "known_issues": "Three inherited editorial failures and the October source review backlog."
+  }
+}
