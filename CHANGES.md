@@ -1,3 +1,11 @@
+## December 17, 2026 - Nightcap Recall (candidate)
+
+Grant the free travel rank before the first profile, preserve it during
+refunds and resend ownership when replacing the AA list. Use Nightcap Recall
+in General and on the hotkey. The launcher repairs stale saved captions
+without assigning a slot. Pair the zone, quest, signed game strings and
+desktop launcher. See [checks and rollout](docs/ops/recall/README.md).
+
 ## December 17, 2026 - Merchant Sell All safety (candidate)
 
 Move Sell All to the lower right and require explicit confirmation. Only

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -38,6 +39,13 @@ func start(ctx context.Context, directory string, trust manifest.Trust, private 
 		return nil, err
 	}
 	closeLease := lease.Close
+	if trust.ReleaseInventory {
+		if err := lease.RepairRecallHotkeys(); err != nil {
+			// A read-only or busy character file must not prevent another
+			// character from playing. Retry automatically on the next Play.
+			log.Print("Skipped one or more Nightcap Recall captions. Will retry on the next launch.")
+		}
+	}
 	if private {
 		restore, e := lease.PrivateLogin()
 		if e != nil {

@@ -315,10 +315,10 @@ local function restore_mpg_trial_ranks(client)
 end
 
 function event_connect(e)
-    -- A previous connection may have set pok_attuned before the grant succeeded.
-    if e.self:GetAAByAAID(2220) == 0 and e.self:GrantAlternateAdvancementAbility(2220, 1) then
-        eq.set_global("pok_attuned", "1", 0, "F")
-        e.self:Message(MT.Yellow, "Open the AA window (V), select General, and look for Ancient Attunement. Its Nightcap Recall hotkey returns you to the East Commonlands tunnel.")
+    -- The zone grants Recall before the first AA list. Old pok_attuned flags
+    -- are neither proof of ownership nor a reason to skip a missing rank.
+    if e.is_first_login and e.self:GetAAByAAID(2220) == 1 then
+        e.self:Message(MT.Yellow, "Press V, open General, and select Nightcap Recall. Choose Hotkey to put it on your hotbar. It returns you to the East Commonlands tunnel.")
     end
 
     local c2 = e.self:GetClass2()

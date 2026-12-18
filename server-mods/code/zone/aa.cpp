@@ -920,6 +920,33 @@ bool Client::RetireTHJAbilities()
 	return !changed || PersistEarnedAAState(std::move(earned), std::move(usable), static_cast<uint32>(wallet), m_epp.expended_aa);
 }
 
+namespace {
+constexpr int RecallFamily = 2220;
+constexpr int RecallRank = 22200;
+constexpr int RecallSpell = 42604;
+}
+
+// Load the free rank before the first profile and AA catalog, including zone
+// transfers where EVENT_CONNECT never runs. Never publish a speculative grant.
+bool Client::EnsureNightcapRecall()
+{
+	if (!HasValidEarnedAAState()) { return false; }
+	if (GetEarnedAACount(RecallRank)) { return true; }
+
+	const auto [ability, rank] = zone->GetAlternateAdvancementAbilityAndRank(RecallFamily, 1);
+	if (!ability || !rank || ability->first_rank_id != RecallRank || ability->charges ||
+		rank->id != RecallRank || rank->spell != RecallSpell || rank->cost || rank->total_cost ||
+		!CanPurchaseAlternateAdvancementRank(rank, false, false)) {
+		LogError("Cannot grant Nightcap Recall to character [{}], check rank 22200 and eligibility", CharacterID());
+		return false;
+	}
+	auto earned = m_earned_aa_ranks;
+	auto usable = aa_ranks;
+	earned[RecallRank] = {1, 0};
+	usable[RecallFamily] = {1, 0};
+	return PersistEarnedAAState(std::move(earned), std::move(usable), GetAAPoints(), m_epp.expended_aa);
+}
+
 bool Client::HasBerserkerTwinGrip() const
 {
 	return m_multiclass_state_valid && HasValidEarnedAAState() &&
@@ -947,7 +974,9 @@ bool Client::RefundAA() {
 			InvalidateEarnedAAState();
 			return false;
 		}
-		if (ability->grant_only || (ability->charges > 0 && it->second.second < 1)) {
+		// Recall is a permanent travel grant, even on catalogs with grant_only=0.
+		if ((ability->id == RecallFamily && it->first == RecallRank) ||
+			ability->grant_only || (ability->charges > 0 && it->second.second < 1)) {
 			++it;
 			continue;
 		}
@@ -961,10 +990,7 @@ bool Client::RefundAA() {
 	}
 	ReconcileBerserkerTwinGrip();
 	CalcBonuses();
-	SendClearPlayerAA();
 	SendAlternateAdvancementTable();
-	SendAlternateAdvancementPoints();
-	SendAlternateAdvancementStats();
 	return true;
 }
 
@@ -1040,9 +1066,7 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		QueuePacket(outapp);
 		safe_delete(outapp);
 	}
-	SendClearPlayerAA();
 	SendLoadedAlternateAdvancementTable();
-	SendAlternateAdvancementPoints();
 	SendAlternateAdvancementStats();
 	LogInfo("[ReleaseMulticlassSlot] [{}] released slot [{}]: refunded [{}] AA points", CharacterID(), slot, refund);
 	return true;
@@ -1121,7 +1145,6 @@ void Client::SendAlternateAdvancementTable() {
 	if (!ReprojectEarnedAAs()) { return; }
 	CalcBonuses();
 	SendLoadedAlternateAdvancementTable();
-	SendAlternateAdvancementPoints();
 	SendAlternateAdvancementStats();
 }
 
@@ -1177,6 +1200,9 @@ void Client::SendLoadedAlternateAdvancementTable() {
 			SendAlternateAdvancementRank(aa.first, 1);
 		}
 	}
+	// Every OP_ClearAA needs its ownership snapshot, including UI-only and
+	// Chronicler refreshes. Send zero-cost ranks before rebuilding the window.
+	SendAlternateAdvancementPoints();
 	SendAlternateAdvancementTimers();
 	// The native AAExpUpdate handler rebuilds an already-open AA window.
 	if (m_nightcap_ui_enabled) { SendAlternateAdvancementStats(); }
@@ -1955,7 +1981,7 @@ bool ZoneDatabase::LoadAlternateAdvancement(Client *c) {
 		}
 	}
 
-	return c->HasValidEarnedAAState() && c->RetireTHJAbilities();
+	return c->HasValidEarnedAAState() && c->RetireTHJAbilities() && c->EnsureNightcapRecall();
 }
 
 AA::Ability *Zone::GetAlternateAdvancementAbility(int id) {

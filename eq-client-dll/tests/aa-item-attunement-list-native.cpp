@@ -20,6 +20,15 @@ int main()
 	const auto &ability = *abilities.at(NightcapItemXPAA::Family);
 	const auto &rank = *ranks.at(ability.first_rank_id);
 	std::array<uint32_t, 0x90 / 4> record{};
+	// Recall rank 22200 is type 1 (General). RoF2 supports the 16 native
+	// primaries. The separate Hailstone preview supports primary class 17.
+	record[0x48 / 4] = 1;
+	record[0x68 / 4] = 131071u << 1;
+	if (!NativeEnumerates(22200) || NativeTabWordOffset(record.data()) != 0) { return 1; }
+	for (int primary = 1; primary <= 16; ++primary) {
+		if (!NativeClassAllowed(record.data(), primary)) { return 1; }
+	}
+	std::cout << "Nightcap Recall 22200 listed in General for 16 RoF2 classes\n";
 	record[0x48 / 4] = 3;
 	if (NativeTabWordOffset(record.data()) != 14 || NativeEnumerates(50001) ||
 		NativeEnumerates(49999) || !NativeEnumerates(49998)) {

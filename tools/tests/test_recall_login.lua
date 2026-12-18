@@ -7,14 +7,11 @@ dofile("server-mods/quests/global/global_player.lua")
 grant_veteran_aa = function() end
 MT = { Yellow = 1 }
 
-local function login(owned, allow_grant, old_marker)
-    local attempts, messages = 0, 0
+local function login(owned, first_login, old_marker)
+    local messages = 0
     eq = {
         is_omens_of_war_enabled = function() return false end,
-        set_global = function(key, value, scope, duration)
-            assert(key == "pok_attuned" and value == "1" and scope == 0 and duration == "F")
-            old_marker = true
-        end
+        get_qglobals = function() return {pok_attuned = old_marker and "1" or nil} end
     }
     local client = {
         GetAAByAAID = function(_, family)
@@ -22,29 +19,25 @@ local function login(owned, allow_grant, old_marker)
             assert(family == 2220)
             return owned
         end,
-        GrantAlternateAdvancementAbility = function(_, family, rank)
-            assert(family == 2220 and rank == 1)
-            attempts = attempts + 1
-            if allow_grant then owned = 1 end
-            return allow_grant
-        end,
+        GrantAlternateAdvancementAbility = function() error("unexpected late grant") end,
         Message = function(_, _, message)
-            if message:find("Nightcap Recall", 1, true) then messages = messages + 1 end
+            if message:find("Nightcap Recall", 1, true) then
+                assert(message:find("General") and message:find("Hotkey"))
+                messages = messages + 1
+            end
         end,
         GetClass = function() return 17 end,
         GetLevel = function() return 1 end,
         GetClass2 = function() return 0 end,
         GetClass3 = function() return 0 end
     }
-    event_connect({ self = client })
-    return attempts, messages, old_marker
+    event_connect({ self = client, is_first_login = first_login })
+    return messages
 end
 
 for _, marker in ipairs({false, true}) do
-    local attempts, messages, marked = login(0, true, marker)
-    assert(attempts == 1 and messages == 1 and marked)
-    attempts, messages, marked = login(0, false, marker)
-    assert(attempts == 1 and messages == 0 and marked == marker)
-    attempts, messages = login(1, true, marker)
-    assert(attempts == 0 and messages == 0)
+    assert(login(1, true, marker) == 1)
+    assert(login(1, false, marker) == 0)
+    assert(login(0, true, marker) == 0)
+    assert(login(0, false, marker) == 0)
 end

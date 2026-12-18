@@ -1,3 +1,10 @@
+## December 17, 2026 - Nightcap Recall (candidate)
+
+The free rank loads per character, including first login and zone transfers.
+Players place the hotkey themselves. One local saved caption was repaired.
+The server, signed client releases and staged wiki still need rollout and
+in-game acceptance. See [verification and player QA](ops/recall/README.md).
+
 ## December 17, 2026 - Sale Satchel (candidate)
 
 Sell All reviews one manually filled 200-slot Sale Satchel at a merchant.

@@ -5,7 +5,7 @@
 # (main.cpp registers Lua before Perl), so when global_player.lua exists it
 # ALWAYS wins and this .pl is never parsed. Everything that used to live here
 # is already handled in global_player.lua:
-#   - veteran AA + PoK "Ancient Attunement" recall grant  -> event_connect
+#   - veteran AA + Nightcap Recall instructions -> event_connect (zone grants Recall on AA load)
 #   - "mysterious voice" Wayfarer message                 -> event_enter_zone
 #   - epic 1.5/2.0 combine rewards                         -> event_combine_success
 #   - level milestone popups                               -> event_level_up

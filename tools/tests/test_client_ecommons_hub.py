@@ -16,7 +16,10 @@ class HubClient(unittest.TestCase):
   with self.assertRaises(ValueError):recall_spell(out.replace(b'42604^Ancient Attunement',b'42604^Other'),a)
  def test_strings_preserve_unrelated_type_and_reject_collision(self):
   old=b'22200^6^Warlord description^0\r\n9^1^Other^0\r\n';out=recall_strings(old)
-  self.assertTrue(out.startswith(old));self.assertIn(b'22200^1^Ancient Attunement^0',out);self.assertEqual(recall_strings(out),out)
+  self.assertTrue(out.startswith(old));self.assertIn(b'22200^1^Nightcap Recall^0',out);self.assertIn(b'22200^2^Nightcap Recall^0',out);self.assertEqual(recall_strings(out),out)
+  before=b'123^1^Ancient Attunement^0\n'+out.replace(b'22200^1^Nightcap Recall',b'22200^1^Ancient Attunement')
+  self.assertEqual(recall_strings(before),b'123^1^Ancient Attunement^0\n'+out)
+  with self.assertRaises(ValueError):recall_strings(before+b'22200^1^Nightcap Recall^0\n')
   with self.assertRaises(ValueError):recall_strings(old+b'22200^1^Collision^0\n')
  def test_import_map_and_pinned_archives(self):
   with tempfile.TemporaryDirectory() as d:

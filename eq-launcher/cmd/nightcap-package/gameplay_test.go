@@ -121,6 +121,9 @@ func TestGameplayAssetGenerationIsCompleteAndBoundToInputs(t *testing.T) {
 	audit := gameplayAudit{Schema: 1, Status: "generated_not_installed", SourceSpellsSHA256: manifest.Digest(spells), Files: map[string]gameplayFile{}}
 	for _, name := range gameplayNames {
 		data := []byte("fixture for " + name)
+		if name == "dbstr_us.txt" {
+			data = []byte("22200^1^Nightcap Recall^0\n22200^2^Nightcap Recall^0\n22200^4^Return to the East Commonlands tunnel hub. Cast time: 5 seconds. Reuse: 10 minutes. Your bind point is unchanged.^0\n")
+		}
 		if strings.HasSuffix(name, ".xml") {
 			data = []byte(`<XML ID="EQInterfaceDefinitionLanguage"><Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes" /></XML>`)
 		}
@@ -159,6 +162,25 @@ func TestGameplayAssetGenerationIsCompleteAndBoundToInputs(t *testing.T) {
 		if err := os.WriteFile(path, original, 0600); err != nil {
 			t.Fatal(err)
 		}
+	})
+	t.Run("valid digest but missing Recall hotkey", func(t *testing.T) {
+		const name = "dbstr_us.txt"
+		path := filepath.Join(root, name)
+		saved := audit.Files[name]
+		raw := []byte("22200^6^unrelated^0\n")
+		if err := os.WriteFile(path, raw, 0600); err != nil {
+			t.Fatal(err)
+		}
+		audit.Files[name] = gameplayFile{Size: int64(len(raw)), SHA256: manifest.Digest(raw)}
+		writeAudit()
+		if _, err := loadGameplayAssets(root, filepath.Join(client, "eqgame.exe")); err == nil || !strings.Contains(err.Error(), "Recall") {
+			t.Fatalf("expected Recall validation, got %v", err)
+		}
+		if err := os.WriteFile(path, data[name], 0600); err != nil {
+			t.Fatal(err)
+		}
+		audit.Files[name] = saved
+		writeAudit()
 	})
 	t.Run("source mismatch", func(t *testing.T) {
 		audit.SourceSpellsSHA256 = manifest.Digest([]byte("other"))

@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"nightcap/eq-launcher/internal/manifest"
+	"nightcap/eq-launcher/internal/preflight"
 )
 
 var gameplayNames = append(append([]string{
@@ -128,6 +129,9 @@ func loadGameplayAssets(root, clientExe string) (map[string][]byte, error) {
 			}
 		}
 		files[name] = data
+	}
+	if err := preflight.CheckRecallStrings(files["dbstr_us.txt"]); err != nil {
+		return nil, err
 	}
 	return files, nil
 }

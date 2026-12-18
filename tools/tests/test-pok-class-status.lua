@@ -14,6 +14,7 @@ eq = {
     DispatchCommands = function() dispatched = dispatched + 1; return 71 end,
     get_qglobals = function() return { pok_attuned = '1' } end,
     is_dragons_of_norrath_enabled = function() return false end,
+    is_omens_of_war_enabled = function() return false end,
 }
 assert(loadfile(arg[1]))()
 local function client(base, second, third)
@@ -21,6 +22,8 @@ local function client(base, second, third)
         GetClass = function() return base end,
         GetClass2 = function() return second end,
         GetClass3 = function() return third end,
+        GetLevel = function() return 1 end,
+        GetAAByAAID = function() return 1 end,
         Message = function(_, _, text) messages[#messages + 1] = text end,
     }
 end

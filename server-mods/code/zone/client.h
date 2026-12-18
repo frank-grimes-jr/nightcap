@@ -1243,6 +1243,7 @@ public:
 	void ResetLeadershipAA();
 	bool RefundAA();
 	bool RetireTHJAbilities();
+	bool EnsureNightcapRecall();
 	void SendClearLeadershipAA();
 	void SendClearPlayerAA();
 	inline uint32 GetAAXP() const { return m_pp.expAA; }

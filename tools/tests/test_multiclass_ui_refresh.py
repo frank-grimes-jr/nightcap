@@ -173,11 +173,12 @@ struct Client {
     // this fixture controls those unchanged boundaries while checking UI refresh.
     bool ReprojectEarnedAAs() { return true; }
     void CalcBonuses() {}
-    void SendClearPlayerAA() {}
+    bool owns_recall = false;
+    void SendClearPlayerAA() { owns_recall = false; }
     uint32 m_aa_clock_projection = 0;
     void SendAlternateAdvancementTimers() {}
     void ScribeCairnwrightSpells() {}
-    void SendAlternateAdvancementPoints() {}
+    void SendAlternateAdvancementPoints() { owns_recall = true; }
     void Message(int, const char* format, ...) {
         char message[256];
         va_list args;
@@ -238,6 +239,7 @@ int main(int argc, char** argv) {
             client.stored_class3 = 11;
             client.ReconcileMulticlassSkills();
             check(client.aa_rows == 2, "class adoption did not refresh ordinary AA rows");
+            check(client.owns_recall, "class adoption lost AA ownership after ClearAA");
             check(client.messages.empty(), "UI metadata leaked before opt-in");
             check(client.m_nightcap_ui_generation == 0, "unrequested UI generation advanced");
             client.RefreshNightcapUI();
@@ -249,6 +251,7 @@ int main(int argc, char** argv) {
             client.LoadMulticlassMask();
         }
         client.RefreshNightcapUI();
+        check(client.owns_recall, "UI-only refresh lost AA ownership after ClearAA");
         check(client.inventory.Matches(client.GetID(), client.GetCleanName()), "initial identity mismatch");
         const auto initial_generation = client.m_nightcap_ui_generation;
         if (scenario == "native-existing" || scenario == "native-insert") {

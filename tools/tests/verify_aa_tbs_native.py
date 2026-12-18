@@ -54,6 +54,7 @@ struct Rank {
  Ability* base_ability=nullptr; Rank* next=nullptr;
  Rank* prev=nullptr; int cost=1, total_cost=100;
  std::map<int,int> prereqs;
+ int spell=0;
 };
 struct Ability {
  int id=0, first_rank_id=0, classes=0, category=0, charges=0;
@@ -113,14 +114,30 @@ public:
  void LoadMulticlassMask() { refresh.push_back(1); }
  void CalcBonuses() { refresh.push_back(2); }
  void SendClearPlayerAA() { refresh.push_back(3); }
- void SendLoadedAlternateAdvancementTable() { refresh.push_back(4); }
+ void SendLoadedAlternateAdvancementTable() { refresh.push_back(4); SendAlternateAdvancementPoints(); }
  void SendAlternateAdvancementPoints() { refresh.push_back(5); }
  void SendAlternateAdvancementStats() { refresh.push_back(6); }
  bool SaveAA();
  uint32 GetEarnedAACount(uint32) const;
  bool HasAlreadyPurchasedRank(AA::Rank*);
  int GetAAPoints() { return m_pp.aapoints; }
+ bool EnsureNightcapRecall();
+ bool RefundAA();
+ bool HasTwinGripRecoverySpace() { return true; }
+ void Message(int, const char*) {}
+ bool commit=true;
+ int writes=0;
+ bool PersistEarnedAAState(decltype(m_earned_aa_ranks) earned, UsableAAState usable, uint32 wallet, uint32 expended) {
+  assert(expended==m_epp.expended_aa);
+  ++writes;
+  if(!commit) { valid=false; return false; }
+  m_earned_aa_ranks=std::move(earned);
+  aa_ranks=std::move(usable);
+  m_pp.aapoints=wallet;
+  return true;
+ }
 };
+namespace Chat { constexpr int Yellow=1; }
 Client* Mob::CastToClient() { return static_cast<Client*>(this); }
 struct Zone {
  std::map<int,AA::Ability> abilities;
@@ -157,6 +174,41 @@ bool AllowsAA(Client*,int){return test_allows_aa;}
 
 TESTS = r'''
 int main() {
+ // Each login loads this character's earned map. Model only the transaction
+ // result, exercising the actual authorization, refund and projection code.
+ auto& recall=zone->abilities[2220];
+ recall.id=2220; recall.first_rank_id=22200; recall.classes=131071<<1;
+ AA::Rank travel{22200,1,0,1,&recall,nullptr};
+ travel.cost=travel.total_cost=0; travel.spell=42604; recall.first=&travel;
+ for(int primary=1;primary<=17;++primary) {
+  Client fresh;
+  fresh.class_id=primary; fresh.mask=1<<primary;
+  fresh.m_pp.aapoints=0;
+  assert(fresh.EnsureNightcapRecall() && fresh.writes==1);
+  assert(fresh.GetAA(22200)==1 && fresh.GetAAPoints()==0);
+  assert(fresh.GetEarnedAACount(22200)==1 && fresh.m_epp.expended_aa==5);
+  Client reconnected;
+  reconnected.class_id=primary; reconnected.mask=1<<primary;
+  reconnected.m_earned_aa_ranks=fresh.m_earned_aa_ranks;
+  assert(reconnected.ReprojectEarnedAAs() && reconnected.EnsureNightcapRecall());
+  assert(reconnected.writes==0 && reconnected.m_pp.aa_array[0].AA==22200);
+  assert(reconnected.RefundAA() && reconnected.GetAAPoints()==17);
+  assert(reconnected.GetAA(22200)==1 && reconnected.GetEarnedAACount(22200)==1);
+ }
+ Client failed;
+ failed.commit=false;
+ assert(!failed.EnsureNightcapRecall() && failed.writes==1 && !failed.valid);
+ assert(!failed.GetAA(22200) && !failed.GetEarnedAACount(22200));
+ assert(!failed.EnsureNightcapRecall() && failed.writes==1);
+ Client denied;
+ travel.cost=1;
+ assert(!denied.EnsureNightcapRecall() && !denied.writes);
+ travel.cost=0;
+ NightcapProgression::test_allows_aa=false;
+ assert(!denied.EnsureNightcapRecall() && !denied.writes);
+ NightcapProgression::test_allows_aa=true;
+ assert(denied.EnsureNightcapRecall() && denied.GetAAPoints()==17);
+ zone->abilities.erase(2220);
  Client c;
  AA::Ability a;
  a.id=28; a.classes=0x1fffe;
@@ -166,8 +218,9 @@ int main() {
   AA::Rank rank{p.rank_id,p.ordinal,p.expansion,255,&a,nullptr};
   for(int level: {1,10,20,30,40,50}) {
    c.level=level;
-   assert(p.level==1);
-   assert(c.CanUseAlternateAdvancementRank(&rank));
+   // Dimensional Armory has a separate level-50 grant.
+   assert(p.level==(p.rank_id==16001 ? 50 : 1));
+   assert(c.CanUseAlternateAdvancementRank(&rank)==(level>=p.level));
    ++checked;
   }
   c.level=50; a.classes=4;
@@ -244,8 +297,7 @@ int main() {
  c.client=false; assert(!c.CanPurchaseAlternateAdvancementRank(second,false,false)); c.client=true;
  c.aa_ranks.clear();
  c.SendAlternateAdvancementTable();
- // Current native refresh intentionally preserves the client's loaded AA table.
- // The removed ClearAA packet belongs to the older October 13 baseline.
+ // The loaded-table sender now includes the ownership packet.
  assert(c.refresh==std::vector<int>({1,2,4,5,6}));
  // Previously earned Slay 10 survives while the expanded legal prefix restores 9.
  // Use the actual generated identities and costs; the excluded next rank is retained.
@@ -286,7 +338,7 @@ int main() {
  c.m_pp.aapoints=6;assert(!c.CanPurchaseAlternateAdvancementRank(&expanded.at({75,9}),true,true));
  c.m_pp.aapoints=7;assert(c.CanPurchaseAlternateAdvancementRank(&expanded.at({75,9}),true,true));
  c.aa_ranks.erase(30);assert(!c.CanPurchaseAlternateAdvancementRank(&expanded.at({75,9}),true,true));
- std::cout << "{\"native_eligibility_cases\":" << checked << ",\"client_expansion_checks\":8,\"projection_checks\":9,\"restored_earned_rank_cases\":3,\"passed\":true}\n";
+ std::cout << "{\"native_eligibility_cases\":" << checked << ",\"recall_classes\":17,\"client_expansion_checks\":8,\"projection_checks\":9,\"restored_earned_rank_cases\":3,\"passed\":true}\n";
 }
 '''
 
@@ -298,6 +350,9 @@ def main():
     ability = (root / 'zone/aa_ability.cpp').read_text()
     client = (root / 'zone/client.cpp').read_text()
     functions = [method(aa, 'bool Mob::CanUseAlternateAdvancementRank('),
+                 aa[aa.index('constexpr int RecallFamily'):aa.index('}', aa.index('constexpr int RecallFamily'))],
+                 method(aa, 'bool Client::EnsureNightcapRecall('),
+                 method(aa, 'bool Client::RefundAA('),
                  method(aa, 'bool Client::ReprojectEarnedAAs('),
                  method(aa, 'void Client::SendAlternateAdvancementTable('),
                  method(aa, 'bool Mob::CanPurchaseAlternateAdvancementRank('),

@@ -27,7 +27,14 @@ def recall_spell(raw,arrival):
  return raw+(b'' if raw.endswith(b'\n') else ending.encode())+(expected+ending).encode('latin1')
 
 def recall_strings(raw):
- wanted={('22200','1'):'Ancient Attunement',('22200','2'):'Nightcap Recall',('22200','4'):'Return to the East Commonlands tunnel hub. Cast time: 5 seconds. Reuse: 10 minutes. Your bind point is unchanged.'}
+ # Upgrade only the exact previously signed title. The poison description
+ # shares this ID under type 6, and other records may mention the old name.
+ lines=raw.splitlines(keepends=True)
+ for i,line in enumerate(lines):
+  if line.rstrip(b'\r\n')==b'22200^1^Ancient Attunement^0':
+   lines[i]=line.replace(b'Ancient Attunement',b'Nightcap Recall')
+ raw=b''.join(lines)
+ wanted={('22200','1'):'Nightcap Recall',('22200','2'):'Nightcap Recall',('22200','4'):'Return to the East Commonlands tunnel hub. Cast time: 5 seconds. Reuse: 10 minutes. Your bind point is unchanged.'}
  seen=set()
  for line in raw.decode('latin1').splitlines():
   f=line.split('^');key=tuple(f[:2])
