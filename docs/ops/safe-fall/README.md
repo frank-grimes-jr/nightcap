@@ -1,7 +1,9 @@
 # Safe Fall from a second or third class
 
-December 17, 2026. DEV passed. Signed game 2026121702 is staged privately.
-Production publication and connected player acceptance are pending.
+December 17, 2026. DEV and test b8b2b6a60 passed. Main a0ddbde43 shipped
+as signed game 2026121702. [Public verification](published.json) covers
+the signed channel, 150 HTTPS file checks, launcher controls and five
+unchanged services. Fully exit EQ and press Play. Connected player QA is open.
 
 ## Why both symptoms occurred
 
