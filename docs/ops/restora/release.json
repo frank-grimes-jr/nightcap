@@ -1,0 +1,45 @@
+{
+  "game_release": "restora-20261217-v1",
+  "game": {
+    "commit": "05cf6464af551681e5f62f7e7ceccb288b0271a9",
+    "installed": {
+      "ecommons": "20f8d9c570421baca75de0b7b4c608b376271466b25614cb741818a9a49c0892",
+      "poknowledge": "20f8d9c570421baca75de0b7b4c608b376271466b25614cb741818a9a49c0892"
+    },
+    "original": {
+      "ecommons": "4611c641acddd46d74dbf99bb16184f16d32d4d092c9b4b05830335bb43e3013",
+      "poknowledge": "7627d9ee359880ba462f50058d1c3b057ab57c27c89648e19f045162c2933650"
+    },
+    "players_before": 0,
+    "reload_since": "2026-12-18T00:58:34.036151+00:00",
+    "acknowledgments": 12,
+    "errors": 0,
+    "services_unchanged": 5,
+    "processes_unchanged": 15,
+    "zone_workers": 12,
+    "verified_spells": 25
+  },
+  "live_health": "healthy",
+  "zone_sha256": "00c20a25f04ef70f575d68094d0f0e593a0ccc4d49b23239d895fec3f61b56fc",
+  "spell_rows_sha256": "a4e8e41a119be92a71e5f1cfce126e99542411d1db5e8ae2ea057a845322bb81",
+  "wiki": {
+    "result": "PASS",
+    "release": "20261217-restora-v1",
+    "previous_release": "20261217-kunark-expeditions-v2",
+    "files": 661,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "manifest_sha256": "a22c46afedaa0bdd5a69e25720c1471446d27808789d4d33ec3589fce2f2924e",
+    "archive_sha256": "f3142dc4da8938ce893bbf46ac23bdaeed15d1491e809d2aeb8598156e85fe61",
+    "linux_publisher_tests": 16,
+    "links_and_assets": 27027,
+    "html_pages": 654,
+    "https_matches": 662,
+    "live_layouts": 30,
+    "search": true
+  },
+  "in_game_acceptance": "pending"
+}

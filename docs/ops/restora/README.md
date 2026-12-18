@@ -1,7 +1,8 @@
 # Matron Restora at the Classic and Kunark caps
 
-December 17, 2026. Gameplay candidate based on 6c5948967. No server activation,
-client delivery, public wiki publication or player acceptance.
+December 17, 2026. Main 05cf6464a is live on OVH for owner QA. The
+[public guide](https://wiki.nightcapgame.org/tunnel.html#blessings) is updated.
+See [release checks](release.json). Player acceptance remains open.
 
 ## Hails and eligibility
 
@@ -90,16 +91,31 @@ with and without Clarity II. This is not a connected zone or a raid test.
 
 ## Activation, rollback and in-game QA
 
-Deploy both scripts from the same commit only after release approval. Record
-prior hashes and verify the target zone exposes GetLevel, CharacterID,
-FindBuff, ApplySpellBuff, quest::get_rule, Database and its prepared methods.
-Use supported quest reload in East Commonlands and any loaded Plane of
-Knowledge, or a controlled zone load. No SQL migration, binary, cache or
-client change. Do not kill an OVH worker. Roll back both backed-up files and
-reload. Ordinary buffs can outlive a script change. Click them off for a
-clean retest. Do not delete saved character buffs.
+The owner approved promotion to main, OVH activation and public wiki
+publication. Before activation the Kunark expedition image matched, the
+rules showed expansion 1 with both caps 60, the stack exception list was
+empty and all 25 spell rows matched. The running zone binary contained
+the Perl bindings. Both previous scripts matched the parent after newline
+normalization. Preserve their individual bytes for recovery.
 
-1. Hail Matron Restora in the East Commonlands tunnel on clean characters
+With zero players connected, the release locked deployment and GM writes,
+saved both originals, installed the Git blobs by atomic replacement and
+checked Perl syntax and host/container hashes. The supported global quest
+reload preserved timers. Observed 12 aggregate acknowledgments and no
+quest errors. All five services and 15 native processes retained their
+identities and start times. No database, binary, cache or client update.
+LocalDev was not changed.
+
+For recovery, hold the same locks and check both installed hashes against
+release.json. Verify original-ecommons.pl and original-poknowledge.pl in
+/opt/nightcap/releases/restora-20261217-v1. Restore the matching files
+atomically with their permissions, then reload quests without resetting
+timers. Verify both copies and the reload log. Do not kill an OVH worker.
+Ordinary buffs can outlive a script change. Click them off for a clean
+retest. Do not delete saved character buffs.
+
+1. Hail Matron Restora in the East Commonlands tunnel near /loc
+   -1586, -197, 3.75 (Y, X, Z) on clean characters
    at 9/10, 19/20, 29/30, 39/40 and 49/50. Check the table, actual HP and
    regen over several ticks, then re-hail. No duplicate lines or loss of HP
    from a competing cast. At 50 verify Guard and Skin like Nature coexist.
@@ -128,9 +144,19 @@ and server-mods) and a fresh destination. Build from the new wiki directory.
 Reproduced 661 predecessor hashes. Changed only Tunnel, Getting Started,
 Features, Multiclass, Personal Progression, Change Log and the search index.
 Home already links to the guides. Commands, catalogs, generated zones,
-items and Build Lab are unchanged. No release change until activation.
+items and Build Lab are unchanged.
 654 pages built. All five Node suites passed. Both builds passed 21 of
 24 Python tests. The same nine pages and search entries contain old status
 terms and the same one sentence in kunark-equipment exceeds the limit.
-The October 24 refresh ledger still requires broader review. Do not advance
-it wholesale or publish the preview before verified activation.
+The October 24 refresh ledger still requires broader review.
+
+The locked updater published 20261217-restora-v1 over
+20261217-kunark-expeditions-v2. All 16 Linux tests passed. The updater
+rehearsed rollback and verified protection of private downloads and service
+identities. Chrome verified all 661 HTTPS files plus the homepage, search
+and the Features link to Restora. The six pages passed at 320, 360, 768,
+1024 and 1280 pixels. The retained source is
+`E:/EQ_Local_Dev/artifacts/restora-20261217/release/wiki`. Check the
+manifest in the parent artifact directory before the next release.
+For a content rollback use the locked pointer procedure in
+[the wiki runbook](../nightcap-wiki.md) with the verified predecessor.

@@ -1,9 +1,11 @@
-## December 17, 2026 - Matron Restora (candidate)
+## December 17, 2026 - Matron Restora live for QA
 
 Replace competing HP/AC casts with one line. Guard joins at 50. At 60,
 the Kunark release and this character's final Road to Kunark credit unlock
 Natureskin and Armor of Faith. Protect higher mana ranks and retain class
-regeneration upgrades. Both quests and the staged wiki remain unpublished.
+regeneration upgrades. OVH loaded both 05cf6464a quests without a restart.
+Verified 12 quest reload acknowledgments and the public wiki release
+20261217-restora-v1. Player hails and encounter balance remain open.
 See [balance evidence and in-game checks](docs/ops/restora/README.md).
 
 ## December 17, 2026 - Kunark expeditions and exploration (live)
