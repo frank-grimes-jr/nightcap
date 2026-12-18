@@ -1,3 +1,13 @@
+## December 18, 2026 - Packwell's Reliquary for test
+
+Packwell offers a dedicated 40-slot click-item bag. The Clickies window
+adds favorites, four loadouts, charges, reuse timers, a Collector's Journal
+and two Relic Hunts. Character discoveries unlock cosmetic titles at
+3, 6, 10, 15, 20 and 30 unique items. Keep the bag out of automatic
+placement and bulk swaps. Sell All still checks only the Sale Satchel.
+Pair the database, item loader, native server, proxy, catalog and skin.
+See [checks and player QA](docs/ops/packwell-reliquary.md).
+
 ## December 17, 2026 - Nightcap Recall live for QA
 
 Grant the free travel rank before the first profile, preserve it during

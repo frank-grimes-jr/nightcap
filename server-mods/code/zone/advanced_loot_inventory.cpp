@@ -89,7 +89,7 @@ bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan)
 		if (!(inventory.GetLookup()->PossessionsBitmask & (uint64{1} << slot))) { continue; }
 		slots.push_back(slot);
 		const auto bag = inventory.GetItem(slot);
-		if (!bag || !bag->IsClassBag() || bag->GetItem()->ID == NightcapSale::BagID) { continue; }
+		if (!bag || !bag->IsClassBag() || NightcapSale::ManualBag(bag->GetItem()->ID)) { continue; }
 		for (uint8 index = 0; index < bag->GetItem()->BagSlots && index < EQ::invbag::SLOT_COUNT; ++index) {
 			slots.push_back(EQ::InventoryProfile::CalcSlotId(slot, index));
 		}

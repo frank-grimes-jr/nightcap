@@ -441,6 +441,10 @@ int main() { try {
 	full.inventory.items[251]=std::make_shared<EQ::ItemInstance>(Item(true,2));
 	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"loot filled a sale stack");
 	check(full.inventory.GetItem(251)->GetCharges()==2,"sale stack changed");
+	satchel.data.ID=satchel.row.item_id=NightcapRelics::BagID;satchel.data.BagSlots=40;
+	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
+	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"automatic loot entered Reliquary");
+	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"filled Reliquary stack");
 	database={};Client manual;
 	check(ReceiveItem(&manual,source,{id},false,Destination::Cursor)==TransferResult::Delivered&&manual.inventory.GetItem(33)&&!manual.inventory.GetItem(23),"classic manual click did not use cursor");
 	database={};Client fallback;fallback.inventory.items[23]=std::make_shared<EQ::ItemInstance>(source);fallback.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);SaveRow(23,source);SaveRow(24,source);

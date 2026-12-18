@@ -9489,6 +9489,8 @@ void Client::Handle_OP_ItemPreviewRequest(const EQApplicationPacket* app)
 	}
 }
 
+#include "zone/reliquary.inc"
+
 void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 {
 	using EQ::spells::CastingSlot;
@@ -10983,8 +10985,16 @@ void Client::Handle_OP_MoveMultipleItems(const EQApplicationPacket *app)
 			return; // Packet size does not match expected size
 		}
 
-		const int16 from_parent = multi_move->moves[0].from_slot.Slot;
-		const int16 to_parent   = multi_move->moves[0].to_slot.Slot;
+		if (!multi_move->count) { return; }
+		int16 from_parent, to_parent;
+		if (NightcapRelics::BlockBagExchange(*multi_move, m_inv, from_parent, to_parent)) {
+			Message(Chat::Yellow, "Move items into or out of Packwell's Reliquary one at a time.");
+			MoveItem_Struct resync{};
+			resync.from_slot = from_parent;
+			resync.to_slot = to_parent;
+			SwapItemResync(&resync);
+			return;
+		}
 
 		// CTRL + left click drops an item into a bag without opening it.
 		// This can be a bag, in which case it tries to fill the target bag with the contents of the bag on the cursor
@@ -14466,6 +14476,10 @@ void Client::Handle_OP_ShopPlayerSell(const EQApplicationPacket *app)
 
 	uint32 price = 0;
 	uint32 itemid = GetItemIDAt(mp->itemslot);
+	if (itemid == NightcapRelics::BagID) {
+		Message(Chat::Yellow, "Packwell's Reliquary cannot be sold.");
+		return;
+	}
 	if (itemid == NightcapSale::BagID) {
 		Message(Chat::Yellow, "The Sale Satchel itself cannot be sold. Use Sell All to review its contents.");
 		return;

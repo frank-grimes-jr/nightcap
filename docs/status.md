@@ -1,3 +1,12 @@
+## December 18, 2026 - Packwell's Reliquary test candidate
+
+The 40-slot Reliquary includes click shortcuts, a persistent journal
+and two three-item hunts. Isolated native, launcher, database and
+wiki checks ran against the Recall baseline. Three inherited guide
+language failures remain. Paired test installation and [in-game
+QA](ops/packwell-reliquary.md) are pending. The client and guide
+changes remain private. Production is unchanged by this feature.
+
 ## December 17, 2026 - Nightcap Recall live for QA
 
 The free rank loads per character, including first login and zone transfers.

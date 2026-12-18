@@ -545,6 +545,7 @@ public:
 	bool TogglePaladinWeaponGrip(int32 slot_id);
 	void SortBags();
 	void ReviewSatchelSale(uint32 response = 0);
+	void ClickieRequest(const Seperator *sep);
 	bool AscendPaladinEpic();
 	bool AscendLegacyEpic(uint32 original);
 	bool CanEarnEpic(int profession);

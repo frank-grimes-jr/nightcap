@@ -9,9 +9,9 @@ static const size_t kRequiredFeatureCount = sizeof(kRequiredFeatures) / sizeof(k
 static const uint32_t kRequiredMask = (uint32_t(1) << kRequiredFeatureCount) - 1;
 static_assert(kRequiredFeatureCount > 0 && kRequiredFeatureCount < 32, "feature mask capacity");
 // Explicit leading boundaries make release-pair checks independent of linker layout.
-static const struct { char boundary; char text[65]; } kCatalogIdentity = {0,"a3976ee5b026156d95cbb2a0a700ba8d809954bc5607b7fa856a8c25150d9602"};
+static const struct { char boundary; char text[65]; } kCatalogIdentity = {0,"eb71bf0f5605d97e74a49a81f6bf3aa1030cd2345f4b3d586aaf2b1c785d8217"};
 static const char *const kCatalogSHA256 = kCatalogIdentity.text;
-static const struct { char boundary; char text[11]; } kProxyIdentity = {0,"0.14.6-dev"};
+static const struct { char boundary; char text[11]; } kProxyIdentity = {0,"0.14.7-dev"};
 static const char *const kProxyVersion = kProxyIdentity.text;
 static const unsigned kRuntimeSchema = 1;
 }

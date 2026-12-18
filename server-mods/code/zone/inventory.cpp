@@ -1698,7 +1698,7 @@ bool Client::TryStacking(EQ::ItemInstance* item, uint8 type, bool try_worn, bool
 			continue;
 
 		const auto *parent = m_inv.GetItem(i);
-		if (parent && parent->GetID() == NightcapSale::BagID) { continue; }
+		if (parent && NightcapSale::ManualBag(parent->GetID())) { continue; }
 		for (uint8 j = EQ::invbag::SLOT_BEGIN; j <= EQ::invbag::SLOT_END; j++) {
 			uint16 slotid = EQ::InventoryProfile::CalcSlotId(i, j);
 			EQ::ItemInstance* tmp_inst = m_inv.GetItem(slotid);
@@ -2320,6 +2320,18 @@ bool Client::SwapItem(MoveItem_Struct* move_in) {
 	uint32 dstitemid = 0;
 	EQ::ItemInstance* src_inst = m_inv.GetItem(src_slot_id);
 	EQ::ItemInstance* dst_inst = m_inv.GetItem(dst_slot_id);
+	// Normal swaps, reverse swaps and split-stack moves all reach this point.
+	const auto fits_case = [&](int16 slot, const EQ::ItemInstance *incoming) {
+		if (!incoming) { return true; }
+		const auto *parent = m_inv.GetItem(EQ::InventoryProfile::CalcSlotId(slot));
+		return !parent || parent->GetID() != NightcapRelics::BagID ||
+			(EQ::InventoryProfile::CalcBagIdx(slot) < NightcapRelics::Slots &&
+			 EQ::InventoryProfile::CanItemFitInContainer(incoming->GetItem(), parent->GetItem()));
+	};
+	if (!fits_case(dst_slot_id, src_inst) || !fits_case(src_slot_id, dst_inst)) {
+		Message(Chat::Yellow, "Packwell's Reliquary only holds items with a click effect.");
+		return false;
+	}
 	// Check both directions of a drag, including a reverse swap back into the
 	// source hand. Lifting Primary leaves the other weapon wielded in Primary.
 	const auto primary = EQ::invslot::slotPrimary;
@@ -3936,7 +3948,7 @@ bool Client::MoveItemToInventory(EQ::ItemInstance *ItemToReturn, bool UpdateClie
 			}
 			// If there is a bag in this slot, look inside it.
 			//
-			if (InvItem && InvItem->IsClassBag() && InvItem->GetID() != NightcapSale::BagID) {
+			if (InvItem && InvItem->IsClassBag() && !NightcapSale::ManualBag(InvItem->GetID())) {
 
 				int16 BaseSlotID = EQ::InventoryProfile::CalcSlotId(i, EQ::invbag::SLOT_BEGIN);
 
@@ -3990,7 +4002,7 @@ bool Client::MoveItemToInventory(EQ::ItemInstance *ItemToReturn, bool UpdateClie
 
 			return true;
 		}
-		if (InvItem->IsClassBag() && InvItem->GetID() != NightcapSale::BagID && EQ::InventoryProfile::CanItemFitInContainer(ItemToReturn->GetItem(), InvItem->GetItem())) {
+		if (InvItem->IsClassBag() && !NightcapSale::ManualBag(InvItem->GetID()) && EQ::InventoryProfile::CanItemFitInContainer(ItemToReturn->GetItem(), InvItem->GetItem())) {
 
 			int16 BaseSlotID = EQ::InventoryProfile::CalcSlotId(i, EQ::invbag::SLOT_BEGIN);
 
@@ -5341,7 +5353,7 @@ bool Client::FindNumberOfFreeInventorySlotsWithSizeCheck(std::vector<BuyerLineTr
 			return true;
 		}
 
-		if (inv_item && inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID) {
+		if (inv_item && inv_item->IsClassBag() && !NightcapSale::ManualBag(inv_item->GetID())) {
 			for (auto const& item:items) {
 				auto item_tmp = database.GetItem(item.item_id);
 				if (EQ::InventoryProfile::CanItemFitInContainer(item_tmp, inv_item->GetItem())) {
