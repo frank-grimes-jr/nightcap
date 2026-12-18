@@ -17,6 +17,7 @@
 */
 
 #include "inventory_profile.h"
+#include "common/sale_satchel.h"
 
 #include "common/data_verification.h"
 #include "common/eqemu_logsys.h"
@@ -514,7 +515,7 @@ bool EQ::InventoryProfile::HasSpaceForItem(const ItemData* ItemToTry, int16 Quan
 				Quantity -= charges_left;
 			}
 
-			if (inv_item && inv_item->IsClassBag()) {
+			if (inv_item && inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID) {
 				int16 base_slot_id = InventoryProfile::CalcSlotId(i, invbag::SLOT_BEGIN);
 				uint8 bag_slots    = inv_item->GetItem()->BagSlots;
 
@@ -560,7 +561,7 @@ bool EQ::InventoryProfile::HasSpaceForItem(const ItemData* ItemToTry, int16 Quan
 					Quantity -= ItemToTry->StackSize;
 				}
 			}
-		} else if (inv_item->IsClassBag() && CanItemFitInContainer(ItemToTry, inv_item->GetItem())) {
+		} else if (inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID && CanItemFitInContainer(ItemToTry, inv_item->GetItem())) {
 			int16 base_slot_id = InventoryProfile::CalcSlotId(i, invbag::SLOT_BEGIN);
 			uint8 bag_slots    = inv_item->GetItem()->BagSlots;
 
@@ -839,7 +840,7 @@ int16 EQ::InventoryProfile::FindFreeSlot(bool for_bag, bool try_cursor, uint8 mi
 			}
 
 			const EQ::ItemInstance* inst = GetItem(i);
-			if (inst && inst->IsClassBag() && inst->GetItem()->BagSize >= min_size) {
+			if (inst && inst->IsClassBag() && inst->GetID() != NightcapSale::BagID && inst->GetItem()->BagSize >= min_size) {
 				if (inst->GetItem()->BagType == item::BagTypeQuiver &&
 					inst->GetItem()->ItemType != item::ItemTypeArrow) {
 					continue;
@@ -931,7 +932,7 @@ int16 EQ::InventoryProfile::FindFreeSlotForTradeItem(const ItemInstance* inst, i
 				continue;
 			}
 
-			if (main_inst->IsClassBag()) { // if item-specific containers already have bad items, we won't fix it here...
+			if (main_inst->IsClassBag() && main_inst->GetID() != NightcapSale::BagID) { // if item-specific containers already have bad items, we won't fix it here...
 				uint8 _bag_start = (free_slot > general_start) ? invbag::SLOT_BEGIN : bag_start;
 
 				for (
@@ -1038,7 +1039,7 @@ int16 EQ::InventoryProfile::FindFreeSlotForTradeItem(const ItemInstance* inst, i
 
 		const ItemInstance* main_inst = m_inv[free_slot];
 
-		if (main_inst && main_inst->IsClassBag()) {
+		if (main_inst && main_inst->IsClassBag() && main_inst->GetID() != NightcapSale::BagID) {
 			if (
 				main_inst->GetItem()->BagSize < inst->GetItem()->Size ||
 				main_inst->GetItem()->BagType == item::BagTypeBandolier ||
@@ -1831,7 +1832,7 @@ int16 EQ::InventoryProfile::FindFirstFreeSlotThatFitsItem(const EQ::ItemData *it
 			return i;
 		}
 
-		if (inv_item->IsClassBag() &&
+		if (inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID &&
 			EQ::InventoryProfile::CanItemFitInContainer(item_data, inv_item->GetItem())) {
 
 			int16 base_slot_id = EQ::InventoryProfile::CalcSlotId(i, EQ::invbag::SLOT_BEGIN);
@@ -2057,7 +2058,7 @@ int16 EQ::InventoryProfile::FindFirstFreeSlotThatFitsItemWithStacking(ItemInstan
 			}
 		}
 
-		if (inv_item->IsClassBag() && CanItemFitInContainer(item_data, inv_item->GetItem())) {
+		if (inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID && CanItemFitInContainer(item_data, inv_item->GetItem())) {
 			int16 const base_slot_id = CalcSlotId(i, invbag::SLOT_BEGIN);
 			uint8 const bag_size     = inv_item->GetItem()->BagSlots;
 			uint8 const item_size    = item_data->Size;

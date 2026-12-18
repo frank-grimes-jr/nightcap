@@ -21,7 +21,7 @@ void Client::SortBags()
 	for (int16 parent = EQ::invslot::GENERAL_BEGIN; parent <= EQ::invslot::GENERAL_END; ++parent) {
 		if (!(m_inv.GetLookup()->PossessionsBitmask & (uint64(1) << parent))) { continue; }
 		const auto *bag = m_inv.GetItem(parent);
-		if (!bag || !bag->IsClassBag() || !OrdinaryBag(bag->GetItem()->BagType)) { continue; }
+		if (!bag || !bag->IsClassBag() || bag->GetID() == NightcapSale::BagID || !OrdinaryBag(bag->GetItem()->BagType)) { continue; }
 		const auto &data = *bag->GetItem();
 		for (uint8 sub = 0; sub < data.BagSlots && sub <= EQ::invbag::SLOT_END; ++sub) {
 			const auto id = EQ::InventoryProfile::CalcSlotId(parent, sub);

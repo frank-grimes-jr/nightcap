@@ -1,108 +1,183 @@
+#include "zone/satchel_sale_storage.h"
+#include "common/zone_hunt_catalog.h"
+#include "zone/entity.h"
 #include "zone/client.h"
 #include "common/rulesys.h"
 #include "common/item_trade_policy.h"
 #include "common/spdat.h"
+#include <unordered_set>
 
-static bool IsSellAllSupply(const EQ::ItemData *item)
+static_assert(NightcapSale::Slots <= EQ::invbag::SLOT_COUNT, "Sale Satchel exceeds the RoF2 slot range");
+
+// One pass per review, even for 200 different items. Rebuild on confirmation
+// so spell reloads cannot silently remove or add protections.
+static std::unordered_set<uint32> SaleReagents()
 {
-	if (item->ItemType == EQ::item::ItemTypeFood || item->ItemType == EQ::item::ItemTypeDrink) {
-		return true;
-	}
-
-	// Fail closed until spell data is available. Read the current table so a
-	// spell reload cannot leave a stale reagent cache. Protect every class/era.
-	if (!spells || SPDAT_RECORDS <= 0) {
-		return true;
-	}
-	for (int spell_id = 0; spell_id < SPDAT_RECORDS; ++spell_id) {
-		for (int slot = 0; slot < 4; ++slot) {
-			if ((spells[spell_id].component[slot] > 0 &&
-				static_cast<uint32>(spells[spell_id].component[slot]) == item->ID) ||
-				(spells[spell_id].no_expend_reagent[slot] > 4 &&
-				static_cast<uint32>(spells[spell_id].no_expend_reagent[slot]) == item->ID)) {
-				return true;
-			}
+	std::unordered_set<uint32> protected_ids;
+	if (!spells || SPDAT_RECORDS <= 0) { return protected_ids; }
+	for (int id = 0; id < SPDAT_RECORDS; ++id) {
+		for (int i = 0; i < 4; ++i) {
+			const auto component = spells[id].component[i];
+			const auto focus = spells[id].no_expend_reagent[i];
+			if (component > 0) { protected_ids.insert(component); }
+			if (focus > 4) { protected_ids.insert(focus); }
 		}
 	}
-	return false;
+	return protected_ids;
 }
 
-// #35: player-facing #sellall -- vendors everything in general inventory and
-// bag contents, keeping the bags themselves. No merchant target needed; pays
-// fixed resale for former NO DROP items; ordinary items retain their flat rate.
-// ponytail: skips the CHA/faction price mod (CalcPriceMod needs a merchant
-// target) -- add a targeted-merchant mode if the ±4% ever matters.
-static uint64 SellAllSlot(Client *c, int16 slot_id)
+// A quote never mutates inventory. Rebuild the exact same plan on acceptance.
+static uint64 SellAllSlot(const EQ::ItemInstance &inst, uint32 &quantity, const std::unordered_set<uint32> &supplies)
 {
-	EQ::ItemInstance *inst = c->GetInv().GetItem(slot_id);
-	if (!inst) {
+	const auto *item = inst.GetItem();
+	if (!item || item->IsClassBag() || !item->NoDrop || (!item->NoRent && !item->FixedSellPrice) ||
+		!item->Price || !spells || SPDAT_RECORDS <= 0 || supplies.count(item->ID) ||
+		item->ItemType == EQ::item::ItemTypeFood || item->ItemType == EQ::item::ItemTypeDrink ||
+		NightcapHunt::IsReward(item->ID) ||
+		inst.IsEvolving() || inst.GetEvolveUniqueID()) {
 		return 0;
 	}
 
-	const EQ::ItemData *item = inst->GetItem();
-	if (!item) {
-		return 0;
-	}
-
-	// Keep containers. The universal former-NO-DROP policy includes summoned items.
-	if (item->IsClassBag() || !item->NoDrop || (!item->NoRent && !item->FixedSellPrice) || !item->Price || IsSellAllSupply(item)) {
-		return 0;
-	}
-
-	const uint32 quantity = EQ::ItemTradePolicy::SaleUnits(inst->IsStackable(), inst->IsCharged(),
-		inst->GetCharges(), inst->IsStackable() ? inst->GetCharges() : 1);
+	quantity = EQ::ItemTradePolicy::SaleUnits(inst.IsStackable(), inst.IsCharged(),
+		inst.GetCharges(), inst.IsStackable() ? inst.GetCharges() : 1);
 	if (!quantity) { return 0; }
+	if (item->FixedSellPrice) { return EQ::ItemTradePolicy::FixedSalePrice(*item, quantity); }
+	const double price = double(item->Price) * quantity * RuleR(Merchant, BuyCostMod);
+	return price > 0 && price <= 4000000000.0 ? uint64(price + 0.5) : 0;
+}
 
-	const uint64 price = item->FixedSellPrice ? EQ::ItemTradePolicy::FixedSalePrice(*item, quantity) :
-		(uint64)((uint64)item->Price * quantity * RuleR(Merchant, BuyCostMod) + 0.5);
-	if (!price) { return 0; }
+// Use the complete saved instance, including augments and custom data. Only
+// numbers and hex enter SQL. The same key detects equal-price substitutions.
+static std::string SatchelInstance(int16 slot, const EQ::ItemInstance &item)
+{
+	std::string hex;
+	constexpr char digits[] = "0123456789ABCDEF";
+	for (unsigned char ch : item.GetCustomDataString()) {
+		hex += digits[ch >> 4];
+		hex += digits[ch & 15];
+	}
+	return fmt::format("slot_id={} AND item_id={} AND guid={} AND charges={} AND color={} "
+		"AND augment_one={} AND augment_two={} AND augment_three={} AND augment_four={} "
+		"AND augment_five={} AND augment_six={} AND instnodrop={} AND IFNULL(HEX(custom_data),'')='{}' "
+		"AND ornament_icon={} AND ornament_idfile={} AND ornament_hero_model={}",
+		slot, item.GetID(), uint32(item.GetSerialNumber()), item.GetCharges() < 0 ? 32767 : item.GetCharges(),
+		item.GetColor(), item.GetAugmentItemID(0), item.GetAugmentItemID(1), item.GetAugmentItemID(2),
+		item.GetAugmentItemID(3), item.GetAugmentItemID(4), item.GetAugmentItemID(5), int(item.IsAttuned()),
+		hex, item.GetOrnamentationIcon(), item.GetOrnamentationIDFile(), item.GetOrnamentHeroModel());
+}
 
-	c->AddMoneyToPP(price, true);
-	c->DeleteItemInInventory(slot_id, inst->IsStackable() ? inst->GetCharges() : 0, true);
+void Client::ReviewSatchelSale(uint32 response)
+{
+	using namespace NightcapSale;
+	if (response && (!m_satchel_review.accept || (response & ~1u) != m_satchel_review.accept)) { return; }
+	auto previous = std::move(m_satchel_review);
+	m_satchel_review = {}; // One shot, even on cancellation, timeout, changed items or failure.
+	if (response && (response != previous.accept || Clock::now() >= previous.expires)) { return; }
 
-	return price;
+	Review review;
+	review.merchant = GetMerchantSessionEntityID();
+	const auto *vendor = entity_list.GetMob(review.merchant);
+	if (!review.merchant || !vendor || !vendor->IsNPC() || vendor->GetClass() != Class::Merchant ||
+		DistanceSquared(GetPosition(), vendor->GetPosition()) > USE_NPC_RANGE2 ||
+		!client_data_loaded || !m_pet_armor_transfer_valid || IsZoning() || IsDead() || IsLooting() ||
+		IsTrader() || IsBuyer() || (trade && trade->With()) || !m_inv.CursorEmpty()) {
+		Message(Chat::Yellow, "Open a merchant window with an empty cursor to review your Sale Satchel.");
+		return;
+	}
+
+	int16 parent = -1;
+	for (int16 i = EQ::invslot::GENERAL_BEGIN; i <= EQ::invslot::GENERAL_END; ++i) {
+		if (!(m_inv.GetLookup()->PossessionsBitmask & (uint64{1} << i))) { continue; }
+		const auto *bag = m_inv.GetItem(i);
+		if (!bag || bag->GetID() != BagID) { continue; }
+		if (parent != -1 || !bag->IsClassBag() || bag->GetItem()->BagSlots != Slots) {
+			Message(Chat::Yellow, "Carry just one Sale Satchel in a general inventory slot. Nothing was sold.");
+			return;
+		}
+		parent = i;
+		review.bag = SatchelInstance(i, *bag);
+	}
+	if (parent == -1) {
+		Message(Chat::Yellow, "Buy a Sale Satchel from Bartholomew Packwell in East Commonlands and put the loot you want to sell inside.");
+		return;
+	}
+	const auto supplies = SaleReagents();
+	uint64 total = 0;
+	uint32 units = 0, stacks = 0, augmented = 0;
+	for (uint8 i = 0; i < Slots; ++i) {
+		const auto slot = EQ::InventoryProfile::CalcSlotId(parent, i);
+		auto *inst = m_inv.GetItem(slot);
+		if (!inst) { continue; }
+		uint32 quantity = 0;
+		const auto price = SellAllSlot(*inst, quantity, supplies);
+		review.contents.push_back({slot, SatchelInstance(slot, *inst), quantity, price});
+		if (!price) { continue; }
+		total += price;
+		units += quantity;
+		++stacks;
+		if (inst->IsAugmented()) { ++augmented; }
+	}
+	if (!total) {
+		Message(Chat::White, "No eligible items in your Sale Satchel. Food, drink and spell reagents stay in the bag.");
+		return;
+	}
+	const Coins wallet{m_pp.platinum, m_pp.gold, m_pp.silver, m_pp.copper};
+	if (!wallet.CanCredit(total)) {
+		Message(Chat::Yellow, "You cannot carry this payment. Nothing was sold.");
+		return;
+	}
+	const auto payout = fmt::format("{} platinum, {} gold, {} silver, {} copper",
+		total / 1000, total / 100 % 10, total / 10 % 10, total % 10);
+	if (!response) {
+		static uint32 sequence = zone->random.Int(0, 0x7fffff);
+		review.accept = PopupBase | ((++sequence & 0x7fffff) << 1);
+		review.expires = Clock::now() + std::chrono::seconds(30);
+		auto text = fmt::format("Sell {} item{} from your Sale Satchel?<br><br>"
+			"Slots to sell: {}<br>Slots kept: {}<br><br>You receive:<br>{}<br><br>"
+			"Other bags and loose items stay with you.", units, units == 1 ? "" : "s",
+			stacks, review.contents.size() - stacks, payout);
+		if (augmented) {
+			text += fmt::format("<br><br>Warning: {} socketed item(s). Their augments will be sold too.", augmented);
+		}
+		m_satchel_review = std::move(review);
+		SendFullPopup("Confirm Sale Satchel", text.c_str(), m_satchel_review.accept,
+			m_satchel_review.accept + 1, 1, 30, "Sell", "Cancel");
+		return;
+	}
+	if (!previous.Matches(review) || Clock::now() >= previous.expires) {
+		Message(Chat::Yellow, "The sale changed. Nothing was sold. Review your Sale Satchel again.");
+		return;
+	}
+	try {
+		const auto sql = Transaction(CharacterID(), review, wallet);
+		if (sql.empty() || !database.QueryDatabase(sql, false).Success()) {
+			QuarantineItemTransfer("Sale could not be verified. Reconnect to check your inventory and coins.");
+			return;
+		}
+		// Already committed together. Do not save the wallet or individual rows again.
+		m_pp.platinum += total / 1000;
+		m_pp.gold += total / 100 % 10;
+		m_pp.silver += total / 10 % 10;
+		m_pp.copper += total % 10;
+		for (const auto &line : review.contents) {
+			if (!line.price) { continue; }
+			DeleteItemInInventory(line.slot, 0, true, false);
+			if (m_inv.GetItem(line.slot)) {
+				QuarantineItemTransfer("Sale saved. Reconnect to reload your Sale Satchel.");
+				return;
+			}
+		}
+		SendMoneyUpdate();
+		CalcBonuses();
+		RecalcWeight();
+		Message(Chat::White, "Sold %u item%s from your Sale Satchel for %s.", units, units == 1 ? "" : "s", payout.c_str());
+	} catch (...) {
+		QuarantineItemTransfer("Sale interrupted. Reconnect to check your inventory and coins.");
+	}
 }
 
 void command_sell_all(Client *c, const Seperator *sep)
 {
-	uint64 total = 0;
-	int    sold  = 0;
-
-	for (int16 i = EQ::invslot::GENERAL_BEGIN; i <= EQ::invslot::GENERAL_END; i++) {
-		if ((((uint64)1 << i) & c->GetInv().GetLookup()->PossessionsBitmask) == 0) {
-			continue;
-		}
-
-		for (uint8 j = EQ::invbag::SLOT_BEGIN; j <= EQ::invbag::SLOT_END; j++) {
-			uint64 price = SellAllSlot(c, EQ::InventoryProfile::CalcSlotId(i, j));
-			if (price) {
-				total += price;
-				sold++;
-			}
-		}
-
-		uint64 price = SellAllSlot(c, i);
-		if (price) {
-			total += price;
-			sold++;
-		}
-	}
-
-	if (!sold) {
-		c->Message(Chat::White, "Nothing sellable in your inventory. Containers, food, drink, and spell reagents are kept; ordinary temporary and zero-value items are skipped.");
-		return;
-	}
-
-	c->Message(
-		Chat::White,
-		fmt::format(
-			"Sold {} item{} for {}p {}g {}s {}c.",
-			sold,
-			sold == 1 ? "" : "s",
-			total / 1000,
-			(total / 100) % 10,
-			(total / 10) % 10,
-			total % 10
-		).c_str()
-	);
+	if (sep->argnum) { c->Message(Chat::White, "Usage: #sellall"); return; }
+	c->ReviewSatchelSale();
 }

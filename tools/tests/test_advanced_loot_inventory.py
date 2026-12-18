@@ -15,6 +15,9 @@ def run(root: Path, output: Path):
     # Campaign refits and item XP have independent native fixtures. This one
     # hosts the loot, hand-in and forging entry points with inventory/DB doubles.
     body = body[:body.index("TransferResult RefitLanternItem(")] + body[body.index("static bool PlainUpgradeMetadata("):]
+    # AA learning and Power Source feeding have their own fixtures and client doubles.
+    body = body[:body.index("bool StudyLearningItem(")] + body[body.index("ClaimStatus ReadClaim("):]
+    body = body[:body.index("TransferResult ConsumeTrainingCopy(")] + body[body.index("static TransferResult ForgeItemsImpl("):]
     body = body[:body.index("void command_itemxp(")]
     fixture = Path(__file__).with_name('advanced_loot_inventory_fixture.cpp').read_text()
     fixture = fixture.replace('ADVANCED_LOOT_POLICY_PATH', (root / 'server-mods/code/zone/advanced_loot_inventory.h').as_posix())

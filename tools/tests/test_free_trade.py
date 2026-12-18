@@ -169,7 +169,7 @@ int main() {
     def test_actual_sellall_uses_same_fixed_payout(self):
         source = (CODE/'zone/gm_commands/sell_all.cpp').read_text(encoding='utf-8')
         method = body(source, 'static uint64 SellAllSlot(')
-        supplies = body(source, 'static bool IsSellAllSupply(')
+        supplies = body(source, 'static std::unordered_set<uint32> SaleReagents(')
         self.compile_run('''
 #include "common/item_trade_policy.h"
 #include <cassert>
@@ -185,35 +185,30 @@ struct ItemData {
 struct ItemInstance {
  ItemData item; bool stack=false,charged=false; int charges=0;
  const ItemData *GetItem() const { return &item; }
+ bool IsEvolving() const { return false; } uint64 GetEvolveUniqueID() const { return 0; }
  bool IsStackable() const { return stack; }
  bool IsCharged() const { return charged; }
  int GetCharges() const { return charges; }
 }; }
-struct Inventory { EQ::ItemInstance *inst; EQ::ItemInstance *GetItem(int16) { return inst; } };
-struct Client {
- Inventory inv; uint64 money=0; int deleted=-1;
- Inventory &GetInv() { return inv; }
- void AddMoneyToPP(uint64 price, bool) { money+=price; }
- void DeleteItemInInventory(int16, int quantity, bool) { deleted=quantity; }
-};
+namespace NightcapHunt { bool IsReward(uint32) { return false; } }
 struct Spell { int component[4]={-1,-1,-1,-1}; int no_expend_reagent[4]={-1,-1,-1,-1}; };
 Spell records[1]; const Spell *spells=records; int SPDAT_RECORDS=1;
+#include <unordered_set>
 ''' + supplies + '\n' + method + '''
 int main() {
- EQ::ItemInstance item; Client c{{&item}};
+ EQ::ItemInstance item; uint32 units=0;
  item.item.Price=7500000; item.item.FixedSellPrice=1000;
- assert(SellAllSlot(&c,1)==1000 && c.money==1000 && c.deleted==0);
- item.item.NoRent=false; c.money=0;
- assert(SellAllSlot(&c,1)==1000 && c.money==1000);
- item.stack=true; item.charged=true; item.charges=20; c.money=0;
- assert(SellAllSlot(&c,1)==20000 && c.money==20000 && c.deleted==20);
- item.charges=0; c.money=0; c.deleted=-1;
- assert(SellAllSlot(&c,1)==0 && c.money==0 && c.deleted==-1);
+ assert(SellAllSlot(item,units,SaleReagents())==1000 && units==1);
+ item.item.NoRent=false;
+ assert(SellAllSlot(item,units,SaleReagents())==1000);
+ item.stack=true; item.charged=true; item.charges=20;
+ assert(SellAllSlot(item,units,SaleReagents())==20000 && units==20);
+ item.charges=0; assert(SellAllSlot(item,units,SaleReagents())==0);
  item.charges=5; item.item.bag=true;
- assert(SellAllSlot(&c,1)==0 && c.deleted==-1);
+ assert(SellAllSlot(item,units,SaleReagents())==0);
  item.item.bag=false; item.item.FixedSellPrice=0; item.item.Price=200; item.item.NoRent=true;
- assert(SellAllSlot(&c,1)==2500);
- item.item.NoRent=false; assert(SellAllSlot(&c,1)==0);
+ assert(SellAllSlot(item,units,SaleReagents())==2500);
+ item.item.NoRent=false; assert(SellAllSlot(item,units,SaleReagents())==0);
 }
 ''')
 

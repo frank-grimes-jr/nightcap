@@ -13701,6 +13701,7 @@ std::string Client::GetBandolierItemName(uint8 bandolier_slot, uint8 slot_id)
 
 void Client::SendMerchantEnd()
 {
+	m_satchel_review = {};
 	SetMerchantSessionEntityID(0);
 	m_market_quote = {};
 	m_market_entity = 0;

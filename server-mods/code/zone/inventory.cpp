@@ -1697,6 +1697,8 @@ bool Client::TryStacking(EQ::ItemInstance* item, uint8 type, bool try_worn, bool
 		if ((((uint64)1 << i) & GetInv().GetLookup()->PossessionsBitmask) == 0)
 			continue;
 
+		const auto *parent = m_inv.GetItem(i);
+		if (parent && parent->GetID() == NightcapSale::BagID) { continue; }
 		for (uint8 j = EQ::invbag::SLOT_BEGIN; j <= EQ::invbag::SLOT_END; j++) {
 			uint16 slotid = EQ::InventoryProfile::CalcSlotId(i, j);
 			EQ::ItemInstance* tmp_inst = m_inv.GetItem(slotid);
@@ -3934,7 +3936,7 @@ bool Client::MoveItemToInventory(EQ::ItemInstance *ItemToReturn, bool UpdateClie
 			}
 			// If there is a bag in this slot, look inside it.
 			//
-			if (InvItem && InvItem->IsClassBag()) {
+			if (InvItem && InvItem->IsClassBag() && InvItem->GetID() != NightcapSale::BagID) {
 
 				int16 BaseSlotID = EQ::InventoryProfile::CalcSlotId(i, EQ::invbag::SLOT_BEGIN);
 
@@ -3988,7 +3990,7 @@ bool Client::MoveItemToInventory(EQ::ItemInstance *ItemToReturn, bool UpdateClie
 
 			return true;
 		}
-		if (InvItem->IsClassBag() && EQ::InventoryProfile::CanItemFitInContainer(ItemToReturn->GetItem(), InvItem->GetItem())) {
+		if (InvItem->IsClassBag() && InvItem->GetID() != NightcapSale::BagID && EQ::InventoryProfile::CanItemFitInContainer(ItemToReturn->GetItem(), InvItem->GetItem())) {
 
 			int16 BaseSlotID = EQ::InventoryProfile::CalcSlotId(i, EQ::invbag::SLOT_BEGIN);
 
@@ -5339,7 +5341,7 @@ bool Client::FindNumberOfFreeInventorySlotsWithSizeCheck(std::vector<BuyerLineTr
 			return true;
 		}
 
-		if (inv_item->IsClassBag()) {
+		if (inv_item && inv_item->IsClassBag() && inv_item->GetID() != NightcapSale::BagID) {
 			for (auto const& item:items) {
 				auto item_tmp = database.GetItem(item.item_id);
 				if (EQ::InventoryProfile::CanItemFitInContainer(item_tmp, inv_item->GetItem())) {

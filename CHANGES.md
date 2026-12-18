@@ -1,3 +1,12 @@
+## December 17, 2026 - Merchant Sell All safety (candidate)
+
+Move Sell All to the lower right and require explicit confirmation. Only
+the 200-slot Sale Satchel from Bartholomew Packwell is eligible. Automatic
+placement and bag sorting skip it. Preserve supply protections. Compare
+the exact contents again before committing the sale, receipts and proceeds
+together. New item, cache, merchant stock, receipt table, native build and
+merchant XML must ship together. See [the rollout and QA guide](docs/ops/sale-satchel.md).
+
 ## December 17, 2026 - Matron Restora live for QA
 
 Replace competing HP/AC casts with one line. Guard joins at 50. At 60,

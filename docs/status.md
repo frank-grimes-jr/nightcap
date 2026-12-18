@@ -1,3 +1,15 @@
+## December 17, 2026 - Sale Satchel (candidate)
+
+Sell All reviews one manually filled 200-slot Sale Satchel at a merchant.
+No general inventory sale path remains in this candidate. The 30-second
+prompt shows physical units, sold and retained slots, and exact coin. Keep
+food, drink, spell components and casting focus items. Only a matching Sell
+response can commit. Packwell gains offer 23 in East Commonlands.
+
+The isolated 200-stack transaction, neighboring slot and failure checks
+passed. The installed game, live database, signed merchant XML and public
+wiki have not been changed by this feature. See [pairing and player checks](ops/sale-satchel.md).
+
 ## December 17, 2026 - Matron Restora live for QA
 
 Replace competing HP/AC casts with one line. Guard joins at 50. At 60,

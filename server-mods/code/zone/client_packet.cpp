@@ -12132,6 +12132,11 @@ void Client::Handle_OP_PopupResponse(const EQApplicationPacket *app)
 
 	PopupResponse_Struct *popup_response = (PopupResponse_Struct *) app->pBuffer;
 
+	if (NightcapSale::IsResponse(popup_response->popupid)) {
+		ReviewSatchelSale(popup_response->popupid);
+		return;
+	}
+
 	//Get Item Details if POPUPID_REPLACE_SPELLWINDOW was used
 
 	/**
@@ -14461,6 +14466,10 @@ void Client::Handle_OP_ShopPlayerSell(const EQApplicationPacket *app)
 
 	uint32 price = 0;
 	uint32 itemid = GetItemIDAt(mp->itemslot);
+	if (itemid == NightcapSale::BagID) {
+		Message(Chat::Yellow, "The Sale Satchel itself cannot be sold. Use Sell All to review its contents.");
+		return;
+	}
 	if (NightcapHunt::IsReward(itemid)) {
 		Message(Chat::Yellow, "Zone hunt rewards cannot be sold to merchants.");
 		return;
@@ -14750,6 +14759,7 @@ void Client::Handle_OP_ShopRequest(const EQApplicationPacket *app)
 
 	if (action == MerchantActions::Open) {
 		BulkSendMerchantInventory(merchant_id, tmp->GetNPCTypeID());
+		m_satchel_review = {};
 		SetMerchantSessionEntityID(tmp->GetID());
 		if (RuleB(Items, FreeTrade)) {
 			Message(Chat::Yellow, "Former NO DROP items sell for exactly 1 platinum each (one per stack unit, not per charge). This overrides the standard merchant quote.");

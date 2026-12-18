@@ -39,6 +39,7 @@ namespace EQ
 }
 
 #include "zone/raid_augment.h"
+#include "zone/satchel_sale.h"
 #include "zone/pet_armor.h"
 #include "zone/living_economy.h"
 #include "common/bazaar_escrow.h"
@@ -543,6 +544,7 @@ public:
 	void QuarantineItemTransfer(const char *message);
 	bool TogglePaladinWeaponGrip(int32 slot_id);
 	void SortBags();
+	void ReviewSatchelSale(uint32 response = 0);
 	bool AscendPaladinEpic();
 	bool AscendLegacyEpic(uint32 original);
 	bool CanEarnEpic(int profession);
@@ -2442,6 +2444,7 @@ private:
 	NightcapPetArmor::Collection m_pet_armor;
 	std::map<uint8, uint16> m_pet_armor_roster;
 	bool m_pet_armor_loaded = false;
+	NightcapSale::Review m_satchel_review;
 	bool m_pet_armor_unavailable = false;
 	bool m_pet_armor_transfer_valid = true;
 	bool m_pet_armor_ui_enabled = false;

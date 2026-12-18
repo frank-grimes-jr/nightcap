@@ -1,4 +1,5 @@
 #include "common/raid_augment.h"
+#include "common/sale_satchel.h"
 #include "common/dungeon_policy.h"
 #include "common/last_lantern_policy.h"
 /*	EQEMu: Everquest Server Emulator
@@ -1009,7 +1010,7 @@ void SharedDatabase::LoadItems(void *data, uint32 size, int32 items, uint32 max_
 		item.SummonedFlag    = e.summonedflag;
 
 		// Lore
-		item.LoreGroup = NightcapRaidAug::IsReward(item.ID) ? -1 : (disable_lore ? 0 : e.loregroup);
+		item.LoreGroup = (item.ID == NightcapSale::BagID || NightcapRaidAug::IsReward(item.ID)) ? -1 : (disable_lore ? 0 : e.loregroup);
 		item.LoreFlag  = item.LoreGroup != 0;
 
 		// Type

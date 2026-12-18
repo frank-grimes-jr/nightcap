@@ -145,6 +145,7 @@ struct Client {
 	int16 FindLootEquipSlot(const EQ::ItemInstance &) { return equip_slot; }
 	void NotifyLootEquipped(EQ::ItemInstance &,int16 slot) { check(database.committed&&inventory.GetItem(slot),"equip event preceded committed item install");++equip_notifications; }
 };
+#include "common/sale_satchel.h"
 // ACTUAL_TRANSLATION_UNIT
 
 static const std::string id="11111111-1111-1111-1111-111111111111";
@@ -433,6 +434,13 @@ int main() { try {
 	}
 	database={};Client full;full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(source);full.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);
 	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"full bags issued a write");
+	// Only the dedicated bag has room. Neither fresh placement nor a stack merge may use it.
+	auto satchel=Item();satchel.data.ID=satchel.row.item_id=NightcapSale::BagID;satchel.data.BagSlots=10;
+	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
+	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"automatic loot entered Sale Satchel");
+	full.inventory.items[251]=std::make_shared<EQ::ItemInstance>(Item(true,2));
+	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"loot filled a sale stack");
+	check(full.inventory.GetItem(251)->GetCharges()==2,"sale stack changed");
 	database={};Client manual;
 	check(ReceiveItem(&manual,source,{id},false,Destination::Cursor)==TransferResult::Delivered&&manual.inventory.GetItem(33)&&!manual.inventory.GetItem(23),"classic manual click did not use cursor");
 	database={};Client fallback;fallback.inventory.items[23]=std::make_shared<EQ::ItemInstance>(source);fallback.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);SaveRow(23,source);SaveRow(24,source);
