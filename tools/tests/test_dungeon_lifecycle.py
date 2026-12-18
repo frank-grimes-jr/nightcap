@@ -51,6 +51,7 @@ int main() {
         native.FreeTradeTests.compile_run(self,r'''
 #include "common/dungeon_policy.h"
 #include "zone/kunark_expeditions.h"
+#include "zone/hate_grind.h"
 #include <set>
 #include <cassert>
 using namespace NightcapDungeon;
@@ -94,6 +95,16 @@ int main() {
  for (const auto &excluded:ExcludedNPCs) {
   current.dungeon=FindDungeon(excluded.zone);id=excluded.npc;assert(!SelectSpawn(679,id));
  }
+ current.dungeon=FindDungeon(186); zone_state.zone_id=186;
+ id=186150;managed=false;assert(SelectSpawn(58862,id));
+ managed=true;current.mode=Mode::Grind;delay=0;
+ assert(SelectSpawn(9458862,id) && id==186150);
+ assert(!SelectSpawn(58862,id));
+ delay=1;assert(!SelectSpawn(9458862,id));delay=0;
+ id=76007;assert(!SelectSpawn(9458862,id));
+ current.mode=Mode::Raid;id=186150;assert(!SelectSpawn(9458862,id));
+ assert(!SelectSpawn(58862,id));
+ zone_state.zone_id=39;
  // Restored public Master Yael must not enter either managed Hole mode.
  // Legacy unmanaged instances also inherit version-zero population.
  current.dungeon=FindDungeon(39);

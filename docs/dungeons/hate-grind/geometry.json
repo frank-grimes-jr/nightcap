@@ -1,0 +1,66 @@
+{
+  "zone": "hateplaneb",
+  "arrival": [
+    -393,
+    656,
+    2
+  ],
+  "target": [
+    -300,
+    -645,
+    3
+  ],
+  "map_sha256": "26900b7b8e47f2526a2544244d742839d61b462a91212336c3a141eb65b38459",
+  "nav_sha256": "35bc95b11b32c06222a6ef363c61814d4145b8644f7b483362a9b4a15a41c4c0",
+  "samples": [
+    {
+      "dx": 0.0,
+      "dy": 0.0,
+      "ground_hit": true,
+      "ground_z": 0.0,
+      "headroom": 80.0
+    },
+    {
+      "dx": 4.0,
+      "dy": 0.0,
+      "ground_hit": true,
+      "ground_z": 0.0,
+      "headroom": 80.0
+    },
+    {
+      "dx": -4.0,
+      "dy": 0.0,
+      "ground_hit": true,
+      "ground_z": 0.0,
+      "headroom": 80.0
+    },
+    {
+      "dx": 0.0,
+      "dy": 4.0,
+      "ground_hit": true,
+      "ground_z": 0.0,
+      "headroom": 80.0
+    },
+    {
+      "dx": 0.0,
+      "dy": -4.0,
+      "ground_hit": true,
+      "ground_z": 0.0,
+      "headroom": 80.0
+    }
+  ],
+  "routes": [
+    {
+      "direction": "outward",
+      "complete": true,
+      "teleports": 0,
+      "length": 1425.2642822265625
+    },
+    {
+      "direction": "return",
+      "complete": true,
+      "teleports": 0,
+      "length": 1420.018798828125
+    }
+  ]
+}

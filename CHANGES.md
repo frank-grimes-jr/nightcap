@@ -1,3 +1,12 @@
+## December 18, 2026 - Plane of Hate Grind candidate
+
+Add Thought Destroyer southeast of the ashenbone drake for Fiery Defender.
+Grind gains one optional camp and one quest breastplate per kill. Preserve
+his 12-hour timer with 36 minutes of variation either way across owner
+resets. Restore the deployed 223-point base catalog and all 47 timer mappings.
+Raid, public Hate and all four objectives are unchanged. Zone build only.
+[Checks and manual QA](docs/dungeons/hate-grind/README.md). No live rollout.
+
 ## December 18, 2026 - Public Hole population and epic camps
 
 Restore 369 pre-revamp homes plus four Nightcap exceptions in the public

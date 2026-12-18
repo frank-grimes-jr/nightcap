@@ -187,7 +187,9 @@ def main():
     dungeons.append(dungeon())
     from warhelm_content import dungeon as warhelm_dungeon, compile_rows as warhelm_rows
     dungeons.append(warhelm_dungeon())
-    from hate_layout import apply_catalog, population, book_pose
+    from hate_layout import apply_catalog, deployed_population, book_pose
+    hate_rows, sources = deployed_population()
+    source_sql = "CASE p.spawn_id " + " ".join(f"WHEN {k} THEN {v}" for k, v in sources.items()) + " ELSE p.spawn_id END"
     legacy_hate=apply_catalog(dungeons)
     data={'revision':REVISION,'era':'Classic','items':items(),'dungeons':dungeons,'legacy_dungeons':[legacy_hate],'excluded_npcs':EXCLUDED_NPCS,
           'content_sha256':hashlib.sha256((ROOT/'docs/dungeons/local-content.json').read_bytes()).hexdigest(),
@@ -208,8 +210,9 @@ def main():
     header += ['\t{%d,%d},'%(r['zone_id'],r['npc_id']) for r in EXCLUDED_NPCS]
     book=book_pose()
     header+=['};','inline constexpr Dungeon LegacyHate = {76,998812,3,4,19,"hateplane"};',
+      f'inline constexpr const char *HateSpawnSourceSQL = "{source_sql}";',
       'inline constexpr float HateBookX=%sf, HateBookY=%sf, HateBookZ=%sf;'%(float(book['x']),float(book['y']),float(book['z'])),f'inline constexpr uint32_t SkyKeyService = {SKY_KEY_SERVICE};',
-      f'inline unsigned PrivateSpawnCount(uint32_t zone) {{ return zone==186 ? {len(population())} : zone==48 ? 188 : zone==71 ? {len(SKY_PRIVATE)+len(SKY_SERVICES)} : zone==76 ? 1 : zone==760 ? {len(compile_rows()["nightcap_dungeon_spawns"])} : zone==113 ? {len(warhelm_rows()["nightcap_dungeon_spawns"])} : 0; }}',
+      f'inline unsigned PrivateSpawnCount(uint32_t zone) {{ return zone==186 ? {len(hate_rows)} : zone==48 ? 188 : zone==71 ? {len(SKY_PRIVATE)+len(SKY_SERVICES)} : zone==76 ? 1 : zone==760 ? {len(compile_rows()["nightcap_dungeon_spawns"])} : zone==113 ? {len(warhelm_rows()["nightcap_dungeon_spawns"])} : 0; }}',
       'inline const Dungeon *FindDungeon(uint32_t zone) { if (zone==76) { return &LegacyHate; } for (const auto &d : Dungeons) { if (d.zone==zone) { return &d; } } return nullptr; }','}']
     (ROOT/'server-mods/code/common/dungeon_catalog.h').write_text('\n'.join(header)+'\n')
     print(f'{len(data["items"])} item definitions; {sum(len(d["bosses"]) for d in data["dungeons"])} objectives')
