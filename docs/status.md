@@ -1,3 +1,12 @@
+## December 19, 2026 - Winged Helm of the Dawn visual test
+
+Palwar's Half Elf wear review prompted a full silver mask, gold sunburst
+and 52.6% shorter wings above the brow. All 24 Classic fits retain the
+snug dimensions. Private QA 2026121903 changes only the two character
+archives. Restart the isolated client. Stats and server data stay unchanged.
+Native wear review and public promotion remain open.
+[Previews, verification and exact in-game checks](helmets/dawn-mask.md).
+
 ## December 19, 2026 - Ascended Vigil helm
 
 Camil's one-time Paladin reward 990500 gains Ascended stats, armor

@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Winged Helm of the Dawn mask, Classic model previews and private wear test](helmets/dawn-mask.md)
+
 - [Ascended Vigil helm and in-game checks](quests/camil-chapterhouse/ascended.md)
 
 - [Kunark dragon loot candidate, paired migration and in-game checks](items/kunark-dragon-loot/README.md)

@@ -17,6 +17,10 @@ import build_winged_helmet_client as builder
 ROOT = Path(__file__).resolve().parents[2]
 CLIENT = Path(r'E:/EQ_Local_Dev/Client_RoF2_Dev/everquest_rof2')
 
+def turn(a,b,c):
+    return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+
+
 class HelmetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -97,7 +101,7 @@ class HelmetTests(unittest.TestCase):
         r = w.fragments[w.by_name[name][0]-1]
         m = decode_mesh(r)
         self.assertEqual(m['bones'],[(len(m['vertices']),17)])
-        self.assertEqual(len(m['polygons']),53+len(self.game['triangles']))
+        self.assertEqual(len(m['polygons']),len(self.game['triangles']))
         self.assertEqual(sum(n for n,_ in m['polygon_materials']),len(m['polygons']))
         self.assertEqual(len(m['uv']),len(m['vertices']))
         self.assertEqual(len(m['aux']),0)
@@ -114,6 +118,34 @@ class HelmetTests(unittest.TestCase):
         self.assertEqual(len(w.references(palette)),20)
         for _,material in w.references(palette)[-3:]:
             self.assertTrue(w.names[material-1].startswith('ELM_WING_'))
+
+    def test_managed_release_replaces_only_registered_helmet(self):
+        from unittest.mock import patch
+        import fit_winged_helmet_release as release
+
+        name = 'global_chr.s3d'
+        wld = 'global_chr.wld'
+        world = _Wld(self.output)
+        target = world.by_name['ELMHE90_DMSPRITEDEF'][0] - 1
+        parts = list(world.fragments)
+        # Simulate an older vertex and an unrelated asset in a later release.
+        earlier = bytearray(parts[target])
+        earlier[104] ^= 1
+        parts[target] = bytes(earlier)
+        prefix = self.output[:len(world.header) + len(world.strings)]
+        old_world = prefix + b''.join(parts) + world.trailer
+        common = {'humch0301.bmp': self.files['humch0301.bmp']}
+        old = release.write_pfs({**common, 'other.bmp': b'preserve', wld: old_world})
+        donor = release.write_pfs({**common, wld: self.output})
+        with self.assertRaisesRegex(ValueError, 'predecessor'):
+            release.replace_heads(name, old, donor)
+        with patch.dict(release.BASE, {name: release.digest(old)}), \
+                patch.dict(release.CLASSIC_ARCHIVES, {name: ['ELM']}):
+            patched = release.replace_heads(name, old, donor)
+            self.assertEqual(read_pfs(patched), {**common, 'other.bmp': b'preserve', wld: self.output})
+            different = release.write_pfs({'humch0301.bmp': b'changed', wld: self.output})
+            with self.assertRaisesRegex(ValueError, 'bitmap'):
+                release.replace_heads(name, old, different)
 
     def test_reserved_head_collision_fails_closed(self):
         with self.assertRaisesRegex(ValueError,'already exists'):
@@ -147,17 +179,40 @@ class HelmetTests(unittest.TestCase):
                 self.assertTrue(all(0<=bone<bone_count for _,bone in mesh['bones']),code)
                 self.assertEqual(sum(n for n,_ in mesh['bones']),len(mesh['vertices']))
                 self.assertLess(len(mesh['polygons']),4096)
-                self.assertGreater(entry['stock_face_triangles'],0)
-                # Fit refinement must preserve the face and leave measured
-                # clearance, including races whose forward axis is native +X.
-                face=builder.bare_face(before,code)
-                for actual,stock in zip(mesh['vertices'],face['vertices']):
-                    for a,b in zip(actual,stock):
-                        self.assertAlmostEqual(a,b,delta=2**(-mesh['scale']-1))
+                # Covered head must not leave skin, hair or a second jaw binding.
+                self.assertEqual(entry['stock_face_triangles'],0)
+                self.assertEqual(mesh['bones'],[(len(mesh['vertices']),entry['head_bone'])])
+                refs=after.references(actor_palette)
+                self.assertEqual({after.names[refs[slot][1]-1] for _,slot in mesh['polygon_materials']},
+                                 {code+'_WING_'+name for name in ('SILVER','GOLD','IVORY')})
+                # Check both native forward axes after signed-word quantization.
+                for xyz,point in zip(mesh['vertices'],self.game['vertices'],strict=True):
+                    actual=builder.from_native_axes(code,xyz)
+                    for k in range(3):
+                        expected=point[k]*entry['fit_scale'][k]+entry['fit_shift'][k]
+                        self.assertAlmostEqual(actual[k],expected,delta=2**(-mesh['scale']-1))
                 fit=entry['lateral_fit']
                 self.assertGreaterEqual(fit['shell_width'],fit['face_width']*1.08-1e-9)
                 self.assertGreater(fit['width_reduction'],0)
                 self.assertLessEqual(fit['width_reduction'],.25+1e-9)
+
+    def test_closed_front_and_short_wings(self):
+        # Sample front-facing triangles only, so the rear wall can't hide a gap.
+        points=self.game['vertices']
+        self.assertLess(max(z for x,y,z in points),.68)
+        for sign in (-1,1):
+            self.assertGreater(max(z for x,y,z in points if x*sign>.2),.53)
+        front=[]
+        for _,a,b,c in self.game['triangles']:
+            if max(points[v][1] for v in (a,b,c))>-.12:continue
+            tri=[(points[v][0],points[v][2]) for v in (a,b,c)]
+            if turn(*tri)>0:front.append(tri)
+        for i in range(-20,21):
+            x=i*.005
+            for j in range(11,50):
+                p=x,j*.005
+                self.assertTrue(any(all(turn(t[k-1],t[k],p)>=-1e-9 for k in range(3))
+                                    for t in front),f'Face gap at {p}')
 
     def test_camil_width_matches_classic_face_without_lowering_brow(self):
         _,audit=add_helmet(self.source,self.game,['HIM'])
