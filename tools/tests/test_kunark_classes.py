@@ -114,7 +114,7 @@ int main(){
 	for(auto &s:Sources){
 		auto fail=[](){assert(false);return 0;};
 		assert(!Reward(0,s.zone,0,0,s.spawn,s.npc,s.table,fail));
-		assert(!Reward(1,s.zone,1,0,s.spawn,s.npc,s.table,fail));
+		if(s.npc!=89154) assert(!Reward(1,s.zone,1,0,s.spawn,s.npc,s.table,fail));
 		assert(!Reward(1,s.zone,0,1,s.spawn,s.npc,s.table,fail));
 		assert(!Reward(1,s.zone,0,0,0,s.npc,s.table,fail));
 		assert(!Reward(1,s.zone,0,0,s.spawn,s.npc,0,fail));
@@ -122,6 +122,7 @@ int main(){
 		int a=0,b=0;
 		for(int roll=1;roll<=100;roll++){
 			auto id=Reward(1,s.zone,0,0,s.spawn,s.npc,s.table,[roll]{return roll;});
+			if(s.npc==89154) assert(Reward(1,s.zone,42,0,s.spawn,s.npc,s.table,[roll]{return roll;})==id);
 			if(id){items.insert(id);assert(id==s.first||id==s.second);}
 			a+=id==s.first;b+=id==s.second;
 		}

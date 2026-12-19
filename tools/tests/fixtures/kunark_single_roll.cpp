@@ -10,7 +10,8 @@ int main()
 		assert(pools.insert(s.pool).second);
 		assert(SingleRoll(1, s.zone, 0, 0, false, s.npc, s.table, s.pool));
 		assert(!SingleRoll(0, s.zone, 0, 0, false, s.npc, s.table, s.pool));
-		assert(!SingleRoll(1, s.zone, 1, 0, false, s.npc, s.table, s.pool));
+		assert(SingleRoll(1, s.zone, 1, 0, false, s.npc, s.table, s.pool) ==
+			(s.npc == 89154 && (s.pool == 766 || s.pool == 990101)));
 		assert(!SingleRoll(1, s.zone, 0, 1, false, s.npc, s.table, s.pool));
 		assert(!SingleRoll(1, s.zone, 0, 0, true, s.npc, s.table, s.pool));
 		assert(!SingleRoll(1, 0, 0, 0, false, s.npc, s.table, s.pool));

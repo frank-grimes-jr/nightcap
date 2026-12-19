@@ -1,6 +1,7 @@
+import sqlite3
 import unittest
 from loot_model import content_passes, drop_probability, quality_outputs, project
-from loot_capture import FIELDS
+from loot_capture import FIELDS, SCOPES
 
 
 def capture_fixture():
@@ -28,6 +29,40 @@ def entry(item=1, chance=50, multiplier=1, **extra):
 
 
 class LootModelTests(unittest.TestCase):
+    def test_peak_roster_uses_saved_public_condition_then_default(self):
+        db = sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.executescript("""
+            CREATE TABLE spawn2(id,zone,_condition,cond_value);
+            CREATE TABLE spawn_conditions(zone,id,value);
+            CREATE TABLE spawn_condition_values(zone,id,value,instance_id);
+            INSERT INTO spawn2 VALUES (1,'veeshan',1,1),(2,'veeshan',2,1),
+                                      (3,'veeshan',0,1),(4,'sebilis',2,1);
+            INSERT INTO spawn_conditions VALUES ('veeshan',1,1),('veeshan',2,0);
+            INSERT INTO spawn_condition_values VALUES ('veeshan',2,1,42);
+        """)
+        query = 'WITH s AS (SELECT id FROM spawn2) SELECT id FROM spawn2 WHERE ' + SCOPES['spawns']
+        self.assertEqual(sorted(db.execute(query)), [(1,), (3,), (4,)])
+        db.execute("INSERT INTO spawn_condition_values VALUES ('veeshan',1,0,0),('veeshan',2,1,0)")
+        self.assertEqual(sorted(db.execute(query)), [(2,), (3,), (4,)])
+
+    def test_kunark_dragon_single_rolls(self):
+        raw = capture_fixture()
+        raw.update(era=1, era_name='Kunark')
+        raw['rules'] = [dict(ruleset_id=1,rule_name='Zone:GlobalLootMultiplier',rule_value='4')]
+        raw['zones'][0]['zoneidnumber'] = 89
+        raw['npcs'][0].update(id=89154,loottable_id=331)
+        raw['spawn_entries'][0]['npcID'] = 89154
+        raw['tables'][0]['id'] = 331
+        raw['links'][0].update(loottable_id=331,lootdrop_id=990101,mindrop=1,droplimit=1,probability=20)
+        raw['drops'][0]['id'] = raw['entries'][0]['lootdrop_id'] = 990101
+        raw['entries'][0]['chance'] = 100
+        self.assertAlmostEqual(project(raw)[1]['1']['sources'][0]['rate'][0],20)
+        raw['zones'][0]['zoneidnumber'] = 90
+        self.assertAlmostEqual(project(raw)[1]['1']['sources'][0]['rate'][0],59.04)
+        heart = dict(id=17122, bagslots=2)
+        self.assertEqual(quality_outputs(heart,{217122:{}},[2000,500,700]),{17122:1.0})
+
     def test_independent_rolls_use_global_multiplier(self):
         self.assertAlmostEqual(drop_probability([entry()], {1: 1}, 0, 0, 100, 1, 4), .9375)
 

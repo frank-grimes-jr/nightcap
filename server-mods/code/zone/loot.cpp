@@ -225,6 +225,15 @@ void NPC::AddLootDropTable(uint32 lootdrop_id, uint8 drop_limit, uint8 min_drop)
 					}
 
 					if (roll < e.chance) {
+						// Consume a duplicate quest-material pick without rerolling it
+						// into more gear. Shared and scripted drops retain their rules.
+						if (NightcapKunark::DragonMaterial(zone->GetZoneID(), GetNPCTypeID(),
+							GetLoottableID(), lootdrop_id, e.item_id) &&
+							RuleI(Expansion, CurrentExpansion) >= 1 && !zone->GetInstanceVersion() &&
+							HasItem(e.item_id)) {
+							++drops;
+							break;
+						}
 						AddLootDrop(db_item, e);
 						drops++;
 
@@ -310,7 +319,9 @@ void NPC::AddLootDrop(
 	// are pre-generated in the items table (tiered_loot_setup.sql). Class epics have no
 	// tier copies, so they are naturally skipped (GetItem returns null). Chances are out
 	// of 10000, tunable via Zone:LootTier*Chance rules.
-	if (item2->ID < 200000 && (item2->Slots > 0 || item2->BagSlots > 0)) {
+	// The Impure Heart is a consumed quest container. Existing upgraded
+	// Hearts remain valid through the explicit recipe 10061 container rows.
+	if (item2->ID < 200000 && item2->ID != 17122 && (item2->Slots > 0 || item2->BagSlots > 0)) {
 		const int roll       = zone->random.Int(1, 10000);
 		const int legendary  = RuleI(Zone, LootTierLegendaryChance);
 		const int epic       = RuleI(Zone, LootTierEpicChance);

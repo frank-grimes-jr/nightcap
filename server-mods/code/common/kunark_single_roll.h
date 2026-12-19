@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include "kunark_dragon_loot.h"
 
 namespace NightcapKunark {
 // Dedicated one-item pools only. Matching all four IDs avoids changing
@@ -27,7 +28,13 @@ inline constexpr SinglePool SinglePools[] = {
 inline bool SingleRoll(int era, uint32_t zone_id, uint32_t instance, int version,
 	bool global, uint32_t npc, uint32_t table, uint32_t pool)
 {
-	if (era < 1 || global || instance || version) {
+	if (era < 1 || global || version) {
+		return false;
+	}
+	if (DragonQuestPool(zone_id, npc, table, pool)) {
+		return true;
+	}
+	if (instance && !Trakanon(zone_id, npc, table)) {
 		return false;
 	}
 	for (const auto &s : SinglePools) {

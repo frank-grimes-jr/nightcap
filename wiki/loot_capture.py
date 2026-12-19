@@ -40,7 +40,13 @@ d AS (SELECT DISTINCT lootdrop_id id FROM loottable_entries WHERE loottable_id I
 i AS (SELECT DISTINCT item_id id FROM lootdrop_entries WHERE lootdrop_id IN (SELECT id FROM d)) '''
 SCOPES = {
     'zones':'version=0 AND short_name IN (SELECT short_name FROM z)',
-    'spawns':'id IN (SELECT id FROM s)',
+    # The two Peak rosters have different NPC IDs and loot. A saved public
+    # condition overrides the configured default, including an explicit zero.
+    'spawns':"""id IN (SELECT id FROM s) AND (zone<>'veeshan' OR _condition NOT IN (1,2) OR
+        COALESCE((SELECT v.value FROM spawn_condition_values v WHERE v.zone='veeshan'
+                  AND v.instance_id=0 AND v.id=spawn2._condition),
+                 (SELECT c.value FROM spawn_conditions c WHERE c.zone='veeshan'
+                  AND c.id=spawn2._condition),0) >= cond_value)""",
     'disabled_spawns':'instance_id=0 AND spawn2_id IN (SELECT id FROM s)',
     'spawn_entries':'spawngroupID IN (SELECT spawngroupID FROM s)',
     'npcs':'id IN (SELECT id FROM n)',
