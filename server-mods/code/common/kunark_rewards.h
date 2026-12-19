@@ -1,10 +1,11 @@
 #pragma once
 #include <cstdint>
+#include "kunark_dragon_loot.h"
 
 namespace NightcapKunark {
 // One independent bonus roll per stock spawn. Never displace a stock drop.
-// The tuple prevents shared loot tables, summoned copies and instances from
-// inheriting a reward. Later expansions retain these routes.
+// Only Trakanon's original spawn also earns this roll inside Sebilis instances.
+// The full tuple excludes scripted copies and shared tables.
 struct Source {
 	uint32_t zone, spawn, npc, table;
 	uint32_t first, second;
@@ -30,7 +31,7 @@ template <typename Roll>
 inline uint32_t Reward(int era, uint32_t zone, uint32_t instance, int version,
 	uint32_t spawn, uint32_t npc, uint32_t table, Roll roll)
 {
-	if (era < 1 || instance || version || !spawn) { return 0; }
+	if (era < 1 || version || !spawn || (instance && !Trakanon(zone, npc, table))) { return 0; }
 	for (const auto &s : Sources) {
 		if (s.zone == zone && s.spawn == spawn && s.npc == npc && s.table == table) {
 			const int n = roll();

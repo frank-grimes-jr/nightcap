@@ -7,6 +7,15 @@ are separate. Never treat database chance weights as per-kill probabilities.
 from collections import defaultdict
 import math
 
+# Wearable items and containers in the native public single-roll lists.
+# Non-equipment materials are excluded from the directory. Their first-hit
+# probability and the weights of the remaining picks do not change.
+KUNARK_SINGLE = {
+    (89,89154,331,766), (91,91090,1068,22277),
+    (102,102112,1128,990100), (89,89154,331,990101), (91,91093,4475,990102),
+    *((108,npc,87652+i,990103+i) for i,npc in enumerate((108509,108510,108511,108512,108513,108517))),
+}
+
 
 def content_passes(row, era, enabled, disabled, sql=False):
     low, high = int(row.get('min_expansion', -1)), int(row.get('max_expansion', -1))
@@ -21,7 +30,7 @@ def content_passes(row, era, enabled, disabled, sql=False):
 
 def quality_outputs(item, items, chances):
     result = {item['id']: 1.0}
-    if item['id'] >= 200000 or not (item.get('slots', 0) or item.get('bagslots', 0)):
+    if item['id'] == 17122 or item['id'] >= 200000 or not (item.get('slots', 0) or item.get('bagslots', 0)):
         return result
     # Native order is Ascended, Exalted, Polished; missing definitions retain base.
     used = 0
@@ -164,7 +173,12 @@ def project(raw):
                         limit=link['droplimit']
                         if limit==0 and link['mindrop'] and pool_sizes[link['lootdrop_id']]>100:
                             limit=10
-                        chance = drop_probability(entries, probabilities, limit,link['mindrop'],link['probability'],link['multiplier'],rules['Zone:GlobalLootMultiplier'])
+                        minimum = link['mindrop']
+                        attempts = link['multiplier'] * rules['Zone:GlobalLootMultiplier']
+                        key = (zone['zoneidnumber'], npc_id, table_id, link['lootdrop_id'])
+                        if era >= 1 and table_id == npc['loottable_id'] and key in KUNARK_SINGLE:
+                            limit, minimum, attempts = 1, min(1, minimum), min(1, attempts)
+                        chance = drop_probability(entries, probabilities, limit, minimum, link['probability'], attempts, 1)
                         misses[target] *= 1-chance
             by_level.append({item:1-miss for item, miss in misses.items() if miss < 1})
         for target in set().union(*(set(row) for row in by_level)):

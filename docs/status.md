@@ -1,3 +1,12 @@
+## December 19, 2026 - Kunark dragon loot candidate
+
+Restore 43 weighted entries on the original dragons. Protect quest materials
+from duplicate picks, make all Impure Heart qualities usable, and give fresh
+instanced Trakanon the public Tooth, trophy and spell or tome rules. The zone
+build and guarded SQL go together. No realm, client or public wiki change.
+Private simulation and rollback passed. [Release steps and in-game QA](items/kunark-dragon-loot/README.md)
+remain open.
+
 ## December 19, 2026 - Fiery Defender flames in the local QA client
 
 Offline release 2026121901 installed and verified on a separate client.

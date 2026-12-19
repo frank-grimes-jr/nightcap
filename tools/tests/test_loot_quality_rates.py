@@ -60,6 +60,8 @@ int main() {
   }
   ++count[expected/200000];
   assert(pick({42,0,0})==42);
+  assert(pick({17122,0,2,1,11})==17122);
+  assert(pick({17702,0,10,1,11})==expected-42+17702);
   assert(pick({200042,1,0})==200042);
   assert(pick({940000,1,0})==940000);
   assert(pick({960000,1,0})==960000);

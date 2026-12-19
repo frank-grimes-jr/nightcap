@@ -356,7 +356,7 @@ bool Spawn2::Process() {
 			KunarkHole::GuardTome(*npc, spawn2_id, spawngroup_id_);
 		}
 
-		// Only roll on fresh public spawns, never loot reloads or restored corpses.
+		// Fresh spawns only. Reward allows the original Trakanon in private Sebilis too.
 		const auto era = RuleI(Expansion, CurrentExpansion);
 		if (era >= 1 && !npc->IsResumedFromZoneSuspend()) {
 			const auto reward = NightcapKunark::Reward(
