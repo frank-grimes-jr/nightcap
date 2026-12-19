@@ -135,4 +135,5 @@ changes. A full client restart reloads the archives.
   review backlog. No changes to Features, commands, home, item and zone
   values, acquisition or public guide labels are needed for this test.
   The staged guide is under `paired-guide/wiki` in the artifact folder.
-  No public guide edits were published.
+  The later [paired wiki publication](../quests/camil-chapterhouse/ascended-wiki.json)
+  includes the Ascended item and the mask description.

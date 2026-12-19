@@ -1,3 +1,13 @@
+## December 19, 2026 - Winged Helm of the Dawn wiki published
+
+[Item 990500](https://wiki.nightcapgame.org/item-990500.html) and
+[Camil's quest](https://wiki.nightcapgame.org/camil-vigil.html) now show the
+Ascended reward and equipped Superior Healing. Equipment also describes the
+silver mask and shorter wings. Release 20261219-vigil-helm-v1 preserved
+private downloads, service identities and the active loot timer.
+[Publication record](docs/quests/camil-chapterhouse/ascended-wiki.json).
+In-game checks remain open.
+
 ## December 19, 2026 - Winged Helm of the Dawn live on OVH
 
 Signed game release 2026121903 from main fb0ba950d adds a closed silver

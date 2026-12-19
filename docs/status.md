@@ -1,3 +1,13 @@
+## December 19, 2026 - Winged Helm of the Dawn wiki published
+
+[Item 990500](https://wiki.nightcapgame.org/item-990500.html) and
+[Camil's quest](https://wiki.nightcapgame.org/camil-vigil.html) now show the
+Ascended reward and equipped Superior Healing. Equipment also describes the
+silver mask and shorter wings. Release 20261219-vigil-helm-v1 preserved
+private downloads, service identities and the active loot timer.
+[Publication record](quests/camil-chapterhouse/ascended-wiki.json).
+In-game checks remain open.
+
 ## December 19, 2026 - Winged Helm of the Dawn live on OVH
 
 Signed game release 2026121903 from main fb0ba950d adds a closed silver
@@ -5,7 +15,7 @@ mask and lowers the wings by 52.6% above the brow on all 24 Classic fits.
 Verified all 151 public files. Only the two character archives changed.
 The equipped Ascended helm, click effect and Camil's material 90 remain
 intact. Fully exit EQ and select Play. No server restart. Native wear
-checks and public guide publication remain open.
+checks remain open. The guide is public.
 [Release evidence and wear checks](helmets/dawn-mask.md).
 
 ## December 19, 2026 - Ascended Vigil helm
@@ -15,7 +25,7 @@ sockets and equipped Superior Healing at level 50 in any Paladin slot.
 Keep each existing copy and receipt. Pair the zone with the item migration
 and a fresh cache. No client patch. See the [release and in-game checks](quests/camil-chapterhouse/ascended.md).
 Live on OVH at bfffdbdfe with all 12 zones verified. The existing equipped
-helm and receipt are intact. Owner in-game QA and wiki publication remain open.
+helm and receipt are intact. The guide is public. Owner in-game QA remains open.
 
 ## December 19, 2026 - Kunark dragon loot live on OVH
 

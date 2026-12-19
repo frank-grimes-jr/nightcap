@@ -1,0 +1,61 @@
+{
+  "origin": {
+    "result": "PASS",
+    "release": "20261219-vigil-helm-v1",
+    "previous_release": "20261219-kunark-dragon-loot-v1",
+    "files": 661,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-19T17:40:03.135519+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "site": 662,
+    "denied": 9,
+    "helm_search": true,
+    "links": true,
+    "checked": "2026-12-19T17:40:21.495715+00:00"
+  },
+  "package": {
+    "changed": [
+      "camil-vigil.html",
+      "equipment.html",
+      "features.html",
+      "item-990500.html",
+      "item-upgrades.html",
+      "recent-changes.html",
+      "search-index.json",
+      "tunnel.html",
+      "zone-chapterhouse.html"
+    ],
+    "predecessor": "20261219-kunark-dragon-loot-v1",
+    "release": "20261219-vigil-helm-v1",
+    "manifest_sha256": "05e6cbefd0f63e656b744e6b63576eb8335ae5206de709a48f36c1f959210b99",
+    "archive_sha256": "d72096bd4cc93acef68b67fa85c7d7caa225759d650a151bd361cdd660272496",
+    "paired_guide_identical": true
+  },
+  "source": "00061b41b9fa48a4dc55c7365f24eb83fd9f8ee2",
+  "source_sha256_lf": {
+    "tools/vigil_helm_guide.py": "a8ac525039561d348aa077e4554395ffa96ef68a1cf86a1010f9fbda17982c82",
+    "tools/winged_helmet_guide.py": "9120271936c09ca5d74a68911a9efee57b745fc580885a5554785e8d35d1b7c9",
+    "stage/wiki/catalog.json": "f6e8f9a9366f6748f2b988f962bd4ac774acf7712cf6323093c9898c8d25bb95",
+    "stage/wiki/chapterhouse_catalog.py": "86fd5cdc05732b1be51d42705621ca25d9053f10e28708a328e7db9c722d3d1b",
+    "stage/wiki/articles/equipment.json": "843d32df9ff2bff3996dc4b47e72db4bc5e24d4d21433233c7e9ff4d2ee0c05d",
+    "stage/wiki/articles/camil-vigil.json": "1190300ca91aa4a726bcd6f9b569cdcb69325c2f8831216cc1a9a2947407a890",
+    "stage/wiki/articles/item-upgrades.json": "d9c0c9d435679814ea657f3d78518c2d8cdcc91ceeb42bdd28aa65da9d37a1ce",
+    "stage/wiki/articles/tunnel.json": "c767c6ba94479cb7656ebc5f749bb9bd7ed6430b275d9eb6596140bdbf96efa0",
+    "stage/wiki/articles/features.json": "b1bdd608954febfe48b60933cf4abf664ab0e2b8e86da784a4c99b2a6eefb3a9",
+    "stage/wiki/articles/recent-changes.json": "268a899814d741a65e3b17162836b67dd32ad9a1327ab36f07edde597ccf6d90"
+  },
+  "tests": {
+    "linux_deployment": 16,
+    "node_suites": 5,
+    "editorial_delta": 0
+  },
+  "private_stage": "E:/EQ_Local_Dev/artifacts/vigil-ascended-20261219/publication",
+  "predecessor_manifest_sha256_lf": "9840bed5b8ccc26f63a40bb979f2e50c9bb954387d1c31e9524056af4e4ac9e2"
+}

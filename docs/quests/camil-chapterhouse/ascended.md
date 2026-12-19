@@ -19,7 +19,7 @@ passed when only era.json was read from 46b8d2ebf. Preserve the live era.
 Wiki staging reproduced all 661 predecessor hashes. Only eight pages and
 search changed. All five Node suites and 25 of 27 Python checks passed.
 The two unchanged Combat language checks still flag QA in the page and
-its search record. The guide remains private.
+its search record. The paired guide is now public.
 
 ## December 19, 2026
 
@@ -95,10 +95,18 @@ drift rejection and the unchanged controls.
 
 ## Wiki review
 
-The source overlay tools/vigil_helm_guide.py targets the verified
-20261219-kunark-dragon-loot-v1 guide. Update the Vigil, Equipment, Item
+[Release 20261219-vigil-helm-v1](ascended-wiki.json) reproduced the
+20261219-kunark-dragon-loot-v1 guide. Apply tools/vigil_helm_guide.py
+then tools/winged_helmet_guide.py on a copy of that predecessor to
+reproduce the package. Publication updated the Vigil, Equipment, Item
 upgrades, Tunnel, Features, Change Log, generated item and Chapterhouse
 pages and search. Home contains no individual helm details. No changes
 to commands, routes, drop rates, other gear or acquisition. Keep the
-October 24 review backlog. Publication and owner in-game acceptance are
-separate from deployment.
+October 24 review backlog. No new editorial flags appeared in the
+changed pages or search records. The private staging tests needed a copy
+of the tracked nginx.conf fixture. All 16 Linux tests then passed without
+changing the active configuration. The updater rehearsed rollback, preserved
+the protected downloads and kept all five services running. HTTPS matched
+all 662 routes including the root. Nine private paths remained inaccessible.
+Check the current pointer before any later update or recovery. Owner play
+checks remain separate.
