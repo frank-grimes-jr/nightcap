@@ -1,5 +1,26 @@
 # The Vigil of the Dawn
 
+## [OVH activation](ascended-live.json)
+
+Main bfffdbdfe and dev/test 7cbed5223. OVH replaced the Kunark dragon
+release with vigil-ascended-20261219-v1. Verified the stopped backup,
+all 37 protected signatures, a single equipped owner with a matched
+Vigil receipt, all 324,815 cached item records against the projected
+image, unchanged spell cache, all 12 zone workers and gateway reopening.
+No player-row rewrite. No LocalDev activation. Owner play checks are open.
+
+The previous binary reproduced exactly before relinking two objects.
+The isolated MariaDB rehearsal passed all field, replay, inverse and drift
+checks. Two new native/source tests passed on both branches. Four native
+Chapterhouse checks passed. The legacy population and dungeon compiler
+tests assume Classic 0/50 and fail on the Kunark 1/60 declaration. Both
+passed when only era.json was read from 46b8d2ebf. Preserve the live era.
+
+Wiki staging reproduced all 661 predecessor hashes. Only eight pages and
+search changed. All five Node suites and 25 of 27 Python checks passed.
+The two unchanged Combat language checks still flag QA in the page and
+its search record. The guide remains private.
+
 ## December 19, 2026
 
 The owner requested the existing award and future claims at Ascended quality.

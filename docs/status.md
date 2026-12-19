@@ -4,7 +4,8 @@ Camil's one-time Paladin reward 990500 gains Ascended stats, armor
 sockets and equipped Superior Healing at level 50 in any Paladin slot.
 Keep each existing copy and receipt. Pair the zone with the item migration
 and a fresh cache. No client patch. See the [release and in-game checks](quests/camil-chapterhouse/ascended.md).
-Deployment and player acceptance require separate verification.
+Live on OVH at bfffdbdfe with all 12 zones verified. The existing equipped
+helm and receipt are intact. Owner in-game QA and wiki publication remain open.
 
 ## December 19, 2026 - Kunark dragon loot live on OVH
 
