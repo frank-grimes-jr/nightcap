@@ -1,9 +1,25 @@
 # Kunark dragon loot · December 19, 2026
 
-**Candidate for test.** The database rehearsal and server build ran in isolation.
-Shared LocalDev, OVH, launcher, player settings and public wiki are unchanged.
-Player acceptance is open. The December 19 Fiery Defender release affected the
-client only. The reference server remains the December 18 [Hate Grind build](../../dungeons/hate-grind/production.json).
+**Live on OVH for owner testing.** [Release record](production.json).
+Main 429d43c4b contains just the tested dragon patch from integration
+006de1ac6. No unrelated dev features, LocalDev edits, client update or
+public wiki publication. In-game acceptance remains open.
+
+At 15:11:43 UTC, admissions reopened on kunark-dragon-loot-20261219-v2.
+The first preflight stopped before maintenance because the earlier Hate
+release expected an empty Thought Destroyer timer ledger. The revised check
+validated the existing Grind timer and preserved it. Zero players were online.
+The 125-second login drain and clean stop preceded a verified full PEQ backup.
+All 32 protected state checks matched, including dragon saves, respawn
+timers, inventories, dungeon loot, corpses and the Thought Destroyer timer.
+The normal market boot advanced epoch 180 to 181.
+
+Verified 43 new weighted rows and three additional Heart containers.
+The full set of eligible paths on the 17 encounters matched the rehearsal
+before (921) and after (969). One additional spell row reaches all six Peak
+dragons. All 12 zone workers matched the new binary and the three other
+executables retained their previous hashes. The gateway reopened and the
+game passed its follow-up health check without a restart.
 
 ## What changes on a fresh spawn
 
@@ -56,12 +72,17 @@ changes to instance objectives, chest rewards, other instance bonuses or timers.
 
 ## Build, install and reverse
 
+The steps below describe the release procedure. Do not replay activation
+against live player data. After reopening, use a forward repair with a new
+backup, preserve player progress and account for acquired Hearts. The stopped
+backup is retained for disaster recovery only.
+
 1. For an authorized deployment, check current server provenance and the
    candidate branch for other work. Build zone against that exact target,
    including both loot.cpp and spawn2.cpp with the three common headers.
    The private reference link reproduced the deployed zone SHA-256
    `a56af126f200e9482d2b6857038a909a46155bd2c56f2f33681fe17abf705cf3`.
-   The paired candidate on that base was
+   The deployed binary on that base is
    `9eab98d5c4940bceffd715ce8b6f98618671c51e307dcfa929332a152518537c`.
    This hash covers the production-based build only. Do not replace unrelated
    integrated work with it. There are no item definition, shared cache, world,
@@ -78,7 +99,7 @@ changes to instance objectives, chest rewards, other instance bonuses or timers.
    restart. A zone process exit on OVH restarts the full runtime. Verify the
    running hash and fresh spawns. Preserve corpses, saved NPC loot, lockouts,
    respawn state and inventories. A quest reload alone cannot apply this.
-4. To reverse during closed maintenance, verify the installed rows and use
+4. To reverse before reopening during closed maintenance, verify the installed rows and use
    `SET @dragon_loot_action='rollback';` with the same SQL and the prior
    binary. Restart and recheck. This removes only the 43 additions and three
    container associations. Already earned loot stays with players. Upgraded
@@ -116,9 +137,9 @@ changes to instance objectives, chest rewards, other instance bonuses or timers.
 | Xygoz Robe of the Spring | 5,204 |
 | Xygoz Razor Sharp Short Sword | 14,151 |
 
-## In-game checks before promotion
+## Owner checks on the live release
 
-Use a paired test realm, fresh spawns and authorized test characters. Record
+Use fresh spawns and test characters. Reserve destructive negative combine tests for disposable copies. Record
 spawn ID, mode, every corpse page and all tiers. Temporarily disable saved
 rules in /advloot, leave automatic pickup off and restore preferences afterward.
 Check optional items over multiple kills. One miss cannot establish absence.
@@ -149,7 +170,7 @@ Check optional items over multiple kills. One miss cannot establish absence.
    spell, one set of green scales on Hoshkar and at most one trophy per
    kill. Keep Phara Dar's original gear and the existing seal requirements.
 
-## Wiki review
+## Wiki review after the OVH deployment
 
 Run [the staging script](../../../tools/kunark_dragon_guide.py) on the private
 Fiery Defender guide, then stage the matching capture and model. Twelve
@@ -157,7 +178,7 @@ articles cover raids, classes, equipment, epics, dungeon modes, home,
 Features and Recent changes. The Loot Finder reads the public Peak condition
 and models dedicated rolls and the normal Heart. No changed commands, item
 stats, zone identities or launcher versions. Refresh the generated catalog
-from a matching authorized release before publishing. Keep this draft private.
+from the matching live release before an authorized wiki publication. The draft remains private.
 
 The private build produced 654 pages. Five Node suites and 35 Linux loot
 tests passed. The same three language failures reproduced before and after

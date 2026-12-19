@@ -1,11 +1,11 @@
-## December 19, 2026 - Kunark dragon loot candidate
+## December 19, 2026 - Kunark dragon loot live on OVH
 
-Restore 43 weighted entries on the original dragons. Protect quest materials
-from duplicate picks, make all Impure Heart qualities usable, and give fresh
-instanced Trakanon the public Tooth, trophy and spell or tome rules. The zone
-build and guarded SQL go together. No realm, client or public wiki change.
-Private simulation and rollback passed. [Release steps and in-game QA](docs/items/kunark-dragon-loot/README.md)
-remain open.
+Main 429d43c4b adds 43 weighted entries, limits duplicate quest drops,
+accepts all four Impure Hearts and matches regular Trakanon across Sebilis.
+The zone build and SQL are live. Zero players at maintenance. The stopped
+backup, 32 protected checks and all 12 zone workers passed verification.
+Use fresh spawns. No client update. [Release and live QA](docs/items/kunark-dragon-loot/README.md).
+Owner testing and public wiki publication remain open.
 
 ## December 19, 2026 - Fiery Defender flames live in game patch 2026121901
 
