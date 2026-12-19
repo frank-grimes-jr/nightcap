@@ -1,3 +1,9 @@
+## December 19, 2026 - East Commonlands market candidate
+
+The [rotating market](economy/tunnel-market.md) covers 16 traders, 14 Classic
+items and 14 earned Kunark items. World and zone installation, in-game
+trade and balance checks, and guide publication remain open.
+
 ## December 19, 2026 - Kunark dragon loot live on OVH
 
 Main 429d43c4b adds 43 weighted entries, limits duplicate quest drops,

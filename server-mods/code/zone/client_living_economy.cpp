@@ -1,4 +1,5 @@
 #include "zone/client.h"
+#include "zone/nightcap_progression.h"
 #include "zone/npc.h"
 #include "zone/zone.h"
 #include "common/content/world_content_service.h"
@@ -39,7 +40,7 @@ void Client::SendMarketFind(uint32 npc_id, uint32 slot)
 	const uint32 limit = (m_ClientVersionBit & EQ::versions::maskRoFAndLater) ? EQ::invtype::MERCHANT_SIZE : 80;
 	if (slot > limit) { return; }
 	NightcapMarket::Offer offer;
-	if (!mob || !mob->IsNPC() || !NightcapMarket::ReadOffer(npc_id, zone->GetZoneID(), MarketEra(), offer) ||
+	if (!mob || !mob->IsNPC() || !NightcapMarket::ReadOffer(npc_id, zone->GetZoneID(), MarketEra(), NightcapProgression::EffectiveEra(this), offer) ||
 		offer.kind != "find") { return; }
 	std::unique_ptr<EQ::ItemInstance> inst(database.CreateItem(offer.item_id, 0));
 	if (!PlainMarketItem(inst.get())) { return; }
@@ -80,7 +81,8 @@ void Client::LivingEconomy(uint32 npc_entity_id, const std::string &text)
 	if (!zone || zone->GetInstanceID()) { return; }
 	auto mob = entity_list.GetMob(npc_entity_id);
 	if (!mob || !mob->IsNPC() || DistanceSquared(GetPosition(), mob->GetPosition()) > USE_NPC_RANGE2) { return; }
-	const auto offers = NightcapMarket::ReadOffers(mob->GetNPCTypeID(), zone->GetZoneID(), MarketEra());
+	const auto offers = NightcapMarket::ReadOffers(mob->GetNPCTypeID(), zone->GetZoneID(), MarketEra(),
+		NightcapProgression::EffectiveEra(this));
 	if (offers.empty() || offers.front().kind == "find") {
 		Message(Chat::NPCQuestSay, "%s says, 'All finished trading for now. Good hunting!'", mob->GetCleanName());
 		return;
@@ -122,7 +124,7 @@ bool Client::CompleteMarketTrade(NPC *npc, const NightcapMarket::Offer &offer)
 		return false;
 	}
 	NightcapMarket::Offer current;
-	if (!NightcapMarket::ReadOffer(offer.npc_id, offer.zone_id, MarketEra(), current, offer.item_id) ||
+	if (!NightcapMarket::ReadOffer(offer.npc_id, offer.zone_id, MarketEra(), NightcapProgression::EffectiveEra(this), current, offer.item_id) ||
 		current.epoch != offer.epoch || current.item_id != offer.item_id ||
 		current.price_cp != offer.price_cp || current.kind != offer.kind) {
 		Message(Chat::Yellow, "That offer is no longer available. Hail or reopen the shop.");
@@ -156,7 +158,8 @@ bool Client::CompleteMarketTrade(NPC *npc, const NightcapMarket::Offer &offer)
 	const NightcapMarket::Wallet after = {uint32(balance / 1000), uint32(balance / 100 % 10),
 		uint32(balance / 10 % 10), uint32(balance % 10)};
 	const NightcapMarket::Item moved = {inst->GetID(), uint32(inst->GetSerialNumber()), inst->GetColor(), inst->GetCharges()};
-	const auto result = NightcapMarket::Trade(CharacterID(), offer, MarketEra(), before, after, moved);
+	const auto result = NightcapMarket::Trade(CharacterID(), offer, MarketEra(), NightcapProgression::EffectiveEra(this),
+		before, after, moved);
 	if (result == NightcapMarket::Result::Uncertain) {
 		// Reuse the existing inventory-transfer quarantine, including disconnect hooks.
 		m_pet_armor_transfer_valid = false;
@@ -191,7 +194,7 @@ void Client::MarketAnnouncement(uint32 npc_entity_id, uint32 variant)
 	if (!zone || zone->GetZoneID() != 22 || zone->GetInstanceID()) { return; }
 	auto mob = entity_list.GetMob(npc_entity_id);
 	if (!mob || !mob->IsNPC()) { return; }
-	const auto offers = NightcapMarket::ReadOffers(mob->GetNPCTypeID(), 22, MarketEra());
+	const auto offers = NightcapMarket::ReadOffers(mob->GetNPCTypeID(), 22, MarketEra(), NightcapProgression::EffectiveEra(this));
 	if (offers.empty() || offers.front().kind == "find") { return; }
 	std::vector<std::string> items;
 	for (const auto &offer : offers) {

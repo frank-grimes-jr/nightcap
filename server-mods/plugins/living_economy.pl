@@ -17,7 +17,9 @@ sub market_pulse {
     return unless defined $id;
     my $speaker = $entities->GetNPCByNPCTypeID($id);
     return unless $speaker;
-    my $variant = int(rand(600));
+    # Five openings per trader. Change the closing, order and separator too.
+    my $opening=plugin::tunnel_choose($coordinator,'market_open_'.$id,0..4);
+    my $variant = $opening*3 + int(rand(3)) + 15*int(rand(4));
     $_->MarketAnnouncement($speaker->GetID(), $variant) for @clients;
 }
 

@@ -127,8 +127,11 @@ All commands run from `akk-stack/`:
   disk during preflight. Only redundant transfer archives and unused Docker build
   cache were reclaimed; all image tags, service lifetimes, volumes and backups
   were verified preserved. Do not substitute broad image/volume cleanup.
-- **Market stock rotates at world startup:** the unchanged world calls
+- **Market stock rotates at world startup.** The world calls
   `nightcap_market_rotate`, incrementing its epoch and replacing finite offers.
+  The [tunnel market candidate](docs/economy/tunnel-market.md) also calls
+  `nightcap_market_refresh` once per minute. A due three-hour rotation
+  replaces only East Commonlands offers. City quantities follow the new epoch.
   Authenticate that single transition and offer policy separately from player
   currency, inventory, trade audit and other custom state; retain original held
   receipts. October 17 evidence: `docs/releases/october-17-2026/reconcile_market.py`.

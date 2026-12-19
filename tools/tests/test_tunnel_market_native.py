@@ -46,8 +46,8 @@ namespace NightcapMarket {
   std::string kind;
  };
  bool Ready();
- std::vector<Offer> ReadOffers(uint32,uint32,int);
- bool ReadOffer(uint32,uint32,int,Offer&,uint32=0);
+ std::vector<Offer> ReadOffers(uint32,uint32,int,int);
+ bool ReadOffer(uint32,uint32,int,int,Offer&,uint32=0);
 }
 struct Row {
  std::array<std::string,4> fields;
@@ -84,6 +84,7 @@ struct ZoneDatabase {
   assert(sql.find("JOIN nightcap_market_actors")!=std::string::npos);
   QueryResult result;
   for(const auto& offer:offers) {
+   if(offer.item==1002 && sql.find("min_expansion<=LEAST(1,0)")!=std::string::npos) continue;
    if(!offer.active) continue;
    if(sql.find("o.npc_id="+std::to_string(offer.npc))==std::string::npos) continue;
    if(sql.find("o.zone_id="+std::to_string(offer.zone))==std::string::npos) continue;
@@ -129,7 +130,10 @@ struct EntityList {
  }
 } entity_list;
 enum { ChatChannel_Auction=1,ChatChannel_OOC=2 };
-int MarketEra() { return 0; }
+int MarketEra() { return 1; }
+int earned=1;
+struct Client;
+namespace NightcapProgression { int EffectiveEra(Client*) { return earned; } }
 struct Client {
  struct Sent { std::string name,text; int channel=0; };
  std::vector<Sent> sent;
@@ -154,34 +158,49 @@ int main() {
  database.offers={{999500,22,1001,10000,1,"sell",true},
                   {999500,22,1002,20000,1,"sell",true}};
  database.items={{1001,{1001}},{1002,{1002}}};
- auto both=NightcapMarket::ReadOffers(999500,22,0);
+ auto both=NightcapMarket::ReadOffers(999500,22,0,0);
  assert(both.size()==2 && both[0].item_id==1001 && both[1].item_id==1002);
  Offer selected;
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected));
- assert(NightcapMarket::ReadOffer(999500,22,0,selected,1001) && selected.item_id==1001);
- assert(NightcapMarket::ReadOffer(999500,22,0,selected,1002) && selected.item_id==1002);
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected,9999));
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected));
+ assert(NightcapMarket::ReadOffer(999500,22,0,0,selected,1001) && selected.item_id==1001);
+ assert(NightcapMarket::ReadOffer(999500,22,0,0,selected,1002) && selected.item_id==1002);
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected,9999));
  database.offers[0].active=false;
- assert(NightcapMarket::ReadOffers(999500,22,0).size()==1);
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected,1001));
- assert(NightcapMarket::ReadOffer(999500,22,0,selected) && selected.item_id==1002);
+ assert(NightcapMarket::ReadOffers(999500,22,0,0).size()==1);
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected,1001));
+ assert(NightcapMarket::ReadOffer(999500,22,0,0,selected) && selected.item_id==1002);
  database.offers[1].active=false;
- assert(NightcapMarket::ReadOffers(999500,22,0).empty());
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected,1002));
+ assert(NightcapMarket::ReadOffers(999500,22,0,0).empty());
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected,1002));
  database.offers[0].active=database.offers[1].active=true;
  database.fail_query=true;
- assert(NightcapMarket::ReadOffers(999500,22,0).empty());
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected,1001));
+ assert(NightcapMarket::ReadOffers(999500,22,0,0).empty());
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected,1001));
  database.fail_query=false;
  database.offers.push_back({999500,22,1003,30000,1,"sell",true});
- assert(NightcapMarket::ReadOffers(999500,22,0).empty());
- assert(!NightcapMarket::ReadOffer(999500,22,0,selected,1001));
+ assert(NightcapMarket::ReadOffers(999500,22,0,0).empty());
+ assert(!NightcapMarket::ReadOffer(999500,22,0,0,selected,1001));
  database.offers.pop_back();
- assert(NightcapMarket::ReadOffers(999500,22,-1).empty());
- assert(NightcapMarket::ReadOffers(999501,22,0).empty());
+ assert(NightcapMarket::ReadOffers(999500,22,-1,0).empty());
+ assert(NightcapMarket::ReadOffers(999501,22,0,0).empty());
 
  entity_list.mobs.emplace(5,Mob{});
  Client client;
+ earned=0;
+ for (const char* kind:{"buy","sell"}) {
+  database.offers[0].kind=database.offers[1].kind=kind;
+  client.MarketAnnouncement(5,0);
+  assert(client.sent.back().text.find("[item1001] 10pp")!=std::string::npos);
+  assert(client.sent.back().text.find("[item1002]")==std::string::npos);
+  assert(!NightcapMarket::ReadOffer(999500,22,1,0,selected,1002));
+  database.offers[0].active=false;
+  auto heard=client.sent.size();
+  client.MarketAnnouncement(5,1);
+  assert(client.sent.size()==heard);
+  database.offers[0].active=true;
+ }
+ client.sent.clear();
+ earned=1;
  client.MarketAnnouncement(5,0);
  assert(client.sent.size()==1 && client.sent[0].channel==ChatChannel_Auction);
  assert(client.sent[0].name=="Rellan");

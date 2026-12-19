@@ -28,7 +28,7 @@ class NativeMarket(unittest.TestCase):
             self.assertEqual(len(traces['buy']),12)
 
     def test_native_integration_contract(self):
-        handler=function((ZONE/'client_packet.cpp').read_text(),'void Client::Handle_OP_ShopPlayerBuy(')
+        handler=function((ZONE/'client_packet.cpp').read_text(encoding='utf-8'),'void Client::Handle_OP_ShopPlayerBuy(')
         self.assertLess(handler.index('BuyMarketFind('),handler.index('TakeMoneyFromPP('))
         self.assertLess(handler.index('GetMerchantSessionEntityID() != mp->npcid'),handler.index('BuyMarketFind('))
         source=(ZONE/'client_living_economy.cpp').read_text()
@@ -38,7 +38,7 @@ class NativeMarket(unittest.TestCase):
         buy=function(source,'bool Client::BuyMarketFind(')
         self.assertIn('GetMerchantSessionEntityID() != npc_entity_id',buy)
         self.assertLess(buy.index('entry.slot == slot'),buy.index('CompleteMarketTrade('))
-        close=function((ZONE/'client.cpp').read_text(),'void Client::SendMerchantEnd(')
+        close=function((ZONE/'client.cpp').read_text(encoding='utf-8'),'void Client::SendMerchantEnd(')
         self.assertIn('m_market_slot = 0;',close)
         self.assertIn('m_market_quote = {};',close)
         complete=function(source,'bool Client::CompleteMarketTrade(')
