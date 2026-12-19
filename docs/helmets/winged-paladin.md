@@ -1,8 +1,10 @@
 # Winged Paladin helmet
 
-The December 19 [full mask and shorter wings](dawn-mask.md) are a private
-test for the 24 Classic models. The owner equipped the previous open-face
-version on Palwar, a Half Elf. Item 990500 still uses head material 90.
+The December 19 [open helm with white wings](dawn-white-wings.md) is
+available in private build 2026121904 across the 24 Classic models. The
+[full mask](dawn-mask.md) remains public in 2026121903. Both use the same
+Paladin head item 990500 and material 90. See the latest review for
+current equipment and QA details. The original item stats below are historical.
 
 ## October 4, 2026 release history
 

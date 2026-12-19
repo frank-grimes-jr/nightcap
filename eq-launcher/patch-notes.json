@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026121904,
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "The Winged Helm of the Dawn now shows your face through rounded gold trim. White feathered wings curve above the silver crown."
+      }
+    ]
+  },
+  {
     "release": 2026121903,
     "date": "2026-12-19",
     "changes": [

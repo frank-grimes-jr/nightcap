@@ -13,11 +13,13 @@ import build_winged_helmet_client
 importlib.reload(build_winged_helmet_client)
 from build_winged_helmet_client import CLASSIC_RACES,from_native_axes
 
-OUT=ROOT/'assets/winged-helmet'
+
 # blender -b --factory-startup -P tools/preview_winged_helmet_fits.py -- STAGE
 candidate=Path(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else globals()['CANDIDATE']).resolve()
-name=globals().get('SCENE_NAME','Dawn mask - 24 Classic fits')
-render_path=Path(globals().get('RENDER_PATH',candidate/'classic-24-dawn-mask.png'))
+OUT=candidate
+(OUT/'source-textures').mkdir(exist_ok=True)
+name=globals().get('SCENE_NAME','White wings - 24 Classic fits')
+render_path=Path(globals().get('RENDER_PATH',candidate/'classic-24-white-wings.png'))
 if name in bpy.data.scenes:raise ValueError('Fit scene already exists')
 scene=bpy.data.scenes.new(name);bpy.context.window.scene=scene
 world=bpy.data.worlds.new(name);world.use_nodes=True
@@ -42,7 +44,7 @@ def material(w,files,index):
     if not path.exists():path.write_bytes(files[filename])
     mat=bpy.data.materials.new('Native '+filename);mat.use_nodes=True
     nodes=mat.node_tree.nodes;tex=nodes.new('ShaderNodeTexImage')
-    tex.image=bpy.data.images.load(str(path),check_existing=True);tex.interpolation='Closest'
+    tex.image=bpy.data.images.load(str(path),check_existing=True);tex.interpolation='Linear'
     bsdf=nodes['Principled BSDF'];bsdf.inputs['Roughness'].default_value=.6
     mat.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
     cache[filename]=mat;return mat
@@ -84,7 +86,7 @@ for cell,code in enumerate(codes):
     for mat in used:data.materials.append(material(w,files,refs[mat][1]))
     layer=data.uv_layers.new()
     for loop in data.loops:
-        u,v=m['uv'][loop.vertex_index];layer.data[loop.index].uv=(u,1-v)
+        u,v=m['uv'][loop.vertex_index];layer.data[loop.index].uv=(u,v)
     offset=0
     for count,mat in m['polygon_materials']:
         for poly in data.polygons[offset:offset+count]:poly.material_index=lookup[mat];poly.use_smooth=True
@@ -100,12 +102,41 @@ for location,power,size in [((2,-8,6),890,8),((6,-4,-1),440,6)]:
     data=bpy.data.lights.new('Fit studio','AREA');data.energy=power;data.size=size
     light=bpy.data.objects.new('Fit studio',data);scene.collection.objects.link(light);light.location=location
     light.rotation_euler=(Vector((3,0,-1))-light.location).to_track_quat('-Z','Y').to_euler()
-scene.render.engine='CYCLES';scene.cycles.samples=5
+scene.render.engine='CYCLES';scene.cycles.samples=4;scene.cycles.use_denoising=True
 scene.render.resolution_x=2100;scene.render.resolution_y=1400;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.filepath=str(render_path)
 for obj in scene.objects:obj.select_set(obj.type=='MESH')
-bpy.ops.export_scene.fbx(filepath=str(candidate/'dawn-fits.fbx'), use_selection=True,
+bpy.ops.export_scene.fbx(filepath=str(candidate/'white-wings.fbx'), use_selection=True,
                          axis_forward='-Z',axis_up='Y',bake_anim=False)
 bpy.ops.wm.save_as_mainfile(filepath=str(render_path.with_suffix('.blend')))
-bpy.ops.render.render(write_still=True)
-result={'render':scene.render.filepath,'status':'packaged geometry preview; native game check pending'}
+def portrait(code,angle,filename):
+    obj=scene.objects[code+' packaged HE90']
+    focus=obj.location+Vector((0,0,.5))
+    a=math.radians(angle)
+    camera.location=focus+Vector((4*math.sin(a),-4*math.cos(a),.05))
+    camera.rotation_euler=(focus-camera.location).to_track_quat('-Z','Y').to_euler()
+    camera.data.ortho_scale=max(1.17,obj.dimensions.x*1.68)
+    scene.render.resolution_x=610
+    scene.render.resolution_y=910
+    scene.render.filepath=str(candidate/filename)
+    for part in scene.objects:
+        if part.type in ('MESH','FONT'):part.hide_render=part!=obj
+    for lamp,offset,power in zip([ob for ob in scene.objects if ob.type=='LIGHT'],
+                                [(-2,-3,3),(2,-3,.5)],(280,175)):
+        lamp.location=focus+Vector(offset)
+        lamp.rotation_euler=(focus-lamp.location).to_track_quat('-Z','Y').to_euler()
+        lamp.data.energy=power
+        lamp.data.size=3
+    scene.cycles.samples=6
+    bpy.ops.render.render(write_still=True)
+
+if '--inspect' in sys.argv:
+    for code in sys.argv[sys.argv.index('--inspect')+1:]:
+        portrait(code,0,code+'.png')
+elif '--portrait' not in sys.argv:
+    bpy.ops.render.render(write_still=True)
+if '--inspect' not in sys.argv:
+    portrait('HAM',0,'half-elf-front.png')
+    portrait('HAM',48,'half-elf-side.png')
+    if '--portrait' not in sys.argv:
+        portrait('HIM',12,'high-elf.png')

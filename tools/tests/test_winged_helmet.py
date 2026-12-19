@@ -101,7 +101,7 @@ class HelmetTests(unittest.TestCase):
         r = w.fragments[w.by_name[name][0]-1]
         m = decode_mesh(r)
         self.assertEqual(m['bones'],[(len(m['vertices']),17)])
-        self.assertEqual(len(m['polygons']),len(self.game['triangles']))
+        self.assertEqual(len(m['polygons']),len(self.game['triangles'])+self.audit[0]['stock_face_triangles'])
         self.assertEqual(sum(n for n,_ in m['polygon_materials']),len(m['polygons']))
         self.assertEqual(len(m['uv']),len(m['vertices']))
         self.assertEqual(len(m['aux']),0)
@@ -179,14 +179,26 @@ class HelmetTests(unittest.TestCase):
                 self.assertTrue(all(0<=bone<bone_count for _,bone in mesh['bones']),code)
                 self.assertEqual(sum(n for n,_ in mesh['bones']),len(mesh['vertices']))
                 self.assertLess(len(mesh['polygons']),4096)
-                # Covered head must not leave skin, hair or a second jaw binding.
-                self.assertEqual(entry['stock_face_triangles'],0)
+                # Require the character's actual Classic face and original texture mapping.
+                face=builder.bare_face(before,code)
+                count=len(face['polygons'])
+                start=len(face['vertices'])
+                self.assertGreater(count,0)
+                self.assertEqual(entry['stock_face_triangles'],count)
+                self.assertEqual(mesh['polygons'][:count],face['polygons'])
+                self.assertEqual(mesh['uv'][:start],face['uv'])
+                # Check even the hidden hair and ears after native quantization.
+                for vertex in mesh['vertices'][:start]:
+                    xyz=builder.from_native_axes(code,vertex)
+                    x,y,z=((v-d)/s for v,d,s in zip(xyz,entry['fit_shift'],entry['fit_scale']))
+                    self.assertLessEqual((x/.175)**2+(y/.19)**2+(max(0,z-.238)/.165)**2,.873,code)
+                self.assertEqual(mesh['polygon_materials'][:-3],face['polygon_materials'])
                 self.assertEqual(mesh['bones'],[(len(mesh['vertices']),entry['head_bone'])])
                 refs=after.references(actor_palette)
-                self.assertEqual({after.names[refs[slot][1]-1] for _,slot in mesh['polygon_materials']},
-                                 {code+'_WING_'+name for name in ('SILVER','GOLD','IVORY')})
+                self.assertEqual([after.names[refs[slot][1]-1] for _,slot in mesh['polygon_materials'][-3:]],
+                                 [code+'_WING_'+name for name in ('SILVER','GOLD','IVORY')])
                 # Check both native forward axes after signed-word quantization.
-                for xyz,point in zip(mesh['vertices'],self.game['vertices'],strict=True):
+                for xyz,point in zip(mesh['vertices'][start:],self.game['vertices'],strict=True):
                     actual=builder.from_native_axes(code,xyz)
                     for k in range(3):
                         expected=point[k]*entry['fit_scale'][k]+entry['fit_shift'][k]
@@ -196,23 +208,44 @@ class HelmetTests(unittest.TestCase):
                 self.assertGreater(fit['width_reduction'],0)
                 self.assertLessEqual(fit['width_reduction'],.25+1e-9)
 
-    def test_closed_front_and_short_wings(self):
-        # Sample front-facing triangles only, so the rear wall can't hide a gap.
+    def test_open_eyes_nose_and_chin(self):
+        self.assertFalse(self.game['replace_head'])
         points=self.game['vertices']
-        self.assertLess(max(z for x,y,z in points),.68)
-        for sign in (-1,1):
-            self.assertGreater(max(z for x,y,z in points if x*sign>.2),.53)
         front=[]
         for _,a,b,c in self.game['triangles']:
-            if max(points[v][1] for v in (a,b,c))>-.12:continue
+            if max(points[v][1] for v in (a,b,c))>-.095:continue
             tri=[(points[v][0],points[v][2]) for v in (a,b,c)]
             if turn(*tri)>0:front.append(tri)
-        for i in range(-20,21):
-            x=i*.005
-            for j in range(11,50):
-                p=x,j*.005
-                self.assertTrue(any(all(turn(t[k-1],t[k],p)>=-1e-9 for k in range(3))
-                                    for t in front),f'Face gap at {p}')
+        def covered(p):
+            return any(all(turn(t[k-1],t[k],p)>=-1e-9 for k in range(3)) for t in front)
+        for sign in (-1,1):
+            for x in (.035,.055,.080):
+                for z in (.161,.18,.196):
+                    self.assertFalse(covered((x*sign,z)),(x,z))
+            self.assertTrue(covered((.110*sign,.075)))
+        self.assertTrue(covered((.002,.192)))
+        for i in range(-7,8):
+            for j in range(6,28):
+                self.assertFalse(covered((i*.005,j*.005)))
+
+    def test_feather_uvs_are_white_in_native_bitmap_and_tips_curl_in(self):
+        from PIL import Image
+        import io
+        plate=Image.open(io.BytesIO(self.files[self.game['texture']])).convert('RGB')
+        w=_Wld(self.output)
+        m=decode_mesh(w.fragments[w.by_name['ELMHE90_DMSPRITEDEF'][0]-1])
+        feathers=m['polygons'][-m['polygon_materials'][-1][0]:]
+        used={index for poly in feathers for index in poly[1:]}
+        # WLD V=0 is at the bottom of the bitmap, exactly like Blender.
+        for index in used:
+            u,v=m['uv'][index]
+            self.assertGreaterEqual(min(plate.getpixel((int(u*plate.width),int((1-v)*plate.height)))),240)
+        for side in (-1,1):
+            points=[self.game['vertices'][idx] for mat,*poly in self.game['triangles']
+                    if mat==2 for idx in poly if self.game['vertices'][idx][0]*side>0]
+            tip=max(points,key=lambda v:v[2])
+            self.assertTrue(.74<tip[2]<.82)
+            self.assertLess(abs(tip[0])+.045,max(abs(x) for x,y,z in points))
 
     def test_camil_width_matches_classic_face_without_lowering_brow(self):
         _,audit=add_helmet(self.source,self.game,['HIM'])

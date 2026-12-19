@@ -13,10 +13,9 @@ from helmet_wld_layout import registered_meshes
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = {
-    'global_chr.s3d': 'a20eaecaf0bb0e08342d600753fa013dafdc97b18691315245d9f5c1858822b5',
-    'global4_chr.s3d': '3be6dc0b70b502648045faa0e71f600140c053fe2b772ec77631ce1cb8cf8091',
+    'global4_chr.s3d': '236c47432584be3875d34e36b7442b63f5194d90d80185662bcbf0b43fecae8d',
+    'global_chr.s3d': '95a14fd148d82cd380e1d55aa2c95de435d4b9b19cc8cb2a2e103aa62992607d',
 }
-
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -43,11 +42,17 @@ def replace_heads(archive, current, canonical):
         mesh = decode_mesh(replacement)
         if len(mesh['bones']) != 1 or mesh['bones'][0][1] != max(decode_mesh(prior)['bones'])[1]:
             raise ValueError('Unexpected head binding: ' + code)
+        # The restored native face can use several actor-specific skin slots.
+        # Every slot must still address the same material in the managed world.
+        materials = []
         for world, fragment in ((before, prior), (donor, replacement)):
             palette = world.references(struct.unpack_from('<I', fragment, 16)[0])
             slots = [world.names[palette[i][1]-1] for _,i in mesh['polygon_materials']]
-            if slots != [code+'_WING_'+metal for metal in ('SILVER','GOLD','IVORY')]:
-                raise ValueError('Unpaired helmet palette: ' + code)
+            materials.append(slots)
+        if (materials[0] != materials[1] or len(slots) < 4 or
+                slots[-3:] != [code+'_WING_'+m for m in ('SILVER','GOLD','IVORY')] or
+                any(not name.startswith(code+'HE00') for name in slots[:-3])):
+            raise ValueError('Unpaired helmet or face palette: ' + code)
         # Only name and palette IDs can differ after later archive passes.
         for field in (8, 16):
             replacement[field:field+4] = prior[field:field+4]

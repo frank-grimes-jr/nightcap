@@ -1,11 +1,16 @@
-## December 19, 2026 - Winged Helm of the Dawn visual test
+## December 19, 2026 - White wings and open Dawn helm
 
-Palwar's Half Elf wear review prompted a full silver mask, gold sunburst
-and 52.6% shorter wings above the brow. All 24 Classic fits retain the
-snug dimensions. Private QA 2026121903 changes only the two character
-archives. Restart the isolated client. Stats and server data stay unchanged.
-Native wear review and public promotion remain open.
-[Previews, verification and exact in-game checks](docs/helmets/dawn-mask.md).
+Private build 2026121904 restores the Classic face behind gold arches and
+silver cheek guards. Ten white feathers sweep up from each temple. The
+owner requested more face after trying the closed mask. All 24 Classic
+fits passed the archive checks. Only the two character archives change.
+Restart the isolated client to load the models. Wear review is pending.
+[Previews, tests and in-game checks](docs/helmets/dawn-white-wings.md).
+
+The [closed mask](docs/helmets/dawn-mask.md) reached the public client in
+2026121903, recorded on main at `00061b41b`. It remains live while this
+revision is under review. Item 990500, stats, class requirements, server
+data and Camil's equipment are unchanged.
 
 ## December 19, 2026 - Ascended Vigil helm
 
