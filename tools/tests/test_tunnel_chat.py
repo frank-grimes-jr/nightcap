@@ -29,6 +29,15 @@ int main() {
   assert(line.size()<=400); variants.insert(line);
  }
  assert(variants.size()>=12);
+ for (bool buying:{true,false}) {
+  variants.clear();
+  for (unsigned i=0;i<60;++i) {
+   auto line=Auction({"Boots 20pp"},buying,i);
+   assert(line.find(buying?"WTB Boots 20pp":"WTS Boots 20pp")!=std::string::npos);
+   variants.insert(line);
+  }
+  assert(variants.size()==20);
+ }
  assert(Auction(items,false,0).find(" // ")!=std::string::npos);
  assert(Auction(items,false,1).find(" -- ")!=std::string::npos);
  assert(Auction(items,false,2).find(", ")!=std::string::npos);

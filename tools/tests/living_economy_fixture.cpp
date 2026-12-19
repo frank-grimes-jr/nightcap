@@ -52,28 +52,32 @@ int main(){try{
 	for(bool selling:{false,true}) {
 		const Offer offer{1,999500,22,1001,10000,selling?"buy":"sell"};
 		database={};database.selling=selling;
-		check(Trade(77,offer,0,before,selling?after_sell:after_buy,item)==Result::Committed,"valid trade rejected");
+		check(Trade(77,offer,0,0,before,selling?after_sell:after_buy,item)==Result::Committed,"valid trade rejected");
 		const auto trace=database.queries;
+		database={};database.selling=selling;database.empty=5;
+		check(Trade(77,offer,1,0,before,selling?after_sell:after_buy,item)==Result::Rejected,"locked catalog accepted");
+		check(database.queries.at(4).find("min_expansion<=LEAST(1,0)")!=std::string::npos,"personal gate missing");
+		check(database.queries.back()=="ROLLBACK","locked trade not rolled back");
 		check(trace.size()==12 && trace.back()=="COMMIT","unexpected transaction shape");
 		for(size_t fail=1;fail<=trace.size();++fail) {
 			database={};database.selling=selling;database.fail=fail;
-			const auto result=Trade(77,offer,0,before,selling?after_sell:after_buy,item);
+			const auto result=Trade(77,offer,0,0,before,selling?after_sell:after_buy,item);
 			check(result!=Result::Committed,"injected failure committed");
 			if(fail==12)check(result==Result::Uncertain,"lost commit acknowledgement was treated as rejection");
 			if(fail>2)check(database.queries.back()=="ROLLBACK","failed transaction not rolled back");
 		}
 		for(size_t empty:{3,4,5,6,8,9,10,11}) {
 			database={};database.selling=selling;database.empty=empty;
-			check(Trade(77,offer,0,before,selling?after_sell:after_buy,item)==Result::Rejected,"stale CAS accepted");
+			check(Trade(77,offer,0,0,before,selling?after_sell:after_buy,item)==Result::Rejected,"stale CAS accepted");
 		}
 		database={};database.selling=selling;database.fail=9;database.rollback_fail=true;
-		check(Trade(77,offer,0,before,selling?after_sell:after_buy,item)==Result::Uncertain,"rollback failure not quarantined");
+		check(Trade(77,offer,0,0,before,selling?after_sell:after_buy,item)==Result::Uncertain,"rollback failure not quarantined");
 		database={};database.selling=selling;database.empty=selling?7:0;database.cursor_busy=!selling;
-		check(Trade(77,offer,0,before,selling?after_sell:after_buy,item)==Result::Rejected,"stale cursor state accepted");
+		check(Trade(77,offer,0,0,before,selling?after_sell:after_buy,item)==Result::Rejected,"stale cursor state accepted");
 		for(const auto &q:trace)std::cout<<(selling?"SELL:":"BUY:")<<q<<'\n';
 	}
 	database={};
-	check(Trade(77,{1,999500,22,1001,10000,"sell"},0,before,before,item)==Result::Rejected,"wrong wallet delta accepted");
+	check(Trade(77,{1,999500,22,1001,10000,"sell"},0,0,before,before,item)==Result::Rejected,"wrong wallet delta accepted");
 	check(database.queries.empty(),"invalid wallet reached DB");
 	std::cout<<"Native market controls passed: 24 database failures, 16 stale predicates, rollback failure and money conservation\n";
 	return 0;

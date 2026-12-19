@@ -1,3 +1,11 @@
+## December 19, 2026 - East Commonlands traders, candidate
+
+Ten sellers and six buyers rotate every three hours. Each offers Classic
+gear and a higher-priced second offer for characters who unlocked Kunark.
+Auction pitches and resident lines cycle. Pair the world, zone, market
+routines, catalog and plugins. A refresh invalidates old links and open city
+quotes without replenishing city finds. [Prices, recovery and QA](docs/economy/tunnel-market.md).
+
 ## December 19, 2026 - Winged Helm of the Dawn live on OVH
 
 Signed game release 2026121903 from main fb0ba950d adds a closed silver

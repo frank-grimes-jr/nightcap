@@ -61,6 +61,12 @@ sub tunnel_dialogue {
         'Has anyone else carried a quest item so long they forgot whose quest it was?',
         'Someone remind me to buy food before I leave this time.',
         'I went into Guk for an hour. That was yesterday.',
+        'The boat left the dock just as I arrived. I know every plank on that pier now.',
+        'Anyone back from Kunark? I heard the birds in the Dreadlands have teeth.',
+        'A friend went looking for a shortcut through Kaesora. He sent back a map with a skull on it.',
+        'Trading tip of the day. Count your platinum before the boat leaves.',
+        'I can hear the auction from the bank. I can hear my purse getting lighter, too.',
+        'If the price is right, save me a place on the next caravan to Freeport.',
         'Fresh arrows, full waterskin, empty bags. I give that last part ten minutes.',
         'Almost had that pull. Almost is doing a lot of work there.',
         'The kiln was hot. The pot was fragile. My confidence was misplaced.',
@@ -73,11 +79,20 @@ sub tunnel_dialogue {
 
 sub tunnel_choose {
     my ($coordinator,$key,@choices)=@_;
+    return unless @choices;
+    # Each speaker or line gets a turn. Store numeric keys on the coordinator
+    # so a missing walker cannot stall the rest of the rotation.
     my $last=$coordinator->GetEntityVariable($key);
-    my @eligible=grep { !defined($last) || "$_" ne "$last" } @choices;
-    @eligible=@choices unless @eligible;
-    return unless @eligible;
+    my %used=map { $_=>1 } split /,/, ($coordinator->GetEntityVariable($key.'_used') // '');
+    my @eligible=grep { !$used{$_} } @choices;
+    if (!@eligible) {
+        %used=();
+        @eligible=grep { !defined($last) || "$_" ne "$last" } @choices;
+        @eligible=@choices unless @eligible;
+    }
     my $chosen=$eligible[int(rand(@eligible))];
+    $used{$chosen}=1;
+    $coordinator->SetEntityVariable($key.'_used',join(',',keys %used));
     $coordinator->SetEntityVariable($key,$chosen);
     return $chosen;
 }
@@ -91,7 +106,15 @@ sub tunnel_chatter_pulse {
     return unless defined $id;
     my $npc=$entities->GetNPCByNPCTypeID($id);
     my $lines=tunnel_dialogue($id);
-    my $index=tunnel_choose($coordinator,'tunnel_line_'.$id,0..$#$lines);
+    my $key='tunnel_line_'.$id;
+    my $index;
+    if ($id>=999700) {
+        my $last=$coordinator->GetEntityVariable($key) // '';
+        $index=tunnel_choose($coordinator,'tunnel_walkers',grep { "$_" ne $last } 0..$#$lines);
+        $coordinator->SetEntityVariable($key,$index);
+    } else {
+        $index=tunnel_choose($coordinator,$key,0..$#$lines);
+    }
     $_->TunnelChatter($npc->GetID(),$lines->[$index]) for @clients;
 }
 
