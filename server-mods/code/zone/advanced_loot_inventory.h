@@ -9,7 +9,7 @@ namespace EQ { class ItemInstance; }
 
 namespace NightcapLoot {
 enum class ClaimStatus { Available, Claimed, Unavailable };
-enum class Destination { Inventory, Cursor, InventoryOrCursor };
+enum class Destination { Inventory, Cursor, InventoryOrCursor, CorpseInventory };
 std::string NewDropID();
 // Called inside the AA ownership transaction. The inventory preimage must match
 // even for reusable books, which stay in the character's inventory.

@@ -1,3 +1,12 @@
+## December 19, 2026 - Sale Satchel loot collection
+
+Item 900629 reduces contents weight by 100% in all positions. Place it
+first to collect NPC loot automatically before normal inventory. Other
+positions remain manual. Review the contents before you confirm Sell All.
+Automated QA passed. Pair the zone and refreshed item cache with the
+guarded definition update. Deployment and in-game acceptance pending.
+[Checks and recovery](ops/sale-satchel.md).
+
 ## December 19, 2026 - White wings and open Dawn helm live on OVH
 
 Signed game release 2026121904 from main 0e24e7a6a restores the visible

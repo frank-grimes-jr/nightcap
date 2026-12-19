@@ -154,7 +154,10 @@ NightcapLoot::TransferResult Corpse::LootAdvancedItem(Client *c, LootItem *selec
 		const auto recast = item->RecastType == RECAST_TYPE_UNLINKED_ITEM ? item->ID : item->RecastType;
 		inst->SetRecastTimestamp(timestamps.count(recast) ? timestamps.at(recast) : 0);
 	}
-	const auto result = ReceiveItem(c, *inst, ids, automatic, destination);
+	// Only an NPC corpse can opt into Sale Satchel storage. Generic rewards
+	// use the same transaction but must never enter the sale queue.
+	const auto target = destination == Destination::Inventory ? Destination::CorpseInventory : destination;
+	const auto result = ReceiveItem(c, *inst, ids, automatic, target);
 	if (result != TransferResult::Delivered) { return result; }
 	if (!alive()) { return result; }
 	for (const auto &[source, before] : sources) {
