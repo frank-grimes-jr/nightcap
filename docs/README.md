@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Ascended Vigil helm and in-game checks](quests/camil-chapterhouse/ascended.md)
+
 - [Kunark dragon loot candidate, paired migration and in-game checks](items/kunark-dragon-loot/README.md)
 
 - [Personal expansion progression candidate: quest, compatibility policy and exact test QA](quests/personal-era/README.md)

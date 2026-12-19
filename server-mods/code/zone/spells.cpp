@@ -1,4 +1,5 @@
 #include "common/rulesys.h"
+#include "common/chapterhouse_policy.h"
 #include "../common/kunark_epics.h"
 #include "../common/kunark_sustain.h"
 #include "../common/kunark_roles.h"
@@ -7913,6 +7914,18 @@ bool Mob::CheckItemRaceClassDietyRestrictionsOnCast(uint32 inventory_slot) {
 	if (inventory_slot == EQ::invslot::slotPowerSource && itm && itm->GetItem() &&
 		!(itm->GetItem()->Slots & (uint32{1} << EQ::invslot::slotPowerSource))) {
 		CastToClient()->Message(Chat::Yellow, "Remove your training item from the Power Source slot before using its effects.");
+		return false;
+	}
+	// Camil accepts Paladin in any held slot. Keep the ordinary primary-class
+	// click restrictions for every other item and never allow a bag click.
+	if (itm && itm->GetItem() && itm->GetItem()->ID == NightcapVigil::Helmet) {
+		auto *client = CastToClient();
+		if (inventory_slot == EQ::invslot::slotHead && NightcapVigil::AscendedHelmet(itm->GetItem()) &&
+			NightcapVigil::Eligible(client->GetLevel(), client->GetClassMask()) &&
+			client->CanEquipItem(itm->GetItem())) {
+			return true;
+		}
+		Message(Chat::Yellow, "Equip the Ascended helm and hold Paladin at level 50 or higher to use it.");
 		return false;
 	}
 	int bitmask = 1;
