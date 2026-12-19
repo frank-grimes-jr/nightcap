@@ -1,12 +1,15 @@
 # Winged Paladin helmet
 
-Status: deployed to main and OVH for live QA, October 4, 2026. Item 990500
-is loaded in the live shared-memory cache, Camil uses head material 90, and
-the owner confirms the helmet is visible with Classic models. The shell was too
-wide. A narrower fit is prepared as signed release 2026100405, retaining the
-current 2026100404 animation proxy. High Elf male is 22.9% narrower; the other
-fits are tailored to their exposed face widths. Publication verification and
-native fit/player wear QA remain open.
+The December 19 [full mask and shorter wings](dawn-mask.md) are approved
+for live testing on all 24 Classic models. The owner equipped the previous open-face
+version on Palwar, a Half Elf. Item 990500 still uses head material 90.
+
+## October 4, 2026 release history
+
+The owner confirmed Classic visibility on Camil. Release 2026100405
+narrowed the High Elf male fit by 22.9% and tailored the other fits to
+each face. Hosted verification passed for all 48 files. Player review
+of the whole race and gender matrix remains open.
 [Snug-fit evidence and exact QA](../releases/winged-helmet-snug-20261004/README.md).
 
 The 2026100402 retest shows the new face cutout but invisible metal. Native
@@ -19,13 +22,11 @@ Classic loader's contiguous alternate-head blocks. The layout repair for
 2026100402 is published; Classic models remain supported and required for this
 scope. [Repair evidence and retest](../releases/winged-helmet-display-20261004/README.md).
 
-The owner's latest instruction is to deploy to main and the live server for
-testing. This supersedes the earlier requirement to finish the isolated native
-wear test first. Promotion, client publication and Camil's appearance update
-were completed; native appearance/equip acceptance remains open.
+The October deployment and Camil appearance update were authorized for
+live testing. The December redesign has a separate review.
 [Deployment and recovery evidence](../releases/winged-helmet-20261004/README.md).
 
-The owner's four classic character-window references are the visual authority:
+The October design used the four classic character-window references, with
 silver domed shell, gold perimeter and face edging, dark open face, narrow nasal
 guard, and two tall ivory/silver feathered wings. Model the front, side and rear;
 retain editable Blender geometry and verify the exported mesh in Unity.
@@ -40,8 +41,8 @@ both genders, using Nightcap's default Classic models. Iksar, Vah Shir, Froglok
 and Drakkin are excluded. The client candidate adds 24 HE90 head variants.
 High Elf is HIM/HIF; ELM/ELF is Wood Elf. Camil is High Elf (race 5).
 
-The source mesh is editable in Blender, exported to FBX and imported into a
-separate visible Unity inspection scene. The reduced game mesh has 3,765
+The October source mesh was editable in Blender, exported to FBX and imported into a
+separate visible Unity inspection scene. The October game mesh had 3,765
 triangles. All metal uses the unchanged humch0301.bmp human plate bitmap.
 
 Published geometry is client-candidate-05, with the corrected native mesh-block

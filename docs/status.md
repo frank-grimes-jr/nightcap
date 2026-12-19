@@ -1,3 +1,11 @@
+## December 19, 2026 - Winged Helm of the Dawn full mask
+
+Approved test 39eac7547 for live wear testing. All 24 Classic models
+use a closed silver faceplate and wings 52.6% shorter above the brow.
+Keep the current Ascended item, sockets, click effect and Camil appearance.
+Only two character archives change. Fully quit EQ and select Play after
+publication. [Visual checks and release evidence](helmets/dawn-mask.md).
+
 ## December 19, 2026 - Ascended Vigil helm
 
 Camil's one-time Paladin reward 990500 gains Ascended stats, armor

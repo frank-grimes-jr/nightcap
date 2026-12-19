@@ -8,17 +8,11 @@ scene = bpy.data.scenes['Nightcap Winged Paladin Helmet']
 bpy.context.window.scene = scene
 depsgraph = bpy.context.evaluated_depsgraph_get()
 result = {'schema': 1, 'coordinates': 'X right, -Y front, Z up, meters',
-          'texture': 'humch0301.bmp', 'vertices': [], 'uv': [], 'normals': [], 'triangles': []}
+          'texture': 'humch0301.bmp', 'replace_head': True, 'vertices': [], 'uv': [], 'normals': [], 'triangles': []}
 indices = {}
 for source in bpy.data.collections['HELMET - export geometry'].objects:
-    # Fine quills remain in the source sculpture. Their feather ridges survive
-    # on the low-poly silhouette without adding tiny, overlapping game surfaces.
-    if source.name.startswith('11 '):
-        continue
     obj = source.copy(); obj.data = source.data.copy()
     scene.collection.objects.link(obj)
-    if source.name.startswith('10 '):
-        mod = obj.modifiers.new('Game mesh reduction', 'DECIMATE'); mod.ratio = .6
     depsgraph.update()
     evaluated = obj.evaluated_get(depsgraph)
     mesh = evaluated.to_mesh(); mesh.calc_loop_triangles()

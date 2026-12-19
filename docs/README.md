@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Winged Helm of the Dawn artwork and Classic wear checks](helmets/dawn-mask.md)
+
 - [Ascended Vigil helm and in-game checks](quests/camil-chapterhouse/ascended.md)
 
 - [Kunark dragon loot on OVH, paired migration and in-game checks](items/kunark-dragon-loot/README.md)

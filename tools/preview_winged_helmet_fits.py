@@ -14,9 +14,10 @@ importlib.reload(build_winged_helmet_client)
 from build_winged_helmet_client import CLASSIC_RACES,from_native_axes
 
 OUT=ROOT/'assets/winged-helmet'
-candidate=Path(globals().get('CANDIDATE',OUT/'client-candidate-04'))
-name=globals().get('SCENE_NAME','Packaged helmet - 24 original race fits v4')
-render_path=Path(globals().get('RENDER_PATH',OUT/'classic-24-fit-sheet-v4.png'))
+# blender -b --factory-startup -P tools/preview_winged_helmet_fits.py -- STAGE
+candidate=Path(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else globals()['CANDIDATE']).resolve()
+name=globals().get('SCENE_NAME','Dawn mask - 24 Classic fits')
+render_path=Path(globals().get('RENDER_PATH',candidate/'classic-24-dawn-mask.png'))
 if name in bpy.data.scenes:raise ValueError('Fit scene already exists')
 scene=bpy.data.scenes.new(name);bpy.context.window.scene=scene
 world=bpy.data.worlds.new(name);world.use_nodes=True
@@ -76,7 +77,8 @@ for cell,code in enumerate(codes):
     vertices=[(p[0]/height,p[1]/height,(p[2]-low)/height) for p in vertices]
     data=bpy.data.meshes.new(code);data.from_pydata(vertices,[],[(c,b,a) for _,a,b,c in m['polygons']]);data.update()
     obj=bpy.data.objects.new(code+' packaged HE90',data);scene.collection.objects.link(obj)
-    obj.location=(cell%7*1.1,0,-(cell//7)*1.3)
+    data.normals_split_custom_set_from_vertices([from_native_axes(code,n) for n in m['normals']])
+    obj.location=(cell%6*1.55,0,-(cell//6)*1.32)
     refs=w.references(struct.unpack_from('<I',raw,16)[0]);used=sorted({i for _,i in m['polygon_materials']})
     lookup={mat:i for i,mat in enumerate(used)}
     for mat in used:data.materials.append(material(w,files,refs[mat][1]))
@@ -91,16 +93,19 @@ for cell,code in enumerate(codes):
     label=bpy.data.objects.new(code+' label',text);scene.collection.objects.link(label)
     label.rotation_euler=(math.pi/2,0,0);label.location=(obj.location.x,-.5,obj.location.z-.11)
 camera=bpy.data.objects.new('Fitting sheet camera',bpy.data.cameras.new('Fitting sheet camera'))
-scene.collection.objects.link(camera);camera.location=(3.3,-15,-1.3)
-camera.rotation_euler=(Vector((3.3,0,-1.3))-camera.location).to_track_quat('-Z','Y').to_euler()
-camera.data.type='ORTHO';camera.data.ortho_scale=8.2;scene.camera=camera
-for location,power,size in [((2,-8,6),2000,8),((6,-4,-1),1000,6)]:
+scene.collection.objects.link(camera);camera.location=(3.875,-15,-1.55)
+camera.rotation_euler=(Vector((3.875,0,-1.55))-camera.location).to_track_quat('-Z','Y').to_euler()
+camera.data.type='ORTHO';camera.data.ortho_scale=9.4;scene.camera=camera
+for location,power,size in [((2,-8,6),890,8),((6,-4,-1),440,6)]:
     data=bpy.data.lights.new('Fit studio','AREA');data.energy=power;data.size=size
     light=bpy.data.objects.new('Fit studio',data);scene.collection.objects.link(light);light.location=location
     light.rotation_euler=(Vector((3,0,-1))-light.location).to_track_quat('-Z','Y').to_euler()
-scene.render.engine='CYCLES';scene.cycles.samples=16
+scene.render.engine='CYCLES';scene.cycles.samples=5
 scene.render.resolution_x=2100;scene.render.resolution_y=1400;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.filepath=str(render_path)
+for obj in scene.objects:obj.select_set(obj.type=='MESH')
+bpy.ops.export_scene.fbx(filepath=str(candidate/'dawn-fits.fbx'), use_selection=True,
+                         axis_forward='-Z',axis_up='Y',bake_anim=False)
 bpy.ops.wm.save_as_mainfile(filepath=str(render_path.with_suffix('.blend')))
 bpy.ops.render.render(write_still=True)
 result={'render':scene.render.filepath,'status':'packaged geometry preview; native game check pending'}
