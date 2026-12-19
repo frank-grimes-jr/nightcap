@@ -1,7 +1,9 @@
 # Fiery Defender flames
 
-The December 19, 2026 build is a signed offline QA release. The public
-launcher and the regular game installation still use the previous assets.
+Game patch **2026121901** went live on December 19 at 14:31 UTC from
+main `fa5610d04`. Fully exit EverQuest and select Play in the regular
+Nightcap launcher. A running client retains its loaded equipment until
+restart. No database update or server restart was needed.
 
 ## What changed
 
@@ -39,7 +41,22 @@ unchanged. An ornament that replaces IT160 keeps its own appearance.
   `gequip.s3d` in the audited inventory. The installer already supports this
   archive type. No additional proxy, game binary or server update is needed.
 
-## Local test and release boundary
+## Production verification
+
+Dev and test received `83d655354` with the separate Packwell work left on
+those branches. The main release adds only `gequip.s3d` to the previous
+inventory. Both the public channel and the OVH copy were checked against
+the signed production manifest. The launcher desktop stays at 2026121705.
+The starter, public guide and all five services stayed unchanged.
+
+On an isolated copy of 2026121705 the production installer downloaded just
+the equipment archive. The second inspection found a current installation.
+All 151 file digests matched. The executable and client settings stayed
+unchanged. See the [production receipt](fiery-defender-flames-live.json).
+The offline QA and public channels have distinct trust keys and manifests
+despite sharing a release number. Keep their client folders separate.
+
+## Visual QA
 
 Use the separate launcher in
 `E:/EQ_Local_Dev/artifacts/defender-flames-20261219/local-qa/nightcap-launcher-qa.exe`.
@@ -49,8 +66,9 @@ installed and checked release 2026121901. All 151 files matched after
 installation. The package verified 133 patch sites. The regular session was
 left running, so native startup, rendering and player acceptance remain open.
 
-1. Fully exit the test client before updating. Start the local QA launcher.
-   Confirm the local test folder and the release above. Select Play.
+1. Fully exit the client before updating. Use the regular launcher for
+   production or the isolated launcher for local testing. Confirm the
+   correct folder and release above. Select Play.
 2. Compare Fiery Avenger and Fiery Defender at the same camera distance.
    Inspect the guard, middle and tip while idle, walking, turning and attacking.
    Look for a continuous flame across the blade without large gaps or flashes.
@@ -61,15 +79,16 @@ left running, so native startup, rendering and player acceptance remain open.
 4. Repeat with Ascended Defender. Check an unmodified weapon as a control.
    Leave the existing grip and combat balance tests in place.
 
-Both public channels reported 2026121705 during preparation. The local
-package retained all 150 game file hashes and both retirement entries.
+## Release safeguards
+
+Both public channels reported 2026121705 during preparation. The production
+package retained all 150 game file hashes, URLs and both retirement entries.
 It added only `gequip.s3d`. The full regeneration differed from that release
 in six unrelated files (spell text, database strings, two character archives,
-Inventory and Pet Info XML). Keep the signed predecessor bytes for those files.
-For a future authorized release, recheck the current channel, rebase the
-single archive and patch note, and sign a fresh release. Never use the offline
-key or publish the complete raw generation. Restart each updated client to
-load global equipment. No zone reload or character edits are involved.
+Inventory and Pet Info XML). The signed predecessor bytes for those files
+were retained. Future updates must preserve the equipment archive. Sign
+against the current channel and avoid publishing the complete raw generation.
+No zone reload or character edits are involved.
 
 | Evidence | SHA-256 |
 | --- | --- |

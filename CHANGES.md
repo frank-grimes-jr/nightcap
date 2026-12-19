@@ -1,9 +1,10 @@
-## December 19, 2026 - Fiery Defender flame adjustment for local QA
+## December 19, 2026 - Fiery Defender flames live in game patch 2026121901
 
 The client now gives IT160 the same flame scale and frame timing as Fiery
 Avenger. Both grips retain Defender's original blade and all 24 flame
-positions. No item or combat changes. The offline QA launcher installed and
-verified 151 files. Keep all existing signed assets when adding gequip.s3d.
+positions. No item or combat changes. Main fa5610d04 shipped through the
+game channel. The launcher adds gequip.s3d and retains 150 signed files.
+Fully exit EQ and select Play in the regular launcher. Visual QA remains open.
 See [build evidence and visual QA](docs/items/fiery-defender-flames.md).
 
 ## December 18, 2026 - Thought Destroyer live in Plane of Hate Grind

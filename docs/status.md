@@ -1,9 +1,10 @@
-## December 19, 2026 - Fiery Defender flames in the local QA client
+## December 19, 2026 - Fiery Defender flames live for visual QA
 
-Offline release 2026121901 installed and verified on a separate client.
-The 25 archive and grip checks and four launcher suites passed. Startup,
-visual comparison in both grips and player approval remain open. The public
-game and wiki are unchanged. [Test build and rollback](items/fiery-defender-flames.md).
+Game patch 2026121901 adds the equipment archive. The desktop channel stays
+at 2026121705. An isolated production upgrade verified all 151 files and
+preserved player settings. No service restart. Fully close EQ and use the
+regular launcher's Play button. Native visual QA and the private wiki guide
+remain open. [Verification and rollback](items/fiery-defender-flames.md).
 
 ## December 18, 2026 - Thought Destroyer live in Plane of Hate Grind
 

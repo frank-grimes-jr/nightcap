@@ -1,0 +1,48 @@
+{
+  "release": 2026121901,
+  "published_utc": "2026-12-19T14:31:17.971212+00:00",
+  "game_channel": "https://play.nightcapgame.org/channel.json",
+  "expires_utc": "2027-01-18T14:28:08Z",
+  "previous_release": 2026121705,
+  "desktop_channel_unchanged": 2026121705,
+  "main": "fa5610d041b8edc05733df4d166fefc9d869f904",
+  "dev_test": "83d6553548980e545445c19337df1cfb13c23d50",
+  "previous_channel_sha256": "0eb8da9f0e13fa3b541d8002fcb1fbb67857144e2f23cc42750e236d5518e047",
+  "hosted_verification": {
+    "changed_assets": 1,
+    "channel_sha256": "b94abd1f1491387b432da953bb68156e7f8593fba950866ee737226766132fd9",
+    "existing_assets_preserved": 150,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 151,
+    "release": 2026121901,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 303266170
+  },
+  "added": {
+    "path": "gequip.s3d",
+    "sha256": "c6d20dddbd07d895a048b3e64d629b2a901f2aeb529f8e816ad349bc879b22d3",
+    "size": 2460545,
+    "url": "https://play.nightcapgame.org/release/2026121901/gequip.s3d",
+    "required": true
+  },
+  "old_file_records_retained": 150,
+  "notes_retained": 57,
+  "retirements_unchanged": true,
+  "signed_executable_preflight": "passed",
+  "proxy_catalog": "passed",
+  "isolated_upgrade": {
+    "old": 2026121705,
+    "current": 2026121901,
+    "files": 151,
+    "settings_and_executable_preserved": true,
+    "changed": [
+      "gequip.s3d"
+    ],
+    "test_copy": true
+  },
+  "services_preserved": true,
+  "game_db_healthy": true,
+  "native_visual_qa": "Pending for both grips and Ascended. No server or character changes.",
+  "wiki": "Private guide only. Public pointer remained 20261217-recall-v1."
+}
