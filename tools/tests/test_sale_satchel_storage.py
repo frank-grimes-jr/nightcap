@@ -57,7 +57,16 @@ def run(sale, full):
         sql('DELETE FROM merchantlist WHERE slot=23;\n'+MIGRATION)
         sql(MIGRATION)
         assert sql('SELECT COUNT(*) FROM merchantlist WHERE merchantid=99225;')=='23'
-        assert sql('SELECT name,bagslots,bagwr FROM items WHERE id=900629;')=='Sale Satchel\t200\t0'
+        assert sql('SELECT name,bagslots,bagwr FROM items WHERE id=900629;')=='Sale Satchel\t200\t100'
+        sql('UPDATE items SET bagwr=50 WHERE id=900629;')
+        sql(MIGRATION, 'Unexpected Sale Satchel item')
+        assert sql('SELECT bagwr FROM items WHERE id=900629;')=='50'
+        sql("INSERT INTO inventory(character_id,slot_id,item_id,guid) VALUES(2,23,900629,501),(2,4209,100,502);"
+            "UPDATE items SET bagwr=0 WHERE id=900629;")
+        sql(MIGRATION)
+        assert sql('SELECT bagwr FROM items WHERE id=900629;')=='100'
+        assert sql('SELECT GROUP_CONCAT(guid ORDER BY slot_id) FROM inventory WHERE character_id=2;')=='501,502'
+        sql("DELETE FROM inventory WHERE character_id=2;")
         print('Packwell stock, collision rejection and idempotent installation passed.',flush=True)
         if sale:
             test_sale(sql, sale)

@@ -49,16 +49,18 @@ BEGIN NOT ATOMIC
             norent,nodrop,bagslots,bagtype,bagsize,bagwr,price,sellrate,stacksize,
             clickeffect,proceffect,worneffect,focuseffect,scrolleffect,bardeffect)
         VALUES (900629,'Sale Satchel','Place loot here to review it with Sell All at a merchant.',
-            -1,1,11,'IT63',3638,4278190080,8,65535,65535,1,0,200,5,4,0,100000,1,1,-1,-1,-1,-1,-1,-1);
+            -1,1,11,'IT63',3638,4278190080,8,65535,65535,1,0,200,5,4,100,100000,1,1,-1,-1,-1,-1,-1,-1);
     END IF;
     IF NOT EXISTS(SELECT 1 FROM items WHERE id=900629 AND name='Sale Satchel'
         AND itemclass=1 AND itemtype=11 AND idfile='IT63' AND icon=3638 AND color=4278190080
         AND weight=8 AND classes=65535 AND races=65535 AND slots=0 AND stackable=0 AND stacksize=1
-        AND norent=1 AND nodrop=0 AND bagslots=200 AND loregroup=-1 AND bagtype=5 AND bagsize=4 AND bagwr=0
+        AND norent=1 AND nodrop=0 AND bagslots=200 AND loregroup=-1 AND bagtype=5 AND bagsize=4 AND bagwr IN (0,100)
         AND price=100000 AND sellrate=1 AND clickeffect=-1 AND proceffect=-1 AND worneffect=-1
         AND focuseffect=-1 AND scrolleffect=-1 AND bardeffect=-1) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Unexpected Sale Satchel item';
     END IF;
+    -- Upgrade existing copies through the shared definition, preserving every instance.
+    UPDATE items SET bagwr=100 WHERE id=900629 AND bagwr=0;
     IF retiring THEN
         DELETE FROM merchantlist WHERE merchantid=99225 AND slot=23 AND item=900629;
     ELSE

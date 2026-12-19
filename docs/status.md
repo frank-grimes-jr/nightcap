@@ -1,3 +1,12 @@
+## December 19, 2026 - Sale Satchel loot collection
+
+Item 900629 reduces contents weight by 100% in all positions. Place it
+first to collect NPC loot automatically before normal inventory. Other
+positions remain manual. Review the contents before you confirm Sell All.
+Automated QA passed. Pair the zone and refreshed item cache with the
+guarded definition update. Deployment and in-game acceptance pending.
+[Checks and recovery](ops/sale-satchel.md).
+
 ## December 19, 2026 - East Commonlands market candidate
 
 The [rotating market](economy/tunnel-market.md) covers 16 traders, 14 Classic

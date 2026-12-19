@@ -81,22 +81,11 @@ bool SameItem(InventoryRow a, InventoryRow b, bool compare_charges = true)
 	return Values(a) == Values(b);
 }
 
-bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan)
+// A partial stack can span both groups. Publish only a complete plan.
+bool FillSlots(Client *c, const EQ::ItemInstance &source, Plan &plan, const std::vector<int16> &slots, int &remaining)
 {
 	auto &inventory = c->GetInv();
-	std::vector<int16> slots;
-	for (int16 slot = EQ::invslot::GENERAL_BEGIN; slot <= EQ::invslot::GENERAL_END; ++slot) {
-		if (!(inventory.GetLookup()->PossessionsBitmask & (uint64{1} << slot))) { continue; }
-		slots.push_back(slot);
-		const auto bag = inventory.GetItem(slot);
-		if (!bag || !bag->IsClassBag() || NightcapSale::ManualBag(bag->GetItem()->ID)) { continue; }
-		for (uint8 index = 0; index < bag->GetItem()->BagSlots && index < EQ::invbag::SLOT_COUNT; ++index) {
-			slots.push_back(EQ::InventoryProfile::CalcSlotId(slot, index));
-		}
-	}
 	const bool stackable = source.IsStackable();
-	int remaining = stackable ? source.GetCharges() : 1;
-	if (remaining <= 0 || (stackable && source.GetItem()->StackSize <= 0)) { return false; }
 	if (stackable) {
 		for (int16 slot : slots) {
 			const auto owned = inventory.GetItem(slot);
@@ -135,6 +124,32 @@ bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan)
 		if (!remaining) { return true; }
 	}
 	return false;
+}
+
+bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan, bool corpse_loot)
+{
+	auto &inventory = c->GetInv();
+	std::vector<int16> satchel, slots;
+	for (int16 slot = EQ::invslot::GENERAL_BEGIN; slot <= EQ::invslot::GENERAL_END; ++slot) {
+		if (!(inventory.GetLookup()->PossessionsBitmask & (uint64{1} << slot))) { continue; }
+		slots.push_back(slot);
+		const auto bag = inventory.GetItem(slot);
+		if (!bag || !bag->IsClassBag()) { continue; }
+		const bool preferred = corpse_loot && slot == EQ::invslot::GENERAL_BEGIN &&
+			bag->GetID() == NightcapSale::BagID && !source.IsClassBag() &&
+			EQ::InventoryProfile::CanItemFitInContainer(source.GetItem(), bag->GetItem());
+		if (!preferred && NightcapSale::ManualBag(bag->GetItem()->ID)) { continue; }
+		auto &children = preferred ? satchel : slots;
+		for (uint8 index = 0; index < bag->GetItem()->BagSlots && index < EQ::invbag::SLOT_COUNT; ++index) {
+			children.push_back(EQ::InventoryProfile::CalcSlotId(slot, index));
+		}
+	}
+	const bool stackable = source.IsStackable();
+	int remaining = stackable ? source.GetCharges() : 1;
+	if (remaining <= 0 || (stackable && source.GetItem()->StackSize <= 0)) { return false; }
+	// Fill and stack inside the opted-in satchel before touching normal stacks.
+	return (!satchel.empty() && FillSlots(c, source, plan, satchel, remaining)) ||
+		FillSlots(c, source, plan, slots, remaining);
 }
 
 bool BuildCursorPlan(Client *c, const EQ::ItemInstance &source, Plan &plan)
@@ -245,8 +260,12 @@ static TransferResult ReceiveItemImpl(Client *c, const EQ::ItemInstance &item, c
 	const int16 equip = destination == Destination::InventoryOrCursor ? c->FindLootEquipSlot(item) : EQ::invslot::SLOT_INVALID;
 	bool placed = equip != EQ::invslot::SLOT_INVALID;
 	if (placed) { plan.emplace(equip, std::unique_ptr<EQ::ItemInstance>(item.Clone())); }
-	else if (destination != Destination::Cursor) { placed = BuildPlan(c, item, plan); }
-	if (!placed && destination != Destination::Inventory) { placed = BuildCursorPlan(c, item, plan); }
+	else if (destination != Destination::Cursor) {
+		placed = BuildPlan(c, item, plan, destination == Destination::CorpseInventory || destination == Destination::InventoryOrCursor);
+	}
+	if (!placed && (destination == Destination::Cursor || destination == Destination::InventoryOrCursor)) {
+		placed = BuildCursorPlan(c, item, plan);
+	}
 	if (!placed) { if (!quiet) { c->Message(Chat::Red, "There is not enough inventory space for this loot."); } return TransferResult::Declined; }
 	if (!TransactionTablesReady()) { if (!quiet) { c->Message(Chat::Red, "Advanced loot storage is unavailable."); } return TransferResult::Declined; }
 	auto active = database.QueryDatabase(std::string("SELECT @@in_transaction"), false);

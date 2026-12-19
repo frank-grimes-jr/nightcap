@@ -46,7 +46,7 @@ template<class T,class... Rest> std::string format(std::string text,const T &val
 namespace EQ {
 namespace invaug { constexpr uint8 SOCKET_COUNT=6; }
 namespace invslot { constexpr int16 EQUIPMENT_BEGIN=0,EQUIPMENT_END=22,GENERAL_BEGIN=23,GENERAL_END=32,slotCursor=33,SLOT_INVALID=-1,TRADE_BEGIN=3000,TRADE_NPC_END=3003; }
-namespace invbag { constexpr uint8 SLOT_COUNT=10; constexpr int16 CURSOR_BAG_BEGIN=351,CURSOR_BAG_END=360; }
+namespace invbag { constexpr uint8 SLOT_COUNT=200; constexpr int16 CURSOR_BAG_BEGIN=6010,CURSOR_BAG_END=6209; }
 struct ItemData { int ItemClass=0,ItemType=10,AugType=0,Slots=4,HerosForgeModel=0; std::string Lore; uint32 ID=1001,Color=0; int16 StackSize=20,MaxCharges=0; uint8 BagSlots=0,BagType=13; int Size=1,BagSize=10; std::string Name; bool Stackable=false; };
 struct ItemInstance {
 	ItemData data; InventoryRepository::Inventory row; int16 charges=1; bool stackable=false,evolving=false,equipped=false;
@@ -76,8 +76,8 @@ struct InventoryProfile {
 	const ItemInstance *GetItem(int16 slot)const{auto i=items.find(slot);return i==items.end()?nullptr:i->second.get();}
 	ItemInstance *PopItem(int16 slot){const auto current=GetItem(slot);auto result=current ? current->Clone() : nullptr;items.erase(slot);return result;}
 	int16 PutItem(int16 slot,const ItemInstance &item){++puts;if(fail_put)return -1;items[slot]=std::shared_ptr<ItemInstance>(item.Clone());return slot;}
-	static int16 CalcSlotId(int16 parent,uint8 index){return static_cast<int16>(251+(parent-23)*10+index);}
-	static int16 CalcSlotId(int16 child){return static_cast<int16>(23+(child-251)/10);}
+	static int16 CalcSlotId(int16 parent,uint8 index){return static_cast<int16>(4010+(parent-23)*invbag::SLOT_COUNT+index);}
+	static int16 CalcSlotId(int16 child){return static_cast<int16>(23+(child-4010)/invbag::SLOT_COUNT);}
 	static bool CanItemFitInContainer(const ItemData *item,const ItemData *bag){return !item->BagSlots && item->Size<=bag->BagSize;}
 };
 namespace Util { struct UUID { static UUID Generate(){return {};} std::string ToString()const{return "11111111-1111-1111-1111-111111111111";} }; }
@@ -258,9 +258,9 @@ static void PrepareCombine(Client &c,uint32 source=201001,int copies=0) {
 	database.definitions[target].Name=source<200000?"Cloth Cap (Polished)":source<400000?"Cloth Cap (Exalted)":"Cloth Cap (Ascended)";
 	auto box=Item();box.row.item_id=box.data.ID=NightcapUpgrade::ContainerID;box.data.BagSlots=4;
 	c.inventory.items[23]=std::make_shared<EQ::ItemInstance>(box);SaveRow(23,box);
-	for(int16 slot=251;slot<251+copies;++slot) {
+	for(int16 slot=4010;slot<4010+copies;++slot) {
 		auto item=Item();item.row.item_id=item.data.ID=source;item.row.guid=900+slot;
-		item.SetAttuned(slot==252);c.inventory.items[slot]=std::make_shared<EQ::ItemInstance>(item);
+		item.SetAttuned(slot==4011);c.inventory.items[slot]=std::make_shared<EQ::ItemInstance>(item);
 		SaveRow(slot,item);
 	}
 }
@@ -287,7 +287,7 @@ static void TestDefaultColors() {
 					check(result==TransferResult::Declined&&database.queries.empty()&&!c.packets&&c.inventory.items.size()==count,"custom dye consumed inputs");
 				} else {
 					check(result==TransferResult::Delivered,"default/no-tint color rejected by box");
-					check(c.inventory.items.size()==2&&c.inventory.GetItem(251)->GetID()==target&&c.inventory.GetItem(251)->GetColor()==0xff654321u&&c.inventory.GetItem(251)->IsAttuned(),"default-color output/count/binding mismatch");
+					check(c.inventory.items.size()==2&&c.inventory.GetItem(4010)->GetID()==target&&c.inventory.GetItem(4010)->GetColor()==0xff654321u&&c.inventory.GetItem(4010)->IsAttuned(),"default-color output/count/binding mismatch");
 					check(database.committed&&std::count_if(database.queries.begin(),database.queries.end(),[](const auto&q){return q.rfind("INSERT INTO nightcap_item_upgrades",0)==0;})==1,"default-color upgrade missing atomic receipt");
 				}
 			}
@@ -313,9 +313,9 @@ static void TestCombine() {
 		const size_t initial_count=(source<200000||source==940024)?4:5;
 		database={};Client c;PrepareCombine(c,source);
 		check(CombineUpgrade(&c,23,id)==TransferResult::Delivered,"tier-dependent combine failed");
-		check(c.inventory.items.size()==2&&c.inventory.GetItem(251)->GetID()==(source<600000?source+200000:source+1),"wrong next-tier item");
+		check(c.inventory.items.size()==2&&c.inventory.GetItem(4010)->GetID()==(source<600000?source+200000:source+1),"wrong next-tier item");
 		check(c.inventory.GetItem(23)->GetID()==NightcapUpgrade::ContainerID,"reusable box consumed");
-		check(c.inventory.GetItem(251)->IsAttuned(),"binding lost");
+		check(c.inventory.GetItem(4010)->IsAttuned(),"binding lost");
 		const auto queries=database.queries;
 		for(size_t step=1;step<=queries.size();++step) {
 			if(queries[step-1].rfind("DELETE ",0)!=0&&queries[step-1].rfind("INSERT ",0)!=0)continue;
@@ -345,9 +345,9 @@ static void TestCombine() {
 			database={};Client invalid;PrepareCombine(invalid,source);
 			const uint32 target=source<200000?source+200000:source+1;
 			if(kind==0)database.definitions.erase(target);
-			if(kind==1)invalid.inventory.items[252]->row.item_id=source+1;
-			if(kind==2)invalid.inventory.items[252]->row.augment_one=123;
-			if(kind==3)invalid.inventory.items[252]->row.custom_data="custom";
+			if(kind==1)invalid.inventory.items[4011]->row.item_id=source+1;
+			if(kind==2)invalid.inventory.items[4011]->row.augment_one=123;
+			if(kind==3)invalid.inventory.items[4011]->row.custom_data="custom";
 			if(kind==4)database.inventory[0][2]="1";
 			if(kind==5)database.forged=true;
 			if(kind==6)database.hunt_disabled=true;
@@ -356,30 +356,30 @@ static void TestCombine() {
 		}
 		for(bool split:{false,true}) {
 			database={};Client stack;PrepareCombine(stack,source);
-			stack.inventory.items[251]->stackable=true;stack.inventory.items[251]->SetCharges(split?2:3);
-			if(!split)stack.inventory.items.erase(252);else stack.inventory.items[252]->stackable=true;
-			stack.inventory.items.erase(253);
+			stack.inventory.items[4010]->stackable=true;stack.inventory.items[4010]->SetCharges(split?2:3);
+			if(!split)stack.inventory.items.erase(4011);else stack.inventory.items[4011]->stackable=true;
+			stack.inventory.items.erase(4012);
 			database.inventory.clear();for(const auto &entry:stack.inventory.items)SaveRow(entry.first,*entry.second);
 			const uint32 target=source<200000?source+200000:source+1;
 			database.definitions[target].Stackable=true;database.definitions[target].MaxCharges=20;
 			check(CombineUpgrade(&stack,23,id)==TransferResult::Delivered,"three normal stack units rejected");
-			check(stack.inventory.items.size()==2&&stack.inventory.GetItem(251)->GetCharges()==1,"normal stack output not exactly one");
+			check(stack.inventory.items.size()==2&&stack.inventory.GetItem(4010)->GetCharges()==1,"normal stack output not exactly one");
 		}
 	}
 	database={};Client charged;PrepareCombine(charged,1001);
-	for(int16 slot:{251,252,253})charged.inventory.items[slot]->SetCharges(20);
+	for(int16 slot:{4010,4011,4012})charged.inventory.items[slot]->SetCharges(20);
 	database.inventory.clear();for(const auto &entry:charged.inventory.items)SaveRow(entry.first,*entry.second);
 	database.definitions[201001].MaxCharges=20;
-	check(CombineUpgrade(&charged,23,id)==TransferResult::Delivered&&charged.inventory.GetItem(251)->GetCharges()==20,"charged normal copies miscounted");
+	check(CombineUpgrade(&charged,23,id)==TransferResult::Delivered&&charged.inventory.GetItem(4010)->GetCharges()==20,"charged normal copies miscounted");
 	database={};Client name_mismatch;PrepareCombine(name_mismatch,1001);database.definitions[201001].Name="Cloth Gloves (Polished)";
 	check(CombineUpgrade(&name_mismatch,23,id)==TransferResult::Declined&&database.queries.empty(),"normal cross-family target accepted");
 	for(uint32 source:{601001u,940027u,960000u}) {
 		database={};Client unsupported;PrepareCombine(unsupported,source,3);
 		check(CombineUpgrade(&unsupported,23,id)==TransferResult::Declined&&database.queries.empty(),"top-tier or dungeon conversion accepted");
 	}
-	database={};Client partial;PrepareCombine(partial);partial.inventory.items.erase(254);
+	database={};Client partial;PrepareCombine(partial);partial.inventory.items.erase(4013);
 	check(CombineUpgrade(&partial,23,id)==TransferResult::Declined&&database.queries.empty(),"three copies accepted");
-	database={};Client mixed;PrepareCombine(mixed);mixed.inventory.items[253]->row.item_id=201002;
+	database={};Client mixed;PrepareCombine(mixed);mixed.inventory.items[4012]->row.item_id=201002;
 	check(CombineUpgrade(&mixed,23,id)==TransferResult::Declined,"mixed combine accepted");
 	database={};Client lore;PrepareCombine(lore);lore.lore_conflict=true;
 	check(CombineUpgrade(&lore,23,id)==TransferResult::Declined&&database.queries.empty(),"lore conflict consumed items");
@@ -388,7 +388,7 @@ static void TestCombine() {
 	database={};Client wrong_name;PrepareCombine(wrong_name);database.definitions[401001].Name="Wrong (Exalted)";
 	check(CombineUpgrade(&wrong_name,23,id)==TransferResult::Declined,"cross-family target accepted");
 	for(int kind=0;kind<8;++kind) {
-		database={};Client invalid;PrepareCombine(invalid);auto &item=*invalid.inventory.items[252];
+		database={};Client invalid;PrepareCombine(invalid);auto &item=*invalid.inventory.items[4011];
 		if(kind==0)item.row.augment_one=123;
 		if(kind==1)item.row.custom_data="owned";
 		if(kind==2)item.row.color=123;
@@ -399,12 +399,12 @@ static void TestCombine() {
 		if(kind==7)invalid.inventory.items[23]->row.item_id=1;
 		check(CombineUpgrade(&invalid,23,id)==TransferResult::Declined&&database.queries.empty(),"invalid context or payload accepted");
 	}
-	database={};Client stack;PrepareCombine(stack);stack.inventory.items[251]->stackable=true;stack.inventory.items[251]->SetCharges(4);
-	for(int16 slot:{252,253,254})stack.inventory.items.erase(slot);
-	database.inventory.clear();SaveRow(23,*stack.inventory.GetItem(23));SaveRow(251,*stack.inventory.GetItem(251));
+	database={};Client stack;PrepareCombine(stack);stack.inventory.items[4010]->stackable=true;stack.inventory.items[4010]->SetCharges(4);
+	for(int16 slot:{4011,4012,4013})stack.inventory.items.erase(slot);
+	database.inventory.clear();SaveRow(23,*stack.inventory.GetItem(23));SaveRow(4010,*stack.inventory.GetItem(4010));
 	database.definitions[401001].Stackable=true;database.definitions[401001].MaxCharges=20;
 	check(CombineUpgrade(&stack,23,id)==TransferResult::Delivered,"four stackable units rejected");
-	check(stack.inventory.GetItem(251)->IsStackable()&&stack.inventory.GetItem(251)->GetCharges()==1,"stackable output was not exactly one unit");
+	check(stack.inventory.GetItem(4010)->IsStackable()&&stack.inventory.GetItem(4010)->GetCharges()==1,"stackable output was not exactly one unit");
 	database={};Client stale;PrepareCombine(stale);database.inventory[0][2]="1";
 	check(CombineUpgrade(&stale,23,id)==TransferResult::Declined&&!stale.packets,"changed container preimage accepted");
 	database={};Client replay;PrepareCombine(replay);database.forged=true;
@@ -435,16 +435,62 @@ int main() { try {
 	database={};Client full;full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(source);full.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);
 	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"full bags issued a write");
 	// Only the dedicated bag has room. Neither fresh placement nor a stack merge may use it.
-	auto satchel=Item();satchel.data.ID=satchel.row.item_id=NightcapSale::BagID;satchel.data.BagSlots=10;
+	auto satchel=Item();satchel.data.ID=satchel.row.item_id=NightcapSale::BagID;satchel.data.BagSlots=NightcapSale::Slots;
 	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
-	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"automatic loot entered Sale Satchel");
-	full.inventory.items[251]=std::make_shared<EQ::ItemInstance>(Item(true,2));
-	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"loot filled a sale stack");
-	check(full.inventory.GetItem(251)->GetCharges()==2,"sale stack changed");
+	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"quest reward entered Sale Satchel");
+	full.inventory.items[4010]=std::make_shared<EQ::ItemInstance>(Item(true,2));
+	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"reward filled a sale stack");
+	check(full.inventory.GetItem(4010)->GetCharges()==2,"sale stack changed");
 	satchel.data.ID=satchel.row.item_id=NightcapRelics::BagID;satchel.data.BagSlots=40;
 	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
 	check(ReceiveItem(&full,source,{id})==TransferResult::Declined && database.queries.empty(),"automatic loot entered Reliquary");
 	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"filled Reliquary stack");
+	check(ReceiveItem(&full,source,{id},false,Destination::CorpseInventory)==TransferResult::Declined && database.queries.empty(),"corpse loot entered Reliquary");
+	// Production general bag ranges are 4010..4209, 4210..4409, ...
+	auto sale=Item();sale.data.ID=sale.row.item_id=NightcapSale::BagID;sale.data.BagSlots=NightcapSale::Slots;
+	auto put=[](Client &c,int16 slot,const auto &item) {
+		c.inventory.items[slot]=std::make_shared<EQ::ItemInstance>(item);
+		SaveRow(slot,item);
+	};
+	const auto loot=Destination::CorpseInventory;
+	for (auto destination:{loot,Destination::InventoryOrCursor}) {
+		database={};Client first;put(first,23,sale);
+		check(ReceiveItem(&first,source,{id},false,destination)==TransferResult::Delivered &&
+			first.inventory.GetItem(4010) && !first.inventory.GetItem(24) &&
+			SameItem(FromItem(77,4010,source),FromItem(77,4010,*first.inventory.GetItem(4010))),"satchel priority or metadata");
+		database={};Client merge;put(merge,23,sale);put(merge,24,Item(true,1));put(merge,4209,Item(true,18));
+		check(ReceiveItem(&merge,Item(true,6),{id},true,destination)==TransferResult::Delivered &&
+			merge.inventory.GetItem(4209)->GetCharges()==20 && merge.inventory.GetItem(4010)->GetCharges()==4 &&
+			merge.inventory.GetItem(24)->GetCharges()==1,"partial stack did not stay inside Satchel");
+		database={};Client last;put(last,23,sale);
+		for(int16 slot=4010;slot<4209;++slot)put(last,slot,source);
+		check(ReceiveItem(&last,source,{id},false,destination)==TransferResult::Delivered &&
+			last.inventory.GetItem(4209) && !last.inventory.GetItem(4210) && !last.inventory.GetItem(24),"slot 200 boundary");
+		database={};Client overflow;put(overflow,23,sale);
+		for(int16 slot=4010;slot<4209;++slot)put(overflow,slot,source);
+		put(overflow,4209,Item(true,19));
+		check(ReceiveItem(&overflow,Item(true,7),{id},false,destination)==TransferResult::Delivered &&
+			overflow.inventory.GetItem(4209)->GetCharges()==20 && overflow.inventory.GetItem(24)->GetCharges()==6,"stack overflow lost charges");
+		database={};Client later;put(later,24,sale);put(later,4210,Item(true,3));
+		check(ReceiveItem(&later,Item(true,1),{id},false,destination)==TransferResult::Delivered &&
+			later.inventory.GetItem(23) && later.inventory.GetItem(4210)->GetCharges()==3,"later satchel was used");
+	}
+	database={};Client no_room;put(no_room,23,sale);put(no_room,24,source);
+	for(int16 slot=4010;slot<4209;++slot)put(no_room,slot,source);
+	put(no_room,4209,Item(true,19));
+	check(ReceiveItem(&no_room,Item(true,2),{id},false,loot)==TransferResult::Declined &&
+		database.queries.empty() && no_room.inventory.GetItem(4209)->GetCharges()==19 && no_room.inventory.CursorEmpty(),"incomplete plan published");
+	database={};Client moved;moved.inventory.items[23]=std::make_shared<EQ::ItemInstance>(sale);SaveRow(23,source);
+	check(ReceiveItem(&moved,source,{id},false,loot)==TransferResult::Declined && !moved.packets,"stale parent accepted");
+	database={};Client click;put(click,23,sale);
+	check(ReceiveItem(&click,source,{id},false,Destination::Cursor)==TransferResult::Delivered && click.inventory.GetItem(33),"manual click redirected");
+	database={};Client equip;put(equip,23,sale);equip.equip_slot=13;
+	check(ReceiveItem(&equip,source,{id},false,Destination::InventoryOrCursor)==TransferResult::Delivered &&
+		equip.inventory.GetItem(13) && equip.equip_notifications==1,"auto-equip redirected");
+	database={};Client bulky;put(bulky,23,sale);auto big=Item();big.data.Size=11;
+	check(ReceiveItem(&bulky,big,{id},false,loot)==TransferResult::Delivered && bulky.inventory.GetItem(24),"size restriction bypassed");
+	database={};Client nested;put(nested,23,sale);auto pack=Item();pack.data.BagSlots=2;
+	check(ReceiveItem(&nested,pack,{id},false,loot)==TransferResult::Delivered && nested.inventory.GetItem(24),"nested bag");
 	database={};Client manual;
 	check(ReceiveItem(&manual,source,{id},false,Destination::Cursor)==TransferResult::Delivered&&manual.inventory.GetItem(33)&&!manual.inventory.GetItem(23),"classic manual click did not use cursor");
 	database={};Client fallback;fallback.inventory.items[23]=std::make_shared<EQ::ItemInstance>(source);fallback.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);SaveRow(23,source);SaveRow(24,source);
@@ -453,12 +499,12 @@ int main() { try {
 	check(ReceiveItem(&occupied,source,{id},false,Destination::Cursor)==TransferResult::Declined&&database.queries.empty(),"classic cursor item overwritten");
 	database={};Client stale_cursor;SaveRow(33,source);
 	check(ReceiveItem(&stale_cursor,source,{id},false,Destination::Cursor)==TransferResult::Declined&&!stale_cursor.packets,"saved cursor preimage overwritten");
-	database={};Client stale_children;SaveRow(351,source);
+	database={};Client stale_children;SaveRow(6010,source);
 	check(ReceiveItem(&stale_children,source,{id},false,Destination::Cursor)==TransferResult::Declined&&!stale_children.packets,"orphan cursor state overwritten");
 	database={};Client partial_fallback;auto almost=Item(true,19);partial_fallback.inventory.items[23]=std::make_shared<EQ::ItemInstance>(almost);partial_fallback.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);SaveRow(23,almost);SaveRow(24,source);
 	check(ReceiveItem(&partial_fallback,Item(true,8),{id},false,Destination::InventoryOrCursor)==TransferResult::Delivered&&partial_fallback.inventory.GetItem(23)->GetCharges()==19&&partial_fallback.inventory.GetItem(33)->GetCharges()==8,"cursor fallback retained a partial inventory plan");
 	database={};Client cursor_bag;auto filled_bag=Item();filled_bag.data.BagSlots=2;filled_bag.contents[0]=std::make_shared<EQ::ItemInstance>(source);
-	check(ReceiveItem(&cursor_bag,filled_bag,{id},false,Destination::Cursor)==TransferResult::Delivered&&cursor_bag.inventory.GetItem(33)&&cursor_bag.inventory.GetItem(351),"cursor bag contents missing");
+	check(ReceiveItem(&cursor_bag,filled_bag,{id},false,Destination::Cursor)==TransferResult::Delivered&&cursor_bag.inventory.GetItem(33)&&cursor_bag.inventory.GetItem(6010),"cursor bag contents missing");
 	database={};Client stacked;auto partial=Item(true,15);stacked.inventory.items[23]=std::make_shared<EQ::ItemInstance>(partial);SaveRow(23,partial);
 	check(ReceiveItem(&stacked,Item(true,8),{id})==TransferResult::Delivered,"stack merge failed");
 	check(stacked.inventory.GetItem(23)->GetCharges()==20 && stacked.inventory.GetItem(24)->GetCharges()==3,"stack merge lost charges");
@@ -469,7 +515,7 @@ int main() { try {
 	database={};Client stale;SaveRow(23,source);
 	check(ReceiveItem(&stale,source,{id})==TransferResult::Declined && !stale.inventory.puts,"occupied database slot overwritten");
 	database={};Client bagged;auto bag=Item();bag.data.BagSlots=2;bagged.inventory.items[23]=std::make_shared<EQ::ItemInstance>(bag);bagged.inventory.items[24]=std::make_shared<EQ::ItemInstance>(source);SaveRow(23,bag);SaveRow(24,source);
-	check(ReceiveItem(&bagged,source,{id})==TransferResult::Delivered && bagged.inventory.GetItem(251),"compatible bag slot not used");
+	check(ReceiveItem(&bagged,source,{id})==TransferResult::Delivered && bagged.inventory.GetItem(4010),"compatible bag slot not used");
 	database={};Client repair;repair.inventory.fail_put=true;
 	check(ReceiveItem(&repair,source,{id})==TransferResult::Uncertain && repair.quarantined && database.committed,"post-commit install failure not quarantined");
 	database={};Client evolving;auto evolution=source;evolution.evolving=true;
