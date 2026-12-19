@@ -8,7 +8,8 @@ server-authorized UI chassis.
 
 ## Status
 
-December 18 test candidate 0.14.7-dev adds the Inventory Clickies button
+Signed game 2026121905 shipped proxy 0.14.7-dev on December 19.
+Fully exit EverQuest and select Play. This adds the Inventory Clickies button
 and a separate Reliquary screen using the existing validated native UI
 calls. Pair with the generated catalog, Nightcap Inventory and PetInfoWindow
 XML, server and Packwell migration. The player session is pending.

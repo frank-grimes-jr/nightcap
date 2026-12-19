@@ -5,7 +5,9 @@ adds favorites, four loadouts, charges, reuse timers, a Collector's Journal
 and two Relic Hunts. Character discoveries unlock cosmetic titles at
 3, 6, 10, 15, 20 and 30 unique items. Keep the bag out of automatic
 placement and bulk swaps. Sell All still checks only the Sale Satchel.
-Pair the database, item loader, native server, proxy, catalog and skin.
+OVH and signed game 2026121905 are live. Preserve first-slot Sale Satchel
+loot. Automatic placement skips the Reliquary in every slot. Restart EQ
+through Play for the paired proxy, catalog and skin. Player QA remains open.
 See [checks and player QA](docs/ops/packwell-reliquary.md).
 
 ## December 19, 2026 - Sale Satchel loot collection live on OVH

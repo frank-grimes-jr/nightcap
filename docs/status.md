@@ -1,10 +1,12 @@
-## December 19, 2026 - Packwell’s Reliquary for live QA
+## December 19, 2026 - Packwell's Reliquary live on OVH
 
-The 40-slot Reliquary includes click shortcuts, a persistent journal
-and two three-item hunts. The server, database, item cache and signed
-client must move together. The Sale Satchel keeps first-slot corpse
-collection. The Reliquary always requires manual placement. Deployment,
-guide publication and [in-game QA](ops/packwell-reliquary.md) are pending.
+Main b9bf17e69 and signed game 2026121905 add Packwell's 40-slot bag,
+Clickies, the Collector's Journal and two Relic Hunts. Exit EQ fully and
+press Play. Visit Bartholomew Packwell in the East Commonlands tunnel.
+The Reliquary stays manual even in slot one. Sale Satchel loot still works.
+All 43 protected checks, 12 zones, 324,815 prior cache records and 151
+public client files verified. [Live receipt](ops/packwell-reliquary-live.json).
+[Player QA](ops/packwell-reliquary.md) and guide publication remain open.
 
 ## December 19, 2026 - Sale Satchel loot collection live on OVH
 

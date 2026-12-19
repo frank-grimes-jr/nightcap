@@ -1,6 +1,6 @@
 # 0086. Packwell's Reliquary and character discoveries
 
-December 18, 2026. Test candidate.
+December 18, 2026. Live on OVH December 19. Player acceptance pending.
 
 ## Decision
 
@@ -21,7 +21,8 @@ one click to the standard handler. This keeps normal charge, cast and
 reuse rules. Cooldowns count down from a server snapshot. Refresh after
 external changes. Keeping loadouts as lists avoids automatic buff chains.
 
-The two Packwell containers are filled manually. The Reliquary rejects
+The Reliquary always requires manual placement. In the first general
+slot, the Sale Satchel can collect corpse loot. The Reliquary rejects
 bulk exchanges because that path removes multiple items before insertion.
 Only the Sale Satchel is eligible for Sell All. See [operations and
 QA](../ops/packwell-reliquary.md) for the paired release and recovery.

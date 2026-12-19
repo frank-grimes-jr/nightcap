@@ -12,7 +12,8 @@ The native cache matched a one-byte change over 324,815 items. All
 15 workers, the new market epoch and reopened gateway verified. Retain
 the link command under artifacts/satchel-loot-20261219/zone-link.json
 and the private worker directory /tmp/nc-satchel-loot-5d71e77358.
-The separate test-only Reliquary did not ship.
+The [Reliquary](packwell-reliquary.md) shipped separately afterward.
+Keep its placement exclusion when changing the first-slot loot path.
 
 Pair the zone compiled against the live Commonlands market release with the
 guarded sale_satchel.sql upgrade and the regenerated item cache. No client
