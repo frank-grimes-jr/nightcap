@@ -1,0 +1,50 @@
+{
+  "baseline": 2026121903,
+  "private_qa": 2026121904,
+  "installed_files": 151,
+  "unchanged_files": 149,
+  "archives": {
+    "global_chr.s3d": {
+      "before": "95a14fd148d82cd380e1d55aa2c95de435d4b9b19cc8cb2a2e103aa62992607d",
+      "after": "46acecb522cf09f21fc51b939731a2fc72e0dd2fd556b8889bfcd2cab2f722d7",
+      "changed": [
+        "BAFHE90_DMSPRITEDEF",
+        "BAMHE90_DMSPRITEDEF",
+        "DAFHE90_DMSPRITEDEF",
+        "DAMHE90_DMSPRITEDEF",
+        "DWFHE90_DMSPRITEDEF",
+        "DWMHE90_DMSPRITEDEF",
+        "ERFHE90_DMSPRITEDEF",
+        "ERMHE90_DMSPRITEDEF",
+        "GNFHE90_DMSPRITEDEF",
+        "GNMHE90_DMSPRITEDEF",
+        "HAFHE90_DMSPRITEDEF",
+        "HAMHE90_DMSPRITEDEF",
+        "HOFHE90_DMSPRITEDEF",
+        "HOMHE90_DMSPRITEDEF",
+        "HIFHE90_DMSPRITEDEF",
+        "HIMHE90_DMSPRITEDEF",
+        "HUFHE90_DMSPRITEDEF",
+        "HUMHE90_DMSPRITEDEF",
+        "OGFHE90_DMSPRITEDEF",
+        "OGMHE90_DMSPRITEDEF",
+        "TRFHE90_DMSPRITEDEF",
+        "TRMHE90_DMSPRITEDEF",
+        "ELFHE90_DMSPRITEDEF",
+        "ELMHE90_DMSPRITEDEF"
+      ],
+      "preserved_other_fragments": 21413,
+      "preserved_non_wld": 1641
+    },
+    "global4_chr.s3d": {
+      "before": "236c47432584be3875d34e36b7442b63f5194d90d80185662bcbf0b43fecae8d",
+      "after": "74b87600549d884bc1933f98a94c4c03bec1b4a378c6ef7622f5e2fe93f7fdd9",
+      "changed": [
+        "BAFHE90_DMSPRITEDEF",
+        "BAMHE90_DMSPRITEDEF"
+      ],
+      "preserved_other_fragments": 8919,
+      "preserved_non_wld": 411
+    }
+  }
+}

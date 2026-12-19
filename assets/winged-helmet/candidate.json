@@ -1,6 +1,6 @@
 {
-  "status": "published_pending_native_wear",
-  "production_release": 2026121903,
+  "status": "approved_for_production_pending_publication_and_native_wear",
+  "production_release": null,
   "item_id": 990500,
   "head_material": 90,
   "races": [
@@ -17,52 +17,56 @@
     11,
     12
   ],
-  "local_qa_release": 2026121903,
+  "local_qa_release": 2026121904,
   "files": {
     "winged-paladin-source.blend": {
-      "bytes": 167618,
-      "sha256": "fb506d95d005a53280bf53866e6493b7ce303c72258bec536d6bfd53bf5ee30f"
+      "bytes": 157707,
+      "sha256": "488798d72d1e5c5d972527fb46975786ff5641fa6a690883244cc794ca0e057b"
     },
     "winged-paladin-helmet.fbx": {
-      "bytes": 225500,
-      "sha256": "1e7dfa8d99d03f4d02e846ed6a6c5d90c67791d8e55fb34bc5260f3eefd3ecb0"
+      "bytes": 170668,
+      "sha256": "b4b60d184a001584032a46836fd6c4cfae4829a3647b9be48b9de3c01c314159"
     },
     "helmet-game-mesh.json": {
-      "bytes": 673187,
-      "sha256": "5f26601cdff4e20e036cc2b4e352e17d27cf4090bb62d870a11a307727bf6faf"
+      "bytes": 584484,
+      "sha256": "d562a66eb2ac06f961a8b89952cb9888887080772b23669f59ea2a3c1d7e52e6"
     },
     "source-textures/humch0301.bmp": {
       "bytes": 9270,
       "sha256": "70e8c9b275dcea34fb9ce29bc6774754bd399d8b9f54469578f66c27675c468e"
     },
-    "half-elf-dawn-front.png": {
-      "bytes": 657910,
-      "sha256": "b0a7879e07c979292d89fe8963a03dab8f9ae477402e6f68585c084175f8f641"
+    "classic-24-white-wings.png": {
+      "bytes": 3299775,
+      "sha256": "ac1aa36092d80048b9b2fe9c60e809ecc2c181eb59fa5e5654ae915fe8d53efa"
     },
-    "half-elf-dawn-profile.png": {
-      "bytes": 663780,
-      "sha256": "b6bb08d39680d2552e16efd764e1350fe0164f8013dc2444ca6b5e086132e566"
+    "white-wings-half-elf-front.png": {
+      "bytes": 605632,
+      "sha256": "92ce7b6c38ecf7c5f39ae8e4db66eae495e1f204d01bb7927f64c5831b5bc542"
     },
-    "classic-24-dawn-mask.png": {
-      "bytes": 3405690,
-      "sha256": "0dedb0ec060cd2092301903d97deae71d91f762c761d0864d527f3d058183183"
+    "white-wings-half-elf-side.png": {
+      "bytes": 623013,
+      "sha256": "a15e0715c264f4765597924c0e06fdadc0d9cf2b68f75c73d0a65bebf0d50155"
     },
-    "half-elf-dawn-unity.png": {
-      "bytes": 144411,
-      "sha256": "3f5fb1c12180e0af55bcb26b46f146ce96ad3ae82f394090e0027afc42f4d193"
+    "white-wings-high-elf.png": {
+      "bytes": 615431,
+      "sha256": "52cee104963435689299f582e5a4cb12eee8cd1fa6eba433fd74e710c5578556"
+    },
+    "white-wings-unity.png": {
+      "bytes": 139083,
+      "sha256": "0693ccdb3e43ae0586d66ff0d563229657adf077cbfdd33cace0f9adaec806aa"
     }
   },
   "archives": {
     "global_chr.s3d": {
       "source_sha256": "6de89b8bea0c4ed387f8ef92774018a44a35c1fb440aa0a3052c56ce680a2eed",
-      "output_sha256": "f1689a59279db43e1ca0305a340fe8c2869b679f482bdd42b82a0a9b2f983340",
+      "output_sha256": "56c45bd6131f0c78a6c841c64b1229eba4a16afca1b2b04eb9bab3f37ff78b42",
       "models": [
         {
           "code": "HUM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3230,
+          "triangles": 3474,
+          "stock_face_triangles": 24,
           "head_bone": 17,
           "fit_scale": [
             1.4243643624441966,
@@ -79,21 +83,23 @@
             "face_width": 0.39794921875,
             "shell_width": 0.49852752685546875,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 0
           },
           "front": "-Y"
         },
         {
           "code": "HUF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3246,
+          "triangles": 3494,
+          "stock_face_triangles": 44,
           "head_bone": 13,
           "fit_scale": [
             1.425567626953125,
             1.7625186317845394,
-            1.8163941338399503
+            1.8850813069683519
           ],
           "fit_shift": [
             0.00732421875,
@@ -105,16 +111,18 @@
             "face_width": 0.40673828125,
             "shell_width": 0.49894866943359373,
             "width_reduction": 0.25,
-            "forehead_depth_shift": -0.052821898834129355
+            "forehead_depth_shift": -0.052821898834129355,
+            "brow_lift": 0.009,
+            "tucked_vertices": 0
           },
           "front": "-Y"
         },
         {
           "code": "BAM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3265,
+          "triangles": 3514,
+          "stock_face_triangles": 64,
           "head_bone": 17,
           "fit_scale": [
             1.754171316964286,
@@ -131,16 +139,18 @@
             "face_width": 0.5684814453125,
             "shell_width": 0.6139599609375,
             "width_reduction": 0.09017465471549624,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 7
           },
           "front": "-Y"
         },
         {
           "code": "BAF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3245,
+          "triangles": 3494,
+          "stock_face_triangles": 44,
           "head_bone": 13,
           "fit_scale": [
             1.2459803989955356,
@@ -157,16 +167,18 @@
             "face_width": 0.396728515625,
             "shell_width": 0.43609313964843743,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 3
           },
           "front": "-Y"
         },
         {
           "code": "ERM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3243,
+          "triangles": 3489,
+          "stock_face_triangles": 39,
           "head_bone": 17,
           "fit_scale": [
             1.6648995535714288,
@@ -183,16 +195,18 @@
             "face_width": 0.53955078125,
             "shell_width": 0.58271484375,
             "width_reduction": 0.057457647198199124,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 2
           },
           "front": "-Y"
         },
         {
           "code": "ERF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3241,
+          "triangles": 3486,
+          "stock_face_triangles": 36,
           "head_bone": 13,
           "fit_scale": [
             2.058183942522321,
@@ -209,16 +223,18 @@
             "face_width": 0.3934326171875,
             "shell_width": 0.7203643798828124,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 0
           },
           "front": "-Y"
         },
         {
           "code": "ELM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3250,
+          "triangles": 3503,
+          "stock_face_triangles": 53,
           "head_bone": 17,
           "fit_scale": [
             1.725,
@@ -235,16 +251,18 @@
             "face_width": 0.53515625,
             "shell_width": 0.60375,
             "width_reduction": 0.2499999999999999,
-            "forehead_depth_shift": -0.0015275846860088593
+            "forehead_depth_shift": -0.0015275846860088593,
+            "brow_lift": 0,
+            "tucked_vertices": 8
           },
           "front": "-Y"
         },
         {
           "code": "ELF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3246,
+          "triangles": 3493,
+          "stock_face_triangles": 43,
           "head_bone": 13,
           "fit_scale": [
             1.5230320521763392,
@@ -261,16 +279,18 @@
             "face_width": 0.4205322265625,
             "shell_width": 0.5330612182617187,
             "width_reduction": 0.2499999999999999,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 4
           },
           "front": "-Y"
         },
         {
           "code": "HIM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3255,
+          "triangles": 3507,
+          "stock_face_triangles": 57,
           "head_bone": 17,
           "fit_scale": [
             1.7737583705357145,
@@ -287,16 +307,18 @@
             "face_width": 0.5748291015625,
             "shell_width": 0.6208154296875,
             "width_reduction": 0.22880070846273282,
-            "forehead_depth_shift": -0.029730506470779655
+            "forehead_depth_shift": -0.029730506470779655,
+            "brow_lift": 0,
+            "tucked_vertices": 6
           },
           "front": "-Y"
         },
         {
           "code": "HIF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3249,
+          "triangles": 3499,
+          "stock_face_triangles": 49,
           "head_bone": 13,
           "fit_scale": [
             1.4441685267857145,
@@ -313,21 +335,23 @@
             "face_width": 0.468017578125,
             "shell_width": 0.505458984375,
             "width_reduction": 0.20392967345643997,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 5
           },
           "front": "-Y"
         },
         {
           "code": "DAM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3268,
+          "triangles": 3507,
+          "stock_face_triangles": 57,
           "head_bone": 17,
           "fit_scale": [
             1.691188267299107,
             2.4189838610197367,
-            2.572745424937965
+            2.821372083650458
           ],
           "fit_shift": [
             0.0029296875,
@@ -339,16 +363,18 @@
             "face_width": 0.460205078125,
             "shell_width": 0.5919158935546874,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.023,
+            "tucked_vertices": 10
           },
           "front": "-Y"
         },
         {
           "code": "DAF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3279,
+          "triangles": 3508,
+          "stock_face_triangles": 58,
           "head_bone": 13,
           "fit_scale": [
             1.727427455357143,
@@ -365,16 +391,18 @@
             "face_width": 0.559814453125,
             "shell_width": 0.604599609375,
             "width_reduction": 0.12230442757019688,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 16
           },
           "front": "-Y"
         },
         {
           "code": "HAM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3244,
+          "triangles": 3495,
+          "stock_face_triangles": 45,
           "head_bone": 17,
           "fit_scale": [
             1.4223214285714287,
@@ -391,16 +419,18 @@
             "face_width": 0.4609375,
             "shell_width": 0.49781250000000005,
             "width_reduction": 0.20791679210651526,
-            "forehead_depth_shift": -0.00444013845181962
+            "forehead_depth_shift": -0.00444013845181962,
+            "brow_lift": 0,
+            "tucked_vertices": 7
           },
           "front": "-Y"
         },
         {
           "code": "HAF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3287,
+          "triangles": 3530,
+          "stock_face_triangles": 80,
           "head_bone": 13,
           "fit_scale": [
             1.3100542340959822,
@@ -417,21 +447,23 @@
             "face_width": 0.3934326171875,
             "shell_width": 0.45851898193359375,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 14
           },
           "front": "-Y"
         },
         {
           "code": "DWM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3264,
+          "triangles": 3504,
+          "stock_face_triangles": 54,
           "head_bone": 13,
           "fit_scale": [
             3.149748883928572,
             4.297870836759868,
-            3.6335152372828783
+            4.564794352720927
           ],
           "fit_shift": [
             -0.0335693359375,
@@ -443,16 +475,18 @@
             "face_width": 1.020751953125,
             "shell_width": 1.1024121093750001,
             "width_reduction": 0.23831147471850866,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.061,
+            "tucked_vertices": 2
           },
           "front": "+X"
         },
         {
           "code": "DWF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3253,
+          "triangles": 3499,
+          "stock_face_triangles": 49,
           "head_bone": 13,
           "fit_scale": [
             3.3147321428571432,
@@ -469,21 +503,23 @@
             "face_width": 1.07421875,
             "shell_width": 1.16015625,
             "width_reduction": 0.12970220871030358,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 4
           },
           "front": "+X"
         },
         {
           "code": "TRM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3267,
+          "triangles": 3524,
+          "stock_face_triangles": 74,
           "head_bone": 4,
           "fit_scale": [
             5.316624232700893,
             6.892700195312499,
-            4.206609607630273
+            4.542431383029328
           ],
           "fit_shift": [
             -0.00048828125,
@@ -495,21 +531,23 @@
             "face_width": 1.55810546875,
             "shell_width": 1.8608184814453124,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.019,
+            "tucked_vertices": 4
           },
           "front": "+X"
         },
         {
           "code": "TRF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3268,
+          "triangles": 3534,
+          "stock_face_triangles": 84,
           "head_bone": 4,
           "fit_scale": [
             3.727713448660714,
             5.0987805818256575,
-            3.5347685328784118
+            3.7278441250104257
           ],
           "fit_shift": [
             0.013916015625,
@@ -521,21 +559,23 @@
             "face_width": 1.142578125,
             "shell_width": 1.3046997070312498,
             "width_reduction": 0.2500000000000001,
-            "forehead_depth_shift": 0.06936970389367475
+            "forehead_depth_shift": 0.06936970389367475,
+            "brow_lift": 0.013,
+            "tucked_vertices": 7
           },
           "front": "+X"
         },
         {
           "code": "OGM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3259,
+          "triangles": 3519,
+          "stock_face_triangles": 69,
           "head_bone": 4,
           "fit_scale": [
             4.320452008928572,
             5.837627210115131,
-            3.4941793967121586
+            3.7878079174442725
           ],
           "fit_shift": [
             -0.0072021484375,
@@ -547,21 +587,23 @@
             "face_width": 1.400146484375,
             "shell_width": 1.512158203125,
             "width_reduction": 0.07775461584276344,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.02,
+            "tucked_vertices": 4
           },
           "front": "+X"
         },
         {
           "code": "OGF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3256,
+          "triangles": 3507,
+          "stock_face_triangles": 57,
           "head_bone": 4,
           "fit_scale": [
             5.184542410714286,
             5.215518349095395,
-            3.721963205645161
+            4.222395233294931
           ],
           "fit_shift": [
             -0.018798828125,
@@ -573,16 +615,18 @@
             "face_width": 1.68017578125,
             "shell_width": 1.81458984375,
             "width_reduction": 0.0934078198661924,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.032,
+            "tucked_vertices": 9
           },
           "front": "+X"
         },
         {
           "code": "HOM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3242,
+          "triangles": 3496,
+          "stock_face_triangles": 46,
           "head_bone": 13,
           "fit_scale": [
             2.5485142299107144,
@@ -599,16 +643,18 @@
             "face_width": 0.79248046875,
             "shell_width": 0.8919799804687499,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 2
           },
           "front": "+X"
         },
         {
           "code": "HOF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3240,
+          "triangles": 3484,
+          "stock_face_triangles": 34,
           "head_bone": 13,
           "fit_scale": [
             3.4133605957031246,
@@ -625,21 +671,23 @@
             "face_width": 0.837646484375,
             "shell_width": 1.1946762084960936,
             "width_reduction": 0.2500000000000001,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 0
           },
           "front": "+X"
         },
         {
           "code": "GNM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3320,
+          "triangles": 3560,
+          "stock_face_triangles": 110,
           "head_bone": 13,
           "fit_scale": [
             4.008374895368303,
             4.057376259251645,
-            3.0985867710918114
+            3.541242024104927
           ],
           "fit_shift": [
             -6.103515625e-05,
@@ -651,16 +699,18 @@
             "face_width": 0.9754638671875,
             "shell_width": 1.402931213378906,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0.034,
+            "tucked_vertices": 16
           },
           "front": "+X"
         },
         {
           "code": "GNF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3275,
+          "triangles": 3524,
+          "stock_face_triangles": 74,
           "head_bone": 13,
           "fit_scale": [
             2.902875627790179,
@@ -677,24 +727,26 @@
             "face_width": 0.912353515625,
             "shell_width": 1.0160064697265625,
             "width_reduction": 0.25,
-            "forehead_depth_shift": -0.09651854103989937
+            "forehead_depth_shift": -0.09651854103989937,
+            "brow_lift": 0,
+            "tucked_vertices": 19
           },
           "front": "+X"
         }
       ],
-      "managed_source": "a20eaecaf0bb0e08342d600753fa013dafdc97b18691315245d9f5c1858822b5",
-      "managed_output": "95a14fd148d82cd380e1d55aa2c95de435d4b9b19cc8cb2a2e103aa62992607d"
+      "managed_source": "95a14fd148d82cd380e1d55aa2c95de435d4b9b19cc8cb2a2e103aa62992607d",
+      "managed_output": "46acecb522cf09f21fc51b939731a2fc72e0dd2fd556b8889bfcd2cab2f722d7"
     },
     "global4_chr.s3d": {
       "source_sha256": "a828808b84d44c3abbcfff66aac8706ad18b37bc058b4f95a162e1abb9b0819b",
-      "output_sha256": "82540056e62045d33d87201fa8dcd298d46fc65c5c828fb63072d80d4a0a1458",
+      "output_sha256": "410a86f73dcbe9ee2bbd532fdc89c92eebfd3c8a4327a7ee551343e277344f5f",
       "models": [
         {
           "code": "BAM",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3265,
+          "triangles": 3514,
+          "stock_face_triangles": 64,
           "head_bone": 17,
           "fit_scale": [
             1.754171316964286,
@@ -711,16 +763,18 @@
             "face_width": 0.5684814453125,
             "shell_width": 0.6139599609375,
             "width_reduction": 0.09017465471549624,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 7
           },
           "front": "-Y"
         },
         {
           "code": "BAF",
           "head_material": 90,
-          "vertices": 3838,
-          "triangles": 3440,
-          "stock_face_triangles": 0,
+          "vertices": 3245,
+          "triangles": 3494,
+          "stock_face_triangles": 44,
           "head_bone": 13,
           "fit_scale": [
             1.2459803989955356,
@@ -737,13 +791,15 @@
             "face_width": 0.396728515625,
             "shell_width": 0.43609313964843743,
             "width_reduction": 0.25,
-            "forehead_depth_shift": 0.0
+            "forehead_depth_shift": 0.0,
+            "brow_lift": 0,
+            "tucked_vertices": 3
           },
           "front": "-Y"
         }
       ],
-      "managed_source": "3be6dc0b70b502648045faa0e71f600140c053fe2b772ec77631ce1cb8cf8091",
-      "managed_output": "236c47432584be3875d34e36b7442b63f5194d90d80185662bcbf0b43fecae8d"
+      "managed_source": "236c47432584be3875d34e36b7442b63f5194d90d80185662bcbf0b43fecae8d",
+      "managed_output": "74b87600549d884bc1933f98a94c4c03bec1b4a378c6ef7622f5e2fe93f7fdd9"
     }
   }
 }

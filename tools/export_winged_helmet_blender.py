@@ -8,7 +8,7 @@ scene = bpy.data.scenes['Nightcap Winged Paladin Helmet']
 bpy.context.window.scene = scene
 depsgraph = bpy.context.evaluated_depsgraph_get()
 result = {'schema': 1, 'coordinates': 'X right, -Y front, Z up, meters',
-          'texture': 'humch0301.bmp', 'replace_head': True, 'vertices': [], 'uv': [], 'normals': [], 'triangles': []}
+          'texture': 'humch0301.bmp', 'replace_head': False, 'open_cheeks': True, 'vertices': [], 'uv': [], 'normals': [], 'triangles': []}
 indices = {}
 for source in bpy.data.collections['HELMET - export geometry'].objects:
     obj = source.copy(); obj.data = source.data.copy()
@@ -32,7 +32,8 @@ for source in bpy.data.collections['HELMET - export geometry'].objects:
             if key not in indices:
                 indices[key] = len(result['vertices'])
                 result['vertices'].append(xyz); result['normals'].append(normal)
-                result['uv'].append((tex[0], 1-tex[1]))
+                # Classic WLD and Blender both measure V from the bottom of the bitmap.
+                result['uv'].append((tex[0], tex[1]))
             corners.append(indices[key])
         if len(set(corners)) != 3:
             raise ValueError('Degenerate export triangle')
@@ -43,7 +44,7 @@ for source in bpy.data.collections['HELMET - export geometry'].objects:
     bpy.data.meshes.remove(data)
 result['triangles'].sort(key=lambda p:p[0])
 if len(result['triangles']) > 4096:
-    raise ValueError('Game geometry budget exceeded')
+    raise ValueError('Game geometry budget exceeded: '+str(len(result['triangles'])))
 (out/'helmet-game-mesh.json').write_text(json.dumps(result,separators=(',',':')))
 for obj in scene.objects: obj.select_set(False)
 for obj in bpy.data.collections['HELMET - export geometry'].objects: obj.select_set(True)

@@ -36,7 +36,7 @@ def material(name, color, metallic=0.0, roughness=0.45):
 silver = material('EQ Silver - human plate', (0.58, 0.64, 0.70), 0.72, 0.36)
 gold = material('EQ Gold - human plate', (0.62, 0.39, 0.07), 0.72, 0.3)
 ivory = material('Silver Ivory Wing', (0.87, 0.88, 0.82), 0.27, 0.49)
-shadow = material('Interior Darkened Steel', (0.022, 0.027, 0.033), 0.15, 0.64)
+
 
 def mesh(name, verts, faces, mat, smooth=False):
     data = bpy.data.meshes.new(name)
@@ -53,10 +53,15 @@ def mesh(name, verts, faces, mat, smooth=False):
 
 def tube(name, points, radius, mat, sides=6):
     verts, faces = [], []
+    looped = (Vector(points[0])-Vector(points[-1])).length < 1e-6
+    if looped:
+        points=points[:-1]
     for i, point in enumerate(points):
-        direction = Vector(points[min(i+1,len(points)-1)])-Vector(points[max(i-1,0)])
+        direction = (Vector(points[(i+1)%len(points)])-Vector(points[i-1]) if looped
+                     else Vector(points[min(i+1,len(points)-1)])-Vector(points[max(i-1,0)]))
         direction.normalize()
-        axis = direction.cross(Vector((0, 0, 1)))
+        # Use a stable frame through the cheek's vertical tangent.
+        axis = direction.cross(Vector((0, 1, 0) if name.startswith('05 ') else (0, 0, 1)))
         if axis.length < 0.01:
             axis = direction.cross(Vector((0, 1, 0)))
         axis.normalize()
@@ -68,10 +73,16 @@ def tube(name, points, radius, mat, sides=6):
             for j in range(sides):
                 p=(i-1)*sides+j; q=(i-1)*sides+(j+1)%sides
                 faces.append((p,q,q+sides,p+sides))
-    faces.extend([tuple(reversed(range(sides))),tuple(range(len(verts)-sides,len(verts)))])
+    if looped:
+        start=len(verts)-sides
+        for j in range(sides):
+            nxt=(j+1)%sides
+            faces.append((start+j,start+nxt,nxt,j))
+    else:
+        faces.extend([tuple(reversed(range(sides))),tuple(range(len(verts)-sides,len(verts)))])
     return mesh(name, verts, faces, mat, True)
 
-N=40
+N=28
 # Elliptical dome, including a small flattened crown as in the menu art.
 verts, faces = [], []
 for row in range(10):
@@ -85,124 +96,105 @@ for row in range(10):
             faces.append((p,q,q+N,p+N))
 faces.append(tuple(reversed(range(N))))
 mesh('01 Silver domed crown',verts,faces,silver,True)
-tube('02 Gold brow circlet',[(0.177*math.sin(2*math.pi*j/N),-0.192*math.cos(2*math.pi*j/N),0.238) for j in range(N+1)],.006,gold)
+tube('02 Gold brow circlet',[(0.177*math.sin(2*math.pi*j/N),-0.192*math.cos(2*math.pi*j/N),0.238) for j in range(N+1)],.009,gold)
 
-# Wraparound back and cheek plates; the mask overlaps both front edges.
+# A continuous cheek and nape plate. Its front edge first curls under the
+# eye, then runs down beside the mouth and kicks out at the jaw.
+def depth(x, radius=1):
+    return -.19 * radius * math.sqrt(max(.001, 1-(x/(.175*radius))**2))
+
+def radius_at(z):
+    return 1 + .069 * (max(0, .19-z)/.19)**1.7
+
+def lip(x,z):
+    return (x,depth(x,radius_at(z))-.003,z)
+
+cheek = [(.125,.238),(.115,.200),(.116,.183),(.111,.162),
+         (.090,.142),(.060,.126),(.052,.099),(.055,.052),
+         (.067,.024),(.083,.014)]
+steps=18
 verts,faces=[],[]
-steps=32
-for row in range(2):
+for row,(x,z) in enumerate(cheek):
+    r=radius_at(z)
+    start=math.asin(x/(.175*r))
     for j in range(steps+1):
-        t=math.radians(37+286*j/steps)
-        lower=.037+.015*math.cos(t)
-        radius=1.0 if row==0 else 1.07
-        verts.append((.175*radius*math.sin(t),-.19*radius*math.cos(t),.237 if row==0 else lower))
-for j in range(steps):
-    faces.append((j,j+1,j+steps+2,j+steps+1))
-shell=mesh('03 Flared cheek and neck plates',verts,faces,silver,True)
-solid=shell.modifiers.new('Forged plate thickness','SOLIDIFY');solid.thickness=.005
-tube('04 Gold lower edge',verts[steps+1:],.005,gold)
-for side,j in (('R',0),('L',steps)):
-    tube('05 '+side+' face edge',[verts[j],verts[j+steps+1]],.005,gold)
+        t=j/steps
+        angle=start+(2*math.pi-2*start)*t
+        # Round the bottom corners and lift the rear rim above the collar.
+        lift=(.041*(1-math.exp(-min(t,1-t)*13))-.014*math.sin(math.pi*t)**2)
+        verts.append((.175*r*math.sin(angle),-.19*r*math.cos(angle),
+                      z+lift*((.238-z)/.224)**3))
+        if row and j:
+            v=len(verts)-1
+            faces.append((v-steps-2,v-steps-1,v,v-1))
+shell=mesh('03 Silver cheek and neck plates',verts,faces,silver,True)
+solid=shell.modifiers.new('Rolled plate thickness','SOLIDIFY')
+solid.thickness=.004
+tube('04 Gold lower edge',verts[-steps-1:],.008,gold,6)
 
-# Closed mask. Rows follow the cheek guard flare. The centre keel runs
-# from the arched brow to a point below the rolled lower rim.
-def mask_y(x,z):
-    return -.216 + .052*(abs(x)/.112)**1.45 + .016*abs(z-.148)/.148
+# The two arch rims are open at the bottom. Keep the wearer visible all
+# the way from the bridge to the chin, including the stock facial texture.
+arch=[(.008,.182),(.010,.200),(.017,.215),(.029,.226),(.043,.232),
+      (.059,.234),(.078,.232),(.096,.226),(.108,.217),(.115,.200)]
+for sign,side in ((-1,'Left'),(1,'Right')):
+    points=[lip(sign*x,z) for x,z in arch+cheek[2:]]
+    points.append((points[-1][0]+sign*.005,points[-1][1]+.006,points[-1][2]+.001))
+    tube('05 '+side+' gold eye and cheek edging',points,.0063,gold,5)
+    # Fill only the little spandrels between the arched rim and circlet.
+    top=arch+[(.123,.207),(.133,.227)]
+    verts,faces=[],[]
+    for j,(x,z) in enumerate(top):
+        verts.extend([lip(sign*x,z),lip(sign*x,.240)])
+        if j:faces.append((2*j-2,2*j,2*j+1,2*j-1))
+    trim=mesh('06 '+side+' gold brow',verts,faces,gold,True)
+    trim.modifiers.new('Gold thickness','SOLIDIFY').thickness=.004
 
-def embossed(name, verts, faces, mat, perimeter, depth):
-    # Close the relief back into the supporting plate so its profile remains
-    # solid from below and at grazing angles. Keep the front's crisp facets.
-    n=len(verts)
-    verts=list(verts)+[(x,y+depth,z) for x,y,z in verts[:perimeter]]
-    walls=[(i,n+i,n+(i+1)%perimeter,(i+1)%perimeter) for i in range(perimeter)]
-    return mesh(name,verts,faces+walls+[tuple(reversed(range(n,n+perimeter)))],mat)
+# Compact gold bridge. The tip ends above the wearer's mouth.
+def relief(name,outline,point,back,material):
+    n=len(outline)
+    vertices=outline+[point]+[(x,y+back,z) for x,y,z in outline]
+    faces=[(i,(i+1)%n,n) for i in range(n)]
+    faces.extend((i,n+1+i,n+1+(i+1)%n,(i+1)%n) for i in range(n))
+    faces.append(tuple(reversed(range(n+1,2*n+1))))
+    return mesh(name,vertices,faces,material)
 
-def panel(name, points, mat, depth=.0):
-    vertices=[(x,mask_y(x,z)-depth,z) for x,z in points]
-    return embossed(name,vertices,[tuple(range(len(vertices)))],mat,len(vertices),depth+.005)
+relief('07 Tapered nasal',[(-.022,-.193,.236),(.022,-.193,.236),
+       (.009,-.198,.189),(.007,-.205,.151),(0,-.208,.143),
+       (-.007,-.205,.151),(-.009,-.198,.189)],(0,-.215,.198),.019,gold)
+# A small diamond at the apex replaces the large forehead sun.
+relief('08 Crown jewel',[(0,-.017,.414),(.028,-.047,.396),
+       (0,-.087,.386),(-.028,-.047,.396)],(0,-.071,.406),.042,gold)
 
-for sign,side in ((-1,'L'),(1,'R')):
-    vertices=[]
-    faces=[]
-    for z,drop in ((.247,0),(.201,0),(.155,0),(.092,0),(.049,.041)):
-        for fx in (0,.19,.50,.79,1,1.18):
-            x=sign*fx*(.104+.009*(.247-z)/.198)
-            h=z-drop*max(0,1-fx**1.5)
-            vertices.append((x,mask_y(x,h),h))
-    for i in range(4):
-        for j in range(5):
-            k=i*6+j
-            faces.append((k,k+6,k+7,k+1))
-    mesh('06 '+side+' sealed visor',vertices,faces,silver)
-    # Dark inset eyes have an opaque backing even with the face removed.
-    def relief(name, points, mat, depth):
-        return panel(name+' '+side,[(x*sign,z) for x,z in points],mat,depth)
-    relief('07 Eye recess',[(.010,.205),(.096,.227),(.091,.195),(.068,.181),(.025,.177)],shadow,.006)
-    relief('07 Eye glint',[(.023,.194),(.084,.210),(.071,.198),(.034,.190)],ivory,.009)
-    relief('07 Swept gold brow',[(0,.224),(.093,.248),(.122,.236),(.091,.225),(.012,.201)],gold,.011)
-    relief('07 Malar flange',[(.021,.168),(.066,.174),(.098,.191),(.093,.165),(.051,.135)],ivory,.006)
-    # Three raked breathing slots. Their upper edge follows the cheek.
-    for j in range(3):
-        x=.023+.023*j
-        z=.040+.012*j
-        relief('07 Vent '+str(j),[(x,z), (x+.009,z+.007), (x+.019,.127+.011*j),
-                                   (x+.007,.120+.011*j)],shadow,.006)
-    rim=[(abs(x)*sign,y-.004,h) for x,y,h in vertices[-6:-1]]
-    tube('07 '+side+' chin piping',rim,.005,gold,5)
-    relief('07 Dawn ray',[(.006,.031),(.018,.138),(.008,.165),(0,.132)],gold,.008)
-# Faceted golden nasal and the eight-ray dawn emblem on the brow.
-embossed('07 Gold central ridge',[(-.023,-.223,.235),(0,-.239,.264),(.023,-.223,.235),
-     (.014,-.232,.157),(0,-.235,.118),(-.014,-.232,.157),(0,-.252,.184)],
-     [(i,(i+1)%6,6) for i in range(6)],gold,6,.060)
-def crown_y(x,z):
-    return -.19*math.sqrt(max(.001,1-(x/.175)**2-((z-.238)/.165)**2))
-for j in range(8):
-    a=j*math.pi/4
-    reach=(.098 if j==0 else .054 if j==4 else .072 if j%2==0 else .052)
-    def ray_point(r,offset,raise_by):
-        x=r*math.sin(a)+offset*math.cos(a)
-        z=.293+r*math.cos(a)-offset*math.sin(a)
-        return (x,crown_y(x,z)-raise_by,z)
-    ray=[ray_point(.014,-.011,.012),ray_point(reach,0,.013),
-         ray_point(.014,.011,.012),ray_point(.028,0,.024)]
-    embossed('08 Dawn star ray '+str(j),ray,[(0,1,3),(1,2,3),(2,0,3)],gold,3,.030)
-def medallion(name,centre,u,v,radius,mat):
-    axis=Vector(u).cross(Vector(v)).normalized()
-    points=[Vector(centre)+radius*(Vector(u)*math.cos(i*math.pi/6)+
-            Vector(v)*math.sin(i*math.pi/6)) for i in range(12)]
-    points.append(Vector(centre)+axis*radius*.38)
-    embossed(name,points,[(i,(i+1)%12,12) for i in range(12)],mat,12,.013 if mat==ivory else .048)
-medallion('08 Sun bezel',(0,-.209,.293),(1,0,0),(0,0,1),.030,gold)
-medallion('08 Light well',(0,-.218,.293),(1,0,0),(0,0,1),.017,ivory)
-
-# A compact fan of six forged feathers. Each has a raised spine and two
-# beveled faces. Stagger the tips backward and outward from the temple.
-for sign,side in ((-1,'L'),(1,'R')):
-    tube('09 '+side+' gold socket',[(sign*.168,0,.226),(sign*.194,0,.274),
-                                   (sign*.204,.014,.318)],.022,gold,8)
-    medallion('09 '+side+' temple boss',(sign*.184,-.030,.256),(1,0,0),(0,0,1),.035,gold)
-    medallion('09 '+side+' stud',(sign*.184,-.044,.256),(1,0,0),(0,0,1),.018,ivory)
-    for f in range(6):
+# Long, white primary feathers curl inward near the tip. Secondary feathers
+# peel away successively lower down. Each is solid from all camera angles.
+for sign,side in ((-1,'Left'),(1,'Right')):
+    tube('09 '+side+' wing socket',[(sign*.164,-.022,.235),
+         (sign*.185,-.015,.248),(sign*.204,-.006,.283)],.018,gold,8)
+    for f in range(10):
         verts,faces=[],[]
-        for row in range(8):
-            t=row/7
-            x=.187+.002*f + (.045+.014*f)*t + .023*math.sin(math.pi*t)
-            y=-.009+.004*f + (.052+.033*f)*t*t
-            z=.265+(.370-.043*f)*t
-            width=(.014+.004*f)*(1-t**5)+.014*math.sin(math.pi*t)
-            # Diamond section, tapered to a single tip.
-            if row==7:
+        h=1-.079*f
+        for row in range(7):
+            t=row/6
+            u=h*t
+            spread=(.018*f+.020)*t**1.7
+            x=.179+.079*math.sin(math.pi*.91*u)+spread*.64
+            y=-.024+.052*u+.083*u*u+spread*.90
+            z=.244+.543*u
+            if row==6:
                 verts.append((sign*x,y,z))
-                for j in range(4):faces.append((24+j,24+(j+1)%4,28))
-            else:
-                for dx,dy in ((-.65*width,-width),(.006,-.005),(.65*width,width),(-.006,.005)):
-                    verts.append((sign*(x+dx),y+dy,z))
-                if row:
-                    for j in range(4):
-                        k=(row-1)*4+j;l=(row-1)*4+(j+1)%4
-                        faces.append((k,l,l+4,k+4))
+                for j in range(4):faces.append((20+j,20+(j+1)%4,24))
+                continue
+            width=(.017+.022*math.sin(math.pi*t**1.24))*(1-t**7)
+            for dx,dy in ((-.80*width,-.6*width),(.005,-.006),
+                          (.80*width,.6*width),(-.005,.006)):
+                verts.append((sign*(x+dx),y+dy,z))
+            if row:
+                for j in range(4):
+                    k=(row-1)*4+j
+                    l=(row-1)*4+(j+1)%4
+                    faces.append((k,l,l+4,k+4))
         faces.append((3,2,1,0))
-        mesh('10 '+side+' pinion '+str(f),verts,faces,ivory)
+        mesh('10 '+side+' white feather %02d'%(f+1),verts,faces,ivory)
 for obj in collection.objects:
     bm = bmesh.new(); bm.from_mesh(obj.data)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
@@ -223,7 +215,7 @@ for obj in collection.objects:
 # Reuse the unchanged stock human plate bitmap. Small coherent UV patches
 # provide its silver, gold and pale metal, without painting replacement art.
 image=bpy.data.images.load(str(OUT/'source-textures/humch0301.bmp'),check_existing=True)
-for mat in (silver,gold,ivory,shadow):
+for mat in (silver,gold,ivory):
     tex=mat.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
     tex.interpolation='Closest'
     mat.node_tree.links.new(tex.outputs['Color'],mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
@@ -232,11 +224,9 @@ for obj in collection.objects:
     mat=obj.data.materials[0]
     for loop in obj.data.loops:
         x,y,z=obj.data.vertices[loop.vertex_index].co
-        if mat==shadow:u,v=27.5/64,115.5/128
-        elif mat==gold:u,v=(10+3*math.sin(24*x))/64,(3+1.4*math.sin(30*z))/128
-        elif mat==ivory:u,v=(4+7*y)/64,(16+17*z)/128
-        elif obj.name.startswith('06 '):u,v=(6+15*abs(x)/.14)/64,(14+27*abs(.23-z)/.24)/128
-        else:u,v=.035+.25*(x+.3)/.6,.20+.20*z/1.1
+        if mat==gold:u,v=(9.7+.57*math.sin(31*x))/64,(2.7+.63*math.sin(57*z))/128
+        elif mat==ivory:u,v=(5.5+.65*math.sin(20*y))/64,(21.5+1.2*math.sin(17*z))/128
+        else:u,v=(14+29*x)/64,(39+8*math.cos(13*z))/128
         layer.data[loop.index].uv=(u,1-v)
 
 # Visible studio, intentionally separate from export geometry.
@@ -245,7 +235,7 @@ def studio_obj(name,data,location):
 def aim(obj,target):
     obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
 cam=studio_obj('Helmet inspection camera',bpy.data.cameras.new('Helmet inspection camera'),(1.65,-2.9,1.3))
-cam.data.type='ORTHO';cam.data.ortho_scale=.83;aim(cam,(0,0,.32));scene.camera=cam
+cam.data.type='ORTHO';cam.data.ortho_scale=.97;aim(cam,(0,0,.40));scene.camera=cam
 for name,loc,power,size in [('Key',(-1.4,-2,2.3),160,2),('Fill',(1.5,-1.1,.8),100,1.8),('Rim',(0,1.4,1.8),230,1.4)]:
     data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=size
     obj=studio_obj(name,data,loc);aim(obj,(0,0,.5))
@@ -263,7 +253,7 @@ bpy.context.view_layer.objects.active=shell
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         area.spaces.active.region_3d.view_distance=1.2
-        area.spaces.active.region_3d.view_location=(0,0,.32)
+        area.spaces.active.region_3d.view_location=(0,0,.40)
         area.spaces.active.region_3d.view_rotation=cam.rotation_euler.to_quaternion()
         area.spaces.active.shading.type='MATERIAL'
 image.pack()

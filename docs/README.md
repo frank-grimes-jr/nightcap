@@ -1,6 +1,7 @@
 # Nightcap documentation
 
-- [Winged Helm of the Dawn artwork and Classic wear checks](helmets/dawn-mask.md)
+- [White wings and open Dawn helm](helmets/dawn-white-wings.md)
+- [Closed Dawn mask and earlier fit checks](helmets/dawn-mask.md)
 
 - [Ascended Vigil helm and in-game checks](quests/camil-chapterhouse/ascended.md)
 

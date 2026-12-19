@@ -135,6 +135,37 @@ def snug_fit(w, code, face, head_bone, scale, shift):
                 forehead_depth_shift=shift[1]-previous_depth_shift)
 
 
+# Eye heights vary relative to the stock skull, particularly for bearded
+# dwarves. Extend the cheek plates to lift the brow, keeping the jaw fixed.
+OPEN_BROW_LIFT = {
+    'DWM': .061, 'GNM': .034, 'OGF': .032, 'OGM': .020,
+    'DAM': .023, 'TRM': .019, 'TRF': .013, 'HUF': .009,
+}
+
+
+def fit_open_cheeks(code, face, scale, shift):
+    """Keep hidden ear, hair and beard tips within this HE90 shell only."""
+    lift = OPEN_BROW_LIFT.get(code, 0)
+    scale[2] *= 1 + lift/.238
+    tucked = 0
+    for i, vertex in enumerate(face['vertices']):
+        xyz = from_native_axes(code, vertex)
+        x, y, z = ((p-d)/s for p,d,s in zip(xyz,shift,scale))
+        # The inner plate is a faceted ellipse. Leave room for plate
+        # thickness, chord error and the transition to the domed crown.
+        radial = (x/.175)**2 + (y/.19)**2
+        allowance = .87 - (max(0,z-.238)/.165)**2
+        if radial <= allowance:
+            continue
+        if allowance <= 0:
+            raise ValueError('Exposed crown on ' + code)
+        ratio = math.sqrt(allowance/radial)
+        local = (x*ratio, y*ratio, z)
+        face['vertices'][i] = to_native_axes(code,[d+p*s for d,p,s in zip(shift,local,scale)])
+        tucked += 1
+    return dict(brow_lift=lift, tucked_vertices=tucked)
+
+
 def add_helmet(raw, game, codes, head_material=HEAD_MATERIAL, fit_function=snug_fit):
     if struct.unpack_from('<I',raw,4)[0] != 0x15500:
         raise ValueError('Only pinned Classic WLD is supported')
@@ -225,6 +256,8 @@ def add_helmet(raw, game, codes, head_material=HEAD_MATERIAL, fit_function=snug_
         shift=[(highs[0]+lows[0])/2,(highs[1]+lows[1])/2,lows[2]]
         if code in ('HIM','ELM'):scale=[2.3]*3;shift=[0,-.03,-.19]
         fit=fit_function(w,code,m,head_bone,scale,shift)
+        if game.get('open_cheeks') and head_material == HEAD_MATERIAL:
+            fit.update(fit_open_cheeks(code,m,scale,shift))
         if game.get('replace_head',False):
             # A fully enclosed helm replaces the selected head variant. Keeping
             # the face surface underneath causes clipping on wide Classic heads.

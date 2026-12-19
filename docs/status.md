@@ -1,3 +1,11 @@
+## December 19, 2026 - White wings and open Dawn helm
+
+Approved for production from test 675836480. Game build 2026121904
+restores the Classic face inside gold arches and silver cheek guards.
+White feathers curve inward on both sides. The two character archives
+carry all 24 fits. No changes to item 990500, player data or Camil.
+[Previews, tests and in-game checks](helmets/dawn-white-wings.md).
+
 ## December 19, 2026 - East Commonlands market candidate
 
 The [rotating market](economy/tunnel-market.md) covers 16 traders, 14 Classic
