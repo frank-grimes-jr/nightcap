@@ -29,6 +29,46 @@ def entry(item=1, chance=50, multiplier=1, **extra):
 
 
 class LootModelTests(unittest.TestCase):
+    def test_scripted_heart_has_no_invented_location(self):
+        raw = capture_fixture()
+        raw.update(era=1)
+        raw['zones'][0].update(zoneidnumber=91,short_name='skyfire')
+        raw['npcs'][0].update(id=91090,loottable_id=1068)
+        raw['tables'][0].update(id=1068)
+        raw['links'][0].update(loottable_id=1068,lootdrop_id=22277,mindrop=1,droplimit=1)
+        raw['entries'][0].update(item_id=17122,lootdrop_id=22277,chance=100)
+        raw['drops'][0].update(id=22277)
+        raw['items'][0].update(id=17122,slots=0,bagslots=2)
+        raw['items'].append(raw['items'][0] | {'id':217122})
+        index,details=project(raw)
+        self.assertEqual(set(details),{'17122'})
+        self.assertEqual(index['items'][0]['dragon_rates'],{91090:100})
+        self.assertEqual(details['17122']['sources'][0]['locations'],[])
+        raw['zones'][0]['zoneidnumber']=90
+        self.assertFalse(project(raw)[1])
+        raw['zones'][0]['zoneidnumber']=91
+        raw['era']=0
+        self.assertFalse(project(raw)[1])
+
+    def test_dragon_material_and_bonus_require_exact_source(self):
+        raw=capture_fixture()
+        raw.update(era=1)
+        raw['zones'][0]['zoneidnumber']=89
+        raw['npcs'][0].update(id=89154,loottable_id=331)
+        raw['spawn_entries'][0]['npcID']=89154
+        raw['tables'][0].update(id=331)
+        raw['links'][0].update(loottable_id=331)
+        raw['items'][0].update(slots=0)
+        raw['items'].extend([raw['items'][0] | {'id':i} for i in [7731,59904]])
+        self.assertEqual(set(project(raw)[1]),{'1'})
+        raw['spawns'][0]['id']=18439
+        index,details=project(raw)
+        self.assertEqual(set(details),{'1','7731','59904'})
+        self.assertAlmostEqual(details['7731']['sources'][0]['rate'][0],20)
+        self.assertAlmostEqual(details['59904']['sources'][0]['rate'][0],20)
+        raw['zones'][0]['zoneidnumber']=90
+        self.assertFalse(project(raw)[1])
+
     def test_peak_roster_uses_saved_public_condition_then_default(self):
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)

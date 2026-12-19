@@ -1,3 +1,12 @@
+## December 19, 2026 - Kunark dragon guide and Loot Finder published
+
+The [live wiki update](items/kunark-dragon-loot/README.md#public-wiki-and-loot-finder)
+adds 17 selectable encounters and shows per-kill rates for each quality.
+The reader includes dragon spells and quest materials, filters inactive
+Peak spawns and corrects Heartscale to 20%. Verified 1,236 rates, all
+661 site files, rollback and the existing automatic refresh service.
+No game restart, launcher change or new player data access.
+
 ## December 19, 2026 - Kunark dragon loot live on OVH
 
 Main 429d43c4b adds 43 weighted entries, limits duplicate quest drops,
@@ -5,7 +14,7 @@ accepts all four Impure Hearts and matches regular Trakanon across Sebilis.
 The zone build and SQL are live. Zero players at maintenance. The stopped
 backup, 32 protected checks and all 12 zone workers passed verification.
 Use fresh spawns. No client update. [Release and live QA](items/kunark-dragon-loot/README.md).
-Owner testing and public wiki publication remain open.
+Owner testing remains open. The public guide is now live.
 
 ## December 19, 2026 - Fiery Defender flames live for visual QA
 

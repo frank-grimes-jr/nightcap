@@ -7,11 +7,26 @@ are separate. Never treat database chance weights as per-kill probabilities.
 from collections import defaultdict
 import math
 
-# Wearable items and containers in the native public single-roll lists.
-# Non-equipment materials are excluded from the directory. Their first-hit
-# probability and the weights of the remaining picks do not change.
+# Exact stock NPC, zone and table. Scripted bosses have no ordinary spawn
+# point. Keep their loot distinct from NPCs with the same display name.
+DRAGONS = {
+    94009: (94,4535), 86014: (86,3138), 91093: (91,4475),
+    89154: (89,331), 96089: (96,14255),
+    **{npc: (108,87652+i) for i,npc in enumerate((108509,108510,108511,108512,108513,108517))},
+    83249: (83,110009), 89181: (89,13355), 91090: (91,1068),
+    91097: (91,14444), 91193: (91,110059), 96073: (96,110127),
+}
+TRIGGERS = {
+    83249: 'a dire leech', 89181: 'An Undead Bard', 91090: 'Zordak Ragefire',
+    91097: 'Dragon Trigger', 91193: 'Dry Sapara', 96073: 'Dolgin Codslayer',
+}
+
+# Capping repeated materials does not change the probability of the first hit.
 KUNARK_SINGLE = {
     (89,89154,331,766), (91,91090,1068,22277),
+    (83,83249,110009,175024), (89,89181,13355,22076), (91,91097,14444,23064),
+    (91,91193,110059,175187), (96,96073,110127,176170), (96,96089,14255,22643),
+    (108,108517,87657,4877),
     (102,102112,1128,990100), (89,89154,331,990101), (91,91093,4475,990102),
     *((108,npc,87652+i,990103+i) for i,npc in enumerate((108509,108510,108511,108512,108513,108517))),
 }
@@ -142,9 +157,21 @@ def project(raw):
                 'path':s['pathgrid'], 'condition':s['_condition'], 'condition_value':s['cond_value'],
                 'entry_filter':e['condition_value_filter'], 'min_time':e['min_time'], 'max_time':e['max_time'],
                 'spawn_weight':e['chance'], 'version':s['version']})
+    if era >= 1:
+        for npc_id in TRIGGERS:
+            for key,z in zones.items():
+                if (z['zoneidnumber'], npcs.get(npc_id,{}).get('loottable_id')) == DRAGONS[npc_id]:
+                    locations.setdefault((npc_id,key), [])
     found = defaultdict(list)
+    dragons = {}
     for (npc_id, zone_name), points in locations.items():
         npc, zone = npcs[npc_id], zones[zone_name]
+        dragon = era >= 1 and DRAGONS.get(npc_id) == (zone['zoneidnumber'],npc['loottable_id'])
+        name = npc['name'].replace('_',' ').lstrip('#!')
+        if dragon:
+            if npc_id in TRIGGERS:
+                name += ' (' + TRIGGERS[npc_id] + ')'
+            dragons[npc_id] = name
         rules = rules_for(raw, zone)
         tier = [rules['Zone:LootTier'+name+'Chance'] for name in ['Rare','Epic','Legendary']]
         low, high = npc['level'], max(npc['level'], npc.get('maxlevel', 0))
@@ -164,7 +191,8 @@ def project(raw):
                     for e in entries:
                         for target, chance in quality_outputs(items[e['item_id']], items, tier).items():
                             item = items[target]
-                            if not (item['slots'] or item['bagslots']) or item['minstatus'] > 0:
+                            dragon_drop = dragon and table_id == npc['loottable_id']
+                            if not (item['slots'] or item['bagslots'] or dragon_drop) or item['minstatus'] > 0:
                                 continue
                             outputs[target][e['item_id']] = chance
                             if e['trivial_min_level'] or e['trivial_max_level']:
@@ -180,10 +208,16 @@ def project(raw):
                             limit, minimum, attempts = 1, min(1, minimum), min(1, attempts)
                         chance = drop_probability(entries, probabilities, limit, minimum, link['probability'], attempts, 1)
                         misses[target] *= 1-chance
+            # common/kunark_rewards.h gives mutually exclusive 20% bonuses
+            # on the stock Sebilis spawn. Do not apply the zone multiplier.
+            if dragon and npc_id == 89154 and any(p['id']==18439 and p['version']==0 for p in points):
+                for reward in (7731,59904):
+                    if reward in items and items[reward]['minstatus']==0:
+                        misses[reward] *= .8
             by_level.append({item:1-miss for item, miss in misses.items() if miss < 1})
         for target in set().union(*(set(row) for row in by_level)):
             chances = [r.get(target,0)*100 for r in by_level]
-            found[target].append({'npc_id':npc_id, 'npc':npc['name'].replace('_',' ').lstrip('#!'),
+            found[target].append({'npc_id':npc_id, 'npc':name,
                 'level':[low,high], 'zone':zone_name, 'zone_name':zone['long_name'],
                 'zone_id':zone['zoneidnumber'], 'rate':[min(chances),max(chances)],
                 'locations':points, 'looter_levels':sorted(restrictions[target])})
@@ -193,11 +227,15 @@ def project(raw):
         item['sources'] = sorted(sources,key=lambda s:(-s['rate'][1],s['zone'],s['npc']))
         item['era'] = era
         details[str(item_id)] = item
+        rates = {s['npc_id']:s['rate'][1] for s in sources if s['npc_id'] in dragons and
+                 (s['zone_id'],npcs[s['npc_id']]['loottable_id'])==DRAGONS[s['npc_id']]}
         index.append({k:item[k] for k in ['id','name','classes','slots','reqlevel','reclevel','ac','hp','mana','damage','delay','bagslots']} |
+                     ({'dragon_rates':rates} if rates else {}) |
                      {'zones':sorted({s['zone'] for s in sources}), 'sources':len(sources), 'best_rate':max(s['rate'][1] for s in sources)})
     return {'schema':1,'captured_at':raw['captured_at'],'era':era,'era_name':raw['era_name'],
             'refresh_minutes':15,'items':index, 'zones':{z:zones[z]['long_name'] for z in sorted({s['zone'] for ss in found.values() for s in ss})},
-            'scope':'Database loot on public version-0 spawns, including applicable global loot and ordinary quality upgrades. Quest hand-ins, scripted spawns, Hunt and dungeon completion rewards use their separate guides.'}, details
+            'dragons':dragons, 'max_level':int(rules_for(raw,{}).get('Character:MaxLevel',50)),
+            'scope':'Public equipment and bags, plus Kunark dragon drops, named quest encounters and the regular Trakanon bonus. Each rate is for at least one copy of that quality per fresh kill.'}, details
 
 
 def matching_globals(rows, npc, zone, allowed, level):

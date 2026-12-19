@@ -2,8 +2,8 @@
 
 **Live on OVH for owner testing.** [Release record](production.json).
 Main 429d43c4b contains just the tested dragon patch from integration
-006de1ac6. No unrelated dev features, LocalDev edits, client update or
-public wiki publication. In-game acceptance remains open.
+006de1ac6. The game release left LocalDev and the client unchanged.
+The public guide and Loot Finder are now live. In-game acceptance remains open.
 
 At 15:11:43 UTC, admissions reopened on kunark-dragon-loot-20261219-v2.
 The first preflight stopped before maintenance because the earlier Hate
@@ -170,18 +170,55 @@ Check optional items over multiple kills. One miss cannot establish absence.
    spell, one set of green scales on Hoshkar and at most one trophy per
    kill. Keep Phara Dar's original gear and the existing seal requirements.
 
-## Wiki review after the OVH deployment
+## Public wiki and Loot Finder
 
-Run [the staging script](../../../tools/kunark_dragon_guide.py) on the private
-Fiery Defender guide, then stage the matching capture and model. Twelve
-articles cover raids, classes, equipment, epics, dungeon modes, home,
-Features and Recent changes. The Loot Finder reads the public Peak condition
-and models dedicated rolls and the normal Heart. No changed commands, item
-stats, zone identities or launcher versions. Refresh the generated catalog
-from the matching live release before an authorized wiki publication. The draft remains private.
+[Kunark dragon loot](https://wiki.nightcapgame.org/kunark-raids.html#dragon-loot)
+and the [Severilous filter](https://wiki.nightcapgame.org/loot-finder.html?dragon=94009&sort=rate)
+are live in 20261219-kunark-dragon-loot-v1. See [publication evidence](wiki-public.json).
+This update followed 20261217-recall-v1. All 661 predecessor files reproduced
+before editing. It excludes private travel, Hole, Grind, client and Reliquary
+drafts. Thirteen articles, the article directory, search and the JS bundle
+changed. Other HTML changes only update the shared asset version. No changes
+to static equipment values, commands, zone identifiers or the launcher.
 
-The private build produced 654 pages. Five Node suites and 35 Linux loot
-tests passed. The same three language failures reproduced before and after
-(two existing QA labels and one long equipment instruction). The refresh
-check against the source including working edits still requests review
-back to October 24. No ledger advance or public publication.
+The reader selects the active Peak roster from the public saved conditions,
+falling back to the configured defaults. It models the stock Trakanon bonus,
+the trophy and quest roll limits, and the ordinary Impure Heart. It includes
+six distinct quest summons without inventing static locations or respawn times.
+A dragon selection filters and sorts by that encounter's rate for each exact
+quality. Different sources can have different chances. Reset clears the
+selection. Kunark defaults to level 60. The location display uses half the
+variance interval on either side, matching spawn2.cpp.
+
+All 817 base encounter/item pairs from the native simulation appeared, plus
+Trakanon's two bonus choices. Each calculated base rate was within 1.18
+percentage points of the 20,000-kill sample for that NPC. The public snapshot
+had 10,253 items, 514 dragon items across qualities, 17 encounters and 1,236
+rates. New captures can change the snapshot ID and catalog size.
+
+For reproduction use a clean copy of the Recall release source. Apply
+[the guide script](../../../tools/kunark_dragon_guide.py) to its wiki directory,
+then overlay the nine files in source_sha256_lf from this checkout's wiki.
+The public build retains the newer Kunark templates. Do not publish the
+older main mirror alone. Private source and manifest are retained in
+artifacts/kunark-dragon-fix-20261219/publication under stage/wiki and
+20261219-kunark-dragon-loot-v1.tar.json. Base future publications on this
+verified source. Run check_refresh.py with the actual source and local edits.
+The October 24 source review backlog remains open.
+
+Five Node suites, 53 Linux checks and the static page, URL, bookmark and
+numeric catalog checks passed. The old long Kunark equipment instruction
+was split. Two pre-existing language checks still flag Combat and its
+search entry. Those words are unchanged. Chrome verified the new controls
+and 12 public layouts. HTTPS checks covered 662 site routes, 514 dragon
+details and eight private exclusions. Publication rehearsed the inverse
+and verified private downloads, service identities and configuration.
+
+For rollback, first verify the current release, reader hashes and active
+data. Use the existing guarded wiki updater with the retained Recall package
+and an unused release name. Restore the two prior reader files only with
+the refresh idle and its lock held. The private release directory
+/opt/nightcap/releases/wiki-kunark-dragon-loot-20261219-v1/reader-before
+contains the exact originals. Run the service and verify the resulting index
+and details. Avoid reverting a newer reader or pointing to a pruned snapshot.
+The timer, web configuration and game remain independent.

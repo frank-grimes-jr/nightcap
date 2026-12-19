@@ -1,0 +1,81 @@
+{
+  "result": "PASS",
+  "release": "20261219-kunark-dragon-loot-v1",
+  "previous_release": "20261217-recall-v1",
+  "files": 661,
+  "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+  "rollback_rehearsed": true,
+  "private_downloads_preserved": true,
+  "service_ids_start_times_preserved": true,
+  "nginx_reload_required": false,
+  "utc": "2026-12-19T15:28:31.938702+00:00",
+  "loot": {
+    "snapshot": "42b3b61e83d209d5",
+    "items": 10253,
+    "dragons": 17,
+    "dragon_items": 514,
+    "rates": 1236,
+    "capture": "2026-12-19T15:27:07.587631+00:00"
+  },
+  "data": {
+    "snapshot": "42b3b61e83d209d5",
+    "items": 10253,
+    "dragons": 17,
+    "dragon_items": 514,
+    "rates": 1236,
+    "capture": "2026-12-19T15:27:07.587631+00:00",
+    "previous": "431b312c9c47a89a",
+    "reader": {
+      "loot_capture.py": "eb44f74ee7a1ad94e5274be74e7604a246db90cd99d1b197eb5c9d9f608ec49d",
+      "loot_model.py": "53b54dc96f792528c979d0c577c459f8d52255915cffbcf0162a56763910b457"
+    },
+    "verified": "2026-12-19T15:28:09.572690+00:00",
+    "services_preserved": true
+  },
+  "public": {
+    "site": 662,
+    "denied": 8,
+    "item_pages": 514,
+    "snapshot": "42b3b61e83d209d5",
+    "rates": 1236,
+    "items": 10253,
+    "captured_at": "2026-12-19T15:27:07.587631+00:00",
+    "checked": "2026-12-19T15:29:35.582483+00:00"
+  },
+  "delta": {
+    "meaningful": [
+      "all-pages.html",
+      "assets/search.js",
+      "dungeon-modes.html",
+      "features.html",
+      "index.html",
+      "kunark-brd.html",
+      "kunark-clr.html",
+      "kunark-dru.html",
+      "kunark-epics.html",
+      "kunark-equipment.html",
+      "kunark-raids.html",
+      "kunark-war.html",
+      "kunark.html",
+      "loot-finder.html",
+      "recent-changes.html",
+      "search-index.json"
+    ],
+    "changed": 656,
+    "total": 661
+  },
+  "game": "429d43c4bc9c6d6a5e79810cfebfcc1e052ef4d6",
+  "browser": "Live Chrome confirmed the 17 links, selected rates, filtering, detail, return and reset. 12 layout checks.",
+  "editorial": "Two inherited label checks still flag Combat and its search entry. October 24 review backlog retained.",
+  "source_sha256_lf": {
+    "loot_capture.py": "eb44f74ee7a1ad94e5274be74e7604a246db90cd99d1b197eb5c9d9f608ec49d",
+    "loot_model.py": "53b54dc96f792528c979d0c577c459f8d52255915cffbcf0162a56763910b457",
+    "loot_refresh.py": "c8188ed7ccb6ce8506b42d2a30287b38a0397037599fcfcfec9659252a7c0bd5",
+    "loot_finder.py": "9d8ae7966fff995599325eb07dad871e83f2a5a35f24d33becec4faa06bf37e7",
+    "assets/loot-finder.js": "db062b79aad2f467cae1401e93ca5cd1603a2432a9f6c3bc6b745f971c23a4a9",
+    "assets/loot-finder-model.js": "ca5616243871abadab01cdc52806b6cd3ed298cbbdacb92f621c209acd597103",
+    "articles/loot-finder.json": "cd7376f9c036f9b018a0b306559607c4ef23bfb133b1e642c6243aa64d6529ee",
+    "test_loot_model.py": "b8baa7f6185f55aa2897d2a1e04187e056ce6622c6a9517c474e9e38a3ce04e1",
+    "test_loot_finder.cjs": "1e48e367c302b2ac76c54055dce951d2f9a7335ee1b02cff6a7ad3b91a551359"
+  }
+}

@@ -1,10 +1,16 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated November 14, 2026.
+Updated December 19, 2026.
 
 ## Current state
 
-The official wiki serves `20261121-cairnwright-v1` over `20261121-visible-ornaments-v1`. The Multiclass guide, Features, Change Log and search index cover the two spells and their client requirement. All 631 HTTPS files and five private exclusions were checked. [Release record](../releases/cairnwright-20261121/README.md)
+The official wiki serves `20261219-kunark-dragon-loot-v1` over
+`20261217-recall-v1`. Use the [source, verification and recovery notes](../items/kunark-dragon-loot/README.md#public-wiki-and-loot-finder).
+The 17 dragon encounters and their item-quality rates are live in Loot Finder.
+
+## November 21, 2026
+
+The official wiki served `20261121-cairnwright-v1` over `20261121-visible-ornaments-v1`. The Multiclass guide, Features, Change Log and search index cover the two spells and their client requirement. All 631 HTTPS files and five private exclusions were checked. [Release record](../releases/cairnwright-20261121/README.md)
 
 ## November 14 title guide snapshot
 

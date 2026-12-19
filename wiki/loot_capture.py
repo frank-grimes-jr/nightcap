@@ -34,10 +34,12 @@ RULES = ['Expansion:CurrentExpansion','Character:MaxLevel','Zone:GlobalLootMulti
 CTE = '''WITH z AS (SELECT short_name FROM zone WHERE version=0 AND min_status=0 AND expansion<=@era),
 s AS (SELECT id,spawngroupID FROM spawn2 WHERE zone IN (SELECT short_name FROM z) AND version IN (0,-1)
       AND (min_expansion=-1 OR min_expansion<=@era) AND (max_expansion=-1 OR max_expansion>=@era)),
-n AS (SELECT id,loottable_id FROM npc_types WHERE id IN (SELECT npcID FROM spawnentry WHERE spawngroupID IN (SELECT spawngroupID FROM s))),
+n AS (SELECT id,loottable_id FROM npc_types WHERE id IN (SELECT npcID FROM spawnentry WHERE spawngroupID IN (SELECT spawngroupID FROM s))
+      UNION SELECT id,loottable_id FROM npc_types WHERE @era>=1 AND id IN (83249,89181,91090,91097,91193,96073)),
 t AS (SELECT loottable_id id FROM n UNION SELECT loottable_id FROM global_loot WHERE enabled=1),
 d AS (SELECT DISTINCT lootdrop_id id FROM loottable_entries WHERE loottable_id IN (SELECT id FROM t)),
-i AS (SELECT DISTINCT item_id id FROM lootdrop_entries WHERE lootdrop_id IN (SELECT id FROM d)) '''
+i AS (SELECT DISTINCT item_id id FROM lootdrop_entries WHERE lootdrop_id IN (SELECT id FROM d)
+      UNION SELECT id FROM items WHERE @era>=1 AND id IN (7731,59904)) '''
 SCOPES = {
     'zones':'version=0 AND short_name IN (SELECT short_name FROM z)',
     # The two Peak rosters have different NPC IDs and loot. A saved public

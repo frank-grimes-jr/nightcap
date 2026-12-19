@@ -4,6 +4,15 @@ Installed and published October 22, 2026 (EDT), following explicit owner approva
 Owner choices: any held class by default; automatic refresh. The active wiki is
 recorded in `nightcap-wiki.md`. This runbook grants no standing deployment permission.
 
+## Kunark dragons, December 19, 2026
+
+[Reader and wiki verification](../items/kunark-dragon-loot/wiki-public.json).
+The schema 1 index now has dragons and max_level. Item summaries can include
+dragon_rates keyed by NPC ID. Use exact NPC, zone and table matches. Only
+the six reviewed summons have empty location lists. The ordinary Trakanon
+bonus requires spawn 18439. Revisit these explicit sources with any quest,
+roster, quality or single-roll change. See [recovery](../items/kunark-dragon-loot/README.md#public-wiki-and-loot-finder).
+
 ## Scope and operation
 
 `wiki/loot_capture.py` runs fixed allowlisted SELECTs in a read-only consistent
