@@ -1,6 +1,6 @@
 {
-  "status": "closed_dawn_mask_local_qa_pending_native_wear",
-  "production_release": null,
+  "status": "published_pending_native_wear",
+  "production_release": 2026121903,
   "item_id": 990500,
   "head_material": 90,
   "races": [

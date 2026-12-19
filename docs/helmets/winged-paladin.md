@@ -1,7 +1,7 @@
 # Winged Paladin helmet
 
-The December 19 [full mask and shorter wings](dawn-mask.md) are approved
-for live testing on all 24 Classic models. The owner equipped the previous open-face
+The December 19 [full mask and shorter wings](dawn-mask.md) are live in game
+release 2026121903 on all 24 Classic models. The owner equipped the previous open-face
 version on Palwar, a Half Elf. Item 990500 still uses head material 90.
 
 ## October 4, 2026 release history

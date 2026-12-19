@@ -1,0 +1,66 @@
+{
+  "release": 2026121903,
+  "published_utc": "2026-12-19T16:58:45.948761+00:00",
+  "checked_utc": "2026-12-19T16:59:07.001516+00:00",
+  "game_channel": "https://play.nightcapgame.org/channel.json",
+  "expires_utc": "2027-01-18T16:56:16Z",
+  "previous_release": 2026121901,
+  "desktop_channel_unchanged": 2026121705,
+  "main": "fb0ba950d5d01456ff13dd033d59f4ec09dc1108",
+  "dev_test": "39eac75474f44bae35bf94e457de94046f98b2fb",
+  "previous_channel_sha256": "b94abd1f1491387b432da953bb68156e7f8593fba950866ee737226766132fd9",
+  "hosted_verification": {
+    "changed_assets": 2,
+    "channel_sha256": "77dd9b2f8854a91dbfe18104c92c693a214fb3c535f795a8419015f3aef0a7af",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 151,
+    "release": 2026121903,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 303287304
+  },
+  "changed": [
+    {
+      "path": "global4_chr.s3d",
+      "sha256": "236c47432584be3875d34e36b7442b63f5194d90d80185662bcbf0b43fecae8d",
+      "size": 3561031,
+      "url": "https://play.nightcapgame.org/release/2026121903/global4_chr.s3d",
+      "required": true
+    },
+    {
+      "path": "global_chr.s3d",
+      "sha256": "95a14fd148d82cd380e1d55aa2c95de435d4b9b19cc8cb2a2e103aa62992607d",
+      "size": 9259913,
+      "url": "https://play.nightcapgame.org/release/2026121903/global_chr.s3d",
+      "required": true
+    }
+  ],
+  "old_file_records_retained": 149,
+  "notes_retained": 58,
+  "retirements_unchanged": true,
+  "signed_executable_preflight": "passed",
+  "proxy_catalog": "passed",
+  "isolated_upgrade": {
+    "old": 2026121901,
+    "current": 2026121903,
+    "files": 151,
+    "settings_and_executable_preserved": true,
+    "changed": [
+      "global4_chr.s3d",
+      "global_chr.s3d"
+    ],
+    "test_copy": true
+  },
+  "services_preserved": true,
+  "game_db_healthy": true,
+  "production_read_only_check": {
+    "half_elf_equipped_990500_before_and_after": true,
+    "item_material": 90,
+    "camil": 999521,
+    "zone": "ecommons",
+    "npc_head_material": 90
+  },
+  "native_visual_qa": "Pending for the equipped Half Elf and Camil. No server or character changes.",
+  "wiki": "Private guide only. Public wiki pointer remained releases/20261219-kunark-dragon-loot-v1."
+}

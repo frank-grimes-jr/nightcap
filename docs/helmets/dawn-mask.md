@@ -1,11 +1,25 @@
 # Winged Helm of the Dawn • December 19, 2026
 
-## Visual test on Classic models
+## Live on Classic models
 
-Palwar's Half Elf wear report confirms the October helm can be equipped.
-The owner approved this design for a production wear test. Check the
-publication receipt before treating the new art as live. In-world review
-on Palwar and Camil is pending.
+On December 19 at 16:58 UTC the signed game channel advanced from
+2026121901 to **2026121903**. The owner approved test 39eac7547 for live
+testing. Main fb0ba950d preserves the current Ascended item and proxy.
+[Production verification](dawn-mask-live.json) covers the full inventory.
+
+The installer upgraded a separate copy from the previous public release,
+preserved its executable and settings and passed two launch checks.
+All 151 published files verified against the production signature. Only
+the two Classic character archives changed. The other 149 entries kept
+their hashes and URLs. The desktop, starter, public wiki and guide stayed
+unchanged. The 44 Python tests and five Go suites including the installer
+passed on the release checkout. Game and database stayed healthy without
+restarting services.
+
+Read-only OVH checks before and after publication confirmed item 990500
+equipped in the Half Elf head slot, and Camil Silvermist in East Commonlands
+with material 90. No inventory, quest, claim, item or NPC writes. Visual
+review of the new mask on Palwar and Camil remains open.
 
 ![Half Elf front](../../assets/winged-helmet/half-elf-dawn-front.png)
 
@@ -23,7 +37,7 @@ beards inside the silhouette. The normal head remains available on unequip.
 
 ## Live wear test
 
-After publication, quit EverQuest completely and select Play in the normal
+Quit EverQuest completely and select Play in the normal
 Nightcap launcher. On Palwar, enable helmet display and inspect the equipped
 Ascended helm in third person. No re-claim, item swap or model change is
 needed. Inspect Camil Silvermist in East Commonlands as a second check.
@@ -86,7 +100,7 @@ the client and use the normal launcher. For a future public rollback, ship
 the previous two archives at a new counter after checking intervening
 changes. A full client restart reloads the archives.
 
-## December 19 verification
+## Pre-release verification
 
 * The read-only LocalDev check found Camil Silvermist (999521) at
   X −275, Y −1693, Z 3.75 in East Commonlands with head material 90.

@@ -1,10 +1,12 @@
-## December 19, 2026 - Winged Helm of the Dawn full mask
+## December 19, 2026 - Winged Helm of the Dawn live on OVH
 
-Approved test 39eac7547 for live wear testing. All 24 Classic models
-use a closed silver faceplate and wings 52.6% shorter above the brow.
-Keep the current Ascended item, sockets, click effect and Camil appearance.
-Only two character archives change. Fully quit EQ and select Play after
-publication. [Visual checks and release evidence](helmets/dawn-mask.md).
+Signed game release 2026121903 from main fb0ba950d adds a closed silver
+mask and lowers the wings by 52.6% above the brow on all 24 Classic fits.
+Verified all 151 public files. Only the two character archives changed.
+The equipped Ascended helm, click effect and Camil's material 90 remain
+intact. Fully exit EQ and select Play. No server restart. Native wear
+checks and public guide publication remain open.
+[Release evidence and wear checks](helmets/dawn-mask.md).
 
 ## December 19, 2026 - Ascended Vigil helm
 
