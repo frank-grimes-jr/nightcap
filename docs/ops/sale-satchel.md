@@ -1,9 +1,18 @@
 # Sale Satchel and confirmed bulk sales
 
-December 19, 2026. Slot-one collection passed automated QA. Deployment pending. [Design decision](../adr/0085-sale-satchel.md)
+December 19, 2026. Slot-one collection is live. [Deployment checks](satchel-loot-live.json). [Design decision](../adr/0085-sale-satchel.md)
 and [production evidence](sale-satchel-live.json). Player acceptance is pending.
 
 ## December 19 update
+
+OVH satchel-loot-20261219-v1 from a55c4a7ee supersedes
+commons-market-20261219-v1. The control linked to the exact prior zone.
+All 42 protected checks matched after the stopped backup and restart.
+The native cache matched a one-byte change over 324,815 items. All
+15 workers, the new market epoch and reopened gateway verified. Retain
+the link command under artifacts/satchel-loot-20261219/zone-link.json
+and the private worker directory /tmp/nc-satchel-loot-5d71e77358.
+The separate test-only Reliquary did not ship.
 
 Pair the zone compiled against the live Commonlands market release with the
 guarded sale_satchel.sql upgrade and the regenerated item cache. No client
@@ -169,7 +178,7 @@ December 19 review covers all article sources and generated routes. Equipment,
 Advanced Loot, Features and Change Log explain the new behavior. Home, Commands
 and Tunnel already describe the merchant and link to Equipment. The bag has
 no entry in the reward catalog. Acquisition, price, commands and zones stay
-the same. Public publication pending.
+the same. The private package passed staging. Separate public website publication remains pending.
 
 ### December 17
 

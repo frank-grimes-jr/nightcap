@@ -6,13 +6,15 @@ client must move together. The Sale Satchel keeps first-slot corpse
 collection. The Reliquary always requires manual placement. Deployment,
 guide publication and [in-game QA](ops/packwell-reliquary.md) are pending.
 
-## December 19, 2026 - Sale Satchel loot collection
+## December 19, 2026 - Sale Satchel loot collection live on OVH
 
 Item 900629 reduces contents weight by 100% in all positions. Place it
 first to collect NPC loot automatically before normal inventory. Other
 positions remain manual. Review the contents before you confirm Sell All.
-Automated QA passed. Pair the zone and refreshed item cache with the
-guarded definition update. Deployment and in-game acceptance pending.
+Automated QA passed. Main a55c4a7ee deployed the updated zone
+and item definition. All 42 protected checks, the expected single-byte
+cache change and 12 zone workers verified. Logins reopened. No client
+patch. In-game acceptance remains open. [Live receipt](ops/satchel-loot-live.json).
 [Checks and recovery](ops/sale-satchel.md).
 
 ## December 19, 2026 - White wings and open Dawn helm live on OVH
