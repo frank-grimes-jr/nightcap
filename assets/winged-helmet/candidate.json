@@ -1,6 +1,6 @@
 {
-  "status": "approved_for_production_pending_publication_and_native_wear",
-  "production_release": null,
+  "status": "published_pending_native_wear",
+  "production_release": 2026121904,
   "item_id": 990500,
   "head_material": 90,
   "races": [

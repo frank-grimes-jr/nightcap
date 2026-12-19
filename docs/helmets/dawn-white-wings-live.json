@@ -1,0 +1,66 @@
+{
+  "release": 2026121904,
+  "published_utc": "2026-12-19T17:53:14.223196+00:00",
+  "checked_utc": "2026-12-19T17:53:30.474934+00:00",
+  "game_channel": "https://play.nightcapgame.org/channel.json",
+  "expires_utc": "2027-01-18T17:49:45Z",
+  "previous_release": 2026121903,
+  "desktop_channel_unchanged": 2026121705,
+  "main": "0e24e7a6a6c3b90d5b5bfd08e59d9225e1a3068f",
+  "dev_test": "675836480b28921e3aaf56ab48006e48d7608b69",
+  "previous_channel_sha256": "77dd9b2f8854a91dbfe18104c92c693a214fb3c535f795a8419015f3aef0a7af",
+  "hosted_verification": {
+    "changed_assets": 2,
+    "channel_sha256": "17834140372383e70c56d939590bfc78f468a0c3de9036fa5a6f09fe8f754583",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 151,
+    "release": 2026121904,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 303247873
+  },
+  "changed": [
+    {
+      "path": "global4_chr.s3d",
+      "sha256": "74b87600549d884bc1933f98a94c4c03bec1b4a378c6ef7622f5e2fe93f7fdd9",
+      "size": 3556919,
+      "url": "https://play.nightcapgame.org/release/2026121904/global4_chr.s3d",
+      "required": true
+    },
+    {
+      "path": "global_chr.s3d",
+      "sha256": "46acecb522cf09f21fc51b939731a2fc72e0dd2fd556b8889bfcd2cab2f722d7",
+      "size": 9224594,
+      "url": "https://play.nightcapgame.org/release/2026121904/global_chr.s3d",
+      "required": true
+    }
+  ],
+  "old_file_records_retained": 149,
+  "notes_retained": 59,
+  "retirements_unchanged": true,
+  "signed_executable_preflight": "passed",
+  "proxy_catalog": "passed",
+  "isolated_upgrade": {
+    "old": 2026121903,
+    "current": 2026121904,
+    "files": 151,
+    "settings_and_executable_preserved": true,
+    "changed": [
+      "global4_chr.s3d",
+      "global_chr.s3d"
+    ],
+    "test_copy": true
+  },
+  "services_preserved": true,
+  "game_db_healthy": true,
+  "production_read_only_check": {
+    "half_elf_equipped_990500_before_and_after": true,
+    "item_material": 90,
+    "camil": 999521,
+    "zone": "ecommons",
+    "npc_head_material": 90
+  },
+  "native_visual_qa": "Pending for the equipped Half Elf and Camil. No server or character changes.",
+  "wiki": "Private white-wing draft. Public wiki pointer remained releases/20261219-vigil-helm-v1."
+}

@@ -1,10 +1,23 @@
 # Winged Helm of the Dawn, December 19, 2026
 
-**Private Classic client 2026121904.** The owner requested white feathers
-and more visible face after seeing the [closed mask](dawn-mask.md).
-Public build 2026121903 still carries that mask. The server continues to
-select head material 90 for Paladin item 990500. No changes to the Ascended
-stats, class restrictions, quest, NPC, characters or server processes.
+**Live on OVH in game release 2026121904.** At 17:53 UTC, December 19,
+2026, the launcher advanced from [the closed mask](dawn-mask.md) in
+2026121903 to white wings and a visible Classic face. The owner approved
+test 675836480. Main 0e24e7a6a kept the public proxy catalog and existing
+market changes. [Signed production verification](dawn-white-wings-live.json)
+records the public files, installer checks and server state.
+
+The upgrade on a separate copy of 2026121903 preserved the executable
+and settings and passed two launch checks. A fresh HTTPS verification
+checked the production signature and all 151 files. The 149 other assets
+kept their hashes and URLs. All 45 Python tests and five Go suites,
+including installer, passed on the release checkout. All services stayed
+up throughout helmet staging and publication. No database writes, game
+reload, equipment changes, quest edits or desktop release.
+
+Palwar still had Ascended Paladin helm 990500 equipped in the Half Elf
+head slot before and after this release. Camil Silvermist 999521 still
+used head material 90 in East Commonlands. In-game visuals remain open.
 
 ![Male Half Elf, decoded Classic head](../../assets/winged-helmet/white-wings-half-elf-front.png)
 
@@ -24,20 +37,17 @@ apply only to HE90. This covers both models for races 1 through 12.
 
 ## Wear checks
 
-1. Exit the game. Launch
-   `E:/EQ_Local_Dev/artifacts/dawn-white-wings-20261219/local-qa/nightcap-launcher-qa.exe`.
-   Confirm the paired sibling client, build 2026121904, Classic models and
-   helm visibility. This copy connects to LocalDev on 127.0.0.1:5998.
-   Return to the ordinary launcher to see the public appearance.
+1. Fully exit EQ and select **Play** from the ordinary Nightcap launcher.
+   Confirm game 2026121904 and visible helmets. Keep Classic models enabled.
+   Inspect Palwar's equipped helmet. No new claim or item swap is required.
 2. Inspect Camil Silvermist in East Commonlands near X -275, Y -1693.
    Check the High Elf brow, temples, feather color and collar from front,
    profile and rear at normal playing distance and close up.
 3. Wear 990500 on a Half Elf with Paladin. Check the character window
    and third person. Confirm two white feather fans, brows clear of the
    eyes, visible skin down to the chin and no clipping or flicker while
-   turning, sitting, running, casting and fighting. Palwar is on the live
-   server. Repeat on Palwar after an approved public update. No player
-   data was copied to LocalDev.
+   turning, sitting, running, casting and fighting. Use the live server for Palwar. The separate
+   private test client points to LocalDev and has no copy of Palwar.
 4. Toggle helm display, unequip, compare an ordinary helmet, then re-equip
    and zone. Check normal face restoration, robe compatibility and alternate
    head 91. Include both Half Elf models, Dwarf and Gnome eyes, Ogre and
@@ -74,20 +84,21 @@ apply only to HE90. This covers both models for races 1 through 12.
   preflight and launcher suites passed. The isolated signed QA install
   passed update, check and a 20-second Play session. The DLL logged Classic
   defaults. No login or player wear review took place.
-- A future promotion needs the then-current public release counter, a
-  matching proxy catalog (0.14.6-dev for this baseline), release signing
-  and re-verification of the complete client. Keep the private QA key and
-  development catalog out of production. The client needs a full restart.
-  No server reload is needed. Retain both predecessor archives for rollback
-  together under a newer signed release if published.
+- Production kept the 0.14.6-dev proxy catalog paired with its current
+  DLL. The private QA client and its key stay separate. For recovery,
+  take the two 2026121903 archives from the retained predecessor, verify
+  their hashes and issue a higher signed game release preserving any
+  intervening changes. Never point the launcher at a lower counter.
+  Fully restart the client after updating. No server reload is needed.
 
 ## Player guide
 
-The private Equipment and Recent changes draft for the existing Vigil
-guide now describes the gold arches and white wings. Rebuilding 654 pages
-changed only those two pages and the search index. Item numbers, rewards,
-catalog, commands, zones and home summaries need no additional edits for
-this visual change. Five Node tests passed. Two of 24 Python tests still
-flag existing development language in Combat and its search entry.
-The refresh ledger has unrelated outstanding reviews. No guide or public
-release label was published.
+The public wiki stayed on 20261219-vigil-helm-v1. Its Equipment and
+Recent changes still describe the closed mask. The private replacement
+draft reproduced its 661 files before the change and replaced the old
+text using `tools/winged_helmet_guide.py`. The 654-page rebuild changed
+only those two pages and search. No further catalog, reward, command,
+zone, feature or home changes are needed for the visual update.
+Five Node checks passed. Two of 24 Python tests flagged existing
+development language in Combat and its search entry. The October refresh
+backlog and separate guide publication remain open.

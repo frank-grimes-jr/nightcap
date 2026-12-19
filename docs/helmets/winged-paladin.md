@@ -1,10 +1,9 @@
 # Winged Paladin helmet
 
-The December 19 [open helm with white wings](dawn-white-wings.md) is
-available in private build 2026121904 across the 24 Classic models. The
-[full mask](dawn-mask.md) remains public in 2026121903. Both use the same
-Paladin head item 990500 and material 90. See the latest review for
-current equipment and QA details. The original item stats below are historical.
+The December 19 [open helm with white wings](dawn-white-wings.md) is live
+on all 24 Classic models in game release 2026121904. It replaces the
+[full mask](dawn-mask.md) from 2026121903. The Ascended Paladin helm
+keeps item 990500 and material 90. The original item stats below are historical.
 
 ## October 4, 2026 release history
 

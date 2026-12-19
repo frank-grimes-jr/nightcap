@@ -14,16 +14,19 @@ def stage(root):
             heading = '<h2 id="winged-helmet">Winged Helm of the Dawn</h2>'
             description = ('<p>This Paladin helm has an open face and a short gold nose guard. '
                            'White feathers curve above the silver crown.</p>')
-            if body.count(heading) != 1 or description in body:
+            old = ('<p>This Paladin helm covers your face with a silver mask. '
+                   'A gold sun marks the brow between two shorter wings.</p>')
+            if body.count(heading + old) != 1 or description in body:
                 raise ValueError('Review the current helmet section')
-            page['body'] = body.replace(heading, heading + description)
+            page['body'] = body.replace(heading + old, heading + description)
         else:
-            if 'id="dawn-white-wings"' in body:
-                raise ValueError('Helmet change already staged')
+            if not body.startswith('<h2 id="dawn-mask">') or 'id="dawn-white-wings"' in body:
+                raise ValueError('Review the latest public helmet entry')
+            # Retain the other entries for December 19, including Vigil.
             page['body'] = (
                 '<h2 id="dawn-white-wings">December 19, 2026 - Winged Helm of the Dawn</h2>'
                 '<p>The <a href="equipment.html#winged-helmet">Winged Helm of the Dawn</a> '
-                'shows your face again and has curved white wings.</p>' + body)
+                'shows your face again and has curved white wings.</p>' + body[body.index('<h2 ', 1):])
         page['updated'] = max(page['updated'], '2026-12-19')
         page['sources'].append('docs/helmets/dawn-white-wings.md')
         pages[path] = page

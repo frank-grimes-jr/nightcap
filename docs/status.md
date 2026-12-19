@@ -1,3 +1,12 @@
+## December 19, 2026 - White wings and open Dawn helm live on OVH
+
+Signed game release 2026121904 from main 0e24e7a6a restores the visible
+Classic face, gold arches and white feathers on 24 models. All 151 public
+files verified. Only the two character archives changed. Palwar still has
+990500 equipped. Camil uses material 90. Quit EQ fully and select Play.
+No server restart for this change. Wear QA and guide publication are open.
+[Verification and wear checks](helmets/dawn-white-wings.md).
+
 ## December 19, 2026 - Commonlands traders live on OVH
 
 Main 8dba60cb3 pairs world, zone, two plugins and new market routines.
@@ -8,14 +17,6 @@ No client update. The stopped backup, 40 protected checks, all 32 offers
 and 12 zone workers verified. Login reopened at 17:51:06 UTC.
 [Player checks and recovery](economy/tunnel-market.md) · [Live receipt](economy/tunnel-market-live.json).
 In-game QA, natural rollover and guide publication remain open.
-
-## December 19, 2026 - White wings and open Dawn helm
-
-Approved for production from test 675836480. Game build 2026121904
-restores the Classic face inside gold arches and silver cheek guards.
-White feathers curve inward on both sides. The two character archives
-carry all 24 fits. No changes to item 990500, player data or Camil.
-[Previews, tests and in-game checks](helmets/dawn-white-wings.md).
 
 ## December 19, 2026 - Winged Helm of the Dawn live on OVH
 
