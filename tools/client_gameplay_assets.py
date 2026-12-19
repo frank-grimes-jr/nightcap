@@ -23,6 +23,7 @@ from client_ecommons_hub import recall_spell, hub_files, ROOT
 from client_lavastorm import lavastorm_files
 from generate_pet_spell_catalog import SOURCE_SHA256
 from build_winged_helmet_client import helmet_files
+from fiery_defender_flames import defender_archive
 from epic05 import load_catalog as epic05_catalog, spell_fields as epic05_fields
 from rabid_bear import client_spells as rabid_bear_spells, ILLUSION as RABID_ILLUSION, ILLUSION_NAME as RABID_ILLUSION_NAME
 from pet_support_spells import client_spells as pet_support_spells
@@ -274,6 +275,7 @@ def main():
     from build_classic_robes import robe_files
     robes, robe_audit = robe_files(helmets)
     files.update(robes)
+    files['gequip.s3d'], defender_audit = defender_archive((client/'gequip.s3d').read_bytes())
     from client_loading_screens import loading_files
     gallery, gallery_audit = loading_files()
     files.update(gallery)
@@ -291,6 +293,7 @@ def main():
              'instant_dot_ids':ids, 'skin_activation':'automatic_at_native_ui_load',
              'helmet_mesh_sha256':hashlib.sha256(helmet_mesh).hexdigest(), 'helmet_archives':helmet_audit,
              'robe_archives':robe_audit,
+             'fiery_defender_flames':defender_audit,
              'loading_screens': gallery_audit,
              'files':{name:{'size':len(data),'sha256':hashlib.sha256(data).hexdigest()} for name,data in files.items()}}
     (output/'audit.json').write_text(json.dumps(audit,indent=2)+'\n')

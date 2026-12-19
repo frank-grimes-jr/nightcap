@@ -1,3 +1,11 @@
+## December 19, 2026 - Fiery Defender flame adjustment for local QA
+
+The client now gives IT160 the same flame scale and frame timing as Fiery
+Avenger. Both grips retain Defender's original blade and all 24 flame
+positions. No item or combat changes. The offline QA launcher installed and
+verified 151 files. Keep all existing signed assets when adding gequip.s3d.
+See [build evidence and visual QA](docs/items/fiery-defender-flames.md).
+
 ## December 18, 2026 - Thought Destroyer live in Plane of Hate Grind
 
 Main ad4c9d1a2 adds Thought Destroyer southeast of the ashenbone drake for Fiery Defender.
