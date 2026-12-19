@@ -1,0 +1,415 @@
+{
+  "revision": "8dba60cb36134315ea17a65df13d900d1ed4951a",
+  "backup": "activation-1797702351343175757",
+  "market": {
+    "epoch": 183,
+    "items": [
+      [
+        "999500",
+        "sell",
+        "0",
+        "2406",
+        "Thick Banded Belt",
+        "2800",
+        "1"
+      ],
+      [
+        "999500",
+        "sell",
+        "1",
+        "14713",
+        "Mantle of Mirth",
+        "5200",
+        "1"
+      ],
+      [
+        "999501",
+        "sell",
+        "0",
+        "2468",
+        "Executioners Hood",
+        "1400",
+        "1"
+      ],
+      [
+        "999501",
+        "sell",
+        "1",
+        "14714",
+        "Earring of Essence",
+        "7600",
+        "1"
+      ],
+      [
+        "999502",
+        "sell",
+        "0",
+        "4403",
+        "Enameled Black Chestplate",
+        "2400",
+        "1"
+      ],
+      [
+        "999502",
+        "sell",
+        "1",
+        "14715",
+        "Gauntlets of Potence",
+        "6600",
+        "1"
+      ],
+      [
+        "999503",
+        "sell",
+        "0",
+        "4407",
+        "Golden Efreeti Boots",
+        "4000",
+        "1"
+      ],
+      [
+        "999503",
+        "sell",
+        "1",
+        "14721",
+        "Essence of Dol",
+        "6400",
+        "1"
+      ],
+      [
+        "999504",
+        "sell",
+        "0",
+        "5500",
+        "Short Sword of the Ykesha",
+        "4200",
+        "1"
+      ],
+      [
+        "999504",
+        "sell",
+        "1",
+        "14722",
+        "Idol of the Thorned",
+        "7800",
+        "1"
+      ],
+      [
+        "999505",
+        "sell",
+        "0",
+        "7502",
+        "Serrated Bone Dirk",
+        "1800",
+        "1"
+      ],
+      [
+        "999505",
+        "sell",
+        "1",
+        "5161",
+        "Blade of the Green Dragon Eye",
+        "9400",
+        "1"
+      ],
+      [
+        "999506",
+        "buy",
+        "0",
+        "10165",
+        "Diamondine Earring",
+        "250",
+        "1"
+      ],
+      [
+        "999506",
+        "buy",
+        "1",
+        "7224",
+        "Kylong War Dagger",
+        "1500",
+        "1"
+      ],
+      [
+        "999507",
+        "buy",
+        "0",
+        "1360",
+        "Shining Metallic Robes",
+        "800",
+        "1"
+      ],
+      [
+        "999507",
+        "buy",
+        "1",
+        "7225",
+        "Kylong Hunting Knife",
+        "1350",
+        "1"
+      ],
+      [
+        "999508",
+        "buy",
+        "0",
+        "1365",
+        "Flowing Black Silk Sash",
+        "1150",
+        "1"
+      ],
+      [
+        "999508",
+        "buy",
+        "1",
+        "7252",
+        "Dagger of Frost",
+        "1700",
+        "1"
+      ],
+      [
+        "999509",
+        "buy",
+        "0",
+        "1401",
+        "Embroidered Black Cape",
+        "300",
+        "1"
+      ],
+      [
+        "999509",
+        "buy",
+        "1",
+        "9027",
+        "Shield of Spectral Essence",
+        "1450",
+        "1"
+      ],
+      [
+        "999680",
+        "sell",
+        "0",
+        "10141",
+        "Runed Cowl",
+        "1600",
+        "1"
+      ],
+      [
+        "999680",
+        "sell",
+        "1",
+        "5626",
+        "Luminary Two Handed Sword",
+        "5600",
+        "1"
+      ],
+      [
+        "999681",
+        "sell",
+        "0",
+        "10151",
+        "Adamantite Band",
+        "2600",
+        "1"
+      ],
+      [
+        "999681",
+        "sell",
+        "1",
+        "7222",
+        "Sebilite Croaking Dirk",
+        "9800",
+        "1"
+      ],
+      [
+        "999682",
+        "sell",
+        "0",
+        "10165",
+        "Diamondine Earring",
+        "1000",
+        "1"
+      ],
+      [
+        "999682",
+        "sell",
+        "1",
+        "7224",
+        "Kylong War Dagger",
+        "6000",
+        "1"
+      ],
+      [
+        "999683",
+        "sell",
+        "0",
+        "1360",
+        "Shining Metallic Robes",
+        "3200",
+        "1"
+      ],
+      [
+        "999683",
+        "sell",
+        "1",
+        "7225",
+        "Kylong Hunting Knife",
+        "5400",
+        "1"
+      ],
+      [
+        "999684",
+        "buy",
+        "0",
+        "1409",
+        "Hooded Black Cloak",
+        "500",
+        "1"
+      ],
+      [
+        "999684",
+        "buy",
+        "1",
+        "9028",
+        "Strathbone Shell Shield",
+        "1250",
+        "1"
+      ],
+      [
+        "999685",
+        "buy",
+        "0",
+        "1412",
+        "Green Silken Drape",
+        "450",
+        "1"
+      ],
+      [
+        "999685",
+        "buy",
+        "1",
+        "11974",
+        "Tree Weave",
+        "2050",
+        "1"
+      ]
+    ],
+    "rotation": "2026-12-19 17:49:10\t2026-12-19 20:49:10\t2026-12-19 17:49:30"
+  },
+  "first_tick_seconds": 65,
+  "checked_errors": 0,
+  "item_cache": "b71b6a88c8c30efbada2684e863ed7c15ca0c2a60001500402affb4bffb928d8",
+  "image": "sha256:456857e81e6663b380dafb69e586ef83f003a34a02121a274511d0358bb57f7e",
+  "prior": "sha256:5283805c2d4db908f5b6dbb3e75f7994c924c50f5128015321b03b4ad9e6188b",
+  "players": 0,
+  "binaries": {
+    "zone": "b362b696953275f8a990da02123c38a4248fb073fc5c7acc6624fcdd28cd91c5",
+    "world": "38b36978fdbee84ad215bf2ee8b58b0d0cd90c9dc52ca3d0e2e5806c715ddd61",
+    "shared_memory": "1d21724c7ee906d28dd35cd3bc5de626a2dd410e1b17c6ec106df865b5388992",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "workers": 15,
+  "before_market": 182,
+  "after_market": 183,
+  "protected": [
+    "aa",
+    "bag",
+    "book",
+    "cash",
+    "checkpoints",
+    "class_vendors",
+    "deaths",
+    "dragon_saves",
+    "dragon_timers",
+    "dungeon_corpses",
+    "dungeon_loot",
+    "dungeons",
+    "faction",
+    "find_catalog",
+    "hate_saves",
+    "hate_timers",
+    "helmet_instances",
+    "hole_saves",
+    "hole_timers",
+    "kills",
+    "market_actors",
+    "members",
+    "original_npcs",
+    "paired_items",
+    "progress",
+    "quest",
+    "receipt",
+    "respawns",
+    "rules",
+    "runs",
+    "satchel",
+    "shared",
+    "stock",
+    "task",
+    "tasks",
+    "thought_destroyer",
+    "trades",
+    "travel",
+    "vigil_claims",
+    "vigil_task"
+  ],
+  "checked_at": "2026-12-19T17:50:54.840558+00:00",
+  "backup_bytes": 70601023,
+  "backup_sha256": "6fe9eed1ae1738a00c6403a27ce32a770747f20528a75dce234cdf46419a7f6d",
+  "restarts": 0,
+  "gateway_running": true,
+  "verified_zone_workers": 12,
+  "release_directory": "/opt/nightcap/releases/commons-market-20261219-v1",
+  "live_utc": "2026-12-19T17:51:06.593315+00:00",
+  "rechecked_utc": "2026-12-19T17:51:35.195356+00:00",
+  "source_sha256_lf": {
+    "server-mods/code/world/main.cpp": "a7c4749bf1505ab2aac27a9d401022722567203bef0e58ab1ffd381bad043911",
+    "server-mods/code/zone/client_living_economy.cpp": "1242dc693d5a5fdce57e05d50ce0cc19f340f352963529025e9c8097ac244544",
+    "server-mods/code/zone/living_economy.cpp": "96650d19abe653777ca9cb132014237436a2eb6a3b3e62b522bf415529037d49",
+    "server-mods/code/zone/living_economy.h": "e6b0af175d47711385715464639baf953d5ee8025826f055851d1dd0dbc7fed1",
+    "server-mods/code/common/tunnel_chat.h": "d55ddc7d97a1c4e6f393de6d45521c9e8b1d31e62b6a2b78120fef9af0fa5b8f",
+    "tools/tunnel_market.py": "95fe76e8f960ba6a6c10f3de848f320e694e1f4e028eec5551cbc7f6879931e1",
+    "server-mods/sql/2026-12-19-tunnel-market.sql": "9467c112528430ba837ede7e94542bf3532c10eca038ce596b187cef772c7b2b",
+    "server-mods/sql/2026-09-21-multi-offer-market.sql": "89d4a6e42d767f893003a061c06edffb28821b06aacf4c7adfde0d8fbc2fa6a6",
+    "docs/economy/generated/catalog.json": "3ffc9ab599d18553576309a9c33a8b9cca4f9c45ab216455bec19f3a42fe7197",
+    "server-mods/plugins/living_economy.pl": "48f0bb648058e95356b3e8d8834ce103ba9aefff0d81f5a10b42dd968a9f1e6b",
+    "server-mods/plugins/tunnel_chatter.pl": "f76673d8dc6707fefd4a8de699d4a4eca167209c84386f77d77f5e01b498197e"
+  },
+  "qa": "Automated rollout checks passed. Player acceptance and natural three-hour rollover open.",
+  "rehearsal": {
+    "prior": "nightcap_market_rotate\t4afb5d310cff3a922c1ec8a1c5108860c6db00b87202ef9e62a4186afb7842b2",
+    "routines": "nightcap_market_refresh\tee01f5b4d31343addef0f58e43fb5f2c42a6a7b246d0669d7758ae298e45a26a\nnightcap_market_rotate\t9bc9535ce16b779033096cbbad80c733948e0daea17073fad0ff7568085acabe",
+    "version": "10.11.19-MariaDB-ubu2204",
+    "verified_drops": 28,
+    "actors": 16,
+    "classic_only": 32,
+    "mixed_epochs": 15,
+    "distinct_items_per_actor": 28,
+    "min_bid_total_pp": 12750,
+    "max_bid_total_pp": 15550,
+    "retained_city_finds": 10,
+    "retained_receipt": true,
+    "rejected": [
+      "unsafe item",
+      "replay",
+      "rules drift",
+      "invalid pool"
+    ],
+    "rollback": "exact catalog"
+  },
+  "build_control": {
+    "world": "c3be4d5f85355c659d46d55dcdbd8b1addf8c36bfed88cc03165159a6c4cdfcf",
+    "zone": "505a4f51d04a15898e14000494f790ed0a79ecd251ce4426e4e3a33cf4c40260"
+  },
+  "release_files": {
+    "zone": "b362b696953275f8a990da02123c38a4248fb073fc5c7acc6624fcdd28cd91c5",
+    "release_ops.py": "fc22fb475c7c0a4eb8273d76879350ef2d4a66445c59498a40f445eea3dbec76",
+    "source.json": "fa857dcade38e98dba13abe57d64399f9a5f4be2cbcf5dc6d398ceaf581c35fc",
+    "world": "38b36978fdbee84ad215bf2ee8b58b0d0cd90c9dc52ca3d0e2e5806c715ddd61",
+    "catalog.json": "476b434f24957e535686487d6782fed0d8022775103474c7253fbbda6c00b346",
+    "apply.sql": "a06f5ef4727acaecfcf436cc59107a8cb7ce32f8d7b1ab7b9275bdf457111d0c",
+    "rollback.sql": "b395ba73fb475169e72b4b1d5ae56914ec0103d6186aca8cbbfec6e7f5f530a0",
+    "plugins/tunnel_chatter.pl": "f76673d8dc6707fefd4a8de699d4a4eca167209c84386f77d77f5e01b498197e",
+    "plugins/living_economy.pl": "48f0bb648058e95356b3e8d8834ce103ba9aefff0d81f5a10b42dd968a9f1e6b"
+  }
+}

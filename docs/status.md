@@ -1,3 +1,14 @@
+## December 19, 2026 - Commonlands traders live on OVH
+
+Main 8dba60cb3 pairs world, zone, two plugins and new market routines.
+Ten sellers and six buyers refresh every three hours and at world startup.
+Classic offers cost less. Unlock Kunark on each character for a second
+offer. Auctions and resident dialogue rotate. Old quotes expire.
+No client update. The stopped backup, 40 protected checks, all 32 offers
+and 12 zone workers verified. Login reopened at 17:51:06 UTC.
+[Player checks and recovery](economy/tunnel-market.md) · [Live receipt](economy/tunnel-market-live.json).
+In-game QA, natural rollover and guide publication remain open.
+
 ## December 19, 2026 - White wings and open Dawn helm
 
 Approved for production from test 675836480. Game build 2026121904
@@ -5,12 +16,6 @@ restores the Classic face inside gold arches and silver cheek guards.
 White feathers curve inward on both sides. The two character archives
 carry all 24 fits. No changes to item 990500, player data or Camil.
 [Previews, tests and in-game checks](helmets/dawn-white-wings.md).
-
-## December 19, 2026 - East Commonlands market candidate
-
-The [rotating market](economy/tunnel-market.md) covers 16 traders, 14 Classic
-items and 14 earned Kunark items. World and zone installation, in-game
-trade and balance checks, and guide publication remain open.
 
 ## December 19, 2026 - Winged Helm of the Dawn live on OVH
 

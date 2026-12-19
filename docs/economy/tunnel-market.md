@@ -1,7 +1,8 @@
 # East Commonlands trades
 
-December 19, 2026. Feature candidate based on 42fe8923e. No server installation,
-public guide release or owner acceptance. [Decision](../adr/0086-tunnel-market-rotation.md).
+December 19, 2026. OVH release commons-market-20261219-v1, main 8dba60cb3.
+[Decision](../adr/0086-tunnel-market-rotation.md) · [Verified activation](tunnel-market-live.json).
+The gateway reopened at 17:51:06 UTC. No LocalDev runtime or client change.
 
 ## Stock and prices
 
@@ -67,6 +68,10 @@ rotate all stock. The zone coordinator 999500 shuffles traders, voices and
 lines at the original 30–55 second auction and 45–80 second OOC intervals.
 An exhausted or inaccessible offer stays silent. Zone reloads cannot refill it.
 
+These steps record the transition from the old market. Do not replay activation.
+After player activity use a new guarded forward repair. Preserve inventory,
+currency and trade receipts.
+
 1. Rehearse against a current content copy and compare the existing procedure
    with the September 21 multi-offer version. Confirm both composite keys and
    the 16 EC actors. Verify character unlocks, current rules and the catalog.
@@ -125,8 +130,8 @@ An exhausted or inaccessible offer stays silent. Zone reloads cannot refill it.
   and the prior routine filled 42 offers. Aggregate possible payouts range
   from 12,750 to 15,550 pp per mixed rotation if players fill all 12 bids.
   These are limits, not measured player income.
-- Private wiki stage in `artifacts/commons-market-1219/guide/wiki` under the
-  main workspace. Reproduced the 661 files of 20261219-kunark-dragon-loot-v1
+- Private wiki stage in `artifacts/commons-market-1219/ovh-guide/wiki` under the
+  main workspace. Reproduced the 661 files of 20261219-vigil-helm-v1
   before applying tools/tunnel_market_wiki.py. Reviewed the whole site.
   Only Home, Features, Tunnel, Recent changes and search differ. No item
   definitions, generated zone or reward values, loot rates, command or
@@ -134,5 +139,17 @@ An exhausted or inaccessible offer stays silent. Zone reloads cannot refill it.
   Of 24 Python checks, two inherited failures flag QA in Combat and its
   search text. The worktree-inclusive HEAD refresh still reports the
   October 24 review backlog. Keep that ledger and the public site unchanged.
-- Full world and zone builds, deployment, real-time cadence, in-game cursor,
-  chat and balance acceptance remain open.
+- Both final integration trees passed 71 tunnel checks, ten economy checks
+  and 16 Perl assertions. The OVH content copy also passed the 15-generation
+  rehearsal and restored the original routine and catalog exactly.
+- Reproduced the deployed Vigil zone and world hashes, recompiled the
+  affected units and linked both complete binaries. Both passed dependency
+  and isolated startup checks. The new image preserves other binaries.
+  The two plugins match main. No item or spell cache changes.
+- Closed admission and drained at zero players. Verified the stopped gzip
+  backup and 40 protected state signatures. The sole boot rotation advanced
+  epoch 182 to 183. All 20 sale and 12 purchase prices, one
+  offer per era per trader, and ten city finds verified. No extra refresh
+  or checked errors in the 65-second stability check. All 15 worker identities
+  and the gateway verified after reopening. The receipt records initial
+  offers only. Player testing and the natural three-hour boundary remain open.

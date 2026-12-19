@@ -1,6 +1,6 @@
 # 0086 - Three-hour tunnel offers
 
-December 19, 2026. Candidate. Amends [0041](0041-finite-living-economy.md).
+December 19, 2026. Deployed for OVH player testing. Amends [0041](0041-finite-living-economy.md).
 
 The old seven-item pool could fill almost every available copy on each boot.
 Use two reviewed lists and rotate the assignment at the world level. A zone

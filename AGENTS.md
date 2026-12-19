@@ -129,7 +129,7 @@ All commands run from `akk-stack/`:
   were verified preserved. Do not substitute broad image/volume cleanup.
 - **Market stock rotates at world startup.** The world calls
   `nightcap_market_rotate`, incrementing its epoch and replacing finite offers.
-  The [tunnel market candidate](docs/economy/tunnel-market.md) also calls
+  The [live OVH tunnel market](docs/economy/tunnel-market.md) also calls
   `nightcap_market_refresh` once per minute. A due three-hour rotation
   replaces only East Commonlands offers. City quantities follow the new epoch.
   Authenticate that single transition and offer policy separately from player
