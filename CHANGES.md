@@ -1,3 +1,11 @@
+## December 19, 2026 - Two edges for Fiery Defender in local QA
+
+The live flame looked uneven along one long edge. In the separate
+2026121902 test build, every existing flame point has a partner across the
+grip centerline. The geometry, texture frames, timing and grip behavior
+stay the same. Production still uses 2026121901.
+[Placement, release safeguards and visual QA](docs/items/fiery-defender-flame-edges.md).
+
 ## December 19, 2026 - Kunark dragon loot live on OVH
 
 Main 429d43c4b adds 43 weighted entries, limits duplicate quest drops,
