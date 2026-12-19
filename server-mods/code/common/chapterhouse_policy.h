@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <cstring>
 #include <initializer_list>
 namespace NightcapVigil {
 constexpr uint32_t Zone = 760, Task = 9800, Keeper = 998820, Helmet = 990500;
@@ -29,6 +30,16 @@ inline bool Advance(unsigned &mask, Event event) {
 inline bool Ready(unsigned mask) { return mask == (1u<<13)-1; }
 // Native class masks use 1 << class number (Paladin=3), unlike item masks.
 inline bool Eligible(unsigned level, unsigned classes) { return level>=50 && (classes&(1u<<3)); }
+// A single fixed-tier item keeps existing instances and their original claim receipts.
+// Refuse the old shared-memory row even when the entitlement is already complete.
+template<class Item>
+bool AscendedHelmet(const Item *item) {
+	return item && item->ID == Helmet && item->Classes == 4 && item->Slots == 4 &&
+		std::strcmp(item->Name, "Winged Helm of the Dawn (Ascended)") == 0 &&
+		item->Click.Effect == 9 && item->Click.Type == 4 && item->Click.Level2 == 50 &&
+		item->MaxCharges == -1 && item->CastTime == 1000 &&
+		item->RecastDelay == 300 && item->RecastType == -1;
+}
 inline bool Credit(bool enrolled, bool alive, float distance_squared) {
 	return enrolled && alive && distance_squared<=200.0f*200.0f;
 }

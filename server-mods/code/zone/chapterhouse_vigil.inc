@@ -191,9 +191,11 @@ void ClaimHelmet(Client *c) {
 		c->Message(Chat::White,"You have already received the Winged Helm of the Dawn."); Project(c); return;
 	}
 	std::unique_ptr<EQ::ItemInstance> item(database.CreateItem(NightcapVigil::Helmet,1));
-	if (!item) { throw std::runtime_error("The helm is pending until the matching item cache is available."); }
+	if (!item || !NightcapVigil::AscendedHelmet(item->GetItem())) {
+		throw std::runtime_error("The Ascended helm is pending until the matching item cache is available.");
+	}
 	const auto delivered=NightcapLoot::ReceiveItem(c,*item,{p.receipt});
-	if (delivered==NightcapLoot::TransferResult::Delivered) { c->Message(Chat::White,"Camil entrusts you with the Winged Helm of the Dawn."); Project(c); }
+	if (delivered==NightcapLoot::TransferResult::Delivered) { c->Message(Chat::White,"Camil entrusts you with the Winged Helm of the Dawn (Ascended). Equip it to cast Superior Healing."); Project(c); }
 	else if (delivered!=NightcapLoot::TransferResult::Uncertain) { c->Message(Chat::Yellow,"Your helm remains with Camil. Make inventory space and choose Claim Helm again."); }
 }
 bool Action(Client *c,NPC *npc,const std::string &action) {

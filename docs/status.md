@@ -1,3 +1,11 @@
+## December 19, 2026 - Ascended Vigil helm
+
+Camil's one-time Paladin reward 990500 gains Ascended stats, armor
+sockets and equipped Superior Healing at level 50 in any Paladin slot.
+Keep each existing copy and receipt. Pair the zone with the item migration
+and a fresh cache. No client patch. See the [release and in-game checks](quests/camil-chapterhouse/ascended.md).
+Deployment and player acceptance require separate verification.
+
 ## December 19, 2026 - Kunark dragon loot live on OVH
 
 Main 429d43c4b adds 43 weighted entries, limits duplicate quest drops,
