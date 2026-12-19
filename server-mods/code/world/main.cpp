@@ -168,10 +168,12 @@ int main(int argc, char **argv)
 
 	SkillCaps::Instance()->SetContentDatabase(&content_db)->LoadSkillCaps();
 
-	// Optional Nightcap market: only this world-start path rotates finite stock.
+	// Startup also rolls city finds. The periodic call only replaces tunnel offers.
 	auto market_table = database.QueryDatabase(std::string("SHOW TABLES LIKE 'nightcap_market_state'"), false);
 	if (!market_table.Success()) { return 1; }
-	if (market_table.RowCount()) {
+	const bool has_market = market_table.RowCount() != 0;
+	Timer market_timer(60000);
+	if (has_market) {
 		auto market = database.QueryDatabase(fmt::format("CALL nightcap_market_rotate({},{},{})",
 			WorldContentService::Instance()->GetCurrentExpansion(), RuleI(Zone, GlobalLootMultiplier), RuleR(Merchant, BuyCostMod)), false);
 		if (!market.Success()) {
@@ -416,6 +418,16 @@ int main(int argc, char **argv)
 				ZSList::Instance()->SendPacketToBootedZones(out.get());
 
 				database.PurgeCharacterParcels();
+			}
+		}
+
+		if (has_market && market_timer.Check()) {
+			// MariaDB owns the deadline and serializes the refresh with player trades.
+			auto refresh = database.QueryDatabase(fmt::format("CALL nightcap_market_refresh({},{},{},0)",
+				WorldContentService::Instance()->GetCurrentExpansion(), RuleI(Zone, GlobalLootMultiplier),
+				RuleR(Merchant, BuyCostMod)), false);
+			if (!refresh.Success()) {
+				LogError("Tunnel market refresh failed: [{}]", refresh.ErrorMessage());
 			}
 		}
 

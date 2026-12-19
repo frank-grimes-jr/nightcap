@@ -23,17 +23,17 @@ bool Ready()
 	return ready;
 }
 
-std::vector<Offer> ReadOffers(uint32 npc_id, uint32 zone_id, int era)
+std::vector<Offer> ReadOffers(uint32 npc_id, uint32 zone_id, int era, int earned)
 {
 	if (!Ready() || era < 0) { return {}; }
 	auto row = database.QueryDatabase(fmt::format(
 		"SELECT o.epoch,o.item_id,o.price_cp,o.kind FROM nightcap_market_offers o "
 		"JOIN nightcap_market_state s ON s.id=1 AND s.enabled=1 AND s.epoch=o.epoch AND s.expansion={} "
-		"JOIN nightcap_market_catalog c ON c.item_id=o.item_id AND c.min_expansion<={} "
+		"JOIN nightcap_market_catalog c ON c.item_id=o.item_id AND c.min_expansion<=LEAST({},{}) "
 		"AND (c.max_expansion<0 OR c.max_expansion>={}) "
 		"JOIN nightcap_market_actors a ON a.npc_id=o.npc_id AND a.zone_id=o.zone_id AND a.kind=o.kind "
 		"WHERE o.npc_id={} AND o.zone_id={} AND o.remaining=1 AND o.price_cp>0",
-		era, era, era, npc_id, zone_id) + fmt::format(" AND s.loot_multiplier={} AND s.buy_cost_mod={}",
+		era, era, earned, era, npc_id, zone_id) + fmt::format(" AND s.loot_multiplier={} AND s.buy_cost_mod={}",
 		RuleI(Zone, GlobalLootMultiplier), RuleR(Merchant, BuyCostMod)) + " ORDER BY o.item_id LIMIT 3", false);
 	if (!row.Success() || row.RowCount() > 2) { return {}; }
 	std::vector<Offer> offers;
@@ -44,9 +44,9 @@ std::vector<Offer> ReadOffers(uint32 npc_id, uint32 zone_id, int era)
 	return offers;
 }
 
-bool ReadOffer(uint32 npc_id, uint32 zone_id, int era, Offer &offer, uint32 item_id)
+bool ReadOffer(uint32 npc_id, uint32 zone_id, int era, int earned, Offer &offer, uint32 item_id)
 {
-	auto offers = ReadOffers(npc_id, zone_id, era);
+	auto offers = ReadOffers(npc_id, zone_id, era, earned);
 	if (!item_id && offers.size() != 1) { return false; }
 	for (const auto &candidate : offers) {
 		if (!item_id || candidate.item_id == item_id) { offer = candidate; return true; }
@@ -54,7 +54,7 @@ bool ReadOffer(uint32 npc_id, uint32 zone_id, int era, Offer &offer, uint32 item
 	return false;
 }
 
-Result Trade(uint32 character_id, const Offer &offer, int era, const Wallet &before,
+Result Trade(uint32 character_id, const Offer &offer, int era, int earned, const Wallet &before,
 	const Wallet &after, const Item &item)
 {
 	if (!Ready() || !character_id || !offer.epoch || offer.item_id != item.id || !offer.price_cp ||
@@ -81,9 +81,9 @@ Result Trade(uint32 character_id, const Offer &offer, int era, const Wallet &bef
 	if (!stock.Success() || stock.RowCount() != 1) { return reject(); }
 	auto catalog = database.QueryDatabase(fmt::format(
 		"SELECT c.item_id FROM nightcap_market_catalog c JOIN items i ON i.id=c.item_id "
-		"WHERE c.item_id={} AND c.min_expansion<={} AND (c.max_expansion<0 OR c.max_expansion>={}) "
+		"WHERE c.item_id={} AND c.min_expansion<=LEAST({},{}) AND (c.max_expansion<0 OR c.max_expansion>={}) "
 		"AND i.nodrop<>0 AND i.norent<>0 AND i.stackable=0 AND i.maxcharges=0 AND i.itemclass=0 "
-		"AND i.questitemflag=0 AND i.attuneable=0 FOR UPDATE", item.id, era, era), false);
+		"AND i.questitemflag=0 AND i.attuneable=0 FOR UPDATE", item.id, era, earned, era), false);
 	if (!catalog.Success() || catalog.RowCount() != 1) { return reject(); }
 	const auto wallet_where = fmt::format("id={} AND platinum={} AND gold={} AND silver={} AND copper={}",
 		character_id, before[0], before[1], before[2], before[3]);

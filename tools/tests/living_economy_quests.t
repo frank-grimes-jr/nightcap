@@ -51,11 +51,27 @@ is(scalar keys %actors,16,'all sixteen real traders can advertise');
 ok(!(grep { !$actors{$_->[0]} || $_->[1]<0 || $_->[1]>=600 } @{$clients[0]->{announcements}}),'bounded speaker and variants');
 my %heard=map { $_->[0]=>1 } @{$clients[0]->{announcements}};
 is(scalar keys %heard,16,'random sample reaches old and new traders');
+my (%round,%openings);
+my ($turns,$previous,$rotates)=(0,0,1);
+for my $ad (@{$clients[0]->{announcements}}) {
+    my ($who,$variant)=@$ad;
+    %round=() if $turns++%16==0;
+    $rotates=0 if $previous==$who || $round{$who}++;
+    $previous=$who;
+    my $opening=int($variant/3)%5;
+    $openings{$who}={} if scalar(keys %{$openings{$who}})==5;
+    $rotates=0 if $openings{$who}{$opening}++;
+}
+ok($rotates,'each trader gets a turn and cycles all five pitches');
 plugin::tunnel_chatter_pulse($entities,$npc) for 1..300;
 is_deeply($clients[0]->{chatter},$clients[1]->{chatter},'all clients hear the same OOC line');
 my (%lines,$last);
 my $no_repeat=1;
+my %voices;
+my $count=0;
 for my $line (@{$clients[0]->{chatter}}) {
+    %voices=() if $count++%14==0;
+    $no_repeat=0 if $voices{$line->[0]}++;
     $no_repeat=0 if defined($last) && $last==$line->[0];
     $no_repeat=0 if exists($lines{$line->[0]}) && $lines{$line->[0]} eq $line->[1];
     $last=$line->[0]; $lines{$line->[0]}=$line->[1];
