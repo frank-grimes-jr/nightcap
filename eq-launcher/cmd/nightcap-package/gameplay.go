@@ -58,7 +58,7 @@ var gameplayNames = append(append([]string{
 	"steamfont_obj.s3d",
 	"tox.s3d",
 	"tox_obj.s3d",
-	"global_chr.s3d", "global4_chr.s3d",
+	"global_chr.s3d", "global4_chr.s3d", "gequip.s3d",
 	"poknowledge_chr.txt", "mur.eqg", "scu.eqg", "frd.eqg", "ddv.eqg", "srn.eqg",
 }, classicModelNames...), manifest.LoadingScreenPaths()...)
 

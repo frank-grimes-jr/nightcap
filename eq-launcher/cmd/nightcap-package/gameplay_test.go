@@ -97,6 +97,7 @@ func TestGameplayAssetGenerationIsCompleteAndBoundToInputs(t *testing.T) {
 		"tox_obj.s3d",
 		"global_chr.s3d",
 		"global4_chr.s3d",
+		"gequip.s3d",
 		"uifiles/nightcap/equi_merchantwnd.xml",
 		"uifiles/nightcap/equi_targetwindow.xml",
 		"uifiles/nightcap/equi_itemdisplay.xml",

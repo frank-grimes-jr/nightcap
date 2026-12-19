@@ -1,3 +1,10 @@
+## December 19, 2026 - Fiery Defender flames in the local QA client
+
+Offline release 2026121901 installed and verified on a separate client.
+The 25 archive and grip checks and four launcher suites passed. Startup,
+visual comparison in both grips and player approval remain open. The public
+game and wiki are unchanged. [Test build and rollback](items/fiery-defender-flames.md).
+
 ## December 18, 2026 - Plane of Hate Grind candidate
 
 Add Thought Destroyer southeast of the ashenbone drake for Fiery Defender.
