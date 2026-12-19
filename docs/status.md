@@ -1,3 +1,11 @@
+## December 19, 2026 - Packwell’s Reliquary for live QA
+
+The 40-slot Reliquary includes click shortcuts, a persistent journal
+and two three-item hunts. The server, database, item cache and signed
+client must move together. The Sale Satchel keeps first-slot corpse
+collection. The Reliquary always requires manual placement. Deployment,
+guide publication and [in-game QA](ops/packwell-reliquary.md) are pending.
+
 ## December 19, 2026 - Sale Satchel loot collection
 
 Item 900629 reduces contents weight by 100% in all positions. Place it

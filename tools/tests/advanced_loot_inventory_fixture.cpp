@@ -441,6 +441,14 @@ int main() { try {
 	full.inventory.items[4010]=std::make_shared<EQ::ItemInstance>(Item(true,2));
 	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"reward filled a sale stack");
 	check(full.inventory.GetItem(4010)->GetCharges()==2,"sale stack changed");
+	satchel.data.ID=satchel.row.item_id=NightcapRelics::BagID;
+	satchel.data.BagSlots=NightcapRelics::Slots;
+	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
+	for (auto destination:{Destination::CorpseInventory,Destination::Inventory}) {
+		check(ReceiveItem(&full,source,{id},false,destination)==TransferResult::Declined && database.queries.empty(),"automatic loot entered Reliquary");
+		check(ReceiveItem(&full,Item(true,1),{id},false,destination)==TransferResult::Declined && database.queries.empty(),"filled Reliquary stack");
+		check(full.inventory.GetItem(4010)->GetCharges()==2,"Reliquary stack changed");
+	}
 	// Production general bag ranges are 4010..4209, 4210..4409, ...
 	auto sale=Item();sale.data.ID=sale.row.item_id=NightcapSale::BagID;sale.data.BagSlots=NightcapSale::Slots;
 	auto put=[](Client &c,int16 slot,const auto &item) {

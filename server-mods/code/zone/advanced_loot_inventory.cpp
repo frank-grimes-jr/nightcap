@@ -138,7 +138,7 @@ bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan, bool corps
 		const bool preferred = corpse_loot && slot == EQ::invslot::GENERAL_BEGIN &&
 			bag->GetID() == NightcapSale::BagID && !source.IsClassBag() &&
 			EQ::InventoryProfile::CanItemFitInContainer(source.GetItem(), bag->GetItem());
-		if (!preferred && bag->GetItem()->ID == NightcapSale::BagID) { continue; }
+		if (!preferred && NightcapSale::ManualBag(bag->GetItem()->ID)) { continue; }
 		auto &children = preferred ? satchel : slots;
 		for (uint8 index = 0; index < bag->GetItem()->BagSlots && index < EQ::invbag::SLOT_COUNT; ++index) {
 			children.push_back(EQ::InventoryProfile::CalcSlotId(slot, index));

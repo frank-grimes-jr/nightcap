@@ -5,6 +5,7 @@
 #include "verified_patch.h"
 #include "spell_access.h"
 #include "advanced_loot_ui.h"
+#include "reliquary_ui.h"
 #include "advanced_loot_icons.h"
 #include "tradeskill_repeat.h"
 #include "bazaar_panel_controller.h"
@@ -319,11 +320,17 @@ inline void LootPulse() {
     char name[64] = {};
     if (!ReadIdentity(spawn, name)) spawn = 0;
     AdvancedLootUI::Pulse(GetTickCount64(), spawn, name);
+    ReliquaryUI::Pulse(GetTickCount64(), spawn, name);
 }
 inline void __fastcall CommandHook(void* self, void*, void* player, const char* text) {
     const char* command = text;
     if (command) {
         while (*command == ' ' || *command == '\t') ++command;
+        if (!_stricmp(command, "/clickies") || !_stricmp(command, "#clickies")) {
+            LootPulse();
+            ReliquaryUI::Toggle();
+            return;
+        }
         if (_strnicmp(command, "/advloot", 8) == 0 &&
             (!command[8] || command[8] == ' ' || command[8] == '\t')) {
             command += 8;
@@ -451,6 +458,7 @@ inline int __fastcall PetWindowHook(void* self, void*, void* sender, uint32_t me
 }
 inline int __fastcall InventoryHook(void* self, void*, void* sender, uint32_t message, void* data) {
     if (message == 1 && sender) {
+        if (IsArmorControl(self, sender, "NCR_Open")) { LootPulse(); ReliquaryUI::Toggle(); return 1; }
         if (IsArmorControl(self, sender, "NCPA_Refresh")) { RequestPetRefresh(); return 1; }
         if (IsArmorControl(self, sender, "NCPA_Previous")) { pets.Next(-1); return 1; }
         if (IsArmorControl(self, sender, "NCPA_Next")) { pets.Next(1); return 1; }
@@ -531,6 +539,7 @@ inline void __fastcall ChatHook(void* self, void*, const char* message, int colo
         if(CurrentIdentity())inventory_stats.Consume(message,state.Identity(),GetTickCount64());
         return;
     }
+    if (ReliquaryUI::Consume(message)) return;
     if (ConsumeCraftReply(message)) return;
     if (ConsumeBazaarReply(message)) return;
     if (message && AdvancedLootUI::Consume(message)) return;
@@ -547,7 +556,7 @@ inline void __fastcall StateHook(void* self, void*, int next) {
     if (next != 5) ResetMonkReuse();
     if (next != 5) ResetBazaarPanel();
     if (next != 5) { craft_repeat.Reset(); craft_window = nullptr; craft_container = nullptr; }
-    if (next != 5) AdvancedLootUI::Reset();
+    if (next != 5) { AdvancedLootUI::Reset(); ReliquaryUI::Reset(); }
     if (next != 5) { equipped_stats.Clear(); inventory_stats.Clear(); next_stats_refresh=0; state.Clear(); spell_menu_dirty = true; pets.Clear(); pet_management.Clear(); next_refresh = 0; next_pet_refresh = 0; next_management_refresh = 0; management_received = 0; }
     original_state(self, next);
     if (next == 5) RequestRefresh();
@@ -897,6 +906,8 @@ inline bool InstallAdvancedLoot(void (*trace)(const char*) = nullptr) {
     original_command = reinterpret_cast<InterpretCommand>(SEHEntryHook(base+kLootCommandRva,
         kExpectedLootCommand, reinterpret_cast<void*>(&CommandHook), base));
     if (!original_command) return false;
+    if (!ReliquaryScreen::Bind(api, &ReliquaryUI::Notify, &LootPulse, &ReliquaryUI::Destroyed)) return false;
+    ReliquaryUI::Initialize(&ExecuteUIRequest, &LootNotice);
     AdvancedLootUI::Initialize(&ExecuteUIRequest, &LootNotice, trace);
     return true;
 }

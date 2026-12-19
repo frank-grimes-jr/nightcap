@@ -999,7 +999,7 @@ void SharedDatabase::LoadItems(void *data, uint32 size, int32 items, uint32 max_
 		item.BenefitFlag     = e.benefitflag;
 		item.FVNoDrop        = e.fvnodrop;
 		item.Magic           = e.magic;
-		item.NoDrop          = disable_no_drop ? std::numeric_limits<uint8>::max() : e.nodrop;
+		item.NoDrop          = (disable_no_drop && item.ID != NightcapRelics::BagID) ? std::numeric_limits<uint8>::max() : e.nodrop;
 		item.NoPet           = !disable_no_pet && e.nopet;
 		item.NoRent          = disable_no_rent ? std::numeric_limits<uint8>::max() : e.norent;
 		item.NoTransfer      = !disable_no_transfer && e.notransfer;
@@ -1010,7 +1010,7 @@ void SharedDatabase::LoadItems(void *data, uint32 size, int32 items, uint32 max_
 		item.SummonedFlag    = e.summonedflag;
 
 		// Lore
-		item.LoreGroup = (item.ID == NightcapSale::BagID || NightcapRaidAug::IsReward(item.ID)) ? -1 : (disable_lore ? 0 : e.loregroup);
+		item.LoreGroup = (NightcapSale::ManualBag(item.ID) || NightcapRaidAug::IsReward(item.ID)) ? -1 : (disable_lore ? 0 : e.loregroup);
 		item.LoreFlag  = item.LoreGroup != 0;
 
 		// Type
@@ -1253,7 +1253,7 @@ void SharedDatabase::LoadItems(void *data, uint32 size, int32 items, uint32 max_
 		strn0cpy(item.Filename, e.filename.c_str(), sizeof(item.Filename));
 		item.ScriptFileID = e.scriptfileid;
 
-		EQ::ItemTradePolicy::Apply(item, RuleB(Items, FreeTrade), e.nodrop == 0);
+		EQ::ItemTradePolicy::Apply(item, RuleB(Items, FreeTrade) && item.ID != NightcapRelics::BagID, e.nodrop == 0);
 		NightcapLantern::ApplyEffectivePolicy(item);
 		NightcapDivineSummons::ApplyMerchantPolicy(item);
 		if (NightcapHunt::IsReward(item.ID) || NightcapDungeon::IsReward(item.ID)) {

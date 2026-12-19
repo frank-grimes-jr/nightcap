@@ -222,6 +222,7 @@ int command_init(void)
 			if (sep->argnum) { c->Message(Chat::White, "Usage: #twingrip"); return; }
 			c->ToggleBerserkerTwinGrip();
 		}) ||
+		command_add("clickies", "Open Packwell's Reliquary with /clickies.", AccountStatus::Player, command_clickies) ||
 		command_add("sellall", "Review your Sale Satchel at a merchant and confirm the quoted sale", AccountStatus::Player, command_sell_all) ||
 		command_add("sendzonespawns", "Refresh spawn list for all clients in zone", AccountStatus::GMLeadAdmin, command_sendzonespawns) ||
 		command_add("sensetrap", "Analog for ldon sense trap for the newer clients since we still don't have it working.", AccountStatus::Player, command_sensetrap) ||

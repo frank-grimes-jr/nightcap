@@ -18,6 +18,7 @@ from client_item_notes_ui import add_item_notes
 from client_bazaar_ui import add_bazaar_panel
 from client_tradeskill_ui import add_crafting
 from client_advanced_loot_ui import add_advanced_loot
+from client_reliquary_ui import add_clickies_button, add_reliquary
 from client_hub_models import add_models, MODELS
 from client_ecommons_hub import recall_spell, hub_files, ROOT
 from client_lavastorm import lavastorm_files
@@ -124,11 +125,13 @@ def ui_xml(raw, kind):
         labels[0].find('EQType').text = '10001'
         labels[0].find('Text').text = 'Classes loading'
         add_pet_page(root)
+        add_clickies_button(root)
         if root.find("Page[@item='IW_StatPage']") is not None:
             add_character_stats(root)
     elif kind == 'pets':
         add_pet_management(root)
         add_advanced_loot(root)
+        add_reliquary(root)
     elif kind == 'tradeskill':
         add_crafting(root)
     elif kind == 'bazaar':
@@ -285,7 +288,7 @@ def main():
         target = output/name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    audit = {'schema':1, 'features':['three_classes','aa_class_column','instant_dots','target_details','private_item_notes','pet_armor','merchant_sell_all','tradeskill_repeat','advanced_loot','compact_hub_models','ecommons_tunnel_hub','ancient_attunement_recall','classic_nektulos','classic_lavastorm','classic_models','winged_paladin_helmet','classic_race_robes'],
+    audit = {'schema':1, 'features':['three_classes','aa_class_column','instant_dots','target_details','private_item_notes','pet_armor','merchant_sell_all','reliquary','tradeskill_repeat','advanced_loot','compact_hub_models','ecommons_tunnel_hub','ancient_attunement_recall','classic_nektulos','classic_lavastorm','classic_models','winged_paladin_helmet','classic_race_robes'],
              'status':'generated_not_installed',
              'source_spells_sha256':hashlib.sha256(raw).hexdigest(),
              'canonical_spell_source_sha256':SOURCE_SHA256, 'restored_spell_class_ids':restored,

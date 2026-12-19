@@ -8,6 +8,12 @@ server-authorized UI chassis.
 
 ## Status
 
+December 18 test candidate 0.14.7-dev adds the Inventory Clickies button
+and a separate Reliquary screen using the existing validated native UI
+calls. Pair with the generated catalog, Nightcap Inventory and PetInfoWindow
+XML, server and Packwell migration. The player session is pending.
+See [checks and installation](../docs/ops/packwell-reliquary.md).
+
 October 13 corrective deployment: proxy `0.8.3-dev` repairs the additional native
 trainer at-cap purchase gate and offhand Dual Wield placement check. Scoped
 trainer queries preserve native restrictions; offhand access requires a server

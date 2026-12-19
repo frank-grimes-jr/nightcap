@@ -32,7 +32,8 @@ struct LootScreenAPI {
 // Only this window's vptr changes; ordinary game windows retain their vtables.
 // Calls and callbacks must run on the game UI thread, including destruction on
 // skin reload. The proxy is process-pinned, so callback code outlives windows.
-class AdvancedLootScreen {
+template<class Layout>
+class NativeScreen {
 public:
 	using Notify = bool (*)(void *sender, uint32_t message, void *data);
 	using Frame = void (*)();
@@ -97,7 +98,7 @@ public:
 		void *storage = api_.allocate(ObjectSize);
 		if (!storage) { return false; }
 		LootScreenString name{};
-		api_.assign(&name, "NightcapAdvancedLootWnd");
+		api_.assign(&name, Layout::Name);
 		void *created = api_.construct(storage, nullptr, &name, 0, 2, nullptr);
 		api_.assign(&name, "");
 		if (created != storage || *static_cast<void ***>(created) != api_.vtable) {
@@ -189,4 +190,6 @@ public:
 		*reinterpret_cast<int *>(static_cast<unsigned char *>(control) + 0x1e8) = 32;
 	}
 };
+struct LootLayout { static constexpr const char *Name = "NightcapAdvancedLootWnd"; };
+using AdvancedLootScreen = NativeScreen<LootLayout>;
 }

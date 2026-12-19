@@ -30,15 +30,15 @@ struct Client {
 """ + gate + r"""
 int main() {
  Client client;
- for (int sample = 963198; sample <= 963216; ++sample) {
- const int id = sample == 963198 ? 900629 : sample;
+ for (int sample = 963197; sample <= 963216; ++sample) {
+ const int id = sample == 963198 ? 900629 : sample == 963197 ? 900630 : sample;
  for (int group : {-1, 0, 42, 1000, 2147483647}) {
   for (bool disable_lore : {false, true}) {
    struct { int loregroup; } e{group};
    EQ::ItemData item;
    item.ID = id;
 """ + '\n'.join(assignments) + r"""
-   const int expected = (id == 900629 || (id >= 963200 && id <= 963215)) ? -1 : (disable_lore ? 0 : group);
+   const int expected = (id == 900629 || id == 900630 || (id >= 963200 && id <= 963215)) ? -1 : (disable_lore ? 0 : group);
    assert(item.LoreGroup == expected);
    assert(item.LoreFlag == (expected != 0));
    for (bool pets : {false, true})

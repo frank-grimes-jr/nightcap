@@ -1,3 +1,13 @@
+## December 19, 2026 - Packwell’s Reliquary for live QA
+
+Packwell offers a dedicated 40-slot click-item bag. The Clickies window
+adds favorites, four loadouts, charges, reuse timers, a Collector's Journal
+and two Relic Hunts. Character discoveries unlock cosmetic titles at
+3, 6, 10, 15, 20 and 30 unique items. Keep the bag out of automatic
+placement and bulk swaps. Sell All still checks only the Sale Satchel.
+Pair the database, item loader, native server, proxy, catalog and skin.
+See [checks and player QA](docs/ops/packwell-reliquary.md).
+
 ## December 19, 2026 - Sale Satchel loot collection
 
 Item 900629 reduces contents weight by 100% in all positions. Place it
