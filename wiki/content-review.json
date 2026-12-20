@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-20",
-  "reviewed_revision": "4b1f12865ce53e7975620ee464d1e836272e20a8",
+  "reviewed_revision": "005f51a2a57acdddb6cff49ef4663b9a198dadb3",
   "source_paths": [
     "server-mods/",
     "eq-client-dll/",
@@ -94,6 +94,7 @@
     "Tome closeout main PR333/ddd16e02 reviewed: aggregate deployed/published evidence, status/CHANGES, exact pending player QA and explicit stale-preflight recovery boundary after wiki publication. No further public payload change. Current runbook points to this source; installed knowledge refresh records reviewed source hashes separately.",
     "Coordinated October24 source review: all356 changed paths grouped and reviewed in docs/releases/october-24-coordinated/wiki-review.json. Integrated aggro, High Keep rescue and Ashen Compact are prepared for authorized activation; current published editorial/Build Lab/reader/tome content is preserved. Complete499-file package retains all483previous paths, adds16pages and changes18existing files;110item stats,14content and5refresh tests plus independent review pass. Client2026102402 has140hosted hashes/signature verified. Wiki publication is gated on verified server activation/opening; route/model/balance acceptance remains pending. This ledger advances source review only.",
     "20261220-history-v1 supersedes 20261220-changes-v1. Reconciled 4,144 ledger paths, 77 additional paths and eight transient paths from October 24. See docs/ops/wiki-history.json for inventory digest, guide mapping and HTTPS checks. The retained build inputs are in artifacts/wiki-history-1220/release/stage/wiki.",
-    "Reviewed out-of-tree deployment evidence including the November 3 Death Touch removal, December 5 AA delivery, earned Kunark, the December 17-20 client and quest updates and private draft reconciliation. No gameplay activation or acceptance by this publication."
+    "Reviewed out-of-tree deployment evidence including the November 3 Death Touch removal, December 5 AA delivery, earned Kunark, the December 17-20 client and quest updates and private draft reconciliation. No gameplay activation or acceptance by this publication.",
+    "20261220-prismatic-v1 reviewed through 005f51a2a. Compared production recipes, vendor stock, loot pools, spawn gates and deployed encounter scripts. Verified five dragon chances and the separate Nortlav path with a native replay. See docs/ops/prismatic-scales/ for guide reconstruction, publication checks and open player QA. No game, command or catalog change."
   ]
 }
