@@ -1,3 +1,10 @@
+## December 19, 2026 - Fiery Defender edge coverage in local QA
+
+Offline 2026121902 installed with 24 matched flame pairs. All 151 files
+verified. Only gequip.s3d differs from the public client. Native startup,
+brightness, coverage in both grips and player acceptance are open. The
+regular launcher still serves 2026121901. [Checks and QA](items/fiery-defender-flame-edges.md).
+
 ## December 19, 2026 - Packwell's Reliquary live on OVH
 
 Main b9bf17e69 and signed game 2026121905 add Packwell's 40-slot bag,

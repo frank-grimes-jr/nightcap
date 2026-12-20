@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026121906,
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "kind": "fix",
+        "text": "Fiery Defender now has a matching row of flames along each edge in both grips. The blade, weapon stats and right-click action stay the same."
+      }
+    ]
+  },
+  {
     "release": 2026121905,
     "date": "2026-12-19",
     "changes": [
