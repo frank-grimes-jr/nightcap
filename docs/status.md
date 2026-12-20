@@ -1,8 +1,9 @@
-## December 20, 2026 - Kunark Archaeologist merged and staged on OVH
+## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
-Main 75767aa02 matches the test bundle for ten quests. The production
-preflight passed. One connection remained open before downtime.
-No gameplay, database or client changes were activated on OVH.
+Main 75767aa02 matches the test bundle for ten quests. OVH passed
+[production verification](quests/kunark-archaeologist/production.json)
+after the backup, migration and restart. All twelve zones and the
+gateway are running. Reconnect with the current launcher client.
 The [in-game checklist](quests/kunark-archaeologist/README.md)
 covers hails, combines, hand-ins, announcements and the suffix.
 In-game acceptance, balance review and [guide publication](quests/kunark-archaeologist/wiki.md) remain open.

@@ -1,9 +1,11 @@
 # Kunark Archaeologist
 
-December 20, 2026 · Main 75767aa02 is merged and staged on OVH.
-Preflight passed with a player connected. The operator requires an empty
-server. The gateway and game stayed up. No migration, cache rebuild or gameplay
-installation has run. Keep the exact bundle paired for the next empty window.
+December 20, 2026 · Main 75767aa02 is live on OVH for player testing.
+The [production receipt](production.json) records the stopped backup, installed
+rows, worker hashes, market and cache comparison. The release confirmed an open gateway at
+2026-12-20 16:14:42 UTC. The game image and signed client 2026121906 stayed in place.
+Reconnect with the current client. Existing spawns keep their rolled loot.
+New rolls use the updated tables. Player and balance acceptance remain open.
 The [player guide review](wiki.md) remains private.
 
 ## Player contract

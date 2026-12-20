@@ -50,11 +50,13 @@ from the merge and test dd98eb2ce reproduced manifest SHA-256
 `4123ff9d360b5ffbb00973ab6b076083e23cdd7ce6d923248a6ed8012cb1cc4b`.
 The focused checks and isolated migration rehearsal passed again.
 
-The private release is `kunark-archaeologist-20261220-v2` under
+The private release is `kunark-archaeologist-20261220-v3` under
 `/opt/nightcap/releases`. Its operator SHA-256 is
 `a7dafeb8773562dbf7f7d9acb9d4036945ccfcfede7c3f623bfe4a10f53be8f8`. V1 stopped at the
 Perl preflight because the combined test omitted event globals. V2 declares
-those variables in the harness. Both builds have the same gameplay files.
+those variables in the harness. V3 allows closing the gateway with the
+sole owner connection after explicit approval. All three stages contain the
+same gameplay files.
 OVH passed 220 read-only content guards. Its Perl interpreter loaded both
 plugins and decoded 20 contacts. The native host loads plugins and individual
 numeric scripts separately. An interpreter check cannot exercise an in-game
@@ -69,9 +71,30 @@ The [saved-zone loader](../../../server-mods/code/zone/zone_save_state.cpp)
 adds absent spawn IDs when restoring a population. Preserve prior rolls,
 corpses, timers and instance state. Avoid deleting zone saves.
 
-Preflight passed with a player connected. The operator requires an empty
-server. The gateway and game stayed up. No migration, cache rebuild or gameplay
-installation has run. Keep the exact bundle paired for the next empty window.
+The [production receipt](production.json) records the stopped backup, installed
+rows, worker hashes, market and cache comparison. The release confirmed an open gateway at
+2026-12-20 16:14:42 UTC. The game image and signed client 2026121906 stayed in place.
+Reconnect with the current client. Existing spawns keep their rolled loot.
+New rolls use the updated tables. Player and balance acceptance remain open.
+
+The owner authorized disconnecting their sole session. The release
+closed the gateway and confirmed zero players before stopping the game.
+The supervised restart followed a 125-second login drain
+and a verified 70,774,254-byte stopped backup. The operator backed
+up the scripts, caches and client channel. It verified the SQL afterimage
+and 22 installed scripts. All 324,816 prior cached items were byte-identical.
+The only additions were the 72 new item IDs. The 46 protected signatures
+matched. Of 6,852 saved spawns, 6,728 were retained and
+124 expired under the normal seven-day rule in zone 63. Market epoch
+192 advanced to 193. A separate query matched all 50 NPCs to spawn
+points across 15 zones, the five enabled no-fail recipes, all 82 new
+loot entries and suffix 995700 in set 112. The post-open check found
+no matching quest load errors across 15 current server log files.
+The 12 zone workers, world, UCS and loginserver passed executable checks.
+After the first market tick, the error scan and restart count were clear.
+Database, web and tunnel stayed up. The admission and worker recheck passed.
+Preserve the activation directory and its receipts. Never replay this operator
+or restore a prior inventory snapshot. Repair forward after opening.
 
 ## Still open
 

@@ -1,12 +1,18 @@
 # Kunark Archaeologist wiki review
 
-December 20, 2026 · Gameplay merged and staged on OVH. Guide publication and player QA remain open.
+December 20, 2026 · Gameplay live on OVH for player testing. Guide publication and player QA remain open.
 
 The OVH pointer still selected the Reliquary predecessor at preflight.
 Main 75767aa02 reproduced its 661 files and rebuilt all 672 draft files.
 The source review includes the three catalog inputs, quest plugin, tests
 and deployment evidence. Keep the older review backlog visible.
-The existing loot reader is independent of the static guide.
+The private guide and ten reward articles now have the Live testing
+label and link their source metadata to the production receipt. All 672
+rendered files stayed byte-identical. The scheduled Loot Finder refresh
+produced snapshot 2ee83630875787fc. It includes all four new wearable
+or wieldable drops, IDs 910701, 910704, 910728 and 910729. The other 23
+new monster drops are quest components outside its equipment and bag
+filter. The private guide lists them. No static pages were published.
 
 The source for this guide is the retained [Reliquary release](https://github.com/frank-grimes-jr/nightcap/blob/91a8ffd42/docs/ops/packwell-reliquary-wiki.json).
 `tools/archaeologist_wiki.py` builds on a private copy. It checks the manifest
@@ -34,8 +40,8 @@ It has no publish step.
   them if content changes. Distinguish the quest Staff of Pain 910767 from
   36821 and Iryal's Ancient Blade 910771 from 20670.
 - These are quest rewards. Classic Hunt catalog values, rates and zone
-  pools stay unchanged. The separate Loot Finder must refresh after
-  deployment. Check eligible monster drops there. The guide owns NPC
+  pools stay unchanged. The separate Loot Finder refreshes on its own
+  timer. Check eligible monster drops there. The guide owns NPC
   exchanges and quest combines.
 
 ## Reproduce the draft
