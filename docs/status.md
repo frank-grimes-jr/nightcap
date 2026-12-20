@@ -1,9 +1,10 @@
-## December 19, 2026 - Fiery Defender edge coverage in local QA
+## December 19, 2026 - Fiery Defender edge coverage live on OVH
 
-Offline 2026121902 installed with 24 matched flame pairs. All 151 files
-verified. Only gequip.s3d differs from the public client. Native startup,
-brightness, coverage in both grips and player acceptance are open. The
-regular launcher still serves 2026121901. [Checks and QA](items/fiery-defender-flame-edges.md).
+Main `6ff8da858` and signed game 2026121906 deliver paired flames in
+both grips. The isolated upgrade and all 151 public downloads verified.
+No server restart was needed. Fully exit EQ and select Play. In-game
+brightness, coverage and owner acceptance remain open for standard and
+Ascended Defender. [Checks and QA](items/fiery-defender-flame-edges.md).
 
 ## December 19, 2026 - Packwell's Reliquary live on OVH
 

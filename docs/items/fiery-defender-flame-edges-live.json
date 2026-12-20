@@ -1,0 +1,57 @@
+{
+  "release": 2026121906,
+  "published_utc": "2026-12-20T01:07:08.881194+00:00",
+  "checked_utc": "2026-12-20T01:07:56.078792+00:00",
+  "game_channel": "https://play.nightcapgame.org/channel.json",
+  "expires_utc": "2027-01-19T01:03:17Z",
+  "previous_release": 2026121905,
+  "desktop_channel_unchanged": 2026121705,
+  "main": "6ff8da858612b9d4583354f31be37ab59ae9f26a",
+  "dev_test": "4b5cb9f6f0f5f965ac60933266f2b5ae9501a5d2",
+  "previous_channel_sha256": "77a04073bbed6f3a9191b93fe8505ceeb5cf57dfd9daf645761edbb456338d32",
+  "hosted_verification": {
+    "changed_assets": 1,
+    "channel_sha256": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+    "existing_assets_preserved": 150,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 151,
+    "release": 2026121906,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 303315043
+  },
+  "previous_equipment": {
+    "path": "gequip.s3d",
+    "sha256": "c6d20dddbd07d895a048b3e64d629b2a901f2aeb529f8e816ad349bc879b22d3",
+    "size": 2460545,
+    "url": "https://play.nightcapgame.org/release/2026121901/gequip.s3d",
+    "required": true
+  },
+  "equipment": {
+    "path": "gequip.s3d",
+    "sha256": "60f1dbae088ac1839e4b2f503458e3bbed139dce7b146cae062394d7c7ffe82d",
+    "size": 2461524,
+    "url": "https://play.nightcapgame.org/release/2026121906/gequip.s3d",
+    "required": true
+  },
+  "old_file_records_retained": 150,
+  "notes_retained": 61,
+  "retirements_unchanged": true,
+  "signed_executable_preflight": "passed",
+  "proxy_catalog": "passed",
+  "isolated_upgrade": {
+    "old": 2026121905,
+    "current": 2026121906,
+    "files": 151,
+    "changed": [
+      "gequip.s3d"
+    ],
+    "settings_and_executable_preserved": true,
+    "isolated": true
+  },
+  "services_preserved": true,
+  "game_db_healthy": true,
+  "desktop_starter_guide_wiki_unchanged": true,
+  "native_visual_qa": "Pending for standard and Ascended Fiery Defender in both grips.",
+  "wiki": "Private guide only. The public wiki stayed on 20261219-reliquary-v1."
+}

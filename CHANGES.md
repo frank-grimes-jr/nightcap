@@ -1,10 +1,10 @@
-## December 19, 2026 - Two edges for Fiery Defender in local QA
+## December 19, 2026 - Fiery Defender flames on both edges
 
-The live flame looked uneven along one long edge. In the separate
-2026121902 test build, every existing flame point has a partner across the
-grip centerline. The geometry, texture frames, timing and grip behavior
-stay the same. Production still uses 2026121901.
-[Placement, release safeguards and visual QA](docs/items/fiery-defender-flame-edges.md).
+Game 2026121906 pairs each of the 24 existing flame points with one on
+the opposite edge. The blade, animation timing, stats and right-click
+grip switch stay the same. Only `gequip.s3d` changed. Fully exit EQ and
+select Play to reload global equipment.
+[Placement, release checks and visual QA](docs/items/fiery-defender-flame-edges.md).
 
 ## December 19, 2026 - Packwell's bags on the public wiki
 
