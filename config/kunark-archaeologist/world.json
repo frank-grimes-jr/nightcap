@@ -1,0 +1,289 @@
+{
+  "npcs": [
+    {"name":"Taluran_the_Mindful","zone":"firiona","template":84189,"anchor":14657,"fields":{"class":7,"gender":0},"role":"quest","respawntime":300,"id":995700,"x":2416.12,"y":-2929.78,"z":-77.24,"heading":480,"geometry":{"ground":-79.94,"clearance":19.27,"spread":0,"nearest":16}},
+    {"name":"Dithgar_Irongut","zone":"firiona","template":84204,"anchor":14708,"fields":{"gender":0},"role":"quest","respawntime":300,"id":995701,"x":2419.78,"y":-3621.12,"z":-78.14,"heading":416,"geometry":{"ground":-79.94,"clearance":19.27,"spread":0,"nearest":16}},
+    {"name":"Kaelana_Ivyshae","zone":"firiona","template":84123,"anchor":14741,"fields":{"class":4,"gender":1},"role":"quest","respawntime":300,"id":995702,"x":2670,"y":-2818,"z":-77.69,"heading":128,"geometry":{"ground":-79.94,"clearance":19.27,"spread":0,"nearest":16}},
+    {"name":"Levaios_Duthall","zone":"firiona","template":84172,"anchor":14715,"fields":{"race":5,"class":12,"gender":0,"texture":1},"role":"quest","respawntime":300,"id":995703,"x":3065,"y":-3269,"z":-77.24,"heading":128,"geometry":{"ground":-79.94,"clearance":19.77,"spread":0,"nearest":12}},
+    {"name":"Vitratul_K`Reil","zone":"overthere","template":93112,"anchor":17987,"fields":{},"role":"quest","respawntime":300,"id":995704,"x":2354,"y":2793,"z":-50.84,"heading":128,"geometry":{"ground":-53.09,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Kuughrak_Bonecrush","zone":"overthere","template":93105,"anchor":17975,"fields":{},"role":"quest","respawntime":300,"id":995705,"x":2572,"y":2354,"z":-49.09,"heading":128,"geometry":{"ground":-53.09,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Ayslare_N`Vor","zone":"overthere","template":93114,"anchor":17989,"fields":{},"role":"quest","respawntime":300,"id":995706,"x":2322,"y":2791,"z":-50.84,"heading":128,"geometry":{"ground":-53.09,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Tezrisz_Sirrik","zone":"cabeast","template":106106,"anchor":11878,"fields":{"class":5},"role":"quest","respawntime":300,"id":995707,"x":-167,"y":1005,"z":44.67,"heading":128,"geometry":{"ground":41.97,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Rthsirez","zone":"cabeast","template":106108,"anchor":11880,"fields":{"class":5},"role":"quest","respawntime":300,"id":995708,"x":-179.78,"y":1040.12,"z":44.67,"heading":160,"geometry":{"ground":41.97,"clearance":13,"spread":0,"nearest":16}},
+    {"name":"Zreksan","zone":"cabeast","template":106099,"anchor":11871,"fields":{"class":7},"role":"quest","respawntime":300,"id":995709,"x":-67,"y":285,"z":3.7,"heading":128,"geometry":{"ground":1,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Drethall","zone":"burningwood","template":87082,"anchor":38366,"fields":{"race":1,"class":7,"gender":0},"role":"quest","respawntime":300,"id":995710,"x":2743.93,"y":2964.41,"z":-255.3,"heading":160,"geometry":{"ground":-257.55,"clearance":80,"spread":0.14,"nearest":16}},
+    {"name":"Tikesh","zone":"cabeast","template":106098,"anchor":11865,"fields":{"class":7,"gender":1},"role":"quest","respawntime":300,"id":995711,"x":32,"y":351,"z":3.7,"heading":128,"geometry":{"ground":1,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Nureya","zone":"overthere","template":93109,"anchor":17984,"fields":{},"role":"quest","respawntime":300,"id":995712,"x":2411.88,"y":2785.22,"z":-50.84,"heading":32,"geometry":{"ground":-53.09,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Dajrool_Waggletongue","zone":"firiona","template":84223,"anchor":14589,"fields":{"size":8},"role":"quest","respawntime":300,"id":995713,"x":2268.31,"y":2610.94,"z":-9.41,"heading":320,"geometry":{"ground":-13.41,"clearance":80,"spread":0.13,"nearest":15.99}},
+    {"name":"Seshkar","zone":"trakanon","template":95035,"anchor":19877,"fields":{},"role":"quest","respawntime":300,"id":995714,"x":2659.81,"y":-3343.69,"z":-371.62,"heading":448,"geometry":{"ground":-375.62,"clearance":35,"spread":0,"nearest":15.99}},
+    {"name":"Auralines_Echo","zone":"kedge","template":64037,"anchor":4704,"fields":{},"role":"quest","respawntime":300,"id":995715,"x":-208.78,"y":-20.12,"z":-65,"heading":96,"geometry":{"ground":-69.97,"clearance":28,"spread":0,"nearest":16}},
+    {"name":"Nastiria_Kithlan","zone":"kaesora","template":88061,"anchor":16554,"fields":{"gender":1},"role":"quest","respawntime":300,"id":995716,"x":548,"y":-112,"z":-291.88,"heading":128,"geometry":{"ground":-295.88,"clearance":35.49,"spread":0,"nearest":12}},
+    {"name":"Sarviksa_Tiths","zone":"cabeast","template":106109,"anchor":11881,"fields":{"class":5,"gender":1},"role":"quest","respawntime":300,"id":995717,"x":-182.88,"y":1028.78,"z":72.67,"heading":288,"geometry":{"ground":69.97,"clearance":14,"spread":0,"nearest":15.53}},
+    {"name":"Shandral","zone":"overthere","template":93104,"anchor":17998,"fields":{"class":2},"role":"quest","respawntime":300,"id":995718,"x":2380,"y":2735,"z":-50.84,"heading":128,"geometry":{"ground":-53.09,"clearance":80,"spread":0,"nearest":16}},
+    {"name":"Iryal","zone":"firiona","template":84188,"anchor":14540,"fields":{"gender":0},"role":"quest","respawntime":300,"id":995719,"x":-106.66,"y":2660.75,"z":66.82,"heading":160,"geometry":{"ground":64.12,"clearance":80,"spread":0.51,"nearest":16}},
+    {"zone":"trakanon","name":"Tortured_Wraith","template":95035,"anchor":19857,"fields":{},"role":"enemy","respawntime":1200,"id":995720,"x":2140,"y":3693.63,"z":-340.47,"heading":256,"geometry":{"ground":-344.47,"clearance":80,"spread":0,"nearest":28}},
+    {"zone":"emeraldjungle","name":"Festering_Silverback","template":94130,"anchor":13638,"fields":{},"role":"enemy","respawntime":1200,"id":995721,"x":-847.42,"y":1498.33,"z":-332.94,"heading":224,"geometry":{"ground":-336.94,"clearance":80,"spread":0.34,"nearest":22}},
+    {"zone":"nurga","name":"Tribal_Mineralist","template":107163,"anchor":3264773,"fields":{"level":36,"hp":2350,"maxdmg":87,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995722,"x":1366.56,"y":-1660.44,"z":-276.73,"heading":320,"geometry":{"ground":-279.88,"clearance":23.97,"spread":0,"nearest":22.01}},
+    {"zone":"burningwood","name":"Nadira","template":87018,"anchor":11627,"fields":{"race":1,"size":6,"gender":1,"bodytype":1,"texture":1,"npc_faction_id":0,"special_abilities":"10,1","level":46,"hp":5900,"maxdmg":142,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995723,"x":-3140.88,"y":3375.88,"z":-251.5,"heading":256,"geometry":{"ground":-254.2,"clearance":80,"spread":0.33,"nearest":28}},
+    {"zone":"nurga","name":"The_Bone_Seer","template":107168,"anchor":3264805,"fields":{"level":35,"hp":2170,"maxdmg":85,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995724,"x":-811,"y":-2226,"z":-220.76,"heading":128,"geometry":{"ground":-223.91,"clearance":16,"spread":0,"nearest":22}},
+    {"zone":"karnor","name":"The_Arisen_Soldier","template":102024,"anchor":16782,"fields":{},"role":"enemy","respawntime":1200,"id":995725,"x":156.75,"y":41.38,"z":2.7,"heading":128,"geometry":{"ground":0,"clearance":80,"spread":0,"nearest":22}},
+    {"zone":"charasis","name":"Pain_Wracked_Skeleton","template":105004,"anchor":12337,"fields":{},"role":"enemy","respawntime":1200,"id":995726,"x":98,"y":436,"z":3.15,"heading":128,"geometry":{"ground":0,"clearance":36,"spread":0,"nearest":22}},
+    {"zone":"skyfire","name":"Nightwing","template":91063,"anchor":18567,"fields":{"size":10},"role":"enemy","respawntime":1200,"id":995727,"x":-3409.88,"y":1669.88,"z":-113.23,"heading":128,"geometry":{"ground":-117.23,"clearance":80,"spread":0.84,"nearest":16}},
+    {"zone":"citymist","name":"A_Spectral_Beguiler","template":90182,"anchor":3265818,"fields":{},"role":"enemy","respawntime":1200,"id":995728,"x":-374,"y":133,"z":38.7,"heading":128,"geometry":{"ground":36,"clearance":80,"spread":0,"nearest":19.24}},
+    {"zone":"hole","name":"The_Stone_Caller","template":39157,"anchor":15760,"fields":{"level":46,"hp":6600,"maxdmg":148,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995729,"x":568.58,"y":67.33,"z":-399.14,"heading":224,"geometry":{"ground":-401.84,"clearance":12,"spread":0,"nearest":22}},
+    {"zone":"nurga","name":"Tribal_Elder","template":107170,"anchor":3264781,"fields":{"level":36,"hp":2400,"maxdmg":89,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995730,"x":1344,"y":-1220,"z":-284.73,"heading":128,"geometry":{"ground":-287.88,"clearance":47.97,"spread":0,"nearest":22}},
+    {"zone":"trakanon","name":"The_Night_Warder","template":95035,"anchor":19782,"fields":{"class":12,"npc_spells_id":2},"role":"enemy","respawntime":1200,"id":995731,"x":-4388.33,"y":-1825.58,"z":-354.75,"heading":160,"geometry":{"ground":-358.75,"clearance":36.69,"spread":0,"nearest":22}},
+    {"zone":"chardok","name":"Rusdai","template":103044,"anchor":21253,"fields":{"level":53,"hp":11500,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995732,"x":-104.46,"y":-270.55,"z":-285.88,"heading":288,"geometry":{"ground":-289.88,"clearance":15.46,"spread":0,"nearest":22}},
+    {"zone":"citymist","name":"Mist_Reaver","template":90205,"anchor":3265713,"fields":{"level":49,"hp":8050,"mindmg":46,"maxdmg":152,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995733,"x":-60.42,"y":-162.33,"z":291.02,"heading":32,"geometry":{"ground":287.88,"clearance":36,"spread":0,"nearest":22}},
+    {"zone":"citymist","name":"Lady_Ixtariz","template":90182,"anchor":3265749,"fields":{"gender":1,"level":47,"hp":7350,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995734,"x":-457.44,"y":-255.56,"z":74.67,"heading":448,"geometry":{"ground":71.97,"clearance":28,"spread":0,"nearest":20.49}},
+    {"zone":"nurga","name":"The_Rockchanter","template":107167,"anchor":3264841,"fields":{"level":36,"hp":2300,"maxdmg":86,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995735,"x":-530,"y":-1141,"z":-172.79,"heading":128,"geometry":{"ground":-175.94,"clearance":16,"spread":0,"nearest":22}},
+    {"zone":"citymist","name":"Tzirathk","template":90164,"anchor":3265733,"fields":{},"role":"enemy","respawntime":1200,"id":995736,"x":328,"y":-15,"z":92.67,"heading":128,"geometry":{"ground":89.97,"clearance":18,"spread":0,"nearest":16.64}},
+    {"zone":"burningwood","name":"Ghorgash","template":87110,"anchor":11717,"fields":{"size":18,"level":48,"hp":9400,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995737,"x":1110.33,"y":876.58,"z":-277.86,"heading":416,"geometry":{"ground":-281.86,"clearance":80,"spread":0.65,"nearest":22}},
+    {"zone":"chardok","name":"Di`zok_Hallucinator","template":103166,"anchor":20994,"fields":{"class":14,"npc_spells_id":5},"role":"enemy","respawntime":1200,"id":995738,"x":86,"y":253,"z":-295.88,"heading":128,"geometry":{"ground":-299.88,"clearance":29.97,"spread":0,"nearest":22}},
+    {"zone":"charasis","name":"Skeletal_Channeler","template":105103,"anchor":12394,"fields":{},"role":"enemy","respawntime":1200,"id":995739,"x":224,"y":-221,"z":21.15,"heading":128,"geometry":{"ground":18,"clearance":35.97,"spread":0,"nearest":22}},
+    {"zone":"nurga","name":"Zusuu_the_Mineralist","template":107164,"anchor":3264825,"fields":{"level":35,"hp":2100,"maxdmg":84,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995740,"x":-1077.33,"y":-1376.58,"z":-172.79,"heading":160,"geometry":{"ground":-175.94,"clearance":50.59,"spread":0,"nearest":22}},
+    {"zone":"citymist","name":"Lord_Kizaul","template":90204,"anchor":3265741,"fields":{"level":47,"hp":7150,"maxdmg":134,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995741,"x":-308,"y":185,"z":75.97,"heading":128,"geometry":{"ground":71.97,"clearance":28,"spread":0,"nearest":22}},
+    {"zone":"charasis","name":"Corruptor_Hex","template":105103,"anchor":12376,"fields":{},"role":"enemy","respawntime":1200,"id":995742,"x":692,"y":-69,"z":21.15,"heading":256,"geometry":{"ground":18,"clearance":18,"spread":0,"nearest":22}},
+    {"zone":"chardok","name":"Di`Zok_Noble","template":103069,"anchor":21192,"fields":{"level":55,"hp":14000,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995743,"x":1135.83,"y":-826.83,"z":-175.94,"heading":32,"geometry":{"ground":-179.94,"clearance":20,"spread":0,"nearest":22}},
+    {"zone":"nurga","name":"Poguu_the_Herbalist","template":107170,"anchor":3264789,"fields":{"level":36,"hp":2300,"maxdmg":86,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995744,"x":598,"y":-1133,"z":-188.79,"heading":128,"geometry":{"ground":-191.94,"clearance":16,"spread":0,"nearest":22}},
+    {"zone":"citymist","name":"Dark_Invoker","template":90164,"anchor":3265725,"fields":{"level":48,"hp":7950,"maxdmg":155,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995745,"x":-373.44,"y":194.44,"z":272.61,"heading":448,"geometry":{"ground":269.91,"clearance":35.97,"spread":0,"nearest":22.01}},
+    {"zone":"emeraldjungle","name":"A_Spectral_Soldier","template":94127,"anchor":13697,"fields":{"size":7,"bodytype":3},"role":"enemy","respawntime":1200,"id":995746,"x":1237.42,"y":-1475.67,"z":-336.52,"heading":288,"geometry":{"ground":-339.67,"clearance":80,"spread":0.52,"nearest":22}},
+    {"zone":"hole","name":"Lamenting_Spirit","template":39016,"anchor":15936,"fields":{},"role":"enemy","respawntime":1200,"id":995747,"x":525,"y":928,"z":-570.53,"heading":384,"geometry":{"ground":-572.78,"clearance":10,"spread":0,"nearest":22}},
+    {"zone":"trakanon","name":"Nightclaw_Raptor","template":95085,"anchor":19798,"fields":{"level":46,"hp":6150,"mindmg":37,"maxdmg":140,"maxlevel":0},"role":"enemy","respawntime":1200,"id":995748,"x":2836.94,"y":-2377.94,"z":-335.48,"heading":448,"geometry":{"ground":-339.48,"clearance":80,"spread":0.01,"nearest":15.99}},
+    {"zone":"charasis","name":"Tivnesh","template":105010,"anchor":12391,"fields":{},"role":"enemy","respawntime":1200,"id":995749,"x":407,"y":-132,"z":21.15,"heading":128,"geometry":{"ground":18,"clearance":35.97,"spread":0,"nearest":19.87}}
+  ],
+  "drops": {
+    "Ornately Carved Wooden Pendant": [
+      {"npc":995720,"name":"Tortured_Wraith","zone":"trakanon","chance":30}
+    ],
+    "Runed Brass Disk": [
+      {"npc":105000,"name":"a_mortiferous_golem","zone":"charasis","chance":4.127,"loottable_id":1145,"owners":[105000,105001,105002,105021,105109],"existing":true}
+    ],
+    "Adalora's Oath": [
+      {"npc":91091,"name":"#Obsidian_Wyvern","zone":"skyfire","chance":100,"loottable_id":87912,"owners":[91091],"existing":true}
+    ],
+    "Splintered Wooden Staff": [
+      {"npc":995721,"name":"Festering_Silverback","zone":"emeraldjungle","chance":30}
+    ],
+    "Dankglow Vine Sap": [
+      {"npc":89013,"name":"myconid_reaver","zone":"sebilis","chance":3,"loottable_id":1762,"owners":[89013,89034,89078,89119,89137]},
+      {"npc":89014,"name":"myconid_warrior","zone":"sebilis","chance":3,"loottable_id":1761,"owners":[89014,89015,89023,89033,89036]},
+      {"npc":89016,"name":"myconid_priest","zone":"sebilis","chance":3,"loottable_id":1127,"owners":[89016,89018,89026,89028,89031]},
+      {"npc":89114,"name":"myconid_adept","zone":"sebilis","chance":3,"loottable_id":1760,"owners":[89114,89115,89118,89151,89161]},
+      {"npc":89153,"name":"myconid_spore_king","zone":"sebilis","chance":10,"loottable_id":182,"owners":[89153]}
+    ],
+    "Fine Silver Shards": [
+      {"npc":995722,"name":"Tribal_Mineralist","zone":"nurga","chance":30}
+    ],
+    "Thin Strands of Silver Silk": [
+      {"npc":102001,"name":"a_drolvarg_sentry","zone":"karnor","chance":3,"loottable_id":1140,"owners":[102000,102001,102003,102004,102006,102007,102011,102016,102074,102075,102077]},
+      {"npc":102024,"name":"skeletal_guardian","zone":"karnor","chance":3,"loottable_id":2276,"owners":[102005,102009,102012,102023,102024,102027,102028,102042,102098,102107]}
+    ],
+    "Thin Strands of Golden Silk": [
+      {"npc":995747,"name":"Lamenting_Spirit","zone":"hole","chance":35}
+    ],
+    "Nadira's Femur": [
+      {"npc":995723,"name":"Nadira","zone":"burningwood","chance":30}
+    ],
+    "Goblin Bone Beads": [
+      {"npc":995724,"name":"The_Bone_Seer","zone":"nurga","chance":30}
+    ],
+    "Fine Sheet of Black Ore": [
+      {"npc":81200,"name":"Soothsayer_Dregzak","zone":"droga","chance":26,"loottable_id":110811,"owners":[81200]}
+    ],
+    "Small Froglok Bone Vial": [
+      {"npc":89081,"name":"krup_ghoul_knight","zone":"sebilis","chance":35,"loottable_id":2387,"owners":[89081],"existing":true}
+    ],
+    "Blood of the Arisen Soldier": [
+      {"npc":995725,"name":"The_Arisen_Soldier","zone":"karnor","chance":30}
+    ],
+    "Chant of Pain": [
+      {"npc":995726,"name":"Pain_Wracked_Skeleton","zone":"charasis","chance":30}
+    ],
+    "Scroll of Night": [
+      {"npc":995727,"name":"Nightwing","zone":"skyfire","chance":30}
+    ],
+    "Scroll of the Beguiler": [
+      {"npc":995728,"name":"A_Spectral_Beguiler","zone":"citymist","chance":30}
+    ],
+    "Scroll of the Invoker": [
+      {"npc":103023,"name":"a_Di`zok_Invoker","zone":"chardok","chance":2.583,"loottable_id":4723,"owners":[103023],"existing":true},
+      {"npc":103026,"name":"a_Di`zok_Channeler","zone":"chardok","chance":8,"loottable_id":11048,"owners":[103026]}
+    ],
+    "Scroll of the Conjuror": [
+      {"npc":995729,"name":"The_Stone_Caller","zone":"hole","chance":30}
+    ],
+    "Thin Crystal Orb": [
+      {"npc":995730,"name":"Tribal_Elder","zone":"nurga","chance":30}
+    ],
+    "Essence of Night": [
+      {"npc":995731,"name":"The_Night_Warder","zone":"trakanon","chance":30}
+    ],
+    "Black Orb of the Arcane": [
+      {"npc":89050,"name":"froglok_krup_enchanter","zone":"sebilis","chance":7,"loottable_id":356,"owners":[89035,89050,89079,89104,89125]}
+    ],
+    "Petrified Wooden Handle": [
+      {"npc":87015,"name":"a_forest_giant_ancient","zone":"burningwood","chance":8,"loottable_id":2382,"owners":[87015,87102,87104,87109,87110]}
+    ],
+    "Ornate Steel Bracer": [
+      {"npc":995732,"name":"Rusdai","zone":"chardok","chance":30}
+    ],
+    "Elyrian's Journal Pg. 15": [
+      {"npc":107162,"name":"a_goblin_slavedriver","zone":"nurga","chance":6,"loottable_id":110771,"owners":[107162]},
+      {"npc":107169,"name":"a_goblin_flashdrowser","zone":"nurga","chance":6,"loottable_id":110778,"owners":[107169]},
+      {"npc":995722,"name":"Tribal_Mineralist","zone":"nurga","chance":12}
+    ],
+    "Elyrian's Journal Pg. 17": [
+      {"npc":107162,"name":"a_goblin_slavedriver","zone":"nurga","chance":6,"loottable_id":110771,"owners":[107162]},
+      {"npc":107169,"name":"a_goblin_flashdrowser","zone":"nurga","chance":6,"loottable_id":110778,"owners":[107169]},
+      {"npc":995724,"name":"The_Bone_Seer","zone":"nurga","chance":12}
+    ],
+    "Elyrian's Journal Pg. 18": [
+      {"npc":107162,"name":"a_goblin_slavedriver","zone":"nurga","chance":6,"loottable_id":110771,"owners":[107162]},
+      {"npc":107169,"name":"a_goblin_flashdrowser","zone":"nurga","chance":6,"loottable_id":110778,"owners":[107169]},
+      {"npc":995735,"name":"The_Rockchanter","zone":"nurga","chance":12}
+    ],
+    "Elyrian's Journal Pg. 22": [
+      {"npc":107162,"name":"a_goblin_slavedriver","zone":"nurga","chance":6,"loottable_id":110771,"owners":[107162]},
+      {"npc":107169,"name":"a_goblin_flashdrowser","zone":"nurga","chance":6,"loottable_id":110778,"owners":[107169]},
+      {"npc":995740,"name":"Zusuu_the_Mineralist","zone":"nurga","chance":12}
+    ],
+    "Spectral Blade of Mist": [
+      {"npc":995733,"name":"Mist_Reaver","zone":"citymist","chance":20},
+      {"npc":995734,"name":"Lady_Ixtariz","zone":"citymist","chance":25}
+    ],
+    "Rusty Mithril Sword": [
+      {"npc":64001,"name":"Phinigel_Autropos","zone":"kedge","chance":55,"loottable_id":10831,"owners":[64001]}
+    ],
+    "Fire Wurm's Spikes": [
+      {"npc":91020,"name":"a_mature_wurm","zone":"skyfire","chance":5,"loottable_id":2738,"owners":[91020,91025,91030,91033,91053]},
+      {"npc":91021,"name":"a_wurm","zone":"skyfire","chance":5,"loottable_id":2736,"owners":[91021,91024,91026]}
+    ],
+    "Undead Froglok Spine": [
+      {"npc":89080,"name":"dar_ghoul_knight","zone":"sebilis","chance":35,"loottable_id":2616,"owners":[89080],"existing":true}
+    ],
+    "Prayer of the Righteous": [
+      {"npc":995735,"name":"The_Rockchanter","zone":"nurga","chance":30}
+    ],
+    "Book of the Righteous": [
+      {"npc":103184,"name":"Battle_Master_Ska`tu","zone":"chardok","chance":55,"loottable_id":2065,"owners":[103184]}
+    ],
+    "Essence of Tzirathk": [
+      {"npc":995736,"name":"Tzirathk","zone":"citymist","chance":30}
+    ],
+    "Tainted Shield of Blessed Faith": [
+      {"npc":105000,"name":"a_mortiferous_golem","zone":"charasis","chance":3,"loottable_id":1145,"owners":[105000,105001,105002,105021,105109]},
+      {"npc":105004,"name":"hexbone_skeleton","zone":"charasis","chance":3,"loottable_id":11554,"owners":[105004,105010,105017,105040,105143]},
+      {"npc":105006,"name":"an_undertaker_skeleton","zone":"charasis","chance":3,"loottable_id":7699,"owners":[105006,105012,105049]}
+    ],
+    "Blessed Mallet": [
+      {"npc":102084,"name":"Construct_of_Sathir","zone":"karnor","chance":35,"loottable_id":1129,"owners":[102084],"existing":true}
+    ],
+    "Ancient Charred Wooden Handle": [
+      {"npc":995737,"name":"Ghorgash","zone":"burningwood","chance":30}
+    ],
+    "Lore of the Elementalist": [
+      {"npc":995729,"name":"The_Stone_Caller","zone":"hole","chance":30}
+    ],
+    "Lore of the Illusionist": [
+      {"npc":995738,"name":"Di`zok_Hallucinator","zone":"chardok","chance":30}
+    ],
+    "Lore of the Evocationist": [
+      {"npc":995739,"name":"Skeletal_Channeler","zone":"charasis","chance":30}
+    ],
+    "Firefly Candle": [
+      {"npc":995731,"name":"The_Night_Warder","zone":"trakanon","chance":30}
+    ],
+    "Globe of the Thoughtful Mind": [
+      {"npc":995740,"name":"Zusuu_the_Mineralist","zone":"nurga","chance":30}
+    ],
+    "Sphere of Primal Elements": [
+      {"npc":89143,"name":"#froglok_krup_mage","zone":"sebilis","chance":100,"loottable_id":2477,"owners":[89143],"existing":true}
+    ],
+    "Flayed Sarnak Hide Scroll": [
+      {"npc":103064,"name":"sorcerer_of_Di`zok","zone":"chardok","chance":35,"loottable_id":2379,"owners":[103064,103066,103067,103070,103151,103153],"existing":true}
+    ],
+    "Ancient Iksar Bone Inkwell": [
+      {"npc":89179,"name":"spectral_duke","zone":"sebilis","chance":82.143,"loottable_id":103877,"owners":[89179],"existing":true}
+    ],
+    "Spectral Iksar's Essence": [
+      {"npc":995741,"name":"Lord_Kizaul","zone":"citymist","chance":30}
+    ],
+    "Dull Black Ore": [
+      {"npc":995729,"name":"The_Stone_Caller","zone":"hole","chance":30}
+    ],
+    "Dented Battleshield": [
+      {"npc":102037,"name":"spectral_knight","zone":"karnor","chance":6.25,"loottable_id":2407,"owners":[102037,102038,102041,102045,102066,102067,102068,102070,102091,102118],"existing":true}
+    ],
+    "Tome of the Corrupter": [
+      {"npc":995742,"name":"Corruptor_Hex","zone":"charasis","chance":30}
+    ],
+    "Shissar Hide Tome": [
+      {"npc":89025,"name":"froglok_ilis_wizard","zone":"sebilis","chance":7.544,"loottable_id":2749,"owners":[89025],"existing":true}
+    ],
+    "Sarnak Noble's Skull": [
+      {"npc":995743,"name":"Di`Zok_Noble","zone":"chardok","chance":30}
+    ],
+    "Skeletal Iksar Talons": [
+      {"npc":102116,"name":"skeletal_captain","zone":"karnor","chance":28,"loottable_id":110190,"owners":[102116]}
+    ],
+    "Petrified Charred Branch": [
+      {"npc":87005,"name":"a_forest_giant_verdant","zone":"burningwood","chance":35,"loottable_id":2384,"owners":[87005,87007,87009,87016],"existing":true}
+    ],
+    "Opalescent Hide": [
+      {"npc":105030,"name":"a_bottomless_devourer","zone":"charasis","chance":35,"loottable_id":2385,"owners":[105030,105032,105082,105083,105115,105148],"existing":true}
+    ],
+    "Goblin Canine": [
+      {"npc":107162,"name":"a_goblin_slavedriver","zone":"nurga","chance":12,"loottable_id":110771,"owners":[107162]},
+      {"npc":107169,"name":"a_goblin_flashdrowser","zone":"nurga","chance":12,"loottable_id":110778,"owners":[107169]},
+      {"npc":995722,"name":"Tribal_Mineralist","zone":"nurga","chance":8},
+      {"npc":995724,"name":"The_Bone_Seer","zone":"nurga","chance":8},
+      {"npc":995730,"name":"Tribal_Elder","zone":"nurga","chance":8},
+      {"npc":995735,"name":"The_Rockchanter","zone":"nurga","chance":8},
+      {"npc":995740,"name":"Zusuu_the_Mineralist","zone":"nurga","chance":8},
+      {"npc":995744,"name":"Poguu_the_Herbalist","zone":"nurga","chance":8}
+    ],
+    "Gleaming Serrated Blade": [
+      {"npc":90199,"name":"a_black_reaver","zone":"citymist","chance":1,"loottable_id":110836,"owners":[90000,90010,90012,90199],"existing":true}
+    ],
+    "Scroll of the Dark": [
+      {"npc":89089,"name":"skeletal_hierophant","zone":"sebilis","chance":35,"loottable_id":2320,"owners":[89089],"existing":true},
+      {"npc":89097,"name":"skeletal_baron","zone":"sebilis","chance":15,"loottable_id":1975,"owners":[89097],"existing":true}
+    ],
+    "Words of the Dark": [
+      {"npc":995744,"name":"Poguu_the_Herbalist","zone":"nurga","chance":30}
+    ],
+    "Dark Invocation": [
+      {"npc":995745,"name":"Dark_Invoker","zone":"citymist","chance":30}
+    ],
+    "Black Steel Defender": [
+      {"npc":995746,"name":"A_Spectral_Soldier","zone":"emeraldjungle","chance":30}
+    ],
+    "Horns of a Sarnak Noble": [
+      {"npc":995743,"name":"Di`Zok_Noble","zone":"chardok","chance":30}
+    ],
+    "Block of Black Ore": [
+      {"npc":39146,"name":"a_rock_golem","zone":"hole","chance":17.5,"loottable_id":10822,"owners":[39146],"existing":true},
+      {"npc":995747,"name":"Lamenting_Spirit","zone":"hole","chance":30}
+    ],
+    "Sleek Black Beads": [
+      {"npc":995748,"name":"Nightclaw_Raptor","zone":"trakanon","chance":30}
+    ],
+    "Tatrinek's Curse": [
+      {"npc":103081,"name":"an_Imperial_Advisor","zone":"chardok","chance":25,"loottable_id":97545,"owners":[103081]},
+      {"npc":103060,"name":"a_Shai`din_Bloodomen","zone":"chardok","chance":12,"loottable_id":97540,"owners":[103060]}
+    ],
+    "The Blood Agreement": [
+      {"npc":995749,"name":"Tivnesh","zone":"charasis","chance":30}
+    ],
+    "Ore of Solidified Mist": [
+      {"npc":995733,"name":"Mist_Reaver","zone":"citymist","chance":30}
+    ],
+    "Dankglow Ivy": [
+      {"npc":89013,"name":"myconid_reaver","zone":"sebilis","chance":3,"loottable_id":1762,"owners":[89013,89034,89078,89119,89137]},
+      {"npc":89014,"name":"myconid_warrior","zone":"sebilis","chance":3,"loottable_id":1761,"owners":[89014,89015,89023,89033,89036]},
+      {"npc":89016,"name":"myconid_priest","zone":"sebilis","chance":3,"loottable_id":1127,"owners":[89016,89018,89026,89028,89031]},
+      {"npc":89114,"name":"myconid_adept","zone":"sebilis","chance":3,"loottable_id":1760,"owners":[89114,89115,89118,89151,89161]},
+      {"npc":89153,"name":"myconid_spore_king","zone":"sebilis","chance":10,"loottable_id":182,"owners":[89153]}
+    ]
+  }
+}

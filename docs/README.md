@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Kunark Archaeologist quests, deployment and in-game QA](quests/kunark-archaeologist/README.md)
+
 - [East Commonlands market on OVH and player checks](economy/tunnel-market.md)
 
 - [White wings and open Dawn helm](helmets/dawn-white-wings.md)
