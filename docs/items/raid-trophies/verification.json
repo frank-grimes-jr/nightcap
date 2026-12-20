@@ -1,0 +1,113 @@
+{
+  "status": "2026-12-20 offline candidate. No server activation, live item cache, client session, new combat or public wiki release.",
+  "game_base": "894b67622dfb4355663d6fe55fea1391fbf6cf56",
+  "branch": "feature/trophy-tiers-1220",
+  "tests": {
+    "focused": 31,
+    "modules": [
+      "test_consume_item",
+      "test_item_upgrade_policy",
+      "test_item_xp_aa",
+      "test_item_xp_aa_database",
+      "test_item_xp_bonuses",
+      "test_item_xp_box",
+      "test_item_xp_eligibility",
+      "test_item_xp_inventory",
+      "test_item_xp_metadata",
+      "test_item_xp_native",
+      "test_item_xp_policy",
+      "test_item_xp_slots",
+      "test_kunark_dragon_loot",
+      "test_raid_augment_custody",
+      "test_raid_augment_delivery",
+      "test_raid_augments",
+      "test_raid_trophies",
+      "test_remove_item_lore"
+    ],
+    "environment": {
+      "NIGHTCAP_ITEM_XP_AA_DB_TEST": "1"
+    },
+    "test_item_xp_awards.py": 35
+  },
+  "migration": {
+    "database": "10.11.19-MariaDB network none, disposable",
+    "source": "16 local Classic item definitions plus the December 13 Kunark template and loop",
+    "matched": 100,
+    "existing": 25,
+    "new": 75,
+    "strictly_increasing_stat_lines": 123,
+    "checks": [
+      "missing",
+      "occupied ID",
+      "proc drift",
+      "forced rollback after writes",
+      "full install",
+      "identical replay",
+      "tier drift",
+      "unrelated gap preserved"
+    ],
+    "sql_sha256_lf": "7cf44215a12bd3cac29d8f235b43cca8f42efef3a26759e6273eb1d8a7b04985"
+  },
+  "native": {
+    "worker": "nightcap-qa-build-20261127",
+    "scratch": "/tmp/nc-trophy-tiers-1220-b",
+    "base": "/tmp/nc-satchel-1217/ship and /tmp/nc-reliquary-60178cea86 link inputs",
+    "method": "Clang virtual filesystem overlay of candidate common and zone. 15 compiled units. Retained objects for other sources. Offline linkage and ldd only.",
+    "inputs": {
+      "common/item_instance.cpp": "8db19a81ba0c5d3e9689bd1d223c1271645397111f5ef98910ae580c95532ae9",
+      "common/shareddb.cpp": "0a93b0e0b7fd60321c411086470872c6a0d77283a07338487cb46d3e7408ae89",
+      "common/patches/rof2.cpp": "f4d7de625d181d707e4dfa58b8f2aed60eddf8c50d74dfd24e326f48f01b3354",
+      "zone/advanced_loot_inventory.cpp": "c4df396b94885c01a06a12bac51359adff6bac5a91e33ce44ad9fecc71d0c8d6",
+      "zone/zone_hunt.cpp": "febf4baf5b96084dc7a3c1d09cdbdcfa92a21622613b0a6ba090ec73f6cc35b1",
+      "zone/spells.cpp": "f96e7d8f4c1dfd8dca169de81830443e0f712115caeb14220321d75d0226c5ac",
+      "zone/bonuses.cpp": "1d7e0ff24a84ebdbe03c421e928d50d88169d9d88fc9687cf51bdd16a3760284",
+      "zone/client_packet.cpp": "c879153b3b9bdb421316c3f8384dba3d6333f736ec18833a68b7f9475ecf9a1e",
+      "zone/inventory.cpp": "a32428f3b890b0234f4077c7acb2cb04614bd4dd65a926a8da3ceb2cdb3525c6",
+      "zone/object.cpp": "395e9b871fbff2de5d705740f8fb53f9e3640ca92d1495ffe715615131efa218",
+      "zone/parcels.cpp": "34b0a893bddd414ab4436bc468364d54752e07913c3bff62646b92d0a6736c6c",
+      "zone/pet_armor.cpp": "1a20eff8ba2a17c08c33d6ed95ff3e3466c32f9e8cb4c823ca2702c1be0859ff",
+      "zone/tradeskills.cpp": "1590f9444f8666fd4759065c582a445c2ff4e320223cb9e5b23a0ba444a78235",
+      "zone/trading.cpp": "ea70669d61fbd75ede612bd8c817c1087237f88db5f853b6d41df6dd5e531fc3",
+      "zone/aa.cpp": "dfbc31ee229e90d03388fac5d81c73d70e14dff635aac915a02e31c9861a517a"
+    },
+    "outputs": {
+      "zone": "62e7692985909792effaa5a48ce3e4e9e26c9161f7bb3486ea972de46c071d97",
+      "shared_memory": "06750a125c37fb19162fac6110750a76809c041dd284587d048fbda69220b0d3",
+      "world": "44bb6105d0f0c68ee77b8f457b286124badaff19d466f1cf9cd08cb5b2b062eb"
+    }
+  },
+  "wiki": {
+    "baseline": "20261220-prismatic-v1",
+    "articles_reviewed": 86,
+    "articles_changed": [
+      "augment-audit",
+      "changes",
+      "classic-raid-augments",
+      "commands",
+      "equipment",
+      "features",
+      "index",
+      "item-upgrades",
+      "kunark",
+      "kunark-equipment",
+      "kunark-raids",
+      "loot-finder",
+      "recent-changes"
+    ],
+    "changed_existing_pages": 37,
+    "added_item_pages": 84,
+    "html_pages": 750,
+    "checks": [
+      "test_wiki",
+      "test_public_language",
+      "test_refresh",
+      "test_search.cjs",
+      "test_equipment.cjs",
+      "test_loot_finder.cjs"
+    ],
+    "refresh": "REVIEW REQUIRED. Compared actual feature and working files with 005f51a2a. Retained reviewed revision. Separate wiki history and Prismatic work preserved in the copied stage. No change to ordinary loot rates, Hunt numbers, Build Lab inputs or class gear.",
+    "staged": "E:/EQ_Local_Dev/artifacts/trophy-tiers-1220/final-guide/wiki"
+  },
+  "balance": "Archived Summit controls only. See README.md for group definitions and open tests.",
+  "private_evidence": "E:/EQ_Local_Dev/artifacts/trophy-tiers-1220/"
+}

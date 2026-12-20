@@ -89,6 +89,20 @@ int main() {
 	c.hp=990; c.clock.storage=false; AfterHit(enemy,&c,2,65535,true); assert(c.hp==990);
 	c.clock.storage=true; Timer::now+=91000; enemy.owner=&c; AfterHit(enemy,&c,2,65535,true); assert(c.hp==990);
 	enemy.owner=nullptr; AfterHit(enemy,&c,2,65535,true); assert(c.hp==1000);
+	for (unsigned t=0;t<4;++t) {
+		const auto offset=t*32;
+		Timer::now+=91000; host.ids[0]=Heart+offset; Refresh(c);
+		assert(c.raid_augment.item==Heart+offset);
+		c.hp=500; AfterHit(enemy,&c,10,65535,true); assert(c.hp==590);
+		host.ids[0]=Prism+offset; Refresh(c); c.mana=0; Spend(c,1000,true); assert(!c.mana);
+		Timer::now+=91000; Spend(c,1000,true); assert(c.mana==50);
+		host.ids[0]=Aegis+offset; Refresh(c); c.hp=200;
+		AfterHit(c,&enemy,1,0,true); assert(!c.raid_augment.ward);
+		Timer::now+=91000; AfterHit(c,&enemy,1,0,true); assert(c.raid_augment.ward==120);
+		host.ids[0]=Aegis+((t+1)%4)*32; Refresh(c); assert(!c.raid_augment.ward);
+		AfterHit(c,&enemy,1,0,true); assert(!c.raid_augment.ward);
+		host.ids[0]=963224+offset; Refresh(c); assert(!c.raid_augment.HasEffect(Aegis));
+	}
 	c.level=49; Refresh(c); assert(!c.raid_augment.item);
 	assert(FindDrop(71,71065)->item==Prism && FindDrop(186,76007)->item==Heart);
 	assert(!FindDrop(48,72003) && !FindDrop(71,39138));

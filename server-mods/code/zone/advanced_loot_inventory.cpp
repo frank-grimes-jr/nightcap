@@ -524,7 +524,12 @@ bool CanTrainItem(Client *c, const EQ::ItemInstance *item)
 	if (!c || !item || !RuleB(Items, PowerSourceItemXP) || !item->GetItem() ||
 		item->IsEvolving() || item->GetEvolveUniqueID() || item->IsScaling() || item->IsStackable()) { return false; }
 	const auto definition = item->GetItem();
-	const auto tier = NightcapItemXP::Family(definition, [](uint32_t id) { return database.GetItem(id); });
+	const auto tier = NightcapItemXP::Family(definition, [definition](uint32_t id) -> const EQ::ItemData * {
+		const auto *row = database.GetItem(id);
+		if (row && NightcapRaidAug::IsReward(id) && (row->ItemType != EQ::item::ItemTypeAugmentation || row->LoreGroup != -1 ||
+			row->ReqLevel != definition->ReqLevel || row->RecLevel != definition->RecLevel)) { return nullptr; }
+		return row;
+	});
 	if (tier < 0 || c->GetLevel() < std::max(definition->ReqLevel, definition->RecLevel)) { return false; }
 	const auto metadata = NightcapItemXP::ReadMetadata(item->GetCustomDataString(), item->GetID(), static_cast<uint8_t>(tier));
 	return metadata.valid;
@@ -593,7 +598,7 @@ static TransferResult ApplyItemExperience(Client *c, uint64_t experience, uint32
 		return TransferResult::Uncertain;
 	};
 	try {
-		const uint32_t step = NightcapHunt::IsReward(item->GetID()) ? 1 : 200000;
+		const uint32_t step = TierStep(item->GetID());
 		const auto target = database.GetItem(item->GetID() + (progress.tier - tier) * step);
 		if (!target) { return TransferResult::Declined; }
 		if (target->ID != item->GetID() && TrainingLoreConflict(c, item, target)) { return TransferResult::Declined; }
@@ -784,6 +789,10 @@ TransferResult ConsumeTrainingCopy(Client *c)
 	const auto donor = c->GetInv().GetItem(EQ::invslot::slotCursor);
 	const auto target = c->GetInv().GetItem(EQ::invslot::slotPowerSource);
 	using namespace NightcapItemXP;
+	if ((target && NightcapRaidAug::IsReward(target->GetID())) || (donor && NightcapRaidAug::IsReward(donor->GetID()))) {
+		c->Message(Chat::Red, "Raid trophies train with combat or Item Attunement. You cannot consume a trophy.");
+		return TransferResult::Declined;
+	}
 	if (!CanTrainItem(c, target) || Tier(target->GetID()) == 3 || !CanTrainItem(c, donor) || !PlainUpgradeItem(donor) ||
 		FeedFamily(donor->GetID(), static_cast<uint8_t>(Tier(donor->GetID()))) !=
 		FeedFamily(target->GetID(), static_cast<uint8_t>(Tier(target->GetID())))) {
@@ -955,7 +964,7 @@ void command_itemxp(Client *c, const Seperator *)
 	using namespace NightcapItemXP;
 	const auto item = c->GetInv().GetItem(EQ::invslot::slotPowerSource);
 	if (!item || !Candidate(item->GetItem())) {
-		c->Message(Chat::Yellow, "Place eligible equipment or a Hunt augment in your Power Source slot to train it through combat. The Reforging Box remains available.");
+		c->Message(Chat::Yellow, "Place eligible equipment, a Hunt augment or a raid trophy in your Power Source slot to train it through combat.");
 		return;
 	}
 	const auto tier = static_cast<uint8_t>(Tier(item->GetID()));
@@ -970,6 +979,10 @@ void command_itemxp(Client *c, const Seperator *)
 		static_cast<double>(metadata.progress) * 100 / Cost(tier));
 	if (!NightcapLoot::CanTrainItem(c, item)) {
 		c->Message(Chat::Yellow, "Training is currently unavailable. The feature must be enabled, the full item family must exist, and you must meet its required and recommended level.");
+	}
+	if (NightcapRaidAug::IsReward(item->GetID())) {
+		c->Message(Chat::Yellow, "A training trophy grants no benefits. Finish a quality before socketing it. Only completed qualities survive socketing and relogging.");
+		return;
 	}
 	c->Message(Chat::Yellow, "Training grants no item stats or effects and consumes no character or AA experience. Removing the item preserves progress; combining copies discards their partial progress.");
 }

@@ -1,3 +1,11 @@
+## December 20, 2026 - Chest trophy qualities in development
+
+[25 raid trophies](items/raid-trophies/README.md) now have four
+[proposed qualities](items/raid-trophies/stats.md) in the feature branch.
+Bosses still drop Original. Use Power Source to train a loose trophy.
+The staged wiki and offline tests do not change the servers or public guide.
+New encounter trials and in-game acceptance are pending.
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 Main 75767aa02 matches the test bundle for ten quests. OVH passed

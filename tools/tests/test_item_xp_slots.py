@@ -49,6 +49,13 @@ int main() {
  definition.ID=NightcapRaidAug::Heart;definition.Slots=1u<<17;
  CHECK(!item.IsEquipable(17));CHECK(!item.IsSlotAllowed(17));CHECK(!item.IsEquipable(21));
  CHECK(!item.IsSlotAllowed(21));CHECK(item.IsSlotAllowed(23));
+ definition.AugType=1u<<21;
+ for(unsigned tier=0;tier<4;++tier) {
+  definition.ID=NightcapRaidAug::Heart+tier*NightcapRaidAug::TierStep;
+  CHECK(item.IsEquipable(21)&&item.IsSlotAllowed(21));
+  CHECK(!item.IsEquipable(17)&&!item.IsSlotAllowed(17));
+  enabled=false;CHECK(!item.IsEquipable(21)&&!item.IsSlotAllowed(21));enabled=true;
+ }
  item.m_item=nullptr;CHECK(!item.IsEquipable(21));CHECK(!item.IsSlotAllowed(21));
 }
 ''')

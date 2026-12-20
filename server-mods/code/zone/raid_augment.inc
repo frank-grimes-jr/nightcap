@@ -37,7 +37,7 @@ static bool Activate(Client &c)
 void Incoming(Client &c, Mob *attacker, int64_t &damage)
 {
 	auto &state = c.raid_augment;
-	if (state.item != Aegis || damage <= 0 || !attacker || !attacker->IsNPC() || attacker == &c) { return; }
+	if (!state.HasEffect(Aegis) || damage <= 0 || !attacker || !attacker->IsNPC() || attacker == &c) { return; }
 	if (state.ward && static_cast<uint32_t>(Timer::GetCurrentTime() - state.ward_started) < 12000) {
 		const int absorbed = static_cast<int>(std::min<int64_t>(damage, state.ward));
 		damage -= absorbed;
@@ -53,7 +53,7 @@ void AfterHit(Mob &target, Mob *attacker, int64_t damage, uint16_t spell, bool d
 		!attacker->CastToNPC()->GetSwarmOwner() && !(cast && cast->triggered) &&
 		(direct_weapon || (cast && cast->caster == attacker && cast->spell == spell))) {
 		auto &c = *target.CastToClient();
-		if (c.raid_augment.item == Aegis && c.GetHP() > 0 && c.GetHP() * 100 < c.GetMaxHP() * 35) {
+		if (c.raid_augment.HasEffect(Aegis) && c.GetHP() > 0 && c.GetHP() * 100 < c.GetMaxHP() * 35) {
 			// Existing ordinary runes absorb first. Never replace or compound a stronger ward.
 			for (int i = 0; i < c.GetMaxTotalSlots(); ++i) {
 				const auto &buff = c.GetBuffs()[i];
@@ -68,7 +68,7 @@ void AfterHit(Mob &target, Mob *attacker, int64_t damage, uint16_t spell, bool d
 	}
 	if (!attacker->IsClient() || !target.IsNPC() || target.GetUltimateOwner()->IsClient()) { return; }
 	auto &c = *attacker->CastToClient();
-	if (c.raid_augment.item != Heart || c.GetHP() <= 0 || c.GetHP() >= c.GetMaxHP()) { return; }
+	if (!c.raid_augment.HasEffect(Heart) || c.GetHP() <= 0 || c.GetHP() >= c.GetMaxHP()) { return; }
 	const bool gem = cast && cast->gem && cast->caster == &c && cast->spell == spell;
 	if (((direct_weapon && !cast) || gem) && Activate(c)) {
 		const auto healed = std::min<int64>(90, c.GetMaxHP() - c.GetHP());
@@ -81,7 +81,7 @@ void AfterHit(Mob &target, Mob *attacker, int64_t damage, uint16_t spell, bool d
 void Spend(Client &c, int64_t paid, bool mana)
 {
 	auto &state = c.raid_augment;
-	if (state.item != Prism || !c.GetAggroCount() || paid <= 0 || !Ready(c)) { return; }
+	if (!state.HasEffect(Prism) || !c.GetAggroCount() || paid <= 0 || !Ready(c)) { return; }
 	auto &spent = mana ? state.mana_spent : state.endurance_spent;
 	const auto restore = Refund(spent, paid, mana ? c.GetMaxMana() : c.GetMaxEndurance());
 	if (restore && Activate(c)) {

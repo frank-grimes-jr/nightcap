@@ -8,10 +8,16 @@ constexpr uint32_t Heart = First + 14;
 constexpr uint32_t Prism = First + 15;
 constexpr int Chest = 17, SocketType = 22, Level = 50;
 constexpr uint32_t KunarkFirst = 963220, KunarkLast = 963228;
-constexpr bool IsReward(uint32_t id)
+// Preserve existing IDs and the holes between the two catalogs at every quality.
+constexpr uint32_t TierStep = 32, Last = KunarkLast + 3 * TierStep;
+constexpr uint32_t Original(uint32_t id)
 {
-	return (id >= First && id <= Prism) || (id >= KunarkFirst && id <= KunarkLast);
+	if (id < First || id > Last) { return 0; }
+	const auto base = First + (id - First) % TierStep;
+	return base <= Prism || (base >= KunarkFirst && base <= KunarkLast) ? base : 0;
 }
+constexpr bool IsReward(uint32_t id) { return Original(id) != 0; }
+constexpr int Tier(uint32_t id) { return IsReward(id) ? int((id - First) / TierStep) : -1; }
 constexpr bool IsHost(uint32_t slots) { return slots == (1u << Chest); }
 
 // A host which also fits another equipment position would give a second active slot.

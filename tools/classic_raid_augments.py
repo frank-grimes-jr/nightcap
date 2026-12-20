@@ -15,7 +15,7 @@ def literal(value):
     return str(int(value))
 
 
-def generate():
+def definitions():
     items = json.loads(CATALOG.read_text())
     assert [x["id"] for x in items] == list(range(963200, 963216))
     common = dict(itemclass=0, itemtype=54, slots=1 << 17, classes=65535,
@@ -33,6 +33,11 @@ def generate():
         for zone, npc, chance in i["sources"]:
             sources.append((zone, npc, i["id"], chance))
     assert len(set((z, n) for z, n, _, _ in sources)) == len(sources)
+    return rows, sources
+
+
+def generate():
+    rows, sources = definitions()
     cols = ",".join(f"`{k}`" for k in rows[0])
     values = ",\n".join("(" + ",".join(map(literal, r.values())) + ")" for r in rows)
     # Acquire the unique ID range before checking for collisions; replays verify

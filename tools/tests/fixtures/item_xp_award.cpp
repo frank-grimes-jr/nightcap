@@ -5,6 +5,7 @@
 #include "common/item_xp_inventory.h"
 #include "common/item_xp_aa.h"
 #include "common/consume_item.h"
+#include "zone/raid_augment_custody.h"
 #include "common/paladin_weapon_grip.h"
 #include "common/advanced_loot_policy.h"
 #include <array>
@@ -30,13 +31,14 @@ std::vector<std::string> Split(const std::string& s,const std::string& delimiter
 }
 }
 namespace EQ {
+namespace item {enum {ItemTypeAugmentation=54};}
 namespace versions {enum class ClientVersion {RoF,RoF2};}
 namespace invslot {constexpr int16 slotPowerSource=21,slotCursor=33,EQUIPMENT_BEGIN=0,EQUIPMENT_END=22;}
 namespace invbag {constexpr int16 CURSOR_BAG_BEGIN=400,CURSOR_BAG_END=409,CURSOR_BAG_COUNT=10,SLOT_COUNT=10;}
 namespace invaug {constexpr uint8 SOCKET_COUNT=6;}
 struct ItemData {
  uint32 ID=1001,Slots=4,AugType=0,Color=7,AugRestrict=0;int LoreGroup=0;
- uint8 ItemClass=0,NoRent=255,ReqLevel=1,RecLevel=1,ItemType=0;
+ uint8 ItemClass=0,NoRent=255,ReqLevel=1,RecLevel=1,ItemType=0,BagSlots=0;
  bool Stackable=false;std::string Name="Cloth Cap";
  std::array<unsigned,6> AugSlotType{1,1,1,1,1,1};
 };
@@ -125,7 +127,9 @@ struct Client {
  uint32 GetEXPForLevel(int l){return static_cast<uint32>((l-1)*1000);}
  bool Connected(){return connected;}bool ClientDataLoaded(){return loaded;}bool IsDead(){return dead;}
  uint8 GetLevel(){return level;}uint32 CharacterID(){return 7;}Inventory& GetInv(){return inventory;}
- bool CheckLoreConflict(const EQ::ItemData*){return lore;}bool PetArmorLoreConflict(const EQ::ItemData*){return pet_lore;}
+ bool CheckLoreConflict(const EQ::ItemData* item){
+  return lore || (NightcapRaidAug::IsReward(item->ID) && NightcapRaidAug::IncomingTrophies::OnCursor(inventory,item->ID));
+ }bool PetArmorLoreConflict(const EQ::ItemData*){return pet_lore;}
  bool IsAugmentRestricted(uint8,uint32){return bad_augment;}
  void QuarantineItemTransfer(const char*){++quarantines;connected=loaded=false;}
  void SendItemPacket(int16,const EQ::ItemInstance*,int){CHECK(database.committed);++packets;if(packet_failure)throw std::runtime_error("packet");}
@@ -152,6 +156,43 @@ void near_upgrade(Client& c){auto* item=c.inventory.GetItem(21);item->SetCustomD
 int main() {
  using namespace NightcapLoot;
  using NightcapItemXP::ReadMetadata;
+ // All trophy families use real tier IDs and the same durable award path.
+ for(uint32 base=963200;base<=963228;++base){
+  if(base>=963216&&base<=963219)continue;
+  auto c=seed();
+  const char* suffix[]={""," (Polished)"," (Exalted)"," (Ascended)"};
+  const uint8 level=base<963220?50:base<963223?55:60;
+  for(uint32 t=0;t<4;++t){
+   EQ::ItemData d;d.ID=base+32*t;d.Name=std::to_string(base)+suffix[t];d.LoreGroup=-1;
+   d.Slots=1u<<17;d.AugType=1u<<21;d.ItemType=54;d.ReqLevel=d.RecLevel=level;
+   database.items[d.ID]=d;
+  }
+  auto* item=c.inventory.GetItem(21);item->definition=database.items[base];
+  c.level=level-1;CHECK(!CanTrainItem(&c,item));c.level=level;
+  auto& top=database.items[base+96];const auto good=top;
+  top.Name="Wrong family";CHECK(!CanTrainItem(&c,item));top=good;
+  top.ReqLevel=1;CHECK(!CanTrainItem(&c,item));top=good;
+  top.LoreGroup=0;CHECK(!CanTrainItem(&c,item));top=good;
+  CHECK(CanTrainItem(&c,item));
+  c.lore=true;prepare(c);CHECK(AwardItemExperience(&c,1000000000)==TransferResult::Declined);
+  CHECK(!database.updates&&item->GetID()==base);c.lore=false;
+  EQ::ItemInstance donor;donor.definition=good;donor.ornamented=false;
+  EQ::ItemInstance filler;
+  c.inventory.cursor={&filler,&donor};prepare(c);
+  CHECK(AwardItemExperience(&c,1000000000)==TransferResult::Declined);
+  database.paid=true;CHECK(ApplyItemExperience(&c,1000000000,3)==TransferResult::Declined);
+  CHECK(c.pp.aapoints==3&&!database.updates&&item->GetID()==base);
+  database.paid=false;c.inventory.cursor.clear();
+  c.inventory.cursor.push_back(&donor);CHECK(ConsumeTrainingCopy(&c)==TransferResult::Declined);
+  CHECK(!database.updates&&c.inventory.cursor.size()==1);c.inventory.cursor.clear();
+  for(uint32 t=1;t<=3;++t){
+   prepare(c);
+   CHECK(AwardItemExperience(&c,t*10*1365*level*level)==TransferResult::Delivered);
+   CHECK(c.inventory.GetItem(21)->GetID()==base+32*t);
+  }
+  prepare(c);CHECK(AwardItemExperience(&c,1000000000)==TransferResult::Declined);
+  CHECK(database.updates==3);
+ }
  {auto c=seed();for(unsigned n=0;n<60;++n){prepare(c);const auto result=AwardItemExperience(&c,136500);
   if(result!=TransferResult::Delivered)std::fprintf(stderr,"award=%u result=%d id=%u queries=%d updates=%d metadata=%s\n",n,int(result),c.inventory.GetItem(21)->GetID(),database.queries,database.updates,c.inventory.GetItem(21)->GetCustomDataString().c_str());
   CHECK(result==TransferResult::Delivered);}

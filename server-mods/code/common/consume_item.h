@@ -6,7 +6,7 @@
 namespace NightcapItemXP {
 inline uint32_t FeedFamily(uint32_t id, uint8_t tier)
 {
-	return id - tier * (NightcapHunt::IsReward(id) ? 1u : 200000u);
+	return id - tier * TierStep(id);
 }
 
 // The existing box exchanges 3/4/4 complete copies for the next quality.

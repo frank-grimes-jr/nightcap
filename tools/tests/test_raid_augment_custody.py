@@ -47,6 +47,16 @@ int main() {
  assert(!batch.Conflict(c, &prism));
  assert(batch.Conflict(c, &peak) == 963228);
  assert(batch.Conflict(c, &first) == 963220);
+ IncomingTrophies all;
+ for(unsigned i=963200;i<963328;++i){
+  unsigned family=(i-963200)%32;
+  bool allowed=family<=15||(family>=20&&family<=28);
+  assert(NightcapRaidAug::IsReward(i)==allowed);
+  Item trophy{{i,0}};
+  assert(!all.Conflict(c,&trophy));
+  assert(all.Conflict(c,&trophy)==(allowed?i:0u));
+ }
+ assert(!NightcapRaidAug::IsReward(963199)&&!NightcapRaidAug::IsReward(963328));
  IncomingTrophies trade;
  assert(!trade.Conflict(c, &prism));
  assert(!trade.Conflict(c, &bag));

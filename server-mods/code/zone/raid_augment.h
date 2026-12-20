@@ -9,6 +9,8 @@ class NPC;
 namespace NightcapRaidAug {
 struct State {
 	uint32_t item = 0;
+	// Keep the exact ID for the passive bonus and for resets on quality swaps.
+	bool HasEffect(uint32_t base) const { return Original(item) == base; }
 	int socket = -1;
 	int64_t mana_spent = 0, endurance_spent = 0;
 	int ward = 0;

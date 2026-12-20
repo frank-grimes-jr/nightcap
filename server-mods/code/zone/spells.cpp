@@ -432,7 +432,7 @@ bool Mob::DoCastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 		// fizzle 1/4 the mana away
 		const auto before = GetMana();
 		Mob::SetMana(before - use_mana); // We send StopCasting which will update mana
-		if (IsClient() && !aa_id && CastToClient()->raid_augment.item == NightcapRaidAug::Prism &&
+		if (IsClient() && !aa_id && CastToClient()->raid_augment.HasEffect(NightcapRaidAug::Prism) &&
 			!NightcapRaidAug::IsExchangeSpell(spell_id)) {
 			NightcapRaidAug::Spend(*CastToClient(), before - GetMana(), true);
 		}
@@ -3000,7 +3000,7 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 		}
 	}
 
-	const bool raid_spend = IsClient() && CastToClient()->raid_augment.item == NightcapRaidAug::Prism &&
+	const bool raid_spend = IsClient() && CastToClient()->raid_augment.HasEffect(NightcapRaidAug::Prism) &&
 		(raid_gem || (slot == CastingSlot::Discipline && !isproc && !aa_id)) &&
 		!NightcapRaidAug::IsExchangeSpell(spell_id);
 	bool mgb = HasMGB() && spells[spell_id].can_mgb;

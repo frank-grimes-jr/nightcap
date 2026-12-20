@@ -1,3 +1,18 @@
+## December 20, 2026 - Classic and Kunark trophy progression candidate
+
+Raised the starting stats on 16 Classic and nine Kunark chest trophies.
+Each can train in Power Source through Polished, Exalted and Ascended.
+Keep existing drop IDs, chances, level gates, the single Type 22 chest
+socket and all three planar effects. An exact-quality LORE check now
+covers the entire cursor queue before a training award or transfer.
+Finish a quality before socketing because partial XP can be lost.
+No duplicate-copy recipe, cap change, player conversion or client patch.
+
+The [stat table](docs/items/raid-trophies/stats.md) and
+[installation and QA guide](docs/items/raid-trophies/README.md) cover
+the guarded item migration, paired build and wiki staging.
+No activation or publication. New encounter balance and player QA are open.
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 The ten restored quest routes use 20 public contacts, 30 enemies, five

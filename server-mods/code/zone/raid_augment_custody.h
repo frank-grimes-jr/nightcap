@@ -8,6 +8,17 @@ namespace NightcapRaidAug {
 // Keep the seen set across that receipt while using native LORE custody for owned items.
 class IncomingTrophies {
 public:
+	// HasItem stops at the first queued bag. For LORE we only need presence,
+	// never a slot from which to transfer an item in limbo.
+	template<class Inventory>
+	static bool OnCursor(Inventory &inv, uint32_t id)
+	{
+		for (auto it = inv.cursor_cbegin(); it != inv.cursor_cend(); ++it) {
+			if (Visit(*it, [id](const auto &item) { return item.GetID() == id; })) { return true; }
+		}
+		return false;
+	}
+
 	template<class Character, class Item>
 	uint32_t Conflict(Character &recipient, const Item *incoming, const Item *leaving = nullptr)
 	{
@@ -22,7 +33,7 @@ public:
 	}
 
 private:
-	std::bitset<KunarkLast - First + 1> seen;
+	std::bitset<Last - First + 1> seen;
 
 	template<class Item, class Predicate>
 	static uint32_t Visit(const Item *item, const Predicate &match)
