@@ -114,13 +114,20 @@ empty tables and public stock in a disposable network-isolated container.
   With tools and tools/tests on PYTHONPATH run the unittest modules
   test_remove_item_lore, test_client_merchant_ui, test_advanced_loot_ui and
   test_reliquary_ui.
-- Check the six changed wiki articles against the latest verified private
-  source using `tools/reliquary_wiki.py` once on a fresh copy. Compare the
-  output with the public source before publication. The private drafts
-  against 20261219-vigil-helm-v1 and 20261219-satchel-loot-v1 each
-  reproduced 661 files. Six pages and search changed. Keep the October
-  review backlog and two existing Combat language failures open.
-  Recheck the active guide pointer before publishing.
+## Public guide
+
+[Equipment](https://wiki.nightcapgame.org/equipment.html#reliquary),
+[Titles](https://wiki.nightcapgame.org/titles.html#relic-titles) and
+the [command reference](https://wiki.nightcapgame.org/commands.html)
+are live in 20261219-reliquary-v1. [Publication receipt](packwell-reliquary-wiki.json).
+Reproduce the 661 files from the private publication source recorded there.
+For reconstruction, start with 20261219-vigil-helm-v1, apply the four reviewed
+Sale Satchel articles and reproduce the staged 20261219-satchel-loot-v1
+manifest. Apply tools/reliquary_wiki.py once. Eight articles, the page
+directory and search changed. The item catalog and zone pages are
+unchanged. The bags are merchant goods outside the reward catalog.
+Keep the October review backlog and both existing Combat language
+checks open. No new language flags appeared in changed text or search.
 
 ## In-game QA on OVH
 

@@ -6,7 +6,9 @@ press Play. Visit Bartholomew Packwell in the East Commonlands tunnel.
 The Reliquary stays manual even in slot one. Sale Satchel loot still works.
 All 43 protected checks, 12 zones, 324,815 prior cache records and 151
 public client files verified. [Live receipt](ops/packwell-reliquary-live.json).
-[Player QA](ops/packwell-reliquary.md) and guide publication remain open.
+The [public bag guide](https://wiki.nightcapgame.org/equipment.html#reliquary)
+covers both Packwell bags. [Publication checks](ops/packwell-reliquary-wiki.json)
+passed. [In-game QA](ops/packwell-reliquary.md) remains open.
 
 ## December 19, 2026 - Sale Satchel loot collection live on OVH
 

@@ -1,0 +1,90 @@
+{
+  "origin": {
+    "result": "PASS",
+    "release": "20261219-reliquary-v1",
+    "previous_release": "20261219-vigil-helm-v1",
+    "files": 661,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-20T00:56:29.602010+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "site": 662,
+    "denied": 9,
+    "guide_links": [
+      "advanced-loot",
+      "commands",
+      "titles",
+      "features",
+      "tunnel",
+      "index",
+      "recent-changes"
+    ],
+    "search": true,
+    "anchors": true,
+    "checked": "2026-12-20T00:56:51.285968+00:00"
+  },
+  "package": {
+    "predecessor": "20261219-vigil-helm-v1",
+    "release": "20261219-reliquary-v1",
+    "changed": [
+      "advanced-loot.html",
+      "all-pages.html",
+      "commands.html",
+      "equipment.html",
+      "features.html",
+      "index.html",
+      "recent-changes.html",
+      "search-index.json",
+      "titles.html",
+      "tunnel.html"
+    ],
+    "search": [
+      "advanced-loot",
+      "commands",
+      "equipment",
+      "features",
+      "index",
+      "recent-changes",
+      "titles",
+      "tunnel"
+    ],
+    "files": 661,
+    "manifest_sha256": "471f7194b6d267b7bf3c6295c19917b53cb3e917841359c51a29b9a6f301e019",
+    "archive_sha256": "bbb2d9098302227c917c7a6db5f302533564b753f1e0fe7431dfa56b26831525"
+  },
+  "gameplay_sources": [
+    "a55c4a7ee",
+    "b9bf17e69"
+  ],
+  "client_release": 2026121905,
+  "source": "3bbb45b525262471b94ae00be8d10bd489f62967",
+  "source_sha256_lf": {
+    "tools/reliquary_wiki.py": "c1571ab2cad7703bdf73fc076712909d551e83c5a2acc11d4d21889a87be430c",
+    "tools/tests/test_reliquary_wiki.py": "e5edb5d9fb0cf5149eb6af94c452ee8479eedf9a2a607d3a76a74e5c9c4516e8",
+    "stage/wiki/articles/advanced-loot.json": "721e673869309cddf02b416973c1e341993f671dc2bba7db93e74b851c22657f",
+    "stage/wiki/articles/commands.json": "da668831eab6e39e0929ea43cd9cf0f60560b0c0030da1bf437ec74bcf96286d",
+    "stage/wiki/articles/equipment.json": "ae86e53b5e05627164a2f73b6e15b6dbbb506ad962d43491635a653df6fd417e",
+    "stage/wiki/articles/features.json": "cb3fd12a47db4333f3e81beb828a8b96ad59acfa6482ae2ad0a19a374568564a",
+    "stage/wiki/articles/index.json": "6eaf33e018a24c7e9b4c33006a73c47a7409db7369ce746e9c222064d8daa98d",
+    "stage/wiki/articles/recent-changes.json": "ed5424e647b139ec2d6a39b3f7291c5d0cf4b2b86d91e17651619fe46e8ed78f",
+    "stage/wiki/articles/titles.json": "243a8bc9dc10e36237e2fc030ad34eb2cf246bcab0ca5c9bc528d91c8cbc4fcd",
+    "stage/wiki/articles/tunnel.json": "d782169f760b18360635461eff97bac52e016490d2cc85f34f78f99bc312a9a9"
+  },
+  "tests": {
+    "guide": 2,
+    "main_wiki": 20,
+    "linux_deployment": 16,
+    "node_suites": 5,
+    "language_regressions": 0,
+    "prior_language_failures": 2
+  },
+  "private_stage": "E:/EQ_Local_Dev/artifacts/reliquary-live-1219/publication",
+  "predecessor_manifest_sha256_lf": "05e6cbefd0f63e656b744e6b63576eb8335ae5206de709a48f36c1f959210b99",
+  "owner_gameplay_qa": "pending"
+}

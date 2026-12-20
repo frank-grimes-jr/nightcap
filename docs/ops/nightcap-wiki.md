@@ -1,10 +1,19 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated November 14, 2026.
+Updated December 19, 2026.
 
 ## Current state
 
-The official wiki serves `20261121-cairnwright-v1` over `20261121-visible-ornaments-v1`. The Multiclass guide, Features, Change Log and search index cover the two spells and their client requirement. All 631 HTTPS files and five private exclusions were checked. [Release record](../releases/cairnwright-20261121/README.md)
+The [public wiki](https://wiki.nightcapgame.org/) serves 20261219-reliquary-v1
+over 20261219-vigil-helm-v1. See [Packwell's bags](packwell-reliquary.md#public-guide)
+and [the publication receipt](packwell-reliquary-wiki.json) for source,
+hashes and verification. The publisher rehearsed rollback, preserved
+the server processes and private downloads, and kept the loot refresh
+timer active. Recheck the active release before each new publication.
+
+## November 21 Cairnwright snapshot
+
+The official wiki served `20261121-cairnwright-v1` over `20261121-visible-ornaments-v1`. The Multiclass guide, Features, Change Log and search index cover the two spells and their client requirement. All 631 HTTPS files and five private exclusions were checked. [Release record](../releases/cairnwright-20261121/README.md)
 
 ## November 14 title guide snapshot
 

@@ -1,3 +1,12 @@
+## December 19, 2026 - Packwell's bags on the public wiki
+
+The [Reliquary guide](https://wiki.nightcapgame.org/equipment.html#reliquary)
+covers the Clickies window, journal, hunts and eight suffixes. The Sale
+Satchel collects corpse loot in slot one. Automatic loot always skips
+the Reliquary. Published the two bag updates together and checked search,
+links and all 662 public routes. [Release record](docs/ops/packwell-reliquary-wiki.json).
+No gameplay or client change.
+
 ## December 19, 2026 - Packwell’s Reliquary for live QA
 
 Packwell offers a dedicated 40-slot click-item bag. The Clickies window
