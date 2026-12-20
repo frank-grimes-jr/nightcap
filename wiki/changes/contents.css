@@ -1,0 +1,25 @@
+/* Keep the topic index in the same flow as the article at every width. */
+details.contents {
+  position: static;
+  display: block;
+  float: none;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin: .75rem 0 1rem;
+}
+details.contents > summary {
+  margin: 0;
+  padding: .5rem .85rem;
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+details.contents > summary:hover { text-decoration: underline; }
+details.contents > summary:focus-visible { outline: 2px solid currentColor; }
+details.contents[open] { width: min(100%, 48rem); }
+details.contents ol { columns: 17rem 2; margin: 0 1rem .8rem; padding-left: 1.35rem; }
+details.contents li { break-inside: avoid; margin: 0 0 .3rem; }

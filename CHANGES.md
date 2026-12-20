@@ -1,3 +1,13 @@
+## December 20, 2026 - Historical wiki review and page navigation
+
+Published [211 comparisons across 21 categories](https://wiki.nightcapgame.org/changes.html)
+in `20261220-history-v1`. The [review](docs/ops/wiki-history.md) covers
+4,144 flagged paths and 77 additional paths. Added missing AA, combat,
+equipment, quest, encounter and travel details. Corrected rank and spell
+guidance. On this page now opens above the article and scrolls away with it.
+Keep the old desktop sticky rule out of the combined stylesheet. All 674
+public routes and 15 private exclusions passed. No gameplay or client changes.
+
 ## December 20, 2026 - Changes by category on the public wiki
 
 [Changes](https://wiki.nightcapgame.org/changes.html) compares 116 topics in

@@ -4,16 +4,17 @@ Updated December 20, 2026.
 
 ## Current state
 
-The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-changes-v1`
-over `20261219-reliquary-v1`. [Changes](https://wiki.nightcapgame.org/changes.html)
+The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-history-v1`
+over `20261220-changes-v1`. [Changes](https://wiki.nightcapgame.org/changes.html)
 compares Nightcap and typical RoF2 rules. Read the [source and maintenance
-guide](wiki-changes.md) and [verification receipt](wiki-changes.json) before
+guide](wiki-history.md) and [verification receipt](wiki-history.json) before
 the next edit. Recheck the pointer and reproduce all 673 files before updating.
 The existing guarded updater rehearsed rollback, preserved private downloads
 and kept the five services and loot refresh timer running.
 
-The [previous release](packwell-reliquary-wiki.json) added
-[Packwell's bags](packwell-reliquary.md#public-guide).
+The [first Changes release](wiki-changes.md) followed
+[Packwell's bags](packwell-reliquary.md#public-guide). Reconstruct those
+versions only with their matching source revisions.
 
 ## November 21 Cairnwright snapshot
 

@@ -33,7 +33,8 @@ class ChangesTests(unittest.TestCase):
 
     def test_categories_and_rules(self):
         self.assertTrue({'Armor', 'Weapons', 'Quests', 'Inventory'} <= self.topics.keys())
-        self.assertGreaterEqual(len(self.topics), 19)
+        self.assertGreaterEqual(len(self.topics), 21)
+        self.assertGreaterEqual(sum(map(len, self.topics.values())), 211)
         for title, rows in self.topics.items():
             self.assertIn(f'href="#{anchor(title)}"', self.html)
             self.assertGreaterEqual(len(rows), 3)
@@ -68,9 +69,54 @@ class ChangesTests(unittest.TestCase):
             if re.fullmatch(r'item-\d+|zone-[a-z0-9]+|loot-finder|items|zones|build-lab', path.stem):
                 def content(p):
                     return p.read_bytes().split(b'<article>')[1].split(b'</article>')[0]
-                self.assertEqual(content(path), content(current / 'dist' / path.name), path.name)
+                expected = content(path)
+                if path.stem == 'zone-hunt':
+                    expected = expected.replace(b'with60/30/8/2quality weights',
+                                                b'with 60%, 30%, 8% and 2% chances by quality')
+                self.assertEqual(expected, content(current / 'dist' / path.name), path.name)
         for slug in ('item-910767', 'kunark-archaeologist', 'item-6287'):
             self.assertIn(slug, self.index)
+
+    def test_contents_is_a_closed_disclosure_in_normal_flow(self):
+        css = (current / 'dist/assets/wiki.css').read_text(encoding='utf8')
+        self.assertNotRegex(css, r'\.contents[^{}]*\{[^{}]*position\s*:\s*(sticky|fixed|absolute)')
+        self.assertRegex(css, r'details\.contents\s*\{\s*position:\s*static')
+        self.assertNotIn('.reading-layout:has(.contents)', css)
+        tested = set()
+        for path in (previous / 'dist').glob('*.html'):
+            before = path.read_text(encoding='utf8').partition('<nav class="contents"')[2].partition('</nav>')[0]
+            after = (current / 'dist' / path.name).read_text(encoding='utf8')
+            self.assertNotIn('<nav class="contents"', after, path.name)
+            if before:
+                tested.add(path.name)
+                self.assertIn('<div class="reading-layout"><details class="contents"><summary>On this page</summary>', after, path.name)
+                self.assertIn('</ol></nav></details><article>', after, path.name)
+                links = lambda html: re.findall(r'href="#([^"]+)"', html)
+                current_links = links(after.split('class="contents">')[1].split('</nav>')[0])
+                old_links = links(before)
+                self.assertEqual(old_links, [x for x in current_links if x in old_links], path.name)
+                for fragment in current_links:
+                    self.assertIn(f'id="{fragment}"', after.split('<article>')[1], path.name)
+        self.assertIn('tradeskills.html', tested)
+
+    def test_review_links_and_ability_rules(self):
+        from review_history import GROUPS
+        rows = [r for group in self.topics.values() for r in group]
+        labels = {r[0] for r in rows}
+        for group, _, expected in GROUPS:
+            self.assertTrue(expected or group == 'Operations')
+            self.assertFalse(set(expected) - labels, group)
+        for label, link, *_ in rows:
+            slug, _, fragment = link.partition('#')
+            page = (current / 'dist' / (slug + '.html')).read_text(encoding='utf8')
+            if fragment:
+                self.assertIn(f'id="{fragment}"', page, label)
+        for term in ['Return Bash', 'Consume Item', 'Dimensional Armory', 'Situational Awareness',
+                     'Troubadour’s Weapon Mastery', 'Death Touch', '4, 4.4 and 4.8', '54, 56, 58, 62, 64 and 66']:
+            self.assertIn(term, self.index['changes']['text'])
+        self.assertIn('#awareness target 1', self.index['commands']['text'])
+        self.assertNotIn('existing three ranks of Mastery', self.index['multiclass']['text'])
+        self.assertIn('Death Touch', self.index['features']['text'])
 
 
 if __name__ == '__main__':

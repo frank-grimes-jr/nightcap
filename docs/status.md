@@ -1,11 +1,19 @@
-## December 20, 2026 - Changes guide published
+## December 20, 2026 - Historical source review and expanded Changes published
+
+The [public guide](https://wiki.nightcapgame.org/changes.html) has 211
+comparisons in 21 categories. `20261220-history-v1` closes the October 24
+source backlog and supersedes the first Changes release. All 606 pages with
+topic indexes now use a closed disclosure above the article. [Review and
+maintenance](ops/wiki-history.md) · [Publication checks](ops/wiki-history.json).
+No browser or in-game acceptance is implied.
+
+## December 20, 2026 - First Changes guide published
 
 [Changes](https://wiki.nightcapgame.org/changes.html) and its linked guide
-updates are live in `20261220-changes-v1`. The wiki now includes the
+updates shipped in `20261220-changes-v1`. The wiki includes the
 [Kunark Archaeologist](https://wiki.nightcapgame.org/kunark-archaeologist.html)
 walkthroughs and ten reward pages. [Verification](ops/wiki-changes.json)
-covers every public file, private paths and rollback. Gameplay acceptance
-and the historical source review remain separate. [Maintenance](ops/wiki-changes.md).
+covers every public file, private paths and rollback. [Release](ops/wiki-changes.md).
 
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
