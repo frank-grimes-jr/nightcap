@@ -1,4 +1,4 @@
-## December 20, 2026 - Kunark Archaeologist gameplay candidate
+## December 20, 2026 - Kunark Archaeologist merged and staged on OVH
 
 The ten restored quest routes use 20 public contacts, 30 enemies, five
 consumed quest containers, 72 new items and 42 existing items. Each
@@ -8,7 +8,8 @@ augments or coins. The two journal routes each consume a separate journal.
 
 Build the [paired bundle](docs/quests/kunark-archaeologist/README.md) before
 use. The plugin alone is incomplete. Title set 112 requires the paired title
-row and item cache rebuild. No live release or player approval is implied.
+row and item cache rebuild. One player remained online.
+Installation and owner QA remain open.
 [Verification](docs/quests/kunark-archaeologist/verification.md) and
 [private guide review](docs/quests/kunark-archaeologist/wiki.md).
 

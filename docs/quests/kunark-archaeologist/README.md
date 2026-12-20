@@ -1,8 +1,10 @@
 # Kunark Archaeologist
 
-December 20, 2026 · Nightcap gameplay candidate. Requires paired content and scripts.
-The [player guide review](wiki.md) is private. Installation, in-game testing, balance
-acceptance and publication are separate steps.
+December 20, 2026 · Main 75767aa02 is merged and staged on OVH.
+Preflight passed with a player connected. The operator requires an empty
+server. The gateway and game stayed up. No migration, cache rebuild or gameplay
+installation has run. Keep the exact bundle paired for the next empty window.
+The [player guide review](wiki.md) remains private.
 
 ## Player contract
 
@@ -109,7 +111,7 @@ installation. No deployment authority is implied by this document.
    numeric zone files under the active /srv/nightcap tree. Keep the existing
    personal-era plugin. Refresh all item, loot and spell-related shared caches
    through the paired startup routine and refresh title and zone state on
-   clean boot. No new binary, client assets, rule or client patch required.
+   clean boot. The package supplies no binary, rule or client update. Verify visuals in game.
 3. Verify the manifest on the target and run the checks above before wider
    release. Recheck the primary title picker, spawned NPCs, existing EPIC
    scripts, restored saves and market lifecycle. Do not kill a zone worker.

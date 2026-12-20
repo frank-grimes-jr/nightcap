@@ -1,6 +1,6 @@
 # Archaeologist verification, December 20, 2026
 
-Candidate based on main 107512d42. The running production game was checked
+The candidate used main 107512d42. Before staging, the running game was checked
 read-only. The preflight found all 44 source templates, no occupied content
 IDs or incompatible loot owners, all stock item inputs, the personal-era
 plugin, no matching numeric script overrides, and no existing claim on
@@ -42,9 +42,41 @@ title set 112. These observations precede installation.
   `2bc28cbc2cad1e68ef65b9a41c69343ab6b498cf979c3b5cf34cd3f906744a3c`.
 - [Guide and website checks](wiki.md) are separate from gameplay checks.
 
+## Main and production
+
+Owner approved main and OVH for live QA. Main 75767aa02 has the feature
+tree from 8625516d3 and preserves the previous main history. A new build
+from the merge and test dd98eb2ce reproduced manifest SHA-256
+`4123ff9d360b5ffbb00973ab6b076083e23cdd7ce6d923248a6ed8012cb1cc4b`.
+The focused checks and isolated migration rehearsal passed again.
+
+The private release is `kunark-archaeologist-20261220-v2` under
+`/opt/nightcap/releases`. Its operator SHA-256 is
+`a7dafeb8773562dbf7f7d9acb9d4036945ccfcfede7c3f623bfe4a10f53be8f8`. V1 stopped at the
+Perl preflight because the combined test omitted event globals. V2 declares
+those variables in the harness. Both builds have the same gameplay files.
+OVH passed 220 read-only content guards. Its Perl interpreter loaded both
+plugins and decoded 20 contacts. The native host loads plugins and individual
+numeric scripts separately. An interpreter check cannot exercise an in-game
+trade. The personal era plugin matched the Git source after LF normalization.
+
+The installed Nightcap client contains the 13 equipment models, 45 populated
+icon cells and eight spell IDs referenced by the 72 new rows. All 50 new
+NPC races have zone precedents. Verify the specific appearance combinations
+of Drethall, Nastiria Kithlan, Nadira, Lady Ixtariz and A Spectral Soldier
+first. Check the other models, clicks and effects in the client too.
+The [saved-zone loader](../../../server-mods/code/zone/zone_save_state.cpp)
+adds absent spawn IDs when restoring a population. Preserve prior rolls,
+corpses, timers and instance state. Avoid deleting zone saves.
+
+Preflight passed with a player connected. The operator requires an empty
+server. The gateway and game stayed up. No migration, cache rebuild or gameplay
+installation has run. Keep the exact bundle paired for the next empty window.
+
 ## Still open
 
-No installed or loaded gameplay claim. Complete the [manual checklist](README.md)
-including faction, charm-free access, spell/proc balance, click charges, native
-cursor returns, world broadcast, simultaneous claim attempts, item cache
-visibility and suffix selection. No deployment or publication was performed.
+Complete the [manual checklist](README.md) including faction, charm-free
+access, spell and proc balance, click charges, native cursor returns, world
+broadcast, simultaneous claim attempts, visibility and suffix selection.
+Do not manufacture a server first or grant a test item on production.
+The guide has separate publication approval requirements.

@@ -1,6 +1,12 @@
 # Kunark Archaeologist wiki review
 
-December 20, 2026 · Private candidate. Publication and in-game acceptance remain open.
+December 20, 2026 · Gameplay merged and staged on OVH. Guide publication and player QA remain open.
+
+The OVH pointer still selected the Reliquary predecessor at preflight.
+Main 75767aa02 reproduced its 661 files and rebuilt all 672 draft files.
+The source review includes the three catalog inputs, quest plugin, tests
+and deployment evidence. Keep the older review backlog visible.
+The existing loot reader is independent of the static guide.
 
 The source for this guide is the retained [Reliquary release](https://github.com/frank-grimes-jr/nightcap/blob/91a8ffd42/docs/ops/packwell-reliquary-wiki.json).
 `tools/archaeologist_wiki.py` builds on a private copy. It checks the manifest

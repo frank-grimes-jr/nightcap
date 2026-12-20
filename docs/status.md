@@ -1,12 +1,11 @@
-## December 20, 2026 - Kunark Archaeologist ready for isolated game QA
+## December 20, 2026 - Kunark Archaeologist merged and staged on OVH
 
-All ten quest chains and the permanent suffix are implemented. The
-[install and player checklist](quests/kunark-archaeologist/README.md)
-covers hails, combines, hand-ins, announcements and rollback. The
-[automated checks](quests/kunark-archaeologist/verification.md) do not
-establish native gameplay acceptance. Installation, balance approval,
-OVH activation and [wiki publication](quests/kunark-archaeologist/wiki.md)
-remain open.
+Main 75767aa02 matches the test bundle for ten quests. The production
+preflight passed. One connection remained open before downtime.
+No gameplay, database or client changes were activated on OVH.
+The [in-game checklist](quests/kunark-archaeologist/README.md)
+covers hails, combines, hand-ins, announcements and the suffix.
+In-game acceptance, balance review and [guide publication](quests/kunark-archaeologist/wiki.md) remain open.
 
 ## December 19, 2026 - Fiery Defender edge coverage live on OVH
 
