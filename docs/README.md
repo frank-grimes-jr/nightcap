@@ -1,5 +1,8 @@
 # Nightcap documentation
 
+- [Type 7 drops, zone coverage, activation and QA](items/type7-drops/README.md)
+- [Classic and Kunark chest trophy qualities and QA](items/raid-trophies/README.md)
+
 - [Kunark Archaeologist quests, deployment and in-game QA](quests/kunark-archaeologist/README.md)
 
 - [East Commonlands market on OVH and player checks](economy/tunnel-market.md)

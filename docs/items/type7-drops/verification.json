@@ -1,0 +1,93 @@
+{
+  "status": "2026-12-20 offline feature. No runtime activation, live item cache, game client, new combat or public wiki release.",
+  "branch": "feature/type7-drops-1220",
+  "parent": "48d30092be17d0e2866c3973c87f4e47b659096e",
+  "survey": {
+    "utc": "2026-12-20 19:10:58",
+    "static_item_ids": 35,
+    "static_zones": 21,
+    "peak_only": 14,
+    "charm": 0,
+    "existing_reserved_ids": 0,
+    "existing_static_loot_refs": 0,
+    "candidate_zone_count_by_band": [
+      51,
+      63,
+      63,
+      60,
+      19
+    ],
+    "limitations": "See survey.sql and README. Eligibility and obtainable gear still require in-game checks."
+  },
+  "tests": {
+    "focused": 50,
+    "modules": [
+      "test_augment_expedition_native",
+      "test_augment_ornament_native",
+      "test_consume_item",
+      "test_item_upgrade_policy",
+      "test_item_xp_aa",
+      "test_item_xp_aa_database",
+      "test_item_xp_bonuses",
+      "test_item_xp_box",
+      "test_item_xp_eligibility",
+      "test_item_xp_inventory",
+      "test_item_xp_metadata",
+      "test_item_xp_native",
+      "test_item_xp_policy",
+      "test_item_xp_slots",
+      "test_kunark_dragon_loot",
+      "test_raid_augment_custody",
+      "test_raid_augment_delivery",
+      "test_raid_augments",
+      "test_raid_trophies",
+      "test_remove_item_lore",
+      "test_type7_drops",
+      "test_visible_ornaments",
+      "test_zone_hunt",
+      "test_zone_hunt_native",
+      "test_zone_hunt_rates"
+    ],
+    "rerun": "All six test_type7_drops cases passed after adding socket-fit and wiki parity tests. Four overlap the focused suite.",
+    "death_draws": 150000,
+    "quality_draws": 10000,
+    "slot_admission": "All 160, disabled and enabled rule controls in test_item_xp_slots",
+    "heroic_shield": "MSVC on --emit-source output, 7246 assertions passed. Local Strawberry g++ could not start (WinError 623). Existing float conversions warn on MSVC.",
+    "database": "Networkless disposable MariaDB 10.11.19. Exact 160, 16 unrelated controls, replay, loot, name and ID conflicts, proc drift, missing ID and late rollback passed."
+  },
+  "native_build": "Private incremental release-overlay compile, 16 translation units without PCH and three links with ldd. Retained December 17 Satchel source and Reliquary 60178cea86 link recipes. No cold build or startup.",
+  "build": {
+    "inputs": {
+      "common/item_instance.cpp": "a308aad3a1ee358eb3332402676efc04fb59231201032840b6609cc89c25b8f8",
+      "common/shareddb.cpp": "0a93b0e0b7fd60321c411086470872c6a0d77283a07338487cb46d3e7408ae89",
+      "common/patches/rof2.cpp": "f4d7de625d181d707e4dfa58b8f2aed60eddf8c50d74dfd24e326f48f01b3354",
+      "zone/attack.cpp": "5bfaa8940268fdf1bfad17210a85736ad32dd9a577b668bfd19b12f79fe77fe7",
+      "zone/advanced_loot_inventory.cpp": "c4df396b94885c01a06a12bac51359adff6bac5a91e33ce44ad9fecc71d0c8d6",
+      "zone/zone_hunt.cpp": "cf9b7dc23baa4923593ca8a8bbd95a5f27eebdb083eb6cae0171f4d8b1292966",
+      "zone/spells.cpp": "f96e7d8f4c1dfd8dca169de81830443e0f712115caeb14220321d75d0226c5ac",
+      "zone/bonuses.cpp": "c62787f726a5749089eb40fc2db69614c2a252a856a5ef530f2bd22b2b3de253",
+      "zone/client_packet.cpp": "c879153b3b9bdb421316c3f8384dba3d6333f736ec18833a68b7f9475ecf9a1e",
+      "zone/inventory.cpp": "a32428f3b890b0234f4077c7acb2cb04614bd4dd65a926a8da3ceb2cdb3525c6",
+      "zone/object.cpp": "395e9b871fbff2de5d705740f8fb53f9e3640ca92d1495ffe715615131efa218",
+      "zone/parcels.cpp": "34b0a893bddd414ab4436bc468364d54752e07913c3bff62646b92d0a6736c6c",
+      "zone/pet_armor.cpp": "1a20eff8ba2a17c08c33d6ed95ff3e3466c32f9e8cb4c823ca2702c1be0859ff",
+      "zone/tradeskills.cpp": "1590f9444f8666fd4759065c582a445c2ff4e320223cb9e5b23a0ba444a78235",
+      "zone/trading.cpp": "ea70669d61fbd75ede612bd8c817c1087237f88db5f853b6d41df6dd5e531fc3",
+      "zone/aa.cpp": "dfbc31ee229e90d03388fac5d81c73d70e14dff635aac915a02e31c9861a517a"
+    },
+    "outputs": {
+      "zone": "cf312bf9c7abe0071dd642557f475389cc93dc3ae1bea0ea47eab8f384daef9d",
+      "shared_memory": "6ac3c329c2d668cef059de08fcf01ff2113431362820151f493fff71c7b64aaf",
+      "world": "5f391c23e2320145dd7ae3cfde64189aa493badd03ab49158301ca676fca8578"
+    }
+  },
+  "wiki": {
+    "source": "Private trophy stage over 20261220-prismatic-v1",
+    "html": 911,
+    "new_items": 160,
+    "existing_zone_pages": 49,
+    "guides_edited": 12,
+    "checks": "24 unittest cases passed plus Node search, equipment (7) and loot finder. No browser run.",
+    "refresh": "REVIEW REQUIRED against 005f51a2a. Current game source with worktree includes both features. Preserve the December 20 public Prismatic and history changes missing from the game mirror. No ledger advance."
+  }
+}

@@ -1,3 +1,10 @@
+## December 20, 2026 - Type 7 drops in development
+
+The [Type 7 feature](items/type7-drops/README.md) adds five level bands of
+gems for 21 positions across 50 Classic and 24 Kunark hunting areas. Separate
+from Type 22 trophies. The linked build, database rehearsal and private guide
+are offline. Activation, encounter trials, player QA and publication remain open.
+
 ## December 20, 2026 - Chest trophy qualities in development
 
 [25 raid trophies](items/raid-trophies/README.md) now have four

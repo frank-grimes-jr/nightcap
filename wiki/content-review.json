@@ -13,6 +13,7 @@
     "sql/",
     "index.html",
     "wiki/trophy_catalog.py",
+    "wiki/type7_catalog.py",
     "wiki/loot_*.py",
     "wiki/*loot*.conf",
     "wiki/nightcap-wiki-loot.*",

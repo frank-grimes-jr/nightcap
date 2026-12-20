@@ -17,6 +17,7 @@
 	Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
 */
 
+#include "common/type7_drops.h"
 #include "common/raid_augment.h"
 #include "inventory_profile.h"
 
@@ -263,7 +264,8 @@ bool EQ::ItemInstance::IsRaceEquipable(uint16 race) const
 // Can equip at this slot?
 bool EQ::ItemInstance::IsEquipable(int16 slot_id) const
 {
-	if (slot_id != EQ::invslot::slotPowerSource && m_item && NightcapRaidAug::IsReward(m_item->ID)) { return false; }
+	if (slot_id != EQ::invslot::slotPowerSource && m_item &&
+		(NightcapRaidAug::IsReward(m_item->ID) || NightcapType7::IsReward(m_item->ID))) { return false; }
 	if (slot_id == EQ::invslot::slotPowerSource && RuleB(Items, PowerSourceItemXP) &&
 		NightcapItemXP::Candidate(m_item) && !IsEvolving() && !IsScaling()) { return true; }
 	if (!m_item || !m_item->Slots) {
@@ -950,7 +952,8 @@ EQ::ItemInstance* EQ::ItemInstance::Clone() const
 
 bool EQ::ItemInstance::IsSlotAllowed(int16 slot_id) const {
 	if (slot_id >= EQ::invslot::EQUIPMENT_BEGIN && slot_id <= EQ::invslot::EQUIPMENT_END &&
-		slot_id != EQ::invslot::slotPowerSource && m_item && NightcapRaidAug::IsReward(m_item->ID)) { return false; }
+		slot_id != EQ::invslot::slotPowerSource && m_item &&
+		(NightcapRaidAug::IsReward(m_item->ID) || NightcapType7::IsReward(m_item->ID))) { return false; }
 	if (!m_item) { return false; }
 	else if (slot_id == EQ::invslot::slotPowerSource && RuleB(Items, PowerSourceItemXP) &&
 		NightcapItemXP::Candidate(m_item) && !IsEvolving() && !IsScaling()) { return true; }

@@ -48,6 +48,7 @@ def main():
     hashes["mob.h"] = hashlib.sha256((zone / "mob.h").read_bytes()).hexdigest()
     display = extract(header, "inline int GetDisplayAC()")
     template = Path(__file__).with_name("heroic_shield_ac_fixture.cpp").read_text()
+    template = (root / "server-mods/code/common/type7_drops.h").read_text().replace("#pragma once", "") + template
     template = template.replace("// DISPLAY_FUNCTION", display)
     if args.baseline_zone:
         for filename in ("attack.cpp", "tune.cpp"):

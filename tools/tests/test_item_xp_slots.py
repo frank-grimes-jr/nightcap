@@ -11,6 +11,7 @@ class ItemXPSlotTests(unittest.TestCase):
             'bool EQ::ItemInstance::IsSlotAllowed(int16 slot_id)'))
         native.FreeTradeTests.compile_run(self, r'''
 #include "common/item_xp_eligibility.h"
+#include "common/type7_drops.h"
 #include "common/raid_augment.h"
 #include <cstdio>
 #include <cstdlib>
@@ -55,6 +56,13 @@ int main() {
   CHECK(item.IsEquipable(21)&&item.IsSlotAllowed(21));
   CHECK(!item.IsEquipable(17)&&!item.IsSlotAllowed(17));
   enabled=false;CHECK(!item.IsEquipable(21)&&!item.IsSlotAllowed(21));enabled=true;
+ }
+ definition.AugType=64;
+ for(unsigned tier=0;tier<4;++tier) for(unsigned i=0;i<40;++i) {
+  definition.ID=NightcapType7::First+i+tier*NightcapType7::Step;
+  definition.Slots=NightcapType7::Profiles[i%8].slots;
+  CHECK(item.IsEquipable(21)&&item.IsSlotAllowed(21)&&item.IsSlotAllowed(23));
+  for(int16 s=0;s<21;++s) {CHECK(!item.IsEquipable(s)&&!item.IsSlotAllowed(s));}
  }
  item.m_item=nullptr;CHECK(!item.IsEquipable(21));CHECK(!item.IsSlotAllowed(21));
 }

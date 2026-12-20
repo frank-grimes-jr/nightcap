@@ -1,4 +1,5 @@
 #include "zone/zone_hunt.h"
+#include "common/type7_drops.h"
 #include "common/visible_ornaments.h"
 #include "zone/client.h"
 #include "zone/npc.h"
@@ -42,6 +43,39 @@ void AwardOrnament(NPC &npc, bool owned, bool &rolled)
 	entry.item_charges = 1;
 	entry.equip_item = 0;
 	npc.AddLootDrop(item, entry, false);
+}
+
+// Independent of the Classic Hunt toggle and of the global loot multiplier.
+void AwardType7(NPC &npc, bool excluded, bool &rolled)
+{
+	if (!zone || rolled || excluded || zone->GetInstanceVersion() || NightcapDungeon::Campaign() ||
+		!npc.GetSpawnPointID() || !npc.GetNPCTypeID() || npc.GetNPCTypeID() >= 900000 ||
+		!npc.GetClass() || npc.GetClass() > 16 || npc.GetSkipGlobalLoot() || npc.IsQueuedForCorpse() ||
+		npc.HasOwner() || npc.IsMerc() || npc.GetSwarmInfo() || npc.GetSwarmOwner() || npc.GetInvul() ||
+		npc.GetSpecialAbility(SpecialAbility::AggroImmunity) ||
+		npc.GetSpecialAbility(SpecialAbility::BeingAggroImmunity) ||
+		npc.GetSpecialAbility(SpecialAbility::HarmFromClientImmunity)) { return; }
+	const auto body = npc.GetBodyType();
+	if (body == 11 || body == 60 || body == 66 || body == 67) { return; }
+	const int band = NightcapType7::Band(zone->GetZoneID(),
+		WorldContentService::Instance()->GetCurrentExpansion(), npc.GetLevel());
+	if (band < 0) { return; }
+	rolled = true;
+	const auto base = NightcapType7::Select(band, npc.IsRareSpawn() || npc.IsRaidTarget(), zone->random.Int(0, 9999));
+	if (!base) { return; }
+
+	// AddLootDrop owns the quality roll. Never feed it a partial or mismatched family.
+	const auto slots = NightcapType7::Profiles[(base - NightcapType7::First) % 8].slots;
+	for (uint32_t tier = 0; tier < 4; ++tier) {
+		const auto id = base + tier * NightcapType7::Step;
+		const auto item = database.GetItem(id);
+		if (!item || item->ID != id || item->ItemType != 54 || item->AugType != 64 ||
+			item->Slots != slots || item->ReqLevel != NightcapType7::Levels[band]) { return; }
+	}
+	auto entry = LootdropEntriesRepository::NewNpcEntity();
+	entry.item_charges = 1;
+	entry.equip_item = 0;
+	npc.AddLootDrop(database.GetItem(base), entry, false);
 }
 
 void LoadOrnaments()

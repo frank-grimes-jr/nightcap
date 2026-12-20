@@ -1,3 +1,12 @@
+## December 20, 2026 - Classic and Kunark Type 7 gem drops in development
+
+Add 40 [new Type 7 gem designs](docs/items/type7-drops/catalog.md) in four
+qualities. Eligible kills in 74 areas get one independent 2% chance, or 6%
+with a rare or raid flag. Weight accessories first to address the lack of
+early drops and charm options. No changes to existing sockets or static loot.
+Use a paired build and item cache. [Installation, evidence and gameplay checks](docs/items/type7-drops/README.md)
+cover the proposed tuning. No server activation or publication.
+
 ## December 20, 2026 - Classic and Kunark trophy progression candidate
 
 Raised the starting stats on 16 Classic and nine Kunark chest trophies.

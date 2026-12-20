@@ -1,3 +1,4 @@
+#include "common/type7_drops.h"
 #include "zone/zone_hunt.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2004 EQEMu Development Team (http://eqemu.org)
@@ -280,7 +281,7 @@ bool Mob::CanApplyItemBonuses(const EQ::ItemInstance* inst, bool is_augment, boo
 		return false;
 	}
 
-	if (!is_augment && NightcapRaidAug::IsReward(inst->GetID())) { return false; }
+	if (!is_augment && (NightcapRaidAug::IsReward(inst->GetID()) || NightcapType7::IsReward(inst->GetID()))) { return false; }
 
 	if (inst->GetAugmentType() == 0 && is_augment) {
 		return false;
@@ -560,6 +561,9 @@ void Mob::AddItemBonuses(const EQ::ItemInstance* inst, StatBonuses* b, bool is_a
 				continue;
 			}
 
+			if (NightcapType7::IsReward(augment->GetID()) &&
+				(!IsClient() || is_tribute || item->AugSlotType[i] != 7 || !item->AugSlotVisible[i] ||
+				!(item->Slots & augment->GetItem()->Slots))) { continue; }
 			if (NightcapRaidAug::IsReward(augment->GetID()) &&
 				(!IsClient() || is_tribute || inst != GetInv().GetItem(EQ::invslot::slotChest) ||
 				CastToClient()->raid_augment.item != augment->GetID() || CastToClient()->raid_augment.socket != i ||
