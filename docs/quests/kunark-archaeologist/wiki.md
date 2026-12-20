@@ -1,6 +1,9 @@
 # Kunark Archaeologist wiki review
 
-December 20, 2026 · Gameplay live on OVH for player testing. Guide publication and player QA remain open.
+December 20, 2026 · Gameplay live on OVH for player testing. The [guide and ten
+reward pages](https://wiki.nightcapgame.org/kunark-archaeologist.html) shipped
+in [the Changes release](../../ops/wiki-changes.md). Player QA remains open.
+The following draft notes describe the earlier private build.
 
 The OVH pointer still selected the Reliquary predecessor at preflight.
 Main 75767aa02 reproduced its 661 files and rebuilt all 672 draft files.

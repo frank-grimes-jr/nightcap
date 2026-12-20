@@ -1,3 +1,12 @@
+## December 20, 2026 - Changes guide published
+
+[Changes](https://wiki.nightcapgame.org/changes.html) and its linked guide
+updates are live in `20261220-changes-v1`. The wiki now includes the
+[Kunark Archaeologist](https://wiki.nightcapgame.org/kunark-archaeologist.html)
+walkthroughs and ten reward pages. [Verification](ops/wiki-changes.json)
+covers every public file, private paths and rollback. Gameplay acceptance
+and the historical source review remain separate. [Maintenance](ops/wiki-changes.md).
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 Main 75767aa02 matches the test bundle for ten quests. OVH passed
@@ -6,7 +15,8 @@ after the backup, migration and restart. All twelve zones and the
 gateway are running. Reconnect with the current launcher client.
 The [in-game checklist](quests/kunark-archaeologist/README.md)
 covers hails, combines, hand-ins, announcements and the suffix.
-In-game acceptance, balance review and [guide publication](quests/kunark-archaeologist/wiki.md) remain open.
+In-game acceptance and balance review remain open. The [guide](quests/kunark-archaeologist/wiki.md)
+was subsequently published with Changes.
 
 ## December 19, 2026 - Fiery Defender edge coverage live on OVH
 

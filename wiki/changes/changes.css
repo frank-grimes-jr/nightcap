@@ -1,0 +1,45 @@
+/* Changes uses the wiki's link colors and table styles. */
+.change-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px 20px;
+  padding: 14px 18px;
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+}
+.change-index strong { font-size: 14px; }
+.change-index ul { list-style: none; margin: 5px 0 0; padding: 0; }
+.change-index li { margin: 0; }
+.change-index a { display: block; padding: 2px 0; }
+.change-section { scroll-margin-top: 12px; }
+.change-section h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.change-section h2 a { font: 13px var(--sans); white-space: nowrap; }
+.change-section table { width: 100%; table-layout: fixed; margin: 0; }
+.change-section th, .change-section td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.change-section thead th:first-child { width: 18%; }
+.change-section thead th:nth-child(2) { width: 30%; }
+.change-section tbody th { background: #f8f9fa; }
+.change-section thead th:last-child { background: #e5eff8; }
+.change-section .mobile-label { display: none; }
+@media screen and (max-width: 740px) {
+  .change-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 12px; }
+  .change-index a { padding: 5px 0; }
+  .change-section :is(table, tbody, tr, th, td) { display: block; width: auto; max-width: none; }
+  .change-section thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .change-section tr { margin-bottom: 10px; border: 1px solid #a2a9b1; }
+  .change-section tbody :is(th, td) { border: 0; }
+  .change-section tbody th { background: #eaecf0; }
+  .change-section td:last-child { padding-top: 0; }
+  .change-section .mobile-label { display: inline; font-weight: bold; margin-right: 6px; }
+}
+@media print {
+  .change-index, .change-section h2 a { display: none; }
+  .change-section tr { break-inside: avoid; }
+}

@@ -796,9 +796,14 @@ recovery. Website deployment does not promote gameplay.
 
 ### Wiki maintenance with every change
 
+Keep Changes (`changes.html`) current with each player-facing change. Compare
+typical RoF2 and Nightcap behavior by category. Link each topic to the guide
+that explains it. Maintain `wiki/changes/topics.json` on the latest verified
+wiki source. Preserve category fragments and the separate dated Change Log.
+
 Keep Features a grouped directory of custom content and major differences from
 standard EQ, explicitly including Raid/Grind and custom helmet quests. Link short
-entries to their guides and mark unavailable previews Not released. Guides own
+entries to their guides. Keep deployment and QA labels private. Guides own
 current instructions and restrictions; Change Log (`recent-changes.html`) owns
 dated releases, minor improvements and fixes. Do not prepend repeated release
 announcements to Home, Features or the guides. Use the shared text scale and

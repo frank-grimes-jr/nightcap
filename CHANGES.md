@@ -1,3 +1,13 @@
+## December 20, 2026 - Changes by category on the public wiki
+
+[Changes](https://wiki.nightcapgame.org/changes.html) compares 116 topics in
+19 categories with typical RoF2 rules. The navigation, search and detailed
+guides link players to category sections. The dated Change Log stays separate.
+Also published the ten Kunark Archaeologist routes and reward pages, updated
+the travel and equipment guides and reconciled older combat and command text.
+The [release record](docs/ops/wiki-changes.md) identifies the retained source.
+All 674 public URLs verified. No change to gameplay, client files or loot data.
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 The ten restored quest routes use 20 public contacts, 30 enemies, five

@@ -1,0 +1,164 @@
+{
+  "Gear": {
+    "Armor": [
+      ["Dungeon rewards", "dungeon-modes#sockets", "Your item determines which augments you can use.", "Eligible dungeon armor on the head, arms, hands, chest, legs and feet has types 7, 21 and 22. Wrist items have types 7 and 21."],
+      ["Who can wear it", "equipment#eligibility", "Your class and race can exclude an item.", "Any of your classes can qualify you. Ordinary class-matching armor and augments allow all playable races. Level, deity and slot limits still apply."],
+      ["Classic quest sets", "equipment#class-armor-candidate", "A class armor quest gives its standard piece.", "Crafted, Lambent, Darkforge, Ivy Etched and Totemic quests give Ascended armor. You still supply the materials."],
+      ["Kunark sets", "kunark-equipment#quests", "Each quest has a fixed reward.", "All eight pieces of Dreadscale, Trooper Scale and Scaled Mystic come Ascended."],
+      ["Defensive effects", "equipment#classic-defense", "Many early pieces give only armor class and basic stats.", "Selected Classic pieces add dodge, parry or block. Some helms and boots improve regeneration. Only the strongest matching avoidance effect applies."],
+      ["Campaign armor", "adventure-journal#outfit", "You replace individual pieces as you level.", "Earn eight pieces in The Last Lantern. Oren can refit your outfit as you finish chapters."],
+      ["Custom helms", "equipment#winged-helmet", "There is no tunnel campaign for these helms.", "A level 50 Paladin can earn a winged helm with Superior Healing. Shadow Knights can earn the Warhelm of the Ashen Compact."]
+    ],
+    "Weapons": [
+      ["Twin Grip", "combat#twin-grip", "A two-handed weapon occupies both hands.", "At level 1, a Berserker can buy Twin Grip for 9 AA points to wield two eligible two-handed weapons. Each has its own attack timer. The pair grants Dual Wield automatically."],
+      ["Backstab", "combat#backstab-weapons", "A Rogue normally needs a piercing weapon in the primary hand.", "A trained Rogue can use either hand. The better eligible weapon wins. A legal Twin Grip pair also allows two-handed swords, mauls and piercers."],
+      ["Paladin grips", "equipment#paladin-weapon-grip", "The weapon determines how many hands you need.", "Right-click SoulFire, Fiery Avenger or Fiery Defender to change grip outside combat. The one-handed grip leaves room for a shield. SoulFire loses its heal click."],
+      ["Epic weapons", "ascension", "A class epic ends with the original item.", "Any class slot can qualify. Quests give Ascended epics directly. The Epic Forgemaster exchanges supported originals for free."],
+      ["Summoned weapons", "equipment#summoned-gear", "The summoning spell specifies the item.", "Eligible summons give the Ascended version when one exists. Merchants pay nothing for the supported Paladin and Cleric hammers."],
+      ["Weapon damage", "combat#bow-damage", "Your weapon and combat skills determine the base hit.", "Heroic Dexterity increases ordinary bow damage. Heroic Strength increases player weapon hits. Pets and Monk special attacks do not inherit that multiplier."]
+    ],
+    "Item quality and upgrades": [
+      ["Item stats", "equipment#thj-behavior-candidate", "The original item has fixed bonuses.", "Nightcap adjusts stats by family and quality. On scaled gear and augments, positive HP, mana, Spell Damage and Healing Amount generally round up to multiples of five."],
+      ["Ordinary drops", "equipment#item-tiers", "A drop normally has a single set of stats.", "With all four qualities available, eligible drops roll 68% Normal, 20% Polished, 5% Exalted and 7% Ascended. Bags also qualify."],
+      ["Name colors", "equipment#item-name-colors", "You inspect the item to check its stats.", "Green means Regular, blue means Polished, purple means Exalted and orange means Ascended or Hunt Ascension. Equipment restrictions still apply."],
+      ["Reforging", "item-upgrades#recipes", "Duplicate drops remain separate copies.", "Get a free Reforging Box from Artisan Veyra. Combine three identical eligible Normal items for Polished, four Polished for Exalted or four Exalted for Ascended."],
+      ["Training", "item-upgrades#power-source-training", "A Power Source normally supplies power to compatible gear.", "Place an eligible item in the slot to improve it with combat experience. It gives no worn bonuses there. Check progress with #itemxp."],
+      ["Item Attunement", "item-upgrades#attunement", "You usually spend AA points on character abilities.", "One click permanently spends all unspent AA points on the training item without confirmation. You lose any excess at the final quality. Invalid training costs nothing."],
+      ["Starter equipment", "equipment#starter-bands", "A Bronze Long Sword has fixed damage and delay.", "Damage rises from 4 to 5, 6 and 7 across the four qualities. Delay stays at 32. Starter upgrades use smaller steps than endgame gear."],
+      ["Gear bonuses", "equipment#stock-worn-atk", "Many Classic items lack later offensive and focus effects.", "Selected dropped, crafted and quested items gain ATK, haste, spell focus or recovery effects. Check the individual item for limits."]
+    ],
+    "Augments and ornaments": [
+      ["Armor sockets", "zone-hunt#sockets", "Each item has its original sockets.", "Eligible head, arm, hand, chest, leg and foot armor gains a type 22 socket. Existing sockets stay available."],
+      ["Raid trophies", "classic-raid-augments", "Classic bosses have their usual loot tables.", "Twenty-five Classic bosses can drop custom chest augments. Choose one for damage, healing, defense or recovery. Kunark has separate trophies."],
+      ["Prismatic scales", "tradeskills#prismatic", "Dragon scales have their original quest uses.", "Combine a scale and a gem in a Jeweler’s Kit for a level 50 type 7 augment. Choose healing, magic or dodging."],
+      ["Removal", "equipment#distiller", "Augment removal depends on the available tools.", "Della sells a Perfected Augmentation Distiller in the tunnel. Remove returns the augment to your cursor and keeps the equipment."],
+      ["Appearance", "equipment#ornament-artisan", "Your gear usually determines your appearance.", "The Ornament Artisan consumes a spare item to make a statless ornament. Eligible enemies can also drop ornaments. Use type 20 for weapons or type 21 for armor."]
+    ]
+  },
+  "Your character": {
+    "Classes and skills": [
+      ["Starting out", "getting-started#first-steps", "Starting areas and supplies depend on your character.", "Start in the East Commonlands tunnel with 100 platinum, a weapon and a robe. Hail the Ancient Chronicler to choose two extra classes."],
+      ["Three classes", "multiclass#three-classes", "One class determines your abilities and base resources.", "Keep your first class and combine three different classes. You get the best base HP and mana calculations among them. Type #classes to check."],
+      ["Changing classes", "multiclass#alternate-abilities", "A character keeps one class.", "The Chronicler can release an extra class and refund eligible AA purchases. Shared abilities and scribed spells remain. Your remaining classes determine what you can use."],
+      ["Training", "multiclass#earned-skills", "Only your starting class supplies skills.", "Eligible skills start at 1 when they unlock. Train with your class trainers or improve through use. Assign extra-class attacks in Actions."],
+      ["Safe Fall", "multiclass#safe-fall", "The skill belongs to specific classes.", "Monk at level 1, Rogue at 10 or Bard at 20 grants Safe Fall in any slot. Even a fully prevented fall can improve it."],
+      ["Cairnwright", "multiclass#cairnwright", "RoF2 offers the original 16 classes.", "Use Hailstone to create a Dwarf Cairnwright or add the discipline. Place a stone and strike up to two enemies along its line."]
+    ],
+    "Experience and AA": [
+      ["Early AA", "multiclass#passive-abilities", "Alternate Advancement (AA) normally starts later.", "Start at level 1. At 0% allocation, eligible experience gives full leveling progress plus two AA points per level-equivalent. Solo self-found has different rules."],
+      ["Allocating experience", "commands", "You can direct experience toward abilities once AA opens.", "Use #aaexp 50 to split progress. At 100%, leveling stops and a full current level’s worth of eligible experience gives 20 AA points."],
+      ["Available ranks", "multiclass#alternate-abilities", "Class, level and expansion limit your choices.", "Nightcap selects the available ranks. Check your classes, access, points and prerequisites. Some abilities require a quest, faction standing or another reward."],
+      ["Activated abilities", "multiclass#custom-aa", "Abilities use their original costs, effects and limits.", "Harvest restores 40% of maximum mana. Act of Valor spends 50% of maximum mana on a group heal. Mana Burn and its upgrades trade mana for damage."],
+      ["Recommended AA", "multiclass#recommended-aa", "You browse abilities for one class.", "The Class column identifies each ability. Recommended AA explains up to ten choices for your build. You still choose what to buy."],
+      ["Solo self-found", "multiclass#solo-self-found", "Trading and grouping with players are normally available.", "At level 1, choose walk alone for a permanent oath. You give up player trade, shared storage, groups, raids with players and passive AA."]
+    ],
+    "Combat and recovery": [
+      ["Melee casting", "combat#melee-casting", "Casting normally pauses melee attacks.", "Both hands can keep attacking while you cast. You must stay in range and retain control of your character."],
+      ["Reuse timers", "combat#ability-cooldowns", "Different abilities can share a timer.", "Separate activated AA families have separate timers. Ranks in one family share reuse. Copies of one click item or items in an explicit group share reuse."],
+      ["Throw Stone", "combat#throw-stone", "A basic thrown attack uses physical damage.", "Throw Stone adds your effective Spell Damage. With 250 Spell Damage, the attack deals 251 damage before other modifiers."],
+      ["Monk attacks", "combat#monk-cooldowns", "Several attacks compete for the same timer.", "Six basic Monk attacks have independent timers. The earned Imitate Death AA has no reuse delay. The Feign Death skill keeps its own timer."],
+      ["Defense", "combat#heroic-defense", "Armor class can lose effectiveness above a cap.", "Heroic Strength adds mitigation after the cap, even without a shield. Eligible shield armor and its augments also receive protection."],
+      ["Rest and food", "combat#recovery", "Combat can delay fast recovery. Hunger and thirst can slow recovery.", "Normal and raid recovery delays are gone. Eligible fast HP and mana recovery floors rise by 10%. Ordinary eating and drinking leave your supplies intact."],
+      ["Death", "combat#death-recovery", "Death can cost experience and require corpse recovery.", "Return to your bind point with gear, coins, experience, AA progress and memorized spells. You lose beneficial buffs and summoned pets. Stored pet armor stays available."]
+    ],
+    "Spells and healing": [
+      ["Spell access", "multiclass#spell-access", "Your class determines which spells you learn.", "Learn spells and songs from any held class. Scribe eligible scrolls early. Wait for the correct level to memorize and cast them."],
+      ["Disciplines", "multiclass#learning-tomes", "Tomes check your class and level.", "Right-click a qualifying tome for any of your classes, including Rogue in an extra slot. Early scribing does not apply to tomes."],
+      ["Damage over time", "combat#dot-initial-damage", "A damage-over-time spell can have a cast time and an initial hit.", "Player DoTs cast instantly and start damage on the tick timer. Recasting gives no extra hit. Each ordinary tick adds half your effective Spell Damage, rounded down."],
+      ["Healing targets", "combat#healing", "You usually switch targets to heal yourself.", "Eligible heals target you while an enemy is selected. Target your own permanent pet to heal it instead."],
+      ["Direct healing", "combat#fast-heals", "Melee hits can interrupt a cast.", "Ordinary melee hits cannot interrupt eligible direct heals from spell gems. Movement, stuns and silence still can. Minor Healing and Light Healing gain stronger item bonuses."],
+      ["Lasting buffs", "combat#buffs", "Beneficial spells usually expire on a timer.", "Ordinary lasting blessings persist on you and your pets across zones and reconnects. Temporary abilities, harmful effects and song-window effects retain timers."],
+      ["Quick Buff", "combat#quick-buff-hotkey", "You cast individual buffs from your spell gems.", "Use the earned AA hotkey to cast eligible memorized buffs together. Each use costs half your maximum mana. There is no reuse delay."],
+      ["Focus and heroics", "combat#spell-scaling", "Effects depend on the spell and its focus limits.", "Each heroic INT point adds 0.1% to direct damage. Each heroic WIS point adds 0.1% to direct healing. These multipliers exclude periodic effects."],
+      ["Jewelry clicks", "equipment#stock-sympathetic", "Classic jewelry usually gives worn bonuses.", "Six Ascended pieces grant Sympathetic Strike or Healing from inventory. Both buffs can stay active. Eligible spells can trigger an extra hit or heal."]
+    ],
+    "Pets": [
+      ["Pet roster", "pets#pets", "You normally control one permanent class pet.", "Keep up to three, one per pet class. Pet Info shows all three. Select a name for individual orders or choose All pets. Enchanter animations accept orders."],
+      ["Pet armor", "pets#pet-armor", "You hand items to a summoned pet.", "Store up to 15 items for a Magician pet or eight for other permanent pets. Recover them in Inventory even after releasing the class."],
+      ["Persistence", "pets#pet-persistence", "A new summon usually needs new equipment.", "Eligible pets and buffs survive zoning and camping. Stored equipment returns on the next summon. Charm and swarm pets cannot use stored armor."],
+      ["Pet power", "pets#healing", "Pet stats depend mainly on the summon, its gear and buffs.", "Eligible pets gain half your effective Spell Damage and Healing Amount, up to 375 each. Mage, Necromancer and Beastlord support buffs can coexist."]
+    ]
+  },
+  "Adventures": {
+    "Quests": [
+      ["Quest ingredients", "equipment#quest-ingredients", "A hand-in usually expects an exact item.", "Ordinary Normal requests can consume the matching Polished, Exalted or Ascended version. The reward stays the same. Save valuable copies for upgrades."],
+      ["The Last Lantern", "adventure-journal#begin", "The Tasks window tracks your existing quests.", "At level 20, ask the Chronicler for the Adventure Journal. Follow 12 chapters, choose an oath and enter private memories for rescues, escorts and defenses."],
+      ["The Vigil of the Dawn", "camil-vigil", "Chapterhouse is outside the Classic era.", "At level 50 with Paladin in any slot, hail Camil Silvermist. Enter the Chapterhouse expedition from West Commonlands. Return to Camil for the Ascended helm."],
+      ["The Ashen Compact", "ashen-compact", "Kael is normally part of Velious.", "At level 50 with Shadow Knight in any slot, find Drazhul and the Kael Keeper for a separate helmet campaign."],
+      ["Kunark Archaeologist", "kunark-archaeologist", "These ten quest routes are absent from the usual progression.", "Visit Firiona Vie, The Overthere or Cabilis. Earn each final item once per character. Your first completion grants a suffix. Each route has a server-first announcement."],
+      ["Class epics", "kunark-epics", "One class gives you one epic path.", "Track quests for your held classes with the Epic Forgemaster. Complete The Road to Kunark first, except for the Paladin path."],
+      ["Fiery Defender", "kunark-pal#defender", "The traditional route uses shared camps.", "Any Paladin slot qualifies. Use the public Hole for the Keeper of the Tombs. Find Thought Destroyer in public Hate or Grind, outside the Raid objectives."]
+    ],
+    "Expansion access": [
+      ["Classic to Kunark", "personal-progression", "The RoF2 client supports many expansions.", "Each character starts in Classic with a level 50 cap. Accept The Road to Kunark before the boss kills. Hail the Chronicler again to unlock levels 51–60."],
+      ["Four objectives", "personal-progression#road-to-kunark", "These boss kills usually give loot without opening an expansion.", "Defeat Nagafen, Vox, public Master Yael and either Innoruuk or Cazic-Thule. Stay alive within 200 units. Eligible Raid credit counts except for Yael. Grind kills never count."],
+      ["Class merchants", "kunark-classes#kunark-vendors", "You visit merchants in different zones to find new spells.", "After the final hail, reopen the tunnel merchants. The 16 class merchants offer 210 additional entries across spells, songs and disciplines."],
+      ["Veeshan’s Peak", "kunark-raids#seal", "The traditional entrance requires a key.", "Enter from Skyfire at level 55 after unlocking Kunark. Defeat the five outer dragons in the same zone. Open the inner doors while all five remain down."]
+    ],
+    "Dungeons and raids": [
+      ["Private runs", "dungeon-modes", "Many Classic and Kunark camps are shared.", "Hail an Instance Keeper for Raid or Grind in 21 Classic and 10 Kunark dungeons. Runs last up to 12 hours. Check #instances for timers."],
+      ["Raid", "dungeon-modes#modes", "Defeated enemies usually return on a timer.", "Enemies keep normal health and damage but stay dead. Clear the required minibosses to unlock the final boss. Personal completion gives 90% Polished or 10% Ascended."],
+      ["Grind", "dungeon-modes#kunark-runs", "A normal camp has no personal Keeper checklist.", "Enemies respawn. All objectives are available from the start. Complete your own checklist for a Normal item. Bosses keep their ordinary drops."],
+      ["High Keep", "dungeon-modes#highkeep-rescue", "The public keep has no Keeper rescue objective.", "In Raid, hail the Gate Sergeant. Defeat four bosses and lead Osargen out. Target him directly to heal him during the escort."],
+      ["Planes", "travel#hate-layout", "Planes usually require a separate route and group preparation.", "Enter private Hate from East Commonlands at level 46. New runs use the ground-level layout. Fear and Sky also have private runs."],
+      ["Kunark bosses", "kunark-raids#combat", "Your equipment normally gives the same bonuses across fights.", "At levels 51–60, up to five qualifying upgraded pieces add mana recovery and Channeling benefits against listed bosses. Some spells and pet attacks also improve."],
+      ["Dragon loot", "kunark-raids#dragon-loot", "Specific dragons supply individual quest drops.", "Regular Trakanon drops a Tooth in public and private Sebilis. All Impure Heart qualities work for the Cleric epic. Check each dragon’s other drops separately."]
+    ],
+    "Travel and the tunnel": [
+      ["Services", "tunnel#class-courts", "Class trainers, shops and banks are spread across cities.", "East Commonlands has four class camps, a bank, travel guides and a workshop. Visit Matron Restora for free buffs as you level, including an earned level 60 set."],
+      ["Nightcap Recall", "travel#recall", "Gate returns a caster to a bind point.", "Every character gets a free General AA at level 1. It returns you to the tunnel in five seconds. Reuse takes ten minutes. Your bind stays unchanged."],
+      ["Ports", "travel#kunark-routes", "Rings and spires usually require a port spell or another traveler.", "Khalure offers rings and Khaleid offers spires. After Kunark, both serve Dreadlands, Skyfire and Emerald Jungle. Merrin adds Field of Bone to the city routes."],
+      ["Waypoints", "waypoints", "Visiting a zone does not normally give a permanent return route.", "Approach public crystals to register destinations. Use the Waypoint Master to return by continent. The nearby floating eye opens private runs."],
+      ["Doors", "travel#keyless-doors", "Some doors require a key or lock picking.", "Ordinary locks open without keys. This includes the Paineel entrance to The Hole. Level limits, expansion access and special encounter seals still apply."],
+      ["Public zones", "travel#public-hole", "Expansion updates can replace older camps.", "The public Hole has Kunark epic camps and Master Yael. Private objectives stay separate. Public Cazic-Thule has restored Classic encounters and patrols."]
+    ],
+    "Titles and faction": [
+      ["Earned titles", "titles#using-titles", "The Titles window lists your earned titles.", "Kills, bosses, full Raid clears, skill mastery and stories unlock cosmetic titles automatically. Use #titles to check requirements. A prefix also unlocks its matching suffix."],
+      ["Exploration", "waypoints", "Knowledge of a route is usually its own reward.", "Find the original 74 destinations for Explorer and all 26 Kunark destinations for Kunark Pathfinder. Each character earns these separately."],
+      ["Relic Hunts", "equipment#relic-hunts", "Collecting click items gives no permanent journal credit.", "Refresh Clickies to record discoveries. Find three items per set for eight suffixes. Keep your items. Unlock Kunark to see the second trail."],
+      ["Faction standings", "commands#factions", "Consider gives a general reaction.", "Use #factions to see numbers and bars, search by name or check your target. In Kunark, eligible goblin kills give 5 Brood standing and cost 5 goblin standing."]
+    ]
+  },
+  "Items and services": {
+    "Inventory": [
+      ["Bags and stacks", "tradeskills#stack-limits", "Stack limits vary by item.", "Buy ordinary bags with up to 40 slots. Stackable items hold at least 100 per stack. Larger limits stay in place. Equipment remains separate."],
+      ["Bag sorting", "equipment#bag-sorting", "You move items between bags by hand.", "With an empty cursor, use #sortbags to organize ordinary carried bags by category and name. Specialized bags, the Sale Satchel and the Reliquary stay separate."],
+      ["Sale Satchel", "equipment#selling", "Loot usually goes into your available inventory space.", "Put the 200-slot Sale Satchel in your first general slot to collect corpse loot first. Other bags take the overflow. Move valuables out before selling."],
+      ["Packwell’s Reliquary", "equipment#reliquary", "Click items occupy ordinary inventory slots.", "Fill the 40-slot Reliquary by hand. Automatic loot, Sort Bags and Sell All skip it. Both of Packwell’s special bags reduce the weight of their contents by 100%."],
+      ["Clickies", "equipment#relic-journal", "You find the item and activate it from its slot.", "Type /clickies for favorites, shortcuts, charges and timers. Refresh records discoveries in the Collector’s Journal. Items that require equipment still need to be worn."],
+      ["Item comparison", "equipment#worn-item-comparison", "Inspecting an item shows its own stats.", "Compare each legal worn slot, including both rings and socketed augments. Add private Notes by item and quality. Your characters on the same Windows account share them."],
+      ["Stats and caps", "equipment#inventory-combat-summary", "The usual AC total combines several effects.", "Inventory separates mitigation and avoidance. The Stats tab shows equipped bonuses and caps. Yellow heroic values already count toward your current stats."]
+    ],
+    "Loot and Zone Hunt": [
+      ["Advanced loot", "advanced-loot", "You normally visit individual corpses.", "Open /advloot to inspect, locate or collect drops. Loot All collects eligible earned items across the zone or instance. Public corpse looting still has a range limit."],
+      ["Filters and rolls", "advanced-loot#saved-loot", "You decide whether to take each item.", "Save Ask, Always or Never per character. Need beats Greed. A loot leader can assign shared drops. Auto Split shares eligible coins in the zone."],
+      ["Zone Hunt", "zone-hunt#drops", "Ordinary loot comes from the enemy’s own table.", "Eligible kills in 50 Classic zones can also roll augments. In 48 zones, equipment can roll separately. Default chances are 1.5% for augments and 0.5% for equipment."],
+      ["Hunt quality", "zones", "No extra quality roll applies to a standard zone drop.", "Hunt rewards roll 60% Base, 30% Polished, 8% Exalted and 2% Ascension. Check the zone for equipment restrictions and exact rates."],
+      ["Zone forging", "zone-hunt#forging", "Duplicate rewards do not normally combine into a higher quality.", "Use #zoneforge with three identical Base or four identical Polished or Exalted rewards. Each upgrade consumes the copies. Remove augments first."],
+      ["Hunt bonuses", "zone-hunt#sockets", "Equipped spell bonuses have caps.", "At level 50, qualifying socketed heroic INT or WIS can raise the Spell Damage or Healing Amount cap from 750 to 780. You still need the bonus."],
+      ["Special drops", "equipment#guise", "The ghoul assassin has his normal equipment and gem rolls.", "Each fresh Lower Guk assassin has a separate 20% chance to carry Guise of the Deceiver. All classes and races can use all four qualities."]
+    ],
+    "Trade and merchants": [
+      ["City shops", "tunnel#city-market", "A merchant usually sells a fixed selection and items that players sell back.", "Some city merchants also get small quantities of special items. Check again after the market changes."],
+      ["Free trade", "equipment#free-trade", "NO DROP and NO TRANSFER limit trading. LORE restricts duplicates.", "Trade formerly restricted items, attuned gear, augments and filled bags. Keep duplicate LORE items. Special ownership limits and the solo self-found oath still apply."],
+      ["Player Bazaar", "tunnel#bazaar-seller-panel", "Traditional sales use a trader in the Bazaar.", "Open /bazaar in public East Commonlands to post up to 100 listings. They stay available while you adventure or log out. Empty bags before posting them."],
+      ["Tunnel traders", "tunnel#market", "Merchants usually list items in a shop window.", "Ten sellers and six buyers announce limited offers in auction chat. Hail them to trade. Offers rotate every three hours. Unlock Kunark to see their second offers."],
+      ["Selling in bulk", "equipment#selling", "You usually sell items individually.", "At a merchant, use #sellall to review only the Sale Satchel. Confirm within 30 seconds. Socketed augments go with sold gear. Check skipped supplies and items before confirming."],
+      ["Resale", "equipment#fixed-resale", "Merchants set prices from the item and price modifiers.", "Eligible formerly NO DROP items pay one platinum per unit. A charged item counts once. Hunt and dungeon rewards have no merchant resale value."]
+    ],
+    "Tradeskills": [
+      ["Workshop", "tunnel#crafting", "You travel between stations and suppliers.", "Find six stations and numbered supplier pages in the tunnel. Haldra sells Leather Padding. Mira Coinwell provides banking nearby."],
+      ["Stacked ingredients", "tradeskills#stacks", "Combines can require splitting ingredients first.", "Ordinary recipes consume the required units from stacks. Leftovers stay in the container. A recipe that consumes its container still requires exact inputs."],
+      ["Craft All", "tradeskills#craft-all", "A single combine gives one attempt.", "Repeat a selected recipe until you stop, run out of materials or fill your inventory. Each attempt keeps its own skill and failure checks."],
+      ["Master Artisan", "tradeskills#earned-titles", "Crafting skill determines which recipes you can make reliably.", "Reach the legal level 50 caps for all seven general crafts together to earn Master Artisan. Class, race and advancement requirements still apply."]
+    ],
+    "Interface and tools": [
+      ["Launcher", "launcher#updates", "An unmodified client lacks Nightcap controls.", "Close EverQuest and open the Nightcap launcher. Play updates the game, interface and managed zone files. The launcher also shows patch notes."],
+      ["Windows", "launcher#caster-interface", "A melee character normally lacks a caster’s spell controls.", "Caster classes in extra slots enable the spellbook, gems and mana display. Inventory shows all classes. The target window identifies NPC levels, classes and service roles."],
+      ["Models and art", "launcher#classic-models", "RoF2 includes newer character and creature models.", "Nightcap uses Classic models where available, restores elemental colors and adds original loading paintings. Custom helms and ornaments change your appearance."],
+      ["Commands", "commands", "Standard slash commands cover basic actions.", "Use #classes, #aaexp, #instances, #itemxp and #factions to check your character. Use /advloot, /bazaar and /clickies to open Nightcap windows."],
+      ["Loot finder", "loot-finder", "An item description rarely tells you its drop chance.", "Search the wiki by class, slot, zone, quality or enemy. Compare the chance per kill with the separate quality roll."],
+      ["Build Lab", "build-lab", "Character windows show one equipped build at a time.", "Compare two Classic builds and spell priorities on the wiki. Use the results as estimates. Check Kunark gear and encounter rules in the Kunark guides."]
+    ]
+  }
+}
