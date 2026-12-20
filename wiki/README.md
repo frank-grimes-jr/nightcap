@@ -7,7 +7,7 @@ separate site. A public wiki does not grant accounts or game access.
 ## Changes by category
 
 The [Changes guide](https://wiki.nightcapgame.org/changes.html) compares typical
-RoF2 rules with Nightcap. [The source and release guide](../docs/ops/wiki-history.md)
+RoF2 rules with Nightcap. [The source and release guide](../docs/ops/prismatic-scales/README.md#wiki-scope)
 identifies the verified working copy. The older builder in this Git mirror
 predates the current public shell. Use the retained wiki for release work.
 

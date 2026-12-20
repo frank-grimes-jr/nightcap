@@ -1,3 +1,12 @@
+## December 20, 2026 - Prismatic guide published
+
+[Prismatic scales](https://wiki.nightcapgame.org/tradeskills.html#prismatic)
+now covers Classic and Kunark sources, gems and merchants. Production recipes
+96920–96922 are enabled. The [verification](ops/prismatic-scales/README.md)
+covers content, deployed scripts and native rolls. Player loot and combine checks
+remain open. [Public checks](ops/prismatic-scales/publication.json) passed for
+674 routes and 18 private exclusions. No client or game restart.
+
 ## December 20, 2026 - Historical source review and expanded Changes published
 
 The [public guide](https://wiki.nightcapgame.org/changes.html) has 211

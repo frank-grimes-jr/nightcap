@@ -1,3 +1,12 @@
+## December 20, 2026 - Prismatic scales and dragon loot
+
+Published [the recipe and drop tables](https://wiki.nightcapgame.org/tradeskills.html#prismatic)
+in `20261220-prismatic-v1`. The dragons supply raw white or red scales. The
+Jeweler’s Kit makes each augment. Added five dragon locations, per-kill chances,
+the level 53 banishment warning and both tunnel suppliers. Verified live content
+and [replayed the lottery](docs/ops/prismatic-scales/README.md). No gameplay
+change. Actual player kills and combines remain unconfirmed.
+
 ## December 20, 2026 - Historical wiki review and page navigation
 
 Published [211 comparisons across 21 categories](https://wiki.nightcapgame.org/changes.html)

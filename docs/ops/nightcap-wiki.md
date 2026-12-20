@@ -4,11 +4,11 @@ Updated December 20, 2026.
 
 ## Current state
 
-The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-history-v1`
-over `20261220-changes-v1`. [Changes](https://wiki.nightcapgame.org/changes.html)
-compares Nightcap and typical RoF2 rules. Read the [source and maintenance
-guide](wiki-history.md) and [verification receipt](wiki-history.json) before
-the next edit. Recheck the pointer and reproduce all 673 files before updating.
+The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-prismatic-v1`
+over `20261220-history-v1`. Use the [retained stage](prismatic-scales/README.md#wiki-scope)
+and [receipt](prismatic-scales/publication.json) for the next edit. Recheck
+the pointer and reproduce all 673 files. The [historical source review](wiki-history.md)
+covers the earlier backlog and the Changes comparison guide.
 The existing guarded updater rehearsed rollback, preserved private downloads
 and kept the five services and loot refresh timer running.
 

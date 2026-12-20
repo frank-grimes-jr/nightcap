@@ -84,7 +84,12 @@ class ChangesTests(unittest.TestCase):
         self.assertNotIn('.reading-layout:has(.contents)', css)
         tested = set()
         for path in (previous / 'dist').glob('*.html'):
-            before = path.read_text(encoding='utf8').partition('<nav class="contents"')[2].partition('</nav>')[0]
+            previous_html = path.read_text(encoding='utf8')
+            # Earlier releases used a bare nav. Current releases use a closed details element.
+            before = previous_html.partition('<nav class="contents"')[2]
+            if not before:
+                before = previous_html.partition('<details class="contents">')[2]
+            before = before.partition('</nav>')[0]
             after = (current / 'dist' / path.name).read_text(encoding='utf8')
             self.assertNotIn('<nav class="contents"', after, path.name)
             if before:
