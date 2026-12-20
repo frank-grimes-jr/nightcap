@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Kunark Archaeologist quests, deployment and in-game QA](quests/kunark-archaeologist/README.md)
+
 - [White wings, open Dawn helm and private wear test](helmets/dawn-white-wings.md)
 - [Closed Dawn mask and earlier fit checks](helmets/dawn-mask.md)
 

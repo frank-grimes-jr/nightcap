@@ -1,0 +1,513 @@
+{
+  "quests": [
+    {
+      "id": 8459,
+      "name": "Adalora's Items",
+      "start": "Taluran",
+      "intro": "A monk named Adalora once carried a little wooden pendant. Recover its pieces and we might learn how she fought her last battle.",
+      "steps": [
+        {
+          "npc": "Taluran",
+          "take": [
+            "Ornately Carved Wooden Pendant",
+            "Runed Brass Disk",
+            "Adalora's Oath"
+          ],
+          "give": "Plain Leather Wrap",
+          "hint": "Hunt the Tortured Wraith in Trakanon's Teeth, search the golems of Howling Stones and seek the Obsidian Wyvern in Skyfire."
+        },
+        {
+          "npc": "Drethall",
+          "take": [
+            "Plain Leather Wrap",
+            "Splintered Wooden Staff",
+            "Dankglow Vine Sap",
+            "Fine Silver Shards"
+          ],
+          "give": "Repaired Silver-Veined Staff",
+          "hint": "Bring Taluran's wrap to the Burning Woods with wood from a festering silverback in Emerald Jungle, sap from Sebilis and silver from Nurga."
+        },
+        {
+          "npc": "Taluran",
+          "take": [
+            "Repaired Silver-Veined Staff",
+            "Thin Strands of Silver Silk",
+            "Thin Strands of Golden Silk"
+          ],
+          "give": "War Staff of the Righteous",
+          "hint": "Take the staff to Firiona Vie. Bind it with silver from Karnor's Castle and gold from the Lamenting Spirit in the Hole."
+        }
+      ]
+    },
+    {
+      "id": 8460,
+      "name": "The Realm of Pain",
+      "start": "Zreksan",
+      "intro": "A monk who knows only peace is a stranger to half the world. Show me what the Burning Woods have taught you.",
+      "steps": [
+        {
+          "npc": "Zreksan",
+          "take": [
+            "Fine Sheet of Black Ore",
+            "Goblin Bone Beads",
+            "Nadira's Femur"
+          ],
+          "give": "Decorative Bone Staff",
+          "hint": "Find black ore in Droga, beads from the Bone Seer in Nurga and Nadira in the Burning Woods."
+        },
+        {
+          "npc": "Tikesh",
+          "take": [
+            "Decorative Bone Staff",
+            "Small Froglok Bone Vial",
+            "Blood of the Arisen Soldier"
+          ],
+          "give": "Blood Runed Staff",
+          "hint": "Look for a vial in the Sebilis crypt and the Arisen Soldier in Karnor's Castle. Tikesh carves the runes in East Cabilis."
+        },
+        {
+          "npc": "Zreksan",
+          "take": [
+            "Blood Runed Staff",
+            "Chant of Pain"
+          ],
+          "give": "Staff of Pain",
+          "hint": "Find the pain-wracked skeleton in Howling Stones, then return to East Cabilis."
+        }
+      ]
+    },
+    {
+      "id": 8461,
+      "name": "Vitratul's Scrolls",
+      "start": "Vitratul",
+      "intro": "Four scholars hid a spell in separate scrolls. Recover their work and I shall let you see what they feared.",
+      "steps": [
+        {
+          "npc": "Vitratul",
+          "take": [
+            "Scroll of Night",
+            "Scroll of the Beguiler",
+            "Scroll of the Invoker",
+            "Scroll of the Conjuror"
+          ],
+          "give": "Words of Night",
+          "hint": "Find Nightwing in Skyfire, the beguiler in City of Mist, the invokers of Chardok and the Stone Caller in the Hole."
+        },
+        {
+          "npc": "Nureya",
+          "take": [
+            "Words of Night",
+            "Thin Crystal Orb",
+            "Essence of Night"
+          ],
+          "give": "Orb of Night",
+          "hint": "Bring my words to Nureya in the Overthere with a tribal elder's crystal from Nurga and the Night Warder's essence from Trakanon's Teeth."
+        },
+        {
+          "npc": "Vitratul",
+          "take": [
+            "Orb of Night",
+            "Black Orb of the Arcane"
+          ],
+          "give": "Arcane Orb of the Dark",
+          "hint": "Seek a krup enchanter in Sebilis. Bring both orbs to the Overthere."
+        }
+      ]
+    },
+    {
+      "id": 8462,
+      "name": "Kuughrak's Task",
+      "start": "Kuughrak",
+      "intro": "Kuughrak needs a hammer and a book. Say 'assistance' for a note to Dajrool. Get his journal too.",
+      "offer": "Note to Dajrool",
+      "steps": [
+        {
+          "npc": "Dajrool",
+          "take": [
+            "Note to Dajrool",
+            "Petrified Wooden Handle"
+          ],
+          "give": "Earthen Steel Hammer",
+          "hint": "Ask Kuughrak for assistance. Bring the note and an ancient giant's handle from the Burning Woods to Dajrool in Firiona Vie."
+        },
+        {
+          "npc": "Dajrool",
+          "take": [
+            "Ornate Steel Bracer"
+          ],
+          "give": "Torn Journal",
+          "hint": "Recover Dajrool's bracer from Rusdai in Chardok. Bind the four missing pages from Nurga in the journal."
+        },
+        {
+          "npc": "Kuughrak",
+          "take": [
+            "Elyrian's Journal",
+            "Earthen Steel Hammer"
+          ],
+          "give": "Commission for Nureya",
+          "hint": "Fetch the hammer and completed journal from Dajrool's errands and return to the Overthere."
+        },
+        {
+          "npc": "Nureya",
+          "take": [
+            "Commission for Nureya",
+            "Spectral Blade of Mist",
+            "Rusty Mithril Sword"
+          ],
+          "give": "Enchanted Mithril Blade",
+          "hint": "Seek the blade in City of Mist and the sword on Phinigel in Kedge Keep. Nureya awaits in the Overthere."
+        },
+        {
+          "npc": "Kuughrak",
+          "take": [
+            "Enchanted Mithril Blade",
+            "Fire Wurm's Spikes",
+            "Undead Froglok Spine"
+          ],
+          "give": "Kuughrak's Blade",
+          "hint": "Bring Nureya's work back with spikes from Skyfire and a ghoul knight's spine from Sebilis."
+        }
+      ]
+    },
+    {
+      "id": 8463,
+      "name": "Dithgar's Defender",
+      "start": "Dithgar",
+      "intro": "A shield forged in faith has gone cold. Help me find the prayer that once warmed its heart.",
+      "steps": [
+        {
+          "npc": "Dithgar",
+          "take": [
+            "Prayer of the Righteous",
+            "Book of the Righteous"
+          ],
+          "give": "Hollowed Stone Orb",
+          "hint": "The Rockchanter of Nurga knows the prayer. Seek the battle master in Chardok for the book."
+        },
+        {
+          "npc": "Seshkar",
+          "take": [
+            "Hollowed Stone Orb",
+            "Essence of Tzirathk"
+          ],
+          "give": "Heartstone",
+          "hint": "Find Tzirathk in City of Mist and take the essence and orb to Seshkar in Trakanon's Teeth."
+        },
+        {
+          "npc": "Dithgar",
+          "take": [
+            "Tainted Shield of Blessed Faith",
+            "Heartstone"
+          ],
+          "give": "Vows of Undying Devotion",
+          "hint": "Search the halls of Howling Stones for the shield. Bring it and the stone to Firiona Vie."
+        },
+        {
+          "npc": "Auraline",
+          "take": [
+            "Vows of Undying Devotion"
+          ],
+          "give": "Shimmering Azure Box",
+          "hint": "Deliver the vows to Auraline's Echo in Kedge Keep."
+        },
+        {
+          "npc": "Auraline",
+          "take": [
+            "Sealed Azure Box"
+          ],
+          "give": "Thoric's Sacred Hammer",
+          "hint": "Seal the mallet of the Construct of Sathir from Karnor's Castle with Ghorgash's handle from Burning Woods. Return the box to Auraline's Echo."
+        },
+        {
+          "npc": "Dithgar",
+          "take": [
+            "Thoric's Sacred Hammer"
+          ],
+          "give": "Defender of the Faithful Heart",
+          "hint": "Bring the sacred hammer to Dithgar in Firiona Vie."
+        }
+      ]
+    },
+    {
+      "id": 8464,
+      "name": "The Righteous Order",
+      "start": "Levaios",
+      "intro": "I have traced three accounts of the Order. Each author saw a different face of the same magic.",
+      "steps": [
+        {
+          "npc": "Levaios",
+          "take": [
+            "Lore of the Elementalist",
+            "Lore of the Evocationist",
+            "Lore of the Illusionist"
+          ],
+          "give": "Charm of the Righteous",
+          "hint": "Seek the Stone Caller in the Hole, a skeletal channeler in Howling Stones and a hallucinator in Chardok."
+        },
+        {
+          "npc": "Nastiria",
+          "take": [
+            "Charm of the Righteous"
+          ],
+          "give": "Enchanted Box",
+          "hint": "Carry the charm to Nastiria in Kaesora, near Xalgoz."
+        },
+        {
+          "npc": "Nastiria",
+          "take": [
+            "Sealed Enchanted Box"
+          ],
+          "give": "Orb of Primal Power",
+          "hint": "Seal the Night Warder's candle from Trakanon's Teeth in the box and take it to Nastiria."
+        },
+        {
+          "npc": "Levaios",
+          "take": [
+            "Sphere of Primal Elements",
+            "Orb of Primal Power",
+            "Globe of the Thoughtful Mind"
+          ],
+          "give": "Shield of the Primal Mind",
+          "hint": "Recover the sphere from Sebilis and the globe from Zusuu in Nurga. Bring all three to Firiona Vie."
+        }
+      ]
+    },
+    {
+      "id": 8465,
+      "name": "Magics of Fear",
+      "start": "Rthsirez",
+      "intro": "Fear leaves a mark even on the dead. I need a sarnak scroll that still bears it.",
+      "steps": [
+        {
+          "npc": "Rthsirez",
+          "take": [
+            "Flayed Sarnak Hide Scroll"
+          ],
+          "give": "Words of Terror",
+          "hint": "Search the sorcerers of Chardok and return to East Cabilis."
+        },
+        {
+          "npc": "Sarviksa",
+          "take": [
+            "Words of Terror"
+          ],
+          "give": "Small Bone Box",
+          "hint": "Take the words to Sarviksa in East Cabilis."
+        },
+        {
+          "npc": "Sarviksa",
+          "take": [
+            "Sealed Bone Box"
+          ],
+          "give": "Invocation of Fear",
+          "hint": "Seal the spectral duke's inkwell from Sebilis with the spectral essence from Lord Kizaul in City of Mist. Return the box to Sarviksa."
+        },
+        {
+          "npc": "Rthsirez",
+          "take": [
+            "Invocation of Fear",
+            "Dull Black Ore",
+            "Dented Battleshield",
+            "Tome of the Corrupter"
+          ],
+          "give": "Sacred Shield of Dread",
+          "hint": "Find black ore on the Stone Caller in the Hole, a spectral knight's shield in Karnor's Castle and the book on Corruptor Hex in Howling Stones."
+        }
+      ]
+    },
+    {
+      "id": 8467,
+      "name": "The Blade of Sirrik",
+      "start": "Tezrisz",
+      "intro": "The blade of my house has lost its bite. Find the old instructions for growing its fangs.",
+      "steps": [
+        {
+          "npc": "Tezrisz",
+          "take": [
+            "Shissar Hide Tome"
+          ],
+          "give": "Swirling Opaline Potion",
+          "hint": "Look for the tome among the spellcasters of Sebilis."
+        },
+        {
+          "npc": "Sarviksa",
+          "take": [
+            "Swirling Opaline Potion",
+            "Sarnak Noble's Skull"
+          ],
+          "give": "Shrunken Sarnak Skull",
+          "hint": "Seek a noble in Chardok. Sarviksa in East Cabilis knows the measure of the potion."
+        },
+        {
+          "npc": "Tezrisz",
+          "take": [
+            "Shrunken Sarnak Skull"
+          ],
+          "give": "Darksteel Chest",
+          "hint": "Return the skull to Tezrisz in East Cabilis."
+        },
+        {
+          "npc": "Tezrisz",
+          "take": [
+            "Sealed Dark Steel Chest"
+          ],
+          "give": "Boned Blackwood Hilt",
+          "hint": "Seal talons from Karnor's Castle, a giant's branch from the Burning Woods and a devourer's hide from Howling Stones in my chest."
+        },
+        {
+          "npc": "Sarviksa",
+          "take": [
+            "Boned Blackwood Hilt",
+            "Goblin Canine",
+            "Goblin Canine"
+          ],
+          "give": "Fanged Blackwood Hilt",
+          "hint": "Bring Sarviksa the hilt and two separate canines from the miners of Nurga."
+        },
+        {
+          "npc": "Tezrisz",
+          "take": [
+            "Fanged Blackwood Hilt",
+            "Gleaming Serrated Blade"
+          ],
+          "give": "Fanged Blade of Sirrik",
+          "hint": "Find a black reaver in City of Mist. Bring the blade and the hilt back to East Cabilis."
+        }
+      ]
+    },
+    {
+      "id": 8468,
+      "name": "Lost Koada`Dal Force",
+      "start": "Ayslare",
+      "intro": "An elven force fell in the jungle. My apprentice Shandral can draw the truth from three fragments of scripture.",
+      "steps": [
+        {
+          "npc": "Shandral",
+          "take": [
+            "Scroll of the Dark",
+            "Words of the Dark",
+            "Dark Invocation"
+          ],
+          "give": "Lore of the Dark",
+          "hint": "Search Sebilis, Poguu in Nurga and the Dark Invoker of City of Mist. Bring the writings to Shandral in the Overthere."
+        },
+        {
+          "npc": "Ayslare",
+          "take": [
+            "Lore of the Dark",
+            "Black Steel Defender"
+          ],
+          "give": "The Dreadeye",
+          "hint": "Bring Shandral's findings and the Spectral Soldier's shield from Emerald Jungle to Ayslare."
+        },
+        {
+          "npc": "Shandral",
+          "take": [
+            "The Dreadeye",
+            "Horns of a Sarnak Noble",
+            "Block of Black Ore",
+            "Sleek Black Beads"
+          ],
+          "give": "Intricate Shield",
+          "hint": "Find horns in Chardok, a block of ore in the Hole and beads from the Nightclaw Raptor in Trakanon's Teeth."
+        },
+        {
+          "npc": "Ayslare",
+          "take": [
+            "Intricate Shield",
+            "Tatrinek's Curse"
+          ],
+          "give": "Shield of the Dark",
+          "hint": "Retrieve the curse from an imperial advisor in Chardok and take it to Ayslare in the Overthere."
+        }
+      ]
+    },
+    {
+      "id": 8469,
+      "name": "Ivyshae Family Blade",
+      "start": "Kaelana",
+      "intro": "My ancestor carried a blade into Kunark. Dajrool has the journal that tells how it was lost.",
+      "steps": [
+        {
+          "npc": "Dajrool",
+          "take": [
+            "Ornate Steel Bracer"
+          ],
+          "give": "Torn Journal",
+          "hint": "Recover Dajrool's bracer from Rusdai in Chardok. Bind the four missing pages from Nurga in the journal."
+        },
+        {
+          "npc": "Kaelana",
+          "take": [
+            "Elyrian's Journal"
+          ],
+          "give": "Sigil of the Righteous",
+          "hint": "Take the completed journal to Kaelana in Firiona Vie."
+        },
+        {
+          "npc": "Iryal",
+          "take": [
+            "Sigil of the Righteous",
+            "The Blood Agreement"
+          ],
+          "give": "Ancient Blade",
+          "hint": "Find Tivnesh in Howling Stones. Take the agreement and sigil to Iryal in Firiona Vie."
+        },
+        {
+          "npc": "Kaelana",
+          "take": [
+            "Ancient Blade",
+            "Dankglow Ivy",
+            "Ore of Solidified Mist"
+          ],
+          "give": "Ivyshae Blade",
+          "hint": "Seek ivy from the myconids of Sebilis and ore from a Mist Reaver in City of Mist. Return to Kaelana."
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "container": "Torn Journal",
+      "take": [
+        "Elyrian's Journal Pg. 15",
+        "Elyrian's Journal Pg. 17",
+        "Elyrian's Journal Pg. 18",
+        "Elyrian's Journal Pg. 22"
+      ],
+      "give": "Elyrian's Journal"
+    },
+    {
+      "container": "Shimmering Azure Box",
+      "take": [
+        "Blessed Mallet",
+        "Ancient Charred Wooden Handle"
+      ],
+      "give": "Sealed Azure Box"
+    },
+    {
+      "container": "Enchanted Box",
+      "take": [
+        "Firefly Candle"
+      ],
+      "give": "Sealed Enchanted Box"
+    },
+    {
+      "container": "Small Bone Box",
+      "take": [
+        "Ancient Iksar Bone Inkwell",
+        "Spectral Iksar's Essence"
+      ],
+      "give": "Sealed Bone Box"
+    },
+    {
+      "container": "Darksteel Chest",
+      "take": [
+        "Skeletal Iksar Talons",
+        "Petrified Charred Branch",
+        "Opalescent Hide"
+      ],
+      "give": "Sealed Dark Steel Chest"
+    }
+  ]
+}
