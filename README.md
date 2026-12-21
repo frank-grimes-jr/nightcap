@@ -1,12 +1,12 @@
 # Nightcap engineering
 
-**[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/nightcap/journey.html)** · [End-to-end flow](https://frank-grimes-jr.github.io/nightcap/flow.html) · [Journey poster](docs/journey.pdf)
+**[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/nightcap/)** · [End-to-end flow](https://frank-grimes-jr.github.io/nightcap/flow.html) · [Journey poster](docs/journey.pdf)
 
 Follow the Nightcap project from early manual work to skills, MCP lookups, a coordinator and independent specialists. Git evidence and owner recollection are labeled separately.
 
 [Reevaluate the workflow](docs/review.md) after a consequential discovery. [Maintenance instructions](AGENTS.md) explain how to record and verify a change.
 
-[Open the interactive explorer](https://frank-grimes-jr.github.io/nightcap/) · [Download the workshop](https://frank-grimes-jr.github.io/nightcap/workshop.zip) · [PDF guide](docs/guide.pdf) · [Game source](https://github.com/frank-grimes-jr/nightcap/tree/main)
+[Open the interactive explorer](https://frank-grimes-jr.github.io/nightcap/explorer.html) · [Download the workshop](https://frank-grimes-jr.github.io/nightcap/workshop.zip) · [PDF guide](docs/guide.pdf) · [Game source](https://github.com/frank-grimes-jr/nightcap/tree/main)
 
 This dedicated branch publishes the engineering workshop and reusable project tools. Start with the six development stages. Open **MCP lookups** to inspect eight recorded calls, **Evidence** for the nine pilot criteria, or **Staff workshop** for the five exercises. The [facilitator guide](docs/staff-workshop.md) takes about 30 minutes.
 

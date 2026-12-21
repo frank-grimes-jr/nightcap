@@ -1,3 +1,7 @@
+# December 21, 2026 · Engineering site navigation
+
+The journey now opens at the site root and in the offline workshop. Readers can go directly to the flow map, skills, plugins, agents or QA. Older journey and explorer bookmarks still work. This documentation change has no player, gameplay, client or wiki impact.
+
 # December 21, 2026 · AI-DLC journey and workflow review
 
 The public engineering edition now traces the move from manual work to project skills, bounded lookups, independent specialists and a coordinated Kunark team. The original source dates and local file dates are labeled separately. The end-to-end flow is a second view of how one change moves through the process.

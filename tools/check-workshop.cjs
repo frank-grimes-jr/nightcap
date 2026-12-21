@@ -2,13 +2,69 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 ;(async()=>{
 const b=await chromium.launch({channel:'chrome',headless:true})
 try{
-const d='docs/',base=pathToFileURL(path.resolve(d)+'/').href,render=process.argv.includes('--render')
+const d='docs/',base=process.env.WORKSHOP_URL||pathToFileURL(path.resolve(d)+'/').href,render=process.argv.includes('--render')
 const p=await b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1.5})
-p.setDefaultTimeout(6500)
+p.setDefaultTimeout(process.env.WORKSHOP_URL?18000:6500)
 const errors=[]
 p.on('pageerror',err=>errors.push(err.message))
 const fit=async label=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label)
-await p.goto(base+'index.html')
+const home=process.env.WORKSHOP_URL||base+'index.html'
+const linked=href=>p.locator('nav a[href="'+href+'"]')
+const active=s=>p.locator('[data-section="'+s+'"][aria-pressed="true"]').waitFor()
+const journey=async()=>{
+ await p.locator('#detail h2').waitFor()
+ assert.match(await p.locator('h1').innerText(),/Engineering evolves/)
+ assert.equal(await p.locator('#road button').count(),6)
+}
+await p.goto(home)
+await journey()
+assert.equal(p.url(),home)
+const topics=['#skills','#plugins','#agents','#view=1,0'].map(hash=>'explorer.html'+hash)
+assert.deepEqual(await p.locator('#explore .topics a').evaluateAll(list=>list.map(a=>a.getAttribute('href'))),topics)
+await linked('flow.html').click()
+await p.locator('[data-route]').first().waitFor()
+await p.locator('a[href="index.html"]').click()
+for(const width of [1280,320]){
+ await p.setViewportSize({width,height:900})
+ for(const [i,kind] of ['Skill','Plugin','Agent','QA'].entries()){
+  await journey()
+  await fit('home '+width)
+  await linked(topics[i]).click()
+  await active(i===3?1:3)
+  await fit(kind+' '+width)
+  if(i===3){
+   await p.locator('[data-index="0"][aria-pressed="true"]').waitFor()
+  }else{
+   assert.equal(await p.locator('#kind').inputValue(),kind)
+   assert.equal(await p.locator('#catalogHeading').innerText(),kind+'s')
+   const entries=p.locator('#results button')
+   assert(await entries.count()>0)
+   assert.deepEqual(await entries.evaluateAll(list=>[...new Set(list.map(e=>catalog.find(c=>c.id===e.dataset.entry).kind))]),[kind])
+   await entries.first().click()
+   await p.locator('dialog[open] h2').waitFor()
+   assert.match(await p.locator('dialog[open]').innerText(),/Why it helps/i)
+   await p.locator('#close').click()
+   if(kind==='Plugin'){
+    await p.locator('#amount [data-go="2,0"]').click()
+    await active(2)
+   }
+  }
+  await p.locator('a[href="index.html"]').click()
+ }
+}
+await p.goto(base+'journey.html#record')
+await journey()
+assert(p.url().endsWith('/index.html#record'))
+await p.goto(base+'index.html#view=6,4')
+await active(6)
+await p.locator('[data-index="4"][aria-pressed="true"]').waitFor()
+await p.goto(home+'#view=1,2')
+await active(1)
+await p.locator('[data-index="2"][aria-pressed="true"]').waitFor()
+await p.goto(home)
+await linked('explorer.html').click()
+await active(0)
+console.log('passed home, filtered catalogs, QA and old bookmarks')
 for (const w of [1280,360,320]){
  await p.setViewportSize({width:w,height:950})
  for(let i=0;i<8;i++){
@@ -20,7 +76,7 @@ for (const w of [1280,360,320]){
  }
 }
 await p.setViewportSize({width:1440,height:1000})
-await p.locator('a[href="journey.html"]').click()
+await p.locator('a[href="index.html"]').click()
 await p.locator('#detail h2').waitFor()
 console.log(await p.title())
 if(render){
@@ -55,7 +111,7 @@ for (const w of [1440,980,760,375,320]){
 }
 await p.setViewportSize({width:1340,height:880})
 await p.locator('#road button').nth(2).click()
-await p.locator('#detail a[href^="index.html"]').click()
+await p.locator('#detail a[href^="explorer.html"]').click()
 await p.locator('[data-section="2"][aria-pressed="true"]').waitFor()
 await p.locator('a[href="flow.html"]').click()
 if(render){
@@ -75,7 +131,7 @@ for(let i=0;i<21;i++){
  if(!['3','7'].includes(s))await frame.locator('[data-index="'+j+'"][aria-pressed="true"]').waitFor()
  await p.locator('#go-back').click()
 }
-await p.locator('a[href="journey.html"]').click()
+await p.locator('a[href="index.html"]').click()
 await p.locator('#road button').nth(5).click()
 assert((await p.locator('#detail').innerText()).includes('auditor'))
 assert.deepEqual(errors,[])

@@ -15,7 +15,7 @@ Prefer the nightcap-eqemu plugin when available. Select the target explicitly an
 
 ## Revisit the workflow when development changes it
 
-Use the [AI-DLC review](../ai-native-sdlc/references/workflow-review.md) when a new control, repeated failure, tool or handoff changes how we develop. Keep the engineering [journey](../../docs/journey.html) and affected flow diagrams current, including any simpler path that now suffices. Check source evidence, distinguish operator recollection from dated records, preserve privacy and verify authorized publication separately.
+Use the [AI-DLC review](../ai-native-sdlc/references/workflow-review.md) when a new control, repeated failure, tool or handoff changes how we develop. Keep the engineering [journey](../../docs/index.html) and affected flow diagrams current, including any simpler path that now suffices. Check source evidence, distinguish operator recollection from dated records, preserve privacy and verify authorized publication separately.
 
 ## Build and verify
 

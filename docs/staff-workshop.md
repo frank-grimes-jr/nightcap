@@ -1,12 +1,12 @@
 # Nightcap engineering workshop
 
-Open [the AI-DLC journey](journey.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
+Open [the AI-DLC journey](index.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
 
 During the closing five minutes, open **Team exercise**, select a real source of friction and use the [review worksheet](review.md). Pick one change, a negative control and a named owner for the next run. Consider removing a layer as well as adding one.
 
 **30 minutes · December 21, 2026 · Public engineering edition**
 
-Unzip the bundle and open `index.html` in a browser. Select **Staff workshop**. Each case includes a question with a hidden answer and a link into the working example. Pause for predictions before revealing the answer. The file works offline. Reference links need a connection. The PDF is a 12-page reading guide. The two PNGs give the group a shared view of the development and QA paths.
+Unzip the bundle and open `index.html` in a browser. After the story, select **Full explorer** and then **Staff workshop**. You can also [open the workshop directly](explorer.html#view=5,0). Each case includes a question with a hidden answer and a link into the working example. Pause for predictions before revealing the answer. The file works offline. Reference links need a connection. The PDF is a 12-page reading guide. The two PNGs give the group a shared view of the development and QA paths.
 
 ## 0–5 minutes · What should a green test prove?
 

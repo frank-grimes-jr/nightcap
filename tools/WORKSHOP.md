@@ -9,6 +9,8 @@ python -B tools/package-workshop.py
 
 The first script checks the explorer, journey, responsive controls and all flow drill-downs. With `--render` it also regenerates the journey poster and end-to-end map as PNG and one-page PDF. Review both page layouts before committing. The second script checks the local links, the journey structure and the contents of the offline archive, then rebuilds the ZIP. Use `--check` to compare an existing archive instead.
 
+The journey starts at `docs/index.html`. Keep `journey.html` as an alias and forward existing `#view=section,step` bookmarks to `explorer.html`. The landing page links directly to the flow map, three filtered catalog views and the QA pipeline. Check these links again on the published site by setting `WORKSHOP_URL` to the site root with a trailing slash and running `node tools/check-workshop.cjs` without `--render`.
+
 The journey data file assigns JSON to `window.journey` so the downloaded site works without a server. Each stage has an example, a decision boundary, a source and a section link. Milestone rows contain a date or sequence, title, description, zero-based stage number and source. Each breakthrough row has a short label, headline, old behavior, discovery, new control, source caption and URL.
 
 Treat the guide and source snapshots as dated material. Keep worksheet copies in docs and the lifecycle skill identical. Update public references and their reviewed fingerprints when a skill or reviewer changes.
