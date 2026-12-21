@@ -30,6 +30,35 @@ The [stat table](docs/items/raid-trophies/stats.md) and
 the guarded item migration, paired build and wiki staging.
 No activation or publication. New encounter balance and player QA are open.
 
+## December 20, 2026 - Prismatic scales and dragon loot
+
+Published [the recipe and drop tables](https://wiki.nightcapgame.org/tradeskills.html#prismatic)
+in `20261220-prismatic-v1`. The dragons supply raw white or red scales. The
+Jeweler’s Kit makes each augment. Added five dragon locations, per-kill chances,
+the level 53 banishment warning and both tunnel suppliers. Verified live content
+and [replayed the lottery](docs/ops/prismatic-scales/README.md). No gameplay
+change. Actual player kills and combines remain unconfirmed.
+
+## December 20, 2026 - Historical wiki review and page navigation
+
+Published [211 comparisons across 21 categories](https://wiki.nightcapgame.org/changes.html)
+in `20261220-history-v1`. The [review](docs/ops/wiki-history.md) covers
+4,144 flagged paths and 77 additional paths. Added missing AA, combat,
+equipment, quest, encounter and travel details. Corrected rank and spell
+guidance. On this page now opens above the article and scrolls away with it.
+Keep the old desktop sticky rule out of the combined stylesheet. All 674
+public routes and 15 private exclusions passed. No gameplay or client changes.
+
+## December 20, 2026 - Changes by category on the public wiki
+
+[Changes](https://wiki.nightcapgame.org/changes.html) compares 116 topics in
+19 categories with typical RoF2 rules. The navigation, search and detailed
+guides link players to category sections. The dated Change Log stays separate.
+Also published the ten Kunark Archaeologist routes and reward pages, updated
+the travel and equipment guides and reconciled older combat and command text.
+The [release record](docs/ops/wiki-changes.md) identifies the retained source.
+All 674 public URLs verified. No change to gameplay, client files or loot data.
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 The ten restored quest routes use 20 public contacts, 30 enemies, five

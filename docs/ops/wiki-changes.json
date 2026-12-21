@@ -1,0 +1,101 @@
+{
+  "source_base": "894b67622dfb4355663d6fe55fea1391fbf6cf56",
+  "origin": {
+    "result": "PASS",
+    "release": "20261220-changes-v1",
+    "previous_release": "20261219-reliquary-v1",
+    "files": 673,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-20T16:48:04.704134+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "site": 674,
+    "denied": 11,
+    "guide_links": [
+      "advanced-loot",
+      "commands",
+      "titles",
+      "features",
+      "tunnel",
+      "index",
+      "recent-changes"
+    ],
+    "search": true,
+    "anchors": true,
+    "categories": 19,
+    "comparisons": 116,
+    "checked": "2026-12-20T16:48:25.315124+00:00"
+  },
+  "package": {
+    "previous": "20261219-reliquary-v1",
+    "release": "20261220-changes-v1",
+    "files": 673,
+    "new_pages": [
+      "changes.html",
+      "item-6287.html",
+      "item-910706.html",
+      "item-910717.html",
+      "item-910731.html",
+      "item-910741.html",
+      "item-910747.html",
+      "item-910751.html",
+      "item-910759.html",
+      "item-910764.html",
+      "item-910767.html",
+      "kunark-archaeologist.html"
+    ],
+    "search_changes": [
+      "combat",
+      "commands",
+      "dungeon-modes",
+      "equipment",
+      "features",
+      "getting-started",
+      "index",
+      "item-upgrades",
+      "kunark",
+      "kunark-epics",
+      "kunark-equipment",
+      "kunark-pal",
+      "kunark-travel",
+      "launcher",
+      "multiclass",
+      "pets",
+      "recent-changes",
+      "titles",
+      "tradeskills",
+      "travel",
+      "tunnel",
+      "waypoints"
+    ],
+    "manifest_sha256": "6959564cb32950019ef7562eb58a5b7b7b90a2638343c9b8c3cc2aa5eda5ac91",
+    "archive_sha256": "67f364fa04f737bfee4869af89342273bc3005544a44d8e5bdf47a17bc1d383b",
+    "previous_manifest_sha256": "20e07db08c97a2d82578a227a033efec430197ccd901b358100c23482e9e0a78"
+  },
+  "tests": {
+    "comparison": 4,
+    "site_language_refresh": 24,
+    "node_suites": 5,
+    "linux_deployment_recovery": 16,
+    "browser": "not run",
+    "gameplay": "unchanged"
+  },
+  "refresh": {
+    "reviewed": "2026-10-24",
+    "result": "REVIEW REQUIRED",
+    "ledger_changed": false
+  },
+  "source_sha256_lf": {
+    "wiki/changes/article.py": "7c933798145f9331cfeb1c8198034124806123fd38b6fb627dba7ddb9eaa9fb3",
+    "wiki/changes/changes.css": "51e58635d81f962760d51e37d94118d63a84e4e4badd1781e5fcca49fe0250a9",
+    "wiki/changes/stage.py": "8a6fb7afc3cb8826a9cc1f727589ca2d082416c3f03d6547a9a0f64e9738d410",
+    "wiki/changes/test_changes.py": "74d1e13b590edc595baf2cb374f7a7fbd1e9c00a2408fb5abc71254670304538",
+    "wiki/changes/topics.json": "aa42dfbeffdade201c05602a883bb1de5c290523c00210b525f16c14d3cfbb9f"
+  }
+}

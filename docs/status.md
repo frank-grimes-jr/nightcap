@@ -19,6 +19,32 @@ Bosses still drop Original. Use Power Source to train a loose trophy.
 The staged wiki and offline tests do not change the servers or public guide.
 New encounter trials and in-game acceptance are pending.
 
+## December 20, 2026 - Prismatic guide published
+
+[Prismatic scales](https://wiki.nightcapgame.org/tradeskills.html#prismatic)
+now covers Classic and Kunark sources, gems and merchants. Production recipes
+96920–96922 are enabled. The [verification](ops/prismatic-scales/README.md)
+covers content, deployed scripts and native rolls. Player loot and combine checks
+remain open. [Public checks](ops/prismatic-scales/publication.json) passed for
+674 routes and 18 private exclusions. No client or game restart.
+
+## December 20, 2026 - Historical source review and expanded Changes published
+
+The [public guide](https://wiki.nightcapgame.org/changes.html) has 211
+comparisons in 21 categories. `20261220-history-v1` closes the October 24
+source backlog and supersedes the first Changes release. All 606 pages with
+topic indexes now use a closed disclosure above the article. [Review and
+maintenance](ops/wiki-history.md) · [Publication checks](ops/wiki-history.json).
+No browser or in-game acceptance is implied.
+
+## December 20, 2026 - First Changes guide published
+
+[Changes](https://wiki.nightcapgame.org/changes.html) and its linked guide
+updates shipped in `20261220-changes-v1`. The wiki includes the
+[Kunark Archaeologist](https://wiki.nightcapgame.org/kunark-archaeologist.html)
+walkthroughs and ten reward pages. [Verification](ops/wiki-changes.json)
+covers every public file, private paths and rollback. [Release](ops/wiki-changes.md).
+
 ## December 20, 2026 - Kunark Archaeologist live on OVH for player testing
 
 Main 75767aa02 matches the test bundle for ten quests. OVH passed
@@ -27,7 +53,8 @@ after the backup, migration and restart. All twelve zones and the
 gateway are running. Reconnect with the current launcher client.
 The [in-game checklist](quests/kunark-archaeologist/README.md)
 covers hails, combines, hand-ins, announcements and the suffix.
-In-game acceptance, balance review and [guide publication](quests/kunark-archaeologist/wiki.md) remain open.
+In-game acceptance and balance review remain open. The [guide](quests/kunark-archaeologist/wiki.md)
+was subsequently published with Changes.
 
 ## December 19, 2026 - Fiery Defender edge coverage live on OVH
 

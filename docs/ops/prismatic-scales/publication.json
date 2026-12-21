@@ -1,0 +1,75 @@
+{
+  "origin": {
+    "result": "PASS",
+    "release": "20261220-prismatic-v1",
+    "previous_release": "20261220-history-v1",
+    "files": 673,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-20T17:50:06.420848+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "prismatic": true,
+    "site": 674,
+    "denied": 18,
+    "guide_links": [
+      "index",
+      "changes",
+      "features",
+      "classic-raid-augments",
+      "kunark-raids",
+      "equipment",
+      "recent-changes",
+      "tunnel",
+      "travel"
+    ],
+    "search": true,
+    "anchors": true,
+    "categories": 21,
+    "comparisons": 211,
+    "contents_closed": true,
+    "checked": "2026-12-20T17:50:44.126388+00:00"
+  },
+  "tests": {
+    "wiki_language_refresh": 24,
+    "comparisons": 6,
+    "node_suites": 5,
+    "linux_deploy_recovery": 16,
+    "native_dragon_tests": 2,
+    "recipe_catalog_tests": 2,
+    "simulated_dragon_kills": 100000,
+    "simulated_nortlav_kills": 20000,
+    "desktop_mobile_widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "local_layouts": 40,
+    "public_layouts": 40,
+    "player_gameplay_acceptance": false
+  },
+  "files_unchanged": 661,
+  "package_sha256": {
+    "20261220-prismatic-v1.tar.gz": "bd3683b76bce1b6f5aed54c5ead4a86a75690fb5fed7f03000e8555e7789adbd",
+    "20261220-prismatic-v1.tar.json": "f7a27457931c58a614480c9b56891d7aca663a1f7ec64993e4a631d3a9f25068"
+  },
+  "stage_sha256_lf": {
+    "articles/changes.json": "18a71180d2875a22c63ea79bdf9f599cd6dd864a7ee633005e3367b0261a834d",
+    "articles/classic-raid-augments.json": "f5e76eb5f8225cb5d78687fdc41ee9a6976e196b14fa688a631873e585a01635",
+    "articles/equipment.json": "1b08626baf41dca3a9f0f9e301c3798275bd9c70727b5cbd39493cad21c919ba",
+    "articles/features.json": "6840db238e866d9ea99745453d4d934363dd278f5b6355beceb4a078202f2e3b",
+    "articles/index.json": "2fc6e359e544e95e4c57108934842c93f39719b2472413840328290c89ecd005",
+    "articles/kunark-raids.json": "38f8a85760736682af079f267ed1f195d0a4857c8a85d41d04f6474eb72a0d87",
+    "articles/recent-changes.json": "4bfd90581e9a65a5abf50959712a8dce14e1fd04e699b4c68013bfa27fdc680e",
+    "articles/tradeskills.json": "70196bbd3683234011b51a8bb890b340d07e1e52df7cea9737cdba07fd79fbf2",
+    "articles/travel.json": "3253186b8baeb3986e25f1674717cacaae273c11245bf6cf067ac343e8101525",
+    "articles/tunnel.json": "3889d32f4f86db0c347e24f8230e792b4e66e395d9e3d8453d89a41c6009ebe4"
+  },
+  "loot_sample_sha256": "f7a57e130fd6bbe7961fab1a86681f4fb66fd53ad13dafeb2e398ba330acfc89"
+}

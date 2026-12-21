@@ -1,15 +1,20 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated December 19, 2026.
+Updated December 20, 2026.
 
 ## Current state
 
-The [public wiki](https://wiki.nightcapgame.org/) serves 20261219-reliquary-v1
-over 20261219-vigil-helm-v1. See [Packwell's bags](packwell-reliquary.md#public-guide)
-and [the publication receipt](packwell-reliquary-wiki.json) for source,
-hashes and verification. The publisher rehearsed rollback, preserved
-the server processes and private downloads, and kept the loot refresh
-timer active. Recheck the active release before each new publication.
+The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-prismatic-v1`
+over `20261220-history-v1`. Use the [retained stage](prismatic-scales/README.md#wiki-scope)
+and [receipt](prismatic-scales/publication.json) for the next edit. Recheck
+the pointer and reproduce all 673 files. The [historical source review](wiki-history.md)
+covers the earlier backlog and the Changes comparison guide.
+The existing guarded updater rehearsed rollback, preserved private downloads
+and kept the five services and loot refresh timer running.
+
+The [first Changes release](wiki-changes.md) followed
+[Packwell's bags](packwell-reliquary.md#public-guide). Reconstruct those
+versions only with their matching source revisions.
 
 ## November 21 Cairnwright snapshot
 

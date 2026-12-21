@@ -4,6 +4,27 @@ Target: `https://wiki.nightcapgame.org/`. Publication state and host setup are i
 [the runbook](../docs/ops/nightcap-wiki.md). The private player guide remains a
 separate site. A public wiki does not grant accounts or game access.
 
+## Changes by category
+
+The [Changes guide](https://wiki.nightcapgame.org/changes.html) compares typical
+RoF2 rules with Nightcap. [The source and release guide](../docs/ops/prismatic-scales/README.md#wiki-scope)
+identifies the verified working copy. The older builder in this Git mirror
+predates the current public shell. Use the retained wiki for release work.
+
+Edit `changes/topics.json` in this checkout. Each row contains the topic name,
+the guide slug with optional fragment, the baseline and the Nightcap rule.
+Keep four fields per row. Keep original category names or retain their old
+fragment IDs. Rebuild the article with `changes/article.py` on the active
+source. The one-time staging scripts are for their exact predecessors only.
+Keep short discovery links in Features and dates in Change Log.
+
+The December 20 [source review](../docs/ops/wiki-history.json) covers the
+October 24 backlog. Run `changes/review_history.py` with a private output
+directory to reproduce the historical inventory. Run `check_refresh.py` for
+new work. Never infer current deployment from the historical grouping.
+Keep the topic index in normal flow before the article. Preserve existing
+topic links when changing the closed-by-default disclosure.
+
 ## Build and check
 
 Run from this `wiki/` directory; Python 3.10+ and Node are sufficient. No packages,

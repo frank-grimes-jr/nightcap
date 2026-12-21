@@ -1,0 +1,576 @@
+{
+  "origin": {
+    "result": "PASS",
+    "release": "20261220-history-v1",
+    "previous_release": "20261220-changes-v1",
+    "files": 673,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-20T17:25:06.979708+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "site": 674,
+    "denied": 15,
+    "guide_links": [
+      "advanced-loot",
+      "commands",
+      "titles",
+      "features",
+      "tunnel",
+      "index",
+      "recent-changes"
+    ],
+    "search": true,
+    "anchors": true,
+    "categories": 21,
+    "comparisons": 211,
+    "contents_closed": true,
+    "checked": "2026-12-20T17:25:26.505134+00:00"
+  },
+  "package_sha256": {
+    "20261220-history-v1.tar.gz": "a5c209feadbba7c6b1e90aa1b132227bda32e7a4c40c412e9c86e15315ea2be9",
+    "20261220-history-v1.tar.json": "4415a3f1a505499f1deda5aa256e4e72f479c628b120db4e88ad72be9e6c1ad8"
+  },
+  "tests": {
+    "wiki_language_refresh": 24,
+    "changes": 6,
+    "node_suites": 5,
+    "linux_deploy_recovery": 16,
+    "closed_contents_pages": 606,
+    "html_pages": 666,
+    "browser": false,
+    "game_acceptance": false
+  },
+  "historical_review": {
+    "start": "01fd04b93e01df092c2569b342455a655c08002f",
+    "through": "4e59d81a6051accec755d62b152956f233985f36",
+    "ledger_paths": 4144,
+    "additional_paths": 77,
+    "reverted_paths": [
+      "deploy/production/compose.yaml",
+      "deploy/production/test_compose.py",
+      "docs/items/classic-equipment-paths/acquisition-audit.json",
+      "wiki/articles/item-940592.json",
+      "wiki/articles/item-940593.json",
+      "wiki/articles/item-940594.json",
+      "wiki/articles/item-940595.json",
+      "wiki/articles/zone-hateplaneb.json"
+    ],
+    "paths_sha256": "ac51597510c0678d190915c748227839f66c55b06c83de91973dc0ae2158cdcf",
+    "groups": {
+      "Abilities and multiclass": 215,
+      "Bags and sales": 47,
+      "Bazaar": 175,
+      "Cairnwright": 48,
+      "Camil and Ashen": 39,
+      "Campaign": 120,
+      "Class epics": 201,
+      "Difficulty and healing": 750,
+      "Dragon rewards": 10,
+      "Dungeons": 119,
+      "Expansion and travel": 136,
+      "Faction": 46,
+      "Gear training": 158,
+      "Guide and release records": 86,
+      "Hate and the Hole": 167,
+      "Interface and launcher": 263,
+      "Keeper and expedition checks": 14,
+      "Kunark research": 17,
+      "Kunark spells and encounters": 234,
+      "Loot": 46,
+      "Old and new equipment": 770,
+      "Operations": 24,
+      "Pets": 4,
+      "Quest routes": 34,
+      "Raid and Hunt": 269,
+      "Shared server integration": 25,
+      "Titles": 114,
+      "Tunnels and crafting": 24,
+      "Twin Grip": 66
+    }
+  },
+  "game_source": "894b67622dfb4355663d6fe55fea1391fbf6cf56",
+  "representative_topics": {
+    "Operations": [],
+    "Guide and release records": [
+      {
+        "label": "Loot finder",
+        "guide": "loot-finder"
+      },
+      {
+        "label": "Build Lab",
+        "guide": "build-lab"
+      }
+    ],
+    "Keeper and expedition checks": [
+      {
+        "label": "Private runs",
+        "guide": "dungeon-modes"
+      },
+      {
+        "label": "Raid",
+        "guide": "dungeon-modes#modes"
+      },
+      {
+        "label": "Grind",
+        "guide": "dungeon-modes#kunark-runs"
+      },
+      {
+        "label": "Keeper recovery",
+        "guide": "dungeon-modes#recovery"
+      }
+    ],
+    "Kunark research": [
+      {
+        "label": "Kunark Archaeologist",
+        "guide": "kunark-archaeologist"
+      }
+    ],
+    "Dragon rewards": [
+      {
+        "label": "Kunark trophies",
+        "guide": "kunark-raids#trophies"
+      },
+      {
+        "label": "Dragon loot",
+        "guide": "kunark-raids#dragon-loot"
+      }
+    ],
+    "Hate and the Hole": [
+      {
+        "label": "Fiery Defender",
+        "guide": "kunark-pal#defender"
+      },
+      {
+        "label": "Planes",
+        "guide": "travel#hate-layout"
+      },
+      {
+        "label": "Public zones",
+        "guide": "travel#public-hole"
+      },
+      {
+        "label": "Master Yael",
+        "guide": "travel#public-hole"
+      }
+    ],
+    "Class epics": [
+      {
+        "label": "Paladin grips",
+        "guide": "equipment#paladin-weapon-grip"
+      },
+      {
+        "label": "Class epics",
+        "guide": "kunark-epics"
+      },
+      {
+        "label": "Fiery Defender",
+        "guide": "kunark-pal#defender"
+      }
+    ],
+    "Camil and Ashen": [
+      {
+        "label": "Custom helms",
+        "guide": "equipment#winged-helmet"
+      },
+      {
+        "label": "The Vigil of the Dawn",
+        "guide": "camil-vigil"
+      },
+      {
+        "label": "The Ashen Compact",
+        "guide": "ashen-compact"
+      }
+    ],
+    "Campaign": [
+      {
+        "label": "Campaign armor",
+        "guide": "adventure-journal#outfit"
+      },
+      {
+        "label": "The Last Lantern",
+        "guide": "adventure-journal#begin"
+      },
+      {
+        "label": "Oath paths",
+        "guide": "adventure-journal#oath-paths"
+      }
+    ],
+    "Titles": [
+      {
+        "label": "Earned titles",
+        "guide": "titles#using-titles"
+      },
+      {
+        "label": "Relic Hunts",
+        "guide": "equipment#relic-hunts"
+      }
+    ],
+    "Faction": [
+      {
+        "label": "Faction standings",
+        "guide": "commands#factions"
+      }
+    ],
+    "Expansion and travel": [
+      {
+        "label": "Classic to Kunark",
+        "guide": "personal-progression"
+      },
+      {
+        "label": "Four objectives",
+        "guide": "personal-progression#road-to-kunark"
+      },
+      {
+        "label": "Nightcap Recall",
+        "guide": "travel#recall"
+      },
+      {
+        "label": "Ports",
+        "guide": "travel#kunark-routes"
+      },
+      {
+        "label": "Waypoints",
+        "guide": "waypoints"
+      },
+      {
+        "label": "Doors",
+        "guide": "travel#keyless-doors"
+      }
+    ],
+    "Cairnwright": [
+      {
+        "label": "Cairnwright",
+        "guide": "multiclass#cairnwright"
+      }
+    ],
+    "Kunark spells and encounters": [
+      {
+        "label": "Kunark sets",
+        "guide": "kunark-equipment#quests"
+      },
+      {
+        "label": "Class merchants",
+        "guide": "kunark-classes#kunark-vendors"
+      },
+      {
+        "label": "Veeshan’s Peak",
+        "guide": "kunark-raids#seal"
+      },
+      {
+        "label": "Kunark bosses",
+        "guide": "kunark-raids#combat"
+      }
+    ],
+    "Bags and sales": [
+      {
+        "label": "Bag sorting",
+        "guide": "equipment#bag-sorting"
+      },
+      {
+        "label": "Sale Satchel",
+        "guide": "equipment#selling"
+      },
+      {
+        "label": "Packwell’s Reliquary",
+        "guide": "equipment#reliquary"
+      },
+      {
+        "label": "Item comparison",
+        "guide": "equipment#worn-item-comparison"
+      }
+    ],
+    "Bazaar": [
+      {
+        "label": "City shops",
+        "guide": "tunnel#city-market"
+      },
+      {
+        "label": "Free trade",
+        "guide": "equipment#free-trade"
+      },
+      {
+        "label": "Player Bazaar",
+        "guide": "tunnel#bazaar-seller-panel"
+      },
+      {
+        "label": "Tunnel traders",
+        "guide": "tunnel#market"
+      }
+    ],
+    "Tunnels and crafting": [
+      {
+        "label": "Services",
+        "guide": "tunnel#class-courts"
+      },
+      {
+        "label": "Free blessings",
+        "guide": "tunnel#blessings"
+      },
+      {
+        "label": "Workshop",
+        "guide": "tunnel#crafting"
+      }
+    ],
+    "Gear training": [
+      {
+        "label": "Training",
+        "guide": "item-upgrades#power-source-training"
+      },
+      {
+        "label": "Item Attunement",
+        "guide": "item-upgrades#attunement"
+      },
+      {
+        "label": "Consume Item",
+        "guide": "item-upgrades#consume-item"
+      },
+      {
+        "label": "Training",
+        "guide": "multiclass#earned-skills"
+      }
+    ],
+    "Raid and Hunt": [
+      {
+        "label": "Raid trophies",
+        "guide": "classic-raid-augments"
+      },
+      {
+        "label": "Prismatic scales",
+        "guide": "tradeskills#prismatic"
+      },
+      {
+        "label": "Hunt specialties",
+        "guide": "augment-audit#secondary"
+      },
+      {
+        "label": "Zone Hunt",
+        "guide": "zone-hunt#drops"
+      },
+      {
+        "label": "Zone forging",
+        "guide": "zone-hunt#forging"
+      }
+    ],
+    "Old and new equipment": [
+      {
+        "label": "Item stats",
+        "guide": "equipment#thj-behavior-candidate"
+      },
+      {
+        "label": "Name colors",
+        "guide": "equipment#item-name-colors"
+      },
+      {
+        "label": "Gear bonuses",
+        "guide": "equipment#stock-worn-atk"
+      },
+      {
+        "label": "Appearance",
+        "guide": "equipment#ornament-artisan"
+      },
+      {
+        "label": "Special drops",
+        "guide": "equipment#guise"
+      }
+    ],
+    "Dungeons": [
+      {
+        "label": "Dungeon rewards",
+        "guide": "dungeon-modes#sockets"
+      },
+      {
+        "label": "Private runs",
+        "guide": "dungeon-modes"
+      },
+      {
+        "label": "Raid",
+        "guide": "dungeon-modes#modes"
+      },
+      {
+        "label": "High Keep",
+        "guide": "dungeon-modes#highkeep-rescue"
+      },
+      {
+        "label": "Saved zones",
+        "guide": "travel#saved-npc-home"
+      }
+    ],
+    "Loot": [
+      {
+        "label": "Ordinary drops",
+        "guide": "equipment#item-tiers"
+      },
+      {
+        "label": "Advanced loot",
+        "guide": "advanced-loot"
+      },
+      {
+        "label": "Filters and rolls",
+        "guide": "advanced-loot#saved-loot"
+      }
+    ],
+    "Twin Grip": [
+      {
+        "label": "Twin Grip",
+        "guide": "combat#twin-grip"
+      },
+      {
+        "label": "Backstab",
+        "guide": "combat#backstab-weapons"
+      }
+    ],
+    "Difficulty and healing": [
+      {
+        "label": "Weapon damage",
+        "guide": "combat#bow-damage"
+      },
+      {
+        "label": "Melee casting",
+        "guide": "combat#melee-casting"
+      },
+      {
+        "label": "Defense",
+        "guide": "combat#heroic-defense"
+      },
+      {
+        "label": "Damage over time",
+        "guide": "combat#dot-initial-damage"
+      },
+      {
+        "label": "Direct healing",
+        "guide": "combat#fast-heals"
+      },
+      {
+        "label": "Quick Buff",
+        "guide": "combat#quick-buff-hotkey"
+      },
+      {
+        "label": "NPC Death Touch",
+        "guide": "combat#death-touch"
+      }
+    ],
+    "Abilities and multiclass": [
+      {
+        "label": "Changing classes",
+        "guide": "multiclass#alternate-abilities"
+      },
+      {
+        "label": "Early AA",
+        "guide": "multiclass#passive-abilities"
+      },
+      {
+        "label": "Available ranks",
+        "guide": "multiclass#alternate-abilities"
+      },
+      {
+        "label": "Solo self-found",
+        "guide": "multiclass#solo-self-found"
+      },
+      {
+        "label": "Situational Awareness",
+        "guide": "multiclass#awareness"
+      }
+    ],
+    "Pets": [
+      {
+        "label": "Pet roster",
+        "guide": "pets#pets"
+      },
+      {
+        "label": "Pet armor",
+        "guide": "pets#pet-armor"
+      },
+      {
+        "label": "Pet power",
+        "guide": "pets#healing"
+      },
+      {
+        "label": "Dimensional Armory",
+        "guide": "pets#dimensional-armory"
+      }
+    ],
+    "Interface and launcher": [
+      {
+        "label": "Stats and caps",
+        "guide": "equipment#inventory-combat-summary"
+      },
+      {
+        "label": "Launcher",
+        "guide": "launcher#updates"
+      },
+      {
+        "label": "Windows",
+        "guide": "launcher#caster-interface"
+      },
+      {
+        "label": "Casting bar",
+        "guide": "launcher#cast-bar-repair"
+      }
+    ],
+    "Quest routes": [
+      {
+        "label": "Quest ingredients",
+        "guide": "equipment#quest-ingredients"
+      },
+      {
+        "label": "Class epics",
+        "guide": "kunark-epics"
+      },
+      {
+        "label": "Class merchants",
+        "guide": "kunark-classes#kunark-vendors"
+      }
+    ],
+    "Shared server integration": [
+      {
+        "label": "Three classes",
+        "guide": "multiclass#three-classes"
+      },
+      {
+        "label": "Private runs",
+        "guide": "dungeon-modes"
+      },
+      {
+        "label": "Bag sorting",
+        "guide": "equipment#bag-sorting"
+      },
+      {
+        "label": "Commands",
+        "guide": "commands"
+      }
+    ]
+  },
+  "source_sha256_lf": {
+    "wiki/changes/article.py": "7c933798145f9331cfeb1c8198034124806123fd38b6fb627dba7ddb9eaa9fb3",
+    "wiki/changes/changes.css": "51e58635d81f962760d51e37d94118d63a84e4e4badd1781e5fcca49fe0250a9",
+    "wiki/changes/contents.css": "530159d1ebbb2b934d6a435caab00d15442c5f38adab4f8b9bb12a2586e0604c",
+    "wiki/changes/history_update.py": "e003f4821ddbaae1f8cae7bec827c3b4c6eb07f06c5a07f2652eb33db35fe2a0",
+    "wiki/changes/review_history.py": "d5f5c9e3fc64ebb93d3c57bbd2014e56d84066e905541c7c6bca25e5f84cdf7e",
+    "wiki/changes/stage.py": "8a6fb7afc3cb8826a9cc1f727589ca2d082416c3f03d6547a9a0f64e9738d410",
+    "wiki/changes/test_changes.py": "c1bd17489d60e798fb5f4366efcb867d3551d410be26bac2356e5e25a18b9d74",
+    "wiki/changes/topics.json": "f6c2914c95ac1c230f0f13a5ad952132eaaa469c8b9d8678ea242a20d6783d00"
+  },
+  "stage_sha256_lf": {
+    "articles/changes.json": "c76838e6875904d1febf179c43b2f76a59a9675bf296bbe282d65c117a412a91",
+    "articles/combat.json": "87ad98833fb3a6005a9709f2d87b698dfadfa700db2d0cd81f4d19cceddf0326",
+    "articles/commands.json": "05dbcf55c19b69c9931a36f72159b6e8d771b98706fe5024a91d54520928be48",
+    "articles/dungeon-modes.json": "42050ccb0c62896d9e2afcf6694f69c3ee4e51595e6c861a43ecf5dd04e117e7",
+    "articles/equipment.json": "a1d091014b68b117e23d30abdf31f5f9f00f7bd408c30d14455a8971f03aab7e",
+    "articles/features.json": "0fffd13537b55c4fdbf7781d1037bcdbc05c06291f8106831f0788f74677118a",
+    "articles/index.json": "bf25b5f818034707c4cd69e7ac14eb7b36c1b76c58a3cf99e0b053ccb123a148",
+    "articles/item-upgrades.json": "0af40fafa4d342c1e2bf2d2aa5d0912ea79ba0a9348a99a7a2e39412d25c6bd6",
+    "articles/multiclass.json": "e7d6f55026706981067545469e875a8bf1e87489aa25f79acb79cff1c0fd0b8e",
+    "articles/pets.json": "666ba82ba918ef94929ed8eb9946ba2494a6244b35ff2c12edbf132c5ba4b981",
+    "articles/recent-changes.json": "c8e1ea82b36d54cc839e987015c1e59097cee9d874dc684df87567d84b2f2f90",
+    "articles/zone-hunt.json": "cf12c7abdcb06fe749c2d1ca553770661b71545f7441a9fe695c4a61f42266d2",
+    "assets/experience.css": "d2cc6f6c2041819a2be1fe012d4a9d536e7911ce30bd93be879e1218daf3d016",
+    "assets/simple.css": "53328b2aea4eadfbc8e6a267b8e963b4bec8816bbc931827b1df0bc50abcbc47",
+    "build.py": "18b52b28ea30845733238f4b3435f4956194bc4c1b5bfb81619a3441e19a5bec"
+  }
+}
