@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-mnk",
+  "title": "Monk in Kunark",
+  "summary": "Class epic and level 51–60 learning routes for Monk characters.",
+  "body": "<p><a href=\"kunark-classes.html\">Spells and disciplines</a> · <a href=\"kunark-epics.html\">Epic quests</a></p><h2 id=\"vendor\">Tunnel merchant</h2><p><strong>Hana Stillwater</strong> sells 8 Kunark entries at <code>-1662, -361, 3.8</code>. Complete <a href=\"personal-progression.html\">The Road to Kunark</a> on this character. Reopen the class merchant in the East Commonlands tunnel.</p><p>Buy before the listed level if you wish. You must meet the class and level requirements to learn the ability.</p><h2 id=\"epic\">Epic reward</h2><h3>Monk</h3><p><strong>Celestial Fists (Ascended)</strong></p><p>Find both Kaiarens in Trakanon’s Teeth. You must be at least 46 for the hand-in.</p><p>Say <code>track celestial fists</code>. For exchanges, say <code>ascend celestial fists</code>.</p><h2 id=\"level-51\">Level 51</h2><ul><li><strong>Stonestance Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-52\">Level 52</h2><ul><li><strong>Thunderkick Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-53\">Level 53</h2><ul><li><strong>Whirlwind Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-54\">Level 54</h2><ul><li><strong>Voiddance Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-56\">Level 56</h2><ul><li><strong>Innerflame Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-57\">Level 57</h2><ul><li><strong>Hundred Fists Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-59\">Level 59</h2><ul><li><strong>Silentfist Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul><h2 id=\"level-60\">Level 60</h2><ul><li><strong>Ashenhand Discipline</strong> · combat tome · Merchant · Hana Stillwater (East Commonlands)</li></ul>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-17"
+}

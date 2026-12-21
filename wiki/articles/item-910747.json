@@ -1,0 +1,19 @@
+{
+  "slug": "item-910747",
+  "title": "Shield of the Primal Mind",
+  "category": "Equipment",
+  "summary": "Quest reward from The Righteous Order.",
+  "body": "<p>Complete <a href=\"kunark-archaeologist.html#q-8464\">The Righteous Order</a> to get Shield of the Primal Mind. Each character can receive this reward once.</p><h2 id=\"stats\">Base equipment</h2><table><thead><tr><th scope=\"col\">Property</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><th scope=\"row\">Item ID</th><td>910747</td></tr><tr><th scope=\"row\">Type</th><td>Shield</td></tr><tr><th scope=\"row\">Slot</th><td>Secondary</td></tr><tr><th scope=\"row\">Matching classes</th><td>Wizard, Magician, Enchanter</td></tr><tr><th scope=\"row\">Race</th><td>All playable races</td></tr><tr><th scope=\"row\">Click effect</th><td>Flames of Ro at level 50, 13.5 seconds to cast</td></tr><tr><th scope=\"row\">MANA</th><td>25</td></tr><tr><th scope=\"row\">AC</th><td>25</td></tr><tr><th scope=\"row\">INT</th><td>10</td></tr><tr><th scope=\"row\">CHA</th><td>8</td></tr><tr><th scope=\"row\">FR</th><td>15</td></tr><tr><th scope=\"row\">CR</th><td>15</td></tr></tbody></table><p>See all ten <a href=\"kunark-archaeologist.html#rewards\">quest rewards</a>.</p>",
+  "status": "Live testing",
+  "sources": [
+    "config/kunark-archaeologist/quests.json",
+    "config/kunark-archaeologist/items.json",
+    "config/kunark-archaeologist/world.json",
+    "server-mods/plugins/kunark_archaeologist.pl",
+    "tools/kunark_archaeologist.py",
+    "docs/releases/equipment-race-policy-20261016/README.md",
+    "docs/quests/kunark-archaeologist/production.json",
+    "docs/ops/wiki-changes.md"
+  ],
+  "updated": "2026-12-20"
+}

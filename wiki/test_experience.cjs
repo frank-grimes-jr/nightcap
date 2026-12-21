@@ -75,8 +75,6 @@ function setup({ stored = [], blocked = false, failFetch = false, fetcher, ancho
   env.elements['[data-save-page]'].click();
   assert.match(env.elements['#wiki-feedback'].textContent, /this visit only/);
   assert.equal(env.elements['[data-save-page]'].attrs['aria-pressed'], 'true');
-  env.elements['[data-theme-toggle]'].click();
-  assert.equal(env.elements['[data-theme-toggle]'].attrs['aria-pressed'], 'true');
   env = setup();
   await env.query('#zoneforge');
   assert.equal(env.elements['#quick-results'].children[0].children[0].href, 'zone-hunt.html');
@@ -101,5 +99,5 @@ function setup({ stored = [], blocked = false, failFetch = false, fetcher, ancho
   resolve({ ok: true, json: async () => articles });
   await new Promise(setImmediate);
   assert.equal(env.elements['#quick-results'].children.length, 0, 'stale request cannot overwrite a cleared query');
-  console.log('PASS: paths/Back, save/remove/restore, unsafe storage, blocked storage, theme, search relevance/cache/empty/error/retry/race');
+  console.log('PASS: paths/Back, save/remove/restore, unsafe storage, blocked storage, search relevance/cache/empty/error/retry/race');
 })().catch(error => { console.error(error); process.exitCode = 1; });

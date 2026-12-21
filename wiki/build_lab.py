@@ -30,18 +30,18 @@ def render():
     return f'''<section id="build-lab" data-lab="{html.escape(json.dumps(data,separators=(',',':')),quote=True)}">
 <noscript><p class="notice">The Build Lab needs JavaScript to calculate results. The model scope and guides below remain readable.</p></noscript>
 <div class="lab-loading">Loading the workbench…</div><div class="lab-app" hidden>
-<div class="lab-intro"><div><p class="eyebrow">BUILD · EXPERIMENT · COMPARE</p><p>One change. A different fight. Find out why.</p></div><span class="lab-tag">Experimental · Classic 50</span></div>
+<div class="lab-intro"><div><p class="eyebrow">BUILD COMPARISON</p><p>Compare the effects of a change.</p></div><span class="lab-tag">Classic · Level 50</span></div>
 <div class="lab-toolbar"><div role="group" aria-label="Build to edit"><button type="button" data-build="0" aria-pressed="true">A · Starter control</button><button type="button" data-build="1" aria-pressed="false">B · Dungeon control</button></div><div><button id="lab-copy" type="button">Copy A → B</button><button id="lab-save" type="button">Save on this browser</button><button id="lab-share" type="button">Export / import</button></div></div>
-<p id="lab-status" role="status" aria-live="polite">Two dated native stat controls are loaded. Edit the assumptions to explore your own build.</p><p id="lab-error" role="alert" hidden></p>
+<p id="lab-status" role="status" aria-live="polite">Two example builds are loaded. Edit their stats and fight settings.</p><p id="lab-error" role="alert" hidden></p>
 <div class="lab-workspace"><div class="lab-editor">
 <form id="lab-build-form"><h2>At the workbench</h2><label>Build name<input id="lab-name" maxlength="80" required></label>
 <div class="lab-classes">{''.join(f'<label>{"Primary class" if i==0 else "Class slot "+str(i+1)}<select data-class="{i}">{options}</select></label>' for i in range(3))}</div>
 <p class="lab-help">Classes filter this small spell library. Other class, AA, buff and pet effects require resolved inputs.</p>
 <details open><summary>Effective character stats</summary><div class="lab-fields">{stats}</div><p id="lab-caps" class="lab-help"></p></details>
 </form>
-<details class="lab-gear"><summary>Compare a gear upgrade</summary><p class="lab-help">Published Hunt rewards only. This compares raw item stats; it does not validate a full loadout, sockets or acquisition.</p>
+<details class="lab-gear"><summary>Compare a gear upgrade</summary><p class="lab-help">Compare raw stats from Hunt rewards. Sockets and item effects are excluded.</p>
 <label>Current item<select id="lab-item-before"></select></label><label>Possible upgrade<select id="lab-item-after"></select></label><div id="lab-gear-delta"></div><button id="lab-apply-gear" type="button">Apply supported stat difference</button><p class="lab-help">Applies SD, HA, heroic INT/WIS, item HP and mana to the active inputs. Other stat conversions and item effects remain unmodeled.</p></details>
-<details><summary>Test conditions</summary><form id="lab-encounter-form"><div class="lab-fields">{encounter}</div></form><p class="lab-help">A fixed-duration dummy with constant incoming damage. Landed % is your assumption; it is not a boss resist calculation. Resolved melee/pet DPS already includes misses and resists.</p></details>
+<details><summary>Fight settings</summary><form id="lab-encounter-form"><div class="lab-fields">{encounter}</div></form><p class="lab-help">A fixed-duration dummy with constant incoming damage. Landed % is your assumption; it is not a boss resist calculation. Resolved melee/pet DPS already includes misses and resists.</p></details>
 </div><div class="lab-results">
 <div class="lab-result-heading"><div><p class="eyebrow">THE SAME FIGHT. TWO APPROACHES.</p><h2>Your comparison</h2></div><span id="lab-condition-label"></span></div>
 <div id="lab-metrics" class="lab-metrics" aria-live="polite"></div>
@@ -50,7 +50,7 @@ def render():
 <section class="lab-rotation"><div class="lab-result-heading"><div><p class="eyebrow">YOUR NEXT MOVE</p><h2>Rotation workbench</h2></div><button type="button" id="lab-optimize">Find best priority order</button></div>
 <p class="lab-help">Top priority wins when ready and affordable. Heals take priority below the HP threshold. DoTs refresh after their last tick; same-family DoTs do not stack.</p>
 <div id="lab-actions"></div><div class="lab-add"><label>Level-50 spell library<select id="lab-spell"></select></label><button id="lab-add-spell" type="button">Add spell</button></div>
-<details id="lab-custom"><summary>Add or edit a resolved ability</summary><p class="lab-help">Enter a measured or externally resolved effect. These values bypass gear scaling and do not prove an ability is legal or owned.</p>
+<details id="lab-custom"><summary>Add or edit a resolved ability</summary><p class="lab-help">Enter damage or healing after modifiers. These values bypass equipment scaling.</p>
 <form id="lab-action-form"><div class="lab-fields"><label>Ability name<input id="lab-action-name" maxlength="80" required></label><label>Effect<select id="lab-kind"><option value="damage">Direct damage</option><option value="dot">Damage over time</option><option value="heal">Direct healing</option></select></label>{action_fields}<label>Shared timer / DoT family<input id="lab-group" maxlength="80" placeholder="Optional group name"></label></div><button type="submit" id="lab-action-submit">Add resolved ability</button><button id="lab-action-cancel" type="button" hidden>Cancel edit</button></form></details>
 <p id="lab-search-status" role="status" aria-live="polite"></p><h3>Cast timeline <small id="lab-timeline-label"></small></h3><label class="lab-scrubber">Inspect second <output id="lab-time-label">0</output><input id="lab-time" type="range" min="0" max="60" step="1" value="0"></label><div id="lab-timeline"></div><p id="lab-moment" class="lab-help" aria-live="polite"></p>
 <details><summary>Full cast log</summary><div id="lab-log" class="lab-log"></div></details>

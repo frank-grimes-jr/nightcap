@@ -31,7 +31,7 @@
       small.textContent = a.summary;
       const type = document.createElement('span');
       type.className = 'result-category';
-      type.textContent = `${a.category} · ${a.status}`;
+      type.textContent = a.category;
       li.append(anchor, type, small);
       results.append(li);
     }

@@ -4,27 +4,6 @@ Target: `https://wiki.nightcapgame.org/`. Publication state and host setup are i
 [the runbook](../docs/ops/nightcap-wiki.md). The private player guide remains a
 separate site. A public wiki does not grant accounts or game access.
 
-## Changes by category
-
-The [Changes guide](https://wiki.nightcapgame.org/changes.html) compares typical
-RoF2 rules with Nightcap. [The source and release guide](../docs/ops/prismatic-scales/README.md#wiki-scope)
-identifies the verified working copy. The older builder in this Git mirror
-predates the current public shell. Use the retained wiki for release work.
-
-Edit `changes/topics.json` in this checkout. Each row contains the topic name,
-the guide slug with optional fragment, the baseline and the Nightcap rule.
-Keep four fields per row. Keep original category names or retain their old
-fragment IDs. Rebuild the article with `changes/article.py` on the active
-source. The one-time staging scripts are for their exact predecessors only.
-Keep short discovery links in Features and dates in Change Log.
-
-The December 20 [source review](../docs/ops/wiki-history.json) covers the
-October 24 backlog. Run `changes/review_history.py` with a private output
-directory to reproduce the historical inventory. Run `check_refresh.py` for
-new work. Never infer current deployment from the historical grouping.
-Keep the topic index in normal flow before the article. Preserve existing
-topic links when changing the closed-by-default disclosure.
-
 ## Build and check
 
 Run from this `wiki/` directory; Python 3.10+ and Node are sufficient. No packages,
@@ -46,31 +25,25 @@ contents and links are static HTML and remain readable without it. The Linux-onl
 recovery test is deliberately skipped on Windows and must run on the host before
 deployment. Packaging emits an exact SHA256 manifest alongside the immutable tar.
 
-## Clear content structure
+## Simple player wiki
 
-Features is the grouped directory of custom adventures and systems: explicitly
-name Raid/Grind, helmet quests, hunt/epic/class-armor rewards, character systems,
-crafting and exploration. Keep each description short and link its owning guide.
-Use Adventures, Character, Gear/world and Tools/previews groups; unavailable
-content must say Not released. Do not reduce the directory to abstract slogans.
-Guides owns current instructions, requirements and restrictions. Change Log
-(`recent-changes.html`, retained for existing links) owns dated releases, fixes,
-version numbers and resolved incidents. Do not prepend release announcements to
-Home, Features or every affected guide. Update the actual instruction in its
-owning guide and add the dated history once in Change Log.
+The November 13 redesign uses a Project 1999-style reading layout: a narrow
+sidebar, article tabs, white pages, blue links, compact tables and plain topic
+lists. Home provides four static topic groups. It needs no JavaScript for
+navigation. Search, saved pages, equipment filters, Loot finder and Build Lab
+remain available. The shared final stylesheet is `assets/simple.css`; the builder
+bundles it into the existing versioned CSS route.
 
-Use the common heading/body scale in `assets/clarity.css`; avoid per-guide hero
-titles. Keep long boss lists and advanced references in labeled `guide-topic`
-disclosures. Every disclosure needs an ID and a useful summary; Contents/deep
-links open it automatically. Existing anchors for moved notices remain contextual
-links into their Change Log entry. Do not remove those links.
+Use ASD-STE100 Issue 9 as the writing standard. See `STYLE.md` for sentence
+limits, terminology and instructions. Keep operational evidence, source review,
+release readiness, validation and testing status in private records. Public
+pages have no readiness labels, review dates or testing notices. This is an
+editorial rule; it does not change gameplay deployment or approval requirements.
 
-The guide index lists maintained guides and directory entrances, while individual
-item/zone pages remain in their dedicated catalogs and global search. Home keeps
-the four compact goal paths; its release digest and duplicate directory lists are
-retired. The November6 public release has503HTML pages/510public files and the public asset allowlist remain.
-One-time migration and audit: `tools/wiki_clarity_migration.py` and
-`docs/releases/wiki-clarity-20261024/`. Future edits belong in article JSON.
+Features lists custom systems with short links to the owning guide. Guides own
+instructions and restrictions. Change Log contains short dated updates. Keep
+old article URLs and fragment IDs, including bookmarks into replaced notices.
+The old `unreleased.html` URL now provides a guide directory.
 
 ## Maintain content
 
@@ -85,8 +58,8 @@ One-time migration and audit: `tools/wiki_clarity_migration.py` and
   deployment evidence. Do not use the older wiki branch's gameplay files as live
   authority. The October23 paired release gives two passive AA per level and level-1 percentage controls;
   review the latest operations evidence before changing either claim.
-- Keep `Live testing`, `Not released`, and `Reference` distinct. Do not turn
-  installed status into a promise of completed gameplay/balance acceptance.
+- Keep release status and dated evidence in private source metadata. Do not render
+  those fields in HTML, search results or public notices.
 - `assets/traders-at-dusk.png` and `moon.svg` are unchanged approved site artwork.
   CSS and browser search are local. No third-party trackers or dependencies.
 
@@ -110,52 +83,26 @@ directory stays at 384 variants and 96 families. Whole-site links and the new
 reward boundary are checked by `test_wiki`; preserve the existing Build Lab and
 automatic loot finder when publishing this release.
 
-## Interactive handbook
+## Browser tools
 
-`experience.py` composes four home-page reading paths from maintained article
-titles/summaries. It moves the original release notices intact into a native
-disclosure below the discovery tools. Keep those notices and their fragment IDs.
-`assets/experience.css` supplies dark/light tokens and responsive layouts;
-`assets/experience.js` supplies quick search (`/`, Ctrl/Command+K), browser-local
-bookmarks, theme preferences, path URL/Back state and reading progress/contents.
-The builder bundles these into the existing versioned CSS/JS asset allowlist.
-There are still 458 HTML pages and 465 public files; no runtime packages or new
-hosting configuration are required.
+Quick search uses `/` or Ctrl/Command+K. Saved pages use `nightcap.saved` in
+browser storage and never a server account. Blocked storage falls back to the
+current visit. HTML articles and directories work without JavaScript. Old theme
+preferences are ignored; the shared layout is light. Deep links open enclosing
+reference disclosures automatically.
 
-Article prose, directory links and all four paths remain available without JS.
-Search loads its public index only on demand. Saved pages and theme use the
-`nightcap.saved` and `nightcap.theme` local-storage keys, never a server account.
-Stored titles render as text and only local safe slugs become links. Blocked
-storage falls back to the current page visit with a visible message. Native
-dialogs manage keyboard focus; reduced motion and print remain supported.
+Build Lab retains its calculations, import checks and browser-local saves.
+Describe its numerical scope and model limits directly, without development
+labels. Loot finder retains its separate read-only refresh and production route.
+This redesign does not alter catalog values, game rules, client pairing or
+hosting configuration.
 
-Run `test_experience.cjs` for history, storage, search races and failure recovery.
-Repeat real-browser responsive/keyboard checks for shell changes, including the
-Equipment directory and long dungeon guides. Exact release evidence lives in
-`docs/releases/wiki-interactive-20261022/`.
-
-## Experimental Build Lab
-
-`build-lab.html` compares two browser-local diagnostic builds at Classic50.
-`build_lab.py` embeds the reviewed projection and public Hunt item stats;
-`assets/build-lab-model.js` is the pure calculation/scheduling model shared with
-Node tests. `build-lab.js` and `build-lab.css` implement the workbench in the
-existing bundled assets. No new hosting paths or external dependencies are needed.
-There are now459HTML pages/466public files and22maintained guides.
-
-Eight source-pinned spells,12native landed value controls, effective stat caps,
-custom resolved abilities, A/B results, item differences and exhaustive priority
-permutations are supported. Full gear/AA/pet derivation, native boss AI and global
-optimality are explicitly outside this first model. Preserve these limits beside
-results and in the guide. Data regeneration: `python -B tools/build_lab_data.py`
-from the repository root; review the source fingerprints instead of silently
-refreshing them. Design and provenance: `docs/build-lab/`.
-
-Saves use `nightcap.build-lab.v1`. Validate imports, class uniqueness, bounds,
-canonical library identities and source values before use; render labels as text.
-Browser tests must include edits recalculating on input, save/reload, invalid and
-valid imports, gear differences applied once, class changes, ability edits,
-optimizer cancellation and320/768/1024/1440 layouts.
+Run `python -B -m unittest test_wiki test_public_language test_refresh` and the
+existing Node tool checks. `test_public_language` checks every built page and
+search record for prohibited readiness language and preserves published URLs,
+article anchors and numeric catalog inputs against a portable release contract.
+Browser review was excluded by the owner for this change; do not claim visual
+or interactive browser results.
 
 ## Verification contract
 

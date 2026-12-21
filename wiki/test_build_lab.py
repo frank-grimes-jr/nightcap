@@ -29,8 +29,8 @@ class BuildLabTests(unittest.TestCase):
         for control in ['lab-optimize','lab-time','lab-save','lab-import','lab-apply-gear','lab-error']:
             self.assertIn(f'id="{control}"',body)
         article = json.loads((build.ROOT/'articles/build-lab.json').read_text())
-        self.assertIn('not a universal optimal rotation',article['body'])
-        self.assertIn('not auto-planned',article['body'])
+        self.assertIn('does not choose spells, equipment or AA', article['body'])
+        self.assertIn('does not derive them from your classes', article['body'])
 
 
 if __name__ == '__main__':

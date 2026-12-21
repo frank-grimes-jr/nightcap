@@ -1,0 +1,29 @@
+{
+  "slug": "kunark-equipment",
+  "title": "Kunark equipment and faction",
+  "summary": "Compare four qualities across 215 item families and plan your next upgrade.",
+  "body": "<p>Check for Type 7 sockets. Choose <a href=\"type-7-augments.html\">Type 7 gems</a> for accessories, armor, shields and other held items.</p><p>Choose the first letter of an item name to see its HP, mana, Healing Amount, Spell Damage, ATK, resists and effects. For a drop search by class, use the <a href=\"loot-finder.html\">Loot Finder</a>.</p><p>See <a href=\"kunark-raids.html#dragon-loot\">Kunark dragon loot</a> for weapons, bags and scales.</p><div class=\"k-links\"><a href=\"kunark-gear-a.html\">A–C</a><a href=\"kunark-gear-d.html\">D–F</a><a href=\"kunark-gear-g.html\">G–I</a><a href=\"kunark-gear-j.html\">J–M</a><a href=\"kunark-gear-n.html\">N–R</a><a href=\"kunark-gear-s.html\">S–T</a><a href=\"kunark-gear-u.html\">U–Z</a></div><p>Compare the <a href=\"kunark-archaeologist.html#rewards\">ten Archaeologist rewards</a> before you choose a quest.</p><h2 id=\"armor\">Armor and effects</h2><p>Look for class armor as you level. Check Venril Sathir for legs, Trakanon for chest pieces and the outdoor dragons for shields. Some upgraded pieces count toward a combat bonus even when their raw stats look similar.</p><ul><li><strong>Healing and mana</strong> — Deepwater Helm and Donal’s Helm of Mourning offer mana preservation. Jaundiced Bone Helm and Elder Spiritist’s Helm offer spell haste.</li><li><strong>Melee and recovery</strong> — Coif of Wrath and Wrapped Leggings of the Berserker carry Vengeance I. Crescent Gi and Incarnadine Breastplate provide regeneration.</li><li><strong>Augments</strong> — Look for a visible Type 22 third socket on selected armor. Use a chest socket for trophy bonuses. <a href=\"item-upgrades.html#trophies\">Train a chest trophy</a>. Check the item’s level and slot restrictions before inserting it.</li></ul><h2 id=\"quests\">Guaranteed Ascended rewards</h2><p>All eight pieces in each of the Dreadscale, Trooper Scale and Scaled Mystic quest lines come Ascended. Veltar’s Shackle of Tynnonium, Rile’s final Skyiron Cudgel, Telcha’s Regal Band of Bathezid and the Queen’s Spirit Wracked Cord do too. A Cord looted directly still rolls its quality.</p><h3>Trooper Scale Pauldron</h3><ol><li>Say <code>pauldron</code> to Xlixinar Arcut in The Overthere to receive a note.</li><li>Get a Diseased Tongue from Pit Fighter Dob. Bring it, the note, a Sapphire and an Opal to Prime Hierophant Vek in East Cabilis.</li><li>Return Vek’s reference and a Banded Mantle to Xlixinar for the Ascended pauldron.</li></ol><p><strong>Making Greenmist?</strong> Keep a Normal Lord of Pain’s Khukri for the recipe. For Crescent Wrist Wraps, hunt Kly believers in Dalnir. Each ordinary roll has a 2% chance.</p><h2 id=\"faction\">Brood of Di’Zok standing</h2><p>Eligible Kunark goblin kills grant 5 Brood standing and cost 5 goblin standing. Herald Telcha grants 15 each with the Brood and Sarnak Collective for a skin or a pair of salts. Her completion bonus remains 500. Warmly begins at 750 and Ally at 1,100, before personal modifiers.</p><p><a href=\"kunark-raids.html\">Raid targets and Veeshan’s Peak</a> · <a href=\"kunark-epics.html\">Epic quests</a> · <a href=\"kunark.html\">Kunark guide</a></p>",
+  "category": "Equipment",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h",
+    "config/kunark-archaeologist/quests.json",
+    "config/kunark-archaeologist/items.json",
+    "config/kunark-archaeologist/world.json",
+    "server-mods/plugins/kunark_archaeologist.pl",
+    "tools/kunark_archaeologist.py",
+    "docs/quests/kunark-archaeologist/production.json",
+    "docs/ops/wiki-changes.md",
+    "config/raid-trophy-tiers.json",
+    "config/type7-drops.json"
+  ],
+  "updated": "2026-12-20"
+}

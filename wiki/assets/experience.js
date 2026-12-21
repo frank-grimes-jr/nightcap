@@ -36,13 +36,13 @@
   function renderSaved() {
     const isSaved = saved.some(item => item.slug === slug);
     saveButton.setAttribute('aria-pressed', String(isSaved));
-    saveButton.textContent = isSaved ? '★ Guide saved' : '☆ Save this guide';
+    saveButton.textContent = isSaved ? 'Page saved' : 'Save page';
     all('[data-saved-count]').forEach(count => { count.textContent = saved.length; });
     const list = one('[data-saved-list]');
     list.replaceChildren();
     if (!saved.length) {
       const empty = document.createElement('p');
-      empty.textContent = 'Your field notes are empty. Open a guide and choose “Save this guide” to keep it here.';
+      empty.textContent = 'No saved pages. Open a guide and select Save page.';
       list.append(empty);
     }
     saved.forEach(item => {
@@ -76,25 +76,13 @@
     saved = exists ? saved.filter(item => item.slug !== slug) : [{ slug, title }, ...saved];
     const persisted = write('nightcap.saved', saved);
     renderSaved();
-    announce(persisted ? (exists ? 'Guide removed from your field notes.' : 'Saved for your next adventure.') : (exists ? 'Removed for this visit only. Browser storage is unavailable.' : 'Saved for this visit only. Browser storage is unavailable.'));
+    announce(persisted ? (exists ? 'Page removed.' : 'Page saved.') : (exists ? 'Removed for this visit only. Browser storage is unavailable.' : 'Saved for this visit only. Browser storage is unavailable.'));
   });
   renderSaved();
   if (!['index', 'search', '404', 'all-pages'].includes(slug)) one('.article-tools').hidden = false;
   const words = one('article').textContent.trim().split(/\s+/).length;
   one('.reading-time').textContent = Math.max(1, Math.ceil(words / 220)) + ' min read';
 
-  const themeButton = one('[data-theme-toggle]');
-  function theme(value) {
-    document.documentElement.dataset.theme = value;
-    themeButton.textContent = value === 'light' ? '☾ Dark mode' : '☼ Light mode';
-    themeButton.setAttribute('aria-pressed', String(value === 'light'));
-  }
-  theme(read('nightcap.theme', 'dark') === 'light' ? 'light' : 'dark');
-  themeButton.addEventListener('click', () => {
-    const value = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    theme(value);
-    if (!write('nightcap.theme', value)) announce('Theme changed for this visit. Browser storage is unavailable.');
-  });
   one('.personal-tools').hidden = false;
 
   const pickers = all('[data-path]');
@@ -185,7 +173,7 @@
     const query = queryInput.value.trim().slice(0, 160);
     results.replaceChildren();
     if (!query) { searchStatus.textContent = 'Try a class, a destination, an item, or a command.'; return; }
-    searchStatus.textContent = 'Searching the handbook…';
+    searchStatus.textContent = 'Searching…';
     try {
       const articles = await loadIndex();
       if (generation !== searchGeneration) return;
@@ -203,7 +191,7 @@
         link.href = article.slug + '.html';
         const name = document.createElement('strong'), meta = document.createElement('small');
         name.textContent = article.title;
-        meta.textContent = article.category + ' · ' + article.status + ' — ' + article.summary;
+        meta.textContent = article.category + ' — ' + article.summary;
         link.append(name, meta);
         li.append(link);
         results.append(li);

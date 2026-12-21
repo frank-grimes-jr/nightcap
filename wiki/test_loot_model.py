@@ -1,6 +1,6 @@
 import sqlite3
 import unittest
-from loot_model import content_passes, drop_probability, quality_outputs, project
+from loot_model import content_passes, drop_probability, quality_outputs, project, EXTRA_STATS
 from loot_capture import FIELDS, SCOPES
 
 
@@ -29,6 +29,83 @@ def entry(item=1, chance=50, multiplier=1, **extra):
 
 
 class LootModelTests(unittest.TestCase):
+    def test_source_class_is_from_npc_and_count_matches_visible_rows(self):
+        raw = capture_fixture()
+        raw['npcs'][0]['class'] = 14
+        for npc_id, class_id in [(2, 14), (3, 13)]:
+            raw['npcs'].append(raw['npcs'][0] | {'id':npc_id, 'class':class_id, 'level':11})
+            raw['spawn_entries'].append(raw['spawn_entries'][0] | {'npcID':npc_id})
+        index, details = project(raw)
+        self.assertEqual(index['items'][0]['sources'], 3)
+        self.assertEqual(index['items'][0]['npc_count'], 2)
+        self.assertEqual([s['npc_class'] for s in details['1']['sources']], [14, 14, 13])
+
+    def test_index_uses_only_public_stats_and_preserves_sign(self):
+        raw = capture_fixture()
+        raw['items'][0].update(awis=10, heroic_wis=4, astr=-2, haste=22, private_note='private')
+        index, details = project(raw)
+        row = index['items'][0]
+        self.assertEqual(index['extra_stats'], EXTRA_STATS)
+        for key in EXTRA_STATS:
+            self.assertEqual(row.get(key, 0), details['1'][key])
+        self.assertEqual(row['astr'], -2)
+        self.assertEqual(row['haste'], 22)
+        self.assertNotIn('asta', row)
+        self.assertNotIn('private_note', row)
+        self.assertNotIn('zone_rates', row)
+
+    def test_best_chance_is_scoped_to_selected_zone(self):
+        raw = capture_fixture()
+        raw['zones'].append(raw['zones'][0] | dict(short_name='other', zoneidnumber=2, ruleset=2))
+        raw['spawns'].append(raw['spawns'][0] | dict(id=2, zone='other'))
+        raw['rules'] = [dict(ruleset_id=2, rule_name='Zone:GlobalLootMultiplier', rule_value='2')]
+        index, details = project(raw)
+        row = index['items'][0]
+        self.assertTrue(index['zone_rates'])
+        self.assertEqual(row['zone_rates'], {'test':50, 'other':75})
+        self.assertEqual(row['best_rate'], 75)
+        self.assertEqual(row['sources'], len(details['1']['sources']))
+
+    def test_scripted_heart_has_no_invented_location(self):
+        raw = capture_fixture()
+        raw.update(era=1)
+        raw['zones'][0].update(zoneidnumber=91,short_name='skyfire')
+        raw['npcs'][0].update(id=91090,loottable_id=1068)
+        raw['tables'][0].update(id=1068)
+        raw['links'][0].update(loottable_id=1068,lootdrop_id=22277,mindrop=1,droplimit=1)
+        raw['entries'][0].update(item_id=17122,lootdrop_id=22277,chance=100)
+        raw['drops'][0].update(id=22277)
+        raw['items'][0].update(id=17122,slots=0,bagslots=2)
+        raw['items'].append(raw['items'][0] | {'id':217122})
+        index,details=project(raw)
+        self.assertEqual(set(details),{'17122'})
+        self.assertEqual(index['items'][0]['dragon_rates'],{91090:100})
+        self.assertEqual(details['17122']['sources'][0]['locations'],[])
+        raw['zones'][0]['zoneidnumber']=90
+        self.assertFalse(project(raw)[1])
+        raw['zones'][0]['zoneidnumber']=91
+        raw['era']=0
+        self.assertFalse(project(raw)[1])
+
+    def test_dragon_material_and_bonus_require_exact_source(self):
+        raw=capture_fixture()
+        raw.update(era=1)
+        raw['zones'][0]['zoneidnumber']=89
+        raw['npcs'][0].update(id=89154,loottable_id=331)
+        raw['spawn_entries'][0]['npcID']=89154
+        raw['tables'][0].update(id=331)
+        raw['links'][0].update(loottable_id=331)
+        raw['items'][0].update(slots=0)
+        raw['items'].extend([raw['items'][0] | {'id':i} for i in [7731,59904]])
+        self.assertEqual(set(project(raw)[1]),{'1'})
+        raw['spawns'][0]['id']=18439
+        index,details=project(raw)
+        self.assertEqual(set(details),{'1','7731','59904'})
+        self.assertAlmostEqual(details['7731']['sources'][0]['rate'][0],20)
+        self.assertAlmostEqual(details['59904']['sources'][0]['rate'][0],20)
+        raw['zones'][0]['zoneidnumber']=90
+        self.assertFalse(project(raw)[1])
+
     def test_peak_roster_uses_saved_public_condition_then_default(self):
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)

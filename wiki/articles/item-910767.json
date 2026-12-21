@@ -1,0 +1,19 @@
+{
+  "slug": "item-910767",
+  "title": "Staff of Pain",
+  "category": "Equipment",
+  "summary": "Quest reward from The Realm of Pain.",
+  "body": "<p>Complete <a href=\"kunark-archaeologist.html#q-8460\">The Realm of Pain</a> to get Staff of Pain. Each character can receive this reward once.</p><h2 id=\"stats\">Base equipment</h2><table><thead><tr><th scope=\"col\">Property</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><th scope=\"row\">Item ID</th><td>910767</td></tr><tr><th scope=\"row\">Type</th><td>1H Blunt</td></tr><tr><th scope=\"row\">Slot</th><td>Primary or Secondary</td></tr><tr><th scope=\"row\">Matching classes</th><td>Monk</td></tr><tr><th scope=\"row\">Race</th><td>All playable races</td></tr><tr><th scope=\"row\">Damage</th><td>11</td></tr><tr><th scope=\"row\">Delay</th><td>21</td></tr><tr><th scope=\"row\">Combat effect</th><td>Nature&#x27;s Wrath at level 46</td></tr><tr><th scope=\"row\">HP</th><td>15</td></tr><tr><th scope=\"row\">AC</th><td>5</td></tr><tr><th scope=\"row\">STR</th><td>10</td></tr><tr><th scope=\"row\">STA</th><td>5</td></tr><tr><th scope=\"row\">DEX</th><td>5</td></tr><tr><th scope=\"row\">FR</th><td>10</td></tr></tbody></table><p>See all ten <a href=\"kunark-archaeologist.html#rewards\">quest rewards</a>.</p>",
+  "status": "Live testing",
+  "sources": [
+    "config/kunark-archaeologist/quests.json",
+    "config/kunark-archaeologist/items.json",
+    "config/kunark-archaeologist/world.json",
+    "server-mods/plugins/kunark_archaeologist.pl",
+    "tools/kunark_archaeologist.py",
+    "docs/releases/equipment-race-policy-20261016/README.md",
+    "docs/quests/kunark-archaeologist/production.json",
+    "docs/ops/wiki-changes.md"
+  ],
+  "updated": "2026-12-20"
+}

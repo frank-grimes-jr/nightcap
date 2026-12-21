@@ -184,11 +184,6 @@ dialog form button { background: var(--tint); border: 1px solid var(--line); bor
 .saved-row button { border: 1px solid var(--line); background: transparent; border-radius: var(--radius); padding: .5rem .75rem; font-size: 11px; }
 .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 40; max-width: calc(100% - 2rem); background: var(--ink); color: var(--canvas); font: 12px/1.5 var(--sans); padding: .75rem 1.25rem; border-radius: 30px; box-shadow: 0 4px 20px #0003; pointer-events: none; }
 .toast:empty { display: none; }
-@media(min-width:1280px) {
-  .guide-page .reading-layout:has(.contents) { grid-template-columns: minmax(0,1fr) 200px; }
-  .guide-page .contents { grid-column: 2; grid-row: 1; position: sticky; top: 100px; max-height: calc(100vh - 125px); overflow-y: auto; }
-  .guide-page article { grid-column: 1; grid-row: 1; }
-}
 @media(max-width:1100px) {
   .layout { grid-template-columns: 200px minmax(0,1fr); }
   .masthead { padding: .8rem 1rem; gap: .75rem; }

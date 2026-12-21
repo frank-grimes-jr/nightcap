@@ -38,8 +38,8 @@ def home(body, articles):
 
 
 def dialogs():
-    return '''<dialog id="quick-search" aria-labelledby="quick-title"><div class="dialog-heading"><h2 id="quick-title">What are you looking for?</h2><button type="button" data-close-dialog aria-label="Close search">✕</button></div>
+    return '''<dialog id="quick-search" aria-labelledby="quick-title"><div class="dialog-heading"><h2 id="quick-title">Search the wiki</h2><button type="button" data-close-dialog aria-label="Close search">✕</button></div>
 <form action="search.html" role="search"><label class="sr-only" for="quick-query">Search guides, items and zones</label><input id="quick-query" name="q" type="search" placeholder="Try multiclass, Befallen, or #zoneforge…" maxlength="160" autocomplete="off"><button type="submit">All results ↗</button></form>
-<p class="dialog-status" id="quick-status" role="status">Search the handbook. Find your next adventure.</p><ul id="quick-results" class="quick-results"></ul><p class="dialog-foot">Tab to a result · Enter to open · Esc to close</p></dialog>
-<dialog id="saved-guides" aria-labelledby="saved-title"><div class="dialog-heading"><h2 id="saved-title">Your saved guides</h2><button type="button" data-close-dialog aria-label="Close saved guides">✕</button></div><p>Keep useful pages close. Saved on this browser, with no account needed.</p><div data-saved-list></div><p id="saved-status" role="status"></p></dialog>
+<p class="dialog-status" id="quick-status" role="status">Enter a topic, item or zone.</p><ul id="quick-results" class="quick-results"></ul><p class="dialog-foot">Tab to a result · Enter to open · Esc to close</p></dialog>
+<dialog id="saved-guides" aria-labelledby="saved-title"><div class="dialog-heading"><h2 id="saved-title">Your saved guides</h2><button type="button" data-close-dialog aria-label="Close saved guides">✕</button></div><p>Saved pages stay in this browser.</p><div data-saved-list></div><p id="saved-status" role="status"></p></dialog>
 <div class="toast" id="wiki-feedback" role="status" aria-live="polite"></div>'''

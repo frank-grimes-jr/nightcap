@@ -76,7 +76,7 @@ class WikiTests(unittest.TestCase):
         self.assertIn('href="zone-hunt.html"', equipment)
         self.assertIn('selectFamilies', (self.out/'assets/search.js').read_text(encoding='utf-8'))
 
-    def test_current_mechanics_and_unreleased_labels(self):
+    def test_current_mechanics_and_internal_provenance(self):
         self.assertIn('<strong>two AA per level-equivalent</strong>',self.articles['multiclass']['body'])
         self.assertIn('<strong>100% to pause normal leveling</strong>',self.articles['multiclass']['body'])
         self.assertIn('98 AA by reaching level 50',self.articles['multiclass']['body'])
@@ -84,10 +84,7 @@ class WikiTests(unittest.TestCase):
         self.assertIn('#aaexp 0–100',self.articles['commands']['body'])
         self.assertNotIn('40%',self.articles['commands']['body'])
         self.assertEqual(self.articles['unreleased']['status'],'Not released')
-        journal=self.articles['unreleased']['body'].split('<h2 id="journal">',1)[1].split('<h2 ',1)[0]
-        self.assertIn('is installed',journal)
-        self.assertNotIn('not installed',journal)
-        self.assertNotIn('design proposal',journal)
+        self.assertIn('adventure-journal.html', self.articles['unreleased']['body'])
         self.assertIn('no merchant resale value',self.articles['zone-hunt']['body'])
         self.assertIn('nighttime-undead restriction applies to equipment only',self.articles['zone-kithicor']['body'])
 
@@ -128,7 +125,7 @@ class WikiTests(unittest.TestCase):
         for item in list(range(960414,960420))+list(range(961010,961013)):
             self.assertIn('does not use the Ember',self.articles['item-'+str(item)]['body'])
         self.assertIn('Delivered once by Camil',self.articles['item-990500']['body'])
-        self.assertIn('balance acceptance remain open',self.articles['camil-vigil']['body'])
+        self.assertIn('delivered once',self.articles['camil-vigil']['body'])
 
     def test_search_index_has_all_articles_without_internal_sources(self):
         index = json.loads((self.out/'search-index.json').read_text(encoding='utf-8'))
@@ -136,39 +133,24 @@ class WikiTests(unittest.TestCase):
         self.assertNotIn('sources',index[0])
         self.assertTrue(all(a['text'] for a in index))
 
-    def test_home_focuses_on_guides_and_progressive_navigation(self):
-        page = (self.out/'index.html').read_text(encoding='utf-8')
-        self.assertNotIn('class="release-digest"',page)
-        self.assertIn('What makes Nightcap different',page)
-        self.assertIn('Change Log',page)
-        for key, _, _, _, slugs in build.experience.PATHS:
-            self.assertIn(f'id="path-{key}"', page)
-            self.assertNotIn(f'id="path-{key}" hidden', page)
-            for slug in slugs:
-                self.assertIn(f'href="{slug}.html"', page)
-
-    def test_features_guides_and_change_log_are_distinct_destinations(self):
+    def test_home_and_features_use_plain_topic_lists(self):
+        home = (self.out/'index.html').read_text(encoding='utf-8')
+        self.assertEqual(home.count('class="wiki-portal"'), 4)
+        self.assertNotIn('data-path=', home)
+        self.assertNotIn('traders-at-dusk.png', home)
+        for slug in ['getting-started','multiclass','combat','items','dungeon-modes','loot-finder']:
+            self.assertIn(slug+'.html', self.pages['index.html'].links)
         features=self.articles['features']['body']
-        self.assertEqual(features.count('class="feature-row"'),15)
         for group in ['custom-adventures','custom-builds','custom-world','custom-tools']:
             self.assertIn(group,self.pages['features.html'].ids)
-        for target in ['dungeon-modes','camil-vigil','zone-hunt','ascension','waypoints','tunnel']:
-            self.assertIn(target+'.html',features)
-        self.assertIn('Raid &amp; Grind dungeons',features)
-        self.assertIn('Custom helmet quests',features)
-        self.assertIn('ashen-compact.html',features)
-        preview=self.articles['unreleased']['body'].split('id="ashen-compact"')[1].split('<h2')[0]
-        self.assertIn('live testing',preview)
-        self.assertIn('acceptance remain open',preview)
-        self.assertNotIn('class="notice"',features)
-        self.assertEqual(self.articles['recent-changes']['title'],'Change Log')
-        self.assertIn('Earlier release detail',self.articles['recent-changes']['body'])
+        for slug in ['dungeon-modes','camil-vigil','ashen-compact','zone-hunt','ascension','waypoints','tunnel']:
+            self.assertIn(slug+'.html',features)
+        for page in self.pages.values():
+            self.assertIn('all-pages.html', page.links)
+            self.assertIn('recent-changes.html', page.links)
         directory=(self.out/'all-pages.html').read_text(encoding='utf-8')
         self.assertNotIn('href="zone-qeytoqrg.html"',directory)
         self.assertIn('href="zones.html"',directory)
-        for name,page in self.pages.items():
-            self.assertIn('recent-changes.html',page.links,name)
-            self.assertIn('all-pages.html',page.links,name)
 
     def test_old_guide_anchors_and_moved_notices_remain_reachable(self):
         import subprocess
@@ -181,7 +163,7 @@ class WikiTests(unittest.TestCase):
             old_ids=set(re.findall(r'\bid="([^"]+)"',old['body']))
             self.assertTrue(old_ids<=set(self.pages[path.stem+'.html'].ids),path.stem)
         for slug in ['multiclass','combat','pets','item-upgrades','getting-started']:
-            self.assertNotIn('thj-behavior-candidate',self.articles[slug]['body'].split('class="archived-update"')[0])
+            self.assertIn('thj-behavior-candidate', self.pages[slug+'.html'].ids)
             self.assertIn(slug+'--thj-behavior-candidate',history)
         self.assertIn('<details class="guide-topic" id="required-bosses">',self.articles['dungeon-modes']['body'])
         self.assertIn('skeleton Lrodd',self.articles['dungeon-modes']['body'])

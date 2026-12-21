@@ -1,0 +1,20 @@
+{
+  "slug": "kunark-war",
+  "title": "Warrior in Kunark",
+  "summary": "Class epic and level 51–60 learning routes for Warrior characters.",
+  "body": "<p><a href=\"kunark-classes.html\">Spells and disciplines</a> · <a href=\"kunark-epics.html\">Epic quests</a></p><p>Get green scales from Severilous or Hoshkar. Get red scales from Talendor or Zordakalicus Ragefire.</p><h2 id=\"vendor\">Tunnel merchant</h2><p><strong>Freya Ironmark</strong> sells 9 Kunark entries at <code>-1618, -349, 3.8</code>. Complete <a href=\"personal-progression.html\">The Road to Kunark</a> on this character. Reopen the class merchant in the East Commonlands tunnel.</p><p>Buy before the listed level if you wish. You must meet the class and level requirements to learn the ability.</p><h2 id=\"epic\">Epic reward</h2><h3>Warrior</h3><p><strong>Jagged Blade of War (Ascended)</strong></p><p>Kargek Redblade in East Freeport. Complete the four-component Red Scabbard combine. Rejoin split blades before exchanging an original.</p><p>Say <code>track jagged blade</code>. For exchanges, say <code>ascend jagged blade</code>.</p><h2 id=\"level-52\">Level 52</h2><ul><li><strong>Evasive Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-53\">Level 53</h2><ul><li><strong>Charge Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-54\">Level 54</h2><ul><li><strong>Mighty Strike Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-55\">Level 55</h2><ul><li><strong>Defensive Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-56\">Level 56</h2><ul><li><strong>Furious Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-57\">Level 57</h2><ul><li><strong>Precision Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-58\">Level 58</h2><ul><li><strong>Fellstrike Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-59\">Level 59</h2><ul><li><strong>Fortitude Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul><h2 id=\"level-60\">Level 60</h2><ul><li><strong>Aggressive Discipline</strong> · combat tome · Merchant · Freya Ironmark (East Commonlands) — Scribe Gralke (The Rathe Mountains)</li></ul>",
+  "category": "Character",
+  "status": "Live testing",
+  "sources": [
+    "docs/qa/kunark/release.md",
+    "docs/qa/kunark/earned.md",
+    "docs/qa/kunark/pacing.md",
+    "docs/qa/kunark/continuity.md",
+    "docs/quests/kunark-epics/README.md",
+    "config/kunark-classes.csv",
+    "docs/releases/kunark-wiki/catalog.json",
+    "server-mods/code/common/kunark_sustain.h",
+    "server-mods/code/common/kunark_roles.h"
+  ],
+  "updated": "2026-12-19"
+}

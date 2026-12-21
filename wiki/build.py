@@ -8,7 +8,6 @@ import re
 import shutil
 import tarfile
 from catalog import catalog_articles
-from augment_candidate import annotate as annotate_augment_candidates
 import experience
 import build_lab
 import loot_finder
@@ -16,7 +15,7 @@ import loot_finder
 ROOT = Path(__file__).resolve().parent
 ORIGIN = 'https://wiki.nightcapgame.org'
 CATEGORIES = ['Getting started', 'Character', 'Equipment', 'Adventuring', 'World', 'Quests', 'Reference']
-ASSET_VERSION = hashlib.sha256(b''.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'clarity.css', 'build-lab.css', 'loot-finder.css', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js'])).hexdigest()[:12]
+ASSET_VERSION = hashlib.sha256(b''.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'clarity.css', 'build-lab.css', 'loot-finder.css', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js', 'simple.css'])).hexdigest()[:12]
 
 
 def plain(value):
@@ -30,7 +29,9 @@ def link(article):
 def load_articles():
     articles = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'articles').glob('*.json'))]
     articles += catalog_articles()
-    articles = annotate_augment_candidates(articles)
+    for row in articles:
+        if row['slug'] in ('items','zones','zone-ecommons'):
+            row['body']='<p><a href="kunark.html">Kunark guide</a> · <a href="kunark-travel.html">Zones and keys</a> · <a href="kunark-equipment.html">Gear comparisons</a></p>'+row['body']
     slugs = set()
     for a in articles:
         if not re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*', a['slug']) or a['slug'] in slugs:
@@ -45,36 +46,32 @@ def load_articles():
     return articles
 
 
-def render(title, description, body, page, category='Reference', status='Reference', updated='2026-10-16', toc=''):
+def render(title, description, body, page, category='Reference', status='Reference', updated='2026-11-13', toc=''):
     e = html.escape
-    nav = [('getting-started', '↗', 'Getting started'), ('multiclass', '✧', 'Classes & AA'), ('combat', '⚔', 'Combat'), ('pets', '◇', 'Pets'),
-           ('equipment', '⚒', 'Gear & upgrades'), ('dungeon-modes', '▤', 'Dungeons'), ('travel', '⌁', 'Travel')]
-    navigation = ''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if slug == page else '')+f'><span aria-hidden="true">{icon}</span>{label}</a>' for slug, icon, label in nav)
-    category_nav = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in [('loot-finder','Loot finder'),('items','Hunt rewards'),('zones','Zone directory'),('build-lab','Build Lab'),('commands','Commands')])
-    section = page if page in ['index','features','recent-changes'] else 'all-pages'
-    tabs = ''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if section==slug else '')+f'>{label}</a>' for slug,label in [('index','Home'),('features','Features'),('all-pages','Guides'),('recent-changes','Change Log')])
-    breadcrumb = '<a href="items.html">Equipment</a>' if category == 'Equipment' and page != 'items' else e(category)
-    badge = f'<span class="badge {"unreleased" if status == "Not released" else ""}">{e(status)}</span>'
+    nav = [('index','Main page'),('kunark','Kunark'),('getting-started','Getting started'),('changes','Changes'),('features','Features'),
+           ('multiclass','Classes and AA'),('combat','Combat'),('pets','Pets'),
+           ('equipment','Equipment'),('dungeon-modes','Dungeons'),('travel','Travel')]
+    navigation = ''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if slug == page else '')+f'>{label}</a>' for slug,label in nav)
+    tools = ''.join(f'<a href="{slug}.html">{label}</a>' for slug,label in [('loot-finder','Loot finder'),('items','Hunt rewards'),('zones','Zones'),('build-lab','Build Lab'),('commands','Commands'),('all-pages','All guides')])
+    section = 'kunark' if page.startswith('kunark') or page == 'personal-progression' else page if page in ['index','features','changes','recent-changes'] else 'all-pages'
+    tabs = ''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if section == slug else '')+f'>{label}</a>' for slug,label in [('index','Main page'),('kunark','Kunark'),('changes','Changes'),('features','Features'),('all-pages','Guides'),('recent-changes','Change Log')])
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · Nightcap Wiki</title><meta name="description" content="{e(description, quote=True)}">
-<meta name="theme-color" content="#102b25"><link rel="canonical" href="{ORIGIN}/{page+'.html' if page != 'index' else ''}">
+<meta name="theme-color" content="#f6f6f6"><link rel="canonical" href="{ORIGIN}/{page+'.html' if page != 'index' else ''}">
 <link rel="icon" href="assets/moon.svg"><link rel="stylesheet" href="assets/wiki.css?v={ASSET_VERSION}"><script src="assets/search.js?v={ASSET_VERSION}" defer></script></head>
 <body data-page="{page}" class="{'home-page' if page == 'index' else 'guide-page'}"><a class="skip" href="#content">Skip to content</a><progress class="reading-progress" max="100" value="0" aria-label="Reading progress" hidden></progress>
-<header class="masthead"><a class="brand" href="index.html"><span class="moon" aria-hidden="true">☾</span><span>NIGHTCAP<small>THE OFFICIAL WIKI</small></span></a>
-<form class="search" action="search.html" role="search"><label class="sr-only" for="wiki-search">Search the wiki</label><input type="search" id="wiki-search" name="q" placeholder="Search guides, zones, items…" maxlength="160"><button type="submit">Search</button></form><button class="quick-trigger" type="button" data-open-search hidden>Quick search <kbd>/</kbd></button>
-<a class="player-site" href="https://play.nightcapgame.org/">Player site <span aria-hidden="true">↗</span><small>Approved players</small></a></header>
-<div class="layout"><aside class="sidebar"><details class="navigation" open><summary>Wiki navigation</summary><nav aria-label="Wiki">{navigation}</nav>
-<div class="sidebar-categories"><p class="side-label">TOOLS &amp; DIRECTORIES</p><nav aria-label="Tools and directories">{category_nav}</nav></div></details>
-<div class="personal-tools" hidden><button type="button" data-open-saved>☆ Saved guides <span data-saved-count>0</span></button><button type="button" data-theme-toggle aria-pressed="false">☼ Light mode</button></div>
-<div class="era-note"><span class="side-label">THE CURRENT CHAPTER</span><strong>Classic, reimagined.</strong><span>Level cap 50 · Three classes</span><span>Solo preferred. Friends welcome.</span><a href="features.html">Discover Nightcap →</a></div></aside>
+<header class="masthead"><a class="brand" href="index.html"><span class="moon" aria-hidden="true">☾</span><span>Nightcap<small>Wiki</small></span></a>
+<form class="search" action="search.html" role="search"><label class="sr-only" for="wiki-search">Search the wiki</label><input type="search" id="wiki-search" name="q" placeholder="Search the wiki" maxlength="160"><button type="submit">Search</button></form><button class="quick-trigger" type="button" data-open-search hidden>Quick search <kbd>/</kbd></button>
+<a class="player-site" href="https://play.nightcapgame.org/">Player site</a></header>
+<div class="layout"><aside class="sidebar"><details class="navigation" open><summary>Navigation</summary><nav aria-label="Wiki">{navigation}</nav>
+<div class="sidebar-categories"><p class="side-label">Tools</p><nav aria-label="Tools and directories">{tools}</nav></div></details>
+<div class="personal-tools" hidden><button type="button" data-open-saved>Saved pages <span data-saved-count>0</span></button></div></aside>
 <div class="page"><nav class="page-tabs" aria-label="Wiki sections">{tabs}</nav>
-<main id="content" tabindex="-1"><div class="breadcrumb"><a href="index.html">Nightcap Wiki</a><span aria-hidden="true"> / </span>{'Features' if page=='features' else 'Change Log' if page=='recent-changes' else breadcrumb}</div>
-<div class="title-row"><h1>{e(title)}</h1>{badge}</div><p class="subtitle">{e(description)}</p><div class="article-tools" hidden><button type="button" data-save-page aria-pressed="false">☆ Save this guide</button><span class="reading-time"></span></div>
-{('<aside class="notice">This feature is built but not released. The details below describe the candidate.</aside>' if status == 'Not released' else '')}
+<main id="content" tabindex="-1"><div class="title-row"><h1>{e(title)}</h1></div><p class="subtitle">{e(description)}</p><div class="article-tools" hidden><button type="button" data-save-page aria-pressed="false">Save page</button><span class="reading-time"></span></div>
 <div class="reading-layout">{toc}<article>{body}</article></div>
-<div class="article-meta">Reviewed <time datetime="{updated}">{updated}</time> · Official Nightcap guide · <a href="about.html#corrections">Report a correction</a></div></main>
-<footer><span>☾ One more adventure before the lights go out.</span><a href="about.html">About &amp; content policy</a><a href="#content">Back to top ↑</a></footer></div></div>{experience.dialogs()}</body></html>'''
+<div class="article-meta"><a href="about.html#corrections">Report a correction</a></div></main>
+<footer><a href="about.html">About this wiki</a><a href="recent-changes.html">Change Log</a><a href="#content">Back to top</a></footer></div></div>{experience.dialogs()}</body></html>'''
 
 
 def build():
@@ -90,15 +87,20 @@ def build():
         shutil.copyfile(ROOT / 'assets' / name, out / 'assets' / name)
     # Keep the existing public asset allowlist: bundle the two small browser features.
     (out/'assets/search.js').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js']))
-    (out/'assets/wiki.css').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'build-lab.css', 'loot-finder.css', 'clarity.css']))
+    (out/'assets/wiki.css').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'build-lab.css', 'loot-finder.css', 'clarity.css', 'simple.css']))
     for a in articles:
         headings = [(m[0] or m[2],m[1] or m[3]) for m in re.findall(r'<h2 id="([^"]+)">(.+?)</h2>|<details class="guide-topic" id="([^"]+)"><summary>(.+?)</summary>',a['body'])]
-        toc = '<nav class="contents" aria-label="On this page"><strong>On this page</strong><ol>'+''.join(f'<li><a href="#{id}">{title}</a></li>' for id,title in headings[:6])+'</ol>'+('<details><summary>More topics</summary><ol>'+''.join(f'<li><a href="#{id}">{title}</a></li>' for id,title in headings[6:])+'</ol></details>' if len(headings)>6 else '')+'</nav>' if len(headings)>1 else ''
+        toc = ''
+        if len(headings) > 1:
+            links = ''.join(f'<li><a href="#{anchor}">{html.escape(plain(title))}</a></li>'
+                            for anchor, title in headings)
+            toc = ('<details class="contents"><summary>On this page</summary>'
+                   '<nav aria-label="On this page"><ol>' + links + '</ol></nav></details>')
         if a['slug'] in ['features','recent-changes']:
             toc = ''
         body = a['body']
         if a['slug'] == 'index':
-            body = experience.home(body, {item['slug']: item for item in articles})
+            # Home is a static topic directory, with no hidden reading paths.
             toc = ''
         if a['slug'] == 'build-lab':
             body = build_lab.render() + body
@@ -119,8 +121,8 @@ def build():
     (out / 'all-pages.html').write_text(render('Guides', 'Find instructions by topic. Use the item and zone directories for individual rewards.', listing, 'all-pages'), encoding='utf-8')
     search_body = '<p id="search-status" role="status" aria-live="polite">Enter a name, command, or topic in the search above.</p><ol id="search-results" class="article-list"></ol><noscript><p>Search needs JavaScript. Browse <a href="all-pages.html">all articles</a>, the <a href="zones.html">zone directory</a> or <a href="items.html">item index</a> instead.</p></noscript>'
     (out / 'search.html').write_text(render('Search the wiki', 'Find a guide, a destination, or your next piece of gear.', search_body, 'search'), encoding='utf-8')
-    (out / '404.html').write_text(render('Page not found', 'This trail does not lead to an article.', '<p>Try the search above, <a href="all-pages.html">browse all articles</a>, or return to the <a href="index.html">main page</a>.</p>', '404'), encoding='utf-8')
-    index = [{k:a[k] for k in ['slug', 'title', 'summary', 'category', 'status']} | {'keywords':a.get('keywords', []), 'text':re.sub(r'\s+', ' ', plain(a['body']))} for a in articles]
+    (out / '404.html').write_text(render('Page not found', 'The requested page is unavailable.', '<p>Try the search above, <a href="all-pages.html">browse all articles</a>, or return to the <a href="index.html">main page</a>.</p>', '404'), encoding='utf-8')
+    index = [{k:a[k] for k in ['slug', 'title', 'summary', 'category']} | {'keywords':a.get('keywords', []), 'text':re.sub(r'\s+', ' ', plain(a['body']))} for a in articles]
     (out / 'search-index.json').write_text(json.dumps(index, ensure_ascii=False), encoding='utf-8')
     urls = [ORIGIN + ('/' if p.name == 'index.html' else '/' + p.name) for p in sorted(out.glob('*.html')) if p.stem not in ['404', 'search']]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>', encoding='utf-8')

@@ -97,13 +97,13 @@
   $('encounter-form').addEventListener('submit',e=>e.preventDefault());
   function updateEncounter() {
     invalidateSearch();
-    if(!$('encounter-form').checkValidity()){error('Complete the valid test conditions.');return;}
-    const next=copy(state);root.querySelectorAll('[data-encounter]').forEach(el=>{next.encounter[el.dataset.encounter]=Number(el.value);});commit(next,'Both builds now use the updated test conditions.');
+    if(!$('encounter-form').checkValidity()){error('Complete the valid fight settings.');return;}
+    const next=copy(state);root.querySelectorAll('[data-encounter]').forEach(el=>{next.encounter[el.dataset.encounter]=Number(el.value);});commit(next,'Both builds now use the updated fight settings.');
   }
   $('encounter-form').addEventListener('input',updateEncounter);
   $('encounter-form').addEventListener('change',updateEncounter);
   $('copy').addEventListener('click',()=>{const next=copy(state);next.builds[1-active]=copy(current());next.builds[1-active].name=current().name+' copy';commit(next,'Copied the active build. Change one input to compare its effect.');});
-  $('save').addEventListener('click',()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));$('status').textContent='Both builds and test conditions saved on this browser.';}catch(e){$('status').textContent='Browser storage is unavailable. Use Export / import to keep your setup.';}});
+  $('save').addEventListener('click',()=>{try{localStorage.setItem(storageKey,JSON.stringify(state));$('status').textContent='Both builds and fight settings saved on this browser.';}catch(e){$('status').textContent='Browser storage is unavailable. Use Export / import to keep your setup.';}});
   $('share').addEventListener('click',()=>{$('transfer-text').value=JSON.stringify(state,null,2);$('import-status').textContent='';$('transfer').showModal();});
   $('close-transfer').addEventListener('click',()=>$('transfer').close());
   $('import').addEventListener('click',()=>{try{const next=M.decode($('transfer-text').value,data.spells);if(commit(next,'Imported both builds. Save to keep them on this browser.')){$('transfer').close();cancelEdit();}}catch(e){$('import-status').textContent='Could not load setup: '+e.message;}});
@@ -123,14 +123,14 @@
     root.querySelectorAll('[data-action]').forEach(el=>{a[el.dataset.action==='cost'?'mana':el.dataset.action]=Number(el.value);});
     if(a.kind!=='dot')a.ticks=0;
     const next=copy(state),list=next.builds[active].actions,index=list.findIndex(v=>v.id===editing);if(index>=0)list[index]=a;else list.push(a);
-    if(commit(next,'Resolved ability updated. Verify its inputs against your own combat measurements.'))cancelEdit();
+    if(commit(next,'Resolved ability updated. Use damage and healing after modifiers.'))cancelEdit();
   });
   $('optimize').addEventListener('click',async()=>{
-    const token=++searchToken,which=active,before=results[active];$('optimize').disabled=true;$('optimize').textContent='Testing orders…';
-    const result=await M.optimize(copy(current()),state.encounter,{cancelled:()=>token!==searchToken,progress:n=>{$('search-status').textContent=`Tested ${n} priority orders…`;}});
+    const token=++searchToken,which=active,before=results[active];$('optimize').disabled=true;$('optimize').textContent='Comparing orders…';
+    const result=await M.optimize(copy(current()),state.encounter,{cancelled:()=>token!==searchToken,progress:n=>{$('search-status').textContent=`Compared ${n} priority orders…`;}});
     if(!result||token!==searchToken)return;
     state.builds[which]=result.build;render();$('optimize').disabled=false;$('optimize').textContent='Find best priority order';
-    $('search-status').textContent=`Tested ${result.tested} orders. Best found: ${fmt(result.result.dps,1)} DPS (${fmt(result.result.dps-before.dps,1)} change). Survival first, damage second. Healing priority stays fixed; this does not search spell subsets, gear, AA choices or waiting strategies.`;
+    $('search-status').textContent=`Compared ${result.tested} orders. Best found: ${fmt(result.result.dps,1)} DPS (${fmt(result.result.dps-before.dps,1)} change). Survival first, damage second. Healing priority stays fixed; this does not search spell subsets, gear, AA choices or waiting strategies.`;
   });
   $('time').addEventListener('input',timeline);
   function gearOptions() {
