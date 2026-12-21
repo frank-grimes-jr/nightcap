@@ -74,6 +74,11 @@ class ChangesTests(unittest.TestCase):
                     expected = expected.replace(b'with60/30/8/2quality weights',
                                                 b'with 60%, 30%, 8% and 2% chances by quality')
                 actual = content(current / 'dist' / path.name)
+                # Once both releases include Type 7 pages, compare the complete
+                # articles, including gem and trophy sections, without stripping.
+                if (previous / 'dist/type-7-augments.html').is_file():
+                    self.assertEqual(expected, actual, path.name)
+                    continue
                 if 'type-7-augments' in self.index:
                     if path.stem in {f'item-{n}' for n in range(963200, 963216)}:
                         self.assertIn(f'item-{int(path.stem[5:]) + 96}.html'.encode(), actual)

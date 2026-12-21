@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "cases": [
+    "base rewards, failures and returned tools match, including Mithaniel Marr girdle",
+    "ascended rewards, failures and returned tools match, including Mithaniel Marr girdle",
+    "full-catalog forward: only output entries changed",
+    "duplicate forward rejected without mutation",
+    "base rewards, failures and returned tools match, including Mithaniel Marr girdle",
+    "inverse restores every captured row exactly",
+    "recipe drift rejected atomically",
+    "output count drift rejected atomically",
+    "unowned item stat drift rejected atomically",
+    "recipe membership drift rejected atomically",
+    "new external component dependency rejected atomically",
+    "new task dependency rejected atomically",
+    "schema drift rejected atomically",
+    "trigger rejection rejected atomically"
+  ],
+  "recipes": 1041,
+  "entries": 8820,
+  "items": 1888,
+  "production_changed": false
+}
