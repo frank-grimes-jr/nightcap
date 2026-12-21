@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-21",
-  "reviewed_revision": "3a38a4e01e69e2b74e741d13e7b0e734cf251041",
+  "reviewed_revision": "0476ba49d494c5c166aaf4fe73f7d721544e5d00",
   "source_paths": [
     "server-mods/",
     "eq-client-dll/",
@@ -24,7 +24,16 @@
     "assets/",
     "CHANGES.md",
     "AGENTS.md",
-    "wiki/README.md"
+    "wiki/README.md",
+    "wiki/library*.py",
+    "wiki/library-nginx.conf",
+    "wiki/nightcap-wiki-library.*",
+    "wiki/library.html",
+    "wiki/systems.py",
+    "wiki/assets/library.*",
+    "wiki/assets/search.js",
+    "wiki/assets/experience.js",
+    "wiki/build.py"
   ],
   "scope": "Integrated game source 894b67622 plus published wiki revisions through 4b1f12865. See docs/ops/wiki-history.md and its receipt. Check new source and deployments independently. Review Changes, Features, home, Change Log, Commands, affected guides and catalogs together.",
   "supplemental_evidence": [
@@ -103,6 +112,7 @@
     "Reviewed the integrated cultural armor change f8b3eb49a through ad77650f7, including production activation and independent PEQ comparison. See docs/releases/cultural-armor-20261221/production.json and wiki-review.json. Staged Tradeskills, Equipment, Features, Changes, Home, Change Log, page list and search on the 950-file Dragonstone base. No catalog, zone, item stat, command or loot changes. Public publication and owner in-game acceptance remain open.",
     "Cultural armor progression reviewed through 840c34f3340c1493ed0076aa9ef2c9720bf815f3. OVH verified. See docs/items/cultural-sets/wiki-review.json. Staged seven changed files against 20261221-loot-filters-v2. Keep the independent newer Loot Finder code. No commands or static item or zone pages changed. Owner acceptance and public guide release remain open.",
     "Kunark cultural access review through aa1cbeff22c7791b9885cd8a86787f1fd1a3314a. Production verified. See docs/items/cultural-access/wiki-review.json. Verified seven changed outputs over the staged progression guide. No new commands or static item families. Keep the independent Loot Finder source. Owner acceptance and publication pending.",
-    "Kunark cultural tuning review through 3a38a4e01e69e2b74e741d13e7b0e734cf251041. Production verified. See docs/items/cultural-tuning/wiki-review.json. Verified seven changed outputs over the staged crafting guide. No new commands or static item families. Keep the independent Loot Finder source. Owner acceptance and publication pending."
+    "Kunark cultural tuning review through 3a38a4e01e69e2b74e741d13e7b0e734cf251041. Production verified. See docs/items/cultural-tuning/wiki-review.json. Verified seven changed outputs over the staged crafting guide. No new commands or static item families. Keep the independent Loot Finder source. Owner acceptance and publication pending.",
+    "Wiki feature branch through 0476ba49d494c5c166aaf4fe73f7d721544e5d00 integrates the verified 1cc70f254 release with the newer public Loot Finder source and restored historical test contract. Checked the 16 guides, directory, Home, Features, Changes, Recent changes, quick and full search and refreshed catalog against the tuned guide stage. The reward generators add search metadata only. No commands, static item values, zones or gameplay rules changed. All 944 armor rows matched the capture and all 279 tuned changes matched the release. See docs/ops/wiki-library.md for validation, the Build Lab audit gap and the pending public service and site."
   ]
 }
