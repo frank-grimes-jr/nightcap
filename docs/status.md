@@ -1,8 +1,12 @@
-## December 21, 2026 - Cultural armor stat tuning
+## December 21, 2026 - Cultural armor stat tuning live on OVH
 
-[Phase 3](items/cultural-tuning/README.md) passed private SQL, native
-checks and independent comparison and inventory review. Two reproduced
-zone builds match. OVH activation, owner QA and wiki publication pending.
+[Production receipt](items/cultural-tuning/production.json) for main
+9716349cf verified. The empty-realm rollout reopened at 13:40:23 UTC.
+The stopped backup, protected state, item cache and all 15 workers
+passed. Recapture confirmed 279 item edits, 168 active drop paths and 944
+craftable items. The paired zone includes the three conditional robe bonuses.
+No recipe, client or LocalDev change. [Owner QA](items/cultural-tuning/README.md)
+and publication of the staged guide remain open.
 
 ## December 21, 2026 - Cultural crafting access and chest sockets live on OVH
 

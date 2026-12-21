@@ -41,3 +41,13 @@ The original dungeon source check trusted the reported NPC. A mutated source on 
 Reproduce with tools/cultural_tuning.py and tools/rehearse_cultural_tuning.py against the private before/db.json.gz fixture in E:/EQ_Local_Dev/artifacts/cultural-tuning-1221. The same directory retains capture, routes, extraction, creation and native build inputs. Run tools/report_cultural_tuning.py and tools/tests/test_cultural_tuning.py. Reuse the earlier access fixture with test_cultural_access.py --native and run test_cultural_sets.py and test_cultural_armor.py. Compare [rehearsal](rehearsal.json), [build](build.json), [reviews](reviews.json) and [wiki](wiki-review.json).
 
 Use the verified Phase 2 image and cache baseline. Pair the new zone with [forward SQL](forward.sql) and rebuilt shared items. Stop admissions only when empty, drain, stop the game, verify a full backup and compare protected state. Before opening verify exact cache projection, postimages, zone hashes, services, market and saved state. The [inverse](rollback.sql) is for a stopped pre-admission recovery with the previous zone. After reopening preserve all player activity and use a reviewed forward correction. No client change. No LocalDev activation. Owner gameplay acceptance, broad faith checks and matched combat trials remain separate.
+
+## OVH verification
+
+Main 9716349cf reopened at 13:40:23 UTC on December 21 after a verified
+stopped backup. No players were disconnected. The 15 workers, cache,
+market and 49 groups of protected state passed. A fresh capture checked
+1,933 items across all 285 fields. It confirmed exactly 279 changed items
+and 681 changed values. The 168 peer paths remained available.
+The signed client, recipes and sockets stayed unchanged. See the
+[production receipt](production.json). Owner gameplay QA and guide publication remain open.
