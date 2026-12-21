@@ -1,4 +1,5 @@
 #include "common/type7_drops.h"
+#include "cultural_sets.h"
 #include "zone/zone_hunt.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2004 EQEMu Development Team (http://eqemu.org)
@@ -69,6 +70,7 @@ void Client::CalcBonuses()
 	NightcapRaidAug::Refresh(*this);
 	memset(&itembonuses, 0, sizeof(StatBonuses));
 	CalcItemBonuses(&itembonuses);
+	CulturalArmor::Apply(itembonuses, GetDeityBit(), CulturalArmor::Count(*this), GetLevel());
 	CalcHeroicBonuses(&itembonuses);
 	CalcEdibleBonuses(&itembonuses);
 	CalcSpellBonuses(&spellbonuses);

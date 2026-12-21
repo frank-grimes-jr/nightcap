@@ -1,5 +1,6 @@
 #include "common/rulesys.h"
 #include "nightcap_progression.h"
+#include "cultural_sets.h"
 #include "zone/dungeon_service.h"
 #include "zone/earned_titles.h"
 #include "common/warhelm_policy.h"
@@ -4504,6 +4505,12 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 		else {
 			if (GetHPRatio() < 16 && previous_hp_ratio >= 16) {
 				TryDeathSave();
+			}
+			if (IsClient() && damage > 0 && spell_id == SPELL_UNKNOWN && !FromDamageShield && !iBuffTic &&
+				attacker && attacker->IsNPC() && !attacker->IsPet() && !attacker->IsTempPet() &&
+				skill_used != EQ::skills::SkillArchery && skill_used != EQ::skills::SkillThrowing &&
+				CulturalArmor::Valor(*CastToClient(), Timer::GetCurrentTime(), [](int pct) { return zone->random.Roll(pct); })) {
+				Message(Chat::LightBlue, "Mithaniel Marr's valor restores your health.");
 			}
 		}
 

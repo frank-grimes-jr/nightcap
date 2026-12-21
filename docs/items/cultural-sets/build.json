@@ -1,0 +1,12 @@
+{
+  "baseline": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+  "outputs": {
+    "zone": "f5f6c3d8792978e8aff65c45525d18f47a6ba3c5c0b597eaf0125ff31907c0a4"
+  },
+  "inputs": {
+    "zone/attack.cpp": "92f565e1c48a5762f754bdc9434194591d5794c7e3bc927c996c955b47854436",
+    "zone/bonuses.cpp": "55ea2b976978026810027ef2125563d25865888089cd091bab1e1baefd46110a",
+    "zone/cultural_sets.h": "36fec267ce99f561aaf2afc0cf533351023651c9db4b7031eb6c5604be7e70d2",
+    "zone/cultural_catalog.h": "5e1e9aa598122fb14730b33df1d3eb1e60eb78bfb661a62521451d8338f1a624"
+  }
+}
