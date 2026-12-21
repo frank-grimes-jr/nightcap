@@ -1,10 +1,12 @@
 # Nightcap engineering
 
+**[Present the full story](https://frank-grimes-jr.github.io/nightcap/case.html#tour)** · 56 slides from the engineering journey through the end-to-end flow, feature handoffs and team discussion. Use the arrow keys to advance or go back. Press **R** to jump to a QA stop.
+
 **[Engineering evolves. So should your AI-DLC.](https://frank-grimes-jr.github.io/nightcap/)** · [End-to-end flow](https://frank-grimes-jr.github.io/nightcap/flow.html) · [Journey poster](docs/journey.pdf)
 
 Follow the Nightcap project from early manual work to skills, MCP lookups, a coordinator and independent specialists. Git evidence and owner recollection are labeled separately.
 
-**[Feature walkthrough · Prismatic Dragonstones](https://frank-grimes-jr.github.io/nightcap/case.html)** · [Start presentation](https://frank-grimes-jr.github.io/nightcap/case.html#present) · [Interactive swimlanes](https://frank-grimes-jr.github.io/nightcap/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
+**[Feature walkthrough · Prismatic Dragonstones](https://frank-grimes-jr.github.io/nightcap/case.html)** · [Present walkthrough only](https://frank-grimes-jr.github.io/nightcap/case.html#present) · [Interactive swimlanes](https://frank-grimes-jr.github.io/nightcap/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
 
 Follow the original crafting question through agent assignments, balance tests, a rollback and the release. Player acceptance is tracked separately.
 

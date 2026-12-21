@@ -1,6 +1,7 @@
 window.swimlanePlan={
  title:'Prismatic Dragonstones',
  edition:'Nightcap · December 20–21, 2026',
+ lesson:'Before tuning the reward, verify that the test characters actually have the required classes. Make that check part of the next study and keep player acceptance open until someone observes the result.',
  note:'You approved the build and production release in step 02. Player acceptance was still open at the December 21 review.',
  // ID, walkthrough step, lane, short label, trigger, response, optional marker.
  events:[

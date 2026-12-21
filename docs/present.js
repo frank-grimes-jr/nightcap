@@ -23,15 +23,21 @@
   <div class="screen">
    <div class="deck-top">
     <div class="deck-brand"><span></span><strong></strong></div>
+    <div class="deck-parts" role="group" aria-label="Jump to part" hidden>
+     <button><b>1</b>Journey</button><i aria-hidden="true">→</i>
+     <button><b>2</b><span><span class="long">End-to-end </span>Flow</span></button><i aria-hidden="true">→</i>
+     <button><b>3</b>Walkthrough</button>
+    </div>
     <div class="deck-options">
      <button id="overview" aria-pressed="false" title="Switch diagram view (M)">Full map</button>
      <button id="expand" title="Toggle full screen (F)">Full screen</button>
-     <button id="leave" title="Return to this event in the walkthrough (Esc)">Exit ×</button>
+     <button id="leave" title="Exit presentation (Esc)">Exit ×</button>
     </div>
    </div>
    <div class="deck-chapters" role="group" aria-label="Jump to chapter"></div>
    <div class="deck-body">
     <div class="deck-figure" aria-label="Highlighted swimlane diagram">
+     <div class="story-panel" hidden></div>
      <div class="deck-graphic"></div>
     </div>
     <div class="deck-script" aria-live="polite" aria-atomic="true">
@@ -46,9 +52,9 @@
     <button id="jump-stop" title="Jump to the next QA stop (R)">↺ Next QA stop</button>
     <span class="deck-hint">← → Navigate &nbsp; · &nbsp; Esc Exit</span>
     <div class="deck-controls">
-     <button id="deck-back" title="Previous handoff (←)">← Back</button>
+     <button id="deck-back" title="Previous slide (←)">← Back</button>
      <span id="deck-count"></span>
-     <button id="deck-next" title="Next handoff (→)">Next →</button>
+     <button id="deck-next" title="Next slide (→)">Next →</button>
     </div>
    </div>
   </div>`
@@ -58,17 +64,68 @@
  find('.deck-brand span').textContent=tour.context
  find('.deck-brand strong').textContent=plan.title
  const diagram=find('.deck-graphic')
- const steps=chapters.map((a,i)=>{
-  const btn=document.createElement('button')
-  const label=document.createElement('span')
-  label.textContent=a.lastChild.textContent
-  btn.append(pad(i+1),label)
-  btn.setAttribute('aria-label','Chapter '+(i+1)+' · '+label.textContent)
-  btn.onclick=()=>go(slides.find(s=>s.step===i+1).index)
-  find('.deck-chapters').append(btn)
-  return btn
- })
+ const panel=find('.story-panel')
+ const tabs=find('.deck-chapters')
+ const parts=[...deck.querySelectorAll('.deck-parts button')]
+ const caseStarts=chapters.map((a,i)=>slides.find(s=>s.step===i+1))
  let current=0,overview=false,startedFullscreen=false,chart,field,side,trace
+ let story,items=slides,lastPart
+ const whole=()=>items!==slides
+ const visit=s=>{overview=false;go(items.indexOf(s))}
+ function showParts(s){
+  const part=s.section||'case'
+  const intro=s.section!==undefined
+  const full=whole()
+  const label=full?part:'walkthrough'
+  if(lastPart!==label){
+   lastPart=label
+   overview=false
+   if(full)deck.dataset.part=part
+   else delete deck.dataset.part
+   find('.deck-parts').hidden=!full
+   find('.deck-brand').hidden=full
+   deck.setAttribute('aria-label',full?window.journey.name+' · Full engineering story':plan.title+' presentation')
+   parts.forEach((button,i)=>{
+    if(!full)return
+    const section=story.sections[i]
+    button.onclick=()=>visit(section)
+    if(section.section===part)button.setAttribute('aria-current','step')
+    else button.removeAttribute('aria-current')
+   })
+   tabs.replaceChildren()
+   const group=part==='case'?caseStarts:story.chapters[part]
+   group.forEach((entry,i)=>{
+    const btn=document.createElement('button')
+    const name=entry.tab||chapter(entry)
+    const number=part==='flow'?entry.decision?'Gate':entry.id.slice(-2):pad(i+1)
+    btn.textContent=number
+    if(part!=='flow'){
+     const span=document.createElement('span')
+     span.textContent=name
+     btn.append(span)
+    }
+    btn.title=entry.title
+    btn.setAttribute('aria-label',part==='case'?'Chapter '+(i+1)+' · '+name:number+' · '+name)
+    if(entry.decision)btn.className='gate'
+    btn.onclick=()=>visit(entry)
+    tabs.append(btn)
+   })
+  }
+  const position=intro?(story.chapters[part]?.indexOf(s)??-1):s.step-1
+  Array.from(tabs.children).forEach((btn,i)=>{
+   if(i===position)btn.setAttribute('aria-current','step')
+   else btn.removeAttribute('aria-current')
+   btn.classList.toggle('past',i<position)
+  })
+  panel.hidden=!intro
+  diagram.hidden=intro
+  find('.deck-figure').setAttribute('aria-label',intro?s.title:'Highlighted swimlane diagram')
+  const mapButton=find('#overview')
+  mapButton.hidden=['case','journey','discussion'].includes(s.id)
+  mapButton.textContent=overview?'Focus':'Full map'
+  mapButton.setAttribute('aria-pressed',String(overview))
+  deck.classList.toggle('wide-map',overview)
+ }
  const tiles=new Map()
  function shape(name,attrs,parent){
   const el=document.createElementNS(ns,name)
@@ -105,9 +162,8 @@
    a.removeAttribute('data-event')
    a.removeAttribute('aria-current')
    a.setAttribute('class','deck-node')
-   a.setAttribute('href','#present-'+s.id)
    a.setAttribute('tabindex','-1')
-   a.onclick=e=>{e.preventDefault();overview=false;go(s.index)}
+   a.onclick=e=>{e.preventDefault();visit(s)}
   }
   // A short heading stays within the focused view even when the approval line spans chapters.
   field.querySelectorAll(':scope > text').forEach(t=>{
@@ -115,8 +171,8 @@
   })
  }
  function frame(){
-  if(!chart||!deck.open)return
-  const s=slides[current]
+  if(!chart||!deck.open||diagram.hidden)return
+  const s=items[current]
   const ratio=diagram.clientWidth/Math.max(1,diagram.clientHeight)
   const columns=overview?8:diagram.clientWidth<480?3:Math.min(5,Math.max(3,Math.round((720*ratio-160)/176)))
   const start=Math.max(0,Math.min(8-columns,s.step-1-Math.floor(columns/2)))
@@ -164,23 +220,41 @@
   return roles[n.lane]
  }
  function paint(){
-  const s=slides[current]
-  const rework=s.sources.some(n=>n.kind==='failure')
+  const s=items[current]
   const stop=s.kind==='failure'
-  const tag=stop?'QA stop · Discuss':rework?'Rework · Back to Codex':s.kind==='decision'?'Owner decision':
-   s.kind==='open'?'Open check':s.kind==='fallback'?'Tool unavailable':s.kind==='redo'?'Evidence rework':
-   tour.parallel.includes(s.id)?'Parallel review':current?'Handoff':'Original request'
-  deck.dataset.tone=stop||rework||s.kind==='redo'?'red':s.kind==='decision'||s.kind==='open'?'gold':'teal'
+  showParts(s)
   deck.dataset.current=s.id
   deck.dataset.stop=String(stop)
-  deck.classList.toggle('wide-map',overview)
-  steps.forEach((btn,i)=>{
-   if(i===s.step-1)btn.setAttribute('aria-current','step')
-   else btn.removeAttribute('aria-current')
-   btn.classList.toggle('past',i<s.step-1)
-  })
-  find('.deck-tag').textContent=pad(s.step)+' · '+chapter(s)+'   /   '+tag
+  find('.deck-script').scrollTop=0
+  if(!overview)find('.deck-body').scrollTo(0,0)
+  if(current===0&&document.activeElement===find('#deck-back'))find('#deck-next').focus({preventScroll:true})
+  find('#deck-back').disabled=current===0
+  const next=items[current+1]
+  find('#deck-next').textContent=!next?'Finish ✓':stop?'Show rework →':
+   next.id==='flow'?'Start flow →':next.id==='case'?'Start case →':next.id==='discussion'?'Discuss →':'Next →'
+  find('#deck-count').textContent=pad(current+1)+' / '+items.length
+  find('#jump-stop').textContent=stops.some(n=>items.indexOf(n)>current)?'↺ Next QA stop':'↺ First QA stop'
   find('#deck-title').textContent=s.title
+  find('#deck-trigger').textContent=s.trigger
+  find('.deck-block h3').textContent=s.prompt||'Trigger'
+  if(s.section){
+   deck.dataset.tone=s.decision?'gold':'teal'
+   find('.deck-tag').textContent=s.tag
+   const badge=document.createElement('b')
+   badge.textContent=s.badge
+   find('.deck-handoff').replaceChildren(badge)
+   find('.lesson h3').textContent=s.lesson
+   find('#deck-outcome').textContent=s.result
+   story.draw(s,overview)
+   return
+  }
+  if(!chart)buildChart()
+  const rework=s.sources.some(n=>n.kind==='failure')
+  const tag=stop?'QA stop · Discuss':rework?'Rework · Back to Codex':s.kind==='decision'?'Owner decision':
+   s.kind==='open'?'Open check':s.kind==='fallback'?'Tool unavailable':s.kind==='redo'?'Evidence rework':
+   tour.parallel.includes(s.id)?'Parallel review':s.index?'Handoff':'Original request'
+  deck.dataset.tone=stop||rework||s.kind==='redo'?'red':s.kind==='decision'||s.kind==='open'?'gold':'teal'
+  find('.deck-tag').textContent=pad(s.step)+' · '+chapter(s)+'   /   '+tag
   const who=s.sources.length>1?s.sources.length+' reviewers':s.sources.length?displayRole(s.sources[0]):''
   const badge=find('.deck-handoff')
   badge.replaceChildren()
@@ -192,21 +266,12 @@
    badge.append(who,arrow)
   }
   badge.append(to)
-  find('#deck-trigger').textContent=s.trigger
   find('.lesson h3').textContent=stop?'Ask the team':rework?'Correction':s.kind==='open'?'Still needed':'What happened'
   find('#deck-outcome').textContent=stop?tour.discussions[s.id]:s.result
-  find('.deck-script').scrollTop=0
-  if(!overview)find('.deck-body').scrollTo(0,0)
-  if(current===0&&document.activeElement===find('#deck-back'))find('#deck-next').focus({preventScroll:true})
-  find('#deck-back').disabled=current===0
-  find('#deck-next').textContent=current===slides.length-1?'Finish ✓':stop?'Show rework →':'Next →'
-  find('#deck-count').textContent=pad(current+1)+' / '+slides.length
-  find('#jump-stop').textContent=stops.some(n=>n.index>current)?'↺ Next QA stop':'↺ First QA stop'
-  find('#overview').textContent=overview?'Focus':'Full map'
-  find('#overview').setAttribute('aria-pressed',String(overview))
   trace.replaceChildren()
   for(const n of slides){
    const {a}=tiles.get(n.id)
+   a.setAttribute('href',address(n))
    a.setAttribute('class','deck-node '+(n===s?'receiver':s.sources.some(x=>x.id===n.id)?'sender':n.index<s.index?'visited':'later'))
    if(n===s)a.setAttribute('aria-current','step')
    else a.removeAttribute('aria-current')
@@ -219,14 +284,24 @@
    if(x<100||x>pane.clientWidth-145)pane.scrollLeft+=x-pane.clientWidth/2
   }
  }
+ function address(s){
+  if(!whole())return '#present-'+s.id
+  return s.section?s.id==='journey'?'#tour':'#tour-'+s.id:'#tour-case-'+s.id
+ }
  function go(i){
-  if(i<0||i>=slides.length)return
+  const s=items[i]
+  if(!s)return
+  const focus=document.activeElement
+  if(panel.contains(focus)||tabs.contains(focus)&&s.section!==items[current].section||
+     focus===find('#overview')&&(['journey','case','discussion'].includes(s.id))){
+   find('#deck-next').focus({preventScroll:true})
+  }
   current=i
-  if(slides[i].kind==='failure')overview=false
-  const id=slides[i].id
-  // Replace the current cue so the browser Back button leaves the presentation in one step.
-  try{history.replaceState(history.state,'','#present-'+id)}
-  catch{location.replace('#present-'+id)}
+  if(s.kind==='failure'||s.section)overview=false
+  const hash=address(s)
+  // Replace each cue so one browser Back leaves the presentation.
+  try{history.replaceState(history.state,'',hash)}
+  catch{location.replace(hash)}
   paint()
  }
  const leaveScreen=()=>{
@@ -235,11 +310,19 @@
  }
  function finish(){
   leaveScreen()
-  location.replace('#swim-'+slides[current].id)
+  const s=items[current]
+  if(s.section==='journey')location.replace('index.html')
+  else if(s.section==='flow')location.replace('flow.html')
+  else if(s.id==='discussion')location.replace('#swim-'+slides.at(-1).id)
+  else location.replace(s.section?'#swimlanes':'#swim-'+s.id)
  }
  function sync(){
   const hash=location.hash
-  const s=hash==='#present'?slides[0]:hash.startsWith('#present-')?byId.get(hash.slice(9)):null
+  const full=hash==='#tour'||hash.startsWith('#tour-')
+  if(full&&!story)story=createStory(panel,visit)
+  items=full?[...story.lead,...slides,story.discussion]:slides
+  const s=full?items.find(item=>address(item)===hash):
+   hash==='#present'?slides[0]:hash.startsWith('#present-')?byId.get(hash.slice(9)):null
   if(!s){
    if(deck.open){
     leaveScreen()
@@ -248,18 +331,17 @@
    }
    return
   }
-  current=s.index
+  current=items.indexOf(s)
   if(!deck.open){
    overview=false
-   if(!chart)buildChart()
    deck.showModal()
    find('#deck-next').focus({preventScroll:true})
   }
   paint()
  }
- const forward=()=>current===slides.length-1?finish():go(current+1)
- const jump=()=>go((stops.find(n=>n.index>current)||stops[0]).index)
- const toggle=()=>{overview=!overview;paint()}
+ const forward=()=>current===items.length-1?finish():go(current+1)
+ const jump=()=>visit(stops.find(n=>items.indexOf(n)>current)||stops[0])
+ const toggle=()=>{if(find('#overview').hidden)return;overview=!overview;paint()}
  async function expand(){
   try{
    if(document.fullscreenElement)await document.exitFullscreen()
@@ -282,7 +364,7 @@
   if(e.altKey||e.ctrlKey||e.metaKey)return
   const actions={
    ArrowRight:forward,PageDown:forward,' ':forward,ArrowLeft:()=>go(current-1),PageUp:()=>go(current-1),
-   Home:()=>go(0),End:()=>go(slides.length-1),r:jump,m:toggle,f:expand
+   Home:()=>go(0),End:()=>go(items.length-1),r:jump,m:toggle,f:expand
   }
   if(Object.hasOwn(actions,e.key)){
    e.preventDefault()

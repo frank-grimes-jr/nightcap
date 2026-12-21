@@ -8,7 +8,7 @@ if(render||process.argv.includes('--case-pdf')){
  const handout=await b.newPage({offline:true})
  const url='https://frank-grimes-jr.github.io/nightcap/case.html'
  await handout.route(url,route=>route.fulfill({path:d+'case.html',contentType:'text/html; charset=utf-8'}))
- for(const asset of ['swimlanes-data.js','swimlanes.js','swimlanes.css','present.js','present.css']){
+ for(const asset of ['swimlanes-data.js','swimlanes.js','swimlanes.css','present.js','present.css','journey-data.js','journey-art.js','flow-map.js','story.js','story.css']){
   await handout.route(new URL(asset,url).href,route=>route.fulfill({path:d+asset}))
  }
  await handout.setViewportSize({width:1640,height:912})
@@ -341,6 +341,90 @@ for(let i=0;i<21;i++){
 await p.locator('a[href="index.html"]').click()
 await p.locator('#road button').nth(5).click()
 assert((await p.locator('#detail').innerText()).includes('auditor'))
+// Walk the same session across both boundaries, including reverse navigation and bookmarks.
+await p.setViewportSize({width:1280,height:720})
+await p.locator('.story-start').click()
+await atCue('journey')
+const fullOrder=[
+ 'journey',...['manual','skill','plugin','agent','coordinator','fleet'].map(x=>'journey-'+x),
+ 'flow',...['01','02','03','04','scope','05','06','07','evidence','08','approval','09','10'].map(x=>'flow-'+x),
+ 'case',...idsInOrder,'discussion'
+]
+const parts=p.locator('.deck-parts button')
+const created=await p.evaluate(()=>performance.timeOrigin)
+for(const [i,id] of fullOrder.entries()){
+ if(i)await press('ArrowRight')
+ await atCue(id)
+ assert.equal(await p.locator('#deck-count').innerText(),String(i+1).padStart(2,'0')+' / '+fullOrder.length)
+ const suffix=idsInOrder.includes(id)?'case-'+id:id
+ assert.equal(new URL(p.url()).hash,i?'#tour-'+suffix:'#tour')
+ assert.equal(await presenter.getAttribute('data-part'),i<7?'journey':i<21?'flow':'case')
+ assert(await presenter.evaluate(el=>{
+  const script=el.querySelector('.deck-script')
+  return script.scrollHeight<=script.clientHeight+1&&['#deck-trigger','#deck-title','#deck-outcome'].every(q=>el.querySelector(q).innerText.trim())
+ }),id+' continuous projector layout')
+ if(id.startsWith('flow-')){
+  assert.equal(await p.locator('.story-map .selected text').nth(1).textContent(),await p.locator('#deck-title').textContent())
+ }
+ if(id==='flow'||id==='case'||id===idsInOrder[0]){
+  await press('ArrowLeft')
+  await atCue(fullOrder[i-1])
+  await press('Space')
+  await atCue(id)
+ }
+ if(qaStops.includes(id))assert.equal(await p.locator('#deck-next').innerText(),'Show rework →')
+}
+assert.equal(await p.evaluate(()=>performance.timeOrigin),created)
+await press('Home')
+await atCue('journey')
+await p.locator('.story-tiles button').nth(2).click()
+await atCue('journey-plugin')
+await press('m')
+await p.locator('.story-tiles .selected').waitFor()
+await parts.nth(1).click()
+await atCue('flow')
+await p.locator('.deck-chapters .gate').nth(1).click()
+await atCue('flow-evidence')
+await press('m')
+assert.equal(await p.locator('.story-map:not(.cropped) .node').count(),21)
+await p.locator('.story-map .selected').click()
+await atCue('flow-evidence')
+await p.reload()
+await atCue('flow-evidence')
+await press('r')
+await atCue(qaStops[0])
+await press('ArrowRight')
+await atCue(idsInOrder[idsInOrder.indexOf(qaStops[0])+1])
+assert.equal(await presenter.locator('[data-to]').first().getAttribute('stroke-dasharray'),'10 5')
+await press('r')
+await atCue(qaStops[1])
+await p.reload()
+await atCue(qaStops[1])
+for(const width of [1024,768,390,320]){
+ await p.setViewportSize({width,height:800})
+ for(const i of [0,1,2]){
+  await parts.nth(i).click()
+  await press('ArrowRight')
+  assert(await presenter.evaluate(el=>[el,...el.querySelectorAll('.deck-top,.deck-bottom,.deck-script,.deck-body,.deck-chapters')].every(x=>x.scrollWidth<=x.clientWidth+1)),width+' part '+i)
+ }
+}
+await press('End')
+await atCue('discussion')
+await p.locator('#deck-next').click()
+await presenter.waitFor({state:'hidden'})
+await p.locator('[data-event="'+idsInOrder.at(-1)+'"][aria-current]').waitFor()
+await p.locator('.modes .story-start').click()
+await atCue('journey')
+await parts.nth(1).click()
+await press('Escape')
+await p.locator('#flow .node').first().waitFor()
+await p.locator('a[href="case.html#tour-flow"]').click()
+await atCue('flow')
+await press('Home')
+await press('Escape')
+await p.locator('#road button').first().waitFor()
+console.log('passed',fullOrder.length,'continuous slides, section jumps, bookmarks and QA returns')
+
 assert.deepEqual(errors,[])
 console.log('passed',21,'flow links and all stages at 5 widths')
 await p.close()

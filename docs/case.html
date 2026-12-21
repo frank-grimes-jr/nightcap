@@ -127,6 +127,7 @@ footer a{color:var(--mint)}
 </style>
 <link rel="stylesheet" href="swimlanes.css">
 <link rel="stylesheet" href="present.css">
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -137,7 +138,7 @@ footer a{color:var(--mint)}
 <circle cx="9" cy="33" r="5"/><circle cx="9" cy="93" r="5"/><circle cx="213" cy="33" r="5"/><circle cx="213" cy="93" r="5"/>
 <path d="M65 63l17-26h58l17 26-46 49z" fill="#153e4c"/><path d="M65 63h92M82 37l12 26 17-26 17 26 12-26M94 63l17 49 17-49"/><path d="M111 5v19M102 14h18M148 18v12m-6-6h12" stroke="#f8c979"/>
 </svg></div>
-<div class="tools"><span class="kicker">Released · Player checks open at review</span><div class="modes" hidden><a class="present-start" href="#present">Present</a><a href="#swimlanes">Swimlanes</a><button id="mode" type="button">Show all steps</button><a href="case.pdf" style="color:var(--mint);font-size:15px;font-weight:600">Handout ↓</a><button id="print" type="button">Print</button></div></div>
+<div class="tools"><span class="kicker">Released · Player checks open at review</span><div class="modes" hidden><a class="story-start" href="#tour">Present full story</a><a class="present-start" href="#present">Present walkthrough</a><a href="#swimlanes">Swimlanes</a><button id="mode" type="button">Show all steps</button><a href="case.pdf" style="color:var(--mint);font-size:15px;font-weight:600">Handout ↓</a><button id="print" type="button">Print</button></div></div>
 <ol class="track" aria-label="Feature walkthrough">
 <li><a href="#ask"><span>01</span>Request</a></li>
 <li><a href="#scope"><span>02</span>Scope</a></li>
@@ -344,7 +345,7 @@ function show(move){
   else links[n].removeAttribute('aria-current')
  })
  mode.textContent=all?'One step at a time':'Show all steps'
- if(move&&!inMap&&!location.hash.startsWith('#present')){
+ if(move&&!inMap&&!location.hash.startsWith('#present')&&!location.hash.startsWith('#tour')){
   chapters[i].querySelector('h2').focus({preventScroll:true})
   if(all||matchMedia('(max-width:740px)').matches)chapters[i].scrollIntoView()
   else document.querySelector('.tools').scrollIntoView()
@@ -372,6 +373,10 @@ document.querySelectorAll('a[href="#swimlanes"]').forEach(a=>a.addEventListener(
 </script>
 <script src="swimlanes-data.js"></script>
 <script src="swimlanes.js"></script>
+<script src="journey-data.js"></script>
+<script src="journey-art.js"></script>
+<script src="flow-map.js"></script>
+<script src="story.js"></script>
 <script src="present.js"></script>
 <script>
 window.addEventListener('hashchange',()=>{all=false;show(true)})

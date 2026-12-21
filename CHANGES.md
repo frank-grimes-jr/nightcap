@@ -1,3 +1,9 @@
+# December 21, 2026 · Continuous engineering presentation
+
+Connect the journey, ten-step flow, three decision points and Dragonstones swimlanes in one manual presentation. Reuse the diagrams online and offline. Preserve the standalone walkthrough, both QA returns and the distinction between authorized release and player acceptance. The closing discussion asks the team to apply a lesson to its own workflow.
+
+Check with `node tools/check-workshop.cjs` and `python tools/package-workshop.py --check`. This changes engineering documentation only. Wiki impact review found no player-facing change. No game deployment, client update or reload is needed.
+
 # December 21, 2026 · Guided engineering presentation
 
 Present each handoff on the Dragonstones swimlane diagram. The walkthrough pauses for discussion before the test fixture repair and the deployment rollback. It distinguishes the owner’s release authorization from open player acceptance. Engineering documentation only. No gameplay, wiki, client or service changes.

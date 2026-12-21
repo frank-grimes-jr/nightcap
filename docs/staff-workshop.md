@@ -1,10 +1,27 @@
 # Nightcap engineering workshop
 
+## Present the full story
+
+Select **Present full story** on the home page or [start the continuous presentation](case.html#tour). Each slide waits for the presenter. Press **F** for full screen where supported. Use **→** or **Space** to advance and **←** to go back, including across sections. The three tabs let you skip ahead or revisit a part. Copy the current address to resume at the same slide.
+
+| Slides | What to show | Ask the room |
+| --- | --- | --- |
+| [1–7 · Journey](case.html#tour) | From manual work to a skill, plugin, agent, coordinator and fleet | What did we have to explain twice this week? |
+| [8–21 · End-to-end flow](case.html#tour-flow) | Follow one request through ten steps and three decisions. Press **M** on a step to see the full diagram. | Who can say yes, and where does a no send the work? |
+| [22–55 · Prismatic Dragonstones](case.html#tour-case) | Follow the swimlanes. Press **R** for the next QA stop and discuss the failure before revealing the fix. | What evidence would let us proceed? |
+| [56 · Discussion](case.html#tour-discussion) | Revisit the task named at the start. | What is the smallest change worth trying, and who will test it? |
+
+Distinguish the usual approval path from this release. The owner authorized release early. Player acceptance remained open at review.
+
+**Home** returns to the opening slide. **End** jumps to the discussion. **Esc** returns to the current section’s reference page. **Finish** opens the final event on the swimlane map. For offline use, extract the complete [workshop ZIP](workshop.zip) and open `index.html`.
+
+## Explore at your own pace
+
 Open [the AI-DLC journey](index.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
 
-## Present the swimlanes
+## Present the swimlanes on their own
 
-[Start the presentation](case.html#present) or select any event on the map and choose **Present from here**. Each handoff waits for you. The outlined event supplied the input. The filled event received it. Read the trigger aloud before discussing the outcome.
+[Start the walkthrough](case.html#present) or select any event on the map and choose **Present from here**. Each handoff waits for you. The outlined event supplied the input. The filled event received it. Read the trigger aloud before discussing the outcome.
 
 Use **←** and **→** to step through the handoffs. **Space** advances. **Home** and **End** jump to the first and last events. Choose a chapter to start there. **M** toggles the full map, **F** requests full screen where supported, and **Esc** returns to the selected event. A browser may use the first Escape to leave full screen. Copy the address to resume at the same event.
 

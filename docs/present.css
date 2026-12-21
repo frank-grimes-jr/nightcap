@@ -1,11 +1,11 @@
 @media screen {
- .modes a.present-start,.lane-links a.present-start{
+ .modes a.story-start,.lane-links a.present-start{
   display:inline-flex;align-items:center;gap:8px;color:#102f3d;background:#ffcf79;
   text-decoration:none;border-radius:5px;font:650 15px/1.35 'Segoe UI',Arial,sans-serif;padding:8px 15px
  }
- .present-start:before{content:'';border:6px solid transparent;border-left:9px solid currentColor;margin-right:-5px}
+ .story-start:before,.lane-links .present-start:before{content:'';border:6px solid transparent;border-left:9px solid currentColor;margin-right:-5px}
  .lane-links a.present-start{color:white;background:#00685e}
- a.present-start:hover{box-shadow:0 0 0 2px #4da69c}
+ a.story-start:hover,.lane-links a.present-start:hover{box-shadow:0 0 0 2px #4da69c}
  .present-here{font-size:15px;font-weight:600;display:inline-block;margin-top:7px}
  .lane-read{margin-right:15px}
  html:has(#presentation[open]){overflow:hidden}
