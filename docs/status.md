@@ -1,13 +1,12 @@
-## December 21, 2026 - Cultural armor progression on main, staged on OVH
+## December 21, 2026 - Cultural armor progression live on OVH
 
-The [three phases and in-game checks](items/cultural-sets/README.md) cover
-944 Ascended upgrades, 15 faiths and level 60 Peak sockets. Reproduced the
-previous zone binary. Private database and native encounter checks complete.
-Main 9b1f719e7 passed 37 regression tests, C++ controls, 180 encounter checks
-and all three independent reviews. [Staging receipt](items/cultural-sets/stage.json)
-records the verified image and unchanged running game with one player online.
-Game activation, owner in-game acceptance and guide publication remain open.
-No LocalDev rollout or client changes.
+[Production verification](items/cultural-sets/production.json) for main
+9b1f719e7 passed. Admissions reopened at 11:29:48 UTC. The release started
+with zero players, a verified stopped backup and a matched item cache.
+All 15 workers and all 49 protected groups passed checks. The independent
+recapture confirmed 944 Ascended changes and unchanged Normal items and recipes.
+[Player checks](items/cultural-sets/README.md) and publication of the new
+progression guide remain open. No LocalDev rollout or client changes.
 
 ## December 21, 2026 - Ascended cultural armor live on OVH
 

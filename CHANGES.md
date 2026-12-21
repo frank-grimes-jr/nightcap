@@ -6,8 +6,10 @@ upgrade needs a Peak trophy, a compatible Prismatic Dragonstone and earned Kunar
 access at level 60. Both wrists count once. No changes to Normal items, recipe
 results, trophy drops, classes, spells or client files. The [plan and tests](docs/items/cultural-sets/README.md)
 include the exact inverse, private fight controls, player checks and cache pairing.
-Main 9b1f719e7 passed QA and image staging. The previous game was still active
-at staging. Deployment and player acceptance are tracked in [status](docs/status.md).
+Main 9b1f719e7 is live on OVH. [Verification](docs/items/cultural-sets/production.json)
+confirmed the complete item cache, 15 workers, protected state and unchanged
+recipes. Back up current saves before any future reversal. In-game acceptance
+and public guide publication are still open.
 
 ## December 21, 2026 - Ascended cultural armor recipes live on OVH
 

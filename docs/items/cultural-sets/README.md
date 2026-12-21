@@ -1,7 +1,7 @@
 # Cultural armor • December 21, 2026
 
-Main 9b1f719e7 passed automated checks and [image staging](stage.json) on
-OVH. See [deployment status](../../status.md). The signed client stays paired.
+Main 9b1f719e7 is live on OVH. [Staging](stage.json) and [live verification](production.json)
+are separate records. The signed client stays paired.
 The [existing recipe catalog](../cultural-armor-catalog.json) remains authoritative.
 A successful combine already gives the Ascended piece. This change also
 improves existing Ascended copies. Normal copies keep their original stats.
@@ -108,16 +108,16 @@ separate matched key. Terminal player HP must be positive for a surviving win.
 
 ## Evidence and recovery
 
-On December 21, 2026, verified all 15 previous workers and the original
-item cache after building the zone-only image. The previous runtime had one
-player online at staging. No automatic restart was scheduled. The private
-release is /opt/nightcap/releases/cultural-sets-20261221-v1. Revalidate
-stage.json, current main, operator hash, time window, free space, all
-preimages and zero occupancy before running the staged operator. It stops
-admissions, drains for 125 seconds and takes a full stopped backup.
-It checks all 325,155 records by expected cache mutations, market refresh,
-protected saves and 15 worker executables. Verify service, live receipt
-and independent SQL recapture after activation. Do not replay a used release.
+On December 21, 2026, the last session logged out before activation.
+The operator closed admissions, waited 125 seconds, stopped the game
+cleanly and verified the full backup. The new cache matched exactly 944
+planned changes and 324,211 unchanged records. The spell cache and client
+channel remained paired. Market epoch 201 advanced to 202 and offers
+survived the refresh. All 49 protected groups matched. All 12 zone workers
+and three other workers passed. The gateway reopened at 11:29:48 UTC.
+An independent check compared all 285 columns on 1,888 items and confirmed
+that 1,041 recipes and 8,820 entries were unchanged. The private release directory is
+/opt/nightcap/releases/cultural-sets-20261221-v1. Never replay the operator.
 
 [Build](build.json) reproduces the previous zone before linking the candidate.
 [180 native encounters](trials.json) use a separate instrumented December
