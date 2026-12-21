@@ -1,0 +1,54 @@
+{
+  "CA-13": {
+    "contract": "41fd38cae815687002ad9a9ed14e50aa3711b1da94a80e12a5a0d1a22504efb9",
+    "pins": {
+      "test": "2021ae13a00f67359fcd00f52b295e69a14c453d37239271571a6ffa1541ec62",
+      "source": "a95c81b62632a5e1fa6c8cd61d5605aaecc32c4deb92a07e65ffde2eab733771",
+      "release": "2bb9adc3e3460d96b905b200b2d5ddfcf387ab8e754462cd224fce0325706b08",
+      "fixture": "03bec141204b4b652e907bf4ca923f9cd7a5f659eff64dd6508efded42ce0c97",
+      "plan": "23bb5f39d4490b05d6ace5c8ceaea1a7154aa88f792835d6725b9d3a4088c299",
+      "qa": "d343d9995481314c36030157262cb08963b81183cff8128e0846aa7a0a7bad09",
+      "routes": "a02455904ccb3f389c2e084a22dd565e111950bdc171243fdf06d5f5103484ef",
+      "replay": "416ac7c63b68e00da9769f497bcdb55bdbdb1f704b314ac985085ddcb816dba0",
+      "resolver": "997db5ed48cd4e627d0b423f6a38bbacb4e230c41d8c99457fbbb2e8df1e8391",
+      "catalog": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+      "bonus": "c5bbe4a77b3ef82d41e4c6b5ea6d0728a06e482fde732c332128e7356ebad2d0",
+      "trophy": "3734c57e217ae9fb38cda17f02668272ecf2d33ad0bb28a814bf34203db6368d",
+      "host": "2f29233c30b0576674cce8afb9a99f29b9e9611604707e67f6d774a547f69f7d",
+      "graph": "5d95a1b09fbd42d400f85ffca721bca33f04ab5c1f54176006e2c920c46ac849",
+      "policy": "0843731deeaf4d484984c736357cdbb3e59b0b4fef849afc31ef7839585bd5f6",
+      "tests": "9ddeeb0671a02e6875b0a09adb3c13ec0a5b24ffe350a50d324ca60ca3769dd1",
+      "forward": "f629df05799cda26e9bb16e30fafcd8bf0f9f4b5644413254f0037fbc22595c3",
+      "rollback": "62e59bd342bd7135b8d8862a167b9fc9269017a9878e3c5838de3efadb3ea82b"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Full production-derived supply graph and compact witnesses, 14 exact material plans with controls, isolated MariaDB 10.11.19 migration and inverse. All 477 newly reachable outputs preserved old final recipes."
+  },
+  "CA-14": {
+    "contract": "a1850f5ac2377a813791f42d4dae6c1de0c9f4f89124a98bfc0e7aa187fd1e74",
+    "pins": {
+      "test": "9ddeeb0671a02e6875b0a09adb3c13ec0a5b24ffe350a50d324ca60ca3769dd1",
+      "source": "a95c81b62632a5e1fa6c8cd61d5605aaecc32c4deb92a07e65ffde2eab733771",
+      "release": "2bb9adc3e3460d96b905b200b2d5ddfcf387ab8e754462cd224fce0325706b08",
+      "fixture": "03bec141204b4b652e907bf4ca923f9cd7a5f659eff64dd6508efded42ce0c97",
+      "plan": "23bb5f39d4490b05d6ace5c8ceaea1a7154aa88f792835d6725b9d3a4088c299",
+      "qa": "d343d9995481314c36030157262cb08963b81183cff8128e0846aa7a0a7bad09",
+      "routes": "a02455904ccb3f389c2e084a22dd565e111950bdc171243fdf06d5f5103484ef",
+      "replay": "416ac7c63b68e00da9769f497bcdb55bdbdb1f704b314ac985085ddcb816dba0",
+      "resolver": "997db5ed48cd4e627d0b423f6a38bbacb4e230c41d8c99457fbbb2e8df1e8391",
+      "catalog": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+      "bonus": "c5bbe4a77b3ef82d41e4c6b5ea6d0728a06e482fde732c332128e7356ebad2d0",
+      "trophy": "3734c57e217ae9fb38cda17f02668272ecf2d33ad0bb28a814bf34203db6368d",
+      "host": "2f29233c30b0576674cce8afb9a99f29b9e9611604707e67f6d774a547f69f7d",
+      "harness": "2021ae13a00f67359fcd00f52b295e69a14c453d37239271571a6ffa1541ec62",
+      "graph": "5d95a1b09fbd42d400f85ffca721bca33f04ab5c1f54176006e2c920c46ac849",
+      "state": "e8ed8bd3f56d9a203245b9141bd60bc0af5bae1af55644af1591070f02ec2987",
+      "forward": "f629df05799cda26e9bb16e30fafcd8bf0f9f4b5644413254f0037fbc22595c3",
+      "rollback": "62e59bd342bd7135b8d8862a167b9fc9269017a9878e3c5838de3efadb3ea82b"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "7,872 combinations across 41 chest IDs, trophy and gem families and tiers, equip and removal controls. SQL rehearsal verified only socket 3 changed and restored all 285 fields."
+  }
+}

@@ -1,3 +1,12 @@
+## December 21, 2026 - Kunark cultural recipes and Mastercrafted chest sockets
+
+Add 14 smithing recipes for infused materials and a Worn Erudite Sewing
+Kit to restore 477 missing crafting paths. Use Sarnak Blood and existing
+supplies. Add one Type 22 socket to each of 41 Ascended Mastercrafted
+chests. Preserve all final recipes, stats and early grades. Rebuild the
+item cache on a stopped game. The inverse is only safe before reopening.
+See [deployment and QA](docs/items/cultural-access/README.md).
+
 ## December 21, 2026 - Cultural armor stats, deity bonuses and Kunark progression
 
 Rebalance 944 existing Ascended outputs, including existing copies. Apply

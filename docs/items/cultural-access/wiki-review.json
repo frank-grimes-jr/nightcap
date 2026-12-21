@@ -1,0 +1,22 @@
+{
+  "previous": "cultural-sets-1221/guide/wiki on 20261221-loot-filters-v2",
+  "files": 950,
+  "generated_pages": 943,
+  "changed": [
+    "changes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "recent-changes.html",
+    "search-index.json",
+    "tradeskills.html"
+  ],
+  "tests": {
+    "python": 24,
+    "equipment": 7,
+    "search": true,
+    "experience": true
+  },
+  "review": "Reviewed the prior guide and newer Loot Finder overlay. The new entries concern ingredients, hammer returns and chest sockets. No new commands, generated static item families or zone definitions. All other built files retained their hashes. Dynamic item data follows the production capture. Preserve the newer standalone Loot Finder branch.",
+  "status": "Verified stage only. Public release pending."
+}

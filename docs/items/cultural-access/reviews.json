@@ -1,0 +1,16 @@
+{
+  "CA-13": {
+    "subject": "7538a272a2d44035421372251d2ef6841f96a6af301a86d6d7c66bcf7cfbac11",
+    "role": "progression",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent graph replay reproduced 467 to 944. Missing kit, missing scales and absent blood controls passed. Native resolver checks enabled rather than personally earned era. Old identical manual inputs 4296/4297 require recipe selection. No player QA."
+  },
+  "CA-14": {
+    "subject": "3648f700a31e427a4d264527dcef4c72e747e8112846fb32a0a5e5ff55779178",
+    "role": "inventory",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent verification of 41 native Mastercrafted IDs, distinct type 22 chest host, duplicate rejection, SQL scope and inverse evidence. No live sealer interruption or owner acceptance claimed."
+  }
+}
