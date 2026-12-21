@@ -1,9 +1,13 @@
-## December 21, 2026 - Cultural crafting access and chest sockets
+## December 21, 2026 - Cultural crafting access and chest sockets live on OVH
 
-[Private rehearsal, controls and owner checks](items/cultural-access/README.md)
-cover 14 new Kunark smithing recipes, 477 restored paths and 41 new
-Mastercrafted chest trophy sockets. Automated and independent static checks
-passed. Production activation, wiki publication and owner QA are pending.
+[Production verification](items/cultural-access/production.json) for main
+ec7b097e0 passed. Admissions reopened at 13:03:11 UTC. The realm was
+empty. A verified stopped backup preceded 14 new recipes, 99 entries and
+41 additional trophy sockets. The cache matched all 41 expected byte
+changes. All 15 workers and 49 protected groups passed verification.
+Independent recapture found 1,041 final recipes with complete routes to
+944 outputs. No new binary, client or LocalDev rollout. [Owner QA](items/cultural-access/README.md)
+and publication of the staged player guide remain open.
 
 ## December 21, 2026 - Cultural armor progression live on OVH
 

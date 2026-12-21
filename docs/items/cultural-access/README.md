@@ -34,3 +34,12 @@ Private workspace under E:/EQ_Local_Dev/artifacts/cultural-access-1221. Static C
 Use the current main commit and the retained production image. No build or binary switch. Match the previous production receipt, complete fixture hashes and cache before staging. Close admissions only when empty, drain, stop game, retain a full stopped backup, snapshot protected state and ensure no drift. Apply the transaction once. Restart to rebuild items. Verify all workers and their binaries, the 41-byte cache projection, full SQL postimages, saves, market and gateway before opening. Once opened, recheck and recapture.
 
 The exact guarded inverse is for the closed, stopped pre-admission window only. Verify the restored SQL and original cache before reopening. Once anyone can combine or socket, preserve all earned history and inserted augments. Use a new coordinated forward correction after review. Never overwrite player state with a prior backup. Refresh the acquisition audit after relevant loot or vendor changes. No LocalDev runtime modification.
+
+## OVH verification
+
+Main ec7b097e0 is live. The empty-realm rollout reopened at 13:03:11 UTC
+on 21 December. A new production capture confirmed the exact 41 third
+socket changes, 14 recipes and 99 entries. All earlier recipes, entries
+and all 944 Normal items in the capture remained unchanged. The deployed binary
+and signed client pairing stayed intact. See [the verified receipt](production.json). Manual gameplay
+acceptance and publication of the staged guide remain open.
