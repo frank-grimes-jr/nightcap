@@ -1,0 +1,86 @@
+{
+  "sha256": {
+    "forward.sql": "3e9a56f9b504f59b9f69ced2f9a0f2ee7aefd7dab00da09d2fe96306449ad632",
+    "rollback.sql": "b32045ddc6b756d1db5fb9b6a489324dddffa40175f9bff934fd25abf5743c33",
+    "cultural_catalog.h": "5e1e9aa598122fb14730b33df1d3eb1e60eb78bfb661a62521451d8338f1a624",
+    "stats.json": "641e30af9f3f344d2bfd7918f4140b05255a36e5143c8dc81690456525bcd265"
+  },
+  "snapshot": "acab12e390b0070615c84ff6df21ff02f3fb3fc39acf91ab3ac298ed223c37f2",
+  "counts": {
+    "0": 156,
+    "200": 198,
+    "150": 86,
+    "250": 19,
+    "325": 165,
+    "275": 320
+  },
+  "masks": {
+    "0": 329,
+    "128": 59,
+    "32768": 89,
+    "4": 42,
+    "2048": 68,
+    "16384": 48,
+    "8": 61,
+    "32": 35,
+    "64": 59,
+    "16": 24,
+    "256": 24,
+    "2": 24,
+    "4096": 24,
+    "65536": 12,
+    "1024": 23,
+    "512": 23
+  },
+  "example": {
+    "id": 623414,
+    "mask": 256,
+    "slots": 1048576,
+    "trivial": 222,
+    "band": 200,
+    "before": {
+      "ac": 18,
+      "hp": 0,
+      "mana": 0,
+      "astr": 8,
+      "awis": 4,
+      "aint": 0,
+      "heroic_str": 2,
+      "heroic_wis": 1,
+      "heroic_int": 0,
+      "mr": 4,
+      "healamt": 5,
+      "spelldmg": 5
+    },
+    "after": {
+      "ac": 28,
+      "hp": 60,
+      "mana": 50,
+      "astr": 15,
+      "awis": 15,
+      "aint": 0,
+      "heroic_str": 5,
+      "heroic_wis": 5,
+      "heroic_int": 0,
+      "mr": 15,
+      "healamt": 15,
+      "spelldmg": 10
+    },
+    "digest": "d393a66e2ba4b463228bfeabda67bfab6295d904fd1a2d615d8c05f4d3ee379b"
+  },
+  "isolated_mariadb": {
+    "version": "10.11.19",
+    "forward": true,
+    "inverse": true,
+    "replay_rejected": true,
+    "drift": [
+      "hp",
+      "deity",
+      "augslot1type",
+      "heroic_str",
+      "trigger"
+    ],
+    "unchanged_normal": 944,
+    "columns": 285
+  }
+}
