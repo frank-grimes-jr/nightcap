@@ -25,7 +25,24 @@ this list. The Fabled NPC (89196) uses list 1333 and spell 6791 separately.
   identities. Each logged a skip for NPC Spells (18). No Sebilis load
   appeared in the current world or worker logs. Expect a fresh list read
   on first spawn. No claim of a loaded-zone refresh or combat acceptance.
-- OVH still had entry 1270 at 15:40 UTC. No production write or restart.
+
+## OVH live QA
+
+The owner authorized main and OVH for live testing. The [release receipt](trakanon-banish-production.json)
+covers main eaf4375a1. Entry 1270 was present before maintenance. Recent
+Sebilis activity meant an idle worker could retain it. The gateway closed with zero players.
+After the drain, the game stopped for the backup and SQL. The same game
+container restarted. Admissions reopened at 16:06:09 UTC.
+
+The other 5,218 NPC spell entries and 1,981 checked list, NPC, spell
+and loot rows matched. All 49 protected groups and 6,959 saved rows
+survived. The market advanced from epoch 204 to 205 once. The first
+periodic refresh, 12 zone workers and three other game workers passed.
+Database, web and tunnel stayed up. A separate query at 16:06:21 UTC
+confirmed zero teleport spells on both level 65 NPCs. Fabled Trakanon
+retains one. Tooth 7276 and Strings 20526 still have their 100% entries.
+Owner combat acceptance is still open. Keep the production backup private.
+Do not replay the activation operator.
 
 ## Activation and recovery
 
@@ -74,10 +91,11 @@ endings of the two bundled assets and original catalog inputs. Only Kunark
 raids, Features, Changes, Recent changes and search differ in the new build.
 Home, commands, dungeon access, generated item and zone pages, numeric
 catalogs and dynamic readers need no edits. All 38 Python checks and the
-search and library Node suites passed. Publication awaits gameplay release.
+search and library Node suites passed. The live deployment matches the staged guide
+82079c0be. Public wiki publication remains separate.
 
 `check_refresh.py --ref HEAD --include-worktree` against the gameplay
-checkout flagged the two audit files, this note, migration and test plus
+checkout flagged the two audit files, this note, receipt, migration and test plus
 the existing wiki branch differences. Reviewed those separately against
 the library release. The guide checkout also flags the new comparison
 in `wiki/changes/topics.json`. Keep the published ledger at its prior revision.

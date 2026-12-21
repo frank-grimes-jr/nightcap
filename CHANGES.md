@@ -3,7 +3,9 @@
 Remove Trakanon’s Touch from the two level 65 Trakanons so a solo pull
 can stay in the lair. Keep fear, poison, lifetap, loot and the Fabled
 encounter intact. The [SQL and QA notes](docs/qa/kunark/trakanon-banish.md)
-cover the shared list, idle zone workers and scoped rollback.
+cover the shared list, idle zone workers and scoped rollback. Main
+eaf4375a1 is [live on OVH](docs/qa/kunark/trakanon-banish-production.json)
+for owner QA after a clean game restart. No client update.
 
 ## December 21, 2026 - Kunark cultural armor stat tuning
 

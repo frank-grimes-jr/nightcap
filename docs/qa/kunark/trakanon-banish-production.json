@@ -1,0 +1,81 @@
+{
+  "revision": "eaf4375a1a17a55c5ecfcfe3602ddd355628af5f",
+  "release": "trakanon-banish-20261221-v1",
+  "previous": "cultural-tuning-20261221-v1",
+  "sql_sha256": "893f602c3ebaaa05a7554411370bfe12cc15a978891eeda23120803133c9123a",
+  "operator_sha256": "9cca21b038cab206d7c50fb2f4f782b98df22f1b36d1975614adcd810bbb0945",
+  "backup_sha256": "06dad23d808142c30ecf1dc8fed6b4c9536cd8c6c67c6880e8dabe6254b31b0c",
+  "backup_bytes": 70823494,
+  "image": "sha256:10547bdd42f59223fe66a5580055e6832effac9e30136dc795d016f73ee84860",
+  "item_cache": "ae025105f83029be311ac91d6ff8e84aeb13d868007b0847a3913b6d1cf0c75d",
+  "spell_cache": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+  "channel_sha256": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+  "checked": "2026-12-21T16:05:55.130554+00:00",
+  "players_at_stop": 0,
+  "removed": [
+    1270,
+    46,
+    855
+  ],
+  "unchanged": {
+    "entries": 5218,
+    "entry_sha": "1475c0651b457fc286e975cef53d9c2986daf2cb4b2826bfcfaa1d0e8effc0f9",
+    "protected_rows": 1981,
+    "protected_sha": "64c500577aee3f7601f2b66d7ebe0879ef1ba534217713d040d6128848977893"
+  },
+  "protected_groups": 49,
+  "saves": {
+    "before": 6959,
+    "after": 6959,
+    "expired": 0
+  },
+  "workers": 15,
+  "zones": 12,
+  "market_before": 204,
+  "market_after": 205,
+  "uninterrupted": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "errors": 0,
+  "live_utc": "2026-12-21T16:06:09.397453+00:00",
+  "rechecked": "2026-12-21T16:06:34.106845+00:00",
+  "gateway_running": true,
+  "encounters": [
+    {
+      "npc": 89154,
+      "spell_list": 46,
+      "melee_proc": 993,
+      "proc_chance": 18,
+      "casts": [
+        856,
+        857
+      ],
+      "teleports": 0
+    },
+    {
+      "npc": 89181,
+      "spell_list": 46,
+      "melee_proc": 993,
+      "proc_chance": 18,
+      "casts": [
+        856,
+        857
+      ],
+      "teleports": 0
+    },
+    {
+      "npc": 89196,
+      "spell_list": 1333,
+      "melee_proc": 993,
+      "proc_chance": 18,
+      "casts": [
+        6791,
+        6792,
+        6793
+      ],
+      "teleports": 1
+    }
+  ]
+}

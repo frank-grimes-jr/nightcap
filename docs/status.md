@@ -1,10 +1,11 @@
-## December 21, 2026 - Trakanon’s Touch removed on LocalDev
+## December 21, 2026 - Trakanon’s Touch removed on OVH and LocalDev
 
-List 46 now contains Blinding Fear and Poison Breath. The Deadly Lifetap
-proc remains. The regular and Undead Bard encounters share this list.
-The idle workers skipped the NPC Spells reload. Verify on a fresh pull.
-OVH still had the banish in the read-only check. Main, OVH, public guide
-publication and [in-game QA](qa/kunark/trakanon-banish.md) remain open.
+[OVH release](qa/kunark/trakanon-banish-production.json) of main eaf4375a1
+reopened at 16:06:09 UTC. Both level 65 Trakanons retain Blinding Fear,
+Poison Breath and Deadly Lifetap. The Fabled encounter keeps its banish.
+Verified the stopped backup, all 15 workers and 49 protected state groups.
+No client update. [Owner pull checks](qa/kunark/trakanon-banish.md#owner-in-game-checks)
+and public wiki publication remain open.
 
 ## December 21, 2026 - Cultural armor stat tuning live on OVH
 
