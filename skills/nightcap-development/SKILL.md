@@ -13,6 +13,10 @@ Read the selected source checkout’s AGENTS.md, branch, local changes and dated
 
 Prefer the nightcap-eqemu plugin when available. Select the target explicitly and start with a compact result. A missing profile means unavailable. Check local source and the release receipt separately. Use only the source and evidence needed for this task.
 
+## Revisit the workflow when development changes it
+
+Use the [AI-DLC review](../ai-native-sdlc/references/workflow-review.md) when a new control, repeated failure, tool or handoff changes how we develop. Keep the engineering [journey](../../docs/journey.html) and affected flow diagrams current, including any simpler path that now suffices. Check source evidence, distinguish operator recollection from dated records, preserve privacy and verify authorized publication separately.
+
 ## Build and verify
 
 1. Express one observable requirement, its expected outcome, a negative control, protected state and owner. Record build and client assumptions.

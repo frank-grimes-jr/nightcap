@@ -53,7 +53,7 @@ fieldset{border:0;padding:0;min-width:0;margin:0}form label{display:block;margin
 .formpair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.save{background:var(--sea);color:white;padding:12px 18px;font-weight:600;border-radius:5px}
 .confirm{display:flex;gap:10px;align-items:center}.confirm input{width:18px;height:18px;flex:none;margin:0}#answer{font-size:16px;margin:12px 0}
 @media(max-width:720px){nav .wrap{gap:0 5px}.formpair{display:block}.rail small{font-size:12px}}
-.resources{background:#071b27;color:#c9ebed;border-bottom:1px solid #234150}.resources .wrap{display:flex;align-items:center;gap:10px 25px;flex-wrap:wrap;padding:10px 0}.resources a{font:600 14px/1.45 'Segoe UI',sans-serif;color:inherit;text-decoration:none}.resources a:first-child,.resources a:last-child{color:#f1c783}.resources a:nth-last-child(2){margin-left:auto}.resources a:hover,.resources a:focus-visible{text-decoration:underline;text-underline-offset:4px}@media(max-width:780px){.resources a:nth-last-child(2){margin-left:0}.resources .wrap{gap:8px 19px}}</style></head><body><div class="resources"><div class="wrap"><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering">Repository</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/skills">Skills</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/plugins">Plugins</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/agents">Agents</a><a href="guide.pdf">PDF guide</a><a href="workshop.zip">Workshop ZIP</a></div></div><header><svg preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0" viewBox="0 0 1440 250" aria-hidden="true"><defs>
+.resources{background:#071b27;color:#c9ebed;border-bottom:1px solid #234150}.resources .wrap{display:flex;align-items:center;gap:10px 25px;flex-wrap:wrap;padding:10px 0}.resources a{font:600 14px/1.45 'Segoe UI',sans-serif;color:inherit;text-decoration:none}.resources a:first-child,.resources a:last-child{color:#f1c783}.resources a:nth-last-child(2){margin-left:auto}.resources a:hover,.resources a:focus-visible{text-decoration:underline;text-underline-offset:4px}@media(max-width:780px){.resources a:nth-last-child(2){margin-left:0}.resources .wrap{gap:8px 19px}}</style></head><body><div class="resources"><div class="wrap"><a href="journey.html">How our AI-DLC evolved ↗</a><a href="flow.html">End-to-end flow ↗</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering">Repository</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/skills">Skills</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/plugins">Plugins</a><a href="https://github.com/frank-grimes-jr/nightcap/tree/engineering/agents">Agents</a><a href="guide.pdf">PDF guide</a><a href="workshop.zip">Workshop ZIP</a></div></div><header><svg preserveAspectRatio="xMaxYMid slice" style="position:absolute;inset:0" viewBox="0 0 1440 250" aria-hidden="true"><defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c2436"/><stop offset=".57" stop-color="#3b6573"/><stop offset=".93" stop-color="#e1a06d"/></linearGradient>
  <linearGradient id="shade"><stop stop-color="#0b202e"/><stop offset=".39" stop-color="#0b202e" stop-opacity=".97"/><stop offset=".68" stop-color="#0b202e" stop-opacity="0"/></linearGradient>
  <linearGradient id="fog" x2="0" y2="1"><stop offset=".76" stop-color="#0b202e" stop-opacity="0"/><stop offset="1" stop-color="#0b202e"/></linearGradient>
@@ -69,6 +69,16 @@ const html=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const list=Object.keys(lookupNotes),sections=['Pipeline','QA pipeline','MCP lookups','Origins & catalog','Field studies','Staff workshop','Evidence','Player QA']
 const route=sections.map(()=>0)
 let section=0,pace=800
+function openView(){
+ const match=location.hash.match(/^#view=([0-7]),([0-8])$/)
+ if(!match)return
+ const s=+match[1],i=+match[2]
+ if(i>=[6,7,8,1,5,5,9,1][s])return
+ section=s
+ route[s]=i
+}
+openView()
+window.addEventListener('hashchange',()=>{openView();draw();window.scrollTo(0,0)})
 const get=n=>catalog.find(row=>row.id===n)
 function origin(c){return `<span class="origin" data-o="${c.origin}">${byOrigin[c.origin][0]} · ${c.kind}</span>`}
 const chip=n=>{const c=get(n);return `<button data-entry="${html(n)}">${origin(c)}${html(n)} ↗</button>`}

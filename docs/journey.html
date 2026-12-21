@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How an AI-DLC evolves</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3d;--night:#0b2433;--teal:#006d64;--mint:#83decc;--gold:#f8c979;--cream:#fbf8ef;--line:#ccd8d3;--dim:#47626c}
+body{font:17px/1.55 'Segoe UI',Arial,sans-serif;color:var(--ink);margin:0;background:var(--cream)}
+button,a{font:inherit;cursor:pointer;color:var(--teal);text-underline-offset:4px}
+button{border:0;background:none;padding:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #d88538;outline-offset:5px}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{font:400 40px/1.12 Georgia,serif;letter-spacing:-.034em}
+.wrap{width:min(1320px,91%);margin:auto}
+header,nav{background:var(--night);color:var(--cream)}
+nav{border-bottom:1px solid #2e4956}
+nav .wrap,.bar{display:flex;align-items:center;gap:17px 28px;flex-wrap:wrap}
+nav .wrap{padding:16px 0}
+nav a,nav button{font-size:15px;color:#c7dfdf;text-decoration:none;font-weight:600}
+nav a:hover,nav button:hover{text-decoration:underline}
+.brand,.eyebrow,dt{font:700 13px/1.4 'Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.brand{margin-right:auto;color:var(--gold);display:flex;align-items:center;gap:14px}
+header .wrap{padding:37px 0 26px}
+header .eyebrow{color:var(--mint)}
+h1{font-size:clamp(40px,4.35vw,70px);margin:12px 0 16px;letter-spacing:-.045em}
+em{font-style:normal;color:var(--gold)}
+header p{color:#d0e1e4;font-size:19px;max-width:910px;line-height:1.5}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:26px 0 3px;gap:0}
+.road button{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px 19px;isolation:isolate;border-bottom:3px solid #365461}
+.road button[aria-pressed=true]{background:linear-gradient(180deg,#143a4900,#194755);border-color:var(--gold)}
+.road button:hover{background-color:#1b4553}
+.road button:before,.road button:after{content:"";position:absolute;top:56px;left:0;right:calc(50% + 53px);background:#6bb5af;height:1.7px;z-index:-1}
+.road button:after{left:calc(50% + 53px);right:0}
+.road button:first-child:before,.road button:last-child:after{display:none}
+.road button:not(:last-child) i{border-top:2px solid var(--mint);border-right:2px solid var(--mint);transform:rotate(45deg);position:absolute;right:1px;width:9px;height:9px;top:52px}
+.road svg{width:108px;height:92px;color:var(--mint)}
+.road b{font:normal 25px/1.2 Georgia,serif;margin:7px 0}
+.road small{font-size:14px;color:#bed6d8}
+.road span{font-size:.64em;font-family:'Segoe UI',sans-serif;color:var(--gold);margin-right:5px;font-weight:700}
+.road button[aria-pressed=true] b{color:var(--gold)}
+.road button[aria-pressed=true]:after{background:var(--gold)}
+.echo{display:flex;align-items:center;gap:12px;margin-top:17px;color:#c8e3e2;font-size:15px}
+.echo strong{color:var(--gold)}
+.echo svg{width:30px;flex:none}
+main .wrap{padding:38px 0 48px}
+#detail{display:grid;grid-template-columns:1.5fr 1fr;gap:6%;align-items:start}
+.eyebrow,dt{color:var(--teal)}
+h2{font-size:clamp(32px,3.2vw,49px);margin:12px 0 19px}
+h3{font-size:29px}
+.insight p{font-size:18px;max-width:75ch}
+.insight p+p{margin-top:14px}
+aside{background:#e4efea;padding:24px 27px;border-left:4px solid var(--teal)}
+aside p,.case p{margin:9px 0 15px}
+aside .keep{border-top:1px solid #b1cec2;margin-top:21px;padding-top:20px}
+a.action,.step{font-weight:650;font-size:16px;color:var(--teal)}
+a.action{display:inline-block}
+.actions{margin:24px 0 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.step{padding:10px 16px;border:1px solid #89afa5;border-radius:6px}
+.step.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.step:hover{box-shadow:0 0 0 2px #aecec5}
+.step[disabled]{display:none}
+section{border-top:1px solid var(--line)}
+.records{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px;margin-top:30px}
+.record{border-top:2px solid #5ea99f;padding:17px 0 0}
+.record p{margin:8px 0 10px}
+.record time{font:700 14px 'Segoe UI',Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);display:block;margin:0 0 10px}
+.record .step{border:none;font-size:15px;padding:0 5px 0 0}
+.scope{max-width:76ch;color:var(--dim)}
+.breaks{background:#f3efe4}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.choices button{border:1px solid #7faaa2;border-radius:5px;font-size:16px;padding:8px 14px}
+.choices [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.case{margin-top:30px}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:21px 0 3px}
+.columns>div{border-top:1px solid #b7c9c3;padding-top:17px}
+#reevaluate{background:var(--ink);color:var(--cream)}
+#reevaluate .eyebrow,#reevaluate a,#reevaluate strong{color:var(--gold)}
+#reevaluate .scope{color:#dbedec}
+#reevaluate .choices [aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--night)}
+#recommend{border-left:3px solid var(--gold);padding-left:20px;max-width:880px}
+#recommend p{margin:12px 0}
+#reevaluate .bar{margin-top:30px}
+footer{font-size:14px;background:#071b26;padding:20px 0;color:#c6dcdd}
+#printonly{display:none}
+@media(max-width:980px){.road{grid-template-columns:repeat(3,1fr);row-gap:12px}.road button:nth-child(3) i,.road button:nth-child(3):after,.road button:nth-child(4):before{display:none}#detail{grid-template-columns:1fr;gap:25px}.records{grid-template-columns:repeat(2,1fr)}.brand{width:100%}nav .wrap{gap:10px 20px}.columns{gap:20px}}
+@media(max-width:660px){.wrap{width:90%}header .wrap,main .wrap{padding:24px 0}h1{font-size:40px}header p,.insight p{font-size:16px}.road{grid-template-columns:repeat(2,1fr);margin-top:14px;gap:4px 0}.road svg{width:79px;height:63px}.road button{padding:7px 2px 12px}.road button i,.road button:before,.road button:after{display:none}.road b{font-size:21px}.road small{font-size:13px}.echo{font-size:14px}.records,.columns{grid-template-columns:1fr;gap:19px}.record p{margin-bottom:5px}aside{padding:18px}.choices button{flex:1 1 auto;text-align:left}.actions{gap:12px}.brand{font-size:12px}.road span{font-size:13px}}
+@page{size:1600px 1050px;margin:0}
+@media print{
+body{width:1600px;height:1050px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main,nav,footer{display:none}.wrap{width:1440px;max-width:none}
+header .wrap{padding:48px 0 30px}h1{font-size:73px}header p{font-size:25px;max-width:1200px}
+.road{grid-template-columns:repeat(6,minmax(0,1fr));margin:24px 0}.road button[aria-pressed=true]{background:none;border-color:#365461}
+.road button[aria-pressed=true] b{color:var(--cream)}.road button[aria-pressed=true]:after{background:#6bb5af}
+.road b{font-size:30px}.road small{font-size:19px}.echo{font-size:21px}.eyebrow{font-size:17px}
+#printonly{display:block;padding-top:40px}#printonly h2{font-size:47px}#printonly .columns{margin:30px 0 17px}#printonly .columns p{font-size:24px;margin-top:11px;line-height:1.4}
+#footnote{border-top:2px solid var(--line);margin-top:24px;padding:18px 0;font-size:22px;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Workshop resources"><div class="wrap">
+<span class="brand"><svg width="27" height="25" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2H11V11H2ZM2 17H11V26H2ZM19 17H28V26H19ZM11 6H18Q24 6 24 12V17M6 11V17"/></svg><span id="brand"></span></span>
+<a href="index.html">Pipeline explorer</a><a href="flow.html">End-to-end flow</a><a href="#record">Milestones</a><a href="#reevaluate">Team exercise</a><a href="journey.pdf">One-page PDF ↓</a></div></nav>
+<header><div class="wrap">
+<div class="eyebrow" id="edition"></div>
+<h1>Engineering evolves. <em>So should your <span style="white-space:nowrap">AI-DLC.</span></em></h1>
+<p id="intro"></p>
+<div class="road" id="road" role="group" aria-label="Explore the six stages"></div>
+<div class="echo"><svg viewBox="0 0 34 26" fill="none" stroke="#f8c979" stroke-width="2"><path d="M25 5H12a8 8 0 1 0 0 16h19M19 1l6 4-6 5"/></svg><span><strong>After every breakthrough</strong> &nbsp; Revisit the workflow. Keep what helps, simplify what doesn’t, and test the change.</span></div>
+</div></header>
+<main>
+<div class="wrap" id="detail" aria-live="polite"></div>
+<section class="breaks" id="lessons"><div class="wrap">
+<div class="eyebrow">When the process itself needed a fix</div>
+<h2>Three moments worth revisiting</h2>
+<div class="choices" id="lablist" role="group" aria-label="Select a breakthrough"></div>
+<div class="case" id="case" aria-live="polite"></div>
+</div></section>
+<section id="record"><div class="wrap"><div class="eyebrow" id="recordlabel"></div><h2 id="historyTitle"></h2><p class="scope" id="scope"></p><div class="records" id="records"></div></div></section>
+<section id="reevaluate"><div class="wrap">
+<div class="eyebrow">Team exercise &nbsp; / &nbsp; Choose the smallest useful change</div>
+<h2>Where is the work getting harder?</h2>
+<p class="scope">Choose a signal from your last change. Compare the proposed response with the way your team works today.</p>
+<div class="choices" id="options" role="group" aria-label="Choose a workflow problem"></div>
+<div id="recommend" aria-live="polite"></div>
+<div class="bar"><a href="review.md" download>Download the review worksheet ↓</a><a href="flow.html">Follow a change from request to release →</a></div>
+</div></section>
+</main>
+<div id="printonly" class="wrap"></div>
+<footer><div class="wrap">AI-DLC means AI development life cycle. The team owns the process and the release decision.</div></footer>
+<script src="journey-data.js"></script>
+<script>
+const d=window.journey,$=id=>document.getElementById(id),labels=['Manual','Skill','Plugin','Agent','Coordinator','Agent fleet']
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function el(tag,text,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+const numbers=i=>'0'+(i+1)
+function art(n){
+ const dot=(x,y,r=5,c='#83decc')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#0b2433" stroke="${c}" stroke-width="2.4"/>`
+ const gold='#f8c979'
+ const box=(x,y)=>`<rect x="${x-13}" y="${y-11}" width="26" height="22" rx="5" fill="#103b45" stroke="${gold}"/><circle cx="${x-5}" cy="${y}" r="1.5" fill="${gold}"/><circle cx="${x+5}" cy="${y}" r="1.5" fill="${gold}"/>`
+ const sketches=[
+ '<path d="M19 21h62q6 0 6 6v31q0 6-6 6H48L30 77V64H19q-6 0-6-6V27q0-6 6-6Z"/><path stroke="#f8c979" d="m29 34 9 8-9 8m19 0h16"/>',
+ '<path d="M29 19h43v53H29zM23 25h-3v54h43v-2M41 32h19M41 43h19"/><path stroke="#f8c979" d="m40 55 6 6 13-12"/>',
+ '<path d="M18 36h23v24H18zm43 0h23v24H61zM41 43h20M41 53h20M12 44h6m-6 8h6m66-8h6m-6 8h6"/><path stroke="#f8c979" d="M50 43V22m0 31v20"/>'+dot(50,18,5,gold)+dot(50,77,5,gold),
+ '<path d="M50 33V19M37 43H24v23m39-23h13v23M50 54v18"/>'+dot(50,15,4,gold)+box(50,43)+dot(24,72)+dot(50,77)+dot(76,72),
+ '<path d="M50 28v16M16 65V44h68v21M50 44v21"/>'+box(50,19)+[16,50,84].map(x=>dot(x,70,9)).join(''),
+ '<path d="M50 27v13M11 58V40h78v18M37 40v18m26-18v18M11 63v14h78V63m-52 0v14m26-14v14"/>'+box(50,17)+[11,37,63,89].map(x=>dot(x,60,7)).join('')+dot(50,77,7,gold)]
+ return `<svg aria-hidden="true" viewBox="0 0 100 92" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${sketches[n]}</svg>`
+}
+const link=(url,name)=>`<a class="action" href="${esc(url)}">${esc(name)} ↗</a>`
+const columns=arr=>`<div class="columns">${arr.map((v,i)=>`<div><div class="eyebrow">${['What broke','What we learned','What to change'][i]}</div><p>${esc(v)}</p></div>`).join('')}</div>`
+function group(id,arr,fn){arr.forEach((text,i)=>{const b=el('button',text);b.onclick=()=>fn(i);$(id).append(b)})}
+function select(id,i){Array.from($(id).children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))}
+function stage(i,focus=false){
+ const s=d.stages[i];select('road',i)
+ $('detail').innerHTML=`<div class="insight"><div class="eyebrow">Stage ${numbers(i)} &nbsp; / &nbsp; ${esc(s.owner)}</div><h2>${esc(s.question)}</h2><p>${esc(s.problem)}</p><p>${esc(s.change)}</p><div class="actions"><button class="step" id="prev" ${i===0?'disabled':''}>← Previous</button><button class="step primary" id="next">${i===5?'Reevaluate the process':'Next · '+labels[i+1]} →</button><a class="action" href="index.html#view=${s.deep}">Explore the example →</a></div></div>
+ <aside><div class="eyebrow">${esc(s.title)}</div><p>${esc(s.proof)}</p>${link(s.url,s.source)}<div class="keep"><div class="eyebrow">When to stop or change course</div><p>${esc(s.keep)}</p></div></aside>`
+ $('prev').onclick=()=>stage(i-1,true)
+ $('next').onclick=()=>i<5?stage(i+1,true):location.hash='reevaluate'
+ if(focus){$('detail').scrollIntoView({block:'start'});$('next').focus({preventScroll:true})}
+}
+function lab(i){
+ select('lablist',i)
+ const c=d.labs[i]
+ $('case').innerHTML=`<h3>${esc(c[1])}</h3>${columns(c.slice(2,5))}${link(c[6],c[5])}`
+}
+const signals=[
+ ['One clear request','Work directly','State one outcome and a control. Run the check and keep the result.','Did the requester get what they needed without another round of explanation?',0],
+ ['Repeated instructions','Write a skill','Capture the trigger, inputs, steps and one failure example. Ask a new teammate to run it unaided.','Which steps did you still need to explain?',1],
+ ['Repeated fact-finding','Add a tool to the skill','Define a read-only input and response. Package it as a plugin if multiple workflows need it. Check a known match, a typo and an unavailable target.','Can the engineer find a verified answer with fewer manual steps?',2],
+ ['A weak assumption','Assign one reviewer','Give the agent a narrow claim, raw evidence, a control and a read-only boundary. Keep the author’s interpretation separate.','Did it catch a false pass or specify an overlooked retest?',3],
+ ['Conflicting work','Appoint a coordinator','Freeze the inputs. Assign one owner for changes to shared state and define how to resolve contradictory findings.','Can two conflicting reports be traced to their exact inputs and reconciled?',4],
+ ['Independent questions','Use a small fleet','Split only the questions that can proceed independently. Have an auditor recompute a result and one lead decide on the next test.','Are the additional findings worth the coordination and review time?',5],
+ ['Too much overhead','Remove a layer','Replay a representative case with fewer roles. Retain the negative control, human decision and all access boundaries.','If the same misses are caught with less review time, retire the redundant handoff.',0]]
+function recommend(i){
+ select('options',i)
+ const [,name,action,test,idx]=signals[i]
+ $('recommend').innerHTML=`<h3>${name}</h3><p>${action}</p><p><strong>Check the next run</strong> &nbsp; ${test}</p><button id="see" class="step">Review stage ${numbers(idx)} ↑</button>`
+ $('see').onclick=()=>stage(idx,true)
+}
+for(const key of ['edition','intro','scope','historyTitle'])$(key).textContent=d[key]
+$('brand').textContent=d.name+'    /    AI-DLC journey'
+$('recordlabel').textContent=d.edition
+d.stages.forEach((s,i)=>{
+ const b=el('button','')
+ b.innerHTML=`${art(i)}<b><span>${numbers(i)}</span> ${labels[i]}</b><small>${esc(s.caption)}</small><i></i>`
+ b.onclick=()=>{stage(i);if(innerWidth<981)$('detail').scrollIntoView({block:'start'})}
+ $('road').append(b)
+})
+d.history.forEach(([when,title,text,idx,url])=>{
+ const a=el('article','','record')
+ a.innerHTML=`<time>${esc(when)}</time><h3>${esc(title)}</h3><p>${esc(text)}</p><button class="step">Stage ${numbers(idx)} ↑</button> &nbsp; ${link(url,'Source')}`
+ a.querySelector('button').onclick=()=>stage(idx,true)
+ $('records').append(a)
+})
+group('lablist',d.labs.map(r=>r[0]),lab)
+group('options',signals.map(r=>r[0]),recommend)
+stage(0);lab(0);recommend(1)
+$('printonly').innerHTML=`<div class="eyebrow">A turning point &nbsp; / &nbsp; ${esc(d.labs[0][0])}</div><h2>${esc(d.labs[0][1])}</h2>${columns(d.labs[0].slice(2,5))}<div id="footnote"><b>Next review</b> &nbsp; Name one recurring problem. Test the smallest change. Compare the evidence and retire unnecessary steps.<br>frank-grimes-jr.github.io/${d.slug}/journey.html</div>`
+</script>
+</body>
+</html>

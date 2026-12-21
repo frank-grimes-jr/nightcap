@@ -1,3 +1,11 @@
+# December 21, 2026 · AI-DLC journey and workflow review
+
+The public engineering edition now traces the move from manual work to project skills, bounded lookups, independent specialists and a coordinated Kunark team. The original source dates and local file dates are labeled separately. The end-to-end flow is a second view of how one change moves through the process.
+
+Both views link to the explorer. The workshop includes a one-page poster, decision exercise and review worksheet. The lifecycle and project skills require reassessment when a discovery changes the process. The engineering branch's checks rebuild the offline package and exercise the diagrams.
+
+Wiki review found no changed player behavior, commands, guides, release labels, catalog data or gameplay deployment. This is an engineering publication only.
+
 # December 21, 2026 · Public engineering documentation
 
 Publish the AI-DLC explorer, workshop, dated QA evidence, portable skill editions, reviewer profiles and read-only MCP code on the dedicated engineering branch. The site serves only docs. The old player branch stays untouched. The operator-only skill library, deployment configuration and real player history remain outside this publication.

@@ -25,7 +25,7 @@
         "root": ".",
         "path": "skills/ai-native-sdlc/SKILL.md",
         "role": "skills",
-        "sha256": "0013411c51ae8093b588212dd4419ad02f1744ffc30fa545add02f67efce5bfa"
+        "sha256": "7596669c79c71afb671e87d91abfeeee9a7aa95ccf6c9fecfff2609894a89f63"
       },
       {
         "root": ".",
@@ -97,7 +97,7 @@
         "root": ".",
         "path": "skills/nightcap-development/SKILL.md",
         "role": "skills",
-        "sha256": "70fe7b6fb385a20c388c866c319c335b60ef9bb54cb0fc1d606dcc2b039bcc48"
+        "sha256": "75f0945ed08a878a323f9e1d1c31f6a8caa0ca9acfc88f546ae4c6b206137347"
       },
       {
         "root": ".",
@@ -422,6 +422,12 @@
         "root": ".",
         "role": "skills",
         "sha256": "2222a9495ad9863b725ece9b71a0cdd2698505228754851c00081fccf445dc8b"
+      },
+      {
+        "root": ".",
+        "path": "skills/ai-native-sdlc/references/workflow-review.md",
+        "role": "skills",
+        "sha256": "f682b26278950817fb9ba1c5811a6350323e3c4f163edf2150f1e8ad10e48ab5"
       }
     ]
   }

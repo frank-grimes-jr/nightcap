@@ -1,0 +1,85 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),{pathToFileURL}=require('url')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',headless:true})
+try{
+const d='docs/',base=pathToFileURL(path.resolve(d)+'/').href,render=process.argv.includes('--render')
+const p=await b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1.5})
+p.setDefaultTimeout(6500)
+const errors=[]
+p.on('pageerror',err=>errors.push(err.message))
+const fit=async label=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label)
+await p.goto(base+'index.html')
+for (const w of [1280,360,320]){
+ await p.setViewportSize({width:w,height:950})
+ for(let i=0;i<8;i++){
+  await p.locator('[data-section="'+i+'"]').click()
+  await fit([w,i].join(','))
+  if(i===3)assert.equal(await p.locator('.catalog button').count(),80)
+  if(i===6)assert.equal(await p.locator('.rail button').count(),9)
+  if(i===7)assert.equal(await p.locator('[data-case]').count(),7)
+ }
+}
+await p.setViewportSize({width:1440,height:1000})
+await p.locator('a[href="journey.html"]').click()
+await p.locator('#detail h2').waitFor()
+console.log(await p.title())
+if(render){
+ await p.emulateMedia({media:'print'})
+ await p.setViewportSize({width:1600,height:1050})
+ const foot=await p.locator('#footnote').boundingBox()
+ assert(foot.y+foot.height<=1050,'Journey exceeded the page')
+ await p.screenshot({path:d+'journey.png'})
+ await p.pdf({path:d+'journey.pdf',preferCSSPageSize:true,printBackground:true,tagged:true})
+ await p.emulateMedia({media:'screen'})
+}
+for (const w of [1440,980,760,375,320]){
+ await p.setViewportSize({width:w,height:970})
+ await p.evaluate(()=>scrollTo(0,0))
+ for(const [selector,result,expected] of [['#road','#detail',6],['#lablist','#case',3],['#options','#recommend',7]]){
+ const els=p.locator(selector+' button')
+ assert.equal(await els.count(),expected)
+ const states=new Set()
+ for(let i=0;i<expected;i++){
+ await els.nth(i).click()
+ const text=await p.locator(result).innerText()
+ assert(!text.includes('undefined')&&text.length>60)
+ states.add(text);await fit([w,i].join(','))
+ }
+ assert.equal(states.size,expected)
+ }
+ await p.locator('#see').click()
+ assert.equal(await p.locator('#road [aria-pressed=true] small').innerText(),'A one-off task')
+ await p.locator('#next').click()
+ assert.equal(await p.locator('#road [aria-pressed=true] small').innerText(),'Repeated procedure')
+ await p.locator('#prev').click()
+}
+await p.setViewportSize({width:1340,height:880})
+await p.locator('#road button').nth(2).click()
+await p.locator('#detail a[href^="index.html"]').click()
+await p.locator('[data-section="2"][aria-pressed="true"]').waitFor()
+await p.locator('a[href="flow.html"]').click()
+if(render){
+ await p.setViewportSize({width:1410,height:2120})
+ await p.emulateMedia({media:'print'})
+ await p.pdf({path:d+'flow.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
+ await p.locator('#flow').screenshot({path:d+'flow.png'})
+ await p.emulateMedia({media:'screen'})
+ await p.setViewportSize({width:1340,height:880})
+}
+const nodes=p.locator('[data-route]');assert.equal(await nodes.count(),21)
+for(let i=0;i<21;i++){
+ const node=nodes.nth(i), [s,j]=(await node.getAttribute('data-route')).split(',')
+ await node.click()
+ const frame=p.frameLocator('iframe')
+ await frame.locator('[data-section="'+s+'"][aria-pressed="true"]').waitFor()
+ if(!['3','7'].includes(s))await frame.locator('[data-index="'+j+'"][aria-pressed="true"]').waitFor()
+ await p.locator('#go-back').click()
+}
+await p.locator('a[href="journey.html"]').click()
+await p.locator('#road button').nth(5).click()
+assert((await p.locator('#detail').innerText()).includes('auditor'))
+assert.deepEqual(errors,[])
+console.log('passed',21,'flow links and all stages at 5 widths')
+await p.close()
+}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

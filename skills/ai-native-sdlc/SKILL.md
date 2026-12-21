@@ -72,6 +72,14 @@ If a policy must never be violated, recommend or use a deterministic control suc
 - Convert material incidents, recurring review findings, and repeated agent mistakes into durable feedback: a regression test or eval, updated repository guidance, a policy skill update, or a new intent.
 - Record what was observed, the evidence, the decision, the owner, and the follow-up check.
 
+## Reevaluate the AI-DLC
+
+When development reveals a repeatable improvement, a false pass, a repeated correction, a costly handoff or a new dependency, reassess the workflow as part of that change. Use [the review worksheet](references/workflow-review.md). Decide whether to keep the current approach, add capability, simplify it or retire a step.
+
+Start with a direct solution. Capture repeated judgment as a skill. Add a tested operation for repeated retrieval and package it with routing instructions when reuse justifies a plugin. Use one specialist for bounded judgment, a coordinator for shared dependencies and a small fleet only for independently verifiable questions. Preserve human ownership of release decisions.
+
+Compare old and new behavior against the same case and negative control. Record the evidence, limits, decision and next review trigger. Update the affected workflow, tests, skills and public-safe journey example when warranted. Changes to publication or external systems require their own authority.
+
 ## Completion gate
 
 Before calling the task complete, confirm:
