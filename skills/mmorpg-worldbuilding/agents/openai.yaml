@@ -1,0 +1,4 @@
+interface:
+  display_name: "MMORPG Worldbuilding"
+  short_description: "Design playable worlds and direct their concept art"
+  default_prompt: "Use $mmorpg-worldbuilding to design a contested crossing and brief its first player-height concept view."

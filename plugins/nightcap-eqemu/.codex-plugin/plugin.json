@@ -1,0 +1,7 @@
+{
+  "name": "nightcap-eqemu",
+  "version": "0.1.0",
+  "description": "Eight read-only EQEmu lookups for Nightcap",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

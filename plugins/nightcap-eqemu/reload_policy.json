@@ -1,0 +1,50 @@
+{
+  "reviewed": "2026-12-21",
+  "source": "nightcap-development/references/operations.md#application-boundaries",
+  "targets": {
+    "local": "LocalDev uses the parity stack. Confirm the current local runbook and affected instance first.",
+    "production": "Use only a supported OVH unload or maintenance workflow. Verify the active supervisor and release pairing first."
+  },
+  "groups": [
+    {
+      "names": ["npc_types", "npc", "npcs", "merchantlist", "merchant", "merchants"],
+      "cached_in": "Zone NPC and merchant caches",
+      "apply": "Refresh affected zone caches through a supported unload or maintenance window. Repop alone is insufficient. Check saved state by zone, instance and NPC. Preserve corpses and unrelated rows."
+    },
+    {
+      "names": ["spawn2", "spawnentry", "spawngroup", "doors", "ground_spawns", "spawns", "spawn", "placement"],
+      "cached_in": "Zone spawn and placement state",
+      "apply": "Verify version and instance, then use the supported spawn refresh for the affected system. Inspect saved zone_state_spawns for stale positions and preserve unrelated and corpse state."
+    },
+    {
+      "names": ["items", "item", "spells_new", "spells", "spell", "base_data", "factions", "loot", "loot tables", "loottable_entries", "lootdrop_entries", "loottable", "lootdrop"],
+      "cached_in": "Shared content and runtime readers",
+      "apply": "Verify the active loader and release manifest. Plan matching shared data regeneration and supported runtime refresh. For new definitions do not assume an existing-row hotfix is sufficient. Pair ItemData changes with matching world, zone, shared_memory and cache."
+    },
+    {
+      "names": ["aa", "aa_ability", "aa_ranks", "aa_rank_effects", "aa_rank_prereqs"],
+      "cached_in": "Zone AA catalog and compiled rank policy",
+      "apply": "Use a supported AA catalog reload or maintenance restart for the build. Rebuild the affected binaries for compiled rank policy changes. Verify earned ranks separately."
+    },
+    {
+      "names": ["skill_caps"],
+      "cached_in": "Process-local world and zone loaders",
+      "apply": "Plan a supported refresh of world and every zone. Legacy shared skill cap files are insufficient."
+    },
+    {
+      "names": ["rule_values", "rules"],
+      "cached_in": "World and zone rule managers",
+      "apply": "Reload existing values across world and zones. New rule names need matching world and zone builds before boot. Verify stored values afterward."
+    },
+    {
+      "names": ["quests", "quest", "perl", "lua", "plugin", "plugins", "quest scripts"],
+      "cached_in": "Zone quest interpreters",
+      "apply": "Confirm the deployed path and interpreter precedence. Use the supported quest reload and verify completion and errors."
+    },
+    {
+      "names": ["era", "era.json"],
+      "cached_in": "Expansion rules and release policy",
+      "apply": "Use the reviewed era.json and tools/apply-era.ps1 workflow with the target catalog. Do not edit expansion rules by hand."
+    }
+  ]
+}

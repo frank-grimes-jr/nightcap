@@ -1,0 +1,40 @@
+# Nightcap engineering workshop
+
+**30 minutes · December 21, 2026 · Public engineering edition**
+
+Unzip the bundle and open `index.html` in a browser. Select **Staff workshop**. Each case includes a question with a hidden answer and a link into the working example. Pause for predictions before revealing the answer. The file works offline. Reference links need a connection. The PDF is a 12-page reading guide. The two PNGs give the group a shared view of the development and QA paths.
+
+## 0–5 minutes · What should a green test prove?
+
+Ask what an engineer needs after changing the NPC templates. In **MCP lookups**, open `lookup_reload` and compare the request, response and no-action boundary. A successful tool connection used to return an empty list. A warning passed the old test. The revised contract requires useful guidance for `npc_types` and an explicit unknown for `npc_typ` in the negative case.
+
+**Exercise** — Draw the route from skill instructions through the tool call, Model Context Protocol client and local server to a reviewed policy file. Identify which component can provide data, which one can choose the tool, and whether either can restart a zone here.
+
+## 5–10 minutes · Turn an idea into a testable spec
+
+Follow **DS-01**. Ask the team to translate “better loot” into an invariant. A Dragonstone can replace an Opal. One kill cannot produce both. An independent trophy can still drop. Follow the linked implementation, fixture, build and expected observation. Ask why zero drops leave part of the question open.
+
+**Exercise** — Pick a requirement from your own service. Assign an ID, an owner, a concrete success condition, a negative control, the intended target and a test path. Write down one thing a passing test cannot prove.
+
+## 10–15 minutes · Identify which build was tested
+
+Open **SS-01**. The Sale Satchel planner and fixture changed after a recorded release. A passing offline check can coexist with an older receipt. Compare that status with `lookup_qa`. The tool rechecks the local summary inputs. It cannot certify a running server. An independent observation of the target must supply the build and relevant fingerprints.
+
+**Exercise** — Decide what should happen when only the fixture changes. Then try the same reasoning with a stale client. Which evidence can you still reuse?
+
+## 15–25 minutes · Give the reviewer a real chance to disagree
+
+Split into author and reviewer roles. The author supplies the requirement and scoped raw inputs. The reviewer first lists missing evidence without reading the author’s interpretation. Compare the inventory example with **DS-02**. Restoring the inventory fixture established stack handling. It did not demonstrate persistence through reconnect. Matched archived combat data answered a narrower question for a specific encounter.
+
+**Exercise** — Request a verdict, the evidence supporting it and the smallest useful retest. Discuss why 1,410 saved trials and one close encounter do not establish player acceptance.
+
+## 25–30 minutes · Keep the player in the decision
+
+Open **Player QA** and inspect **DS-03**. Read the setup, action and control. Ask what would distinguish a gem that fits in a socket from one that grants a bonus below its level requirement. Do not create or import practice records into the real history. The example has seven open player checks and three independent review gaps.
+
+**Exit ticket** — Each team leaves with one small pilot feature, a named owner, an independent reviewer, one negative control and an explicit human decision. Assign someone to measure time to reproducible evidence, stale results caught before release, and unresolved observations by age. Keep the release decision separate from the test count.
+
+
+## Using the implementation
+
+See the [engineering branch](https://github.com/frank-grimes-jr/nightcap/tree/engineering) for the public skills, profiles, plugin and verification steps. The bundled site is a historical snapshot. Use fictional examples only. No browser form submits data to a service.

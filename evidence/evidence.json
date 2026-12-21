@@ -1,0 +1,148 @@
+{
+  "MCP-01": {
+    "contract": "d9ff075ae06f5ca0b269f9c117d9b8121d3f81174b58b934b0df5f024c1d0d9c",
+    "pins": {
+      "test": "f8a21b4d7d940fde8d01e5f4f158eed3771087d13546b91d60f7ffe45d2a4e9f",
+      "source": "563233e7b80d583e577594e395048ae91e28f789da054cbe730184f60fadc580",
+      "adapter": "13cfc2fd9ca2acc6061dd2ed0a6f2604b6b350b33f731d3dab85df37be9fa386",
+      "fixture": "5a843aaf9528befcf23f1061564549ab1339510a5d4b262191ffb36c2a7f6415",
+      "unit": "a77d1729977b0e6d6090dbd65da3a7bdaa0dd56b61bc60e7c3a3cd38c034e629",
+      "snapshot": "5bb5fbce06d1f42df94157bfe2995769c7d7e696a2736826c2eb3a5929c2c3b8"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "Local stdio smoke verified both target profiles, actionable NPC advice, no execution and an unknown key. The plugin unit suite also checks every content table."
+  },
+  "DS-01": {
+    "contract": "fb3b708a2d7d15500eb7b2ed14755c26a6c86a79a10584170ddd7343196371f6",
+    "pins": {
+      "test": "b42a54bb62193f081d29e7f6258264a5168e7f2ced8d2702a0b819c679c6aa87",
+      "source": "b3f6e95926c1b81ee791ea3a614e43eaeb47102c25c54dfcf170242900ee7093",
+      "hook": "23065d60e447579a6d224bc6c59bf226bf972be77f0da20bfe82c3082df6694e",
+      "fixture": "781ea735889e868dbb9e1de8d0e2bda001eaf9d6700fc2ce43a58ff1e9676c88",
+      "release": "29c784d09ccd5621930b4746fe33698727c642885bd3db4b3a389e858d372650",
+      "revision": "0e71335c5d69b411fa7e304e9624a58635d9cdfa",
+      "cache": "ad82c70fdea0b456c43215d3f63e0cef0ecf904bd8193f86c98fa96738d081a5",
+      "client": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+      "native": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+      "study": "56d1eedcebb163197abfae79862dfc04867799ad2e3bda02a7d7f8c66b9e43ed",
+      "record": "822f42e12b4da367ee2ec39615282f810e0d60f0bebdd9c9ed078af4b9ce2104"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "The seven Type 7 tests passed, including the native award fixture with a single award and outside-zone control. This is separate from observed player drops."
+  },
+  "DS-02": {
+    "contract": "fe0712178b22e531fa47296a8299a1e062d8bf4d66944be2e42ce50d13b17785",
+    "pins": {
+      "test": "56d1eedcebb163197abfae79862dfc04867799ad2e3bda02a7d7f8c66b9e43ed",
+      "source": "b3f6e95926c1b81ee791ea3a614e43eaeb47102c25c54dfcf170242900ee7093",
+      "hook": "23065d60e447579a6d224bc6c59bf226bf972be77f0da20bfe82c3082df6694e",
+      "fixture": "781ea735889e868dbb9e1de8d0e2bda001eaf9d6700fc2ce43a58ff1e9676c88",
+      "release": "29c784d09ccd5621930b4746fe33698727c642885bd3db4b3a389e858d372650",
+      "revision": "0e71335c5d69b411fa7e304e9624a58635d9cdfa",
+      "cache": "ad82c70fdea0b456c43215d3f63e0cef0ecf904bd8193f86c98fa96738d081a5",
+      "client": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+      "native": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+      "study": "56d1eedcebb163197abfae79862dfc04867799ad2e3bda02a7d7f8c66b9e43ed",
+      "record": "822f42e12b4da367ee2ec39615282f810e0d60f0bebdd9c9ed078af4b9ce2104"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "study.json records 8,262 and 8,273 HP. At 1,200 ms the death totals are one and two. This is an aggregate comparison of one build."
+  },
+  "DS-03": {
+    "contract": "85d78a8710d85a6098ca8876f5847a0c67877d2b3c1bbf112048e4c0de8dc718",
+    "pins": {
+      "test": "5788d764f35cf327f7167a4647dc49713acc5ae83b7a2728051d184f09a623dc",
+      "source": "b3f6e95926c1b81ee791ea3a614e43eaeb47102c25c54dfcf170242900ee7093",
+      "hook": "23065d60e447579a6d224bc6c59bf226bf972be77f0da20bfe82c3082df6694e",
+      "fixture": "781ea735889e868dbb9e1de8d0e2bda001eaf9d6700fc2ce43a58ff1e9676c88",
+      "release": "29c784d09ccd5621930b4746fe33698727c642885bd3db4b3a389e858d372650",
+      "revision": "0e71335c5d69b411fa7e304e9624a58635d9cdfa",
+      "cache": "ad82c70fdea0b456c43215d3f63e0cef0ecf904bd8193f86c98fa96738d081a5",
+      "client": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+      "native": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+      "study": "56d1eedcebb163197abfae79862dfc04867799ad2e3bda02a7d7f8c66b9e43ed",
+      "record": "822f42e12b4da367ee2ec39615282f810e0d60f0bebdd9c9ed078af4b9ce2104"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "All seven Type 7 tests passed. Level and socket definitions were checked. These do not measure a connected player’s stat changes."
+  },
+  "SS-01": {
+    "contract": "8701aef9422d98fb11a43e1babd77571f5b751f9b390adf68001dd2c5a058ba2",
+    "pins": {
+      "test": "836522927f7bde11248eee67bec6b0b0c09df66bf07a744da7fe7c5ae31c98ad",
+      "release": "22588f289020d2e0b3990c4315ff8e1cc56d8f53c7d3dfd0bbef389661a51ebd",
+      "revision": "a55c4a7eec635c1474c4a7f8a43a454d6d136043",
+      "cache": "d3391b8926249a740e36221d405070932c0621698ca8122605a2689a17d1c013",
+      "record": "f7d905ee69eb5d6b18d3dd6f013ccf996e5f87d1fe79cd46e0afd46d1ca25676",
+      "source": "f66563dd701579858d3d23b4b2d4d7bbe7dbceda3576db6e95900a2046a4eb27",
+      "fixture": "64c604c22f6c5acb80388a006d3ad3685478c116980edeb679d1627fc9ac97b9",
+      "header": "aac3d8aad870da7ff905f633bac22e4ba3c21bafb93aada87a84ae035ba336cf"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "The native inventory transfer fixture passed with stack, placement, replay and injected failure checks. No production inventory was read."
+  },
+  "SS-02": {
+    "contract": "ff395e7048230ae14cd032c322993656dffa249f069a5668087e0bd8c5c88e3e",
+    "pins": {
+      "test": "6cfc4841ee7bde49f729e71017373184c2b5d99ab140f8b4b16c3eccd212a384",
+      "release": "22588f289020d2e0b3990c4315ff8e1cc56d8f53c7d3dfd0bbef389661a51ebd",
+      "revision": "a55c4a7eec635c1474c4a7f8a43a454d6d136043",
+      "cache": "d3391b8926249a740e36221d405070932c0621698ca8122605a2689a17d1c013",
+      "record": "f7d905ee69eb5d6b18d3dd6f013ccf996e5f87d1fe79cd46e0afd46d1ca25676",
+      "source": "11c0cf5568680682b3331872859f4f686beff1ba7356d032235e202b77c26b60",
+      "fixture": "c04c3f0aad794605e749f064e0eecda1b77ee8af40f5a4d9b59825aca09c0326",
+      "command": "6c085503291dc5d89c49978f99c38591048c215feb8e2406b1d4a7060cc71f97",
+      "policy": "cd69ac05400f6dfbac69fc5e09b5f2223170d7d63fcfffbfec6c5e1a52621ea7"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "The native sale command fixture passed cancellation, payment, item protection and mutation tests using simulated storage."
+  },
+  "KU-01": {
+    "contract": "81715df40a6ffa539b379c67bd363e8dca1ae4d9b60b6e3a89125689c6f7c331",
+    "pins": {
+      "test": "5f83e0200bc4e79052a7468e0b325a3c48edd1437a10f99deaa04ab73ffdbe51",
+      "source": "a62d6a8255d73325eec074ec83c0ce6a9ae3053b2769efad4c8943fbe11b3e5a",
+      "fixture": "91b138233b81fd76cf8ecfb7946413440e6534c766bf2f314ed48215b3470aab",
+      "release": "e97efa816fb95b6a61f074196f77ab046775f846a669fc9a1efaaeb0f758971a",
+      "client": "d980644397a3f32d3c64b12f0dc168bd494c2517e845dba047a6ea338f9442e2"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "All five personal era policy tests passed, including native permission ceilings. The live quest and persistence path is a separate case."
+  },
+  "CA-01": {
+    "contract": "7744ac2c8ebdf2dafebd5c0f50731d64d6ddbbc1691ff9a53d28577ad9b3ccb9",
+    "pins": {
+      "test": "e74a53de1873d704e1345ec8da80cbfc2f3bf82a51d35f3acefd4773fda923f7",
+      "source": "043fea7b3ea123aa727d537e69f0993d9b24b24f7f39cad2ce403ad6f121b440",
+      "fixture": "2f511e784de160faaf487b6878eda7a11ccebb5cf335ae28327c07795f59f12f",
+      "release": "e876a2c08db664f0abf55267f9083d7fe9ad86afe7455ea979a3fe2c26d9fde6",
+      "revision": "f8b3eb49aae8d7b6821a36d99bd94e83348436f5",
+      "record": "4cfaa7fb9585f6ef93a41a8dee29c443eed8547805cefdbdda11cc8f95007c95",
+      "rehearsal": "a591c83f20f1a7ae60db78191f5ae3311bb300c3326efb48dd986d765c822463"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "All twenty cultural armor policy tests passed. The dated disposable rehearsal records the base, Ascended and failure cases. Preserving a previously owned Normal item remains a player check."
+  },
+  "VP-01": {
+    "contract": "42c39683357e77a6dc110a610719ccc13a32e1f725f5b4cf5be994d2a262ab29",
+    "pins": {
+      "test": "5bfd0b7b9faf8e82e09a671e7310884cf7f68c962327d0994a7a2fd997d7e129",
+      "source": "0e25b0dc11e95c6def82d0d23e0e572d15f74919c37a2e6158a89dc6100bb100",
+      "fixture": "da64e4f7637cd95c692c0fc536bd4625e4e8a848bb23b49d9312303c0395530c",
+      "trials": "8052e10856692ef24c941f268e81d8c65d013aa626dc0cad2a9ac81c33d8e091",
+      "summary": "d10f0a239c7292e484723bc50b8c656f3d2eb0f623f0643aaac0c19a92158ded",
+      "calculator": "393851c0f4cdf31817151137f6bbd36ff1236134923169ba09a2a0220425ea31"
+    },
+    "date": "2026-12-21",
+    "result": "pass",
+    "basis": "The archived step study passed all six original checks. Reconciliation covered 1,410 unique trials. This does not measure connected play."
+  }
+}

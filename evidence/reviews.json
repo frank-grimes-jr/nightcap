@@ -1,0 +1,58 @@
+{
+  "DS-01": {
+    "role": "inventory",
+    "result": "pass",
+    "basis": "The native fixture at lines 73–76 and 91–142 rejects duplicate awards, checks four replacement draws, preserves totals and excludes zone 89. The zone hook replaces the selected base.",
+    "date": "2026-12-21",
+    "subject": "eb8fb9453464b55b12a6aa3d8371180e4cccc7c4b34cdbd19a0a002c9f14620c"
+  },
+  "SS-01": {
+    "role": "inventory",
+    "result": "unverified",
+    "basis": "The first brief omitted the fixture. The revised review confirmed stacks, overflow and slot 200 in advanced_loot_inventory_fixture.cpp lines 458–508. Reload persisted rows with distinct neighboring items to verify identity, quantity and a single claim. The older release also differs from the checked source.",
+    "date": "2026-12-21",
+    "subject": "49b3782af44e2a9399b17dff93ec668d1abc4308033beeb0de9696a499d65279"
+  },
+  "SS-02": {
+    "role": "inventory",
+    "result": "pass",
+    "basis": "sale_satchel_fixture.cpp lines 144–198 and sell_all.cpp lines 69–75 and 147–175 cover expiry, substitution, cancellation and duplicate confirmation. The mock credits 1,750 copper once. Lost acknowledgment after commit needs separate connected verification.",
+    "date": "2026-12-21",
+    "subject": "e8e45b368dd5fabb5c6eae62b6c08cd556218f88f0e11e9fe1b48d489a3253ba"
+  },
+  "KU-01": {
+    "role": "progression",
+    "result": "pass",
+    "basis": "test_personal_era_policy.py lines 61–67 and personal_era_policy.h lines 9–12 distinguish unearned 50 from earned 60 with a global ceiling. Actual journal persistence and travel need connected play.",
+    "date": "2026-12-21",
+    "subject": "ddc6600c453e54f1956f7def6e9ab5ada2b4fb61ec84c5519c203608b06a0f2b"
+  },
+  "CA-01": {
+    "role": "progression",
+    "result": "unverified",
+    "basis": "The rehearsal and production records show success and failure tool returns. Neither preserves a before and after inventory row for an existing Normal item 23414. Repeat with a seeded control and compare identity.",
+    "date": "2026-12-21",
+    "subject": "e8e701db36d43cc628d1ba156d82f4af0eec6312782494d7b7824f3a38564740"
+  },
+  "DS-03": {
+    "role": "progression",
+    "result": "unverified",
+    "basis": "test_type7_drops.py checks metadata and fit. Compare the same socketed gem at level 59, level 60 while training, and equipped outside training. Stat suppression is unproven.",
+    "date": "2026-12-21",
+    "subject": "016ff3343d76cc32d9886eed04c9f56535c1de97e02ffe55b7f9f48f6f74bef7"
+  },
+  "VP-01": {
+    "role": "balance",
+    "result": "pass",
+    "basis": "Independently rebuilt 47 plans × six bosses × five seeds. All 1,410 keys, classes, gaps, timing and costs matched. In 300 rows, actual spend was 3,304 of 3,402. No new combat ran.",
+    "date": "2026-12-21",
+    "subject": "1f459ede2355b16c22ed9bccc8df9a986cbe6040a4283104d5fcc330b5092b9c"
+  },
+  "DS-02": {
+    "role": "balance",
+    "result": "pass",
+    "basis": "The first review lacked paired loadouts. A second review verified all three private hashes in study.json and 60 matched pairs. Only the helm gem changed. HP increased by 11, with one additional boss death at 1,200 ms on Silverwing seed 11. No win-rate inference.",
+    "date": "2026-12-21",
+    "subject": "ac31e8997c84a64ba053e0c53653bb1009a95d2fe20a99047f40e0386461bc3a"
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.runtime/
+.env
+.env.*
+config.local.json
+.mcp.json
+*.sqlite*
+*.db
+artifacts/
+.DS_Store

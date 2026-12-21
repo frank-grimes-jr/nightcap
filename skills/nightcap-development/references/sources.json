@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-21",
+  "topics": {
+    "engineering": [
+      {
+        "root": ".",
+        "path": "skills/ai-native-sdlc/agents/openai.yaml",
+        "role": "skills",
+        "sha256": "6fa6f2d6d524b082a22c32ea51d4ade5fb1c70cf5e657a032d2acebe87aaed4b"
+      },
+      {
+        "root": ".",
+        "path": "skills/ai-native-sdlc/references/adoption-and-metrics.md",
+        "role": "skills",
+        "sha256": "595b6d0f50fcd6ea967237bed8f4cc2cb452120851df3e12b755d3725e1009d7"
+      },
+      {
+        "root": ".",
+        "path": "skills/ai-native-sdlc/references/artifact-guide.md",
+        "role": "skills",
+        "sha256": "82803f3467013c16f0135c8bc39862dc1180c8a8ac4ab64d81642e9c1dfbc75e"
+      },
+      {
+        "root": ".",
+        "path": "skills/ai-native-sdlc/SKILL.md",
+        "role": "skills",
+        "sha256": "0013411c51ae8093b588212dd4419ad02f1744ffc30fa545add02f67efce5bfa"
+      },
+      {
+        "root": ".",
+        "path": "skills/db-ops/SKILL.md",
+        "role": "skills",
+        "sha256": "9c78c8060f6be6a79af2bfb17cc7840316fd4e12a6bbbb369b1bc794568acafd"
+      },
+      {
+        "root": ".",
+        "path": "skills/eqemu/SKILL.md",
+        "role": "skills",
+        "sha256": "ff83366e3941a24161c299fac5a162eacbbe28c29edd277d8b770e916be8e039"
+      },
+      {
+        "root": ".",
+        "path": "skills/mmorpg-worldbuilding/agents/openai.yaml",
+        "role": "skills",
+        "sha256": "acff4a2d0f604e5c9e7846af7b6b59955a9ce941d210681d31722ab22d541742"
+      },
+      {
+        "root": ".",
+        "path": "skills/mmorpg-worldbuilding/references/concept-art.md",
+        "role": "skills",
+        "sha256": "7600cffe2418ada0705d3a60aa015dbe9fb181d752002ce9d135d5100e6f965c"
+      },
+      {
+        "root": ".",
+        "path": "skills/mmorpg-worldbuilding/references/nightcap.md",
+        "role": "skills",
+        "sha256": "1f281345781f2e30fe420e15b7c2f3f2fe733acd6189f5ef8c12e52f480d9f7f"
+      },
+      {
+        "root": ".",
+        "path": "skills/mmorpg-worldbuilding/references/playable-places.md",
+        "role": "skills",
+        "sha256": "0655847f72b187e634d597ac8a751b0b49b851092297c1e2fae27c2062746b3e"
+      },
+      {
+        "root": ".",
+        "path": "skills/mmorpg-worldbuilding/SKILL.md",
+        "role": "skills",
+        "sha256": "9f68b54e5860167fe870aaa9f7039a82d56ca41770da64814bbc3db3f7f8afcc"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-development/references/engineering-qa.md",
+        "role": "skills",
+        "sha256": "8482b01609064f5d68ae9ab421a2d05bc9036ec7d38db9fb1ed6f94dd6e9d891"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-development/references/operations.md",
+        "role": "skills",
+        "sha256": "b9c17dca3893c2ef982216fcaaaac07c5efd89b5dd113706ce0c249ffbfac0ff"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-development/references/systems.md",
+        "role": "skills",
+        "sha256": "d59c361fd32bb36bff60a19f043b97d6ead22f9f7fef7c965f44ea0eade1f80c"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-development/scripts/context.py",
+        "role": "skills",
+        "sha256": "a03910ed6fa75ca592ba769be57b91c3906fa0c9b5c25ea46d809dc9849d7b91"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-development/SKILL.md",
+        "role": "skills",
+        "sha256": "70fe7b6fb385a20c388c866c319c335b60ef9bb54cb0fc1d606dcc2b039bcc48"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-eq-texture-reference/SKILL.md",
+        "role": "skills",
+        "sha256": "21f8f7e116dfda5d709dbaf451b0a4e85a5a982257c230ad7ae4dc27a183f152"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/agents/openai.yaml",
+        "role": "skills",
+        "sha256": "abe87816ab2a38e35381676790926b09ee6ed574a952dafc7082b2c41b4e3ae5"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_aa.toml",
+        "role": "skills",
+        "sha256": "837476d3592665fd694e752ee70ae23587afcff5c802817ac8549a14ef2573a8"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_auditor.toml",
+        "role": "skills",
+        "sha256": "1d6107e7cf586089051f6353aeb5b33d2ec5a0cc7e581296c8ffc6c58fb2ccef"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_combat.toml",
+        "role": "skills",
+        "sha256": "8c0339acc6727715448bc2a3e7481b1fb8fe971ecd29cf9158830c2e8e525458"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_director.toml",
+        "role": "skills",
+        "sha256": "89b2f22d7d4342c990c67f58f0ef3862e8bdaf6b4383eefcbc2be1d6a4ce9f71"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_encounters.toml",
+        "role": "skills",
+        "sha256": "532cc45e2d016cdf4da5c9861a322ee6e64da7b4a5911528c4a6a495337ab7a3"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/profiles/kunark_equipment.toml",
+        "role": "skills",
+        "sha256": "8ef30f4f2bb04d84f40a8675a1a12587fbbb4fdb76ef6bfd2a1fbd1381a815db"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/scripts/run.py",
+        "role": "skills",
+        "sha256": "346a751f2811132ebe8b03210874f5fcfdf7bb6cc4cf45974acdfc52ccc22126"
+      },
+      {
+        "root": ".",
+        "path": "skills/nightcap-kunark-qa/SKILL.md",
+        "role": "skills",
+        "sha256": "de4ede6ae1a8c1bd9b82e9eea0f8720e513bd5df2f68bc6f360961c50a4d1f0e"
+      },
+      {
+        "root": ".",
+        "path": "skills/README.md",
+        "role": "skills",
+        "sha256": "d3779f2cacdb72296258ee33231231834b35827d1e6f6f2261d97b8e0052754d"
+      },
+      {
+        "root": ".",
+        "path": "skills/release-switcher/SKILL.md",
+        "role": "skills",
+        "sha256": "682c6529c81c4230e8ed3fdd0bf9e4af90f724b2d32a14580849930d184d6f2a"
+      },
+      {
+        "root": ".",
+        "path": "skills/start-stack/SKILL.md",
+        "role": "skills",
+        "sha256": "8d4528379bd10ba0b5090578dc2fab82e6619b85b4cceb636cbe72f88517ac81"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/.codex-plugin/plugin.json",
+        "role": "plugins",
+        "sha256": "7770fd5479a85ad0814778ca3b147445a6c1ec072dba23a786f5904309b8a413"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/configure.py",
+        "role": "plugins",
+        "sha256": "fd91bc35338c6c95baa31cf4bb8bfb1bb65994d2993bff2d4fd10465b239ae5a"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/core.py",
+        "role": "plugins",
+        "sha256": "563233e7b80d583e577594e395048ae91e28f789da054cbe730184f60fadc580"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/qa_snapshot.py",
+        "role": "plugins",
+        "sha256": "5bb5fbce06d1f42df94157bfe2995769c7d7e696a2736826c2eb3a5929c2c3b8"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/reload_policy.json",
+        "role": "plugins",
+        "sha256": "5a843aaf9528befcf23f1061564549ab1339510a5d4b262191ffb36c2a7f6415"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/requirements.lock.txt",
+        "role": "plugins",
+        "sha256": "cceed8b3108baf8842b9fb4ae6bdeead174ee4b0231c663af0411bf317af6efb"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/requirements.txt",
+        "role": "plugins",
+        "sha256": "94c16a96879445a336098610ce2faf3fcbc4b0044f862ba1045a013b7c5bf6b9"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/server.py",
+        "role": "plugins",
+        "sha256": "13cfc2fd9ca2acc6061dd2ed0a6f2604b6b350b33f731d3dab85df37be9fa386"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/skills/eqemu-lookup/SKILL.md",
+        "role": "plugins",
+        "sha256": "469964a499193a0d0bf49101d26ab67fe4c3f4fa7ffa661a2992976c063ff50d"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/tests/smoke_mcp.py",
+        "role": "plugins",
+        "sha256": "6e264a6d0a6a8617894522840526101a3385bd16bff3097a8d82de6eea66f2d5"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/tests/test_core.py",
+        "role": "plugins",
+        "sha256": "a77d1729977b0e6d6090dbd65da3a7bdaa0dd56b61bc60e7c3a3cd38c034e629"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/tests/test_database.py",
+        "role": "plugins",
+        "sha256": "fee9015ccb0f888fd102fe6610a2669ca62b31bdd2934191ecb62ccf39e85710"
+      },
+      {
+        "root": ".",
+        "path": "plugins/nightcap-eqemu/tests/test_qa.py",
+        "role": "plugins",
+        "sha256": "e9c140c26eab02c31da7087adab0597212382d68b0847dd719170cf45421c4db"
+      },
+      {
+        "root": ".",
+        "path": "plugins/README.md",
+        "role": "plugins",
+        "sha256": "7499cee0ab7b85f2c7c956544570afd0ef28bca3b7b9d40bc3529815361fcab9"
+      },
+      {
+        "root": ".",
+        "path": "agents/blender_artist.toml",
+        "role": "agents",
+        "sha256": "fea844a2379d57ba511f3f43e85c7b71751709ed3abcfa0d4091571bdd017b55"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_aa.toml",
+        "role": "agents",
+        "sha256": "837476d3592665fd694e752ee70ae23587afcff5c802817ac8549a14ef2573a8"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_auditor.toml",
+        "role": "agents",
+        "sha256": "1d6107e7cf586089051f6353aeb5b33d2ec5a0cc7e581296c8ffc6c58fb2ccef"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_combat.toml",
+        "role": "agents",
+        "sha256": "8c0339acc6727715448bc2a3e7481b1fb8fe971ecd29cf9158830c2e8e525458"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_director.toml",
+        "role": "agents",
+        "sha256": "89b2f22d7d4342c990c67f58f0ef3862e8bdaf6b4383eefcbc2be1d6a4ce9f71"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_encounters.toml",
+        "role": "agents",
+        "sha256": "532cc45e2d016cdf4da5c9861a322ee6e64da7b4a5911528c4a6a495337ab7a3"
+      },
+      {
+        "root": ".",
+        "path": "agents/kunark_equipment.toml",
+        "role": "agents",
+        "sha256": "8ef30f4f2bb04d84f40a8675a1a12587fbbb4fdb76ef6bfd2a1fbd1381a815db"
+      },
+      {
+        "root": ".",
+        "path": "agents/nightcap_balance_auditor.toml",
+        "role": "agents",
+        "sha256": "ef73bcc2713f4a429c1b5aa6b95782d195efdae8c2f95b858a088643879657b3"
+      },
+      {
+        "root": ".",
+        "path": "agents/nightcap_inventory_auditor.toml",
+        "role": "agents",
+        "sha256": "a01fee8d5bf1e42dd3f7e1652c6e1003d71bbd4ba9afd47c2f51f53f1d79f615"
+      },
+      {
+        "root": ".",
+        "path": "agents/nightcap_progression_auditor.toml",
+        "role": "agents",
+        "sha256": "09bc1ed843338268d95e048a0c8dc8ea7bdc45ce802655e1fff1885202b8ae68"
+      },
+      {
+        "root": ".",
+        "path": "agents/README.md",
+        "role": "agents",
+        "sha256": "56334bb04a40c3b3a6dd4ef8e4238aa6a9f178d99ea2b4744c221f4611c56677"
+      },
+      {
+        "root": ".",
+        "path": "agents/worldbuilder.toml",
+        "role": "agents",
+        "sha256": "7799ab17ace14e7db78adc4d9c7321d23a2c30834a61b9262bcda902eb6d30ac"
+      },
+      {
+        "root": ".",
+        "path": "study/paired.py",
+        "role": "study",
+        "sha256": "0e25b0dc11e95c6def82d0d23e0e572d15f74919c37a2e6158a89dc6100bb100"
+      },
+      {
+        "root": ".",
+        "path": "study/step-plans.csv",
+        "role": "study",
+        "sha256": "da64e4f7637cd95c692c0fc536bd4625e4e8a848bb23b49d9312303c0395530c"
+      },
+      {
+        "root": ".",
+        "path": "study/step-trials.csv",
+        "role": "study",
+        "sha256": "8052e10856692ef24c941f268e81d8c65d013aa626dc0cad2a9ac81c33d8e091"
+      },
+      {
+        "root": ".",
+        "path": "evidence/evidence.json",
+        "role": "evidence",
+        "sha256": "d2fed476fdd37e3bb5b8e2203633d6c83c5eecc306372c5f7a665c6f4701f27a"
+      },
+      {
+        "root": ".",
+        "path": "evidence/observations.json",
+        "role": "evidence",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "root": ".",
+        "path": "evidence/README.md",
+        "role": "evidence",
+        "sha256": "8a5f5a12792b43d7c621615d02758103c31f9aa4f52e8015aca3bc2146f6e716"
+      },
+      {
+        "root": ".",
+        "path": "evidence/requirements.json",
+        "role": "evidence",
+        "sha256": "2c94c8a751605d3fdb8bbbc21c5a74636f783fd6eda10a8fcff1792750c224d5"
+      },
+      {
+        "root": ".",
+        "path": "evidence/reviews.json",
+        "role": "evidence",
+        "sha256": "28f593efb932702b70f505de2bd0f9af348cf0ce831edbd46858add913d6f337"
+      },
+      {
+        "root": ".",
+        "path": "evidence/SPEC.md",
+        "role": "evidence",
+        "sha256": "3eb6c63ae0047f7a42eb5c3c23e5304c7e0c45581cea6eee39386e0a0db34dd4"
+      },
+      {
+        "root": ".",
+        "path": "tools/nightcap_qa/pipeline.py",
+        "role": "tools",
+        "sha256": "d55deed5ad56d3ef60c22422a7af35eb3efd192f5c41dd00a97b89aa69a0147d"
+      },
+      {
+        "root": ".",
+        "path": "tools/nightcap_qa/README.md",
+        "role": "tools",
+        "sha256": "f4df746cbb1b1a7083e6b513222f501e1d1102c4a75bb2e8b6fbffda3bf9baa6"
+      },
+      {
+        "root": ".",
+        "path": "tools/nightcap_qa/test_pipeline.py",
+        "role": "tools",
+        "sha256": "12a80189955d8dda7937daa280dda37e28405d2bb8e5420d32881ad729b24904"
+      }
+    ]
+  }
+}

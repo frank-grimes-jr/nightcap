@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nightcap Kunark QA"
+  short_description: "Run repeatable private Kunark investigations and VP checks"
+  default_prompt: "Use $nightcap-kunark-qa to continue the latest private Kunark QA cycle through verification and cleanup."
