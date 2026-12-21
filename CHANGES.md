@@ -1,10 +1,12 @@
-## December 21, 2026 - Ascended cultural armor recipes
+## December 21, 2026 - Ascended cultural armor recipes live on OVH
 
 Make successful cultural armor combines reward the existing Ascended piece
 directly. The [release](docs/releases/cultural-armor-20261221/README.md) covers
 1,041 smithing and tailoring recipes including the Mithaniel Marr girdle.
 Existing items, other combines, materials, tools and failure rules stay intact.
 The inverse changes future outputs only. No client or native code change.
+Main f8b3eb49a passed the [production checks](docs/releases/cultural-armor-20261221/production.json).
+All 12 zones stayed up. Player acceptance and public guide publication remain open.
 
 ## December 20, 2026 - Dragonstones and paired augment systems live on OVH
 

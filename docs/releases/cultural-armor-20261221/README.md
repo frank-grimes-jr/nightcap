@@ -5,11 +5,18 @@ The owner authorized testing, main integration and production deployment for thi
 change. No standing exception to owner in-game acceptance. See [status](../../status.md)
 for the deployment result.
 
+Main f8b3eb49a went live on OVH at 00:42 UTC. The verified 70,765,939-byte
+PEQ backup, matching inverse and operator remain under the private release
+`cultural-armor-20261221-v1`. Logins closed briefly with zero players.
+All 15 native workers were preserved, including 12 zones.
+See the [production receipt](production.json) and [wiki impact](wiki-review.json).
+Player acceptance, LocalDev deployment and public guide publication remain separate.
+
 ## Selection and safety
 
 [Catalog](../../items/cultural-armor-catalog.json) and [decision](../../adr/0090-ascended-cultural-armor.md).
 The 800 Smithing and 241 Tailoring recipes award 944 distinct existing Ascended items.
-A recipe can have multiple producers for a piece. No new unlocks. Exclude general
+Some pieces have multiple recipes. No new unlocks. Exclude general
 armor, materials, tools, weapons, shields, jewelry and other quest rewards. Keep
 already-crafted items, the 866 returned tool rows, failure and salvage outputs,
 skill checks and alternate uses of the same kits. No balance or damage retune.

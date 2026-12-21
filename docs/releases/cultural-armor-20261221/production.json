@@ -1,0 +1,56 @@
+{
+  "revision": "f8b3eb49aae8d7b6821a36d99bd94e83348436f5",
+  "release": "cultural-armor-20261221-v1",
+  "operator_sha256": "97470e01b4aca67c37cdc348d0624e85272d1c5444c2e231489ba5a6a15a569a",
+  "image": "sha256:838da5f0a3489bf729cc4c3639e5baab2ffaa90ffa2d399a446c63cc84a096ee",
+  "item_cache": "ad82c70fdea0b456c43215d3f63e0cef0ecf904bd8193f86c98fa96738d081a5",
+  "cache_pairs": 944,
+  "recipes": 1041,
+  "utc_start": "2026-12-21T00:42:03.026575+00:00",
+  "entry_count": 177336,
+  "before": "6a01f21501b805573a0ae460ec0116d3df59d6603315fdc95642055742f70b51",
+  "expected": "94e3d59282a1709a99fbf3226a3fb38442f2578b84e4ef0132512e12b7af1176",
+  "backup": {
+    "bytes": 70765939,
+    "sha256": "8ec7273fe92b854368aacfb20586bfe8521fb4cee67cb6fbc4732b5de98e33fe",
+    "gzip_verified": true,
+    "utc": "2026-12-21T00:42:20.737429+00:00"
+  },
+  "verified": "94e3d59282a1709a99fbf3226a3fb38442f2578b84e4ef0132512e12b7af1176",
+  "protected": [
+    "char_recipe_list",
+    "character_skills",
+    "inventory",
+    "tradeskill_recipe"
+  ],
+  "utc_end": "2026-12-21T00:42:44.100931+00:00",
+  "gateway_running": true,
+  "workers_preserved": 15,
+  "zones_preserved": 12,
+  "game_restarts": 0,
+  "independent_capture": "2026-12-21T00:43:16.180123+00:00",
+  "post_sha256": "8ef226975e58c39c1e44795d8b3af728cc1944ce3713fdc2cc242944a99b00c3",
+  "compared_entries": 8820,
+  "changed_item_ids": 1041,
+  "other_rows_unchanged": 7779,
+  "unchanged_definitions": 1888,
+  "unchanged_tool_rows": 866,
+  "unchanged_task_activities": 2675,
+  "girdle_success": [
+    [
+      10489,
+      1
+    ],
+    [
+      623414,
+      1
+    ]
+  ],
+  "girdle_failure": [
+    [
+      10489,
+      1
+    ]
+  ],
+  "player_acceptance": "pending"
+}

@@ -1,0 +1,23 @@
+{
+  "base": "20261220-dragonstones-v1",
+  "published": false,
+  "staged_files": 950,
+  "unchanged": 942,
+  "changed": {
+    "all-pages.html": "ed7ffd8536efe61012cafca598e891ac600f4e918e3132d6d11905dc8ec974f0",
+    "changes.html": "d24cc8a347fc855b5a6654ce5f0a023647d5dcb20ebf7d139aa53716773051a6",
+    "equipment.html": "9d7103426304725b373ebc6eccf4f2054d6cee89abefa35d137f65fd41e2cb40",
+    "features.html": "a4d30d1f82fc39b1d983946b92f598e2da902eb10e8e9f7c491b95ed640bd205",
+    "index.html": "330c83f41d74baab924dd627fc32c7e6a2d3db3452d7f8f13ee4b01f1b5ee358",
+    "recent-changes.html": "8c359555bd95fe212cbc851f266331930121d33289e1469a880bf08cbfeae5c7",
+    "search-index.json": "9db040b930573ef03d0b5bccc2f572d4238dfe731e7375d5ed56eb3242303081",
+    "tradeskills.html": "41aa5a67c888a8769f4cae959ac26bbebf36380be58721ac82a1c8e00bd8f2a6"
+  },
+  "reviewed": "All item and zone pages, numeric catalogs, commands, loot and other guide outputs preserved. Public pointer remains separate.",
+  "tests": {
+    "wiki": 24,
+    "changes": 7,
+    "equipment": 7,
+    "search": "passed"
+  }
+}

@@ -1,8 +1,10 @@
-## December 21, 2026 - Ascended cultural armor ready for OVH
+## December 21, 2026 - Ascended cultural armor live on OVH
 
 The [reviewed recipe list, rehearsal and player QA](releases/cultural-armor-20261221/README.md)
-cover 944 finished armor pieces. Production activation, owner in-game acceptance
-and public wiki publication are separate. The new guides are staged.
+cover 944 finished armor pieces. [Production verification](releases/cultural-armor-20261221/production.json)
+for f8b3eb49a passed with a verified backup and uninterrupted game workers.
+Recipe 27826 awards 623414. Owner in-game acceptance and public wiki publication
+remain open. The guides are staged. No LocalDev rollout or client update.
 
 ## December 20, 2026 - Prismatic Dragonstones, Type 7 gems and chest trophies live on OVH
 
