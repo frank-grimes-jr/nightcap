@@ -1,0 +1,20 @@
+{
+  "previous": "d0e667c80b92ac3501011f060c79fa30723cdb9f4c7e6ccc99de15015a966c18",
+  "zone": "123252ca3d4bfe445f96adfe6646d60b4c6b64a8f4f7131b088999e7cefebc3a",
+  "retained_link_inputs": 143,
+  "predecessor_registration_object": "da7b9fa9926f5088644009361e54bebab42f9877a8d4cb55b026f09e5026e988",
+  "unchanged_archive_members": 11,
+  "smoke": {
+    "exit_code": 1,
+    "reached": "configuration load",
+    "missing_config_rejected": true
+  },
+  "source_sha256": {
+    "zone/command.cpp": "d903e3fea4e6d53c338f6e0abbddb62b0040631474f589b015d7aacca7d8f490",
+    "zone/command.h": "4013084f5a4a548d4e48070dc588c4645a7dac3e90bf5d80211ef93def936f40",
+    "zone/client.h": "cc0f4bcdbc07e4eb592db4e4292f26a41d7030b029341812d4f90e011494c80a",
+    "zone/bag_sort.h": "da9004a0ab003baac793ed6befe181304747ce0ed2bd346b371388d36205bce3",
+    "zone/bag_sort_storage.h": "ea186080057851293f854ac90ee47b571f7340afb8e8fe8b1c0dfb7cb9d565b3",
+    "zone/gm_commands/sort_bags.cpp": "b06841c21cc64387de08ba17c4f3bacbdd72788c56e92be5027478142d7b59ce"
+  }
+}

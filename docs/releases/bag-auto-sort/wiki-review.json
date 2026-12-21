@@ -1,0 +1,15 @@
+{
+  "package": "20261130-bag-sort-v1.tar.gz",
+  "sha256": "42653318569b4a1000fac3d238d066ec31ab5a24b0ad7236de13ddb34d0d5a21",
+  "baseline": "20261127-ascended-seven-v1",
+  "total_files": 631,
+  "changed": [
+    "commands.html",
+    "equipment.html",
+    "recent-changes.html",
+    "search-index.json"
+  ],
+  "tests_passed": 19,
+  "publication": "pending",
+  "historical_source_drift": "review required"
+}

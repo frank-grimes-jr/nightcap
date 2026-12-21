@@ -1,0 +1,50 @@
+{
+  "image": "sha256:fa0672c175119af17fb2a6b2392daf5743e52ff4eea412e90c190edf6a869164",
+  "source": "8d026af614b1498e8074f2616bb1ae98b98db395",
+  "players": 0,
+  "rules": [
+    "1\tZone:LootTierEpicChance\t500",
+    "1\tZone:LootTierLegendaryChance\t700",
+    "1\tZone:LootTierRareChance\t2000"
+  ],
+  "binaries": {
+    "world": "a641bef73c39fcc37192685bb077f1f5e9acf77dd4d79e7998ae899912eff521",
+    "zone": "123252ca3d4bfe445f96adfe6646d60b4c6b64a8f4f7131b088999e7cefebc3a",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "shared_memory": "2bb1155da5f3b08cf1579d97329a9baf3f367cbee6e56e517857992dec76b5fe"
+  },
+  "running": {
+    "loginserver": 1,
+    "world": 1,
+    "ucs": 1,
+    "zone": 12
+  },
+  "cache": {
+    "items": "23b652a010147772d941e5e1bec304b620430bd061c2501c3bce599c0a9c72a7",
+    "spells": "81ef565bcd7d4b6cbf15af2935dd122f2943456bfa0e71c632bf73b3d5f05a35"
+  },
+  "quests": {
+    "quests/fearplane/Cazic_Thule.lua": "a238808244debd1747667f321564abc3d14bd30de1c7d02a77a3b90cb69b2507",
+    "quests/global/global_player.lua": "d195f9be0c49182a0c64c1b4b0389e006aafc5cd89fc2f4cd64306ac3a29b719"
+  },
+  "admission_open": true,
+  "previous_image": "sha256:259ef8b457e07d174fd887071409559504b93bc4f2cb9e8f96df1f5edaee5b4f",
+  "backup_sha256": "94f434570c94a4d3987d485a28afe30ad7896438562787de560efc6f38a22874",
+  "manifest": "f9f2aaf84f5145028c728feffc8dd7c4c98450cb4c2c6d47a4ba4997015a34bd",
+  "player_qa": "open",
+  "stage": "bag-auto-sort-20261130-f9f2aaf84f51",
+  "runtime_health": {
+    "healthy": true,
+    "restarts": 0,
+    "started_at": "2026-11-30T13:41:42.047078216Z",
+    "errors": {
+      "native": 0,
+      "quest": 0,
+      "database": 0
+    },
+    "command_access": 0,
+    "registration_logs": 2,
+    "gateway_running": true
+  }
+}
