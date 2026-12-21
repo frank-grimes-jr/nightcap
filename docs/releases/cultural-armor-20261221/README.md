@@ -10,7 +10,8 @@ PEQ backup, matching inverse and operator remain under the private release
 `cultural-armor-20261221-v1`. Logins closed briefly with zero players.
 All 15 native workers were preserved, including 12 zones.
 See the [production receipt](production.json) and [wiki impact](wiki-review.json).
-Player acceptance, LocalDev deployment and public guide publication remain separate.
+The [public guide](../../ops/wiki-loot-filters.md) shipped with the Loot Finder.
+Player acceptance and LocalDev deployment remain separate.
 
 ## Selection and safety
 
@@ -102,4 +103,4 @@ item/zone values, other guides or loot rates. The eight changed files preserve
 the 950-file inventory. The 24 Python guide, language and refresh tests,
 seven comparison tests, search and seven equipment checks passed. Compare full
 existing reward and zone articles when both versions include Type 7 sections.
-Staged under the private release directory. Public wiki publication is separate.
+The original staging receipt predates the [verified publication](../../ops/wiki-loot-filters.json).

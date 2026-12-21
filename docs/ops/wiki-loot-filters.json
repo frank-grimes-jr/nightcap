@@ -1,0 +1,283 @@
+{
+  "source": "9f0ba77e0ef8effc2963bff0581b270d52a002c6",
+  "origin": {
+    "result": "PASS",
+    "release": "20261221-loot-filters-v2",
+    "previous_release": "20261220-dragonstones-v1",
+    "files": 950,
+    "config_sha256": "46355a5e09bc63bc0a05713c02a315966378ef2ecbc5856bbab2140093a619c6",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-21T01:02:37.325045+00:00",
+    "config_inode_preserved": true,
+    "refresh_timer_active": true
+  },
+  "https": {
+    "loot": true,
+    "cultural_armor": true,
+    "type7_pages": 192,
+    "dragonstone_pages": 32,
+    "raid_trophy_pages": 100,
+    "prismatic": true,
+    "site": 951,
+    "denied": 27,
+    "guide_links": [
+      "index",
+      "changes",
+      "features",
+      "classic-raid-augments",
+      "kunark-raids",
+      "equipment",
+      "recent-changes",
+      "tunnel",
+      "travel"
+    ],
+    "search": true,
+    "anchors": true,
+    "categories": 21,
+    "comparisons": 214,
+    "contents_closed": true,
+    "checked": "2026-12-21T01:03:30.703745+00:00"
+  },
+  "chrome": {
+    "snapshot": "26731e0f7e7897aa",
+    "items": 10273,
+    "captured": "2026-12-21T01:01:05.898906+00:00",
+    "stats": 31,
+    "rings": [
+      "Engineer's Ring (Ascended)",
+      "Ring of Depravity (Ascended)",
+      "Ring of Pureblood (Ascended)"
+    ],
+    "rows": [
+      "a forlorn revenant\t56–60\tEnchanter\t0.10%\t\n14 locations",
+      "a forlorn revenant\t58–60\tMagician\t0.10%\t\n7 locations",
+      "a vicar of hate\t56–60\tCleric\t0.04%\t\n15 locations",
+      "a forsaken revenant\t49–55\tMagician\t<0.01%\t\n25 locations",
+      "a forsaken revenant\t49–60\tEnchanter\t<0.01%\t\n26 locations"
+    ],
+    "requests": 12,
+    "layouts": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "verified": [
+      "keyboard",
+      "combined filters",
+      "URL restore",
+      "paging",
+      "reset",
+      "legacy raid link",
+      "zero matches",
+      "quest locations",
+      "zone rate",
+      "four zones",
+      "both NPC classes",
+      "coordinates"
+    ],
+    "errors": [],
+    "utc": "2026-12-21T01:03:13.717Z"
+  },
+  "delivery_sha256": {
+    "deploy.py": "61287b87b690d5071020dd687f222c5e10d9cfac8789e703938dadc7601a5837",
+    "update.py": "5abac3f6c22f6bb1b19be74ddc3cdc0e7a3638cb570920459e5e620ee8fa1680",
+    "test_update.py": "a5ce9933b2131551c1cf661624da6f9580091d63ffaa09a8c6781997366f057e",
+    "test_deploy.py": "caae31d66dc0e04be819b64cae78d96824e68eb19b36be175168be07a8d1eeaf",
+    "loot_model.py": "9ba0be7558cbaebcc58c567e419c6ea5564ce47c2e7ca454b73f5fab40d292da",
+    "nginx.conf": "770571d9cd63f2c26a1f95c5f362a1917596e8094ef1445f1408b6323abb07db",
+    "publish.py": "100ec9d5695e9a13e76281394731011fb6576ddc73f3beb06558062a94e4888e",
+    "20261221-loot-filters-v2.tar.gz": "ece3c5289bf81f2a69a0dedf28db4cc925b26ebe674822fdc3f095cc423546b1",
+    "20261221-loot-filters-v2.tar.json": "2fb84517ba7378e33186a4576aa2c02409153cb0966856ea3beb35ea29fd7e7e",
+    "previous.json": "f62936685d73c56da53d8e96c7a9527a2339671f4863ba6fc689ed4fb48c6365"
+  },
+  "previous_model_sha256": "53b54dc96f792528c979d0c577c459f8d52255915cffbcf0162a56763910b457",
+  "first": {
+    "snapshot": "26731e0f7e7897aa",
+    "utc": "2026-12-21T01:02:12.121200+00:00",
+    "captured_at": "2026-12-21T01:01:05.898906+00:00",
+    "sha256": "b15b962288761f6084a9fb8aa55554cc74ef2a739d853c1a27166196f6861f42",
+    "items": 10273,
+    "era": "Ruins of Kunark",
+    "zones": 101,
+    "stats": 31,
+    "refresh_minutes": 15,
+    "rings": [
+      601540,
+      601545,
+      662021
+    ],
+    "haste": 21,
+    "bracer": {
+      "records": 26,
+      "groups": 5,
+      "revenants": [
+        {
+          "npc_class": 14,
+          "level": [
+            56,
+            60
+          ],
+          "locations": 14,
+          "example": [
+            -813.0,
+            -743.0,
+            5.38
+          ],
+          "chance": [
+            0.09768109024018701,
+            0.09768109024018701
+          ]
+        },
+        {
+          "npc_class": 13,
+          "level": [
+            58,
+            60
+          ],
+          "locations": 7,
+          "example": [
+            -758.0,
+            -619.0,
+            5.38
+          ],
+          "chance": [
+            0.09768109024018701,
+            0.09768109024018701
+          ]
+        }
+      ]
+    },
+    "shawl": {
+      "feerrott": 6.659745505862036,
+      "butcher": 4.770346450390495,
+      "rathemtn": 9.613566107302896,
+      "cazicthule": 4.290096152023515
+    },
+    "quest_no_fake_location": true
+  },
+  "second": {
+    "snapshot": "a7dce55cc238a809",
+    "utc": "2026-12-21T01:04:19.702314+00:00",
+    "captured_at": "2026-12-21T01:03:15.486552+00:00",
+    "sha256": "bc271aeeb33d9fc95b9fb2dc215847f744666975098ea0e9da3b9579e18b0ecd",
+    "items": 10273,
+    "era": "Ruins of Kunark",
+    "zones": 101,
+    "stats": 31,
+    "refresh_minutes": 15,
+    "rings": [
+      601540,
+      601545,
+      662021
+    ],
+    "haste": 21,
+    "bracer": {
+      "records": 26,
+      "groups": 5,
+      "revenants": [
+        {
+          "npc_class": 14,
+          "level": [
+            56,
+            60
+          ],
+          "locations": 14,
+          "example": [
+            -813.0,
+            -743.0,
+            5.38
+          ],
+          "chance": [
+            0.09768109024018701,
+            0.09768109024018701
+          ]
+        },
+        {
+          "npc_class": 13,
+          "level": [
+            58,
+            60
+          ],
+          "locations": 7,
+          "example": [
+            -758.0,
+            -619.0,
+            5.38
+          ],
+          "chance": [
+            0.09768109024018701,
+            0.09768109024018701
+          ]
+        }
+      ]
+    },
+    "shawl": {
+      "feerrott": 6.659745505862036,
+      "butcher": 4.770346450390495,
+      "rathemtn": 9.613566107302896,
+      "cazicthule": 4.290096152023515
+    },
+    "quest_no_fake_location": true
+  },
+  "integrity": {
+    "checked": "2026-12-21T01:04:44.099010+00:00",
+    "snapshot": "a7dce55cc238a809",
+    "items": 10273,
+    "manifest_hashes": 10274,
+    "stat_comparisons": 318463,
+    "sources": 400210,
+    "groups": 190742,
+    "zone_rates": 31640
+  },
+  "service": {
+    "snapshot": "a7dce55cc238a809",
+    "previous": "26731e0f7e7897aa",
+    "previous_retained": true,
+    "items": 10273,
+    "stat_count": 31,
+    "zone_count": 101,
+    "sha256": "bc271aeeb33d9fc95b9fb2dc215847f744666975098ea0e9da3b9579e18b0ecd",
+    "captured_at": "2026-12-21T01:03:15.486552+00:00",
+    "limit": 1073741824,
+    "samples": 139,
+    "sampled_peak_anon": 981143552,
+    "sampled_peak_file": 64593920,
+    "events": {
+      "low": "0",
+      "high": "0",
+      "max": "0",
+      "oom": "0",
+      "oom_kill": "0",
+      "oom_group_kill": "0"
+    },
+    "timer": "active",
+    "completed": "2026-12-21T01:04:18.644913+00:00"
+  },
+  "first_peak_mib": 1015,
+  "previous_https_immutable_item_verified": true,
+  "checks": {
+    "site": 24,
+    "linux": 56,
+    "node_suites": 5,
+    "ovh_deploy": 16
+  },
+  "scope": [
+    "all-pages.html",
+    "assets/search.js",
+    "assets/wiki.css",
+    "changes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "loot-finder.html",
+    "recent-changes.html",
+    "search-index.json",
+    "tradeskills.html"
+  ],
+  "scope_note": "Compared with Dragonstones excluding the shared asset version in page headers. Includes staged guidance for the deployed cultural armor recipes."
+}

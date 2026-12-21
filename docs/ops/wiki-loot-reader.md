@@ -1,6 +1,7 @@
 # Wiki production loot reader
 
-Installed and published October 22, 2026 (EDT), following explicit owner approval.
+First installed October 22, 2026 (EDT). The [December 21 release](wiki-loot-filters.md)
+updated only the installed `loot_model.py` alongside the static site.
 Owner choices: any held class by default; automatic refresh. The active wiki is
 recorded in `nightcap-wiki.md`. This runbook grants no standing deployment permission.
 
@@ -35,8 +36,10 @@ Public contract (GET/HEAD only, schema 1):
   spawn locations/conditions. Coordinates display as `/loc y, x, z`.
 - All other data paths, raw captures and manifests: denied by the wiki catch-all.
 
-The current 6,293-item projection contains about 327 MB canonical JSON, stored as
-23.34 MB of gzip payloads (filesystem allocation is larger because of small files).
+The December 21 projection contains 10,273 items across 101 zones and
+432,220,591 bytes of canonical JSON. The second capture stored 32,484,483
+gzip bytes. The index advertises 27 extra stats and zone-specific rates.
+Each source carries its NPC class. Filesystem allocation exceeds payload size.
 Only `.json.gz` payloads are stored, while URLs and manifest hashes describe decoded
 JSON. The JSON location uses `gzip_static always`, `gunzip on` and `gzip_vary on`;
 both encoded and identity clients receive the same JSON. Direct `.gz` URLs remain
@@ -48,8 +51,9 @@ without changing the current pointer when space is insufficient. Never prune the
 last good snapshot to make space. Eight generations plus staging fit the observed
 host; initial deployment had about 720 MB free and two captures plus HTML left
 621,596,672 bytes free. These are dated measurements, not capacity guarantees.
-Offline peak RSS655132KiB remains below the 1 GiB service limit. Recheck disk,
-time and memory before expanding scope; investigate delayed captures.
+The December 21 first service peak was 1,015 MiB under the 1 GiB limit.
+The second refresh had no memory limit or OOM events. Recheck disk, time
+and memory before expanding scope. Investigate delayed captures.
 
 Installed files: `/opt/nightcap/wiki-loot/{loot_capture,loot_model,loot_refresh}.py`
 and `/etc/systemd/system/nightcap-wiki-loot.{service,timer}`. Initial installation

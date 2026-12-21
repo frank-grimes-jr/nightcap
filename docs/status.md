@@ -1,16 +1,18 @@
-## December 21, 2026 - Loot Finder ready for local review
+## December 21, 2026 - Loot Finder live
 
-The [finder and data projection](ops/wiki-loot-filters.md) are staged
-against the complete site with the cultural armor guides. The public site and its separate
-loot refresh job have not received these changes. No game update is required.
+The [public Loot Finder](https://wiki.nightcapgame.org/loot-finder.html)
+uses the new production model. Two successive captures and 951 HTTPS checks
+passed. Chrome verified the six filters, 31 stats and grouped NPC locations
+on desktop and mobile. [Evidence and recovery](ops/wiki-loot-filters.md).
+The 15-minute timer remains active. No game restart or client update.
 
 ## December 21, 2026 - Ascended cultural armor live on OVH
 
 The [reviewed recipe list, rehearsal and player QA](releases/cultural-armor-20261221/README.md)
 cover 944 finished armor pieces. [Production verification](releases/cultural-armor-20261221/production.json)
 for f8b3eb49a passed with a verified backup and uninterrupted game workers.
-Recipe 27826 awards 623414. Owner in-game acceptance and public wiki publication
-remain open. The guides are staged. No LocalDev rollout or client update.
+Recipe 27826 awards 623414. The guides shipped with the Loot Finder.
+Owner in-game acceptance remains open. No LocalDev rollout or client update.
 
 ## December 20, 2026 - Prismatic Dragonstones, Type 7 gems and chest trophies live on OVH
 

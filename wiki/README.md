@@ -161,7 +161,7 @@ optimizer cancellation and320/768/1024/1440 layouts.
 
 ### Production loot finder
 
-The [finder candidate](../docs/ops/wiki-loot-filters.md) adds six primary
+The [published finder](../docs/ops/wiki-loot-filters.md) has six primary
 filters for item name or ID, class, slot, stat, quality and zone. More options
 holds two extra classes, any or all matching and a level limit. Raid guide
 links still scope the list to one encounter. The item view groups by zone,
