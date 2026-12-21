@@ -36,6 +36,27 @@ class LibraryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 library_bundle.bundle(Path(folder)/'public'/'reader')
 
+    def test_timer_cadence(self):
+        from configparser import ConfigParser
+        timer = ConfigParser()
+        timer.read(Path(__file__).parent/'nightcap-wiki-library.timer')
+        settings = timer['Timer']
+        self.assertEqual(settings['Unit'], 'nightcap-wiki-library.service')
+        self.assertEqual(settings['AccuracySec'], '1s')
+        self.assertTrue(settings.getboolean('Persistent'))
+        self.assertEqual(set(settings), {'oncalendar','accuracysec','persistent','unit'})
+        self.assertEqual(settings['OnCalendar'], '*-*-* *:05,20,35,50:00 UTC')
+
+    def test_public_route(self):
+        conf=(Path(__file__).parent/'library-nginx.conf').read_text()
+        self.assertEqual(conf.count('location '),1)
+        self.assertIn('location = /library-data/index.json {',conf)
+        self.assertIn('limit_except GET { deny all; }',conf)
+        self.assertIn('alias /srv/public/wiki-library/index.json;',conf)
+        for header in ['X-Content-Type-Options nosniff','X-Frame-Options DENY','Referrer-Policy no-referrer',
+                       'Strict-Transport-Security', 'Content-Security-Policy','Cache-Control "no-cache, must-revalidate, no-transform"']:
+            self.assertIn('add_header '+header,conf)
+
     def test_authority(self):
         seed = library_seed.seed()
         self.assertEqual(seed['cultural']['27826'], 623414)

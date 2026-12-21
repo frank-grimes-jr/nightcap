@@ -2,8 +2,9 @@
 Description=Refresh Nightcap wiki search every 15 minutes
 
 [Timer]
-OnBootSec=6min
-OnUnitInactiveSec=15min
+OnCalendar=*-*-* *:05,20,35,50:00 UTC
+AccuracySec=1s
+Persistent=true
 Unit=nightcap-wiki-library.service
 
 [Install]

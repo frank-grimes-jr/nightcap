@@ -1,8 +1,9 @@
-// Optional end-to-end checks. The origin must be a local preview with projected data.
 const assert = require('node:assert/strict');
 const {chromium}=require('playwright');
-const base=new URL(process.argv[2]||'http://127.0.0.1:8789/');
-assert.equal(base.hostname,'127.0.0.1');
+// Keep preview tests on loopback. Opt into read-only checks of the official wiki explicitly.
+const production=process.argv[2]==='--production';
+const base=new URL(production?'https://wiki.nightcapgame.org/':process.argv[2]||'http://127.0.0.1:8789/');
+if(!production)assert.equal(base.hostname,'127.0.0.1');
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
@@ -12,8 +13,10 @@ assert.equal(base.hostname,'127.0.0.1');
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>{if(r.url().endsWith('/library-data/index.json'))requests++;});
     const go=async route=>{
-      await page.goto(new URL(route,base).href);
-      if(route.startsWith('search'))await page.waitForSelector('#search-results>li',{timeout:12000});
+      const r=await page.goto(new URL(route,base).href);
+      assert.equal(r.status(),200);
+      assert.equal(new URL(r.url()).origin,base.origin);
+      if(route.startsWith('search'))await page.waitForSelector('#search-results>li',{timeout:21000});
       const width=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       assert(width<=1,route+' overflows by '+width+'px');
     };
@@ -41,6 +44,15 @@ assert.equal(base.hostname,'127.0.0.1');
     await page.goBack();
     await page.waitForFunction(()=>document.querySelector('#search-results')?.textContent.includes('Sarnak Blood'));
     assert.equal(before,requests);
+    await go('search.html?kind=mechanic&q=how+do+augments+evolve');
+    assert.equal(await first.locator('a').first().getAttribute('href'),'augments.html');
+    await go('search.html?kind=item&faith=Mithaniel+Marr');
+    assert.match(await page.locator('#search-status').innerText(),/24 results/);
+    await page.locator('#pager a').last().click();
+    await page.waitForFunction(()=>document.querySelector('#search-status').textContent.includes('21–24'));
+    await go('search.html?kind=item&id=623887');
+    assert.match(await first.innerText(),/86 AC.*155 HP.*105 MANA/i);
+    console.log('PASS full mechanics search, 24 deity-filtered results, pagination, tuned armor and socket navigation');
     await page.setViewportSize({width:375,height:800});
     for(const route of ['','systems.html','augments.html','cultural-armor.html','search.html?kind=item&id=623887','search.html?kind=spell&q=Complete+Heal','search.html?kind=npc&q=Artisan+Veyra','search.html?kind=recipe&q=Sarnak+Blood+Kunark']){
       await go(route);
@@ -51,11 +63,16 @@ assert.equal(base.hostname,'127.0.0.1');
     await go('search.html?kind=npc&q=Phara+Dar');
     await page.selectOption('select[name=zone]','veeshan');
     assert.equal(await first.locator('a[href*="dragon="]').first().getAttribute('href'),'loot-finder.html?dragon=108510');
+    if(production){
+      const label=page.locator('#freshness');
+      assert.doesNotMatch(await label.innerText(),/unavailable|overdue/i);
+      console.log('Live capture label',await label.innerText());
+    }
     await page.route('**/library-data/index.json',route=>route.abort());
     await go('search.html?q=cultural+armor');
     assert.equal(await first.locator('a').first().getAttribute('href'),'cultural-armor.html');
     assert.match(await page.locator('#freshness').innerText(),/unavailable/);
     assert.deepEqual(errors,[]);
-    console.log('PASS local desktop, phone, quick search, tiers, subcombines, Back, filter reuse and guide fallback');
+    console.log('PASS desktop, phone, quick search, tiers, subcombines, Back, filter reuse and guide fallback');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
