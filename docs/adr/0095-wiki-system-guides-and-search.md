@@ -1,6 +1,6 @@
 # 0095. Publish wiki guides with a separate game catalog
 
-December 21, 2026. Implemented on the wiki feature branch. Hosting changes await release.
+December 21, 2026. Published in `20261221-library-v1`.
 
 ## Decision
 
@@ -10,8 +10,9 @@ Use the same browser search engine for the keyboard dialog and database page.
 
 A private reader periodically joins allowlisted content with the current Loot
 Finder snapshot and reviewed class, cultural recipe and deity definitions.
-Publish the projection as one atomically replaced gzip file. Limit the route to
-the wiki host. Search queries and filters run in the browser.
+Use fixed 15-minute UTC triggers so capture duration does not accumulate
+between refreshes. Publish the projection as one atomically replaced gzip file.
+Limit the route to the wiki host. Search queries and filters run in the browser.
 
 ## Tradeoffs
 

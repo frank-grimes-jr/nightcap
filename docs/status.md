@@ -1,10 +1,13 @@
-## December 21, 2026 - Wiki library staged locally
+## December 21, 2026 - Wiki library published on OVH
 
-[Guide and data review](ops/wiki-library.md) covers the latest verified
-cultural tuning, the independent Loot Finder and 960 static pages. The
-post-rollout capture has 63,107 game records. The service and site await
-authorized installation and publication. The existing Build Lab source
-fingerprints differ on two gameplay files. Its archived checks pass.
+[Release verification](ops/wiki-library.json) covers 960 HTML pages,
+63,107 game records, the separate 15-minute reader and all five search
+categories. The timer fired at 14:50 and 15:05 UTC. Both public hashes
+matched their captures. The second job waited 13 seconds for Loot Finder.
+The site includes the latest verified cultural tuning. See the [operator guide](ops/wiki-library.md).
+The existing Build Lab source fingerprints still differ on two gameplay
+files. Its archived checks pass. Website publication leaves owner gameplay
+acceptance separate.
 
 ## December 21, 2026 - Cultural armor stat tuning live on OVH
 

@@ -4,11 +4,13 @@ Updated December 21, 2026.
 
 ## Current state
 
-The last verified public baseline is `20261221-loot-filters-v2`. Recheck
-the active pointer before any release. Preserve the independent Loot Finder.
-The [system guide and library candidate](wiki-library.md) includes all three
-cultural updates through verified tuning. Its private reader, timer, JSON
-route and static site have not been installed or published.
+[Nightcap Wiki](https://wiki.nightcapgame.org/) serves
+`20261221-library-v1` over `20261221-loot-filters-v2`. The
+[system guides and search](wiki-library.md) cover the three cultural releases,
+the independent Loot Finder and 960 HTML pages. See the
+[production receipt](wiki-library.json). Recheck the active pointer,
+configuration and later publications before another release. Keep both
+data routes and timers independent of the guarded static updater.
 
 ## Previous Dragonstones release
 

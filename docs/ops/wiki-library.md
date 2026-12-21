@@ -1,8 +1,62 @@
 # Nightcap wiki system guides and database
 
-December 21, 2026. Staged on `feature/wiki-library-1221`. The last verified
-public wiki was `20261221-loot-filters-v2`. This change has no public
-installation, no new gameplay release, no game reload and no client pairing.
+December 21, 2026. [Nightcap Wiki](https://wiki.nightcapgame.org/) now serves
+`20261221-library-v1` over `20261221-loot-filters-v2`. The static package
+has 967 files. The independent reader and its timer are installed on OVH.
+See the [verification receipt](wiki-library.json). The publication changed
+no gameplay, game service identities, client pairing or private downloads.
+
+## Scheduled refresh observation
+
+On December 21 the timer fired at 14:50:00 and 15:05:00 UTC, 900 seconds
+apart. The first run finished at 14:50:16. The second waited for the
+in-progress Loot Finder refresh, as specified by the unit's `After` ordering.
+Loot Finder finished at 15:05:13.447 and the reader started at 15:05:13.465.
+It completed at 15:05:29. The next timer trigger remained 15:20:00.
+Distinguish timer cadence from the capture time shown in search.
+
+Both scheduled responses and the initial manual capture had distinct hashes.
+For each, the public HTTPS content matched the production file after decoding.
+Desktop and phone search passed again using the second automatic capture.
+All 967 static files and the home alias matched the release over HTTPS.
+All 15 tested exclusions returned 404.
+
+## Production checks and recovery
+
+* The shared publisher lock protected the reader installation and static
+  release separately. Only the web service configuration needed a reload.
+  Both route and pointer rollbacks were rehearsed. Production protected
+  resources matched before and after both operations.
+* With the host clock in UTC, check `systemctl list-timers nightcap-wiki-library.timer`
+  and `journalctl -u nightcap-wiki-library.service --utc`. A successful
+  oneshot is inactive between runs. Compare its captured value with the
+  [public JSON](https://wiki.nightcapgame.org/library-data/index.json)
+  and the search page. Compare successive automatic starts, excluding
+  the initial manual capture. The Loot Finder has a separate timestamp.
+* From `wiki/`, run `node test_library_browser.cjs --production` with Chrome
+  and Playwright. This reads the official site at desktop and phone widths.
+  Compare the returned capture time with the service journal. The test
+  simulates one data outage in its browser only.
+* Use the current service snapshot when diagnosing search. A failed capture
+  keeps the last good data. Check the loot timer, source era, status and
+  class seed, grade counts, free space and service result before retrying.
+  A guide or comparison edit needs a static rebuild and publication.
+* The private production records are under
+  `/opt/nightcap/deploy/production/website-history/`. Directory
+  `20261221-library-ops-v1` contains the reviewed installer, updater,
+  bundle, archive and hash lists. Directory `20261221-library-reader-v1`
+  retains the config preimages, installed hashes, protected baseline and
+  route receipt. Directory `20261221-library-v1` holds the static manifest and
+  activation receipt. Keep these private. Verify `OPS.SHA256` and
+  `SHA256SUMS` before using the retained tools.
+* For a separately authorized full inverse, first restore the previous verified
+  static package using the guarded updater under a new release name. Verify
+  the active pointer and config preimages. For the reader inverse, use
+  `python3 -B library_install.py --rollback ../20261221-library-reader-v1`
+  from the private operator directory. It takes the shared lock, checks
+  hashes and overrides, stops only owned units, restores the configuration in
+  place and retains data and receipts. Stop for review if later changes
+  conflict. The first-install operator refuses existing paths.
 
 ## What to maintain
 
@@ -35,9 +89,11 @@ installation, no new gameplay release, no game reload and no client pairing.
 * The single gzip file switches with an atomic replace under an exclusive
   process lock. A stale or mismatched loot capture, unexpected shrinkage,
   changed Kunark grade counts, lost trophy sockets, missing recipes or a
-  write error leave the previous file in place. The timer waits 15 minutes
-  after completion. An open search tab checks again on the next query after
-  15 minutes. A warning appears after 45 minutes. A missing file leaves
+  write error leave the previous file in place. The persistent UTC timer
+  fires at minutes 05, 20, 35 and 50 with one-second scheduling accuracy.
+  The read-only route revalidates on request and repeats the virtual host
+  security headers. An open search tab checks again on the next query
+  after 15 minutes. A warning appears after 45 minutes. A missing file leaves
   article, rule and published reward search intact.
 
 ## Reproduce privately
@@ -64,7 +120,7 @@ current Loot Finder index. Never add fixtures, the seed or service files
 to the site. Use the ordinary `build.py --package` process for the static
 site. See [the decision](../adr/0095-wiki-system-guides-and-search.md).
 
-## Release and rollback after separate authorization
+## First installation procedure used for this release
 
 1. Recheck the public pointer, hash manifest, active source and current host
    configuration. Review all drift and outside-Git changes. Check the existing
@@ -131,5 +187,5 @@ The inherited Build Lab provenance test fails on the integrated source.
 `zone/effects.cpp` and `common/ruletypes.h` under `server-mods/code` have
 moved since its frozen formula audit. All three tests pass with the paired
 archive. The public simulator, pins and formula data were left intact.
-Production systemd activation, external HTTPS, scheduled refresh and owner
-acceptance remain unverified for this candidate.
+The [production receipt](wiki-library.json) records service and public checks.
+Owner gameplay acceptance remains separate.

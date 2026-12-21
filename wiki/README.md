@@ -30,7 +30,11 @@ deployment. Packaging emits an exact SHA256 manifest alongside the immutable tar
 Run `python -B build.py`, then `node test_library.cjs` and
 `python -B -m unittest test_library`. Create a new private service directory
 with `python -B library_bundle.py ABSOLUTE_NEW_DIRECTORY`. For data previews
-and the separate reader lifecycle see the [operator guide](../docs/ops/wiki-library.md).
+and the installed service see the [operator guide](../docs/ops/wiki-library.md).
+Use `node test_library_browser.cjs` for a loopback preview. For an authorized
+release check, `node test_library_browser.cjs --production` reads the official
+HTTPS site. Both modes require Chrome and Playwright. The fallback test
+blocks one request inside the test browser only.
 
 Edit the owning article first. `systems.py` composes focused guides from
 its headings, builds the systems directory and indexes deep links, including

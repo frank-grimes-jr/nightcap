@@ -1,12 +1,14 @@
-## December 21, 2026 - Wiki system guides and searchable game catalog
+## December 21, 2026 - Published the wiki library and enabled automatic search refresh
 
-Preserve the new character route and all article bookmarks. Add a systems
-directory and 16 guides with direct links to progressions, requirements
-and related records. Index guides, rules, items, recipes, NPCs and spells
-together. A separate read-only refresh service prepares the catalog every
-15 minutes after installation. It retains the last valid file on failure.
-See [coverage and release procedure](docs/ops/wiki-library.md). Staged
-privately. No public install, gameplay change or client pairing.
+Release `20261221-library-v1` keeps the new character path and adds 16
+system guides and a directory. Quick and full search share the same
+game catalog. The timer fires at minutes 05, 20, 35 and 50 UTC. An active
+Loot Finder refresh can delay the capture without shifting the timer. The JSON route
+revalidates independently of static pages and retains the last good data
+on errors. The two rollback rehearsals preserved downloads, container
+identities and Loot Finder. No gameplay or client change. See
+[operation and recovery](docs/ops/wiki-library.md) and
+[verification](docs/ops/wiki-library.json).
 
 ## December 21, 2026 - Kunark cultural armor stat tuning
 

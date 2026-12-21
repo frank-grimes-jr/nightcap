@@ -1,0 +1,156 @@
+{
+  "origin": {
+    "result": "PASS",
+    "release": "20261221-library-v1",
+    "previous_release": "20261221-loot-filters-v2",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-21T14:49:20.109829+00:00",
+    "timers": {
+      "library": "active",
+      "loot": "active"
+    },
+    "data": "2026-12-21T14:48:40.389152+00:00"
+  },
+  "site": "https://wiki.nightcapgame.org/",
+  "source": {
+    "static": "84d06518ba7ffd21cd55c55069723dbe1205ac2f",
+    "reader": "c6cacf734c943ffa86000ee1139625e931260136"
+  },
+  "package_sha256": {
+    "wiki-library-20261221.tar.gz": "106be1f48586035881973080994d4771eb679d74a20744808fc7fe4c9aecf72f",
+    "wiki-library-20261221.tar.json": "fd8e118b9342e378e1a00eab453a7cf0212cd45bc6eeadf6b9f169f0a9837d6f"
+  },
+  "reader_bundle_sha256": {
+    "library_capture.py": "f94ff19cdde35af2856341bc7203dbc90dd2099029058918d611f39931773473",
+    "library_index.py": "f92adc75542e3515b100d3da6b7125042639f1d92af3c80f01ebf822128cc574",
+    "library_refresh.py": "7708d2f5f12d76c664bb8a3c472014b116c4677d1d8064d72b5a011d721a42ae",
+    "loot_capture.py": "148e33815f599f85f3cc282b17be1ebc4161d46e4d775b5803789e072aba1d15",
+    "loot_refresh.py": "c8188ed7ccb6ce8506b42d2a30287b38a0397037599fcfcfec9659252a7c0bd5",
+    "loot_model.py": "9ba0be7558cbaebcc58c567e419c6ea5564ce47c2e7ca454b73f5fab40d292da",
+    "nightcap-wiki-library.service": "800145659eee279f760e39e54851a0ac02176c8fe6434fe6b986dccfc1f61ee5",
+    "nightcap-wiki-library.timer": "7feb2e7eacebc4b5a37ba77cc35d44ab92ba271c48e581e2da286cd6dbbb3bcf",
+    "library-nginx.conf": "b813c9403cd584eb1bb450f8e13a6265641d1225868b4974e3b70ee9229eb2ad",
+    "seed.json": "9192374ce5fd6174d0f446ee4d7aa6646a0399ca48f8114771f12c35e5d9b020"
+  },
+  "reader_install": {
+    "verified": "2026-12-21T14:49:02.604026+00:00",
+    "initial_capture": "2026-12-21T14:48:40.389152+00:00",
+    "initial_sha256": "fc8cdc1b7c2ca797e9700a63ea3e7f85b438c02348715c894936f0dea9c6f21f",
+    "initial_public_check": "2026-12-21T14:49:48.925Z",
+    "route_rollback_rehearsed": true,
+    "served_gzip_and_identity": true,
+    "write_rejected": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true
+  },
+  "counts": {
+    "item": 31160,
+    "npc": 11767,
+    "recipe": 18301,
+    "spell": 1879
+  },
+  "scheduled": {
+    "unit": "nightcap-wiki-library.timer",
+    "schedule": "*-*-* *:05,20,35,50:00 UTC",
+    "enabled": true,
+    "accuracy_seconds": 1,
+    "persistent": true,
+    "trigger_interval_seconds": 900,
+    "capture_interval_seconds": 913.452481,
+    "observations": [
+      {
+        "service_started": "Mon 2026-12-21 14:50:00 UTC",
+        "trigger": "Mon 2026-12-21 14:50:00 UTC",
+        "captured": "2026-12-21T14:50:00.227732+00:00",
+        "finished": "Mon 2026-12-21 14:50:16 UTC",
+        "next": "Mon 2026-12-21 15:05:00 UTC",
+        "service_result": "success",
+        "public_checked": "2026-12-21T14:50:40.570Z",
+        "loot_capture": "2026-12-21T14:47:37.060091+00:00",
+        "bytes": 10051783,
+        "compressed_bytes": 1092857,
+        "public_and_origin_sha256": "209630bfb6adbb7b9b14695aa22ad217cd4f997e19ccf835d830cdb4092b616b"
+      },
+      {
+        "service_started": "Mon 2026-12-21 15:05:13 UTC",
+        "trigger": "Mon 2026-12-21 15:05:00 UTC",
+        "captured": "2026-12-21T15:05:13.680213+00:00",
+        "finished": "Mon 2026-12-21 15:05:29 UTC",
+        "next": "Mon 2026-12-21 15:20:00 UTC",
+        "service_result": "success",
+        "public_checked": "2026-12-21T15:05:47.995Z",
+        "loot_capture": "2026-12-21T15:04:07.741369+00:00",
+        "bytes": 10051783,
+        "compressed_bytes": 1092857,
+        "public_and_origin_sha256": "ef7b867607cbd0541c9347bfa1edfb4698aa8896b1d0fc697dcf99364a26cff3"
+      }
+    ],
+    "dependency_wait_seconds": 13.0,
+    "ordering_evidence": [
+      [
+        "2026-12-21T15:04:07.649078+00:00",
+        "nightcap-wiki-loot.service",
+        "Starting"
+      ],
+      [
+        "2026-12-21T15:05:13.447469+00:00",
+        "nightcap-wiki-loot.service",
+        "Finished"
+      ],
+      [
+        "2026-12-21T15:05:13.465317+00:00",
+        "nightcap-wiki-library.service",
+        "Starting"
+      ],
+      [
+        "2026-12-21T15:05:29.877109+00:00",
+        "nightcap-wiki-library.service",
+        "Finished"
+      ]
+    ]
+  },
+  "https": {
+    "start": "2026-12-21T14:51:15.639Z",
+    "end": "2026-12-21T14:54:51.193Z",
+    "files": 967,
+    "home_alias": true,
+    "matched": 968,
+    "denied_paths_404": 15,
+    "cache": "no-cache, must-revalidate, no-transform"
+  },
+  "validation": {
+    "library_tests": 7,
+    "installer_rehearsal_tests": 10,
+    "desktop_width": 1360,
+    "mobile_width": 375,
+    "categories": [
+      "Game mechanics",
+      "Items",
+      "Recipes",
+      "NPCs",
+      "Spells"
+    ],
+    "search_checks": [
+      "Keyboard search",
+      "Augment progression",
+      "Mithaniel Marr paging",
+      "Tuned breastplate, sockets and supplies",
+      "Complete Heal class level",
+      "Artisan Veyra",
+      "Phara Dar zone and loot link",
+      "14 Kunark recipes",
+      "Back and filter reuse",
+      "Guide fallback with one blocked browser request"
+    ],
+    "public_cultural_rows": 944,
+    "public_catalog_references": true,
+    "public_search_retested_after_second_tick": true,
+    "independent_loot_timer_active": true
+  },
+  "scope": "Wiki publication and service verification only. No game or client changes. No owner gameplay acceptance implied."
+}
