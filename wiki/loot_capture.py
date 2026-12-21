@@ -89,17 +89,17 @@ def statements(default_name):
     return '\n'.join(sql+['ROLLBACK;'])
 
 
-def capture(base=BASE):
+def capture(base=BASE, *, query=statements, tables=FIELDS):
     config=json.loads((base/'private/eqemu_config.json').read_text())
     default_name=config['server'].get('rules',{}).get('default','default')
     command=['docker','compose','exec','-T','db','mariadb','--defaults-extra-file=/run/secrets/db_backup_config',
              '--batch','--raw','--skip-column-names','peq']
     started=datetime.now(timezone.utc).isoformat()
-    p=subprocess.run(command,cwd=base,input=statements(default_name),capture_output=True,text=True,timeout=300)
+    p=subprocess.run(command,cwd=base,input=query(default_name),capture_output=True,text=True,timeout=300)
     if p.returncode:
         # Do not echo SQL, connection diagnostics, config or raw server errors.
         error = re.search(r'ERROR (\d+) \([A-Z0-9]+\) at line (\d+)', p.stderr)
-        completed = {key:0 for key in FIELDS}
+        completed = {key:0 for key in tables}
         for line in p.stdout.splitlines():
             try:
                 key,_=json.loads(line)
@@ -108,7 +108,7 @@ def capture(base=BASE):
         raise RuntimeError('Production content capture failed; previous public data retained. '+
                            ('Database error '+error.group(1)+' at SQL line '+error.group(2) if error else 'Process failure')+
                            '; completed row counts '+json.dumps(completed))
-    result={key:[] for key in FIELDS}
+    result={key:[] for key in tables}
     for line in p.stdout.splitlines():
         key,row=json.loads(line)
         if key=='meta':
@@ -120,7 +120,7 @@ def capture(base=BASE):
         else: result[key].append(row)
     if type(result.get('era')) is not int or not 0<=result['era']<len(ERAS):
         raise ValueError('Production era is missing or unsupported; refusing publication')
-    if not result.get('default_ruleset') or not all(result[k] for k in ['items','npcs','spawns','zones','rules']):
+    if not result.get('default_ruleset') or not all(result[k] for k in ['items','npcs','spawns','zones','rules'] if k in tables):
         raise ValueError('Incomplete production content capture')
     result.update(captured_at=started,era_name=ERAS[result['era']])
     return result

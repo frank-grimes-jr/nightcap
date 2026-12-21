@@ -64,6 +64,8 @@ def add_raid_rewards(articles):
                     f"<p>{TRAIN} from Original to Ascended.</p>{quality_table(item)}<p>{GUIDES}.</p>")
             articles.append(dict(slug=f"item-{base+32*tier}", title=title, category="Equipment",
                                  summary=f"Level {level} chest trophy from {boss}.", body=body,
+                                 reward=dict(tier=quality, bonus=values(item, tier), socket=22, family=base,
+                                             fit="Chest", hunting="Veeshan’s Peak" if level == 60 else boss),
                                  status="Live testing", updated="2026-12-20",
                                  sources=["config/raid-trophy-tiers.json", "config/classic-raid-augments.json"]))
     for zone, items in links.items():

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const code = fs.readFileSync(path.join(__dirname, 'assets/experience.js'), 'utf8');
+const code = fs.readFileSync(path.join(__dirname, 'assets/library.js'), 'utf8')+'\n'+fs.readFileSync(path.join(__dirname, 'assets/experience.js'), 'utf8');
 const articles = JSON.parse(fs.readFileSync(path.join(__dirname, 'dist/search-index.json'), 'utf8'));
 class Element {
   constructor(text = '') { this.textContent = text; this.children = []; this.events = {}; this.attrs = {}; this.dataset = {}; this.hidden = true; this.value = ''; }
@@ -45,7 +45,7 @@ function setup({ stored = [], blocked = false, failFetch = false, fetcher, ancho
     window: { addEventListener: (name, fn) => { events[name] = fn; } }, requestAnimationFrame: fn => fn(),
     history: { pushState: (_, __, url) => { location.search = url.search; location.href = url.href; } },
     setTimeout: fn => { timeouts.push(fn); return timeouts.length; }, clearTimeout: id => { if (id) timeouts[id - 1] = null; },
-    fetch: () => { calls++; return fetcher ? fetcher() : Promise.resolve({ ok: !failFetch, json: async () => articles }); }
+    fetch: url => { if(url==='library-data/index.json') return Promise.resolve({ok:false}); calls++; return fetcher ? fetcher() : Promise.resolve({ ok: !failFetch, json: async () => articles }); }
   });
   return { elements, groups, storage, events, location, calls: () => calls,
     async query(value) { elements['#quick-query'].value = value; elements['#quick-query'].events.input(); const task = timeouts.pop(); task?.(); await new Promise(setImmediate); }

@@ -1,0 +1,20 @@
+[Unit]
+Description=Refresh the Nightcap player reference
+After=docker.service nightcap-wiki-loot.service
+Requires=docker.service
+ConditionPathExists=/opt/nightcap/deploy/production/data/public/wiki-data/current/index.json.gz
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nightcap/wiki-library
+ExecStart=/usr/bin/python3 -B library_refresh.py
+TimeoutStartSec=8min
+Nice=10
+IOSchedulingClass=idle
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/nightcap/deploy/production/data/public/wiki-library
+MemoryMax=768M

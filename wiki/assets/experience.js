@@ -159,15 +159,7 @@
   const queryInput = one('#quick-query');
   const searchStatus = one('#quick-status');
   const results = one('#quick-results');
-  let indexPromise, searchGeneration = 0, queryTimer;
-  const normalize = text => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  function loadIndex() {
-    if (!indexPromise) indexPromise = fetch('search-index.json').then(response => {
-      if (!response.ok) throw new Error('Search unavailable');
-      return response.json();
-    }).catch(error => { indexPromise = null; throw error; });
-    return indexPromise;
-  }
+  let searchGeneration = 0, queryTimer;
   async function quickSearch() {
     const generation = ++searchGeneration;
     const query = queryInput.value.trim().slice(0, 160);
@@ -175,23 +167,16 @@
     if (!query) { searchStatus.textContent = 'Try a class, a destination, an item, or a command.'; return; }
     searchStatus.textContent = 'Searching…';
     try {
-      const articles = await loadIndex();
+      const catalog = await NightcapLibrary.load();
       if (generation !== searchGeneration) return;
-      const normalized = normalize(query), terms = normalized.split(/\s+/).filter(Boolean);
-      const matches = articles.map(article => {
-        const title = normalize(article.title), keywords = (article.keywords || []).map(normalize);
-        const text = normalize(article.title + ' ' + article.summary + ' ' + article.text + ' ' + keywords.join(' '));
-        const score = terms.every(term => text.includes(term)) ? terms.reduce((total, term) => total + (title.includes(term) ? 10 : 1), 0)
-          + (title === normalized ? 100 : 0) + (keywords.includes(normalized) ? 50 : 0) + (/^(item-|zone-)/.test(article.slug) ? 0 : 3) : 0;
-        return { article, score };
-      }).filter(match => match.score).sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title));
+      const matches = catalog.search(query);
       searchStatus.textContent = matches.length ? `${matches.length} results · ${Math.min(8, matches.length)} best matches below` : `No results for “${query}”. Try fewer words or browse Guides.`;
-      for (const { article } of matches.slice(0, 8)) {
+      for (const article of matches.slice(0, 8)) {
         const li = document.createElement('li'), link = document.createElement('a');
-        link.href = article.slug + '.html';
+        link.href = article.href;
         const name = document.createElement('strong'), meta = document.createElement('small');
         name.textContent = article.title;
-        meta.textContent = article.category + ' — ' + article.summary;
+        meta.textContent = NightcapLibrary.labels[article.kind] + ' — ' + article.summary;
         link.append(name, meta);
         li.append(link);
         results.append(li);

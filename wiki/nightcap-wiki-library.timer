@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh Nightcap wiki search every 15 minutes
+
+[Timer]
+OnBootSec=6min
+OnUnitInactiveSec=15min
+Unit=nightcap-wiki-library.service
+
+[Install]
+WantedBy=timers.target

@@ -8,7 +8,7 @@ import unittest
 from article import anchor, article, read_topics
 
 if __name__ == '__main__':
-    previous, current = map(Path, sys.argv[1:3])
+    previous, current = (Path(name).resolve() for name in sys.argv[1:3])
     sys.path.insert(0, str(current))
     from test_wiki import Page
 
@@ -23,8 +23,11 @@ class ChangesTests(unittest.TestCase):
     def test_every_page_has_navigation_and_preserves_old_bookmarks(self):
         for path in (current / 'dist').glob('*.html'):
             page = path.read_text(encoding='utf-8')
-            link = '<a href="changes.html"' + (' aria-current="page"' if path.name == 'changes.html' else '') + '>Changes</a>'
-            self.assertGreaterEqual(page.count(link), 2, path.name)
+            link = '<a href="changes.html"' + (' aria-current="page"' if path.name == 'changes.html' else '') + '>Compare rules</a>'
+            self.assertIn(link, page, path.name)
+            self.assertGreaterEqual(page.count('href="changes.html"'), 2, path.name)
+            self.assertIn('href="systems.html"', page, path.name)
+            self.assertIn('href="search.html"', page, path.name)
             self.assertIn('href="recent-changes.html"', page, path.name)
         for old in (previous / 'dist').glob('*.html'):
             new = current / 'dist' / old.name
@@ -63,8 +66,13 @@ class ChangesTests(unittest.TestCase):
 
     def test_catalog_and_existing_reward_pages(self):
         for name in ['catalog.json', 'last-lantern-catalog.json', 'build-lab-data.json',
-                     'loot_capture.py', 'loot_model.py', 'assets/search.js', 'dist/assets/search.js']:
+                     'loot_model.py', 'assets/loot-finder.js', 'assets/loot-finder-model.js']:
             self.assertEqual((previous / name).read_bytes(), (current / name).read_bytes(), name)
+        import runpy
+        for ref in ['default', 'Nightcap']:
+            old = runpy.run_path(str(previous / 'loot_capture.py'))['statements'](ref)
+            new = runpy.run_path(str(current / 'loot_capture.py'))['statements'](ref)
+            self.assertEqual(old, new)
         for path in (previous / 'dist').glob('*.html'):
             if re.fullmatch(r'item-\d+|zone-[a-z0-9]+|loot-finder|items|zones|build-lab', path.stem):
                 def content(p):

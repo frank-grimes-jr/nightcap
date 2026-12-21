@@ -1,0 +1,61 @@
+/* The shared reading shell also works without the searchable data. */
+:root { --pine:#103e32; --mint:#edf6f1; }
+body { border-top:4px solid var(--pine); }
+.brand .moon,.brand,.brand:visited,h1,h2,.home-page .title-row h1 { color:var(--pine); }
+.search { max-width:620px; }
+.search button { background:var(--pine); color:white; border-color:var(--pine); }
+.page-tabs a[aria-current=page] { color:var(--pine); box-shadow:inset 0 3px var(--pine); }
+.page-tabs a,.sidebar nav a { line-height:1.55; }
+.home-page .subtitle { display:none; }
+.home-page article { max-width:1040px; }
+.home-page .home-intro { font:normal 17px/1.55 var(--sans); max-width:78ch; margin-bottom:15px; }
+.key-rule,.start-strip { background:var(--mint); border-left:3px solid var(--pine); padding:10px 16px; }
+.start-strip h2 { margin:0; font-size:20px; border:none; }
+.start-strip ol { margin:8px 0 4px; padding-left:20px; }
+.system-directory {display:grid;grid-template-columns:minmax(175px,29%) 1fr;margin:0 0 12px}
+.system-directory dt,.system-directory dd {padding:10px 8px;margin:0;border-bottom:1px solid #dbe2e0}
+.system-directory dt {font-weight:bold}
+#library,#search-results,#search-results li,#filters,article {min-width:0;overflow-wrap:anywhere}
+#kinds,#filters,#pager,.related-results {display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+#kinds {border-bottom:1px solid #a2a9b1;margin:12px 0;gap:0 8px}
+#kinds a {padding:9px 10px}
+#kinds a[aria-current] {background:var(--mint);border-bottom:3px solid var(--pine);color:var(--pine);font-weight:bold}
+#filters label {display:grid;gap:4px;font-weight:bold;min-width:8rem;max-width:100%;font-size:13px}
+#filters select {font:normal 14px var(--sans);padding:6px;min-height:36px;background:white;border:1px solid #7e898a;border-radius:2px;max-width:100%;color:var(--ink)}
+#pager {justify-content:space-between;margin-block:8px}
+#freshness,.library-help,.record-meta {font-size:13px;color:var(--muted)}
+#freshness.warning {background:#fff4d9;color:#573900;padding:8px}
+#search-status {font-weight:bold;margin-top:14px}
+#search-results.article-list {display:block;max-width:none;list-style:none;padding:0;columns:auto}
+#search-results.article-list>li {border:0;border-top:1px solid #c8d1cc;padding:14px 0;display:block}
+#search-results.article-list>li>a:first-child {font-size:18px;font-weight:bold;display:inline}
+#search-results.article-list li a {display:inline}
+#search-results p {margin:5px 0;max-width:90ch}
+#search-results small {font-size:14px;display:block;color:#374641;margin:4px 0}
+#search-results .record-meta {font-weight:bold;display:block}
+.recipe-info {border-left:2px solid #82ac98;background:#f5f8f6;padding:9px 13px;margin:8px 0;max-width:88ch}
+.recipe-info a,.related-results a {text-decoration:underline;text-underline-offset:2px}
+.related-results {max-width:90ch;font-size:14px}
+#search-results .variants {margin:6px 0;display:block}
+#search-results .variants a {margin-right:10px}
+article .paths {white-space:normal}
+@media(max-width:680px){
+  .system-directory {display:block}
+  .system-directory dt {border:none;padding:10px 0 2px}
+  .system-directory dd {padding:0 0 10px}
+  #kinds a {padding:8px}
+  #filters label {flex:1;min-width:calc(50% - 10px)}
+  #filters select {min-width:0;width:100%}
+  .page-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page-tabs a {text-align:center;display:flex;justify-content:center;align-items:center;min-height:40px}
+  article .paths, article .paths tbody, article .paths tr, article .paths td, article .paths tbody th {display:block;width:auto}
+  article .paths th, article .paths td {white-space:normal}
+  article .paths thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  article .paths tr {margin-bottom:10px}
+  article .paths tbody th {background:var(--mint)}
+  .recipe-info {padding:6px 8px}
+}
+
+.tier-values {display:grid;grid-template-columns:6em auto;gap:6px;border-bottom:1px solid #e2eae5;max-width:90ch;padding:5px 0}
+#search-results .tier-values a {margin:0}
+#search-results li>a:not(:first-child) {margin-right:12px}

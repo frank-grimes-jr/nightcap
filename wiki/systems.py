@@ -1,0 +1,147 @@
+"""Build first-class system guides from the maintained reference sections.
+
+Old links still point at the complete articles. Centralize prose and numbers so
+edits in tradeskills, equipment, etc. also update these shorter reading paths.
+"""
+import html
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent
+# slug, title, category, short answer, source sections, related links.
+TOPICS = [
+    ('classes','Choosing three classes','Character',
+     'Keep your first class. Hail the Ancient Chronicler in the East Commonlands tunnel to add two different classes.',
+     'multiclass:three-classes,class-display,equipment-access,earned-skills,skill-buttons,cairnwright',
+     'spells alternate-advancement pets build-lab'),
+    ('alternate-advancement','Alternate Advancement','Character',
+     'At 0% AA, keep full leveling experience and earn two AA per level of eligible experience. Solo self-found characters earn no passive AA.',
+     'multiclass:passive-abilities,alternate-abilities,recommended-aa,mastery-access,class-ranks,glyphs,quick-buff-hotkey',
+     'solo-self-found classes item-training'),
+    ('solo-self-found','Solo self-found','Character',
+     'You can play solo without the permanent oath. Read the restrictions before you choose walk alone.',
+     'multiclass:solo-self-found', 'alternate-advancement multiclass'),
+    ('spells','Spells and disciplines','Character',
+     'Check the required level for each class you hold. Search for a spell to compare its class levels and find linked scrolls.',
+     'multiclass:spell-access,learning-tomes combat:spell-gems,casting,melee-casting,fast-heals',
+     'kunark-classes classes combat'),
+    ('buffs','Buffs and recovery','Character',
+     'Hail Matron Restora for free buffs in the tunnel. Check the limits on temporary effects and Quick Buff.',
+     'tunnel:blessings combat:buffs,blessing-repair,quick-buff-hotkey,death-recovery,death-exp',
+     'tunnel combat'),
+    ('heroic-stats','Heroic stats and caps','Equipment',
+     'Check the bonuses on your character after you change equipment. A higher cap helps only when you have enough of the stat.',
+     'equipment:hunt-sockets,zone-forge,augment-description-correction combat:heroic-defense,gear-defense',
+     'augments equipment combat'),
+    ('equipment-quality','Equipment quality','Equipment',
+     'Keep matching copies of eligible gear. Three identical Normal items can make one Polished item.',
+     'equipment:item-name-colors,item-tiers,eligibility,quest-ingredients item-upgrades:recipes,requirements',
+     'item-upgrades item-training zone-hunt'),
+    ('item-training','Item training and Power Source','Equipment',
+     'Train an eligible loose item with combat XP. Check its progress with #itemxp. Item Attunement permanently spends all unspent AA in one click.',
+     'item-upgrades:power-source-training,attunement,consume-item,trophies',
+     'item-upgrades augments'),
+    ('raid-trophies','Raid trophies','Equipment',
+     'Wear one trophy in a Type 22 chest socket. Train the loose trophy in Power Source. Reforging and #zoneforge do not upgrade trophies.',
+     'item-upgrades:trophies kunark-raids:trophies',
+     'classic-raid-augments kunark-raids augments'),
+    ('augments','Augment progression','Equipment',
+     'Hunt higher-level enemies for a new Type 7 gem family. Train a loose gem or combine copies to raise its quality within that family.',
+     'type-7-augments:fit,upgrade zone-hunt:sockets,forging item-upgrades:trophies',
+     'type-7-augments zone-hunt raid-trophies item-training cultural-armor'),
+    ('cultural-armor','Cultural armor','Equipment',
+     'Basic, Imbued and Mastercrafted are grades of Ascended cultural armor. Craft a different piece to change grades.',
+     'tradeskills:cultural-sets,cultural-armor', 'augments tradeskills raid-trophies'),
+    ('ornaments','Equipment ornaments','Equipment',
+     'Change the appearance of eligible equipment. Match the ornament to its socket and equipment position.',
+     'equipment:ornament-artisan','equipment augments'),
+    ('inventory','Bags, sorting and selling','Equipment',
+     'Put the Sale Satchel in your first general slot to collect loot. Move anything you want to keep before you sell.',
+     'equipment:bags,bag-sorting,selling,reliquary', 'advanced-loot trading'),
+    ('trading','Trading and the player bazaar','World',
+     'Check offers in the tunnel, compare prices and trade with players.',
+     'tunnel:market,player-bazaar equipment:free-trade', 'tunnel inventory'),
+    ('recall','Recall and return travel','World',
+     'Use Nightcap Recall to return to the East Commonlands tunnel from level 1. Your bind point stays the same.',
+     'travel:recall,waypoint-travel,saved-npc-home', 'travel waypoints tunnel'),
+    ('raids','Raid progression','Adventuring',
+     'Choose Raid for boss objectives. Grind enemies respawn. Grind kills give no credit for The Road to Kunark.',
+     'dungeon-modes:modes,credit,rewards,recovery combat:death-touch,finishing-attacks',
+     'personal-progression classic-raid-augments kunark-raids dungeon-modes'),
+]
+GROUPS = [
+    ('Your character','classes multiclass alternate-advancement solo-self-found spells combat buffs pets titles'),
+    ('Equipment and crafting','augments type-7-augments cultural-armor item-training item-upgrades equipment-quality heroic-stats ornaments equipment tradeskills'),
+    ('Dungeons and adventures','zone-hunt dungeon-modes raids raid-trophies classic-raid-augments adventure-journal ascension camil-vigil ashen-compact'),
+    ('Travel and services','tunnel recall waypoints travel trading inventory advanced-loot commands launcher'),
+    ('Classic to Kunark','personal-progression kunark kunark-classes kunark-travel kunark-epics kunark-equipment kunark-raids kunark-archaeologist'),
+]
+NAV = [('index','Start here'),('systems','Systems'),('augments','Augments'),
+       ('cultural-armor','Cultural armor'),('search','Database'),('recent-changes','Updates')]
+SPECIAL = {
+'augments': """<table class="paths"><thead><tr><th>Family</th><th>Quality path</th><th>Upgrade method</th></tr></thead><tbody>
+<tr><th><a href="type-7-augments.html">Type 7 gems</a></th><td>Original → Polished → Exalted → Ascended</td><td>Power Source XP or matching copies in the Reforging Box. Use 3, then 4, then 4.</td></tr>
+<tr><th><a href="zone-hunt.html">Type 22 Hunt augments</a></th><td>Base → Polished → Exalted → Ascension</td><td>Train eligible rewards or use <code>#zoneforge</code> with 3, then 4, then 4 matching copies.</td></tr>
+<tr><th><a href="raid-trophies.html">Type 22 chest trophies</a></th><td>Original → Polished → Exalted → Ascended</td><td>Train the loose trophy in Power Source. The Reforging Box and Consume Item do not upgrade trophies.</td></tr>
+</tbody></table><p class="key-rule">Finish the quality before you socket a gem or trophy. Inserting it can lose partial XP. Check <code>#itemxp</code> first.</p>
+<h2 id="level-path">How the gems change with enemy level</h2>
+<p>Hunt for <a href="type-7-augments.html#level-1">Quartz at 1</a>, <a href="type-7-augments.html#level-15">Jasper at 15</a>, <a href="type-7-augments.html#level-30">Jade at 30</a> or <a href="type-7-augments.html#level-45">Sapphire at 45</a>.</p>
+<p>In Kunark, <a href="type-7-augments.html#level-55">Opals</a> start at 55. Find <a href="type-7-augments.html#level-60">Dragonstones</a> in the original Veeshan’s Peak at 60. Training a Quartz never makes a Jasper.</p>
+<p><a href="search.html?kind=item&amp;gem=1">Find a gem by equipment position</a>. Compare <a href="search.html?q=Prismatic+Dragonstone">Dragonstones</a> or <a href="search.html?q=Frostbound+Pearl">Frostbound Pearl</a> across all four qualities. See the separate <a href="tradeskills.html#prismatic">level 50 scale recipes</a>.</p>
+<p>For the level 60 armor bonus, see <a href="cultural-armor.html#kunark-cultural">how the Type 7 gem and Type 22 trophy work together</a>.</p>""",
+'cultural-armor': """<p class="key-rule">Check your deity before you choose a recipe. Items with the same name can require different gems.</p>
+<p>Browse <a href="search.html?kind=item&amp;grade=All">all cultural pieces</a>, <a href="search.html?kind=recipe&amp;q=Sarnak+Blood+Kunark">Kunark supply recipes</a> or <a href="search.html?kind=item&amp;faith=Mithaniel+Marr">Mithaniel Marr armor</a>.</p>
+<table><thead><tr><th>Grade</th><th>Example waist piece</th><th>AC</th><th>HP</th><th>Mana</th></tr></thead><tbody>
+<tr><th>Basic</th><td><a href="search.html?kind=item&amp;id=602981">Field Plate Girdle</a></td><td>23</td><td>35</td><td>0</td></tr>
+<tr><th>Imbued</th><td><a href="search.html?kind=item&amp;id=623414">Imbued Field Plate Girdle</a></td><td>28</td><td>60</td><td>50</td></tr>
+<tr><th>Mastercrafted</th><td><a href="search.html?kind=item&amp;id=623884">Luminant Heraldic Girdle</a></td><td>42</td><td>90</td><td>80</td></tr>
+</tbody></table><p>The last two examples use Mithaniel Marr. <a href="#kunark-smithing">Find materials</a> · <a href="#kunark-cultural">Check the Peak bonus</a> · <a href="#cultural-armor">Try the girdle recipe</a></p>""",
+'spells':'<p><a href="search.html?kind=spell">Browse spells by class</a></p>',
+}
+def section(source, anchor, body):
+    parts = re.split(r'(?=<h2 id=")', body)
+    block, = [s for s in parts if s.startswith(f'<h2 id="{anchor}">')]
+    if source=='kunark-raids' and anchor=='trophies':
+        block = block.replace('id="trophies"', 'id="kunark-trophies"', 1)
+    return block.replace('href="#', f'href="{source}.html#')
+
+
+def articles(original):
+    pages = {a['slug']:a for a in original}
+    def links(slugs):
+        return ' · '.join(f'<a href="{k}.html">{html.escape(pages[k]["title"])}</a>' for k in slugs.split())
+    for slug,title,category,summary,groups,related in TOPICS:
+        body = SPECIAL.get(slug,'')
+        for group in groups.split():
+            source, keys = group.split(':')
+            for anchor in keys.split(','):
+                body += section(source,anchor,pages[source]['body'])
+        pages[slug] = dict(slug=slug,title=title,summary=summary,body=body,category=category,
+                           updated='2026-12-21',status='Reference',sources=['wiki/systems.py',groups])
+    for slug,*_,related in TOPICS:
+        pages[slug]['body'] += '<h2 id="next-guides">Related guides</h2><p>'+links(related)+'</p>'
+        yield pages[slug]
+    body = '<p><a href="changes.html">Compare Nightcap rules with standard EQ</a> · <a href="features.html">Custom adventures and features</a> · <a href="all-pages.html">All guides</a></p>'
+    for i,(title,slugs) in enumerate(GROUPS):
+        body += f'<h2 id="group-{i}">{title}</h2><dl class="system-directory">'
+        for k in slugs.split():
+            body += f'<dt>{links(k)}</dt><dd>{html.escape(pages[k]["summary"])}</dd>'
+        body += '</dl>'
+    yield dict(slug='systems',title='Game systems',summary='Choose a system to see its rules, progression and examples.',
+               body=body,category='Reference',status='Reference',updated='2026-12-21',sources=['wiki/systems.py'])
+
+
+def sections(article):
+    """Keep section targets with the guide. Include the full comparison rows."""
+    if article['slug']=='changes':
+        data = json.loads((ROOT/'changes/topics.json').read_bytes())
+        return [[link.replace('#','.html#') if '#' in link else link+'.html', title, current]
+                for group in data.values() for topics in group.values() for title,link,_,current in topics]
+    if article['slug'].startswith(('item-','zone-')) or article['slug'] in ('index','recent-changes'):
+        return []
+    chunks = re.split(r'<(?:h[23]|details)\b[^>]*\bid="([^"]+)"[^>]*>(?:<summary>)?(.*?)</(?:h[23]|summary)>',
+                      article['body'], flags=re.S)
+    plain = lambda x: ' '.join(html.unescape(re.sub(r'<[^>]*>', ' ', x)).split())
+    return [[article['slug']+'.html#'+k,plain(h),plain(text)[:420]]
+            for k,h,text in zip(chunks[1::3],chunks[2::3],chunks[3::3]) if plain(text)]

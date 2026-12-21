@@ -101,7 +101,10 @@ def add_type7_rewards(articles):
                     f'<p>{FIT[profile["group"]]}.</p><p>{source}</p>'
                     f'<p>This design accounts for {profile["weight"]}% of the gems at this level.</p>{table}'
                     f'<p>See {LINK} for hunting areas, socket restrictions and upgrades.</p>')
-            articles.append(article(slug, row["Name"], f'Level {level} Type 7 gem. {drops.stats(row)}.', body))
+            entry = article(slug, row["Name"], f'Level {level} Type 7 gem. {drops.stats(row)}.', body)
+            entry['reward'] = dict(tier=quality, bonus=drops.stats(row), socket=7, family=group[0]['id'],
+                                   fit=FIT[profile["group"]], hunting=RANGES[band])
+            articles.append(entry)
     for z in data["zones"]:
         page = pages.get("zone-" + z["short"])
         if page:
