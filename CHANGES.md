@@ -1,3 +1,7 @@
+# December 21, 2026 · Dragonstones walkthrough
+
+The engineering workshop traces the original request, role assignments, matched study, rollback and release. The retrospective QA register keeps player acceptance separate. Documentation only. No gameplay, player wiki or client change.
+
 # December 21, 2026 · Engineering site navigation
 
 The journey now opens at the site root and in the offline workshop. Readers can go directly to the flow map, skills, plugins, agents or QA. Older journey and explorer bookmarks still work. This documentation change has no player, gameplay, client or wiki impact.

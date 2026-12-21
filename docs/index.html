@@ -127,6 +127,14 @@ footer .bar{margin-top:12px;gap:10px 22px}
  nav .wrap{display:grid;grid-template-columns:auto auto auto;column-gap:4px;justify-content:space-between}
  nav .brand{grid-column:1/-1}
 }
+@media screen{
+ .echo{flex-wrap:wrap}
+ .echo svg{flex:none}
+ .echo span{flex:1 1 460px}
+ .echo a{color:var(--gold);font-weight:650;display:inline-block;padding:6px 0}
+}
+@media print{.echo a{display:none}}
+@media(max-width:980px){.echo a{width:100%}}
 @page{size:1600px 1050px;margin:0}
 @media print{
 body{width:1600px;height:1050px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -154,7 +162,7 @@ header .wrap{padding:48px 0 30px}h1{font-size:73px}header p{font-size:25px;max-w
 <h1>Engineering evolves. <em>So should your <span style="white-space:nowrap">AI-DLC.</span></em></h1>
 <p id="intro"></p>
 <div class="road" id="road" role="group" aria-label="Explore the six stages"></div>
-<div class="echo"><svg viewBox="0 0 34 26" fill="none" stroke="#f8c979" stroke-width="2"><path d="M25 5H12a8 8 0 1 0 0 16h19M19 1l6 4-6 5"/></svg><span><strong>After every breakthrough</strong> &nbsp; Revisit the workflow. Keep what helps, simplify what doesn’t, and test the change.</span></div>
+<div class="echo"><svg viewBox="0 0 34 26" fill="none" stroke="#f8c979" stroke-width="2"><path d="M25 5H12a8 8 0 1 0 0 16h19M19 1l6 4-6 5"/></svg><span><strong>After every breakthrough</strong> &nbsp; Revisit the workflow. Keep what helps, simplify what doesn’t, and test the change.</span><a href="case.html">Feature walkthrough · Prismatic Dragonstones →</a></div>
 </div></header>
 <main>
 <div class="wrap" id="detail" aria-live="polite"></div>
@@ -181,7 +189,7 @@ header .wrap{padding:48px 0 30px}h1{font-size:73px}header p{font-size:25px;max-w
 <div class="eyebrow">The end-to-end flow</div>
 <h2 id="explore-title">Follow one change from request to release.</h2>
 <p>Trace a requirement through the plan, specification, implementation and QA. Select any step on the map to see who acts, what triggers the work and what evidence comes next.</p>
-<a class="start" href="flow.html">Open the flow map →</a>
+<a class="start" href="flow.html">Open the flow map →</a><br><a class="start" href="case.html">Walk through the feature →</a>
 </div>
 <div class="topics">
 <a href="explorer.html#skills">Skills<span>Which instructions can the team reuse?</span></a>

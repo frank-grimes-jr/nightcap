@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prismatic Dragonstones · Nightcap</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0b2433;--ink:#102f3d;--sky:#d0e1e4;--gold:#f8c979;--mint:#83decc;--teal:#00685e;--paper:#fbf8ef;--rule:#c8d7d1;--muted:#425d65}
+body{font:17px/1.5 'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+a{color:var(--teal);text-underline-offset:4px}
+a,button{touch-action:manipulation}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e08a38;outline-offset:4px}
+.wrap{width:min(1190px,90%);margin:auto}
+header,footer{background:var(--navy);color:var(--paper)}
+nav,.actions,.foot,.tools,.modes{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #38505e}
+nav a,footer a,.modes button{color:var(--sky);font-size:15px;text-decoration:none;font-weight:600}
+nav a:first-child{color:var(--gold);margin-right:auto}
+h1,h2,h3,p,blockquote,figure,ol{margin:0}
+h1,h2,h3{font:400 42px/1.12 Georgia,serif;letter-spacing:-.027em}
+h1{font-size:clamp(40px,5.3vw,74px);margin:8px 0 14px}
+.kicker,small,.role,.milestone{font:700 12px/1.4 'Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--teal)}
+header .kicker{color:var(--mint)}
+.hero{padding:32px 0 26px;display:grid;grid-template-columns:1fr 225px;align-items:center;gap:28px}
+.hero p{color:var(--sky);max-width:820px;font-size:18px}
+.hero svg{width:100%;max-height:126px}
+.tools{justify-content:space-between;padding-bottom:13px}
+.tools .kicker{color:var(--gold)}
+.modes button{padding:2px 0;border:none;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.modes button:hover{color:white}
+.track{display:grid;grid-template-columns:repeat(8,1fr);padding:0;list-style:none;gap:3px}
+.track a{display:block;text-decoration:none;color:var(--sky);font-size:16px;font-weight:600;padding:12px 8px 14px 13px;border-bottom:4px solid #345461;position:relative}
+.track span{display:flex;align-items:center;gap:10px;font:600 13px/1.3 'Segoe UI',Arial,sans-serif;color:var(--mint);margin-bottom:4px}
+.track li:not(:last-child) span:after{content:'';height:1px;flex:1;background:#4d8085}
+.track a:hover,.track [aria-current=step]{background:#193c49;color:var(--gold);border-color:var(--gold)}
+.track [aria-current=step] span{color:var(--gold)}
+main{min-height:54vh}
+article{padding:33px 0 36px;scroll-margin-top:12px}
+article+article{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);align-items:start;gap:6%}
+h2{margin:8px 0 18px;font-size:clamp(32px,3.2vw,46px)}
+h2:focus{outline:none}
+.request{font:400 23px/1.38 Georgia,serif;border-left:3px solid #d69947;padding:1px 0 1px 18px;margin:0 0 22px}
+.intro{font-size:18px;color:var(--muted);margin-bottom:20px}
+.action{border-top:1px solid var(--rule);display:grid;grid-template-columns:104px 1fr;padding:14px 0;gap:8px}
+.role{overflow-wrap:anywhere;padding-top:5px;letter-spacing:.075em}
+.action b{display:block;font-weight:650;margin-bottom:3px}
+.action p{color:#294854}
+aside{background:#e5efea;border-top:4px solid var(--teal);padding:23px 26px 24px}
+h3{font-size:31px;margin:7px 0 14px}
+aside p{font-size:16px}
+.stat{display:flex;align-items:baseline;gap:15px;padding:10px 0;border-top:1px solid #becfc8}
+.stat b{font:400 25px/1.22 Georgia,serif;white-space:nowrap}
+@media screen and (min-width:741px) and (max-width:990px){.stat{flex-wrap:wrap;gap:4px 10px}}
+.stat span{color:var(--muted);font-size:15px}
+.stats{padding:13px 0 8px}
+.proof{display:grid;gap:8px;margin-top:22px;border-top:1px solid #b1c8c0;padding-top:16px}
+.proof a{font-size:15px;font-weight:600;text-decoration:none}
+.proof a:hover{text-decoration:underline}
+.outcome{padding:18px 0 0;margin-top:18px;border-top:1px solid var(--rule);font-weight:500}
+.outcome small{display:block;margin-bottom:4px}
+.actions{justify-content:space-between;margin-top:20px}
+.actions a{font-size:16px;font-weight:600}
+.advance,.choice button{border-radius:5px;background:var(--teal);color:white;text-decoration:none;padding:11px 17px}
+.advance:hover,.choice button:hover{background:#00564d}
+.choice{margin:20px 0 4px;background:#f4e7ca;border-left:3px solid #bd7827;padding:20px 22px}
+.choice small{color:#795015}
+.choice p{margin:6px 0 14px;font-weight:600}
+.choice button{background:transparent;color:var(--ink);border:1px solid #957443;margin:4px 6px 4px 0;padding:7px 12px;font-size:15px}
+.choice button:hover,.choice [aria-pressed=true]{background:var(--ink);color:white}
+.reply:not(:empty){margin-top:10px}
+@media(max-width:410px){.stat{flex-wrap:wrap;gap:4px 10px}}
+code{font-size:14px;overflow-wrap:anywhere}
+.foot{justify-content:space-between;padding:23px 0;font-size:14px;color:var(--sky)}
+footer a{color:var(--mint)}
+[hidden]{display:none!important}
+@media(max-width:990px){
+ .track{grid-template-columns:repeat(4,1fr)}
+ .track a{padding:8px}
+ .hero{grid-template-columns:1fr 145px}
+ .two{gap:4%;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .action{display:block}.role{display:block;padding:0 0 6px}
+ aside{padding:18px}
+}
+@media(max-width:740px){
+ .hero{display:block;padding:22px 0}
+ .hero p{font-size:16px}
+ .hero svg{display:none}
+ .two{display:block}
+ nav{gap:9px 18px;padding:13px 0}
+ nav a:first-child{width:100%}
+ .track a{font-size:14px;padding:6px 2px}
+ .track span{font-size:12px;margin-bottom:2px}
+ .track{gap:4px}
+ .request{font-size:20px}
+ article{padding:23px 0}
+ aside{margin:14px 0}
+ .actions{gap:14px}
+ .advance{margin-left:auto}
+ .choice{padding:14px}
+ .stats{padding-bottom:0}
+}
+@media(max-width:380px){.wrap{width:92%}.track a{font-size:13px}.hero h1{font-size:35px}.tools{gap:9px}.modes{gap:15px}}
+@media print{
+ @page{margin:12mm 14mm;size:A4}
+ body{font-size:10.5pt;line-height:1.36}
+ header,body,footer,aside{background:white;color:#102f3d}
+ .wrap{width:100%}
+ .hero{display:block;padding:0 0 10pt}
+ nav,.hero svg,.tools,.track,.actions,.choice,footer{display:none!important}
+ header .kicker,.hero p{color:#102f3d;font-size:10pt}
+ h1{font-size:26pt;margin:5pt 0 7pt}h2{font-size:23pt}h3{font-size:17pt}
+ article,article[hidden]{display:block!important;padding:10pt 0}
+ article+article{break-before:page}
+ .two{display:block}
+ .intro,.request{font-size:12pt;margin:7pt 0}
+ .action{padding:5pt 0}
+ aside{padding:8pt 0;margin-top:8pt}
+ aside p,.stat span,.proof a{font-size:10pt}
+ .stats,.proof,.outcome{padding-top:5pt;margin-top:5pt}
+ .stat{padding:4pt 0}.stat b{font-size:12pt}
+ .proof{display:flex;gap:8pt;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Workshop"><a href="index.html">← Nightcap · AI-DLC journey</a><a href="flow.html">End-to-end flow</a><a href="explorer.html">Explorer</a><a href="explorer.html#view=1,0">QA</a></nav>
+<div class="hero"><div><div class="kicker">Feature walkthrough  /  December 20–21, 2026</div><h1>Prismatic Dragonstones</h1><p>A question about crafting led to a new reward for Veeshan’s Peak. Follow the request through a balance study, a rollback and the release that reached players.</p></div>
+<svg viewBox="0 0 222 126" aria-hidden="true" fill="none" stroke="#83decc" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 33h34l19 30H47M12 93h34l19-30M157 63h22l18-30h12m-30 30 18 30h12" stroke="#517d84"/>
+<circle cx="9" cy="33" r="5"/><circle cx="9" cy="93" r="5"/><circle cx="213" cy="33" r="5"/><circle cx="213" cy="93" r="5"/>
+<path d="M65 63l17-26h58l17 26-46 49z" fill="#153e4c"/><path d="M65 63h92M82 37l12 26 17-26 17 26 12-26M94 63l17 49 17-49"/><path d="M111 5v19M102 14h18M148 18v12m-6-6h12" stroke="#f8c979"/>
+</svg></div>
+<div class="tools"><span class="kicker">Released · Player checks open at review</span><div class="modes" hidden><button id="mode" type="button">Show all steps</button><a href="case.pdf" style="color:var(--mint);font-size:15px;font-weight:600">PDF ↓</a><button id="print" type="button">Print</button></div></div>
+<ol class="track" aria-label="Feature walkthrough">
+<li><a href="#ask"><span>01</span>Request</a></li>
+<li><a href="#scope"><span>02</span>Scope</a></li>
+<li><a href="#team"><span>03</span>Agents</a></li>
+<li><a href="#build"><span>04</span>Build</a></li>
+<li><a href="#study"><span>05</span>Study</a></li>
+<li><a href="#release"><span>06</span>Release</a></li>
+<li><a href="#recovery"><span>07</span>Rollback</a></li>
+<li><a href="#acceptance"><span>08</span>Player QA</a></li>
+</ol>
+</div></header>
+<main class="wrap">
+<article id="ask" aria-labelledby="title-0">
+<div class="two"><div>
+<div class="kicker">Step 01 / 08 &nbsp; · &nbsp; Request</div>
+<h2 tabindex="-1" id="title-0">What was missing from the guide?</h2>
+<blockquote class="request">“Need to verify that dragons are dropping prismatic scales from classic and kunark. Also need to confirm what gems are needed.”</blockquote><p class="intro">The owner wanted specific crafting instructions. Only build a new capability if the existing one was missing.</p>
+
+<div class="action"><span class="role">Skill</span><div><b>nightcap-development</b><p>A game-specific question required the released loot rules, recipes and wiki sources. This skill pointed the investigation at the right versions.</p></div></div>
+<div class="action"><span class="role">Skill</span><div><b>eqemu-lookup</b><p>A question about which enemies drop an item triggered the lookup instructions. The nightcap-eqemu plugin’s tools were unavailable through the Model Context Protocol (MCP) in that session.</p></div></div>
+<div class="action"><span class="role">Fallback</span><div><b>Read-only queries and a loot replay</b><p>The developer checked the recipes and live content directly, then tested whether the loot code could actually put scales on corpses.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>Three recipes, five dragons</h3>
+<p>The team verified scale sources and gem pairings, then checked the rendered guide. This first release was documentation only.</p><div class="stats"><div class="stat"><b>3</b><span>No-fail crafting recipes</span></div><div class="stat"><b>100,000</b><span>Simulated kills in the scale check</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/ops/prismatic-scales/README.md">Read the scale verification ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/skills/nightcap-development/SKILL.md">Nightcap development skill ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/plugins/nightcap-eqemu/skills/eqemu-lookup/SKILL.md">Inspect the routing skill ↗</a>
+<a href="explorer.html#view=2,0">How an item lookup works · separate example →</a></div></aside></div>
+<div class="outcome"><small>Next step</small>The recipes already worked. Correct the guide and keep the game unchanged.</div>
+<div class="actions"><a href="index.html">← Journey</a><a href="#scope" class="advance">Next · Scope →</a></div>
+</article>
+<article id="scope" aria-labelledby="title-1">
+<div class="two"><div>
+<div class="kicker">Step 02 / 08 &nbsp; · &nbsp; Scope</div>
+<h2 tabindex="-1" id="title-1">What could we add without doubling rewards?</h2>
+<blockquote class="request">“Should also consider adding augs to VP bosses and a general zone drop.”</blockquote><p class="intro">VP means Veeshan’s Peak. An augment is a gem or trophy that adds stats to a compatible item. The follow-up changed the task from checking existing content to designing a new reward.</p>
+
+<div class="action"><span class="role">Baseline</span><div><b>Separate live content from pending changes</b><p>Each of the six dragons already had an independent 20% chest trophy chance. General Type 7 gem drops existed in a pending change. Treating both systems as absent would have added duplicate rewards.</p></div></div>
+<div class="action"><span class="role">Owner</span><div><b>Approve the feature and release scope</b><p>The owner asked to implement balanced Dragonstones, update the wiki and include pending work for main and production. This gave the release a specific authorization boundary.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>One kill, one general gem</h3>
+<p>The design had to work for ordinary enemies as well as bosses. A separate trophy could still accompany an Opal or a Dragonstone.</p><div class="stats"><div class="stat"><b>Type 7</b><span>General gem socket</span></div><div class="stat"><b>Type 22</b><span>Chest trophy socket</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/adr/0089-type7-drops.md">Read the Type 7 decision ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/dragonstones.md#how-the-roll-works">Compare gem and trophy rules ↗</a></div></aside></div>
+<div class="outcome"><small>Next step</small>Keep the trophy roll independent. Change which general gem drops, while preserving how often one drops.</div>
+<div class="actions"><a href="#ask">← Request</a><a href="#team" class="advance">Next · Agents →</a></div>
+</article>
+<article id="team" aria-labelledby="title-2">
+<div class="two"><div>
+<div class="kicker">Step 03 / 08 &nbsp; · &nbsp; Agents</div>
+<h2 tabindex="-1" id="title-2">Which decisions needed a specialist?</h2>
+<blockquote class="request">“Go ahead and implement the Prismatic Dragonstones for VP bosses and general zone drops as recommended. Make sure they’re balanced against the other Kunark augs and update the wiki.”</blockquote><p class="intro">The balance requirement triggered nightcap-kunark-qa. The main agent coordinated four independent questions against the same starting revision, 75db1f262.</p>
+
+<div class="action"><span class="role">Equipment</span><div><b>Could the new gem make existing gear obsolete?</b><p>The gear specialist compared eight designs and estimated their combined effect across 21 possible sockets. Healing and spell damage ceilings stayed fixed.</p></div></div>
+<div class="action"><span class="role">Encounters</span><div><b>How often would players see a stone?</b><p>The encounter specialist counted 95 eligible spawns and checked the replacement math. A second selection draw avoids biasing the original drop roll.</p></div></div>
+<div class="action"><span class="role">Combat</span><div><b>Which fight setup would reveal a difference?</b><p>The combat specialist chose a seven-piece setup with room for improvement. A nearly undefeated build could hide a power increase.</p></div></div>
+<div class="action"><span class="role">Progression</span><div><b>Were the ability purchases comparable?</b><p>The alternate advancement specialist checked historical purchases and class eligibility. The chosen comparison kept the same 810 ranks costing 3,402 points.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>Four questions in parallel</h3>
+<p>The links below open the published role profiles. The main agent performed the director’s work. The specialist handoffs are recorded in the development conversation.</p>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/skills/nightcap-kunark-qa/SKILL.md">Kunark QA skill ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_director.toml">Director ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_equipment.toml">Equipment ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_encounters.toml">Encounters ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_combat.toml">Combat ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_aa.toml">Alternate advancement ↗</a></div></aside></div>
+<div class="outcome"><small>Next step</small>The coordinator turned those findings into one test plan. A fifth specialist would audit the completed comparison independently.</div>
+<div class="actions"><a href="#scope">← Scope</a><a href="#build" class="advance">Next · Build →</a></div>
+</article>
+<article id="build" aria-labelledby="title-3">
+<div class="two"><div>
+<div class="kicker">Step 04 / 08 &nbsp; · &nbsp; Build</div>
+<h2 tabindex="-1" id="title-3">How do we make the rule testable?</h2>
+<p class="intro">The design set one firm rule. A successful Peak gem roll could award a Deepfire Opal or a Dragonstone. It could never award both.</p>
+
+<div class="action"><span class="role">Spec</span><div><b>Replace one in four successes</b><p>For eligible kills in the original Peak, make a separate 25% choice only after the general roll succeeds. Preserve the design weights and quality selection. Keep other zones unchanged.</p></div></div>
+<div class="action"><span class="role">Build</span><div><b>Change the award path and item catalog together</b><p>The developer updated the Type 7 rules and kill handler, generated eight designs at four qualities, then built matching game and cache programs. Existing clients could use the new definitions.</p></div></div>
+<div class="action"><span class="role">Test</span><div><b>Try to break the invariant</b><p>The native fixture checks all four replacement draws, a repeated award attempt and an out-of-zone control. The focused suite exercised 720,000 roll outcomes.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>Where the 2% and 6% went</h3>
+<p>For ordinary enemies, 2% × 25% gives 0.5%. For an ancient racnar or a boss, 6% × 25% gives 1.5%. These are design probabilities.</p><div class="stats"><div class="stat"><b>2%</b><span>1.5% Opal + 0.5% Dragonstone</span></div><div class="stat"><b>6%</b><span>4.5% Opal + 1.5% Dragonstone</span></div><div class="stat"><b>20%</b><span>Separate boss trophy chance</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/commit/0e71335c5d69b411fa7e304e9624a58635d9cdfa">Read the gameplay change ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/0e71335c5d69b411fa7e304e9624a58635d9cdfa/tools/tests/fixtures/type7_drops.cpp">Inspect the native fixture ↗</a>
+<a href="explorer.html#view=6,1">DS-01 · Award limits →</a></div></aside></div>
+<div class="outcome"><small>Next step</small>The tests preserve the overall drop rate. They leave a separate question about how much stronger the wearer becomes.</div>
+<div class="actions"><a href="#team">← Agents</a><a href="#study" class="advance">Next · Study →</a></div>
+</article>
+<article id="study" aria-labelledby="title-4">
+<div class="two"><div>
+<div class="kicker">Step 05 / 08 &nbsp; · &nbsp; Study</div>
+<h2 tabindex="-1" id="title-4">Did the new gem make a fight too easy?</h2>
+<p class="intro">The item had ten more hit points on paper. To judge the change in combat, the team had to hold the rest of the character and each encounter constant.</p>
+
+<div class="action"><span class="role">Fixture</span><div><b>Repair the test before scoring it</b><p>The archived setup lacked class records and rejected one arm socket. The operator restored the test characters in an isolated copy and kept that socket empty in every run.</p></div></div>
+<div class="action"><span class="role">Study</span><div><b>Change only the helm gem</b><p>Five loadouts × six dragons × five seeds × two action intervals produced 300 scored fights. The direct Opal versus Dragonstone comparison used 60 matched pairs.</p></div></div>
+<div class="action"><span class="role">Auditor</span><div><b>Check the raw results independently</b><p>The auditor reconciled all 300 unique trials, the ability purchases, the loadout difference and the scores. The separate smoke run stayed out of the result.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>One outcome changed</h3>
+<p>The same Warrior/Cleric/Monk gained 11 character HP. Only Silverwing, seed 11, changed outcome at the slower interval. Counts below measure boss deaths.</p><div class="stats"><div class="stat"><b>8,262 → 8,273</b><span>Character HP</span></div><div class="stat"><b>13 → 13</b><span>Boss deaths in 30 trials at 800 ms</span></div><div class="stat"><b>1 → 2</b><span>Boss deaths in 30 trials at 1,200 ms</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/dragonstones.md#matched-native-study">See the matched study ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/kunark_auditor.toml">Read the auditor profile ↗</a>
+<a href="explorer.html#view=4,2">Compare both speeds →</a>
+<a href="explorer.html#view=6,2">DS-02 · Independent review →</a></div></aside></div>
+<div class="outcome"><small>Next step</small>The study supported a small benefit on this build. Other classes, rotations and connected play still needed their own evidence.</div>
+<div class="actions"><a href="#build">← Build</a><a href="#release" class="advance">Next · Release →</a></div>
+</article>
+<article id="release" aria-labelledby="title-5">
+<div class="two"><div>
+<div class="kicker">Step 06 / 08 &nbsp; · &nbsp; Release</div>
+<h2 tabindex="-1" id="title-5">What else belonged in the release?</h2>
+<blockquote class="request">“Include any other pending merges to main and prod”</blockquote><p class="intro">The request expanded the release beyond the feature. Each outstanding change needed a disposition before promotion.</p>
+
+<div class="action"><span class="role">MCP call</span><div><b>GitHub · github.search_prs</b><p>The GitHub connector received the open pull request query is:open. This recorded lookup found work for review. It granted no permission to merge or deploy.</p></div></div>
+<div class="action"><span class="role">Review</span><div><b>Separate shipping code from tools and records</b><p>The release incorporated trophy upgrades and Type 7 drops. Three pull requests covered bag sorting records, map tools and NPC Admin. A conflicting older site draft stayed out.</p></div></div>
+<div class="action"><span class="role">QA</span><div><b>Prove the package can be recovered</b><p>Both database rehearsals passed. The regression run had 51 passes and two optional database skips. The staged release passed 16 focused checks. The team verified the game image, expected rows and the wiki preview.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>What a merge proves</h3>
+<p>Source integration put the release at 5b94f688a. The operator still needed to verify the running game, its item cache and protected player state before reopening.</p><div class="stats"><div class="stat"><b>44</b><span>Reference tables checked</span></div><div class="stat"><b>0</b><span>Client or launcher updates needed</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/commit/5b94f688a83eff306bec1d2fe1e478b2e143283c">Inspect the release revision ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/study.json">Build and study record ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/dragonstones.md#reproduction-and-release-boundaries">Read the release boundaries ↗</a></div></aside></div>
+<div class="outcome"><small>Next step</small>The release moved through dev and test to main under the owner’s request. With zero players connected, the operator closed access and verified a stopped backup.</div>
+<div class="actions"><a href="#study">← Study</a><a href="#recovery" class="advance">Next · Rollback →</a></div>
+</article>
+<article id="recovery" aria-labelledby="title-6">
+<div class="two"><div>
+<div class="kicker">Step 07 / 08 &nbsp; · &nbsp; Rollback</div>
+<h2 tabindex="-1" id="title-6">The game started. Could players return?</h2>
+<p class="intro">The first deployment reached the market check. An undefined variable stopped the script from writing its verification record. The gate was still closed.</p>
+<div class="choice" hidden><small>Team decision</small><p>The service is up, but its verification record failed. What would you do?</p><button type="button" aria-pressed="false" data-answer="That would let players claim new items before the team could prove recovery was safe.">Open access</button><button type="button" aria-pressed="false" data-answer="That was the release decision. Verify the restored baseline and retry with a complete record before reopening.">Keep access closed</button><div class="reply" role="status"></div></div>
+<div class="action"><span class="role">Rollback</span><div><b>Restore the previous release</b><p>The operator restored the prior game image and item data before any player could claim a new reward. The rebuilt cache had a different file hash.</p></div></div>
+<div class="action"><span class="role">Control</span><div><b>Compare every item by ID and payload</b><p>A different byte order could change the file hash. The team compared every record against the stopped baseline and verified protected state before attempting another release.</p></div></div>
+<div class="action"><span class="role">Retry</span><div><b>Change only the failed verification step</b><p>With a corrected receipt script, a fresh backup and the same pinned game image, the operator reran the deployment. The team checked the first market refresh before reopening.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>The second attempt</h3>
+<p>The full release added 267 definitions and updated 25. That includes other bundled content. The Dragonstones themselves account for 32 new definitions.</p><div class="stats"><div class="stat"><b>324,888</b><span>Restored records matched</span></div><div class="stat"><b>325,155</b><span>Definitions verified after retry</span></div><div class="stat"><b>12</b><span>Zones verified</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/dragonstones.md#verified-deployment-and-public-guide">Review rollback and retry ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/production.json">Open the production record ↗</a></div></aside></div>
+<div class="outcome"><small>Next step</small>Release dragonstones-20261220-v2 reached production. The revised recovery check compares records even when a rebuilt file has a different hash.</div>
+<div class="actions"><a href="#release">← Release</a><a href="#acceptance" class="advance">Next · Player QA →</a></div>
+</article>
+<article id="acceptance" aria-labelledby="title-7">
+<div class="two"><div>
+<div class="kicker">Step 08 / 08 &nbsp; · &nbsp; Player QA</div>
+<h2 tabindex="-1" id="title-7">What remained open after release?</h2>
+<p class="intro">The game was open and the public guide was verified. A later QA review on December 21 separated the claims the evidence supported from those that still needed a player.</p>
+
+<div class="action"><span class="role">Published</span><div><b>Check the actual guide</b><p>The team checked 951 public routes and 64 Chrome layouts on the live site. Those checks established that readers could reach the new information.</p></div></div>
+<div class="action"><span class="role">Review</span><div><b>Inventory and balance reviewers</b><p>DS-01 passed the single-gem checks. DS-02 initially lacked paired loadouts. A follow-up review verified the matched evidence. These are retrospective reviews of the release.</p></div></div>
+<div class="action"><span class="role">Open</span><div><b>Progression reviewer · DS-03</b><p>Metadata and socket fit could not prove that bonuses switch off at level 59 or during training. The player observation register still had no accepted result at this snapshot.</p></div></div>
+</div>
+<aside><div class="kicker">Release record</div><h3>Run the player check</h3>
+<p>Use the same socketed gem. Record stats at 59, at 60 during training and at 60 outside training. Zone, reconnect and remove it safely. Compare a matching Opal on the same build.</p><div class="stats"><div class="stat"><b>DS-01</b><span>No double gem award · reviewed</span></div><div class="stat"><b>DS-02</b><span>Matched loadouts · reviewed</span></div><div class="stat"><b>DS-03</b><span>Bonus suppression · open</span></div></div>
+<div class="proof"><small>Explore the evidence</small>
+<a href="explorer.html#view=6,3">Inspect DS-03 →</a>
+<a href="explorer.html#view=7,0">Open player QA →</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/evidence/reviews.json">Read the review decisions ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/publication.json">Verify the wiki publication ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/498ef1e36a5fe2289d47abf637d8d1a1abb3123b/docs/items/type7-drops/dragonstones.md#exact-player-qa">Full player test plan ↗</a>
+<a href="https://github.com/frank-grimes-jr/nightcap/blob/engineering/agents/nightcap_progression_auditor.toml">Progression reviewer profile ↗</a></div></aside></div>
+<div class="outcome"><small>What to carry forward</small>Keep the release and player decision separate. The next useful improvement is a repeatable check for the missing bonus transitions.</div>
+<div class="actions"><a href="#recovery">← Rollback</a><a href="flow.html" class="advance">See the full flow →</a></div>
+</article>
+</main>
+<footer><div class="wrap foot"><span>Historical release · Request excerpts and actions come from the development conversation. Public records are linked at each step.</span><a href="explorer.html#view=5,0">Staff workshop →</a><a href="index.html#reevaluate">Reevaluate your workflow →</a></div></footer>
+<script>
+const chapters=Array.from(document.querySelectorAll('article'))
+const links=Array.from(document.querySelectorAll('.track a'))
+const mode=document.querySelector('#mode')
+let all=false
+function show(move){
+ const i=Math.max(0,chapters.findIndex(el=>'#'+el.id===location.hash))
+ chapters.forEach((el,n)=>{
+  el.hidden=!all&&n!==i
+  if(n===i)links[n].setAttribute('aria-current','step')
+  else links[n].removeAttribute('aria-current')
+ })
+ mode.textContent=all?'One step at a time':'Show all steps'
+ if(move){
+  chapters[i].querySelector('h2').focus({preventScroll:true})
+  if(all||matchMedia('(max-width:740px)').matches)chapters[i].scrollIntoView()
+  else document.querySelector('.tools').scrollIntoView()
+ }
+}
+document.querySelector('.modes').hidden=false
+mode.onclick=()=>{all=!all;show(false)}
+document.querySelector('#print').onclick=()=>window.print()
+window.addEventListener('hashchange',()=>{all=false;show(true)})
+links.forEach(link=>link.onclick=()=>{if(link.hash===location.hash){all=false;show(true)}})
+document.querySelectorAll('.choice').forEach(panel=>{
+ panel.hidden=false
+ panel.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+  panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+  panel.querySelector('.reply').textContent=button.dataset.answer
+ })
+})
+show(false)
+</script>
+</body>
+</html>

@@ -4,6 +4,10 @@
 
 Follow the Nightcap project from early manual work to skills, MCP lookups, a coordinator and independent specialists. Git evidence and owner recollection are labeled separately.
 
+**[Feature walkthrough · Prismatic Dragonstones](https://frank-grimes-jr.github.io/nightcap/case.html)** · [Eight-page handout](docs/case.pdf)
+
+Follow the original crafting question through agent assignments, balance tests, a rollback and the release. Player acceptance is tracked separately.
+
 [Reevaluate the workflow](docs/review.md) after a consequential discovery. [Maintenance instructions](AGENTS.md) explain how to record and verify a change.
 
 [Open the interactive explorer](https://frank-grimes-jr.github.io/nightcap/explorer.html) · [Download the workshop](https://frank-grimes-jr.github.io/nightcap/workshop.zip) · [PDF guide](docs/guide.pdf) · [Game source](https://github.com/frank-grimes-jr/nightcap/tree/main)
