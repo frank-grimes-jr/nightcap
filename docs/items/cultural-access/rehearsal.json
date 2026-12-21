@@ -1,0 +1,37 @@
+{
+  "version": "10.11.19-MariaDB-ubu2204",
+  "inputs": {
+    "items": 1933,
+    "tradeskill_recipe": 22785,
+    "tradeskill_recipe_entries": 177336
+  },
+  "before": {
+    "items": "e8da4bb882b3ab32ee2487f16f4c426d067fb342fd979ac3803f1b33f74d1a13",
+    "tradeskill_recipe": "5be00b0659ebc28a87145ee042cf06a8ffc9097ffa9d3331febe30452a06ca40",
+    "tradeskill_recipe_entries": "2aa937d47b38e7124c3abd42f06a9f6e686193059477d2cc8492910af27e80ba"
+  },
+  "after": {
+    "items": "a78eb376cb4af60c4847cba123ec0ec78f5d104babc1dc0d069839a3fdff81a1",
+    "tradeskill_recipe": "b07a198311a558b1d920889347b3593ff3a97c851f900ebe433a0d6786c6216d",
+    "tradeskill_recipe_entries": "09a0515baf5deacfafbfb854dfe3f743a0801e081b49530f2a3977b097b1c236"
+  },
+  "restored": {
+    "items": "e8da4bb882b3ab32ee2487f16f4c426d067fb342fd979ac3803f1b33f74d1a13",
+    "tradeskill_recipe": "5be00b0659ebc28a87145ee042cf06a8ffc9097ffa9d3331febe30452a06ca40",
+    "tradeskill_recipe_entries": "2aa937d47b38e7124c3abd42f06a9f6e686193059477d2cc8492910af27e80ba"
+  },
+  "item_columns": 285,
+  "exact_diff": true,
+  "replay_rejected": true,
+  "rollback_rejected_on_drift": true,
+  "negative": [
+    "socket",
+    "hp",
+    "recipe collision",
+    "entry collision",
+    "trigger",
+    "late transaction mismatch"
+  ],
+  "forward_sha256": "f629df05799cda26e9bb16e30fafcd8bf0f9f4b5644413254f0037fbc22595c3",
+  "rollback_sha256": "62e59bd342bd7135b8d8862a167b9fc9269017a9878e3c5838de3efadb3ea82b"
+}
