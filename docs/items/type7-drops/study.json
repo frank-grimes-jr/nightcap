@@ -1,0 +1,226 @@
+{
+  "gameplay_revision": "0e71335c5d69b411fa7e304e9624a58635d9cdfa",
+  "release_build": {
+    "inputs": {
+      "common/item_instance.cpp": "a308aad3a1ee358eb3332402676efc04fb59231201032840b6609cc89c25b8f8",
+      "common/shareddb.cpp": "0a93b0e0b7fd60321c411086470872c6a0d77283a07338487cb46d3e7408ae89",
+      "common/patches/rof2.cpp": "f4d7de625d181d707e4dfa58b8f2aed60eddf8c50d74dfd24e326f48f01b3354",
+      "zone/attack.cpp": "5bfaa8940268fdf1bfad17210a85736ad32dd9a577b668bfd19b12f79fe77fe7",
+      "zone/advanced_loot_inventory.cpp": "c4df396b94885c01a06a12bac51359adff6bac5a91e33ce44ad9fecc71d0c8d6",
+      "zone/zone_hunt.cpp": "23065d60e447579a6d224bc6c59bf226bf972be77f0da20bfe82c3082df6694e",
+      "zone/spells.cpp": "f96e7d8f4c1dfd8dca169de81830443e0f712115caeb14220321d75d0226c5ac",
+      "zone/bonuses.cpp": "c62787f726a5749089eb40fc2db69614c2a252a856a5ef530f2bd22b2b3de253",
+      "zone/client_packet.cpp": "c879153b3b9bdb421316c3f8384dba3d6333f736ec18833a68b7f9475ecf9a1e",
+      "zone/inventory.cpp": "a32428f3b890b0234f4077c7acb2cb04614bd4dd65a926a8da3ceb2cdb3525c6",
+      "zone/object.cpp": "395e9b871fbff2de5d705740f8fb53f9e3640ca92d1495ffe715615131efa218",
+      "zone/parcels.cpp": "34b0a893bddd414ab4436bc468364d54752e07913c3bff62646b92d0a6736c6c",
+      "zone/pet_armor.cpp": "1a20eff8ba2a17c08c33d6ed95ff3e3466c32f9e8cb4c823ca2702c1be0859ff",
+      "zone/tradeskills.cpp": "1590f9444f8666fd4759065c582a445c2ff4e320223cb9e5b23a0ba444a78235",
+      "zone/trading.cpp": "ea70669d61fbd75ede612bd8c817c1087237f88db5f853b6d41df6dd5e531fc3",
+      "zone/aa.cpp": "dfbc31ee229e90d03388fac5d81c73d70e14dff635aac915a02e31c9861a517a"
+    },
+    "outputs": {
+      "zone": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+      "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+      "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0"
+    }
+  },
+  "package": {
+    "zone": "db9fbbf61a11f09317da854d390648aecf29690a60e03584b56d3a1c8016faac",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "type7.sql": "0ed8827b3865a5d1c400e5f733765b163486f73df8682d872894ecfbd7c85394",
+    "trophy.sql": "386043818cc40a8c74346f992e345d7db72462348910fab4026721fe4f07190c",
+    "manifest.json": "82ad3bb3f35fa2d53c3c546b6d11841588b7f820da1c96f28696f8409af62dec",
+    "ops.py": "f0bc15e3d710c77d55c258010d47e06d60e00e8e9eb60d9fbf96cda2d42450da"
+  },
+  "rehearsals": {
+    "trophy.sql": "386043818cc40a8c74346f992e345d7db72462348910fab4026721fe4f07190c",
+    "type7.sql": "0ed8827b3865a5d1c400e5f733765b163486f73df8682d872894ecfbd7c85394"
+  },
+  "trials": {
+    "probe": "tools23probe",
+    "probe_sha256": "1473842659df730cad728adc2d08475c7c1dbdeb991b771d78f42c0bf560e24c",
+    "candidate_test_cache": "44255bd4c5125a07d653950b0378a23a457d354895ad944bbeb3b3cbb01d2d87",
+    "private_sha256": {
+      "batch.py": "ef0bd8b18a858b5ad8317099e2b74f5c04cee417c947c5822cbee69fffcbcf48",
+      "evidence.tar.gz": "df6a6786bf8bdad592d4a714112c0194018c815705f0749c2993a713539033b8",
+      "study.csv": "07aaf3fdeb78f5380ffae7aded393627a650f2a07af96cfc4a92fc33ebcbd912",
+      "scores.json": "7e89d9a98c2608a0347869d86f4e0e402e30ce67882dc7ba7594cb018ec1e066",
+      "rolls.json": "b08380aeb848915678392e2d8a82076af389e6fa4f5a8225f5f3aaf0778c0ccf"
+    },
+    "excluded": [
+      "preseven800-108509-11"
+    ],
+    "aa_spent": 3402,
+    "boss_order": [
+      108509,
+      108510,
+      108511,
+      108512,
+      108513,
+      108517
+    ],
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "plans": {
+      "after1200": {
+        "hp": 8250,
+        "mana": 5205,
+        "npc_deaths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 383.39,
+        "damage_per_second": 293.77
+      },
+      "after800": {
+        "hp": 8250,
+        "mana": 5205,
+        "npc_deaths": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          4
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 369.04,
+        "damage_per_second": 399.63
+      },
+      "before1200": {
+        "hp": 7993,
+        "mana": 5115,
+        "npc_deaths": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 374.41,
+        "damage_per_second": 294.17
+      },
+      "before800": {
+        "hp": 7993,
+        "mana": 5115,
+        "npc_deaths": [
+          2,
+          3,
+          0,
+          0,
+          0,
+          4
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 359.01,
+        "damage_per_second": 396.0
+      },
+      "peak1200": {
+        "hp": 8550,
+        "mana": 5235,
+        "npc_deaths": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 393.3,
+        "damage_per_second": 300.42
+      },
+      "peak800": {
+        "hp": 8550,
+        "mana": 5235,
+        "npc_deaths": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          5
+        ],
+        "simultaneous_deaths": [
+          "108509-12"
+        ],
+        "average_seconds": 371.39,
+        "damage_per_second": 397.43
+      },
+      "regular1200": {
+        "hp": 8262,
+        "mana": 5145,
+        "npc_deaths": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 379.92,
+        "damage_per_second": 296.57
+      },
+      "regular800": {
+        "hp": 8262,
+        "mana": 5145,
+        "npc_deaths": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          5
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 359.67,
+        "damage_per_second": 399.99
+      },
+      "stone1200": {
+        "hp": 8273,
+        "mana": 5145,
+        "npc_deaths": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 371.33,
+        "damage_per_second": 299.79
+      },
+      "stone800": {
+        "hp": 8273,
+        "mana": 5145,
+        "npc_deaths": [
+          4,
+          4,
+          0,
+          0,
+          0,
+          5
+        ],
+        "simultaneous_deaths": [],
+        "average_seconds": 358.26,
+        "damage_per_second": 401.45
+      }
+    }
+  }
+}

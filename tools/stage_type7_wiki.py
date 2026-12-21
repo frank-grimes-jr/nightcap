@@ -33,6 +33,19 @@ def stage(source, output):
         review["source_paths"].append("wiki/type7_catalog.py")
         ledger.write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Keep the comparison table and its search terms in sync with the source rows.
+    from changes.article import article as comparisons
+    changes = wiki / "articles/changes.json"
+    prior = json.loads(changes.read_bytes())
+    rendered = comparisons()
+    if "Kunark has separate trophies." not in prior["body"] or "Prismatic Dragonstones" not in rendered["body"]:
+        raise ValueError("Review the paired Changes article")
+    rendered["sources"] = [s if s != "wiki/articles/type-7-augments.json" else "wiki/type7_catalog.py"
+                           for s in rendered["sources"]]
+    prior.update(rendered)
+    prior["sources"].append(SOURCE)
+    changes.write_text(json.dumps(prior, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     stones = '<a href="type-7-augments.html#level-60">Prismatic Dragonstones</a>'
     for slug, text in {
         "kunark-raids": (
@@ -43,9 +56,9 @@ def stage(source, output):
             '<p>Equip these level 60 gems in matching Type 7 sockets. '
             'Use a loose gem to train or combine identical copies in the Reforging Box. '
             'For the level 50 crafted augments, see <a href="tradeskills.html#prismatic">Prismatic scales</a>.'),
+        "tradeskills": f'For a level 60 drop that needs no combine, see {stones}. Use the recipes above for level 50 scales.',
         "index": f'Find {LINK} for jewelry, armor, shields and other equipment in Classic and Kunark. Hunt Veeshan’s Peak for {stones}.',
-        "features": f'Hunt regular enemies for {LINK} in 50 Classic and 24 Kunark areas. A rare or raid flag increases the chance.',
-        "changes": f'Nightcap adds 48 designs of {LINK} to Classic and Kunark. Each design has four qualities. Hunt Veeshan’s Peak for {stones}.',
+        "features": f'Hunt regular enemies for {LINK} in 50 Classic and 24 Kunark areas. Find {stones} in Veeshan’s Peak.',
         "equipment": f'Choose {LINK} for your equipment position. Check for a Type 7 socket first.',
         "augment-audit": f'See {LINK} for the separate enemy drops. The tables below cover earlier augments.',
         "zone-hunt": f'You can also find {LINK} without a Hunt. These gems use a different socket.',

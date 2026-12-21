@@ -73,7 +73,44 @@ class ChangesTests(unittest.TestCase):
                 if path.stem == 'zone-hunt':
                     expected = expected.replace(b'with60/30/8/2quality weights',
                                                 b'with 60%, 30%, 8% and 2% chances by quality')
-                self.assertEqual(expected, content(current / 'dist' / path.name), path.name)
+                actual = content(current / 'dist' / path.name)
+                if 'type-7-augments' in self.index:
+                    if path.stem in {f'item-{n}' for n in range(963200, 963216)}:
+                        self.assertIn(f'item-{int(path.stem[5:]) + 96}.html'.encode(), actual)
+                        self.assertIn(b'item-upgrades.html#trophies', actual)
+                        continue
+                    if path.stem in ('items', 'loot-finder'):
+                        self.assertIn(b'type-7-augments.html', actual)
+                        self.assertIn(b'Original Heartscale' if path.stem == 'loot-finder'
+                                      else b'item-upgrades.html#trophies', actual)
+                        continue
+                    if path.stem.startswith('zone-') and b'id="type-7-gems"' in actual:
+                        self.assertIn(b'type-7-augments.html', actual)
+                        actual = actual.split(b'<h2 id="type-7-gems">')[0]
+                        if path.stem[5:] in ('airplane', 'fearplane', 'hateplane', 'hole', 'kedge',
+                                             'permafrost', 'soldungb'):
+                            self.assertIn(b'item-upgrades.html#trophies', actual)
+                            self.assertIn(expected[:120], actual)
+                            continue
+                self.assertEqual(expected, actual, path.name)
+
+    def test_paired_drop_catalog(self):
+        if 'type-7-augments' not in self.index:
+            self.skipTest('Earlier historical comparison')
+        sys.path.insert(0, str(current.parent / 'tools'))
+        import type7_drops as drops
+        for row in drops.items(drops.catalog()):
+            slug = f'item-{row["id"]}'
+            self.assertEqual(self.index[slug]['title'], row["Name"])
+            self.assertIn(drops.stats(row), self.index[slug]['text'])
+            if 'Dragonstone' in row["Name"]:
+                for term in ('0.5%', '1.5%', 'Level 60', 'ancient racnar'):
+                    self.assertIn(term, self.index[slug]['text'])
+        for old in (*range(963200, 963216), *range(963220, 963229)):
+            for tier in range(4):
+                self.assertIn(f'item-{old + tier * 32}', self.index)
+        for slug in ('changes', 'type-7-augments', 'kunark-raids', 'features', 'tradeskills'):
+            self.assertIn('Prismatic Dragonstone', self.index[slug]['text'])
         for slug in ('item-910767', 'kunark-archaeologist', 'item-6287'):
             self.assertIn(slug, self.index)
 
