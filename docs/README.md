@@ -77,6 +77,9 @@ Start with [current status](status.md), not a dated candidate report.
 - [IP-independent player access: operator commands, rollout and QA](../deploy/production/PLAYER-ACCESS.md)
 - [Signed player-access candidate and isolated relay evidence](releases/player-access-20261010.md)
 
+- [NPC Admin: local content workbench, Git publication and server apply](../eq-npc-admin/README.md)
+- [NPC Admin verification and exact owner QA](../eq-npc-admin/QA.md)
+
 - [Start here: OVH + Cloudflare setup](../deploy/production/QUICKSTART.md)
 - [Hosted owner-test activation and recovery](releases/ovh-activation-20260920.md)
 - [Coordinated main/server/client update](releases/hosted-main-update-20260920.md)
