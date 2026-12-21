@@ -1,0 +1,35 @@
+{
+  "revision": "9b1f719e7396a44fb6a753d6469983ea1e7e4654",
+  "base": "sha256:838da5f0a3489bf729cc4c3639e5baab2ffaa90ffa2d399a446c63cc84a096ee",
+  "image": "sha256:0981eef93a1f730d1bec0cec11e9b4274d1edc327dda9c7ac7cca4e5ba0210d4",
+  "binaries": {
+    "zone": "ec5ee09809f85bb976f550e82d58e5a4360570466a2c6a048629ebb16541cd1f",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "release": "cultural-sets-20261221-v1",
+  "previous_cache": "ad82c70fdea0b456c43215d3f63e0cef0ecf904bd8193f86c98fa96738d081a5",
+  "previous_workers": 15,
+  "gateway": true,
+  "activated": false,
+  "checked": "2026-12-21T11:18:17.147086+00:00",
+  "players": 1,
+  "verified_original_ascended": 944,
+  "unchanged_normal": 944,
+  "unchanged_recipes": 1041,
+  "unchanged_entries": 8820,
+  "delivery": {
+    "zone": "ec5ee09809f85bb976f550e82d58e5a4360570466a2c6a048629ebb16541cd1f",
+    "forward.sql": "0d2da786342397cda6ee4991bd6d47ff4399655f77a1a70e20873c3bfef902fa",
+    "rollback.sql": "8e9cd9ae3a27ae7e2fac966ecbd774109e0057047c2f35ce40367d59272d3b77",
+    "protect.json": "5a91d0b12b0887e5c1da9f94e89ca4832f28f668f27c9e6d78e30d87ed6add15",
+    "item.sql": "4a3b302dab3bb5b2e0fd82a45d5e7fc36b8a7222c15f835d52012a696014ff46",
+    "recipe.sql": "7c781bda662e88495b1667e2d477b9315fd45f5e209444941762ad89dec5140b",
+    "entry.sql": "6a58d5df56743c85169084d7d145fb4a36a906f0ad1d55028732eceadfbc38c4",
+    "diff.json": "eb8398f7740ec7e10096355f680216d5e3e8dccc0967a5e0282051c4e52985e4",
+    "manifest.json": "4a38a1be10a4694bba08a445d8ef3448f54082caea84fa539ed06faf877e5abc",
+    "ops.py": "683b046f39af602de35d18494aa21f498735808d467a70d988176ae848908cd9"
+  }
+}

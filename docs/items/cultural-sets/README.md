@@ -1,6 +1,7 @@
 # Cultural armor • December 21, 2026
 
-Combined candidate for owner testing. See [deployment status](../../status.md).
+Main 9b1f719e7 passed automated checks and [image staging](stage.json) on
+OVH. See [deployment status](../../status.md). The signed client stays paired.
 The [existing recipe catalog](../cultural-armor-catalog.json) remains authoritative.
 A successful combine already gives the Ascended piece. This change also
 improves existing Ascended copies. Normal copies keep their original stats.
@@ -106,6 +107,17 @@ separate matched key. Terminal player HP must be positive for a surviving win.
 [Disposable database cleanup](restoration.json) followed export verification.
 
 ## Evidence and recovery
+
+On December 21, 2026, verified all 15 previous workers and the original
+item cache after building the zone-only image. The previous runtime had one
+player online at staging. No automatic restart was scheduled. The private
+release is /opt/nightcap/releases/cultural-sets-20261221-v1. Revalidate
+stage.json, current main, operator hash, time window, free space, all
+preimages and zero occupancy before running the staged operator. It stops
+admissions, drains for 125 seconds and takes a full stopped backup.
+It checks all 325,155 records by expected cache mutations, market refresh,
+protected saves and 15 worker executables. Verify service, live receipt
+and independent SQL recapture after activation. Do not replay a used release.
 
 [Build](build.json) reproduces the previous zone before linking the candidate.
 [180 native encounters](trials.json) use a separate instrumented December
