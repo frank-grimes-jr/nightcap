@@ -1,3 +1,7 @@
+# December 21, 2026 · Guided engineering presentation
+
+Present each handoff on the Dragonstones swimlane diagram. The walkthrough pauses for discussion before the test fixture repair and the deployment rollback. It distinguishes the owner’s release authorization from open player acceptance. Engineering documentation only. No gameplay, wiki, client or service changes.
+
 # December 21, 2026 · Engineering swimlanes
 
 The feature walkthrough maps owner decisions, Codex actions, skills, plugin availability, specialist handoffs and QA rework. Select an event to open its evidence step. The workshop includes a one-page map and an updated handout. No player guide, wiki, runtime or client impact.

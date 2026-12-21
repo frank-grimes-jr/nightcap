@@ -4,7 +4,7 @@
 
 Follow the Nightcap project from early manual work to skills, MCP lookups, a coordinator and independent specialists. Git evidence and owner recollection are labeled separately.
 
-**[Feature walkthrough · Prismatic Dragonstones](https://frank-grimes-jr.github.io/nightcap/case.html)** · [Interactive swimlanes](https://frank-grimes-jr.github.io/nightcap/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
+**[Feature walkthrough · Prismatic Dragonstones](https://frank-grimes-jr.github.io/nightcap/case.html)** · [Start presentation](https://frank-grimes-jr.github.io/nightcap/case.html#present) · [Interactive swimlanes](https://frank-grimes-jr.github.io/nightcap/case.html#swimlanes) · [One-page map](docs/swimlanes.pdf) · [Map and eight steps](docs/case.pdf)
 
 Follow the original crafting question through agent assignments, balance tests, a rollback and the release. Player acceptance is tracked separately.
 

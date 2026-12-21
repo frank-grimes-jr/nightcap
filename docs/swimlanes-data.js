@@ -46,3 +46,49 @@ window.swimlanePlan={
  split:[['gear','aa','build']],
  approved:['authorize','stage','Owner authorized the release scope']
 }
+
+// Tell the story in causal order. Each row names the event, its inputs and the slide headline.
+// Several specialists work from one brief. Their order here is for discussion.
+window.swimlanePlan.tour={
+ context:'Nightcap · Release history',
+ route:[
+  ['request','','Which dragons drop the scales?'],
+  ['trace','request','Check what shipped'],
+  ['context','trace','Find the right sources'],
+  ['routing','context','Choose the lookup'],
+  ['fallback','routing','The lookup is unavailable'],
+  ['recipes','fallback','Correct the guide'],
+  ['scope','recipes','A second request changes the scope'],
+  ['baseline','scope','Protect the existing rewards'],
+  ['authorize','baseline','You authorize the release'],
+  ['direct','authorize','Split the balance review'],
+  ['kunark','direct','Set one comparison plan'],
+  ['gear','kunark','How strong is a full set?'],
+  ['encounters','kunark','How often will a stone drop?'],
+  ['combat','kunark','Choose a sensitive control'],
+  ['aa','kunark','Match ability purchases'],
+  ['build','gear encounters combat aa','Build eight designs at four qualities'],
+  ['rolls','build','Check the one-gem limit'],
+  ['fixture','rolls','The test setup fails'],
+  ['repair','fixture','Fix the setup and rerun'],
+  ['audit','repair','Audit the comparison'],
+  ['paired','audit','One fight changes outcome'],
+  ['github','paired','Review the pending merges'],
+  ['regression','github','Check the combined release'],
+  ['stage','regression','Stage the verified package'],
+  ['receipt','stage','The release record fails'],
+  ['recover','receipt','Restore, verify and retry'],
+  ['verified','recover','Verify before reopening'],
+  ['guide','verified','Publish the player guide'],
+  ['inventory','guide','Check the award limit'],
+  ['balance','guide','Reopen the evidence review'],
+  ['progression','guide','Identify the missing control'],
+  ['bonus','progression','Ask for a connected test'],
+  ['approval','bonus','Player acceptance stays open']
+ ],
+ parallel:['gear','encounters','combat','aa'],
+ discussions:{
+  fixture:'Can we count these fights? What needs to stay identical when we repeat the test?',
+  receipt:'The game started, but we cannot verify the release. Would you admit players? What would you restore first?'
+ }
+}

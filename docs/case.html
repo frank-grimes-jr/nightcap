@@ -126,6 +126,7 @@ footer a{color:var(--mint)}
 }
 </style>
 <link rel="stylesheet" href="swimlanes.css">
+<link rel="stylesheet" href="present.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -136,7 +137,7 @@ footer a{color:var(--mint)}
 <circle cx="9" cy="33" r="5"/><circle cx="9" cy="93" r="5"/><circle cx="213" cy="33" r="5"/><circle cx="213" cy="93" r="5"/>
 <path d="M65 63l17-26h58l17 26-46 49z" fill="#153e4c"/><path d="M65 63h92M82 37l12 26 17-26 17 26 12-26M94 63l17 49 17-49"/><path d="M111 5v19M102 14h18M148 18v12m-6-6h12" stroke="#f8c979"/>
 </svg></div>
-<div class="tools"><span class="kicker">Released · Player checks open at review</span><div class="modes" hidden><a href="#swimlanes">Swimlanes</a><button id="mode" type="button">Show all steps</button><a href="case.pdf" style="color:var(--mint);font-size:15px;font-weight:600">Handout ↓</a><button id="print" type="button">Print</button></div></div>
+<div class="tools"><span class="kicker">Released · Player checks open at review</span><div class="modes" hidden><a class="present-start" href="#present">Present</a><a href="#swimlanes">Swimlanes</a><button id="mode" type="button">Show all steps</button><a href="case.pdf" style="color:var(--mint);font-size:15px;font-weight:600">Handout ↓</a><button id="print" type="button">Print</button></div></div>
 <ol class="track" aria-label="Feature walkthrough">
 <li><a href="#ask"><span>01</span>Request</a></li>
 <li><a href="#scope"><span>02</span>Scope</a></li>
@@ -154,14 +155,14 @@ footer a{color:var(--mint)}
 <div class="lane-head">
 <h2 id="lane-title">Who did what, and when?</h2>
 <div class="lane-key"><span><b>→</b> Handoff</span><span><b class="decision">◆</b> Human decision</span><span><b class="return">↺</b> QA rework</span><span><b class="open">?</b> Open check</span></div>
-<div class="lane-links"><a href="swimlanes.pdf">Map PDF ↓</a><a href="swimlanes.png">Full image ↗</a></div>
+<div class="lane-links"><a class="present-start" href="#present">Present</a><a href="swimlanes.pdf">Map PDF ↓</a><a href="swimlanes.png">Full image ↗</a></div>
 </div>
 <p class="lane-note"></p>
 <div class="lane-pager"><button class="lane-prev" type="button">← Earlier</button><span class="lane-page">01 / 08</span><button class="lane-next" type="button">Later →</button></div>
 <div class="lane-scroll" tabindex="0" role="region" aria-label="Feature swimlanes. Read from left to right. Select an event for its trigger and result.">
 <div class="lane-sheet"></div></div>
 <div class="lane-details" aria-live="polite">
-<div><strong class="lane-selection"></strong><a class="lane-read" href="#ask">Read step 01 →</a></div>
+<div><strong class="lane-selection"></strong><a class="lane-read" href="#ask">Read step 01 →</a><a class="present-here" href="#present">Present from here</a></div>
 <div><small>What triggered it</small><p class="lane-trigger"></p></div>
 <div><small>What happened</small><p class="lane-result"></p></div>
 </div>
@@ -343,7 +344,7 @@ function show(move){
   else links[n].removeAttribute('aria-current')
  })
  mode.textContent=all?'One step at a time':'Show all steps'
- if(move&&!inMap){
+ if(move&&!inMap&&!location.hash.startsWith('#present')){
   chapters[i].querySelector('h2').focus({preventScroll:true})
   if(all||matchMedia('(max-width:740px)').matches)chapters[i].scrollIntoView()
   else document.querySelector('.tools').scrollIntoView()
@@ -371,6 +372,7 @@ document.querySelectorAll('a[href="#swimlanes"]').forEach(a=>a.addEventListener(
 </script>
 <script src="swimlanes-data.js"></script>
 <script src="swimlanes.js"></script>
+<script src="present.js"></script>
 <script>
 window.addEventListener('hashchange',()=>{all=false;show(true)})
 show(false)

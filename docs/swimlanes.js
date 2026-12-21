@@ -157,6 +157,7 @@
   $('.lane-selection').textContent=number(n.step)+' / '+names[n.lane]+' · '+n.label.replace('|',' ')
   $('.lane-trigger').textContent=n.trigger
   $('.lane-result').textContent=n.answer
+  $('.present-here').href='#present-'+n.id
   $('.lane-read').href=stages[n.step-1].hash
   $('.lane-read').textContent='Read step '+number(n.step)+' →'
   const target=active.getBoundingClientRect()

@@ -2,6 +2,16 @@
 
 Open [the AI-DLC journey](index.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
 
+## Present the swimlanes
+
+[Start the presentation](case.html#present) or select any event on the map and choose **Present from here**. Each handoff waits for you. The outlined event supplied the input. The filled event received it. Read the trigger aloud before discussing the outcome.
+
+Use **←** and **→** to step through the handoffs. **Space** advances. **Home** and **End** jump to the first and last events. Choose a chapter to start there. **M** toggles the full map, **F** requests full screen where supported, and **Esc** returns to the selected event. A browser may use the first Escape to leave full screen. Copy the address to resume at the same event.
+
+Press **R** for the next QA stop. Pause at [the invalid combat setup](case.html#present-fixture) and [the failed release record](case.html#present-receipt). Ask what the team would do. Choose **Show rework** to follow the red return arrow, then continue through verification. End by asking what only a person can confirm.
+
+## Explore the evidence
+
 Start with [the swimlane diagram](case.html#swimlanes). Select the owner decision, follow the red return arrows and ask who can authorize the next action. Compare release approval with the open user check. Use the [one-page map](swimlanes.pdf) on a projector or [open the full image](swimlanes.png).
 
 For a guided example, open [Prismatic Dragonstones](case.html). Ask the team to predict the result at [the release decision](case.html#recovery). Discuss why a successful start was insufficient and which player checks remained open. Choose **Show all steps** to read the whole case or [download the handout](case.pdf).
