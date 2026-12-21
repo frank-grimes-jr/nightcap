@@ -5,7 +5,7 @@
 namespace NightcapType7 {
 constexpr uint32_t First = 186400;
 constexpr uint32_t Step = 200000;
-constexpr uint32_t Levels[] = {1, 15, 30, 45, 55};
+constexpr uint32_t Levels[] = {1, 15, 30, 45, 55, 60};
 struct Profile { int limit; uint32_t slots; };
 constexpr Profile Profiles[] = {
 	{16, 1147259}, // Shelter
@@ -20,7 +20,7 @@ constexpr Profile Profiles[] = {
 
 constexpr bool IsReward(uint32_t id)
 {
-	return id < 4 * Step && id % Step >= First && id % Step < First + 40;
+	return id < 4 * Step && id % Step >= First && id % Step < First + 48;
 }
 
 constexpr int Expansion(uint32_t zone_id)
@@ -111,6 +111,12 @@ constexpr int Band(uint32_t zone_id, int expansion, int level)
 	const int era = Expansion(zone_id);
 	if (level < 1 || era < 0 || expansion < era || expansion > 1) { return -1; }
 	return level >= 55 && era == 1 ? 4 : level >= 45 ? 3 : level >= 30 ? 2 : level >= 15 ? 1 : 0;
+}
+
+// Original guardians, dragons, racnars, drakes and wurms. Never the revamped roster.
+constexpr bool DragonstoneSource(uint32_t zone_id, uint32_t npc, int band)
+{
+	return zone_id == 108 && band == 4 && ((npc >= 108500 && npc <= 108513) || npc == 108517);
 }
 
 // Both thresholds contain whole hundreds, so each success has the same profile mix.

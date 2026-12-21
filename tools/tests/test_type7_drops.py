@@ -19,14 +19,14 @@ class Type7Tests(unittest.TestCase):
     def test_generated(self):
         self.assertEqual(drops.header(self.data), drops.HEADER.read_text(encoding="utf-8"))
         self.assertEqual(drops.table(self.data), drops.TABLE.read_text(encoding="utf-8"))
-        self.assertEqual(len(set(r["Name"] for r in self.rows)), 160)
+        self.assertEqual(len(set(r["Name"] for r in self.rows)), 192)
         self.assertEqual({r["id"] for r in self.rows},
-                         {186400 + i + t*200000 for t in range(4) for i in range(40)})
+                         {186400 + i + t*200000 for t in range(4) for i in range(48)})
         for i, row in enumerate(self.rows):
             self.assertLess(len(row["Name"].encode("ascii")), 64)
             self.assertEqual((row["augtype"], row["itemtype"], row["augrestrict"], row["augdistiller"],
                               row["nopet"], row["loregroup"], row["stackable"]), (64, 54, 0, 0, 1, 0, 0))
-            self.assertEqual(row["reqlevel"], (1, 15, 30, 45, 55)[i // 32])
+            self.assertEqual(row["reqlevel"], (1, 15, 30, 45, 55, 60)[i // 32])
             self.assertEqual(row["reqlevel"], row["reclevel"])
             for distance in (1 if i % 4 else 0, 32 if i >= 32 else 0):
                 if not distance:
@@ -45,12 +45,24 @@ class Type7Tests(unittest.TestCase):
                     for k in drops.LABELS}
         self.assertEqual(totals(1, 0)["hp"], 145)
         self.assertEqual(totals(1, 0)["spelldmg"], 0)
-        for level, hp, ac, output in [(45, 900, 80, 95), (55, 1135, 98, 160)]:
+        for level, hp, ac, output in [(45, 900, 80, 95), (55, 1135, 98, 160), (60, 1280, 106, 160)]:
             stats = totals(level, 3)
             self.assertEqual((stats["hp"], stats["ac"], stats["healamt"], stats["spelldmg"]),
                              (hp, ac, output, output))
         self.assertEqual(totals(55, 3)["attack"], 135)
         self.assertEqual(totals(55, 3)["mana"], 1210)
+        self.assertEqual(totals(60, 3)["mana"], 1355)
+        self.assertEqual(totals(60, 3)["attack"], 148)
+
+    def test_dragonstone_deltas_by_profile_and_quality(self):
+        for opal, stone in zip(self.rows[128:160], self.rows[160:], strict=True):
+            self.assertEqual(stone['id'], opal['id'] + 8)
+            self.assertEqual(stone['slots'], opal['slots'])
+            self.assertEqual(stone['Name'], opal['Name'].replace('Deepfire Opal', 'Prismatic Dragonstone'))
+            for stat in ('healamt', 'spelldmg', 'accuracy'):
+                self.assertEqual(stone[stat], opal[stat])
+            for stat in ('hp', 'mana', 'endur', 'ac', 'attack', 'mr', 'fr', 'cr'):
+                self.assertIn(stone[stat] - opal[stat], range(11 if stat in ('hp', 'mana', 'endur') else 2))
 
     def test_native_awards(self):
         code = (Path(__file__).parent / "fixtures/type7_drops.cpp").read_text()
@@ -76,10 +88,15 @@ class Type7Tests(unittest.TestCase):
 
     def test_wiki_matches_definitions(self):
         pages = {a["slug"]: a for a in wiki.add_type7_rewards([{"slug": "items", "body": ""}])}
-        self.assertEqual(len(pages), 162)
+        self.assertEqual(len(pages), 194)
         for row in self.rows:
             page = pages[f'item-{row["id"]}']
             self.assertEqual(page["title"], row["Name"])
+            if row["reqlevel"] == 60:
+                self.assertIn("1.5%", page["body"])
+                self.assertIn("0.5%", page["body"])
+                self.assertIn("kunark-raids.html#dragonstones", page["body"])
+                self.assertNotIn("has a 2% chance", page["body"])
             self.assertIn(f'<p>{drops.stats(row)}.</p>', page["body"])
         for zone in self.data["zones"]:
             self.assertIn(f'<code>{zone["short"]}</code>', pages["type-7-augments"]["body"])

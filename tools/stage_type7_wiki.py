@@ -33,10 +33,19 @@ def stage(source, output):
         review["source_paths"].append("wiki/type7_catalog.py")
         ledger.write_text(json.dumps(review, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    stones = '<a href="type-7-augments.html#level-60">Prismatic Dragonstones</a>'
     for slug, text in {
-        "index": f'Find {LINK} for jewelry, armor, shields and other equipment in Classic and Kunark.',
+        "kunark-raids": (
+            f'The six dragons and the ancient racnar each have a 1.5% chance to drop one of eight {stones}. '
+            'Other racnars, guardian wurms and lava drakes have a 0.5% chance. '
+            'One in four successful Type 7 rolls gives a Dragonstone in place of a Deepfire Opal. '
+            'The separate 20% chest trophy roll stays the same.</p>'
+            '<p>Equip these level 60 gems in matching Type 7 sockets. '
+            'Use a loose gem to train or combine identical copies in the Reforging Box. '
+            'For the level 50 crafted augments, see <a href="tradeskills.html#prismatic">Prismatic scales</a>.'),
+        "index": f'Find {LINK} for jewelry, armor, shields and other equipment in Classic and Kunark. Hunt Veeshan’s Peak for {stones}.',
         "features": f'Hunt regular enemies for {LINK} in 50 Classic and 24 Kunark areas. A rare or raid flag increases the chance.',
-        "changes": f'Nightcap adds 40 designs of {LINK} to Classic and Kunark. Each design has four qualities.',
+        "changes": f'Nightcap adds 48 designs of {LINK} to Classic and Kunark. Each design has four qualities. Hunt Veeshan’s Peak for {stones}.',
         "equipment": f'Choose {LINK} for your equipment position. Check for a Type 7 socket first.',
         "augment-audit": f'See {LINK} for the separate enemy drops. The tables below cover earlier augments.',
         "zone-hunt": f'You can also find {LINK} without a Hunt. These gems use a different socket.',
@@ -45,14 +54,20 @@ def stage(source, output):
         "commands": f'Use <code>#itemxp</code> to check the progress of loose {LINK} in Power Source.',
         "kunark": f'Find {LINK} throughout Kunark. Enemies of level 55 or higher can drop Deepfire Opals.',
         "kunark-equipment": f'Check for Type 7 sockets. Choose {LINK} for accessories, armor, shields and other held items.',
-        "recent-changes": f'Find 40 designs of {LINK} in 74 hunting areas. Compare all four qualities and check which equipment fits.',
+        "recent-changes": f'Find 48 designs of {LINK} in 74 hunting areas. Find level 60 {stones} in Veeshan’s Peak.',
     }.items():
         path = wiki / "articles" / (slug + ".json")
         article = json.loads(path.read_bytes())
-        if slug in ("index", "augment-audit", "loot-finder", "kunark-equipment"):
+        if slug == "kunark-raids":
+            anchor = '<h2 id="trophies">'
+            assert article["body"].count(anchor) == 1
+            article["body"] = article["body"].replace(anchor, f'<h2 id="dragonstones">Prismatic Dragonstones</h2><p>{text}</p>' + anchor)
+        elif slug in ("index", "augment-audit", "loot-finder", "kunark-equipment"):
             article["body"] = f'<p>{text}</p>' + article["body"]
         else:
             section = f'<h2 id="type-7-gems">Type 7 gems</h2><p>{text}</p>'
+            if slug == "recent-changes":
+                section = section.replace('>Type 7 gems</h2>', '>December 20, 2026 · Type 7 gems and Dragonstones</h2>')
             article["body"] = section + article["body"] if slug == "recent-changes" else article["body"] + section
         article["updated"] = "2026-12-20"
         article["sources"].append(SOURCE)

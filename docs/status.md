@@ -1,3 +1,9 @@
+## December 20, 2026 - Prismatic Dragonstones
+
+[Peak reward checks](items/type7-drops/dragonstones.md) cover the general
+Type 7 drops and trained chest trophies below. Player kills, progression
+and socket checks remain open.
+
 ## December 20, 2026 - Type 7 drops in development
 
 The [Type 7 feature](items/type7-drops/README.md) adds five level bands of

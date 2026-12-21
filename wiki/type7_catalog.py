@@ -14,14 +14,18 @@ FIT = {
     "Held": "Range, primary and secondary, including shields",
 }
 RANGES = ["1 to 14", "15 to 29", "30 to 44", "45 and higher in Classic or 45 to 54 in Kunark",
-          "55 and higher in Kunark"]
+          "55 and higher in Kunark", "60 and higher in the original Veeshan’s Peak"]
+PEAK = ('In <a href="kunark-raids.html#dragonstones">Veeshan’s Peak</a>, one in four Deepfire Opal drops becomes a matching Prismatic Dragonstone. '
+        'Hunt racnars, guardian wurms, lava drakes and the six dragons. '
+        'The chance per kill is 0.5% for regular enemies and 1.5% for the ancient racnar and each raid dragon. '
+        'A chest trophy can drop on the same kill.')
 CHANCE = ("An eligible enemy has a 2% chance to drop one gem. "
           "The chance is 6% for enemies with a rare or raid flag.")
 
 
 def article(slug, title, summary, body):
     return dict(slug=slug, title=title, category="Equipment", summary=summary, body=body,
-                status="Not released", updated="2026-12-20", sources=[SOURCE])
+                status="Live testing", updated="2026-12-20", sources=[SOURCE])
 
 
 def guide(data, rows):
@@ -53,8 +57,9 @@ def guide(data, rows):
         body.append(f'<li><a href="#level-{gem["level"]}">{gem["gem"]}</a> — enemy level {RANGES[band]}.</li>')
     body.append('</ul>')
     for band, gem in enumerate(data["bands"]):
+        source = PEAK if band == 5 else (f'Enemy level {RANGES[band]}.' + (' ' + PEAK if band == 4 else ''))
         body.append(f'<h3 id="level-{gem["level"]}">{gem["gem"]} (level {gem["level"]})</h3>'
-                    f'<p>Enemy level {RANGES[band]}. Select a design for all four qualities.</p>'
+                    f'<p>{source} Select a design for all four qualities.</p>'
                     '<div class="table-scroll"><table><thead><tr><th>Design</th><th>Fit</th><th>Chance</th>'
                     '<th>Original</th><th>Ascended</th></tr></thead><tbody>')
         for pos, profile in enumerate(data["profiles"]):
@@ -91,8 +96,9 @@ def add_type7_rewards(articles):
             slug = f'item-{row["id"]}'
             if slug in pages:
                 raise ValueError("Occupied wiki item " + slug)
+            source = PEAK if band == 5 else (f'Enemy level {RANGES[band]}. {CHANCE}' + (' ' + PEAK if band == 4 else ''))
             body = (f'<p>Level {level} · {quality} · Type 7 socket</p><p>{drops.stats(row)}.</p>'
-                    f'<p>{FIT[profile["group"]]}.</p><p>Enemy level {RANGES[band]}. {CHANCE}</p>'
+                    f'<p>{FIT[profile["group"]]}.</p><p>{source}</p>'
                     f'<p>This design accounts for {profile["weight"]}% of the gems at this level.</p>{table}'
                     f'<p>See {LINK} for hunting areas, socket restrictions and upgrades.</p>')
             articles.append(article(slug, row["Name"], f'Level {level} Type 7 gem. {drops.stats(row)}.', body))
@@ -102,5 +108,5 @@ def add_type7_rewards(articles):
             page["body"] += f'<h2 id="type-7-gems">Type 7 gems</h2><p>Hunt here for {LINK}. {CHANCE}</p>'
             page["sources"] = [*page.get("sources", []), SOURCE]
             page["updated"] = "2026-12-20"
-    pages["items"]["body"] += f'<h2 id="type-7-gems">Type 7 gems</h2><p>Compare all 40 designs of {LINK}.</p>'
+    pages["items"]["body"] += f'<h2 id="type-7-gems">Type 7 gems</h2><p>Compare all 48 designs of {LINK}.</p>'
     return articles

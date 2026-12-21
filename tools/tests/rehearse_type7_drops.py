@@ -46,7 +46,7 @@ def run(dump):
         execute("DELETE FROM items WHERE id=555")
         controls = "SELECT * FROM items WHERE id>=963200 ORDER BY id"
         before = execute(controls)
-        execute(sql.replace("IF @matches<>160", "IF @matches<>161"), "afterimage drift")
+        execute(sql.replace("IF @matches<>192", "IF @matches<>193"), "afterimage drift")
         assert execute("SELECT COUNT(*) FROM items") == "16"
         rows = sorted(items(data), key=lambda row: row["id"])
         fields = list(rows[0])
@@ -56,13 +56,13 @@ def run(dump):
             execute(sql)
             assert execute(check) == expected
             assert execute(controls) == before
-        execute("UPDATE items SET proceffect=7 WHERE id=786439")
+        execute("UPDATE items SET proceffect=7 WHERE id=786447")
         execute(sql, "afterimage drift")
-        assert execute("SELECT proceffect FROM items WHERE id=786439") == "7"
+        assert execute("SELECT proceffect FROM items WHERE id=786447") == "7"
         execute("DELETE FROM items WHERE id=186400")
         execute(sql, "Occupied or incomplete")
-        assert execute("SELECT COUNT(*) FROM items") == "175"
-        print(execute("SELECT VERSION()"), "160 exact rows, 16 controls, replay, conflict, drift, partial and rollback passed")
+        assert execute("SELECT COUNT(*) FROM items") == "207"
+        print(execute("SELECT VERSION()"), "192 exact rows, 16 controls, replay, conflict, drift, partial and rollback passed")
     finally:
         subprocess.run(["docker", "stop", container], check=True, stdout=subprocess.DEVNULL)
 

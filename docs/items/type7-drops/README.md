@@ -1,8 +1,7 @@
 # Type 7 drops for Classic and Kunark
 
-December 20, 2026, offline feature on the [trophy candidate](../raid-trophies/README.md)
-48d30092b. [Catalog and zones](catalog.md) · [Design choice](../../adr/0089-type7-drops.md)
-· [Offline evidence](verification.json). No game installation, player acceptance or wiki publication.
+December 20, 2026. Pair with [raid trophies](../raid-trophies/README.md). [Catalog and zones](catalog.md) · [Design choice](../../adr/0089-type7-drops.md)
+· [Offline evidence](verification.json). See [Dragonstones](dragonstones.md) for the integrated release and open player checks.
 
 ## Supply gap
 
@@ -46,6 +45,7 @@ The live check of expansion-filtered spawn records found possible sources in
 | 30–44 | Stormcut Jade | 30 |
 | 45–54 and all higher Classic enemies | Starfall Sapphire | 45 |
 | 55+ in Kunark | Deepfire Opal | 55 |
+| Original Peak population, one in four successful rolls | Prismatic Dragonstone | 60 |
 
 * Shelter, Pursuit and Insight share 48% for charm, both ears, face, neck,
   shoulders, back, both rings and waist. Bastion and Embers share 32% for head,
@@ -55,7 +55,7 @@ The live check of expansion-filtered spawn records found possible sources in
   weapons with Type 4 only, ornaments, chest trophies and Hunt augments separate.
   Meet both the gear and gem level requirements to receive the bonuses.
   Never award bonuses from loose gems. Ammunition gives no item stats.
-* Item IDs 186400–186439 use the standard quality offsets of 200000, 400000 and
+* Item IDs 186400–186447 use the standard quality offsets of 200000, 400000 and
   600000. Native AddLootDrop makes the quality roll once. December 20 ruleset 1
   gives 68% Original, 20% Polished, 5% Exalted and 7% Ascended. The rates follow
   the server rules. Inventory:AllowMultipleOfSameAugment was false.
@@ -79,16 +79,16 @@ retain stronger combined pools and their Ascended focus.
 | Level 1 Original | 145 | 18 | 0 |
 | Level 45 Ascended | 900 | 80 | 95 |
 | Level 55 Ascended | 1,135 | 98 | 160 |
+| Level 60 Ascended | 1,280 | 106 | 160 |
 
 The level 55 Ascended mana maximum is 1,210 and the ATK maximum is 135.
-Measure legal multiclass builds before promotion. Keep gear, trophy, buffs,
+Measure legal multiclass builds in play. Keep gear, trophy, buffs,
 pet commands, encounter seed, rotation, AA allocation and starting resources
 fixed within each pair. Compare empty sockets, attained gems and existing
 Prismatic or dropped alternatives. Record actual AA spend, socket counts,
 healing and damage after caps, time, deaths, mana, pet share and downtime.
 Include a leveling melee build in Unrest, a caster and pet build in Lower Guk,
-and a level 60 Warrior/Cleric/Monk in Sebilis and the Peak. No new fight
-outcomes have been recorded.
+and a level 60 Warrior/Cleric/Monk in Sebilis and the Peak. See the matched Peak controls in the release report.
 
 ## Build and activation boundary
 
@@ -100,7 +100,7 @@ outcomes have been recorded.
    tools/tests/rehearse_type7_drops.py and an items schema dump containing
    only 963200–963215 as unrelated controls. The script starts an isolated
    disposable MariaDB 10.11 with a minimal loot reference table.
-2. Recheck the exact target and the survey. Confirm all 160 IDs and names are
+2. Recheck the exact target and the survey. Confirm all 192 IDs and names are
    free, including orphan references in character, pet, market, corpse, loot,
    merchant and crafting data. Reserve these IDs from bulk tier regeneration.
    Stop the authorized test runtime using its supervisor and take a verified
@@ -108,7 +108,7 @@ outcomes have been recorded.
    names, static loot references and any unexpected column except admin dates.
 3. Build the matching zone, world and shared_memory from the target source
    including common/item_instance.cpp. Rebuild the item cache with this loader.
-   Verify 160 additions and no equipment, rule or loot table writes. Restart
+   Verify 192 additions and no equipment, rule or loot table writes. Restart
    the matched runtime and reconnect. No client or DLL change. This branch
    includes the earlier trophy source. Its migration is separate.
 4. Before player access, restore the scoped backup, binaries and cache together
@@ -139,8 +139,7 @@ outcomes have been recorded.
 Run tools/stage_type7_wiki.py with the complete private trophy wiki stage and
 a new output path. That stage extends the December 20 Prismatic source. The
 game branch's older wiki mirror lacks the full public site. Keep the existing
-refresh baseline until publication review. The feature adds a guide, 160 item
+refresh baseline until publication review. The feature adds a guide, 192 item
 pages, links from 49 matching zone pages and the item directory, and updates
 12 guides. The loot finder explains the independent roll. Its static table
-percentages stay intact. No public content change until separate activation
-and publication checks.
+percentages stay intact. Check the separate publication receipt before assuming the public version.

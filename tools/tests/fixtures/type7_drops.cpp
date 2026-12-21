@@ -12,9 +12,10 @@ struct Zone {
 	int GetZoneID() const { return id; }
 	int GetInstanceVersion() const { return version; }
 	struct {
-		int draw = 0, quality = 10000, calls = 0;
+		int quarter = 0, draw = 0, quality = 10000, calls = 0;
 		int Int(int low, int high) {
 			++calls;
+			if (low == 0 && high == 3) { return quarter; }
 			assert(high == low + 9999);
 			return low ? quality : draw;
 		}
@@ -38,7 +39,7 @@ namespace EQ {
 	};
 }
 struct {
-	EQ::ItemData items[160];
+	EQ::ItemData items[192];
 	uint32_t missing = 0;
 	const EQ::ItemData* GetItem(uint32_t id) const {
 		if (!NightcapType7::IsReward(id) || id == missing) { return nullptr; }
@@ -86,7 +87,7 @@ int main()
 		assert(NightcapItemXP::Family(&item, [](uint32_t id) { return database.GetItem(id); }) == int(item.ID / Step));
 		assert(NightcapUpgrade::BoxCopies(item.ID) == (item.ID < Step ? 3u : item.ID < 3*Step ? 4u : 0u));
 	}
-	for (auto id : {186399u, 186440u, 786440u, 986400u, 963200u}) { assert(!IsReward(id)); }
+	for (auto id : {186399u, 186448u, 786448u, 986400u, 963200u}) { assert(!IsReward(id)); }
 	for (int b = 0; b < 5; ++b) {
 		for (int kind = 0; kind < 3; ++kind) {
 			int counts[8]{};
@@ -110,6 +111,43 @@ int main()
 		}
 	}
 	zone->random.draw = 0;
+	zone->id = 108;
+	for (int id = 108500; id <= 108517; ++id) {
+		const bool dragon = (id >= 108509 && id <= 108513) || id == 108517;
+		const bool eligible = id <= 108513 || id == 108517;
+		int stones[8]{}, opals[8]{};
+		for (int i = 0; i < 10000; ++i) {
+			for (int q = 0; q < 4; ++q) {
+				NPC mob;
+				mob.level = 60; mob.id = id; mob.raid = dragon; mob.rareFlag = id == 108502;
+				zone->random.calls = 0; zone->random.draw = i; zone->random.quarter = q;
+				bool used = false;
+				AwardType7(mob, false, used);
+				AwardType7(mob, false, used);
+				assert(used && zone->random.calls == (mob.result ? (eligible ? 3 : 2) : 1));
+				if (!mob.result) { continue; }
+				const bool upgraded = eligible && !q;
+				assert(mob.result == Select(4, dragon || mob.rareFlag, i) + (upgraded ? 8 : 0));
+				++(upgraded ? stones : opals)[(mob.result - First) % 8];
+			}
+		}
+		const int weights[] = {16,16,16,16,16,8,6,6};
+		for (int j = 0; j < 8; ++j) {
+			const int expected = (dragon || id == 108502 ? 6 : 2) * weights[j];
+			assert(stones[j] == (eligible ? expected : 0));
+			assert(stones[j] + opals[j] == 4 * expected);
+		}
+	}
+	assert(!DragonstoneSource(89, 108510, 4) && !DragonstoneSource(108, 108048, 4));
+	assert(!DragonstoneSource(108, 108500, 3) && !DragonstoneSource(108, 108518, 4));
+	zone->random.draw = 0; zone->random.quarter = 0;
+	NPC boss; boss.id = 108510; boss.raid = true; boss.level = 66;
+	bool spent = false;
+	database.missing = 786440;
+	AwardType7(boss, false, spent);
+	assert(spent && !boss.result);
+	database.missing = 0;
+	zone->id = 89;
 	int qualities[4]{};
 	for (int i = 1; i <= 10000; ++i) {
 		zone->random.quality = i;

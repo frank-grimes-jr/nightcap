@@ -1,3 +1,11 @@
+## December 20, 2026 - Veeshan’s Peak Prismatic Dragonstones
+
+Give the original Peak dragons and other eligible residents eight level 60
+Type 7 designs in four qualities. Replace a quarter of successful gem rolls.
+Preserve existing loot and the separate trophy roll. Include crafted scales
+and ordinary Kunark gems in the [comparison and QA](docs/items/type7-drops/dragonstones.md).
+Use the matching world, zone, shared_memory and item cache. No client patch.
+
 ## December 20, 2026 - Classic and Kunark Type 7 gem drops in development
 
 Add 40 [new Type 7 gem designs](docs/items/type7-drops/catalog.md) in four

@@ -64,7 +64,7 @@ def add_raid_rewards(articles):
                     f"<p>{TRAIN} from Original to Ascended.</p>{quality_table(item)}<p>{GUIDES}.</p>")
             articles.append(dict(slug=f"item-{base+32*tier}", title=title, category="Equipment",
                                  summary=f"Level {level} chest trophy from {boss}.", body=body,
-                                 status="Not released", updated="2026-12-20",
+                                 status="Live testing", updated="2026-12-20",
                                  sources=["config/raid-trophy-tiers.json", "config/classic-raid-augments.json"]))
     for zone, items in links.items():
         pages["zone-"+zone]["body"] += ('<h2 id="raid-augments">Raid boss augments</h2>'

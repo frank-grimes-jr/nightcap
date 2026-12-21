@@ -1,9 +1,7 @@
 # Raid trophy progression
 
-December 20, 2026 feature candidate from main 894b67622. [All values](stats.md) and
-[decision](../../adr/0088-raid-trophy-training.md). No gameplay installation, public
-wiki publication or player sign-off. The current single-quality release remains
-separate. See [Classic](../classic-raid-augments/README.md) and
+December 20, 2026. See the [integrated report](../type7-drops/dragonstones.md). [All values](stats.md) and
+[decision](../../adr/0088-raid-trophy-training.md). Historical baseline below predates training. See [Classic](../classic-raid-augments/README.md) and
 [Kunark](../kunark-dragon-loot/README.md) for acquisition evidence.
 
 ## What changes
@@ -42,7 +40,7 @@ The new numbers are item definitions before character bonuses and caps.
 [Archived plans](../../qa/kunark/summit-plans.csv) and
 [trials](../../qa/kunark/summit-trials.csv) isolate the previous trophies on a
 level 60 Warrior/Cleric/Monk with 3,402 AA spent. Each pair changes only the
-trophy on chest 4565+9602. Six dragons, seeds 11 through 15, 900 seconds per
+trophy on chest 4565+9602. Six dragons, seeds 11 through 15, 1,800 seconds per
 pull, 30 attempts per pace. The figures are old wins, not forecasts.
 
 | Prior trophy | 800 ms | 1200 ms |

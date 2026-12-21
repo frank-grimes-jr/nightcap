@@ -61,8 +61,14 @@ void AwardType7(NPC &npc, bool excluded, bool &rolled)
 		WorldContentService::Instance()->GetCurrentExpansion(), npc.GetLevel());
 	if (band < 0) { return; }
 	rolled = true;
-	const auto base = NightcapType7::Select(band, npc.IsRareSpawn() || npc.IsRaidTarget(), zone->random.Int(0, 9999));
+	auto base = NightcapType7::Select(band, npc.IsRareSpawn() || npc.IsRaidTarget(), zone->random.Int(0, 9999));
 	if (!base) { return; }
+
+	// Use a separate draw so the profile weights are identical for both families.
+	if (NightcapType7::DragonstoneSource(zone->GetZoneID(), npc.GetNPCTypeID(), band) &&
+		zone->random.Int(0, 3) == 0) {
+		base += 8;
+	}
 
 	// AddLootDrop owns the quality roll. Never feed it a partial or mismatched family.
 	const auto slots = NightcapType7::Profiles[(base - NightcapType7::First) % 8].slots;
@@ -70,7 +76,7 @@ void AwardType7(NPC &npc, bool excluded, bool &rolled)
 		const auto id = base + tier * NightcapType7::Step;
 		const auto item = database.GetItem(id);
 		if (!item || item->ID != id || item->ItemType != 54 || item->AugType != 64 ||
-			item->Slots != slots || item->ReqLevel != NightcapType7::Levels[band]) { return; }
+			item->Slots != slots || item->ReqLevel != NightcapType7::Levels[(base - NightcapType7::First) / 8]) { return; }
 	}
 	auto entry = LootdropEntriesRepository::NewNpcEntity();
 	entry.item_charges = 1;
