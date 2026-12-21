@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-21",
-  "reviewed_revision": "58e0b887f9a438c8ed2f222c313febbf108059f8",
+  "reviewed_revision": "aa1cbeff22c7791b9885cd8a86787f1fd1a3314a",
   "source_paths": [
     "server-mods/",
     "eq-client-dll/",
@@ -102,6 +102,6 @@
     "20261220-dragonstones-v1 on OVH. Compared 0e71335c5 gameplay and both paired catalogs to main 5b94f688a, reviewed merged admin and map tools, bag record, all retained pages and outside-Git deployment receipts through 498ef1e36. Updated Changes, 192 Type 7 pages, 100 trophy pages, existing zone guides, Features and navigation. Native drops do not change static loot rates. See docs/items/type7-drops/dragonstones.md. No new client, command or hosted admin interface. Player QA open.",
     "Reviewed the integrated cultural armor change f8b3eb49a through ad77650f7, including production activation and independent PEQ comparison. See docs/releases/cultural-armor-20261221/production.json and wiki-review.json. Staged Tradeskills, Equipment, Features, Changes, Home, Change Log, page list and search on the 950-file Dragonstone base. No catalog, zone, item stat, command or loot changes. Public publication and owner in-game acceptance remain open.",
     "Cultural armor progression reviewed through 840c34f3340c1493ed0076aa9ef2c9720bf815f3. OVH verified. See docs/items/cultural-sets/wiki-review.json. Staged seven changed files against 20261221-loot-filters-v2. Keep the independent newer Loot Finder code. No commands or static item or zone pages changed. Owner acceptance and public guide release remain open.",
-    "Kunark cultural access review through 58e0b887f9a438c8ed2f222c313febbf108059f8. Activation pending. See docs/items/cultural-access/wiki-review.json. Verified seven changed outputs over the staged progression guide. No new commands or static item families. Keep the independent Loot Finder source. Owner acceptance and publication pending."
+    "Kunark cultural access review through aa1cbeff22c7791b9885cd8a86787f1fd1a3314a. Production verified. See docs/items/cultural-access/wiki-review.json. Verified seven changed outputs over the staged progression guide. No new commands or static item families. Keep the independent Loot Finder source. Owner acceptance and publication pending."
   ]
 }
