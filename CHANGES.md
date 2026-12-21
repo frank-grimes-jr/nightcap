@@ -1,3 +1,12 @@
+## December 21, 2026 - Kunark cultural armor stat tuning
+
+Adjust AC, HP, existing mana and magic resistance on 279 Ascended cultural
+items against wearable Kunark drops. For 92 Mastercrafted items trade
+surplus AC for HP. Three Woven Platinum robes get 100 more HP and 110
+more mana under the existing trophy and Dragonstone checks. Match the
+zone binary and rebuilt items. Preserve the crafting and socket changes.
+See [comparison data and QA](docs/items/cultural-tuning/README.md).
+
 ## December 21, 2026 - Kunark cultural recipes and Mastercrafted chest sockets
 
 Add 14 smithing recipes for infused materials and a Worn Erudite Sewing

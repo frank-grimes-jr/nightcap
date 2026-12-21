@@ -1,0 +1,4506 @@
+{
+  "changes": {
+    "601081": {
+      "before": {
+        "ac": 10,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 13,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "53ad60fa9b18d903d1d9b6c8fc7ec0cb93a5b97057a4550429c47aefcc7aec3a"
+    },
+    "601083": {
+      "before": {
+        "ac": 24,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 35,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "7ca170c1800fd12a20968c911b3bc8ea670cba5ac22b292bf11f8510a5939da7"
+    },
+    "601089": {
+      "before": {
+        "ac": 15,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "db1ac98d4613ce66ee1c4679a9e97c8fdd895584f1172a28d966ed4e3e98540d"
+    },
+    "601918": {
+      "before": {
+        "ac": 13,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 13,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "33ee2b23fa48c1d104c882129611815142bd5fb21035bfae8423e348ea219343"
+    },
+    "601920": {
+      "before": {
+        "ac": 31,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 45,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "d17c3a23f26f586710b4c399e486a6b2b770707e52154e5817799dbba2f598ce"
+    },
+    "601926": {
+      "before": {
+        "ac": 18,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "569469100e9179752ec60466ec63e5fb2c4ffd3fef2190aa7a59345a186cf312"
+    },
+    "601934": {
+      "before": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 80,
+        "mana": 35,
+        "mr": 0
+      },
+      "sha": "b172adfe3a11616476ced9fd12eedaefadff7fb580e267c6f37431d88230f7fc"
+    },
+    "601938": {
+      "before": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 25,
+        "hp": 40,
+        "mana": 40,
+        "mr": 7
+      },
+      "sha": "4226845b58034d49bcbaf38cfdd442385d5850aa78446d43129a8c984fa5bf27"
+    },
+    "601946": {
+      "before": {
+        "ac": 23,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 23,
+        "hp": 80,
+        "mana": 45,
+        "mr": 0
+      },
+      "sha": "f97f0afed83a19478385a253d0adc00e477c14d7215c7850bbb2faa8e9880208"
+    },
+    "601958": {
+      "before": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 80,
+        "mana": 35,
+        "mr": 0
+      },
+      "sha": "ab5157b9538238fcf526ffd2bb953443baa250d520a550e8748ccd7f0b188727"
+    },
+    "601962": {
+      "before": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 25,
+        "hp": 40,
+        "mana": 40,
+        "mr": 7
+      },
+      "sha": "8b04f5bbba017c89ae3f215dc2fde9d5a8875dd19a454b8350ac1182ed187dba"
+    },
+    "601970": {
+      "before": {
+        "ac": 23,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 23,
+        "hp": 80,
+        "mana": 45,
+        "mr": 0
+      },
+      "sha": "1c2bc065d9b0e8a0f5c073a6f1d627a879a66996e8ed6a2d35615610b019f7db"
+    },
+    "601974": {
+      "before": {
+        "ac": 23,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 28,
+        "hp": 50,
+        "mana": 45,
+        "mr": 7
+      },
+      "sha": "2a640af38bd784bc4165f7e7ed81087d5dd0839d8e8b11e581197edb44f65d61"
+    },
+    "601978": {
+      "before": {
+        "ac": 10,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 13,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "36e74bf30c5c032952a6d607674caef9604df291a438944c0941423af95734d6"
+    },
+    "601980": {
+      "before": {
+        "ac": 24,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 35,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "43721dd5f235832be0f9bed8f14d40cc43a060c8c145fa00ba59eedd5d7f2569"
+    },
+    "601985": {
+      "before": {
+        "ac": 12,
+        "hp": 10,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 12,
+        "hp": 10,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "447c7eeb7e61dc510955ab5b80ccc44f666100a0787a051a017dbd36efffd368"
+    },
+    "601986": {
+      "before": {
+        "ac": 15,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "e0db9fe6595c34e85c745e06134a0a06ee564738b86e7386be65dae79810c6b1"
+    },
+    "601990": {
+      "before": {
+        "ac": 13,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 13,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "37f0d56c304b8cbf6ac30e23f2e3fef5fd185623e755a219a94ce0ca05d5318c"
+    },
+    "601992": {
+      "before": {
+        "ac": 31,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 45,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "119ffb3e823eef3ececd520428e5f18c0887528b38aa2737d8285b365c097503"
+    },
+    "601997": {
+      "before": {
+        "ac": 15,
+        "hp": 20,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 20,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "00b7a87b7f372ca3c392c3a710abb969df7b4547ceb3eaeea2e72d3a177da1be"
+    },
+    "601998": {
+      "before": {
+        "ac": 18,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "666d7f9d165b6955e335d102486ad27264404eba1a41caac8472fd083e4b03b7"
+    },
+    "602980": {
+      "before": {
+        "ac": 31,
+        "hp": 35,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 35,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "7aa4e98a3019711100b5598eda8852a94a6e3941249790c8fd7abd62e5f446ad"
+    },
+    "602983": {
+      "before": {
+        "ac": 28,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 28,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "9186190f81a152b5baf1daa9fcf73153a280aeddafc2c998d937312eac49d994"
+    },
+    "602991": {
+      "before": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "603e950d0c0a0f0b4bf58993aa1519ef6de4fcafa7d89027bfae75bafe10de5e"
+    },
+    "603280": {
+      "before": {
+        "ac": 13,
+        "hp": 20,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "f11ffc589d5043c70a3690baef1efc1b0875dee1d965db48cd89629198392ca6"
+    },
+    "604416": {
+      "before": {
+        "ac": 39,
+        "hp": 50,
+        "mana": 40,
+        "mr": 12
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 12
+      },
+      "sha": "e00174a467d25376e9810e40d38fef0508244bb7805dda10df82aa031d3e425f"
+    },
+    "604418": {
+      "before": {
+        "ac": 25,
+        "hp": 40,
+        "mana": 40,
+        "mr": 9
+      },
+      "after": {
+        "ac": 25,
+        "hp": 55,
+        "mana": 40,
+        "mr": 9
+      },
+      "sha": "7d730a118c94feb45315b6879e01f3dd47f9d3d7a76786916159a434ccd889cb"
+    },
+    "604423": {
+      "before": {
+        "ac": 38,
+        "hp": 45,
+        "mana": 35,
+        "mr": 11
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 11
+      },
+      "sha": "947c11777c797004dc8baf76ef5d51231e3a61bcbc504e3f90c2893f729fb367"
+    },
+    "604427": {
+      "before": {
+        "ac": 36,
+        "hp": 45,
+        "mana": 40,
+        "mr": 10
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 10
+      },
+      "sha": "51690f614a55a92ff64a7c0074a21fad821b1f28140d62b3945e285c313e249e"
+    },
+    "604428": {
+      "before": {
+        "ac": 33,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "e9a30e7c521bdb722ba4d29a8bbf3ea356138bd99ce5e0d76ced803458890222"
+    },
+    "604439": {
+      "before": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "77aa9f75fb79cc75124fe750a5e537ff4b0d77550a370cca964b9f71fc6a760c"
+    },
+    "621057": {
+      "before": {
+        "ac": 12,
+        "hp": 10,
+        "mana": 10,
+        "mr": 4
+      },
+      "after": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 20,
+        "mr": 4
+      },
+      "sha": "f9794f63f7084ad9842102ae865625e925c9cba6bb88d7c6579f907f51a55d70"
+    },
+    "621058": {
+      "before": {
+        "ac": 17,
+        "hp": 15,
+        "mana": 15,
+        "mr": 5
+      },
+      "after": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 15,
+        "mr": 5
+      },
+      "sha": "65560f5a11be61ce9711d67da186501e6d620833d393d74d9e0d4152e6467e54"
+    },
+    "621059": {
+      "before": {
+        "ac": 19,
+        "hp": 25,
+        "mana": 15,
+        "mr": 8
+      },
+      "after": {
+        "ac": 20,
+        "hp": 30,
+        "mana": 15,
+        "mr": 8
+      },
+      "sha": "f8547c184547a11cc614245871a9ca22051ded393082ffff6452d63e8be89be4"
+    },
+    "621068": {
+      "before": {
+        "ac": 12,
+        "hp": 10,
+        "mana": 40,
+        "mr": 4
+      },
+      "after": {
+        "ac": 12,
+        "hp": 15,
+        "mana": 40,
+        "mr": 4
+      },
+      "sha": "dc4811e08f64485aaabe7bd6bbee9eda4e99592a5882fc53d0067ef0a68162eb"
+    },
+    "621069": {
+      "before": {
+        "ac": 17,
+        "hp": 15,
+        "mana": 40,
+        "mr": 5
+      },
+      "after": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 40,
+        "mr": 5
+      },
+      "sha": "6f02499c132d69d992320476d0709254ee08a82ca534ccc0f9ee4ce315f68259"
+    },
+    "621070": {
+      "before": {
+        "ac": 19,
+        "hp": 25,
+        "mana": 15,
+        "mr": 8
+      },
+      "after": {
+        "ac": 20,
+        "hp": 30,
+        "mana": 15,
+        "mr": 8
+      },
+      "sha": "1b8b1c25babf3b70ecf91854020f4619c220112b04fb8737a04bdd7cbcb233b4"
+    },
+    "621083": {
+      "before": {
+        "ac": 35,
+        "hp": 35,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 35,
+        "hp": 35,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "c3ea317aadf9afe2d80284b99cf96ce890b83e2ffccd47962e676c71ca1637e6"
+    },
+    "621084": {
+      "before": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "75e2db0073c5878f72f5836cc170547c66a69b26ee3a97824140d1c929230ebe"
+    },
+    "621094": {
+      "before": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "3a47a81cbfff7f653e4127da458f64e25ea018943ffb2b493996b39205ef382c"
+    },
+    "621107": {
+      "before": {
+        "ac": 35,
+        "hp": 35,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 35,
+        "hp": 35,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "861583851bab8acb00d395892f4ead24f1cd8a5e68a14f176802dd3a9077c03d"
+    },
+    "621108": {
+      "before": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "23e0333f5f6d97aba1ad21482de5e4e81004c9a86f93027b65698508521b040d"
+    },
+    "621142": {
+      "before": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 20,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 20,
+        "mr": 3
+      },
+      "sha": "0b8b3897770dfd1081b8e7253595671d8cd6ba21bee5d021b0d65336dabcd101"
+    },
+    "621155": {
+      "before": {
+        "ac": 31,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "b14df771c6d2186a138f5566467b73c538e200039e6a70b0e0f5a9c38bd46e6f"
+    },
+    "621156": {
+      "before": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "3e4d667b9f94b42de21016f0e8630f3cfb6141c750d9733344c09108363c7d30"
+    },
+    "621166": {
+      "before": {
+        "ac": 26,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 26,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "074cca32825d42759276bccfa99788765d144582c9c57a719a10941e300380b8"
+    },
+    "621179": {
+      "before": {
+        "ac": 21,
+        "hp": 20,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 21,
+        "hp": 20,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "a06cfeeb2fa9b9732c4f0c12adc62231027b1670373a67932e620502cab68e29"
+    },
+    "621181": {
+      "before": {
+        "ac": 14,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 15,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "76174fdc1dae619875dceb154af4abc7682dc7cac1c71a9fe1c71a0b483b67de"
+    },
+    "621182": {
+      "before": {
+        "ac": 36,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 40,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "a2050ffc6dbc1db410b99712745b3da07f1583a38b9b59c1c5682773a145bb3a"
+    },
+    "621186": {
+      "before": {
+        "ac": 19,
+        "hp": 20,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 20,
+        "hp": 20,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "d739f0377967858466efaa9fdc9ae53634a735006197177e53c9b83548b034c8"
+    },
+    "621188": {
+      "before": {
+        "ac": 19,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 20,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "988baf06eaa285a93c67cb129f688e402f07a426ad4a6d81f85c6073e4af1310"
+    },
+    "621189": {
+      "before": {
+        "ac": 23,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 28,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "e7558e1b7b5fd651e6da560bdf8fc40e6157d55645e67e361055e65bac20d9eb"
+    },
+    "621190": {
+      "before": {
+        "ac": 19,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 20,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "57f98db40eb258be04996e60809e3363a55f1367d8b4ab45119be3006af86fc3"
+    },
+    "621215": {
+      "before": {
+        "ac": 33,
+        "hp": 35,
+        "mana": 25,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 35,
+        "mana": 25,
+        "mr": 3
+      },
+      "sha": "fe2ec11b3d80db9614f022aaaa1d3bfee7a770ad6d7cd6bcb3233077b057ab21"
+    },
+    "621216": {
+      "before": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 15,
+        "mr": 0
+      },
+      "after": {
+        "ac": 17,
+        "hp": 25,
+        "mana": 15,
+        "mr": 3
+      },
+      "sha": "e1f6aef6eb0f1a22447a0fc87bd3cb1e0a303af285bf48653994650b0874d5b7"
+    },
+    "621226": {
+      "before": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 30,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "13bbda15de77ea7e19255a8ad2faeefefa0470cb42b1c31b367091a0514a065d"
+    },
+    "621240": {
+      "before": {
+        "ac": 38,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "2a170c24887d82808b6ab0ec989989635c7a9fd5433c9ddee0b8536eac7b2f70"
+    },
+    "621242": {
+      "before": {
+        "ac": 26,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 26,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "13626f7c83a640443a0d8c31ec5996671040ac646122ca41a9aeb7ced2a57a61"
+    },
+    "621247": {
+      "before": {
+        "ac": 37,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "5e2934b8a565ef7e737e73644891c329b51bfec86673a0d4afb6f62bf0b033b9"
+    },
+    "621248": {
+      "before": {
+        "ac": 28,
+        "hp": 40,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "734c1991df39566ae2533dd810ee770715463b61b00547b6a66bc13761d0069a"
+    },
+    "621249": {
+      "before": {
+        "ac": 35,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 35,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "57ffd046c53eb9326718963d3ecad074a31d98b293b10c672630dcf615356dce"
+    },
+    "621251": {
+      "before": {
+        "ac": 35,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "38afd64daf288ddb0a8fbf1f4f637fae7035cc5770e29629017063ed604cda4b"
+    },
+    "621264": {
+      "before": {
+        "ac": 39,
+        "hp": 75,
+        "mana": 60,
+        "mr": 15
+      },
+      "after": {
+        "ac": 43,
+        "hp": 90,
+        "mana": 80,
+        "mr": 15
+      },
+      "sha": "7c861270b3ee2768f80376dc5bddc790036e0cc7680a84bcdce252e1b9f55cec"
+    },
+    "621271": {
+      "before": {
+        "ac": 37,
+        "hp": 55,
+        "mana": 0,
+        "mr": 14
+      },
+      "after": {
+        "ac": 43,
+        "hp": 90,
+        "mana": 0,
+        "mr": 14
+      },
+      "sha": "0d3708109fa7d966ff9572fae2b57217012a3d0ed42c708afcddccfcd05df2b3"
+    },
+    "621272": {
+      "before": {
+        "ac": 28,
+        "hp": 35,
+        "mana": 30,
+        "mr": 8
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 80,
+        "mr": 8
+      },
+      "sha": "d1db182fdf4e1c71b004065d0e768a88715745ab9966ee01fd0470db07f17ada"
+    },
+    "621273": {
+      "before": {
+        "ac": 35,
+        "hp": 50,
+        "mana": 0,
+        "mr": 13
+      },
+      "after": {
+        "ac": 38,
+        "hp": 90,
+        "mana": 0,
+        "mr": 13
+      },
+      "sha": "38326f096ae57808bb968ba316664288aa490b91b5d60f159b5d8dd32250c796"
+    },
+    "621275": {
+      "before": {
+        "ac": 35,
+        "hp": 50,
+        "mana": 0,
+        "mr": 13
+      },
+      "after": {
+        "ac": 42,
+        "hp": 90,
+        "mana": 0,
+        "mr": 13
+      },
+      "sha": "c85ef6fd9efdac04b094e131c3c4c2364ad0aeef3052601b9d73b49c835e6caa"
+    },
+    "621353": {
+      "before": {
+        "ac": 40,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 40,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "1920ab81a1db2b8319073df2a288685deea1a614356c90a35ea0c4a373167334"
+    },
+    "621358": {
+      "before": {
+        "ac": 18,
+        "hp": 10,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "8609debd14834f22d8b4276a7e457518a64dc0e8baa296d2c342ab2c2dc681e8"
+    },
+    "621359": {
+      "before": {
+        "ac": 21,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 21,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "f9a35bfbb0c0ad9a505dae1790395df260d01842af66eea1f56c6d8431807382"
+    },
+    "621360": {
+      "before": {
+        "ac": 27,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "5ad285b2b7066951226c710e75aed6ddd6774d4606394d4bed0b7b2fc2eefe0c"
+    },
+    "621370": {
+      "before": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 40,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "6232c7c9ea5e8ca9478bb3181ffaebbcfceb218c9701f9e1ddb682e3cbbe9b00"
+    },
+    "621372": {
+      "before": {
+        "ac": 27,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "d24ecf63b6dd6c2379365d9ac71c4f114e8d513632acd275cca338708657097b"
+    },
+    "621377": {
+      "before": {
+        "ac": 40,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 40,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "5678f5dac58d423af3b05a87078b444d5b72f308b38ef1b34cd7b541cef27f9a"
+    },
+    "621382": {
+      "before": {
+        "ac": 18,
+        "hp": 10,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 18,
+        "hp": 25,
+        "mana": 0,
+        "mr": 3
+      },
+      "sha": "582c862eb62914db0df1c4c83085f3750bbcf2056a0a2f32897ee5110b3faa70"
+    },
+    "621383": {
+      "before": {
+        "ac": 21,
+        "hp": 15,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 21,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "5f50a0b752498e72c3e1f490e90cd1b5bd662470fffd845c7e2d009b15903381"
+    },
+    "621384": {
+      "before": {
+        "ac": 27,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "5d5d4abbfc7a560c1ee3986db663a994ad921ed154c7b541a19f14c6a56564d0"
+    },
+    "621389": {
+      "before": {
+        "ac": 40,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 40,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "867dc79f7eba778c1f0fcc232e3503980e576e77e3fc9d4f1982c05151cb65d4"
+    },
+    "621396": {
+      "before": {
+        "ac": 27,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 30,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "29d5155fae36e8b3f94e5ed9e2762901c653b564cc0a388f391b64157b4516dc"
+    },
+    "621398": {
+      "before": {
+        "ac": 27,
+        "hp": 50,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 40,
+        "mr": 6
+      },
+      "sha": "ddd84f2ee66c32b6420808123df438a63cf49c58d8d3bde2dae633a2057520fa"
+    },
+    "621405": {
+      "before": {
+        "ac": 26,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 35,
+        "mr": 6
+      },
+      "sha": "dcfca84b96719459f8972bb5ac4cbb87f196b7b32b0daafdb9d21a95bbd15325"
+    },
+    "621406": {
+      "before": {
+        "ac": 20,
+        "hp": 25,
+        "mana": 20,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 90,
+        "mana": 20,
+        "mr": 6
+      },
+      "sha": "7ae3d65cb105af3dbebde61e8c096822c495b0d6237a015a22089f91826462ea"
+    },
+    "621407": {
+      "before": {
+        "ac": 24,
+        "hp": 40,
+        "mana": 35,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 90,
+        "mana": 35,
+        "mr": 6
+      },
+      "sha": "ec6a04cd35d7c38f2fb2e97ea107c65f333d03a89562d7ee94bd2e9c5fcf8bef"
+    },
+    "621410": {
+      "before": {
+        "ac": 27,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "6d390b892de78d3d58ab5beb6ae1e236c1f6b2e7c48e0c72fa6d4d914179c227"
+    },
+    "621418": {
+      "before": {
+        "ac": 20,
+        "hp": 25,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "ec1e45334bff6d2ddd4721c76cf14a97c5be46293abbd5b68ad5026fd120296f"
+    },
+    "621419": {
+      "before": {
+        "ac": 24,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 31,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "157ee461f97899eec7cf10d0c780ff35f2cf39491f6fb9d0b909f32c8d1d01bb"
+    },
+    "621434": {
+      "before": {
+        "ac": 29,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "5ad62ebdd58bd1ad50e59de24c3f674c2c30c9da981830f399875825134c35af"
+    },
+    "621441": {
+      "before": {
+        "ac": 28,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "5b04b1df7de8b6cfad0e5e2af148753bcfd0b7e8a1f1bbd7271621f6f8d849e8"
+    },
+    "621442": {
+      "before": {
+        "ac": 22,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 29,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "330a147644ee233cfa380b4d3a0367704e51ce1c1b4cb693b37f021797e74bb0"
+    },
+    "621443": {
+      "before": {
+        "ac": 26,
+        "hp": 40,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "3654e7ac46427479739b99a2a4797092b5e6fe976231049b31eeb2b740aacd2f"
+    },
+    "621458": {
+      "before": {
+        "ac": 23,
+        "hp": 50,
+        "mana": 40,
+        "mr": 12
+      },
+      "after": {
+        "ac": 23,
+        "hp": 80,
+        "mana": 85,
+        "mr": 12
+      },
+      "sha": "df264c69920300b4d20ffaba8c4e762cf7e3c57671ecda0efeecc188802adf3c"
+    },
+    "621465": {
+      "before": {
+        "ac": 20,
+        "hp": 45,
+        "mana": 35,
+        "mr": 11
+      },
+      "after": {
+        "ac": 20,
+        "hp": 80,
+        "mana": 85,
+        "mr": 11
+      },
+      "sha": "e501b902dfadfc9681ef29253e83dc8f38b45b67e85584e4d0a3745d9c5e2df4"
+    },
+    "621466": {
+      "before": {
+        "ac": 14,
+        "hp": 25,
+        "mana": 20,
+        "mr": 7
+      },
+      "after": {
+        "ac": 14,
+        "hp": 80,
+        "mana": 85,
+        "mr": 7
+      },
+      "sha": "61731fae64e52ad66fbd02ac2afff6fb1c09159ac1977b24d872b58aec1dd56f"
+    },
+    "621467": {
+      "before": {
+        "ac": 20,
+        "hp": 45,
+        "mana": 35,
+        "mr": 10
+      },
+      "after": {
+        "ac": 20,
+        "hp": 80,
+        "mana": 85,
+        "mr": 10
+      },
+      "sha": "3f1e95d59d3f9f1652f376d3e223c677679adbbaf9db9c010f1fe5da7bc64078"
+    },
+    "621481": {
+      "before": {
+        "ac": 20,
+        "hp": 40,
+        "mana": 35,
+        "mr": 10
+      },
+      "after": {
+        "ac": 20,
+        "hp": 80,
+        "mana": 85,
+        "mr": 10
+      },
+      "sha": "4d778e0926347e48b841bdd8d4eb88b6a493dfcefaf769b1446a469e8c438212"
+    },
+    "623384": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "f22d8590f3b811366942c3c06fd56738bd842884826c15b0f1e4a655e9e08f12"
+    },
+    "623386": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "abb37e79ad0b5a98a65aa3e1b9fb8d547d2dab4a8ddeaf7b466492f423169052"
+    },
+    "623391": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "b7f10adc065f6de82cfe1ec25a4b6df85befc02d6645a71222553d5c9727991f"
+    },
+    "623392": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "11f50e69edbeb70d10eabbdfaf45079336c13d561092414cdd2bfa192b28440b"
+    },
+    "623393": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "20e885732ccd056d4f40bb7f9095fc2dd71025b29c7397c096107a6000c2aba1"
+    },
+    "623394": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "5f31cdf72d24be0df9969e40cbc2dd1d72cd4455955e21898103816af745136b"
+    },
+    "623395": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "0caed668231cec3df421842c757eb41c5645046ed7d3689b1bd17325bee7da53"
+    },
+    "623396": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "0c399716f72b8186423f1a8f299989caa69a7990c3b8fa1f9c628eb64553cd66"
+    },
+    "623398": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "719a6a7c5f585517a61ad52357bd0b1ccef10f1c4eb9245bf89f3e698519b823"
+    },
+    "623403": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "990c9d05cfed441a48c2d36b309b9942aa63256e05db30e36dfda5b581bde1e4"
+    },
+    "623404": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "99e58195e1d0bf4a1e675d0c138ecb48231f9453cacf7ae0e20a538f5aac0c82"
+    },
+    "623405": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "affe1a344c8776ff9f5705ae1ef392da898487441af47de5b7b245d332b328e6"
+    },
+    "623406": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "fcc71d7ba63280a2968a4c9c5523b42998519a5c151d9f30528b7384f9270ca5"
+    },
+    "623407": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "6e941172e401b2cebe82215bebd545715d8296405f9ee5204437a289574886c0"
+    },
+    "623408": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 15
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 15
+      },
+      "sha": "42d2aa24e45b52a3f04d1b1956b6129287cb64e61969b2befe5f157471cf81d6"
+    },
+    "623410": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 11
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 11
+      },
+      "sha": "2558272eeb4fc07b57b82f01a2090f9a68a1008d9dbeaaf018064e5e6339f0b9"
+    },
+    "623415": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 14
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 14
+      },
+      "sha": "054977789080f5064cb65acf36335fe9571c9ff2caa243e9522eb4494979b1a6"
+    },
+    "623416": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 8
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 80,
+        "mr": 8
+      },
+      "sha": "c7ed0d69de13cee81748cacdd3b3e86ef7615f567fee4bf7c35ac5d89a3ed9cb"
+    },
+    "623417": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 13
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 80,
+        "mr": 13
+      },
+      "sha": "b530b890e244528140b4ef58b88a92429d06ad4289197dd078b86d583d8d4402"
+    },
+    "623418": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 17
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 17
+      },
+      "sha": "c425b9288484ed2590c798c84dfab30a8371eff3b486a6fe95138770c00e7df3"
+    },
+    "623419": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 13
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 13
+      },
+      "sha": "c6588499aec695ac3c150f003aba6c0ab0dcbdad64b8bfdbfee854406541ccef"
+    },
+    "623420": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "e567b7620df8f60e8d093da3b1de2c1b14a039f115b995f89258b9cfd2afe66b"
+    },
+    "623422": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "173e5d6034e0fde0ed4d9c7cf88bbe37a00ffbff42b54e4fd2cb66832980b17a"
+    },
+    "623427": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "329b35d77cf14379e690b8d51bb0015414c8d302817da7e8931212bf50c51d82"
+    },
+    "623428": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "2bf9ac93f71723b45dab22ce39df5f203fc95883694b4663dbd8b17cac9a3cd5"
+    },
+    "623429": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "7232c2fd70d05ed1474f45e1f5f3d2275f7b4a7b4a135ea6d36f5be2254c339b"
+    },
+    "623430": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "dd8aecf6e01b30904e4202a7dd986065a919c08b3477a7e54fe750625e7e2bc2"
+    },
+    "623431": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "44c30127338fd2f1238c0c5b29516b464a451ac4a203db9ba28a98fac8ddc789"
+    },
+    "623432": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "f65e11a428f36f6175fd3ce695d22d2dbc267eabdee743286d213b4c9f1984e6"
+    },
+    "623434": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "2f28a8ff3d03b17988fe41c4115cc84751d7ff8f68045ff67e13f52d79c7f149"
+    },
+    "623439": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "8ddb0342455ae248f8cc67fb11bdcb3ca2048b791005ac9df2c26e91a1d74320"
+    },
+    "623440": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "ba1110a1329632542ef48e535bb3d4b517ace16db44aee6c4478a4592fbce754"
+    },
+    "623441": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "73dec1e6018cb985211458596d3b28c5753f0f4b6573f8c55e11b3980f9e4c44"
+    },
+    "623442": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "aa1ee3c192b448fb6e9f7d07ececc6f9eb2881697e3551b691001225d242eee6"
+    },
+    "623443": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "53914a3b30f5a9bfc9c241e36b85d2c85c1dd1032b158ad4797340991244e652"
+    },
+    "623444": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "ee50b007ad6d66a7a95e9c14d6710e26af962e7f445d693c5ee710e6eccdaff0"
+    },
+    "623446": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "6c8629d8b49ea23b984c30cf6280b8bcb08f27ab8d4be7a7f84c93c031c4b6c2"
+    },
+    "623451": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "71a56a791034bf7a160f43989d253dccfcadfeac575d3540afc88fc78f2bde0c"
+    },
+    "623452": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 30,
+        "mr": 0
+      },
+      "after": {
+        "ac": 30,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "cfe7611ec325dbe5fb177b371f62a61bd2fce7c5a963e15cf7dc02a2978305b1"
+    },
+    "623453": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "d2552c2671d278bfc1f19e8ca7838b06c60ec2bf2a60f2d9a27942fc24665666"
+    },
+    "623454": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "703760e644bf17fd672bdaf5fd4693133b468c55557ea44a8b39f177568b204d"
+    },
+    "623455": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 80,
+        "mr": 6
+      },
+      "sha": "c4eeed3fec365004ee73a9ecff16d8d71270247d6250593f967f52344e5d0b57"
+    },
+    "623456": {
+      "before": {
+        "ac": 36,
+        "hp": 60,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "e3390e668820f9721ead80fe44380b0ca2dbb9d18eb00ebaf10f39950d40787d"
+    },
+    "623458": {
+      "before": {
+        "ac": 24,
+        "hp": 45,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 24,
+        "hp": 55,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "b99ca33aea7f0741554d83eef3f29fc83f8903977a73160b3aebd2cfafce16d3"
+    },
+    "623463": {
+      "before": {
+        "ac": 35,
+        "hp": 55,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 42,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "40d8fa62b565601effaa373482737a3cae13a8ca0f50fbda469b550ac478923a"
+    },
+    "623464": {
+      "before": {
+        "ac": 26,
+        "hp": 35,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 33,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "f69b79814f6bbd529026b2248d3ccfc4b0a3a3f8dacce30089efc7cd9858e6b9"
+    },
+    "623465": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 38,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "1ab0d91c3b090756dfd0c34fda74f9ac3f6fbfbd8b7dc506610b10243664ef19"
+    },
+    "623466": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "1d0f9dd344c8ea54c25a33fb60a0b833d625ed5d7f66d9797b83a427c58c43dd"
+    },
+    "623467": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 40,
+        "hp": 90,
+        "mana": 0,
+        "mr": 6
+      },
+      "sha": "137b5d068b4976f92d6e8769389ddb0937e2849c7a53abfa0042da8231395b79"
+    },
+    "623468": {
+      "before": {
+        "ac": 38,
+        "hp": 60,
+        "mana": 50,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "27851ba7bfbfb6c955270d5bbb5641c18352f904403b96df0f7546ab246d7a7d"
+    },
+    "623470": {
+      "before": {
+        "ac": 26,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 26,
+        "hp": 55,
+        "mana": 40,
+        "mr": 0
+      },
+      "sha": "08d4fc53b11e3eeb22e8185c611b6f6b9f27da4ed89ee49624f913c6340bfc8f"
+    },
+    "623475": {
+      "before": {
+        "ac": 33,
+        "hp": 55,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "25b724f3137d8b181540a7450482823af76aa4e7f4891264466b971ac6237000"
+    },
+    "623478": {
+      "before": {
+        "ac": 44,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "after": {
+        "ac": 46,
+        "hp": 70,
+        "mana": 60,
+        "mr": 0
+      },
+      "sha": "b45d12dda15a015fb397ae219632566d74526dcfde33548bcfaa6a1f182fdb23"
+    },
+    "623479": {
+      "before": {
+        "ac": 33,
+        "hp": 50,
+        "mana": 45,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 90,
+        "mana": 85,
+        "mr": 6
+      },
+      "sha": "dd32ae95d3ec5ac9dc03ec38675ede227c9a5eb4c89e0f62b03484440a03d725"
+    },
+    "623643": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "9093f3579ae695d80907f37323c1bbad14181f23d081398631e9d6c1d7b80ba1"
+    },
+    "623644": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "f501bd97e835949ddbbc3edd678c7c0b06080cbd540f1eef86113cb81416bb6d"
+    },
+    "623645": {
+      "before": {
+        "ac": 56,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 45,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "1558975e3bd0eea6edb75fb732fedc8a9075a788a8594d2854370dbdc3ac4ef4"
+    },
+    "623649": {
+      "before": {
+        "ac": 53,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 53,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "3b1b051a8656caa3eddb58f97166a0e09bd72099c60afe5989a3a783bf2d7d56"
+    },
+    "623650": {
+      "before": {
+        "ac": 110,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 88,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "81291d3fc3e609e8c21f74a29da93f790adbecacbf8b395320f5b73b47e8bd8a"
+    },
+    "623652": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 125,
+        "mana": 120,
+        "mr": 10
+      },
+      "sha": "b83945c1b37c8f39dee0174d042aff12c924a2428f8526297a406ad629e81bc4"
+    },
+    "623673": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 8
+      },
+      "sha": "deca0c9e7a0db8eeb9f98c87a2c1edf148208098bcb55a7273a19127f0e17f3d"
+    },
+    "623674": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "dc2a534ac118833779c8fe007c0c2dac298f1332f4a7f15877f4ac2a3749eb59"
+    },
+    "623676": {
+      "before": {
+        "ac": 49,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 56,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "f7a3cc10776130772f9fe562a7e606d556cf852970fce2d4d49c6a3eca4ccc32"
+    },
+    "623683": {
+      "before": {
+        "ac": 65,
+        "hp": 120,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "dc54fc2fad4425ce6ac9eb132e701952390c97141ddbb429e0d360fec2f5a71b"
+    },
+    "623684": {
+      "before": {
+        "ac": 53,
+        "hp": 100,
+        "mana": 0,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "937897eb96a4b91e3753a361a9b1ad43f36b37b5135b3884be3d084783e831fa"
+    },
+    "623685": {
+      "before": {
+        "ac": 56,
+        "hp": 120,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 45,
+        "hp": 135,
+        "mana": 85,
+        "mr": 0
+      },
+      "sha": "3aebdac0bc55b05e19fa230e491594c1d4435569df65ecc79ccc99847de2a5f7"
+    },
+    "623692": {
+      "before": {
+        "ac": 87,
+        "hp": 160,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 87,
+        "hp": 160,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "7f792a12c512e32bf8cf3d265c421e6438148923448e458bee3a5a2041506cbf"
+    },
+    "623704": {
+      "before": {
+        "ac": 37,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 37,
+        "hp": 150,
+        "mana": 100,
+        "mr": 10
+      },
+      "sha": "15948f4e33e0e76634f691c0993d73523b425e1e850e65297cfa307f4658caf6"
+    },
+    "623713": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 8
+      },
+      "sha": "e0e1fae73256c42d4466889a03fd0b89de50b939e58adc214b40e4a3bba98259"
+    },
+    "623714": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "5e95307f0d690d553ff48ef6bb1de198c244d5532fbba15a1c778d8e17ba6f73"
+    },
+    "623716": {
+      "before": {
+        "ac": 49,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 56,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "bb5ecf1af882e0cc787e522af95a5e7ab9c93ab08991ed0b4f517bf2cfb611d9"
+    },
+    "623726": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 0,
+        "mr": 8
+      },
+      "sha": "004dcafafa04bbd798ac6b19d32aa50cb452eda11903c4231aee36a144a881ec"
+    },
+    "623727": {
+      "before": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "b5bc3eb06c5e92fe28f38d9547b1b79ee7cc8170615e1f1dcbe06e9e70e201d9"
+    },
+    "623738": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 0,
+        "mr": 8
+      },
+      "sha": "072da0fd93c8cdd54b24950cafef6946b86bfc96a45a43d236dcf5c69422110b"
+    },
+    "623739": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "73c707f151f06b5c4bb864d6143d4bbb81d87aa0e1126e7132f806ab4966d94a"
+    },
+    "623744": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "ee34190fb18776c4a41c646914b7e5bd1c0c5edb924edc9b3250b700fdd5e69e"
+    },
+    "623745": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "cb8522879350beb09a0a8d39294a954fe1d24a9f12150c8950fedf35727effc2"
+    },
+    "623746": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "3e22357e5aa3cad8e08d675ed23bedfcfc772de784c095ce75497c41df2134ae"
+    },
+    "623751": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "af30a333e4d907523d9a3e94563dd3e58241977dd4a3af4717cb5e69311d7271"
+    },
+    "623753": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "8805f92f1f8eec5b7a34004bbc0e46a31404208af15e07bfa1a7fb345a964207"
+    },
+    "623757": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "b03a17e8bd6c7beaf4510f76ffcba424a43b652dfc63f509735911536dcb816b"
+    },
+    "623758": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "52b649487c2310accdb293a4b69d9462ecedbf36a19f7b70c3e7f9c781004541"
+    },
+    "623759": {
+      "before": {
+        "ac": 56,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 45,
+        "hp": 135,
+        "mana": 85,
+        "mr": 0
+      },
+      "sha": "4464e7020be371b7c6fb1530db10d9c6283fdde923bf96fecffa568a6fc2f7b9"
+    },
+    "623764": {
+      "before": {
+        "ac": 110,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 88,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "9d1fa5041abf2fe801f504f610b4c3bcf671212f887c9471e2e81b6f414d5c8f"
+    },
+    "623766": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 130,
+        "mana": 120,
+        "mr": 10
+      },
+      "sha": "2527b86caeb3dc62b39bc380ab55fb49c9776147707f0e253affe0505688738b"
+    },
+    "623770": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "688d085ddf9c8fd99985e3484c7b15d8acff4a03f23379343c1ff75633625457"
+    },
+    "623778": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 120,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "18fe2bc7ac89110ed7eb0edf12ac657f57a1da54cc70343aa6bc33cefd7d65ae"
+    },
+    "623806": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "0da5ba992a6bc83b30955d41f1e2190af1009b7b1107dfb251913a5bf58b6826"
+    },
+    "623807": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "f5e5474e2bd283008fe702e9a087f1201ddc6de8cf701c0db8edb78a1fa57e3d"
+    },
+    "623808": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "3695b2a16585b744fecbff1eb3141b3b3d29bcde6cc5c1cdfbeb06c9a1375f0c"
+    },
+    "623812": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "8f19e9b84c51b7898bed8a2a4cafba27b15cb25be7644291502c1fc63b1875fd"
+    },
+    "623813": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "1999654cec50615dfb3e93b1aafbd02909244bfe563acdd5cc1607ef82771e29"
+    },
+    "623815": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "cb40b9c01c09c527dc57c43724db062396c30bf264dcfa696464385d25529ef8"
+    },
+    "623819": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "8dbbdd39207c1dad8d4cde974ba024bd8b39e510d8215ea22b789f1ef3214719"
+    },
+    "623820": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "d4cab5fd2ab3bf7b7055ccb60c92e1b05fdca2832931901734a9d6730f9c8d18"
+    },
+    "623821": {
+      "before": {
+        "ac": 56,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 45,
+        "hp": 135,
+        "mana": 85,
+        "mr": 0
+      },
+      "sha": "83d6de9d902e7fb382407cf90f1d6818b80d16b343a284df62d760f80ebf32ea"
+    },
+    "623825": {
+      "before": {
+        "ac": 53,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 53,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "c2eadd980a1361012d308c1f441063eb10e37bf354f110dbaa7ccd30fa1801c9"
+    },
+    "623826": {
+      "before": {
+        "ac": 110,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 88,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "e49f1b627b9a0bc3061496a437233856fa8fa66226241d7d5ecb5d5489f5cc53"
+    },
+    "623828": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "c440756b5e983105c113bfabd492e1dcea5812d4ab827760e2a77fe5bdb57dc8"
+    },
+    "623837": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 8
+      },
+      "sha": "36258c665e32d7ed566a652bd0f6c198c87e3d7c4c387e039856567d9a1c60f2"
+    },
+    "623838": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "a2719a3256d04003aaa77d167431436c8b53cf72cea3fdbd747fafa0c0a819de"
+    },
+    "623840": {
+      "before": {
+        "ac": 49,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 56,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "3e67e09f66f09fb206431019824c1d3e310664bf1ed54af61f1c48c6ce5682e1"
+    },
+    "623843": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "a79157b40a36b889ee847f6f9e3da44e130aae77f151119ccb5044cadf1d4e35"
+    },
+    "623844": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "36c7e05dac7c8fb30502230b41fecbfb3e3b0597a9315d9376617a036f9a0373"
+    },
+    "623845": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "8cf1740b74bc8c9bed1330d0b5249e5cfdac40fe7f7f936a212947ec025ef5d8"
+    },
+    "623849": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "857c5508dae55b6ec28a3249153654a24daf0141eeeac043ee3f2f7d82b43540"
+    },
+    "623850": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "dcdcbaf831859c95ab1cd868f6e074ca557b5eadd26421769e6f332e87a45bcc"
+    },
+    "623852": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 125,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "8fcf5ec8e056ebd25a200591c2269c9e5b59fdbd15354103f804b297d6de8953"
+    },
+    "623856": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "4e7093462bb0701b9ecdce23e464cd930b2cfa9c632abeaa49977682f6f24a2e"
+    },
+    "623857": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "b0536ab7f420bec1f31b4e213aa81bafbbc6d59f11254c02e427df2ef66fe5e9"
+    },
+    "623858": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "21d22ab2c13091ed2b65d58ee2915bb028d5a69f21b3b299a8d9521ffb992fc1"
+    },
+    "623862": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "221bcaf523a8c0a343a2cdd2673830e3d71bb0c9697e17765ab4f1e8c37c5d69"
+    },
+    "623863": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "b8f26774b7350404db1712fcc750456abbaa9d01c4bc9167120395a8130ae256"
+    },
+    "623865": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "3616e244f24cf8a6c1fd1102f03b7bb15d0d61f6b904f96d581e55cf87072d8b"
+    },
+    "623868": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "dd9a1865ad5b3dc1254a6d38b57ef360f9e113f655e0eee28a1e197ba9d0520e"
+    },
+    "623869": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "5bcfe51c36fc49c6b4fd9c3f05666f230df1e21033edbe97a02c5ef47ad0811d"
+    },
+    "623870": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "65f88bd91392ccec3687915101d30a854b4f21f06d392f57701fe7e785b21158"
+    },
+    "623874": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "b80763405c5daf26c7c5d5de847f9ccc91e8c16e50d944b8b3f6fe70dbe1961d"
+    },
+    "623875": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "b6447b17b8e92e1cb81287ca9de2da155f9a218c9db0e605b5633138fa3377a7"
+    },
+    "623877": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 125,
+        "mana": 120,
+        "mr": 10
+      },
+      "sha": "848a29464bd2eb280042660574915b19220b1382124d77eff9d291ab5fe17614"
+    },
+    "623880": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "94e1d1f6e58bc263bb21aafe24866600ea41b8c480f6296a64b876b016909273"
+    },
+    "623881": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "03ced72c459d38f89fae978f777d669bddb8553c456d868add8a768121c01cac"
+    },
+    "623882": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "f4d582e24ab45593709003707c3975b31b0a790efbc13460f65a4ec11a1d8e0c"
+    },
+    "623886": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "a4fe7cd4fdbee0bbe667456212347963dcf366c89c160371ce8926e2896bc530"
+    },
+    "623887": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "d8a9cff1b954f4889ba3df3bde5c4b1e87c6fc438c1762a5fdd1c3de12b0ec2f"
+    },
+    "623889": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "b8096bb7b54b177d2c615e43be3a2e30b2fece25bfa89c4436d5f34e74ea088e"
+    },
+    "623892": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "f3f1e7cd45ed49e8afdc0234fa2b8410030e0f6667aa9acfd9921885f7d290fb"
+    },
+    "623893": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "0b25f358b0a5cb8ce0a6c462dfee73bc78d0cfa93161cd55f08b3c08a9222d1f"
+    },
+    "623894": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "5eb147e646c915a9c6eae8e69a1c3de732f87760e96f791de9b638c2d501cfae"
+    },
+    "623898": {
+      "before": {
+        "ac": 53,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 53,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "4d89fe761c1a4f9e8fe16685ed271be4d7bfb8cbf4f27c33a8da21cfc002cbb3"
+    },
+    "623899": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "7d3e0d24ba823e4744809de75e69b311c19fd59fe38b86e672ff2bd4019c32ac"
+    },
+    "623901": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "0ab627db549560cbe5e93594f76d77848fc19821e223201a6a647daec3220294"
+    },
+    "623904": {
+      "before": {
+        "ac": 65,
+        "hp": 120,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 0,
+        "mr": 0
+      },
+      "sha": "dfd9f4fc4afcd6e0da65658cc42076fbd75c0cff7f73b24710177757f3b05e3e"
+    },
+    "623905": {
+      "before": {
+        "ac": 53,
+        "hp": 110,
+        "mana": 0,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "b931b67e828c7f27b7c443f51d060750b9501a276ad8941d5c98da5b92dedd23"
+    },
+    "623906": {
+      "before": {
+        "ac": 54,
+        "hp": 120,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "054881502bb66ca5c8c85e57fafb621125b22f624ea1337d8e009735e7697724"
+    },
+    "623913": {
+      "before": {
+        "ac": 87,
+        "hp": 160,
+        "mana": 0,
+        "mr": 0
+      },
+      "after": {
+        "ac": 87,
+        "hp": 160,
+        "mana": 0,
+        "mr": 10
+      },
+      "sha": "2cc89427ec615071a42d890c740d74f67930949efff69f1c068985f569fb2196"
+    },
+    "623916": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 70,
+        "mr": 0
+      },
+      "sha": "717e840f4817c064259ff28ab96f611ffae16e98c37f2ffc985ba211380c7ebb"
+    },
+    "623917": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "b1bdd57d4ed77ae17062a10d5328799e6340c6ec0371a9066a6f44714c07aff6"
+    },
+    "623918": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 80,
+        "mr": 0
+      },
+      "sha": "2c9092d51a536758bb25f59d6da4b065c493b3953d33e11e0e6e3273124925fc"
+    },
+    "623922": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "162f1edad161df015802b5be319f35cffbe9433db964b4c45e726b9b4335f7ae"
+    },
+    "623923": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "7baaa6bc4c383a749dd19081d4047558158776a91726c2696ba70d85a5797c54"
+    },
+    "623925": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "4d1141afe35869bdca0df42ca59dea3833c2ff3ab0a6baed2912d681d41ff8b5"
+    },
+    "623928": {
+      "before": {
+        "ac": 63,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 50,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "7b4fd80d0a40972a28ae891ff6d319564b29645af3c1b7c86f7fb0bdfde934f7"
+    },
+    "623929": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "3edfcf785638f342c6feb88aebb3603bfc3e9a15f100306913a2112cb2f042ee"
+    },
+    "623930": {
+      "before": {
+        "ac": 54,
+        "hp": 90,
+        "mana": 80,
+        "mr": 0
+      },
+      "after": {
+        "ac": 43,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "14db72a4ebaa4d4b2ab08c8285c4faac8cf8c16ed027236bad1764bf587d98d2"
+    },
+    "623934": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "c0fbeb15ebcb99ee79ea0f708a8469be18a6bf9a3061acf6d2a3c8fd28bb2c1b"
+    },
+    "623935": {
+      "before": {
+        "ac": 107,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 86,
+        "hp": 155,
+        "mana": 105,
+        "mr": 0
+      },
+      "sha": "ae6d8bf9c8a3f7153a1c028682c27ab136191a3f1c99e3a48bfd41b4051b114b"
+    },
+    "623937": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 125,
+        "mana": 120,
+        "mr": 10
+      },
+      "sha": "3cd265ebc205739b9c583814d8c1fa8b5a69598315feba95ad627762c492c169"
+    },
+    "623941": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "29035a1cb4eadf7c829a3e3528e7e95912b4e18b07c43d0687b9786ca96d146b"
+    },
+    "623949": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 125,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "f1ac503d44cefa87dac203601890973c1b4bc40506ea62150a2e26e52d55e79d"
+    },
+    "623959": {
+      "before": {
+        "ac": 29,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 29,
+        "hp": 85,
+        "mana": 70,
+        "mr": 8
+      },
+      "sha": "0e1531c8c2f760d7d00f5450b60842d10e8b813a591eac5fede734f843b30e28"
+    },
+    "623960": {
+      "before": {
+        "ac": 68,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "2ce3e7ba634491c322f0306da310eaaded2f008e36ce0006b9ba19081f2a354d"
+    },
+    "623974": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "ed08e78715c152b6923ae49af2db8b1a0067288d408a1c0587dd5cc9ae1733af"
+    },
+    "623987": {
+      "before": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 27,
+        "hp": 75,
+        "mana": 70,
+        "mr": 8
+      },
+      "sha": "9ca9835383ee97f9d17108d71c1071b8daa961048e155c222f37d53a011b76ba"
+    },
+    "623988": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "913f14b5bc0292305261959bf9ca7e9fa3c1a9bb855fb48c8de0d4f8092124fd"
+    },
+    "623990": {
+      "before": {
+        "ac": 49,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 56,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "e020479fd038d5b1b46e8ade2ca5302ecedf88ed5bc63ce6cf70e1e9a37690ee"
+    },
+    "624220": {
+      "before": {
+        "ac": 65,
+        "hp": 115,
+        "mana": 105,
+        "mr": 0
+      },
+      "after": {
+        "ac": 69,
+        "hp": 155,
+        "mana": 115,
+        "mr": 10
+      },
+      "sha": "e20355cc17ce6bc00b4d1dbe160ea8ca42c0d9e71afd999736c90e36eaafa74c"
+    },
+    "624225": {
+      "before": {
+        "ac": 69,
+        "hp": 90,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 55,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "8e9f4883eba555f8065499035d09fc5e18766c277173c2850d2342cf29ae0edf"
+    },
+    "624226": {
+      "before": {
+        "ac": 57,
+        "hp": 90,
+        "mana": 45,
+        "mr": 10
+      },
+      "after": {
+        "ac": 46,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "c22096b1ef5f0d67753a553c74fac84c69e66572e793b3b98a8bdae7506049b3"
+    },
+    "624227": {
+      "before": {
+        "ac": 60,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 48,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "b6dd8a09f6a217a6596cf135abe89df69423d3ecbacd36bfb9b0db7c9c1abe9d"
+    },
+    "624232": {
+      "before": {
+        "ac": 114,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 91,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "a5f73e957df3fdba2f8ffba1166148938d5bd8877078b064e0fed57f5042f4d3"
+    },
+    "624234": {
+      "before": {
+        "ac": 91,
+        "hp": 120,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 73,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "f1fcb192d13cdca51d09b3077d06b72a1e80139e891a024081774e3f3c77eb66"
+    },
+    "624237": {
+      "before": {
+        "ac": 69,
+        "hp": 90,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 55,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "659553499d6cc7520c86d305f5e13276dd3eb7469e6a48e82d8de53c7e28a475"
+    },
+    "624238": {
+      "before": {
+        "ac": 57,
+        "hp": 90,
+        "mana": 45,
+        "mr": 10
+      },
+      "after": {
+        "ac": 46,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "ef0039f166c1ea325314bb90b0b8ae3fd478f758af885fe8ba4e8e4eb0b6f007"
+    },
+    "624239": {
+      "before": {
+        "ac": 60,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 48,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "45f2243d9b9de40f1f5e90d80777853c3a82bd56521c078fa2345c37014f29e8"
+    },
+    "624244": {
+      "before": {
+        "ac": 114,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 91,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "17083e36c0823a3903a65a2bc08918113a601d8549d03be62dc3c8374796c05c"
+    },
+    "624246": {
+      "before": {
+        "ac": 91,
+        "hp": 120,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 73,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "b4b2aa5d6a14b29dc70b99d27639790d03cb2f83f11f22b7aec01843927efbe6"
+    },
+    "624249": {
+      "before": {
+        "ac": 69,
+        "hp": 90,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 55,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "97c0110239e4ea7806dd58dd2719119f69329119e08aaf24b8af7308de4d18d8"
+    },
+    "624250": {
+      "before": {
+        "ac": 57,
+        "hp": 90,
+        "mana": 45,
+        "mr": 10
+      },
+      "after": {
+        "ac": 46,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "59b93ace9ffeb82713c0d7fdd30584c3dcf498a046ab953fb7a65b9e9e647a02"
+    },
+    "624251": {
+      "before": {
+        "ac": 60,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 48,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "71d3abe96ec9b7587ac0abd42f3cbc1c6f4ad496d9187f7ae6dcf130a3df3192"
+    },
+    "624256": {
+      "before": {
+        "ac": 114,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 91,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "21182220338e049d08c4fe5e6ef7f656339cde2c7bf4f39880d9efe880b81a59"
+    },
+    "624258": {
+      "before": {
+        "ac": 91,
+        "hp": 120,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 73,
+        "hp": 130,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "b69445c4c36708f9bc4f04b23f67f98f1d8e8935ac09451e24542245f55029bb"
+    },
+    "624324": {
+      "before": {
+        "ac": 65,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 52,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "984ed6ee38c8ccec5b19c2d7b897c13a156de0dde8f872a2129f5bc8b80ff472"
+    },
+    "624325": {
+      "before": {
+        "ac": 53,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "aa776d3ff02a9a1b3cfb82d1fd6f56acf7fdebe7952aa2b8029204727e12210c"
+    },
+    "624326": {
+      "before": {
+        "ac": 56,
+        "hp": 100,
+        "mana": 85,
+        "mr": 0
+      },
+      "after": {
+        "ac": 45,
+        "hp": 135,
+        "mana": 90,
+        "mr": 0
+      },
+      "sha": "94c732c0354386efb4ee64c6c35ce9574fcde476af2f683412f9f1d20f9a0122"
+    },
+    "624330": {
+      "before": {
+        "ac": 53,
+        "hp": 85,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 53,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "8bd50e411172722a0a9fc4ab6e1b8ca1ac7d856fde3082304afc867c077c8bb8"
+    },
+    "624331": {
+      "before": {
+        "ac": 110,
+        "hp": 130,
+        "mana": 110,
+        "mr": 0
+      },
+      "after": {
+        "ac": 88,
+        "hp": 155,
+        "mana": 110,
+        "mr": 0
+      },
+      "sha": "8c2e0364a1d1d030ab44c84ddf1bf394fae2e1b39a8e782d1a6689cd814fc9ca"
+    },
+    "624333": {
+      "before": {
+        "ac": 87,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 70,
+        "hp": 125,
+        "mana": 120,
+        "mr": 10
+      },
+      "sha": "5676ace421df2eda20dae7d83d4e793b710085ff5c98e780162a88d8cfd04540"
+    },
+    "624337": {
+      "before": {
+        "ac": 52,
+        "hp": 60,
+        "mana": 60,
+        "mr": 10
+      },
+      "after": {
+        "ac": 42,
+        "hp": 135,
+        "mana": 90,
+        "mr": 10
+      },
+      "sha": "251f77c10da6d1beb11fafcb1bdb65850f8fc3c0a60dd24fdca3571ced653d49"
+    },
+    "624342": {
+      "before": {
+        "ac": 51,
+        "hp": 75,
+        "mana": 70,
+        "mr": 0
+      },
+      "after": {
+        "ac": 51,
+        "hp": 130,
+        "mana": 130,
+        "mr": 10
+      },
+      "sha": "f163d3f963ec3a913c53854ffbf5eeb3273356a5381dc0fa303f484a23a382ff"
+    },
+    "624345": {
+      "before": {
+        "ac": 85,
+        "hp": 105,
+        "mana": 90,
+        "mr": 0
+      },
+      "after": {
+        "ac": 68,
+        "hp": 125,
+        "mana": 105,
+        "mr": 10
+      },
+      "sha": "5d66a50e29bf54ce1d8014f617797dcf0db647efe8e2122c89a70b5f5cc409eb"
+    },
+    "624369": {
+      "before": {
+        "ac": 37,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 37,
+        "hp": 150,
+        "mana": 100,
+        "mr": 10
+      },
+      "sha": "35a2c44aed4f23316b5d280b5104eb79ea836496255043b0324c685c784250bc"
+    },
+    "624408": {
+      "before": {
+        "ac": 37,
+        "hp": 115,
+        "mana": 100,
+        "mr": 0
+      },
+      "after": {
+        "ac": 37,
+        "hp": 150,
+        "mana": 100,
+        "mr": 10
+      },
+      "sha": "9d41f97641d46a19a520510e04318113b884a3ef8136880a2e3de0c81dbf70d1"
+    },
+    "625678": {
+      "before": {
+        "ac": 33,
+        "hp": 45,
+        "mana": 40,
+        "mr": 0
+      },
+      "after": {
+        "ac": 39,
+        "hp": 85,
+        "mana": 85,
+        "mr": 0
+      },
+      "sha": "e4e6d1d43d12bdfa5b8fb4ecaed815d90590a1f2ce550d86ee0cf8db9c1a2a73"
+    }
+  },
+  "columns": {
+    "items": [
+      "id",
+      "minstatus",
+      "Name",
+      "aagi",
+      "ac",
+      "accuracy",
+      "acha",
+      "adex",
+      "aint",
+      "artifactflag",
+      "asta",
+      "astr",
+      "attack",
+      "augrestrict",
+      "augslot1type",
+      "augslot1visible",
+      "augslot2type",
+      "augslot2visible",
+      "augslot3type",
+      "augslot3visible",
+      "augslot4type",
+      "augslot4visible",
+      "augslot5type",
+      "augslot5visible",
+      "augslot6type",
+      "augslot6visible",
+      "augtype",
+      "avoidance",
+      "awis",
+      "bagsize",
+      "bagslots",
+      "bagtype",
+      "bagwr",
+      "banedmgamt",
+      "banedmgraceamt",
+      "banedmgbody",
+      "banedmgrace",
+      "bardtype",
+      "bardvalue",
+      "book",
+      "casttime",
+      "casttime_",
+      "charmfile",
+      "charmfileid",
+      "classes",
+      "color",
+      "combateffects",
+      "extradmgskill",
+      "extradmgamt",
+      "price",
+      "cr",
+      "damage",
+      "damageshield",
+      "deity",
+      "delay",
+      "augdistiller",
+      "dotshielding",
+      "dr",
+      "clicktype",
+      "clicklevel2",
+      "elemdmgtype",
+      "elemdmgamt",
+      "endur",
+      "factionamt1",
+      "factionamt2",
+      "factionamt3",
+      "factionamt4",
+      "factionmod1",
+      "factionmod2",
+      "factionmod3",
+      "factionmod4",
+      "filename",
+      "focuseffect",
+      "fr",
+      "fvnodrop",
+      "haste",
+      "clicklevel",
+      "hp",
+      "regen",
+      "icon",
+      "idfile",
+      "itemclass",
+      "itemtype",
+      "ldonprice",
+      "ldontheme",
+      "ldonsold",
+      "light",
+      "lore",
+      "loregroup",
+      "magic",
+      "mana",
+      "manaregen",
+      "enduranceregen",
+      "material",
+      "herosforgemodel",
+      "maxcharges",
+      "mr",
+      "nodrop",
+      "norent",
+      "pendingloreflag",
+      "pr",
+      "procrate",
+      "races",
+      "range",
+      "reclevel",
+      "recskill",
+      "reqlevel",
+      "sellrate",
+      "shielding",
+      "size",
+      "skillmodtype",
+      "skillmodvalue",
+      "slots",
+      "clickeffect",
+      "spellshield",
+      "strikethrough",
+      "stunresist",
+      "summonedflag",
+      "tradeskills",
+      "favor",
+      "weight",
+      "UNK012",
+      "UNK013",
+      "benefitflag",
+      "UNK054",
+      "UNK059",
+      "booktype",
+      "recastdelay",
+      "recasttype",
+      "guildfavor",
+      "UNK123",
+      "UNK124",
+      "attuneable",
+      "nopet",
+      "updated",
+      "comment",
+      "UNK127",
+      "pointtype",
+      "potionbelt",
+      "potionbeltslots",
+      "stacksize",
+      "notransfer",
+      "stackable",
+      "UNK134",
+      "UNK137",
+      "proceffect",
+      "proctype",
+      "proclevel2",
+      "proclevel",
+      "UNK142",
+      "worneffect",
+      "worntype",
+      "wornlevel2",
+      "wornlevel",
+      "UNK147",
+      "focustype",
+      "focuslevel2",
+      "focuslevel",
+      "UNK152",
+      "scrolleffect",
+      "scrolltype",
+      "scrolllevel2",
+      "scrolllevel",
+      "UNK157",
+      "serialized",
+      "verified",
+      "serialization",
+      "source",
+      "UNK033",
+      "lorefile",
+      "UNK014",
+      "svcorruption",
+      "skillmodmax",
+      "UNK060",
+      "augslot1unk2",
+      "augslot2unk2",
+      "augslot3unk2",
+      "augslot4unk2",
+      "augslot5unk2",
+      "augslot6unk2",
+      "UNK120",
+      "UNK121",
+      "questitemflag",
+      "UNK132",
+      "clickunk5",
+      "clickunk6",
+      "clickunk7",
+      "procunk1",
+      "procunk2",
+      "procunk3",
+      "procunk4",
+      "procunk6",
+      "procunk7",
+      "wornunk1",
+      "wornunk2",
+      "wornunk3",
+      "wornunk4",
+      "wornunk5",
+      "wornunk6",
+      "wornunk7",
+      "focusunk1",
+      "focusunk2",
+      "focusunk3",
+      "focusunk4",
+      "focusunk5",
+      "focusunk6",
+      "focusunk7",
+      "scrollunk1",
+      "scrollunk2",
+      "scrollunk3",
+      "scrollunk4",
+      "scrollunk5",
+      "scrollunk6",
+      "scrollunk7",
+      "UNK193",
+      "purity",
+      "evoitem",
+      "evoid",
+      "evolvinglevel",
+      "evomax",
+      "clickname",
+      "procname",
+      "wornname",
+      "focusname",
+      "scrollname",
+      "dsmitigation",
+      "heroic_str",
+      "heroic_int",
+      "heroic_wis",
+      "heroic_agi",
+      "heroic_dex",
+      "heroic_sta",
+      "heroic_cha",
+      "heroic_pr",
+      "heroic_dr",
+      "heroic_fr",
+      "heroic_cr",
+      "heroic_mr",
+      "heroic_svcorrup",
+      "healamt",
+      "spelldmg",
+      "clairvoyance",
+      "backstabdmg",
+      "created",
+      "elitematerial",
+      "ldonsellbackrate",
+      "scriptfileid",
+      "expendablearrow",
+      "powersourcecapacity",
+      "bardeffect",
+      "bardeffecttype",
+      "bardlevel2",
+      "bardlevel",
+      "bardunk1",
+      "bardunk2",
+      "bardunk3",
+      "bardunk4",
+      "bardunk5",
+      "bardname",
+      "bardunk7",
+      "UNK214",
+      "subtype",
+      "UNK220",
+      "UNK221",
+      "heirloom",
+      "UNK223",
+      "UNK224",
+      "UNK225",
+      "UNK226",
+      "UNK227",
+      "UNK228",
+      "UNK229",
+      "UNK230",
+      "UNK231",
+      "UNK232",
+      "UNK233",
+      "UNK234",
+      "placeable",
+      "UNK236",
+      "UNK237",
+      "UNK238",
+      "UNK239",
+      "UNK240",
+      "UNK241",
+      "epicitem"
+    ],
+    "tradeskill_recipe": [
+      "id",
+      "name",
+      "tradeskill",
+      "skillneeded",
+      "trivial",
+      "nofail",
+      "replace_container",
+      "notes",
+      "must_learn",
+      "learned_by_item_id",
+      "quest",
+      "enabled",
+      "min_expansion",
+      "max_expansion",
+      "content_flags",
+      "content_flags_disabled"
+    ],
+    "tradeskill_recipe_entries": [
+      "id",
+      "recipe_id",
+      "item_id",
+      "successcount",
+      "failcount",
+      "componentcount",
+      "salvagecount",
+      "iscontainer"
+    ]
+  }
+}

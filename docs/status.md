@@ -1,3 +1,9 @@
+## December 21, 2026 - Cultural armor stat tuning
+
+[Phase 3](items/cultural-tuning/README.md) passed private SQL, native
+checks and independent comparison and inventory review. Two reproduced
+zone builds match. OVH activation, owner QA and wiki publication pending.
+
 ## December 21, 2026 - Cultural crafting access and chest sockets live on OVH
 
 [Production verification](items/cultural-access/production.json) for main

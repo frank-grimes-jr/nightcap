@@ -50,8 +50,9 @@ int main() {
 		NightcapRaidAug::Refresh(c);
 		Stats inc;
 		auto actual = CulturalArmor::Peak(c, inc, NightcapRaidAug::Original(c.raid_augment.item), [&] { return era; });
-		assert(int(actual) == count && inc.AC == 2*count && inc.HP == 25*count);
-		assert(inc.Mana == (slot.Mana ? 20*count : 0) && inc.ATK == (slot.Mana ? 0 : 4*count));
+		bool robe = slot.id == 624282 || slot.id == 624294 || slot.id == 624306;
+		assert(int(actual) == count && inc.AC == 2*count && inc.HP == (robe ? 125 : 25)*count);
+		assert(inc.Mana == (robe ? 130 : slot.Mana ? 20 : 0)*count && inc.ATK == (slot.Mana ? 0 : 4*count));
 	};
 	int count = 0;
 	for (int host = 0; host < 41; ++host) {
@@ -77,6 +78,9 @@ int main() {
 			}
 		}
 		check(0, 0);
+		if (slot.Deity) { c.mask = 0; check(0); c.mask = slot.Deity; }
+		slot.AugSlotVisible[0] = 0; check(0); slot.AugSlotVisible[0] = 1;
+		gem.Slots = 1048576; check(0); gem.Slots = 923268;
 		c.level = 59; check(0); c.level = 60;
 		c.allowed = false; check(0); c.allowed = true;
 		c.worn = false; check(0); c.worn = true;

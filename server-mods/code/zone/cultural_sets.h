@@ -57,6 +57,13 @@ unsigned Peak(Player& c, Stats& b, unsigned trophy, Era era)
 			b.AC += 2;
 			if (item->Mana > 0) { b.Mana += 20; }
 			else { b.ATK += 4; }
+			// Woven Platinum caster robes have direct Peak robe peers. Keep the
+			// additional pools behind the active trophy and fitted stone.
+			const auto host = inst->GetID();
+			if (slot == 17 && (host == 624282 || host == 624294 || host == 624306)) {
+				b.HP += 100;
+				b.Mana += 110;
+			}
 			++count;
 			break;
 		}
