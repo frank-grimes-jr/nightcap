@@ -1,0 +1,62 @@
+/* The labels occupy 160 units of a 1568-unit drawing. */
+#swimlanes{padding:22px 0 18px;border-bottom:1px solid var(--rule);background:#f8f6ec;scroll-margin-top:4px}
+.lane-wrap{width:min(1568px,95%);margin:auto}
+.lane-head,.lane-links,.lane-key,.lane-pager,.lane-details{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.lane-head{justify-content:space-between;margin-bottom:5px}
+.lane-head h2{margin:0;font-size:clamp(27px,2.4vw,40px)}
+.poster-title{display:none}
+.lane-key{font-size:14px;font-weight:600;color:#304e54}
+.lane-key b{font-size:18px;margin-right:4px;vertical-align:middle;color:#226b67}
+.lane-key .decision{color:#8b5205}.lane-key .return{color:#ad3924}.lane-key .open{color:#795321}
+.lane-links{font-size:15px;font-weight:600}
+.lane-note{font-size:16px;color:#405b64}
+.lane-scroll{width:100%;overflow:auto;scrollbar-color:#739496 #dce7e6;scrollbar-width:thin;margin-top:13px;background:#f6faf5;isolation:isolate}
+.lane-sheet{display:grid;grid-template-columns:160fr 1408fr;min-width:1176px;position:relative}
+.lane-sheet svg{display:block;width:100%;font-family:'Segoe UI',Arial,sans-serif}
+.lane-names{position:sticky;left:0;z-index:2}
+.lane-field .move{cursor:pointer;text-decoration:none;outline:none}
+.move:focus-visible rect,.move:hover rect,.move[aria-current] rect{stroke:#102f3d;stroke-width:3.3}
+.move[aria-current] rect,.move:focus-visible rect{filter:drop-shadow(0 0 2px #edb042)}
+.move:hover text,.move:focus-visible text{text-decoration:underline;text-underline-offset:2px}
+.lane-pager{display:none}
+.lane-details{border-left:4px solid #15746a;background:#e3efe9;align-items:flex-start;gap:15px 30px;padding:19px 24px;line-height:1.4;font-size:16px}
+.lane-details>div{flex:1 1 250px}
+.lane-details>div:first-child{flex:.75 1 195px}
+.lane-details>div:last-child{flex:1.6 1 325px}
+.lane-selection{display:block;font:400 23px/1.15 Georgia,serif}
+.lane-details small{display:block;margin-bottom:4px}
+.lane-read{font-size:15px;display:inline-block;margin-top:7px;font-weight:600}
+.lane-hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.modes a[href="#swimlanes"]{color:var(--gold);font-size:15px;font-weight:650}
+@media(max-width:1240px){
+ .lane-pager{display:flex;justify-content:space-between;gap:6px;margin:8px 0}
+ .lane-pager button{border:1px solid #85aaa0;color:var(--teal);background:none;border-radius:4px;font-weight:600;padding:5px 10px;font-size:15px}
+ .lane-pager button:disabled{opacity:.55}
+ .lane-page{font-size:14px;font-weight:600}
+}
+@media(max-width:760px){
+ #swimlanes{padding-top:17px}
+ .lane-head{gap:4px 15px}
+ .lane-links{font-size:14px}
+ .lane-scroll{margin-top:8px}
+ .lane-note{font-size:15px}
+ .lane-key{font-size:13px;gap:2px 11px}
+ .lane-sheet{min-width:1158px;grid-template-columns:118px 1040px}
+ .lane-names{background:#123340}
+ .lane-details{display:block;padding:14px}
+ .lane-details>div+div{margin-top:12px}
+}
+@page swim{size:1640px 912px;margin:0}
+@media print{
+ #swimlanes,#swimlanes[hidden]{display:block!important;page:swim;break-after:page;margin:0}
+ #swimlanes *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .lane-details,.lane-hint,.lane-pager,.lane-links{display:none!important}
+ .lane-wrap{width:1568px}
+ .poster-title{color:#16655f;display:block;margin:2px 0 10px;font-size:16px;letter-spacing:.10em;font-weight:700;text-transform:uppercase}
+ .lane-head h2{font-size:38px}
+ .lane-key,.lane-note{font-size:18px}
+ .lane-scroll{overflow:visible}
+ .lane-names{position:static}
+ .lane-field .move rect{stroke-width:1.5;filter:none}
+ .lane-field .move text{text-decoration:none}
+}

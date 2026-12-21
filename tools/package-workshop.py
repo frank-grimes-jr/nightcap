@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 docs=Path('docs')
-assets=['index.html','case.html','case.pdf','explorer.html','journey.html','journey-data.js','journey.pdf','journey.png',
+assets=['index.html','case.html','case.pdf','swimlanes-data.js','swimlanes.js','swimlanes.css','swimlanes.png','swimlanes.pdf','explorer.html','journey.html','journey-data.js','journey.pdf','journey.png',
         'flow.html','flow.pdf','flow.png','guide.pdf','development-pipeline.png',
         'qa-pipeline.png','pilot-template.md','staff-workshop.md','review.md']
 if (docs/'lab.py').exists():

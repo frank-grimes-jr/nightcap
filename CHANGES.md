@@ -1,3 +1,7 @@
+# December 21, 2026 · Engineering swimlanes
+
+The feature walkthrough maps owner decisions, Codex actions, skills, plugin availability, specialist handoffs and QA rework. Select an event to open its evidence step. The workshop includes a one-page map and an updated handout. No player guide, wiki, runtime or client impact.
+
 # December 21, 2026 · Dragonstones walkthrough
 
 The engineering workshop traces the original request, role assignments, matched study, rollback and release. The retrospective QA register keeps player acceptance separate. Documentation only. No gameplay, player wiki or client change.

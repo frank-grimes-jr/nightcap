@@ -2,6 +2,8 @@
 
 Open [the AI-DLC journey](index.html) first. During the first five minutes, select **Skill**, **Plugin** and **Agent fleet**. Ask which earlier stage could handle a routine lookup. Use [the end-to-end map](flow.html) to distinguish how one change travels from how the process evolves over many changes.
 
+Start with [the swimlane diagram](case.html#swimlanes). Select the owner decision, follow the red return arrows and ask who can authorize the next action. Compare release approval with the open user check. Use the [one-page map](swimlanes.pdf) on a projector or [open the full image](swimlanes.png).
+
 For a guided example, open [Prismatic Dragonstones](case.html). Ask the team to predict the result at [the release decision](case.html#recovery). Discuss why a successful start was insufficient and which player checks remained open. Choose **Show all steps** to read the whole case or [download the handout](case.pdf).
 
 During the closing five minutes, open **Team exercise**, select a real source of friction and use the [review worksheet](review.md). Pick one change, a negative control and a named owner for the next run. Consider removing a layer as well as adding one.

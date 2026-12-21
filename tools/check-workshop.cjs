@@ -8,16 +8,25 @@ if(render||process.argv.includes('--case-pdf')){
  const handout=await b.newPage({offline:true})
  const url='https://frank-grimes-jr.github.io/nightcap/case.html'
  await handout.route(url,route=>route.fulfill({path:d+'case.html',contentType:'text/html; charset=utf-8'}))
+ for(const asset of ['swimlanes-data.js','swimlanes.js','swimlanes.css']){
+  await handout.route(new URL(asset,url).href,route=>route.fulfill({path:d+asset}))
+ }
+ await handout.setViewportSize({width:1640,height:912})
  await handout.goto(url)
  await handout.emulateMedia({media:'print'})
  assert.equal(await handout.locator('article:visible').count(),8)
- await handout.pdf({path:d+'case.pdf',printBackground:true,preferCSSPageSize:true,tagged:true})
+ const printOptions={printBackground:true,preferCSSPageSize:true,tagged:true}
+ await handout.locator('.lane-field').waitFor()
+ assert(await handout.locator('#swimlanes').evaluate(el=>el.scrollHeight<=912))
+ await handout.locator('#swimlanes').screenshot({path:d+'swimlanes.png'})
+ await handout.pdf({...printOptions,path:d+'case.pdf'})
+ await handout.pdf({...printOptions,path:d+'swimlanes.pdf',pageRanges:'1'})
  await handout.close()
 }
 const p=await b.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1.5})
 p.setDefaultTimeout(process.env.WORKSHOP_URL?18000:6500)
 const errors=[]
-p.on('pageerror',err=>errors.push(err.message))
+p.on('pageerror',err=>errors.push(err.stack||err.message))
 const fit=async label=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label)
 const home=process.env.WORKSHOP_URL||base+'index.html'
 const linked=href=>p.locator('nav a[href="'+href+'"]')
@@ -31,12 +40,57 @@ await p.goto(home)
 await journey()
 assert.equal(p.url(),home)
 await p.locator('.echo a[href="case.html"]').click()
+await p.locator('.modes:visible').waitFor()
 await p.locator('article:visible h2').waitFor()
 assert.equal(await p.locator('article:visible').count(),1)
 const chapters=p.locator('.track a')
 assert.equal(await chapters.count(),8)
 const ids=await p.locator('article').evaluateAll(list=>list.map(a=>'#'+a.id))
 assert.deepEqual(await chapters.evaluateAll(list=>list.map(a=>a.hash)),ids)
+const sheet=p.locator('#swimlanes')
+await sheet.waitFor()
+const events=await p.evaluate(()=>window.swimlanePlan.events)
+assert.equal(new Set(events.map(e=>e[0])).size,events.length)
+assert.equal(new Set(events.map(e=>e[2])).size,6)
+assert.equal(await p.locator('.move').count(),events.length)
+assert.equal(await p.locator('[data-event="receipt"],[data-event="links"]').count(),1)
+for(const [id,step,lane,label,trigger,answer] of events){
+ const node=p.locator('[data-event="'+id+'"]')
+ await node.click()
+ await p.locator('[data-event="'+id+'"][aria-current]').waitFor()
+ assert.equal(await p.locator('.lane-trigger').textContent(),trigger)
+ assert.equal(await p.locator('.lane-result').textContent(),answer)
+ assert.equal(await p.locator('.lane-read').getAttribute('href'),ids[step-1])
+ await p.locator(ids[step-1]).waitFor()
+ assert.equal(new URL(p.url()).hash,'#swim-'+id)
+}
+for(const width of [1340,980,760,375,320]){
+ await p.setViewportSize({width,height:910})
+ await fit('swimlanes '+width)
+ assert(await p.locator('.lane-sheet').evaluate(el=>{
+  const [left,right]=el.children
+  return Math.abs(left.getBoundingClientRect().height-right.getBoundingClientRect().height)<1 &&
+    [...right.querySelectorAll('.move')].every(node=>[...node.querySelectorAll('text')].every(t=>t.getComputedTextLength()<142))
+ }))
+}
+await p.locator('.lane-prev').click()
+await p.locator('.move[aria-current][data-event="'+events.find(e=>e[1]===7)[0]+'"]').waitFor()
+await p.locator('.lane-next').click()
+await p.locator('[aria-current][data-event="'+events.find(e=>e[1]===8)[0]+'"]').waitFor()
+const failed=events.find(e=>e[1]===7&&e[6]==='failure')
+await p.goto(base+'case.html#swim-'+failed[0])
+await p.reload()
+await p.locator('[data-event="'+failed[0]+'"][aria-current]').waitFor()
+await p.locator('.lane-read').click()
+await p.locator(ids[6]+':visible').waitFor()
+await sheet.waitFor({state:'hidden'})
+await p.locator('.modes a[href="#swimlanes"]').click()
+await sheet.waitFor()
+await p.locator('[data-event="'+events[1][0]+'"]').focus()
+await p.keyboard.press('Enter')
+await p.locator('[data-event="'+events[1][0]+'"][aria-current]').waitFor()
+await p.setViewportSize({width:1440,height:1000})
+console.log('passed',events.length,'swimlane events, mobile navigation, deep links and keyboard')
 for(const width of [1340,980,760,375,320]){
  await p.setViewportSize({width,height:910})
  for(let i=0;i<ids.length;i++){
