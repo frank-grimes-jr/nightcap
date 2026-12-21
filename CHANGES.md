@@ -1,3 +1,12 @@
+## December 21, 2026 - Wiki Loot Finder filters and drop locations
+
+Group drops by zone, NPC and class. Show the level and chance ranges once,
+with coordinates under each row. Put item name, class, slot, stat, quality
+and zone first. Keep multiclass and level controls under More options.
+The [wiki candidate](docs/ops/wiki-loot-filters.md) needs the matching
+loot projection for all 31 stats, NPC classes and zone rates. No gameplay
+or client change. Publication is pending.
+
 ## December 21, 2026 - Ascended cultural armor recipes live on OVH
 
 Make successful cultural armor combines reward the existing Ascended piece

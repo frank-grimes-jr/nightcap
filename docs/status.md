@@ -1,3 +1,9 @@
+## December 21, 2026 - Loot Finder ready for local review
+
+The [finder and data projection](ops/wiki-loot-filters.md) are staged
+against the complete site with the cultural armor guides. The public site and its separate
+loot refresh job have not received these changes. No game update is required.
+
 ## December 21, 2026 - Ascended cultural armor live on OVH
 
 The [reviewed recipe list, rehearsal and player QA](releases/cultural-armor-20261221/README.md)

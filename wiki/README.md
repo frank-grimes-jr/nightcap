@@ -161,17 +161,19 @@ optimizer cancellation and320/768/1024/1440 layouts.
 
 ### Production loot finder
 
-`loot-finder.html` adds any-held-class search (up to three), optional all-class
-matching, the active production era, slot/quality/level/zone/name filters and
-per-item mob/location/drop-rate details. `loot_capture.py` uses a fixed content
+The [finder candidate](../docs/ops/wiki-loot-filters.md) adds six primary
+filters for item name or ID, class, slot, stat, quality and zone. More options
+holds two extra classes, any or all matching and a level limit. Raid guide
+links still scope the list to one encounter. The item view groups by zone,
+NPC and class, with level and chance ranges and expandable locations.
+`loot_capture.py` uses a fixed content
 allowlist in a read-only MariaDB transaction. `loot_model.py` projects public
 fields and calculates native database-loot probabilities; `loot_refresh.py`
 publishes immutable snapshots. `loot_install.py` guards the initial JSON route
 and systemd installation. The owner-approved reader, timer and JSON route were
 installed October 22, 2026; publication/refresh evidence is in the release folder.
 
-The release has460HTML pages/467public static files. Dynamic JSON is separate;
-the existing Hunt catalog remains384variants/96families. Player rows, credentials,
+Dynamic JSON is separate from the static site. Player rows, credentials,
 raw captures, scripts and manifests are excluded from both public surfaces.
 Private dungeon, quest, scripted and Hunt acquisition remain separate guides.
 

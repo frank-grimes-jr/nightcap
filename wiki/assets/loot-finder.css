@@ -1,44 +1,90 @@
-#loot-finder { margin-block: 1.5rem 2rem; }
-.loot-intro { border-left: 3px solid var(--gold, #ba985b); padding-left: 1rem; margin-bottom: 1.5rem; }
-.loot-intro p:first-child { font-size: 1.12rem; }
-#loot-freshness { font-size: .85rem; }
-#loot-filters fieldset { border: 1px solid var(--line, #426055); padding: 1rem; margin: 0 0 1rem; min-width: 0; }
-#loot-filters legend { padding-inline: .4rem; font-weight: 700; }
-#loot-filters legend small { display: inline; font-weight: 400; margin-left: .5rem; }
-.loot-classes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .5rem; }
-.loot-class { display: flex; align-items: center; gap: .4rem; padding: .5rem; border: 1px solid var(--line, #426055); cursor: pointer; font-size: .85rem; }
-.loot-class:has(input:checked) { background: var(--gold); color: var(--accent-ink); border-color: currentColor; }
-.loot-class input { width: 1rem; height: 1rem; flex: 0 0 auto; margin: 0; accent-color: #163e2c; }
-#loot-class-hint { font-size: .85rem; margin-bottom: 0; }
-.loot-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.loot-controls label { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; font-weight: 700; }
-.loot-controls input,.loot-controls select { min-width: 0; width: 100%; box-sizing: border-box; padding: .65rem; border: 1px solid var(--line, #426055); background: var(--paper); color: var(--ink); border-radius: .2rem; font: inherit; }
-.loot-filter-actions,.loot-result-heading,.loot-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
-.loot-filter-actions span { font-size: .85rem; }
-.loot-result-heading h2,.loot-result-heading p { margin: 0; }
-.loot-results-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-.loot-results-table th,.loot-results-table td { padding: .7rem .5rem; text-align: left; border-bottom: 1px solid var(--line, #426055); }
-.loot-results-table small { display: block; font-size: .78rem; font-weight: 400; }
-.loot-results-table a { font-weight: 700; overflow-wrap: anywhere; }
-.loot-results-table .loot-number { text-align: right; white-space: nowrap; }
-.loot-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: 1rem 0; }
-.loot-stats div { padding: .65rem; border: 1px solid var(--line, #426055); }
-.loot-stats dt { font-size: .75rem; }
-.loot-stats dd { margin: .15rem 0 0; font-weight: 700; }
-.loot-source { padding-block: 1rem; border-top: 1px solid var(--line, #426055); }
-.loot-source h3 { margin-top: 0; }
-.loot-source .loot-rate { font-size: 1.2rem; font-weight: 700; }
-.loot-source summary { cursor: pointer; }
-.loot-source ul { padding-left: 1.2rem; font-size: .85rem; }
-.loot-source code { white-space: normal; overflow-wrap: anywhere; }
-.loot-conditions { font-size: .85rem; }
-#loot-finder button { min-height: 2.5rem; }
-#loot-finder [hidden] { display: none !important; }
-@media (max-width: 600px) {
- .loot-classes { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .loot-controls { grid-template-columns: minmax(0,1fr); }
- .loot-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .loot-results-table th:nth-child(3),.loot-results-table td:nth-child(3) { display:none; }
- .loot-results-table th,.loot-results-table td { padding-inline: .25rem; }
- .loot-results-table { font-size: .82rem; }
+#loot-finder { margin-block: 1rem 2rem; container-type: inline-size; }
+.loot-intro,.loot-result-heading,.loot-pagination,#loot-source-limit { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; justify-content:space-between; }
+.loot-intro,#loot-freshness { margin:0 0 8px; font:13px/1.5 var(--sans,Arial); color:var(--muted); }
+#loot-freshness { margin:0; }
+#loot-filters { border:1px solid var(--line); background:var(--tint); padding:14px 16px 10px; }
+#loot-source-limit { margin-bottom:12px; }
+.loot-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; }
+.loot-controls label { display:grid; gap:4px; min-width:0; font:700 14px/1.4 var(--sans,Arial); }
+#loot-finder :is(select,input) { min-width:0; width:100%; height:38px; padding:6px 9px; border:1px solid var(--line); border-radius:2px; background:var(--paper); color:var(--ink); font:14px var(--sans,Arial); }
+#loot-finder :is(select,input):focus-visible { outline:2px solid var(--link,#0645ad); outline-offset:2px; }
+#loot-finder select:has(option:checked:not([value=""])) { border-color:var(--link,#0645ad); font-weight:bold; }
+.loot-options { position:relative; margin-top:12px; }
+#loot-reset { position:absolute; top:0; right:0; }
+#loot-more summary { width:fit-content; max-width:calc(100% - 108px); padding:7px 0; color:var(--link,#0645ad); cursor:pointer; }
+#loot-selection { color:var(--muted); }
+#loot-more .loot-controls { grid-template-columns:repeat(4,minmax(0,1fr)); margin:8px 0; }
+.loot-result-heading { justify-content:flex-start; margin:18px 0 8px; }
+.loot-result-heading h2,.loot-result-heading p { margin:0; border:0; padding:0; }
+.loot-result-heading p { color:var(--muted); }
+.loot-result-heading label { margin-left:auto; display:flex; align-items:center; gap:8px; white-space:nowrap; font-size:13px; }
+#loot-sort { height:34px; }
+.loot-pagination { margin:12px 0; }
+.loot-results-table { width:100%; border-collapse:collapse; margin:0; font:14px/1.5 var(--sans,Arial); }
+.loot-results-table :is(th,td) { padding:8px 10px; vertical-align:middle; }
+.loot-results-table small { display:block; color:var(--muted); font-size:13px; }
+.loot-results-table a { font-weight:700; overflow-wrap:anywhere; }
+.loot-results-table .loot-number { text-align:right; font-variant-numeric:tabular-nums; }
+.loot-results-table td.loot-number { white-space:nowrap; }
+.loot-results-table tbody tr:hover { background:var(--hover,#eaecf0); }
+.loot-results-table strong { color:var(--ink); }
+#loot-item h2 { margin:12px 0 6px; }
+#loot-item p { margin:4px 0; }
+.loot-stats { display:flex; flex-wrap:wrap; gap:4px 16px; margin:12px 0 16px; padding:8px 10px; border-block:1px solid var(--line); background:var(--tint); }
+.loot-stats:empty { display:none; }
+.loot-stats div { display:flex; align-items:baseline; gap:5px; }
+.loot-stats dt { color:var(--muted); font-size:13px; }
+.loot-stats dd { margin:0; font-weight:bold; }
+.loot-sources { table-layout:fixed; width:100%; margin:6px 0 18px; font-size:14px; }
+.loot-sources :is(th,td) { vertical-align:top; padding:7px 10px; }
+.loot-sources thead th:nth-child(1) { width:27%; }
+.loot-sources thead th:nth-child(2) { width:10%; }
+.loot-sources thead th:nth-child(3) { width:18%; }
+.loot-sources thead th:nth-child(4) { width:15%; }
+.loot-sources .loot-zone-title { background:var(--tint); font-weight:bold; border-top:2px solid var(--line); }
+.loot-sources th[scope=row] { background:transparent; font-weight:normal; }
+.loot-sources .loot-rate,.loot-sources .loot-npc-level { font-variant-numeric:tabular-nums; }
+.loot-sources summary { color:var(--link,#0645ad); cursor:pointer; }
+.loot-sources summary:hover { text-decoration:underline; }
+.loot-sources ul { margin:6px 0 0; padding:0; list-style:none; }
+.loot-sources li { padding:5px 0; border-top:1px solid var(--line); margin:0; }
+.loot-sources code { font-size:13px; white-space:normal; border:none; padding:0; background:none; }
+.loot-sources small { display:block; font-size:12px; color:var(--muted); }
+@container (max-width: 680px) {
+ .loot-sources,.loot-sources tbody,.loot-sources tr:has(.loot-zone-title),.loot-sources .loot-zone-title { display:block; }
+ .loot-sources thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .loot-sources tr:has(.loot-loc) { display:grid; grid-template-columns:1fr auto; padding:7px 9px; gap:2px 10px; border:1px solid var(--line); border-top:0; }
+ .loot-sources tr:has(.loot-loc) > * { border:0; padding:0; }
+ .loot-sources th[scope=row] { font-weight:bold; }
+ .loot-npc-class { grid-column:1; grid-row:2; }
+ .loot-npc-level,.loot-rate { text-align:right; }
+ .loot-npc-level::before { content:"Level "; }
+ .loot-rate::after { content:" per kill"; }
+ .loot-loc { grid-column:1/-1; }
+ .loot-loc summary { padding-block:4px; }
+}
+#loot-finder button { min-height:36px; font:14px var(--sans,Arial); cursor:pointer; padding:6px 10px; }
+#loot-finder button:disabled { cursor:default; }
+#loot-finder [hidden] { display:none !important; }
+@container (min-width: 1080px) {
+ .loot-controls { grid-template-columns:1.55fr 1fr 1fr 1fr .9fr 1.4fr; gap:12px; }
+}
+@container (max-width: 680px) {
+ .loot-controls,#loot-more .loot-controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .loot-search,.loot-zone { grid-column:1/-1; }
+ #loot-filters { padding:12px; }
+ .loot-results-table :is(th,td) { padding:6px; }
+ .loot-results-table :is(th,td):nth-child(3) { display:none; }
+}
+@container (max-width: 470px) {
+ .loot-result-heading label { margin:0; width:100%; }
+ #loot-finder :is(select,input) { font-size:16px; padding-inline:5px; }
+ .loot-results-table { table-layout:fixed; font-size:13px; }
+ .loot-results-table th:first-child { width:44%; }
+ .loot-results-table th:last-child { width:25%; }
+ .loot-results-table small { font-size:12px; }
+ .loot-results-table :is(th,td) { padding:6px 4px; }
+ .loot-pagination { gap:6px; font-size:12px; }
+ .loot-pagination button { flex:1; }
+ #loot-page { order:-1; width:100%; text-align:center; }
 }

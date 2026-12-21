@@ -4,6 +4,9 @@ Updated December 20, 2026.
 
 ## Current state
 
+The [Loot Finder update](wiki-loot-filters.md) is a local candidate. Pair
+the static page and the separate loot projection for a future publication.
+
 The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-dragonstones-v1`
 over `20261220-prismatic-v1`. See the [stage and player checks](../items/type7-drops/dragonstones.md)
 and [publication receipt](../items/type7-drops/publication.json). Recheck
