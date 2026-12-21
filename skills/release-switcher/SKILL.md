@@ -1,8 +1,9 @@
 ---
 name: release-switcher
 description: Build and release the eq-expansion-switcher Wails Windows desktop app. Use when the user wants to build locally or publish a new release.
-disable-model-invocation: true
 ---
+
+Use only on an explicit request for this task. Check the authorized target before taking any action.
 
 Build or release eq-expansion-switcher from the `eq-expansion-switcher/` directory.
 

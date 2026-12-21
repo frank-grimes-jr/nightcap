@@ -31,7 +31,7 @@
         "root": ".",
         "path": "skills/db-ops/SKILL.md",
         "role": "skills",
-        "sha256": "9c78c8060f6be6a79af2bfb17cc7840316fd4e12a6bbbb369b1bc794568acafd"
+        "sha256": "34ccfb4d94ea75bfc1ca5f45c0fe66859ffda4935e7a49ce9be5721d834e7b5b"
       },
       {
         "root": ".",
@@ -169,13 +169,13 @@
         "root": ".",
         "path": "skills/release-switcher/SKILL.md",
         "role": "skills",
-        "sha256": "682c6529c81c4230e8ed3fdd0bf9e4af90f724b2d32a14580849930d184d6f2a"
+        "sha256": "37a7aa75f5e4b9bbb5645dd963dd514d59995f0cf283f2c9f2fbd713113cbda9"
       },
       {
         "root": ".",
         "path": "skills/start-stack/SKILL.md",
         "role": "skills",
-        "sha256": "8d4528379bd10ba0b5090578dc2fab82e6619b85b4cceb636cbe72f88517ac81"
+        "sha256": "a788d0fa5b4295198a8992b0885e3c1d3f0458a29ec80e9e3f33a4fa14ac1e95"
       },
       {
         "root": ".",
@@ -404,6 +404,24 @@
         "path": "tools/nightcap_qa/test_pipeline.py",
         "role": "tools",
         "sha256": "12a80189955d8dda7937daa280dda37e28405d2bb8e5420d32881ad729b24904"
+      },
+      {
+        "path": "skills/db-ops/agents/openai.yaml",
+        "root": ".",
+        "role": "skills",
+        "sha256": "6f3fbd90c10775eabea455e846162a5b1d494d4829abadf68792edd255fc1000"
+      },
+      {
+        "path": "skills/release-switcher/agents/openai.yaml",
+        "root": ".",
+        "role": "skills",
+        "sha256": "7309ac88dc94092426df08b2917154a12a921f628def847d47ea026989aa9a26"
+      },
+      {
+        "path": "skills/start-stack/agents/openai.yaml",
+        "root": ".",
+        "role": "skills",
+        "sha256": "2222a9495ad9863b725ece9b71a0cdd2698505228754851c00081fccf445dc8b"
       }
     ]
   }

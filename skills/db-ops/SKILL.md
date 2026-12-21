@@ -1,8 +1,9 @@
 ---
 name: db-ops
 description: Review an explicitly requested Nightcap PEQ backup or isolated database rehearsal. Require operator-provided access outside the repository.
-disable-model-invocation: true
 ---
+
+Use only on an explicit request for this task. Check the authorized target before taking any action.
 
 # PEQ operations for a designated operator
 

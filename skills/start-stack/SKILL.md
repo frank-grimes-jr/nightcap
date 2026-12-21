@@ -1,8 +1,9 @@
 ---
 name: start-stack
 description: Start the full EQEmu dev environment — akk-stack Docker containers and eq-solo-gm dev servers. Use when the user wants to bring up the whole local stack.
-disable-model-invocation: true
 ---
+
+Use only on an explicit request for this task. Check the authorized target before taking any action.
 
 Historical development recipe. Confirm the target, approved current parity runbook, local-only data and permission to start services before use. Never use this to operate a shared environment. These require two separate terminal windows on Windows.
 

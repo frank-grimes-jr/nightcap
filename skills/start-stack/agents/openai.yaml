@@ -1,0 +1,5 @@
+interface:
+  display_name: "Nightcap Start Stack"
+  short_description: "Manual recipe for an authorized operator"
+policy:
+  allow_implicit_invocation: false
