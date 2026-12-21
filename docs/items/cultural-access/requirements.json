@@ -9,6 +9,7 @@
       "test": "tools/tests/test_cultural_access.py",
       "inputs": {
         "source": "tools/cultural_access.py",
+        "release": "docs/items/cultural-sets/production.json",
         "fixture": "docs/items/cultural-armor-catalog.json",
         "plan": "docs/items/cultural-access/plan.json",
         "qa": "docs/items/cultural-access/rehearsal.json",
@@ -45,6 +46,7 @@
       "test": "tools/tests/cultural_chest.cpp",
       "inputs": {
         "source": "tools/cultural_access.py",
+        "release": "docs/items/cultural-sets/production.json",
         "fixture": "docs/items/cultural-armor-catalog.json",
         "plan": "docs/items/cultural-access/plan.json",
         "qa": "docs/items/cultural-access/rehearsal.json",
