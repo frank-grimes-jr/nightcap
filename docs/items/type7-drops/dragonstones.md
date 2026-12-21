@@ -3,8 +3,7 @@
 December 20, 2026. The gameplay revision is 0e71335c5. This release includes
 75db1f262 for the 74-area Type 7 system and 48d30092b for trainable Type 22
 trophies. [Type 7 guide](README.md) · [Item values](catalog.md) ·
-[Trophy values](../raid-trophies/stats.md). See the production receipt before
-assuming a particular realm has been updated. Player acceptance remains open.
+[Trophy values](../raid-trophies/stats.md). Main 5b94f688a is live on OVH. Player acceptance remains open.
 
 ## How the roll works
 
@@ -114,3 +113,47 @@ ordered AA costs, input differences, stats and outcomes.
    Try a wrong slot, mixed combine, shared loot, corpse recovery and a
    disconnected claim. Repeat with spell, pet and melee builds. Follow the
    [full trophy checks](../raid-trophies/README.md) and [leveling controls](README.md).
+
+## Verified deployment and public guide
+
+[Production receipt](production.json) · [Wiki receipt](publication.json).
+The December 20 local release completed December 21 UTC. The game ran
+with no players at maintenance. Verified the stopped backup and 44
+reference tables, 15 workers including 12 zones, 325,155 cached definitions,
+protected state and the first market refresh before reopening. No client
+or launcher release. No LocalDev activation. GitHub marked #122, #400 and
+#547 merged. NPC Admin passed 20 unit tests and a frontend build. The
+offline map tests passed. The conflicting October site draft #106 is not
+part of this release. The other three drafts already have their source
+changes in main.
+
+The first attempt reached the market check but the receipt script used an
+undefined variable. It restored the prior image and item rows before any
+admission. The rebuilt file hash differed. A full comparison by item ID
+confirmed all 324,888 records were identical and protected state matched.
+The second attempt used the same pinned game image, a corrected receipt
+script, a fresh stopped backup and the same closed gateway. Startup market
+generations advanced during recovery. For future recovery compare each ID
+and payload against the stopped cache, even when the file hash changes.
+
+The retained source is
+`E:/EQ_Local_Dev/artifacts/dragonstones-1220/release/paired/wiki`.
+Compare it to the adjacent release manifest. To reconstruct in new folders,
+apply tools/stage_raid_trophy_wiki.py to a copy of the complete
+20261220-prismatic-v1 stage, then tools/stage_type7_wiki.py to that output.
+Use the reviewed content ledger with the final source. The Git mirror alone
+lacks the full site. Preserve the original stage and test fixtures.
+
+Updated 83 files and added 277 while retaining every previous route. The
+943 HTML pages include 192 general gem pages, 100 trophy pages and a new
+guide. Updated the Changes comparison, guides, Features, Home, Commands,
+recent changes, search, item directory and 49 existing zone pages. The Peak
+has its own section in Kunark Raids. Native rolls remain distinct from
+Loot Finder table rates. No new client release number or command. The local
+tools add no public player surface. The live guide already covered sorting.
+
+Verification passed 27 Python tests, seven release comparisons, the prior
+scale guide and five Node suites. The guarded updater passed 16 Linux tests
+and rehearsed rollback. Checked 951 HTTPS routes against the manifest, 21
+private exclusions, and 64 Chrome layouts on each of preview and production.
+No private credentials, per-player data or raw combat logs belong in the site.

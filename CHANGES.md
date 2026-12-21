@@ -1,3 +1,14 @@
+## December 20, 2026 - Dragonstones and paired augment systems live on OVH
+
+Main 5b94f688a includes the level-based Type 7 pool and the Type 22
+training work described below. Verified a stopped backup, all workers,
+25 updated definitions and 267 additions. Preserved other cached items
+and saved state. Published the [new guide](https://wiki.nightcapgame.org/type-7-augments.html#level-60).
+See [release evidence and player QA](docs/items/type7-drops/dragonstones.md).
+Existing trophies keep their IDs. Protect acquired items during any recovery.
+Included the November bag sorting receipt, offline map tooling and local NPC
+workbench. No client package, maps or hosted admin UI were deployed.
+
 ## December 20, 2026 - Veeshan’s Peak Prismatic Dragonstones
 
 Give the original Peak dragons and other eligible residents eight level 60

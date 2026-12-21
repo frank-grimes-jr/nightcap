@@ -139,7 +139,6 @@ and a level 60 Warrior/Cleric/Monk in Sebilis and the Peak. See the matched Peak
 Run tools/stage_type7_wiki.py with the complete private trophy wiki stage and
 a new output path. That stage extends the December 20 Prismatic source. The
 game branch's older wiki mirror lacks the full public site. Keep the existing
-refresh baseline until publication review. The feature adds a guide, 192 item
-pages, links from 49 matching zone pages and the item directory, and updates
-12 guides. The loot finder explains the independent roll. Its static table
+refresh baseline until publication review. The release adds a guide, 192 gem pages, links from 49 existing
+zone pages and the item directory. See [publication checks](publication.json). The loot finder explains the independent roll. Its static table
 percentages stay intact. Check the separate publication receipt before assuming the public version.

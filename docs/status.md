@@ -1,23 +1,14 @@
-## December 20, 2026 - Prismatic Dragonstones
+## December 20, 2026 - Prismatic Dragonstones, Type 7 gems and chest trophies live on OVH
 
-[Peak reward checks](items/type7-drops/dragonstones.md) cover the general
-Type 7 drops and trained chest trophies below. Player kills, progression
-and socket checks remain open.
-
-## December 20, 2026 - Type 7 drops in development
-
-The [Type 7 feature](items/type7-drops/README.md) adds five level bands of
-gems for 21 positions across 50 Classic and 24 Kunark hunting areas. Separate
-from Type 22 trophies. The linked build, database rehearsal and private guide
-are offline. Activation, encounter trials, player QA and publication remain open.
-
-## December 20, 2026 - Chest trophy qualities in development
-
-[25 raid trophies](items/raid-trophies/README.md) now have four
-[proposed qualities](items/raid-trophies/stats.md) in the feature branch.
-Bosses still drop Original. Use Power Source to train a loose trophy.
-The staged wiki and offline tests do not change the servers or public guide.
-New encounter trials and in-game acceptance are pending.
+[Production checks](items/type7-drops/production.json) and [public wiki checks](items/type7-drops/publication.json)
+passed for main 5b94f688a. See [balance and exact player QA](items/type7-drops/dragonstones.md).
+The six original Peak dragons and ancient racnar have a 1.5% chance of a
+level 60 Dragonstone. Other original residents have 0.5%. This replaces
+one quarter of general gem successes in the Peak. The separate 20% dragon
+chest trophy chance remains. All 25 Classic and Kunark trophy families can
+train to Ascended. No client patch. Reconnect for testing. Player acceptance
+and LocalDev rollout remain separate. The map and NPC workbench merges are
+local tools. The November sorting receipt covers an existing deployment.
 
 ## December 20, 2026 - Prismatic guide published
 
