@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-21",
-  "reviewed_revision": "ad77650f7051d1c4688f868e30a9f0e00ec3058d",
+  "reviewed_revision": "3675eb3ba9a14d6ce2a5e252002cf7f0754edbaf",
   "source_paths": [
     "server-mods/",
     "eq-client-dll/",
@@ -24,7 +24,9 @@
     "assets/",
     "CHANGES.md",
     "AGENTS.md",
-    "wiki/README.md"
+    "wiki/README.md",
+    "wiki/stage_loot_filters.py",
+    "wiki/test_loot*"
   ],
   "scope": "Integrated game source 894b67622 plus published wiki revisions through 4b1f12865. See docs/ops/wiki-history.md and its receipt. Check new source and deployments independently. Review Changes, Features, home, Change Log, Commands, affected guides and catalogs together.",
   "supplemental_evidence": [
@@ -100,6 +102,7 @@
     "Reviewed out-of-tree deployment evidence including the November 3 Death Touch removal, December 5 AA delivery, earned Kunark, the December 17-20 client and quest updates and private draft reconciliation. No gameplay activation or acceptance by this publication.",
     "20261220-prismatic-v1 reviewed through 005f51a2a. Compared production recipes, vendor stock, loot pools, spawn gates and deployed encounter scripts. Verified five dragon chances and the separate Nortlav path with a native replay. See docs/ops/prismatic-scales/ for guide reconstruction, publication checks and open player QA. No game, command or catalog change.",
     "20261220-dragonstones-v1 on OVH. Compared 0e71335c5 gameplay and both paired catalogs to main 5b94f688a, reviewed merged admin and map tools, bag record, all retained pages and outside-Git deployment receipts through 498ef1e36. Updated Changes, 192 Type 7 pages, 100 trophy pages, existing zone guides, Features and navigation. Native drops do not change static loot rates. See docs/items/type7-drops/dragonstones.md. No new client, command or hosted admin interface. Player QA open.",
-    "Reviewed the integrated cultural armor change f8b3eb49a through ad77650f7, including production activation and independent PEQ comparison. See docs/releases/cultural-armor-20261221/production.json and wiki-review.json. Staged Tradeskills, Equipment, Features, Changes, Home, Change Log, page list and search on the 950-file Dragonstone base. No catalog, zone, item stat, command or loot changes. Public publication and owner in-game acceptance remain open."
+    "Reviewed the integrated cultural armor change f8b3eb49a through ad77650f7, including production activation and independent PEQ comparison. See docs/releases/cultural-armor-20261221/production.json and wiki-review.json. Staged Tradeskills, Equipment, Features, Changes, Home, Change Log, page list and search on the 950-file Dragonstone base. No catalog, zone, item stat, command or loot changes. Public publication and owner in-game acceptance remain open.",
+    "20261221-loot-filters-v2 published from 9f0ba77e0 over Dragonstones. Includes the cultural armor guides for f8b3eb49a. Reviewed paired source, staged guide overlay, tests, live model, both production captures and outside-Git publication through 3675eb3ba. All 950 files, search, access exclusions, 31 stats, location grouping, class and zone filters verified. No other item or zone catalog, command, client or gameplay changes. See docs/ops/wiki-loot-filters.json. Player gameplay acceptance is separate."
   ]
 }
