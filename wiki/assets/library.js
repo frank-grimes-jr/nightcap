@@ -53,7 +53,7 @@ const NightcapLibrary = (() => {
     const fits={ears:'Ear',fingers:'Finger',wrists:'Wrist'};
     for(const a of articles){
       const id=/^item-(\d+)$/.exec(a.slug)?.[1];
-      const kind=id?'item':a.slug.startsWith('zone-')||['index','recent-changes','about','unreleased'].includes(a.slug)?'guide':'mechanic';
+      const kind=id?'item':(a.slug.startsWith('zone-')&&a.slug!=='zone-hunt')||['index','recent-changes','about','unreleased'].includes(a.slug)?'guide':'mechanic';
       if(!safe(a.slug+'.html'))continue;
       const gem=a.reward?.socket===7;
       const fit=a.reward?norm(a.reward.fit).split(' ').map(t=>fits[t]||t[0].toUpperCase()+t.slice(1)).filter(s=>slots.includes(s)):null;

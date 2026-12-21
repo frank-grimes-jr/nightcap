@@ -1,3 +1,21 @@
+## December 21, 2026 - Wiki library staged locally
+
+[Guide and data review](ops/wiki-library.md) covers the latest verified
+cultural tuning, the independent Loot Finder and 960 static pages. The
+post-rollout capture has 63,107 game records. The service and site await
+authorized installation and publication. The existing Build Lab source
+fingerprints differ on two gameplay files. Its archived checks pass.
+
+## December 21, 2026 - Cultural armor stat tuning live on OVH
+
+[Production receipt](items/cultural-tuning/production.json) for main
+9716349cf verified. The empty-realm rollout reopened at 13:40:23 UTC.
+The stopped backup, protected state, item cache and all 15 workers
+passed. Recapture confirmed 279 item edits, 168 active drop paths and 944
+craftable items. The paired zone includes the three conditional robe bonuses.
+No recipe, client or LocalDev change. [Owner QA](items/cultural-tuning/README.md)
+and publication of the staged guide remain open.
+
 ## December 21, 2026 - Cultural crafting access and chest sockets live on OVH
 
 [Production verification](items/cultural-access/production.json) for main

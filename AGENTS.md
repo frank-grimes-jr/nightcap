@@ -810,6 +810,13 @@ recovery. Website deployment does not promote gameplay.
 
 ### Wiki maintenance with every change
 
+Keep `wiki/systems.py` aligned with the maintained source sections and
+preserve public fragments. Run `node test_library.cjs` after the wiki build
+and `python -B -m unittest test_library` for the separate reader. Review
+class, recipe and deity input changes against the private service seed.
+Never add the seed, raw snapshots or service files to the static package.
+See `docs/ops/wiki-library.md` for coverage and the publication boundary.
+
 Keep Changes (`changes.html`) current with each player-facing change. Compare
 typical RoF2 and Nightcap behavior by category. Link each topic to the guide
 that explains it. Maintain `wiki/changes/topics.json` on the latest verified

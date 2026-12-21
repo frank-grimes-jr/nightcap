@@ -1,0 +1,52 @@
+{
+  "CA-15": {
+    "contract": "6beab0c09b02b42f1831bd97d40efdaeb69ce4536340c26bc9f9027c4dd312fa",
+    "pins": {
+      "test": "dde30e8fedc19a357e35720ff8445ebca08fb44b7eadcde6e9965cfe0a099c3a",
+      "source": "039fd14241d93d938361a0b655151145d6c6785a41b27ec2ec23e3d4933d8b87",
+      "release": "b8bb6b37c55ffe26bb6e5ad201b93b90b8fd319ce9a86ef0d6ebb3d23360975c",
+      "fixture": "03bec141204b4b652e907bf4ca923f9cd7a5f659eff64dd6508efded42ce0c97",
+      "plan": "14869f1476c7b0ddf25e6f448f6042174a68a2893959c59fce13626b99036d17",
+      "qa": "e4c60daae3a310fe962fb27d0e53e960717026db08441393287d8ab8f493a9e1",
+      "evidence": "f34a6d70dda2faecd98a5dbfea1edc17e0c1525bc4c47909fc088b82bc7d82dd",
+      "bonus": "90bd0ae382ef72d012e77a2df7631fdc5e565c1f5164c88c803422dd35dc30c2",
+      "catalog": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+      "replay": "897b7bdef21549f233c9fa5fe3347f51214a8d4c765a27f5431d7eeb4e80e305",
+      "forward": "6524e7bcfd11ccd6e1385fe0371533bf47fc93c198103d9453570ffee29f5af4",
+      "rollback": "865ed7672e8f99a2e8277099e9766c73781ba500fcaf66c1ee90c9739fc6f7f0",
+      "build_evidence": "853e389797c182ac339078e45da460911fb30d72a6738417e9d530060733e3bb",
+      "native": "dcfde0f871a2fe898d85dc16da08dd203fb61c33b7691ee8800ac81336292fc6",
+      "sustain": "950ad18511a5eea387464437c448c3e6f5c4113114a8a2f1dcc321440c9607a9",
+      "creation": "3a31810e8fe14b6eb07c8c3cf85e866e25c9dbc243b08d64d1a379e65b0a57eb",
+      "active": "30fdc89442b0a0eab05136a13bfd47376b2025ea76f0280e2b7e13346a8cddc4"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Replayed direct class, race, faith and slot controls. Verified 1,041 recipe paths, 944 items, the conditional native chest tests and 168 active source tuples."
+  },
+  "CA-16": {
+    "contract": "27551cdedcd10a9bc68fb31ce2d34ef3a6a3ba4c0a21e4356aaddd611245c7b1",
+    "pins": {
+      "test": "dde30e8fedc19a357e35720ff8445ebca08fb44b7eadcde6e9965cfe0a099c3a",
+      "source": "039fd14241d93d938361a0b655151145d6c6785a41b27ec2ec23e3d4933d8b87",
+      "release": "b8bb6b37c55ffe26bb6e5ad201b93b90b8fd319ce9a86ef0d6ebb3d23360975c",
+      "fixture": "03bec141204b4b652e907bf4ca923f9cd7a5f659eff64dd6508efded42ce0c97",
+      "plan": "14869f1476c7b0ddf25e6f448f6042174a68a2893959c59fce13626b99036d17",
+      "qa": "e4c60daae3a310fe962fb27d0e53e960717026db08441393287d8ab8f493a9e1",
+      "evidence": "f34a6d70dda2faecd98a5dbfea1edc17e0c1525bc4c47909fc088b82bc7d82dd",
+      "bonus": "90bd0ae382ef72d012e77a2df7631fdc5e565c1f5164c88c803422dd35dc30c2",
+      "catalog": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+      "replay": "897b7bdef21549f233c9fa5fe3347f51214a8d4c765a27f5431d7eeb4e80e305",
+      "forward": "6524e7bcfd11ccd6e1385fe0371533bf47fc93c198103d9453570ffee29f5af4",
+      "rollback": "865ed7672e8f99a2e8277099e9766c73781ba500fcaf66c1ee90c9739fc6f7f0",
+      "build_evidence": "853e389797c182ac339078e45da460911fb30d72a6738417e9d530060733e3bb",
+      "native": "dcfde0f871a2fe898d85dc16da08dd203fb61c33b7691ee8800ac81336292fc6",
+      "sustain": "950ad18511a5eea387464437c448c3e6f5c4113114a8a2f1dcc321440c9607a9",
+      "creation": "3a31810e8fe14b6eb07c8c3cf85e866e25c9dbc243b08d64d1a379e65b0a57eb",
+      "active": "30fdc89442b0a0eab05136a13bfd47376b2025ea76f0280e2b7e13346a8cddc4"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Rehearsed both locked SQL scripts against isolated MariaDB 10.11.19. Exact preimages, postimages, inverse and all negative controls passed. Native coverage includes 7,872 combinations with robe and eligibility checks."
+  }
+}

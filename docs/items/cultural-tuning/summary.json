@@ -1,0 +1,72 @@
+{
+  "Ordinary": {
+    "items": 122,
+    "cases": 668,
+    "drops": 51,
+    "pairs": 928,
+    "old_ac": 5.0,
+    "new_ac": 5.0,
+    "old_hp": 0.0,
+    "new_hp": 0.0,
+    "old_mana": 0.0,
+    "new_mana": 0.0,
+    "old_mr": 0.0,
+    "new_mr": 0.0
+  },
+  "Elite": {
+    "items": 108,
+    "cases": 310,
+    "drops": 55,
+    "pairs": 386,
+    "old_ac": -4.0,
+    "new_ac": -1.0,
+    "old_hp": -50.0,
+    "new_hp": -15.0,
+    "old_mana": -35.0,
+    "new_mana": -10,
+    "old_mr": 0.0,
+    "new_mr": 1.0
+  },
+  "Raid": {
+    "items": 139,
+    "cases": 272,
+    "drops": 15,
+    "pairs": 272,
+    "old_ac": 30.0,
+    "new_ac": 16.0,
+    "old_hp": -75.0,
+    "new_hp": -30.0,
+    "old_mana": -40,
+    "new_mana": -20,
+    "old_mr": 0.0,
+    "new_mr": 0.0
+  },
+  "Trakanon": {
+    "items": 28,
+    "cases": 73,
+    "drops": 7,
+    "pairs": 73,
+    "old_ac": 29,
+    "new_ac": 8,
+    "old_hp": -35,
+    "new_hp": 5,
+    "old_mana": -35.0,
+    "new_mana": -30.0,
+    "old_mr": -20,
+    "new_mr": -20
+  },
+  "Peak": {
+    "items": 3,
+    "cases": 7,
+    "drops": 6,
+    "pairs": 16,
+    "old_ac": 5.0,
+    "new_ac": 5.0,
+    "old_hp": -7.5,
+    "new_hp": 92.5,
+    "old_mana": -65.0,
+    "new_mana": 45.0,
+    "old_mr": -15.0,
+    "new_mr": -15.0
+  }
+}

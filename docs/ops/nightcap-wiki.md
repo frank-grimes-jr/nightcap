@@ -1,10 +1,18 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated December 20, 2026.
+Updated December 21, 2026.
 
 ## Current state
 
-The [public wiki](https://wiki.nightcapgame.org/) serves `20261220-dragonstones-v1`
+The last verified public baseline is `20261221-loot-filters-v2`. Recheck
+the active pointer before any release. Preserve the independent Loot Finder.
+The [system guide and library candidate](wiki-library.md) includes all three
+cultural updates through verified tuning. Its private reader, timer, JSON
+route and static site have not been installed or published.
+
+## Previous Dragonstones release
+
+The [public wiki](https://wiki.nightcapgame.org/) served `20261220-dragonstones-v1`
 over `20261220-prismatic-v1`. See the [stage and player checks](../items/type7-drops/dragonstones.md)
 and [publication receipt](../items/type7-drops/publication.json). Recheck
 the pointer and reproduce all 950 files. Preserve the [Prismatic materials](prismatic-scales/README.md)

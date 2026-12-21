@@ -1,7 +1,7 @@
 {
   "Gear": {
     "Armor": [
-      ["Cultural armor", "tradeskills#cultural-armor", "A successful combine gives the standard piece.", "Selected recipes award Ascended armor. Wear matching deity pieces for set bonuses. Use Sarnak Blood for cultural supplies. Mastercrafted chests accept a trophy, and Peak trophies unlock bonuses with Prismatic Dragonstones."],
+      ["Cultural armor", "tradeskills#cultural-armor", "A successful combine gives the standard piece.", "Selected recipes award Ascended armor. Wear matching deity pieces for set bonuses. Use Sarnak Blood for cultural supplies. Compare updated Ascended stats and check the special Peak bonus on three Woven Platinum robes."],
       ["Dungeon rewards", "dungeon-modes#sockets", "Your item determines which augments you can use.", "Eligible dungeon armor on the head, arms, hands, chest, legs and feet has types 7, 21 and 22. Wrist items have types 7 and 21."],
       ["Who can wear it", "equipment#eligibility", "Your class and race can exclude an item.", "Any of your classes can qualify you. Ordinary class-matching armor and augments allow all playable races. Level, deity and slot limits still apply."],
       ["Classic quest sets", "equipment#class-armor-candidate", "A class armor quest gives its standard piece.", "Crafted, Lambent, Darkforge, Ivy Etched and Totemic quests give Ascended armor. You still supply the materials."],

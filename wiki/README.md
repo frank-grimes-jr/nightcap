@@ -25,14 +25,30 @@ contents and links are static HTML and remain readable without it. The Linux-onl
 recovery test is deliberately skipped on Windows and must run on the host before
 deployment. Packaging emits an exact SHA256 manifest alongside the immutable tar.
 
+## System guides and the game catalog
+
+Run `python -B build.py`, then `node test_library.cjs` and
+`python -B -m unittest test_library`. Create a new private service directory
+with `python -B library_bundle.py ABSOLUTE_NEW_DIRECTORY`. For data previews
+and the separate reader lifecycle see the [operator guide](../docs/ops/wiki-library.md).
+
+Edit the owning article first. `systems.py` composes focused guides from
+its headings, builds the systems directory and indexes deep links, including
+the comparison rows. Keep the question links on Start here and the global
+tabs in sync. `assets/library.js` supplies both search interfaces. The
+builder bundles it and `assets/library.css` through the existing routes.
+Keep identifiers, fits and bonuses in their reward generators. The static
+site alone supports guides, search by section and reward comparisons.
+Full database search also needs the single public projection.
+
 ## Simple player wiki
 
 The November 13 redesign uses a Project 1999-style reading layout: a narrow
 sidebar, article tabs, white pages, blue links, compact tables and plain topic
 lists. Home provides four static topic groups. It needs no JavaScript for
 navigation. Search, saved pages, equipment filters, Loot finder and Build Lab
-remain available. The shared final stylesheet is `assets/simple.css`; the builder
-bundles it into the existing versioned CSS route.
+remain available. The builder bundles `assets/simple.css` and
+`assets/library.css` into the existing versioned CSS route.
 
 Use ASD-STE100 Issue 9 as the writing standard. See `STYLE.md` for sentence
 limits, terminology and instructions. Keep operational evidence, source review,

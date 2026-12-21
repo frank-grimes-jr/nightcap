@@ -1,0 +1,16 @@
+{
+  "CA-15": {
+    "subject": "9e792719cae68a521ad5423dc64143431eb215fd2535e55de5e9e13c6c351ff9",
+    "role": "balance",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent retest of 273 creation combinations and all captured routes. Rejected 2,184 substitutions including the inactive dungeon NPC that escaped the first review. Reproduced 279 edits, 575 unmatched holds and 28 Trakanon and three VP matches. Static scope only."
+  },
+  "CA-16": {
+    "subject": "1a8672f06325dd5bdd4d2a0020347aaecc9fcf4ec1fadfb00141b4774359b299",
+    "role": "inventory",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent reconstruction of all 285 fields and database hashes. The 279 Ascended changes retain all Normal rows, other items, recipe rows, sockets and eligibility. Three distinct robes receive additional conditional HP and mana only. No gameplay or deployment acceptance."
+  }
+}

@@ -15,6 +15,7 @@ const c=api.create(pages,local);
 for(const [query,target] of [['how do augments evolve?','augments'],['cultural armour','cultural-armor'],['#zoneforge','zone-hunt'],['where do I start','getting-started']]){
   assert.equal(c.search(query)[0].href,target+'.html');
 }
+assert.equal(c.search('#zoneforge',{kind:'mechanic'})[0].href,'zone-hunt.html');
 assert.equal(c.search('fire opal',{kind:'recipe'})[0].source.id,15);
 assert.equal(c.search('fire opal',{kind:'npc'})[0].source.id,39);
 assert.equal(c.search('band',{kind:'item',grade:'All',slot:'Finger',class:'Cleric',faith:'Brell'}).length,1);
@@ -45,6 +46,9 @@ if(process.argv[2]){
   assert(!full.db.recipe.some(r=>r.stations.some(s=>s.startsWith('Container type'))));
   assert.equal(full.search('',{kind:'spell',class:'Cairnwright'}).length,2);
   assert(full.search('heroic wisdom',{kind:'item'}).some(x=>x.source.id===623887));
+  const chest=full.tables.item.get(623887);
+  assert.deepEqual([chest.ac,chest.hp,chest.mana],[86,155,105]);
+  assert(pages.find(p=>p.slug==='cultural-armor').text.includes('125 HP, 2 AC and 130 mana'));
   assert(full.output.get(623887).some(r=>r.inputs.some(([id,n])=>id===23853&&n===3)));
   assert(full.output.get(23853).some(x=>x.id===31508));
   for(const table of [full.db.item,full.db.recipe,full.db.npc,full.db.spell]){

@@ -1,0 +1,945 @@
+id,item,grade,armor,slot,deity,changed,before_ac,before_hp,before_mana,before_mr,ac,hp,mana,mr,peers,Trakanon,Peak,gated_robe
+601080,Mithril Studded Skullcap (Ascended),Basic,Leather,Head,Open,False,15,20,0,0,15,20,0,0,0,0,0,False
+601081,Mithril Studded Mask (Ascended),Basic,Leather,Face,Open,True,10,15,0,0,13,30,0,3,1,0,0,False
+601082,Mithril Studded Gorget (Ascended),Basic,Leather,Neck,Open,False,12,15,0,0,12,15,0,0,0,0,0,False
+601083,Mithril Studded Tunic (Ascended),Basic,Leather,Chest,Open,True,24,25,0,0,24,35,0,3,1,0,0,False
+601084,Mithril Studded Shoulderpads (Ascended),Basic,Leather,Shoulders,Open,False,13,15,0,0,13,15,0,0,0,0,0,False
+601085,Mithril Studded Cloak (Ascended),Basic,Leather,Back,Open,False,15,15,0,0,15,15,0,0,0,0,0,False
+601086,Mithril Studded Belt (Ascended),Basic,Leather,Waist,Open,False,13,20,0,0,13,20,0,0,0,0,0,False
+601087,Mithril Studded Sleeves (Ascended),Basic,Leather,Arms,Open,False,15,20,0,0,15,20,0,0,0,0,0,False
+601088,Mithril Studded Wristbands (Ascended),Basic,Leather,Wrist,Open,False,12,10,0,0,12,10,0,0,0,0,0,False
+601089,Mithril Studded Gloves (Ascended),Basic,Leather,Hands,Open,True,15,15,0,0,15,30,0,0,1,0,0,False
+601090,Mithril Studded Leggings (Ascended),Basic,Leather,Legs,Open,False,17,25,0,0,17,25,0,0,0,0,0,False
+601091,Mithril Studded Boots (Ascended),Basic,Leather,Feet,Open,False,15,15,0,0,15,15,0,0,0,0,0,False
+601917,Mithril Reinforced Skullcap (Ascended),Basic,Leather,Head,Open,False,19,35,0,0,19,35,0,0,0,0,0,False
+601918,Mithril Reinforced Mask (Ascended),Basic,Leather,Face,Open,True,13,25,0,0,13,40,0,3,1,0,0,False
+601919,Mithril Reinforced Gorget (Ascended),Basic,Leather,Neck,Open,False,16,25,0,0,16,25,0,0,0,0,0,False
+601920,Mithril Reinforced Tunic (Ascended),Basic,Leather,Chest,Open,True,31,45,0,0,31,45,0,3,1,0,0,False
+601921,Mithril Reinforced Shoulderpads (Ascended),Basic,Leather,Shoulders,Open,False,16,30,0,0,16,30,0,0,0,0,0,False
+601922,Mithril Reinforced Cloak (Ascended),Basic,Leather,Back,Open,False,18,30,0,0,18,30,0,0,0,0,0,False
+601923,Mithril Reinforced Belt (Ascended),Basic,Leather,Waist,Open,False,17,35,0,0,17,35,0,0,0,0,0,False
+601924,Mithril Reinforced Sleeves (Ascended),Basic,Leather,Arms,Open,False,19,30,0,0,19,30,0,0,0,0,0,False
+601925,Mithril Reinforced Wristbands (Ascended),Basic,Leather,Wrist,Open,False,15,20,0,0,15,20,0,0,0,0,0,False
+601926,Mithril Reinforced Gloves (Ascended),Basic,Leather,Hands,Open,True,18,30,0,0,18,40,0,0,1,0,0,False
+601927,Mithril Reinforced Leggings (Ascended),Basic,Leather,Legs,Open,False,22,40,0,0,22,40,0,0,0,0,0,False
+601928,Mithril Reinforced Boots (Ascended),Basic,Leather,Feet,Open,False,18,30,0,0,18,30,0,0,0,0,0,False
+601929,Imbued Vale Studded Skullcap (Ascended),Imbued,Leather,Head,Karana,False,19,45,40,0,19,45,40,0,2,0,0,False
+601930,Imbued Vale Studded Mask (Ascended),Imbued,Leather,Face,Karana,False,13,30,25,0,13,30,25,0,0,0,0,False
+601931,Imbued Vale Studded Gorget (Ascended),Imbued,Leather,Neck,Karana,False,15,35,30,0,15,35,30,0,0,0,0,False
+601932,Imbued Vale Studded Tunic (Ascended),Imbued,Leather,Chest,Karana,False,29,60,50,0,29,60,50,0,0,0,0,False
+601933,Imbued Vale Studded Shoulderpads (Ascended),Imbued,Leather,Shoulders,Karana,False,16,40,35,0,16,40,35,0,0,0,0,False
+601934,Imbued Vale Studded Cloak (Ascended),Imbued,Leather,Back,Karana,True,18,40,35,0,18,80,35,0,1,0,0,False
+601935,Imbued Vale Studded Belt (Ascended),Imbued,Leather,Waist,Karana,False,16,45,40,0,16,45,40,0,0,0,0,False
+601936,Imbued Vale Studded Sleeves (Ascended),Imbued,Leather,Arms,Karana,False,18,40,35,0,18,40,35,0,0,0,0,False
+601937,Imbued Vale Studded Wristbands (Ascended),Imbued,Leather,Wrist,Karana,False,14,25,20,0,14,25,20,0,0,0,0,False
+601938,Imbued Vale Studded Gloves (Ascended),Imbued,Leather,Hands,Karana,True,18,40,35,0,25,40,40,7,1,0,0,False
+601939,Imbued Vale Studded Leggings (Ascended),Imbued,Leather,Legs,Karana,False,22,50,45,0,22,50,45,0,0,0,0,False
+601940,Imbued Vale Studded Boots (Ascended),Imbued,Leather,Feet,Karana,False,18,40,35,0,18,40,35,0,0,0,0,False
+601941,Imbued Vale Reinforced Skullcap (Ascended),Imbued,Leather,Head,Karana,False,23,60,50,0,23,60,50,0,2,0,0,False
+601942,Imbued Vale Reinforced Mask (Ascended),Imbued,Leather,Face,Karana,False,16,40,35,0,16,40,35,0,0,0,0,False
+601943,Imbued Vale Reinforced Gorget (Ascended),Imbued,Leather,Neck,Karana,False,20,45,40,0,20,45,40,0,0,0,0,False
+601944,Imbued Vale Reinforced Tunic (Ascended),Imbued,Leather,Chest,Karana,False,37,80,65,0,37,80,65,0,0,0,0,False
+601945,Imbued Vale Reinforced Mantle (Ascended),Imbued,Leather,Shoulders,Karana,False,20,50,45,0,20,50,45,0,0,0,0,False
+601946,Imbued Vale Reinforced Cloak (Ascended),Imbued,Leather,Back,Karana,True,23,50,45,0,23,80,45,0,1,0,0,False
+601947,Imbued Vale Reinforced Belt (Ascended),Imbued,Leather,Waist,Karana,False,20,60,50,0,20,60,50,0,0,0,0,False
+601948,Imbued Vale Reinforced Sleeves (Ascended),Imbued,Leather,Arms,Karana,False,23,55,45,0,23,55,45,0,0,0,0,False
+601949,Imbued Vale Reinforced Wristbands (Ascended),Imbued,Leather,Wrist,Karana,False,18,35,30,0,18,35,30,0,0,0,0,False
+601951,Imbued Vale Reinforced Leggings (Ascended),Imbued,Leather,Legs,Karana,False,26,70,60,0,26,70,60,0,0,0,0,False
+601952,Imbued Vale Reinforced Boots (Ascended),Imbued,Leather,Feet,Karana,False,23,50,45,0,23,50,45,0,0,0,0,False
+601958,Imbued Mithril Studded Cloak (Ascended),Imbued,Leather,Back,Tunare,True,18,40,35,0,18,80,35,0,1,0,0,False
+601959,Imbued Mithril Studded Belt (Ascended),Imbued,Leather,Waist,Tunare,False,16,45,40,0,16,45,40,0,0,0,0,False
+601961,Imbued Mithril Studded Bracer (Ascended),Imbued,Leather,Wrist,Tunare,False,14,25,20,0,14,25,20,0,0,0,0,False
+601962,Imbued Mithril Studded Gloves (Ascended),Imbued,Leather,Hands,Tunare,True,18,40,35,0,25,40,40,7,1,0,0,False
+601964,Imbued Mithril Studded Boots (Ascended),Imbued,Leather,Feet,Tunare,False,18,40,35,0,18,40,35,0,0,0,0,False
+601965,Imbued Mithril Reinforced Skullcap (Ascended),Imbued,Leather,Head,Tunare,False,23,60,50,0,23,60,50,0,2,0,0,False
+601966,Imbued Mithril Reinforced Mask (Ascended),Imbued,Leather,Face,Tunare,False,16,40,35,0,16,40,35,0,0,0,0,False
+601967,Imbued Mithril Reinforced Gorget (Ascended),Imbued,Leather,Neck,Tunare,False,20,45,40,0,20,45,40,0,0,0,0,False
+601968,Imbued Mithril Reinforced Tunic (Ascended),Imbued,Leather,Chest,Tunare,False,37,80,65,0,37,80,65,0,0,0,0,False
+601969,Imbued Mithril Reinforced Mantle (Ascended),Imbued,Leather,Shoulders,Tunare,False,20,50,45,0,20,50,45,0,0,0,0,False
+601970,Imbued Mithril Reinforced Cloak (Ascended),Imbued,Leather,Back,Tunare,True,23,50,45,0,23,80,45,0,1,0,0,False
+601971,Imbued Mithril Reinforced Belt (Ascended),Imbued,Leather,Waist,Tunare,False,20,60,50,0,20,60,50,0,0,0,0,False
+601972,Imbued Mithril Reinforced Sleeves (Ascended),Imbued,Leather,Arms,Tunare,False,23,55,45,0,23,55,45,0,0,0,0,False
+601973,Imbued Mithril Reinforced Bracer (Ascended),Imbued,Leather,Wrist,Tunare,False,18,35,30,0,18,35,30,0,0,0,0,False
+601974,Imbued Mithril Reinforced Gloves (Ascended),Imbued,Leather,Hands,Tunare,True,23,50,45,0,28,50,45,7,1,0,0,False
+601975,Imbued Mithril Reinforced Leggings (Ascended),Imbued,Leather,Legs,Tunare,False,26,70,60,0,26,70,60,0,0,0,0,False
+601976,Imbued Mithril Reinforced Boots (Ascended),Imbued,Leather,Feet,Tunare,False,23,50,45,0,23,50,45,0,0,0,0,False
+601978,Vale Studded Mask (Ascended),Basic,Leather,Face,Open,True,10,15,0,0,13,30,0,3,1,0,0,False
+601979,Vale Studded Gorget (Ascended),Basic,Leather,Neck,Open,False,12,15,0,0,12,15,0,0,0,0,0,False
+601980,Vale Studded Tunic (Ascended),Basic,Leather,Chest,Open,True,24,25,0,0,27,35,0,3,2,0,0,False
+601981,Vale Studded Shoulderpads (Ascended),Basic,Leather,Shoulders,Open,False,13,15,0,0,13,15,0,0,0,0,0,False
+601982,Vale Studded Cloak (Ascended),Basic,Leather,Back,Open,False,15,15,0,0,15,15,0,0,0,0,0,False
+601983,Vale Studded Belt (Ascended),Basic,Leather,Waist,Open,False,13,20,0,0,13,20,0,0,0,0,0,False
+601984,Vale Studded Sleeves (Ascended),Basic,Leather,Arms,Open,False,15,20,0,0,15,20,0,0,1,0,0,False
+601985,Vale Studded Wristbands (Ascended),Basic,Leather,Wrist,Open,True,12,10,0,0,12,10,0,3,1,0,0,False
+601986,Vale Studded Gloves (Ascended),Basic,Leather,Hands,Open,True,15,15,0,0,15,30,0,0,1,0,0,False
+601988,Vale Studded Boots (Ascended),Basic,Leather,Feet,Open,False,15,15,0,0,15,15,0,0,1,0,0,False
+601989,Vale Reinforced Skullcap (Ascended),Basic,Leather,Head,Open,False,19,35,0,0,19,35,0,0,2,0,0,False
+601990,Vale Reinforced Mask (Ascended),Basic,Leather,Face,Open,True,13,25,0,0,13,40,0,3,1,0,0,False
+601991,Vale Reinforced Gorget (Ascended),Basic,Leather,Neck,Open,False,16,25,0,0,16,25,0,0,0,0,0,False
+601992,Vale Reinforced Tunic (Ascended),Basic,Leather,Chest,Open,True,31,45,0,0,31,45,0,3,2,0,0,False
+601993,Vale Reinforced Mantle (Ascended),Basic,Leather,Shoulders,Open,False,16,30,0,0,16,30,0,0,0,0,0,False
+601994,Vale Reinforced Cloak (Ascended),Basic,Leather,Back,Open,False,18,30,0,0,18,30,0,0,0,0,0,False
+601995,Vale Reinforced Belt (Ascended),Basic,Leather,Waist,Open,False,17,35,0,0,17,35,0,0,0,0,0,False
+601996,Vale Reinforced Sleeves (Ascended),Basic,Leather,Arms,Open,False,19,30,0,0,19,30,0,0,1,0,0,False
+601997,Vale Reinforced Wristbands (Ascended),Basic,Leather,Wrist,Open,True,15,20,0,0,15,20,0,3,1,0,0,False
+601998,Vale Reinforced Gloves (Ascended),Basic,Leather,Hands,Open,True,18,30,0,0,18,40,0,0,1,0,0,False
+601999,Vale Reinforced Leggings (Ascended),Basic,Leather,Legs,Open,False,22,40,0,0,22,40,0,0,1,0,0,False
+602000,Vale Reinforced Boots (Ascended),Basic,Leather,Feet,Open,False,18,30,0,0,18,30,0,0,1,0,0,False
+602980,Field Plate Helm (Ascended),Basic,Plate,Head,Open,True,31,35,0,0,31,35,0,3,1,0,0,False
+602981,Field Plate Girdle (Ascended),Basic,Plate,Waist,Open,False,23,35,0,0,23,35,0,0,1,0,0,False
+602982,Field Plate Gauntlets (Ascended),Basic,Plate,Hands,Open,False,28,30,0,0,28,30,0,0,0,0,0,False
+602983,Field Plate Boots (Ascended),Basic,Plate,Feet,Open,True,28,30,0,0,28,30,0,3,1,0,0,False
+602984,Field Plate Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,26,30,0,0,26,30,0,0,0,0,0,False
+602985,Field Plate Cloak (Ascended),Basic,Plate,Back,Open,False,28,30,0,0,28,30,0,0,0,0,0,False
+602986,Field Plate Vambraces (Ascended),Basic,Plate,Arms,Open,False,31,30,0,0,31,30,0,0,0,0,0,False
+602987,Field Plate Bracers (Ascended),Basic,Plate,Wrist,Open,False,23,20,0,0,23,20,0,0,1,0,0,False
+602989,Field Plate Greaves (Ascended),Basic,Plate,Legs,Open,False,38,40,0,0,38,40,0,0,0,0,0,False
+602990,Field Breastplate (Ascended),Basic,Plate,Chest,Open,False,55,45,0,0,55,45,0,0,0,0,0,False
+602991,Field Plate Visor (Ascended),Basic,Plate,Face,Open,True,15,25,0,0,15,25,0,3,1,0,0,False
+602992,Field Plate Collar (Ascended),Basic,Plate,Neck,Open,False,20,25,0,0,20,25,0,0,0,0,0,False
+603272,Elven Chain Coif (Ascended),Basic,Chain,Head,Open,False,19,35,0,0,19,35,0,0,2,0,0,False
+603275,Elven Chainmail Tunic (Ascended),Basic,Chain,Chest,Open,False,31,45,0,0,31,45,0,0,4,0,0,False
+603276,Elven Chainmail Mantle (Ascended),Basic,Chain,Shoulders,Open,False,14,30,0,0,14,30,0,0,1,0,0,False
+603277,Elven Chainmail Cape (Ascended),Basic,Chain,Back,Open,False,16,30,0,0,16,30,0,0,1,0,0,False
+603279,Elven Chainmail Sleeves (Ascended),Basic,Chain,Arms,Open,False,17,30,0,0,17,30,0,0,1,0,0,False
+603280,Elven Chainmail Bracelet (Ascended),Basic,Chain,Wrist,Open,True,13,20,0,0,15,25,0,3,2,0,0,False
+603281,Elven Chainmail Gloves (Ascended),Basic,Chain,Hands,Open,False,16,30,0,0,16,30,0,0,1,0,0,False
+603282,Elven Chainmail Leggings (Ascended),Basic,Chain,Legs,Open,False,20,40,0,0,20,40,0,0,2,0,0,False
+604416,Dwarven Plate Helm (Ascended),Imbued,Plate,Head,Brell Serilis,True,39,50,40,12,39,90,85,12,3,0,0,False
+604417,Dwarven Plate Visor (Ascended),Imbued,Plate,Face,Brell Serilis,False,21,35,25,8,21,35,25,8,0,0,0,False
+604418,Dwarven Plate Collar (Ascended),Imbued,Plate,Neck,Brell Serilis,True,25,40,40,9,25,55,40,9,1,0,0,False
+604419,Dwarven Plate Breastplate (Ascended),Imbued,Plate,Chest,Brell Serilis,False,69,65,50,0,69,65,50,0,0,0,0,False
+604420,Dwarven Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Brell Serilis,False,30,45,40,10,30,45,40,10,0,0,0,False
+604422,Dwarven Plate Girdle (Ascended),Imbued,Plate,Waist,Brell Serilis,False,27,50,40,12,27,50,40,12,0,0,0,False
+604423,Dwarven Plate Vambraces (Ascended),Imbued,Plate,Arms,Brell Serilis,True,38,45,35,11,39,90,85,11,5,0,0,False
+604426,Dwarven Plate Greaves (Ascended),Imbued,Plate,Legs,Brell Serilis,False,52,70,60,17,52,70,60,17,1,0,0,False
+604427,Dwarven Plate Boots (Ascended),Imbued,Plate,Feet,Brell Serilis,True,36,45,40,10,39,90,85,10,3,0,0,False
+604428,Ogre War Plate Helm (Ascended),Basic,Plate,Head,Open,True,33,40,0,0,33,40,0,3,1,0,0,False
+604429,Ogre War Plate Visor (Ascended),Basic,Plate,Face,Open,False,17,25,0,0,17,25,0,0,0,0,0,False
+604430,Ogre War Plate Collar (Ascended),Basic,Plate,Neck,Open,False,22,25,0,0,22,25,0,0,0,0,0,False
+604431,Ogre War Plate Breastplate (Ascended),Basic,Plate,Chest,Open,False,59,45,0,0,59,45,0,0,0,0,0,False
+604435,Ogre War Plate Vambraces (Ascended),Basic,Plate,Arms,Open,False,33,30,0,0,33,30,0,0,0,0,0,False
+604436,Ogre War Plate Bracers (Ascended),Basic,Plate,Wrist,Open,False,25,20,0,0,25,20,0,0,1,0,0,False
+604437,Ogre War Plate Gauntlets (Ascended),Basic,Plate,Hands,Open,False,30,40,0,0,30,40,0,0,0,0,0,False
+604438,Ogre War Plate Greaves (Ascended),Basic,Plate,Legs,Open,False,42,40,0,0,42,40,0,0,0,0,0,False
+604439,Ogre War Plate Boots (Ascended),Basic,Plate,Feet,Open,True,30,30,0,0,30,30,0,3,1,0,0,False
+621039,Silver Full Plate Collar (Ascended),Basic,Plate,Neck,Open,False,22,25,0,0,22,25,0,0,0,0,0,False
+621040,Silver Full Breastplate (Ascended),Basic,Plate,Chest,Open,False,59,50,0,0,59,50,0,0,0,0,0,False
+621045,Silver Full Plate Bracer (Ascended),Basic,Plate,Wrist,Open,False,27,20,0,0,27,20,0,0,1,0,0,False
+621049,Enchanted Elven Chain Coif (Ascended),Basic,Chain,Head,Open,False,19,20,15,8,19,20,15,8,2,0,0,False
+621050,Enchanted Elven Chain Veil (Ascended),Basic,Chain,Face,Open,False,10,15,10,4,10,15,10,4,0,0,0,False
+621051,Enchanted Elven Chain Neckguard (Ascended),Basic,Chain,Neck,Open,False,14,15,10,5,14,15,10,5,0,0,0,False
+621052,Enchanted Elven Chain Tunic (Ascended),Basic,Chain,Chest,Open,False,35,45,35,13,35,45,35,13,4,0,0,False
+621053,Enchanted Elven Chain Mantle (Ascended),Basic,Chain,Shoulders,Open,False,15,15,15,5,15,15,15,5,1,0,0,False
+621054,Enchanted Elven Chain Cape (Ascended),Basic,Chain,Back,Open,False,17,15,15,8,17,15,15,8,1,0,0,False
+621055,Enchanted Elven Chainmail Skirt (Ascended),Basic,Chain,Waist,Open,False,15,20,15,6,15,20,15,6,1,0,0,False
+621056,Enchanted Elven Chainmail Sleeves (Ascended),Basic,Chain,Arms,Open,False,17,20,15,8,17,20,15,8,1,0,0,False
+621057,Enchanted Elven Chainmail Bracelet (Ascended),Basic,Chain,Wrist,Open,True,12,10,10,4,15,25,20,4,2,0,0,False
+621058,Enchanted Elven Chainmail Gloves (Ascended),Basic,Chain,Hands,Open,True,17,15,15,5,17,25,15,5,1,0,0,False
+621059,Enchanted Elven Chainmail Leggings (Ascended),Basic,Chain,Legs,Open,True,19,25,15,8,20,30,15,8,2,0,0,False
+621060,Enchanted Teir`Dal Chain Coif (Ascended),Basic,Unclear,Head,Open,False,19,40,40,8,19,40,40,8,0,0,0,False
+621061,Enchanted Teir`Dal Chain Veil (Ascended),Basic,Chain,Face,Open,False,10,15,10,4,10,15,10,4,0,0,0,False
+621062,Enchanted Teir`Dal Chain Neckguard (Ascended),Basic,Chain,Neck,Open,False,14,15,40,5,14,15,40,5,0,0,0,False
+621063,Enchanted Teir`Dal Chain Tunic (Ascended),Basic,Chain,Chest,Open,False,32,40,40,8,32,40,40,8,4,0,0,False
+621064,Enchanted Teir`Dal Chain Mantle (Ascended),Basic,Chain,Shoulders,Open,False,15,15,40,5,15,15,40,5,1,0,0,False
+621066,Enchanted Teir`Dal Chainmail Skirt (Ascended),Basic,Chain,Waist,Open,False,15,20,15,6,15,20,15,6,1,0,0,False
+621067,Enchanted Teir`Dal Chain Sleeves (Ascended),Basic,Chain,Arms,Open,False,17,20,15,8,17,20,15,8,1,0,0,False
+621068,Enchanted Teir`Dal Chain Bracelet (Ascended),Basic,Chain,Wrist,Open,True,12,10,40,4,12,15,40,4,1,0,0,False
+621069,Enchanted Teir`Dal Chain Gloves (Ascended),Basic,Chain,Hands,Open,True,17,15,40,5,17,25,40,5,1,0,0,False
+621070,Enchanted Teir`Dal Chain Leggings (Ascended),Basic,Chain,Legs,Open,True,19,25,15,8,20,30,15,8,2,0,0,False
+621083,Gold Full Plate Helm (Ascended),Basic,Plate,Head,Open,True,35,35,0,0,35,35,0,3,1,0,0,False
+621084,Gold Full Plate Visor (Ascended),Basic,Plate,Face,Open,True,17,25,0,0,17,25,0,3,1,0,0,False
+621085,Gold Full Plate Collar (Ascended),Basic,Plate,Neck,Open,False,22,25,0,0,22,25,0,0,0,0,0,False
+621086,Gold Full Breastplate (Ascended),Basic,Plate,Chest,Open,False,59,45,0,0,59,45,0,0,0,0,0,False
+621087,Gold Full Plate Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,30,30,0,0,30,30,0,0,0,0,0,False
+621088,Gold Full Splinted Cloak (Ascended),Basic,Plate,Back,Open,False,32,30,0,0,32,30,0,0,0,0,0,False
+621089,Gold Full Plate Girdle (Ascended),Basic,Plate,Waist,Open,False,25,35,0,0,25,35,0,0,1,0,0,False
+621090,Gold Full Plate Vambraces (Ascended),Basic,Plate,Arms,Open,False,33,30,0,0,33,30,0,0,0,0,0,False
+621091,Gold Full Plate Bracer (Ascended),Basic,Plate,Wrist,Open,False,27,20,0,0,27,20,0,0,1,0,0,False
+621092,Gold Full Plate Gauntlets (Ascended),Basic,Plate,Hands,Open,False,32,30,0,0,32,30,0,0,0,0,0,False
+621093,Gold Full Plate Greaves (Ascended),Basic,Plate,Legs,Open,False,42,40,0,0,42,40,0,0,0,0,0,False
+621094,Gold Full Plate Boots (Ascended),Basic,Plate,Feet,Open,True,30,30,0,0,30,30,0,3,1,0,0,False
+621107,Enchanted Full Plate Helm (Ascended),Basic,Plate,Head,Open,True,35,35,0,0,35,35,0,3,1,0,0,False
+621108,Enchanted Full Plate Visor (Ascended),Basic,Plate,Face,Open,True,17,25,0,0,17,25,0,3,1,0,0,False
+621109,Enchanted Full Plate Collar (Ascended),Basic,Plate,Neck,Open,False,22,25,0,0,22,25,0,0,0,0,0,False
+621110,Enchanted Full Breastplate (Ascended),Basic,Plate,Chest,Open,False,59,50,0,0,59,50,0,0,0,0,0,False
+621111,Enchanted Full Plate Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,30,30,0,0,30,30,0,0,0,0,0,False
+621113,Enchanted Full Plate Girdle (Ascended),Basic,Plate,Waist,Open,False,25,35,0,0,25,35,0,0,1,0,0,False
+621114,Enchanted Full Plate Vambraces (Ascended),Basic,Plate,Arms,Open,False,33,30,0,0,33,30,0,0,0,0,0,False
+621115,Enchanted Full Plate Bracers (Ascended),Basic,Plate,Wrist,Open,False,27,20,0,0,27,20,0,0,1,0,0,False
+621116,Enchanted Full Plate Gauntlets (Ascended),Basic,Plate,Hands,Open,False,32,30,0,0,32,30,0,0,0,0,0,False
+621117,Enchanted Full Plate Greaves (Ascended),Basic,Plate,Legs,Open,False,42,40,0,0,42,40,0,0,0,0,0,False
+621135,Enchanted Full Plate Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,30,30,20,0,30,30,20,0,0,0,0,False
+621136,Enchanted Full Splinted Cloak (Ascended),Basic,Plate,Back,Open,False,32,35,20,0,32,35,20,0,0,0,0,False
+621142,Enchanted Full Plate Boots (Ascended),Basic,Plate,Feet,Open,True,30,30,20,0,30,30,20,3,1,0,0,False
+621155,Koada`Dal Mithril Helm (Ascended),Basic,Plate,Head,Open,True,31,40,0,0,31,40,0,3,1,0,0,False
+621156,Koada`Dal Mithril Visor (Ascended),Basic,Plate,Face,Open,True,15,25,0,0,15,25,0,3,1,0,0,False
+621157,Koada`Dal Mithril Collar (Ascended),Basic,Plate,Neck,Open,False,20,40,0,0,20,40,0,0,0,0,0,False
+621158,Koada`Dal Mithril Breastplate (Ascended),Basic,Plate,Chest,Open,False,53,45,0,0,53,45,0,0,0,0,0,False
+621159,Koada`Dal Mithril Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,26,40,0,0,26,40,0,0,0,0,0,False
+621160,Koada`Dal Mithril Cloak (Ascended),Basic,Plate,Back,Open,False,28,30,0,0,28,30,0,0,0,0,0,False
+621161,Koada`Dal Mithril Girdle (Ascended),Basic,Plate,Waist,Open,False,23,35,0,0,23,35,0,0,1,0,0,False
+621162,Koada`Dal Mithril Vambraces (Ascended),Basic,Plate,Arms,Open,False,29,30,0,0,29,30,0,0,0,0,0,False
+621163,Koada`Dal Mithril Bracers (Ascended),Basic,Plate,Wrist,Open,False,23,40,0,0,23,40,0,0,1,0,0,False
+621164,Koada`Dal Mithril Gauntlets (Ascended),Basic,Plate,Hands,Open,False,26,40,0,0,26,40,0,0,0,0,0,False
+621165,Koada`Dal Mithril Greaves (Ascended),Basic,Plate,Legs,Open,False,36,40,0,0,36,40,0,0,0,0,0,False
+621166,Koada`Dal Mithril Boots (Ascended),Basic,Plate,Feet,Open,True,26,40,0,0,26,40,0,3,1,0,0,False
+621179,Cabilis Scale Cap (Ascended),Basic,Scale,Head,Open,True,21,20,0,0,21,20,0,3,2,0,0,False
+621180,Cabilis Scale Mask (Ascended),Basic,Scale,Face,Open,False,12,15,0,0,12,15,0,0,0,0,0,False
+621181,Cabilis Scale Gorget (Ascended),Basic,Scale,Neck,Open,True,14,15,0,0,15,15,0,0,1,0,0,False
+621182,Cabilis Scale Coat (Ascended),Basic,Scale,Chest,Open,True,36,25,0,0,40,25,0,0,3,0,0,False
+621183,Cabilis Scale Mantle (Ascended),Basic,Scale,Shoulders,Open,False,17,15,0,0,17,15,0,0,1,0,0,False
+621184,Cabilis Scale Cape (Ascended),Basic,Scale,Back,Open,False,19,15,0,0,19,15,0,0,0,0,0,False
+621185,Cabilis Scale Belt (Ascended),Basic,Scale,Waist,Open,False,17,20,0,0,17,20,0,0,0,0,0,False
+621186,Cabilis Scale Sleeves (Ascended),Basic,Scale,Arms,Open,True,19,20,0,0,20,20,0,0,2,0,0,False
+621187,Cabilis Scale Bracelet (Ascended),Basic,Scale,Wrist,Open,False,16,10,0,0,16,10,0,0,2,0,0,False
+621188,Cabilis Scale Gloves (Ascended),Basic,Scale,Hands,Open,True,19,15,0,0,20,15,0,0,2,0,0,False
+621189,Cabilis Scale Leggings (Ascended),Basic,Scale,Legs,Open,True,23,25,0,0,28,25,0,0,1,0,0,False
+621190,Cabilis Scale Boots (Ascended),Basic,Scale,Feet,Open,True,19,15,0,0,20,15,0,0,2,0,0,False
+621191,Imbued Cabilis Scale Cap (Ascended),Imbued,Scale,Head,Open,False,31,50,40,0,31,50,40,0,1,0,0,False
+621192,Imbued Cabilis Scale Mask (Ascended),Imbued,Scale,Face,Open,False,17,30,25,0,17,30,25,0,1,0,0,False
+621193,Imbued Cabilis Scale Gorget (Ascended),Imbued,Scale,Neck,Open,False,21,35,30,0,21,35,30,0,0,0,0,False
+621194,Imbued Cabilis Scale Coat (Ascended),Imbued,Scale,Chest,Open,False,49,65,50,0,49,65,50,0,2,0,0,False
+621195,Imbued Cabilis Scale Mantle (Ascended),Imbued,Scale,Shoulders,Open,False,26,40,35,0,26,40,35,0,0,0,0,False
+621196,Imbued Cabilis Scale Cape (Ascended),Imbued,Scale,Back,Open,False,30,45,35,0,30,45,35,0,0,0,0,False
+621197,Imbued Cabilis Scale Belt (Ascended),Imbued,Scale,Waist,Open,False,25,45,40,0,25,45,40,0,1,0,0,False
+621198,Imbued Cabilis Scale Sleeves (Ascended),Imbued,Scale,Arms,Open,False,28,45,35,0,28,45,35,0,1,0,0,False
+621199,Imbued Cabilis Scale Bracelet (Ascended),Imbued,Scale,Wrist,Open,False,22,25,20,0,22,25,20,0,1,0,0,False
+621200,Imbued Cabilis Scale Gloves (Ascended),Imbued,Scale,Hands,Open,False,28,45,35,0,28,45,35,0,1,0,0,False
+621201,Imbued Cabilis Scale Leggings (Ascended),Imbued,Scale,Legs,Open,False,36,60,45,0,36,60,45,0,2,0,0,False
+621202,Imbued Cabilis Scale Boots (Ascended),Imbued,Scale,Feet,Open,False,28,40,35,0,28,40,35,0,1,0,0,False
+621215,Mystic Koada`Dal Mithril Helm (Ascended),Basic,Plate,Head,Open,True,33,35,25,0,33,35,25,3,1,0,0,False
+621216,Mystic Koada`Dal Mithril Visor (Ascended),Basic,Plate,Face,Open,True,17,25,15,0,17,25,15,3,1,0,0,False
+621217,Mystic Koada`Dal Mithril Collar (Ascended),Basic,Plate,Neck,Open,False,22,25,20,0,22,25,20,0,0,0,0,False
+621218,Mystic Koada`Dal Mithril Cuirass (Ascended),Basic,Plate,Chest,Open,False,59,45,0,0,59,45,0,0,0,0,0,False
+621219,Mystic Koada`Dal Mithril Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,28,30,0,0,28,30,0,0,0,0,0,False
+621220,Mystic Koada`Dal Mithril Cloak (Ascended),Basic,Plate,Back,Open,False,32,30,20,0,32,30,20,0,0,0,0,False
+621221,Mystic Koada`Dal Mithril Girdle (Ascended),Basic,Plate,Waist,Open,False,25,35,0,0,25,35,0,0,1,0,0,False
+621224,Mystic Koada`Dal Mithril Gauntlets (Ascended),Basic,Plate,Hands,Open,False,30,30,0,0,30,30,0,0,0,0,0,False
+621225,Mystic Koada`Dal Mithril Greaves (Ascended),Basic,Plate,Legs,Open,False,42,40,0,0,42,40,0,0,0,0,0,False
+621226,Mystic Koada`Dal Mithril Boots (Ascended),Basic,Plate,Feet,Open,True,30,30,0,0,30,30,0,3,1,0,0,False
+621240,Imbued Koada`Dal Mithril Helm (Ascended),Imbued,Plate,Head,Tunare,True,38,60,50,0,39,90,80,6,5,0,0,False
+621241,Imbued Koada`Dal Mithril Visor (Ascended),Imbued,Plate,Face,Tunare,False,21,40,35,0,21,40,35,0,0,0,0,False
+621242,Imbued Koada`Dal Mithril Collar (Ascended),Imbued,Plate,Neck,Tunare,True,26,45,40,0,26,55,40,0,1,0,0,False
+621243,Imbued Koada`Dal Mithril Cuirass (Ascended),Imbued,Plate,Chest,Tunare,False,65,80,65,0,65,80,65,0,0,0,0,False
+621244,Imbued Koada`Dal Mithril Pauldron (Ascended),Imbued,Plate,Shoulders,Tunare,False,33,50,45,0,33,50,45,0,0,0,0,False
+621245,Imbued Koada`Dal Mithril Cloak (Ascended),Imbued,Plate,Back,Tunare,False,37,50,45,0,37,50,45,0,0,0,0,False
+621246,Imbued Koada`Dal Mithril Girdle (Ascended),Imbued,Plate,Waist,Tunare,False,30,60,50,0,30,60,50,0,0,0,0,False
+621247,Imbued Koada`Dal Mithril Vambraces (Ascended),Imbued,Plate,Arms,Tunare,True,37,55,45,0,39,90,80,6,6,0,0,False
+621248,Imbued Koada`Dal Mithril Bracers (Ascended),Imbued,Plate,Wrist,Tunare,True,28,40,40,0,30,90,80,6,4,0,0,False
+621249,Imbued Koada`Dal Mithril Gauntlets (Ascended),Imbued,Plate,Hands,Tunare,True,35,50,45,0,35,90,80,6,4,0,0,False
+621250,Imbued Koada`Dal Mithril Greaves (Ascended),Imbued,Plate,Legs,Tunare,False,48,70,60,0,48,70,60,0,1,0,0,False
+621251,Imbued Koada`Dal Mithril Boots (Ascended),Imbued,Plate,Feet,Tunare,True,35,50,45,0,39,90,80,6,4,0,0,False
+621264,Imbued Ogre War Helm (Ascended),Imbued,Plate,Head,Rallos Zek,True,39,75,60,15,43,90,80,15,3,0,0,False
+621265,Imbued Ogre War Visor (Ascended),Imbued,Plate,Face,Rallos Zek,False,21,40,35,10,21,40,35,10,0,0,0,False
+621267,Imbued Ogre War Breastplate (Ascended),Imbued,Plate,Chest,Rallos Zek,False,65,80,0,20,65,80,0,20,0,0,0,False
+621268,Imbued Ogre War Pauldron (Ascended),Imbued,Plate,Shoulders,Rallos Zek,False,33,50,45,13,33,50,45,13,0,0,0,False
+621269,Imbued Ogre War Cloak (Ascended),Imbued,Plate,Back,Rallos Zek,False,31,50,0,13,31,50,0,13,0,0,0,False
+621270,Imbued Ogre War Girdle (Ascended),Imbued,Plate,Waist,Rallos Zek,False,30,60,0,15,30,60,0,15,0,0,0,False
+621271,Imbued Ogre War Vambraces (Ascended),Imbued,Plate,Arms,Rallos Zek,True,37,55,0,14,43,90,0,14,4,0,0,False
+621272,Imbued Ogre War Bracer (Ascended),Imbued,Plate,Wrist,Rallos Zek,True,28,35,30,8,33,90,80,8,2,0,0,False
+621273,Imbued Ogre War Gauntlets (Ascended),Imbued,Plate,Hands,Rallos Zek,True,35,50,0,13,38,90,0,13,2,0,0,False
+621274,Imbued Ogre War Greaves (Ascended),Imbued,Plate,Legs,Rallos Zek,False,48,70,0,17,48,70,0,17,1,0,0,False
+621275,Imbued Ogre War Boots (Ascended),Imbued,Plate,Feet,Rallos Zek,True,35,50,0,13,42,90,0,13,2,0,0,False
+621290,Enchanted Dwarven Plate Helm (Ascended),Basic,Plate,Head,Open,False,37,40,0,10,37,40,0,10,1,0,0,False
+621291,Enchanted Dwarven Plate Visor (Ascended),Basic,Plate,Face,Open,False,19,25,0,8,19,25,0,8,1,0,0,False
+621292,Enchanted Dwarven Plate Collar (Ascended),Basic,Plate,Neck,Open,False,24,40,0,8,24,40,0,8,0,0,0,False
+621293,Enchanted Dwarven Breastplate (Ascended),Basic,Plate,Chest,Open,False,67,45,0,0,67,45,0,0,0,0,0,False
+621294,Enchanted Dwarven Plate Pauldron (Ascended),Basic,Plate,Shoulders,Open,False,28,40,0,9,28,40,0,9,0,0,0,False
+621296,Enchanted Dwarven Plate Girdle (Ascended),Basic,Plate,Waist,Open,False,25,35,0,10,25,35,0,10,1,0,0,False
+621297,Enchanted Dwarven Plate Vambraces (Ascended),Basic,Plate,Arms,Open,False,37,30,0,9,37,30,0,9,0,0,0,False
+621298,Enchanted Dwarven Plate Bracers (Ascended),Basic,Plate,Wrist,Open,False,29,40,0,0,29,40,0,0,1,0,0,False
+621300,Enchanted Dwarven Plate Greaves (Ascended),Basic,Plate,Legs,Open,False,46,40,0,12,46,40,0,12,0,0,0,False
+621301,Enchanted Dwarven Plate Boots (Ascended),Basic,Plate,Feet,Open,False,34,40,0,9,34,40,0,9,1,0,0,False
+621350,Seafarer Ring Helm (Ascended),Basic,Chain,Head,Open,False,23,20,0,0,23,20,0,0,3,0,0,False
+621353,Seafarer Ring Mail (Ascended),Basic,Chain,Chest,Open,True,40,25,0,0,40,30,0,0,4,0,0,False
+621355,Seafarer Ring Cloak (Ascended),Basic,Chain,Back,Open,False,22,30,0,0,22,30,0,0,1,0,0,False
+621358,Seafarer Ring Bracer (Ascended),Basic,Chain,Wrist,Open,True,18,10,0,0,18,25,0,3,2,0,0,False
+621359,Seafarer Ring Gauntlets (Ascended),Basic,Chain,Hands,Open,True,21,15,0,0,21,25,0,0,1,0,0,False
+621360,Seafarer Ring Leggings (Ascended),Basic,Chain,Legs,Open,True,27,25,0,0,27,30,0,0,2,0,0,False
+621361,Seafarer Ring Boots (Ascended),Basic,Chain,Feet,Open,False,21,15,0,0,21,15,0,0,1,0,0,False
+621362,Dwarven Chain Coif (Ascended),Basic,Chain,Head,Open,False,23,40,0,0,23,40,0,0,3,0,0,False
+621363,Dwarven Chain Veil (Ascended),Basic,Chain,Face,Open,False,12,15,0,0,12,15,0,0,0,0,0,False
+621364,Dwarven Chain Gorget (Ascended),Basic,Chain,Neck,Open,False,14,15,0,0,14,15,0,0,0,0,0,False
+621365,Dwarven Chain Mail (Ascended),Basic,Chain,Chest,Open,False,43,45,0,0,43,45,0,0,4,0,0,False
+621366,Dwarven Chain Mantle (Ascended),Basic,Chain,Shoulders,Open,False,17,15,0,0,17,15,0,0,1,0,0,False
+621369,Dwarven Chain Sleeves (Ascended),Basic,Chain,Arms,Open,False,23,20,0,0,23,20,0,0,1,0,0,False
+621370,Dwarven Chain Bracelet (Ascended),Basic,Chain,Wrist,Open,True,18,40,0,0,18,40,0,3,2,0,0,False
+621371,Dwarven Chain Gloves (Ascended),Basic,Chain,Hands,Open,False,21,40,0,0,21,40,0,0,1,0,0,False
+621372,Dwarven Chain Leggings (Ascended),Basic,Chain,Legs,Open,True,27,25,0,0,27,30,0,0,2,0,0,False
+621373,Dwarven Chain Boots (Ascended),Basic,Chain,Feet,Open,False,21,40,0,0,21,40,0,0,1,0,0,False
+621374,Northman Ring Helm (Ascended),Basic,Chain,Head,Open,False,23,20,0,0,23,20,0,0,3,0,0,False
+621375,Northman Ring Mask (Ascended),Basic,Chain,Face,Open,False,14,15,0,0,14,15,0,0,0,0,0,False
+621376,Northman Ring Gorget (Ascended),Basic,Chain,Neck,Open,False,16,15,0,0,16,15,0,0,0,0,0,False
+621377,Northman Ring Mail (Ascended),Basic,Chain,Chest,Open,True,40,25,0,0,40,30,0,0,4,0,0,False
+621378,Northman Ring Mantle (Ascended),Basic,Chain,Shoulders,Open,False,19,15,0,0,19,15,0,0,1,0,0,False
+621379,Northman Ring Cloak (Ascended),Basic,Chain,Back,Open,False,21,15,0,0,21,15,0,0,1,0,0,False
+621380,Northman Ring Belt (Ascended),Basic,Chain,Waist,Open,False,19,20,0,0,19,20,0,0,1,0,0,False
+621381,Northman Ring Sleeves (Ascended),Basic,Chain,Arms,Open,False,23,20,0,0,23,20,0,0,1,0,0,False
+621382,Northman Ring Bracer (Ascended),Basic,Chain,Wrist,Open,True,18,10,0,0,18,25,0,3,2,0,0,False
+621383,Northman Ring Gauntlets (Ascended),Basic,Chain,Hands,Open,True,21,15,0,0,21,25,0,0,1,0,0,False
+621384,Northman Ring Leggings (Ascended),Basic,Chain,Legs,Open,True,27,25,0,0,27,30,0,0,2,0,0,False
+621385,Northman Ring Boots (Ascended),Basic,Chain,Feet,Open,False,21,15,0,0,21,15,0,0,1,0,0,False
+621386,Ogre Splintmail Helm (Ascended),Basic,Chain,Head,Open,False,23,20,0,0,23,20,0,0,3,0,0,False
+621389,Ogre Splintmail Mail (Ascended),Basic,Chain,Chest,Open,True,40,25,0,0,40,30,0,0,4,0,0,False
+621392,Ogre Splintmail Belt (Ascended),Basic,Chain,Waist,Open,False,19,20,0,0,19,20,0,0,1,0,0,False
+621393,Ogre Splintmail Sleeves (Ascended),Basic,Chain,Arms,Open,False,23,20,0,0,23,20,0,0,1,0,0,False
+621396,Ogre Splintmail Leggings (Ascended),Basic,Chain,Legs,Open,True,27,25,0,0,27,30,0,0,2,0,0,False
+621397,Ogre Splintmail Boots (Ascended),Basic,Chain,Feet,Open,False,21,15,0,0,21,15,0,0,1,0,0,False
+621398,Imbued Northman Ring Helm (Ascended),Imbued,Chain,Head,The Tribunal,True,27,50,40,0,33,90,40,6,1,0,0,False
+621399,Imbued Northman Ring Mask (Ascended),Imbued,Chain,Face,The Tribunal,False,17,30,25,0,17,30,25,0,0,0,0,False
+621400,Imbued Northman Ring Gorget (Ascended),Imbued,Chain,Neck,The Tribunal,False,19,35,30,0,19,35,30,0,0,0,0,False
+621401,Imbued Northman Ring Mail (Ascended),Imbued,Chain,Chest,The Tribunal,False,45,65,50,0,45,65,50,0,0,0,0,False
+621402,Imbued Northman Ring Mantle (Ascended),Imbued,Chain,Shoulders,The Tribunal,False,22,40,35,0,22,40,35,0,0,0,0,False
+621403,Imbued Northman Ring Cloak (Ascended),Imbued,Chain,Back,The Tribunal,False,24,40,35,0,24,40,35,0,0,0,0,False
+621404,Imbued Northman Ring Belt (Ascended),Imbued,Chain,Waist,The Tribunal,False,23,45,40,0,23,45,40,0,0,0,0,False
+621405,Imbued Northman Ring Sleeves (Ascended),Imbued,Chain,Arms,The Tribunal,True,26,40,35,0,33,90,35,6,1,0,0,False
+621406,Imbued Northman Ring Bracer (Ascended),Imbued,Chain,Wrist,The Tribunal,True,20,25,20,0,27,90,20,6,2,0,0,False
+621407,Imbued Northman Ring Gauntlets (Ascended),Imbued,Chain,Hands,The Tribunal,True,24,40,35,0,31,90,35,6,1,0,0,False
+621408,Imbued Northman Ring Leggings (Ascended),Imbued,Chain,Legs,The Tribunal,False,32,60,45,0,32,60,45,0,0,0,0,False
+621409,Imbued Northman Ring Boots (Ascended),Imbued,Chain,Feet,The Tribunal,False,24,40,35,0,24,40,35,0,0,0,0,False
+621410,Ogre Imbued Splint Helm (Ascended),Imbued,Chain,Head,Rallos Zek,True,27,45,0,0,33,90,0,6,1,0,0,False
+621411,Ogre Imbued Splint Mask (Ascended),Imbued,Chain,Face,Rallos Zek,False,17,30,0,0,17,30,0,0,0,0,0,False
+621412,Ogre Imbued Splint Gorget (Ascended),Imbued,Chain,Neck,Rallos Zek,False,19,35,0,0,19,35,0,0,0,0,0,False
+621413,Ogre Imbued Splint Mail (Ascended),Imbued,Chain,Chest,Rallos Zek,False,45,65,0,0,45,65,0,0,0,0,0,False
+621415,Ogre Imbued Splint Cloak (Ascended),Imbued,Chain,Back,Rallos Zek,False,24,40,0,0,24,40,0,0,0,0,0,False
+621418,Ogre Imbued Splint Bracer (Ascended),Imbued,Chain,Wrist,Rallos Zek,True,20,25,0,0,27,90,0,6,2,0,0,False
+621419,Ogre Imbued Splint Gauntlets (Ascended),Imbued,Chain,Hands,Rallos Zek,True,24,40,0,0,31,90,0,6,1,0,0,False
+621420,Ogre Imbued Splint Leggings (Ascended),Imbued,Chain,Legs,Rallos Zek,False,32,50,0,0,32,50,0,0,0,0,0,False
+621421,Ogre Imbued Splint Boots (Ascended),Imbued,Chain,Feet,Rallos Zek,False,24,40,0,0,24,40,0,0,0,0,0,False
+621426,Ogre Imbued Splint Mantle (Ascended),Imbued,Chain,Shoulders,Cazic-Thule,False,22,40,35,0,22,40,35,0,0,0,0,False
+621427,Ogre Imbued Splint Cloak (Ascended),Imbued,Chain,Back,Cazic-Thule,False,24,40,35,0,24,40,35,0,0,0,0,False
+621434,Imbued Dwarven Chain Coif (Ascended),Imbued,Chain,Head,Bristlebane,True,29,45,0,0,33,90,0,6,1,0,0,False
+621435,Imbued Dwarven Chain Veil (Ascended),Imbued,Chain,Face,Bristlebane,False,19,30,0,0,19,30,0,0,0,0,0,False
+621436,Imbued Dwarven Chain Gorget (Ascended),Imbued,Chain,Neck,Bristlebane,False,21,40,0,0,21,40,0,0,0,0,0,False
+621437,Imbued Dwarven Chain Mail (Ascended),Imbued,Chain,Chest,Bristlebane,False,49,65,0,0,49,65,0,0,0,0,0,False
+621438,Imbued Dwarven Chain Mantle (Ascended),Imbued,Chain,Shoulders,Bristlebane,False,24,40,0,0,24,40,0,0,0,0,0,False
+621439,Imbued Dwarven Chain Cloak (Ascended),Imbued,Chain,Back,Bristlebane,False,26,45,0,0,26,45,0,0,0,0,0,False
+621440,Imbued Dwarven Chain Skirt (Ascended),Imbued,Chain,Waist,Bristlebane,False,25,45,0,0,25,45,0,0,0,0,0,False
+621441,Imbued Dwarven Chain Sleeves (Ascended),Imbued,Chain,Arms,Bristlebane,True,28,45,0,0,33,90,0,6,1,0,0,False
+621442,Imbued Dwarven Chain Bracelet (Ascended),Imbued,Chain,Wrist,Bristlebane,True,22,40,0,0,29,90,0,6,2,0,0,False
+621443,Imbued Dwarven Chain Gloves (Ascended),Imbued,Chain,Hands,Bristlebane,True,26,40,0,0,33,90,0,6,1,0,0,False
+621444,Imbued Dwarven Chain Leggings (Ascended),Imbued,Chain,Legs,Bristlebane,False,36,60,0,0,36,60,0,0,0,0,0,False
+621445,Imbued Dwarven Chain Boots (Ascended),Imbued,Chain,Feet,Bristlebane,False,26,40,0,0,26,40,0,0,0,0,0,False
+621458,Imbued Elven Chain Coif (Ascended),Imbued,Chain,Head,Tunare,True,23,50,40,12,23,80,85,12,1,0,0,False
+621459,Imbued Elven Chain Veil (Ascended),Imbued,Chain,Face,Tunare,False,13,30,25,8,13,30,25,8,0,0,0,False
+621460,Imbued Elven Chain Neckguard (Ascended),Imbued,Chain,Neck,Tunare,False,17,35,30,9,17,35,30,9,0,0,0,False
+621461,Imbued Elven Chain Tunic (Ascended),Imbued,Chain,Chest,Tunare,False,37,65,50,16,37,65,50,16,0,0,0,False
+621462,Imbued Elven Chain Mantle (Ascended),Imbued,Chain,Shoulders,Tunare,False,18,40,35,10,18,40,35,10,0,0,0,False
+621463,Imbued Elven Chain Cape (Ascended),Imbued,Chain,Back,Tunare,False,20,45,35,10,20,45,35,10,0,0,0,False
+621464,Imbued Elven Chainmail Skirt (Ascended),Imbued,Chain,Waist,Tunare,False,19,45,40,12,19,45,40,12,0,0,0,False
+621465,Imbued Elven Chainmail Sleeves (Ascended),Imbued,Chain,Arms,Tunare,True,20,45,35,11,20,80,85,11,1,0,0,False
+621466,Imbued Elven Chainmail Bracelet (Ascended),Imbued,Chain,Wrist,Tunare,True,14,25,20,7,14,80,85,7,2,0,0,False
+621467,Imbued Elven Chainmail Gloves (Ascended),Imbued,Chain,Hands,Tunare,True,20,45,35,10,20,80,85,10,1,0,0,False
+621468,Imbued Elven Chainmail Leggings (Ascended),Imbued,Chain,Legs,Tunare,False,24,60,45,14,24,60,45,14,0,0,0,False
+621480,Elven Chainmail Boots (Ascended),Basic,Chain,Feet,Open,False,14,30,0,0,14,30,0,0,1,0,0,False
+621481,Imbued Elven Chainmail Boots (Ascended),Imbued,Chain,Feet,Tunare,True,20,40,35,10,20,80,85,10,1,0,0,False
+621484,Enchanted Elven Chain Boots (Ascended),Basic,Chain,Feet,Open,False,17,15,15,5,17,15,15,5,1,0,0,False
+621485,Enchanted Teir`Dal Chain Boots (Ascended),Basic,Chain,Feet,Open,False,17,15,40,5,17,15,40,5,1,0,0,False
+623384,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Innoruuk,True,36,60,50,0,39,90,85,6,3,0,0,False
+623385,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Innoruuk,False,19,40,35,0,19,40,35,0,0,0,0,False
+623386,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Innoruuk,True,24,45,40,0,24,55,40,0,1,0,0,False
+623387,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Innoruuk,False,61,80,65,0,61,80,65,0,0,0,0,False
+623388,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Innoruuk,False,31,50,45,0,31,50,45,0,0,0,0,False
+623389,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Innoruuk,False,33,50,45,0,33,50,45,0,0,0,0,False
+623390,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Innoruuk,False,28,60,50,0,28,60,50,0,0,0,0,False
+623391,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Innoruuk,True,35,55,45,0,39,90,85,6,5,0,0,False
+623392,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Innoruuk,True,26,35,30,0,30,90,85,6,3,0,0,False
+623393,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Innoruuk,True,33,50,45,0,33,90,85,6,3,0,0,False
+623394,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Innoruuk,True,44,70,60,0,46,70,60,0,1,0,0,False
+623395,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Innoruuk,True,33,50,45,0,39,90,85,6,3,0,0,False
+623396,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Erollisi Marr,True,36,60,50,0,39,90,80,6,5,0,0,False
+623397,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Erollisi Marr,False,19,40,35,0,19,40,35,0,0,0,0,False
+623398,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Erollisi Marr,True,24,45,40,0,24,55,40,0,1,0,0,False
+623399,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Erollisi Marr,False,61,80,65,0,61,80,65,0,0,0,0,False
+623400,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Erollisi Marr,False,31,50,45,0,31,50,45,0,0,0,0,False
+623401,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Erollisi Marr,False,33,50,45,0,33,50,45,0,0,0,0,False
+623402,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Erollisi Marr,False,28,60,50,0,28,60,50,0,0,0,0,False
+623403,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Erollisi Marr,True,35,55,45,0,39,90,80,6,6,0,0,False
+623404,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Erollisi Marr,True,26,35,30,0,30,90,80,6,4,0,0,False
+623405,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Erollisi Marr,True,33,50,45,0,33,90,80,6,4,0,0,False
+623406,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Erollisi Marr,True,44,70,60,0,46,70,60,0,1,0,0,False
+623407,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Erollisi Marr,True,33,50,45,0,39,90,80,6,4,0,0,False
+623408,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Mithaniel Marr,True,36,60,50,15,39,90,80,15,5,0,0,False
+623409,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Mithaniel Marr,False,19,40,35,10,19,40,35,10,0,0,0,False
+623410,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Mithaniel Marr,True,24,45,40,11,24,55,40,11,1,0,0,False
+623411,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Mithaniel Marr,False,61,80,65,20,61,80,65,20,0,0,0,False
+623412,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Mithaniel Marr,False,31,50,45,13,31,50,45,13,0,0,0,False
+623413,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Mithaniel Marr,False,33,50,45,13,33,50,45,13,0,0,0,False
+623414,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Mithaniel Marr,False,28,60,50,15,28,60,50,15,0,0,0,False
+623415,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Mithaniel Marr,True,35,55,45,14,39,90,80,14,6,0,0,False
+623416,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Mithaniel Marr,True,26,35,30,8,30,90,80,8,4,0,0,False
+623417,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Mithaniel Marr,True,33,50,45,13,33,90,80,13,4,0,0,False
+623418,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Mithaniel Marr,True,44,70,60,17,46,70,60,17,1,0,0,False
+623419,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Mithaniel Marr,True,33,50,45,13,39,90,80,13,4,0,0,False
+623420,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Karana,True,36,60,50,0,39,90,80,6,5,0,0,False
+623421,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Karana,False,19,40,35,0,19,40,35,0,0,0,0,False
+623422,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Karana,True,24,45,40,0,24,55,40,0,1,0,0,False
+623423,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Karana,False,61,80,65,0,61,80,65,0,0,0,0,False
+623424,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Karana,False,31,50,45,0,31,50,45,0,0,0,0,False
+623425,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Karana,False,33,50,45,0,33,50,45,0,0,0,0,False
+623426,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Karana,False,28,60,50,0,28,60,50,0,0,0,0,False
+623427,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Karana,True,35,55,45,0,39,90,80,6,6,0,0,False
+623428,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Karana,True,26,35,30,0,30,90,80,6,4,0,0,False
+623429,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Karana,True,33,50,45,0,33,90,80,6,4,0,0,False
+623430,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Karana,True,44,70,60,0,46,70,60,0,1,0,0,False
+623431,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Karana,True,33,50,45,0,39,90,80,6,4,0,0,False
+623432,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Bertoxxulous,True,36,60,50,0,39,90,85,6,3,0,0,False
+623433,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Bertoxxulous,False,19,40,35,0,19,40,35,0,0,0,0,False
+623434,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Bertoxxulous,True,24,45,40,0,24,55,40,0,1,0,0,False
+623435,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Bertoxxulous,False,61,80,65,0,61,80,65,0,0,0,0,False
+623436,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Bertoxxulous,False,31,50,45,0,31,50,45,0,0,0,0,False
+623437,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Bertoxxulous,False,33,50,45,0,33,50,45,0,0,0,0,False
+623438,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Bertoxxulous,False,28,60,50,0,28,60,50,0,0,0,0,False
+623439,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Bertoxxulous,True,35,55,45,0,39,90,85,6,5,0,0,False
+623440,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Bertoxxulous,True,26,35,30,0,30,90,85,6,3,0,0,False
+623441,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Bertoxxulous,True,33,50,45,0,33,90,85,6,3,0,0,False
+623442,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Bertoxxulous,True,44,70,60,0,46,70,60,0,1,0,0,False
+623443,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Bertoxxulous,True,33,50,45,0,39,90,85,6,3,0,0,False
+623444,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Rodcet Nife,True,36,60,50,0,39,90,80,6,5,0,0,False
+623445,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Rodcet Nife,False,19,40,35,0,19,40,35,0,0,0,0,False
+623446,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Rodcet Nife,True,24,45,40,0,24,55,40,0,1,0,0,False
+623447,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Rodcet Nife,False,61,80,65,0,61,80,65,0,0,0,0,False
+623448,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Rodcet Nife,False,31,50,45,0,31,50,45,0,0,0,0,False
+623449,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Rodcet Nife,False,33,50,45,0,33,50,45,0,0,0,0,False
+623450,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Rodcet Nife,False,28,60,50,0,28,60,50,0,0,0,0,False
+623451,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Rodcet Nife,True,35,55,45,0,39,90,80,6,6,0,0,False
+623452,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Rodcet Nife,True,26,35,30,0,30,90,80,6,4,0,0,False
+623453,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Rodcet Nife,True,33,50,45,0,33,90,80,6,4,0,0,False
+623454,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Rodcet Nife,True,44,70,60,0,46,70,60,0,1,0,0,False
+623455,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Rodcet Nife,True,33,50,45,0,39,90,80,6,4,0,0,False
+623456,Imbued Field Plate Helm (Ascended),Imbued,Plate,Head,Rallos Zek,True,36,60,0,0,43,90,0,6,3,0,0,False
+623457,Imbued Field Plate Visor (Ascended),Imbued,Plate,Face,Rallos Zek,False,19,40,0,0,19,40,0,0,0,0,0,False
+623458,Imbued Field Plate Collar (Ascended),Imbued,Plate,Neck,Rallos Zek,True,24,45,0,0,24,55,0,0,1,0,0,False
+623459,Imbued Field Breastplate (Ascended),Imbued,Plate,Chest,Rallos Zek,False,61,80,0,0,61,80,0,0,0,0,0,False
+623460,Imbued Field Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Rallos Zek,False,31,50,0,0,31,50,0,0,0,0,0,False
+623461,Imbued Field Plate Cloak (Ascended),Imbued,Plate,Back,Rallos Zek,False,33,50,0,0,33,50,0,0,0,0,0,False
+623462,Imbued Field Plate Girdle (Ascended),Imbued,Plate,Waist,Rallos Zek,False,28,60,0,0,28,60,0,0,0,0,0,False
+623463,Imbued Field Plate Vambraces (Ascended),Imbued,Plate,Arms,Rallos Zek,True,35,55,0,0,42,90,0,6,4,0,0,False
+623464,Imbued Field Plate Bracers (Ascended),Imbued,Plate,Wrist,Rallos Zek,True,26,35,0,0,33,90,0,6,2,0,0,False
+623465,Imbued Field Plate Gauntlets (Ascended),Imbued,Plate,Hands,Rallos Zek,True,33,50,0,0,38,90,0,6,2,0,0,False
+623466,Imbued Field Plate Greaves (Ascended),Imbued,Plate,Legs,Rallos Zek,True,44,70,0,0,46,70,0,0,1,0,0,False
+623467,Imbued Field Plate Boots (Ascended),Imbued,Plate,Feet,Rallos Zek,True,33,50,0,0,40,90,0,6,2,0,0,False
+623468,Imbued Dwarven Plate Helm (Ascended),Imbued,Plate,Head,Brell Serilis,True,38,60,50,0,39,90,85,6,3,0,0,False
+623469,Imbued Dwarven Plate Visor (Ascended),Imbued,Plate,Face,Brell Serilis,False,21,40,35,0,21,40,35,0,0,0,0,False
+623470,Imbued Dwarven Plate Collar (Ascended),Imbued,Plate,Neck,Brell Serilis,True,26,45,40,0,26,55,40,0,1,0,0,False
+623471,Imbued Dwarven Breastplate (Ascended),Imbued,Plate,Chest,Brell Serilis,False,62,100,80,0,62,100,80,0,0,0,0,False
+623472,Imbued Dwarven Plate Pauldron (Ascended),Imbued,Plate,Shoulders,Brell Serilis,False,33,50,45,0,33,50,45,0,0,0,0,False
+623473,Imbued Dwarven Splinted Cloak (Ascended),Imbued,Plate,Back,Brell Serilis,False,31,50,45,0,31,50,45,0,0,0,0,False
+623474,Imbued Dwarven Plate Girdle (Ascended),Imbued,Plate,Waist,Brell Serilis,False,27,50,40,0,27,50,40,0,0,0,0,False
+623475,Imbued Dwarven Plate Vambraces (Ascended),Imbued,Plate,Arms,Brell Serilis,True,33,55,45,0,39,90,85,6,5,0,0,False
+623478,Imbued Dwarven Plate Greaves (Ascended),Imbued,Plate,Legs,Brell Serilis,True,44,70,60,0,46,70,60,0,1,0,0,False
+623479,Imbued Dwarven Plate Boots (Ascended),Imbued,Plate,Feet,Brell Serilis,True,33,50,45,0,39,90,85,6,3,0,0,False
+623616,Teir`Dal Sovereign Boots (Ascended),Mastercrafted,Chain,Feet,Open,False,19,85,70,0,19,85,70,0,0,0,0,False
+623627,Dark Prince Sovereign Veil (Ascended),Mastercrafted,Chain,Face,Innoruuk,False,14,65,60,0,14,65,60,0,0,0,0,False
+623628,Dark Prince Sovereign Neckguard (Ascended),Mastercrafted,Chain,Neck,Innoruuk,False,10,75,65,0,10,75,65,0,0,0,0,False
+623629,Dark Prince Sovereign Boots (Ascended),Mastercrafted,Chain,Feet,Innoruuk,False,19,85,70,0,19,85,70,0,0,0,0,False
+623630,Dark Prince Sovereign Bracelet (Ascended),Mastercrafted,Chain,Wrist,Innoruuk,False,15,60,60,10,15,60,60,10,0,0,0,False
+623631,Dark Prince Sovereign Coif (Ascended),Mastercrafted,Chain,Head,Innoruuk,False,20,100,85,0,20,100,85,0,0,0,0,False
+623632,Dark Prince Sovereign Mantle (Ascended),Mastercrafted,Chain,Shoulders,Innoruuk,False,17,85,70,0,17,85,70,0,0,0,0,False
+623633,Dark Prince Sovereign Skirt (Ascended),Mastercrafted,Chain,Waist,Innoruuk,False,13,100,85,0,13,100,85,0,0,0,0,False
+623634,Dark Prince Sovereign Sleeves (Ascended),Mastercrafted,Chain,Arms,Innoruuk,False,19,90,75,0,19,90,75,0,0,0,0,False
+623635,Dark Prince Sovereign Gloves (Ascended),Mastercrafted,Chain,Hands,Innoruuk,False,17,85,70,0,17,85,70,0,0,0,0,False
+623636,Dark Prince Sovereign Tunic (Ascended),Mastercrafted,Chain,Chest,Innoruuk,False,38,130,110,0,38,130,110,0,0,0,0,False
+623637,Dark Prince Sovereign Cape (Ascended),Mastercrafted,Chain,Back,Innoruuk,False,21,85,80,0,21,85,80,0,0,0,0,False
+623638,Dark Prince Sovereign Leggings (Ascended),Mastercrafted,Chain,Legs,Innoruuk,False,27,115,100,0,27,115,100,0,0,0,0,False
+623641,Teir`Dal Regent Visor (Ascended),Mastercrafted,Plate,Face,Open,False,28,65,60,0,28,65,60,0,0,0,0,False
+623642,Teir`Dal Regent Collar (Ascended),Mastercrafted,Plate,Neck,Open,False,33,75,65,0,33,75,65,0,0,0,0,False
+623643,Teir`Dal Regent Boots (Ascended),Mastercrafted,Plate,Feet,Open,True,65,85,70,0,52,135,90,0,1,0,0,False
+623644,Teir`Dal Regent Bracer (Ascended),Mastercrafted,Plate,Wrist,Open,True,53,60,60,10,42,135,90,10,1,0,0,False
+623645,Teir`Dal Regent Helm (Ascended),Mastercrafted,Plate,Head,Open,True,56,100,85,0,45,135,90,0,1,0,0,False
+623646,Teir`Dal Regent Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Open,False,45,85,70,0,45,85,70,0,0,0,0,False
+623647,Teir`Dal Regent Girdle (Ascended),Mastercrafted,Plate,Waist,Open,False,44,100,85,0,44,100,85,0,0,0,0,False
+623648,Teir`Dal Regent Vambraces (Ascended),Mastercrafted,Plate,Arms,Open,False,57,90,75,0,57,90,75,0,0,0,0,False
+623649,Teir`Dal Regent Gauntlets (Ascended),Mastercrafted,Plate,Hands,Open,True,53,85,70,0,53,130,130,10,1,0,0,False
+623650,Teir`Dal Regent Breastplate (Ascended),Mastercrafted,Plate,Chest,Open,True,110,130,110,0,88,155,110,0,1,3,0,False
+623651,Teir`Dal Regent Cloak (Ascended),Mastercrafted,Plate,Back,Open,False,37,85,80,0,37,85,80,0,0,0,0,False
+623652,Teir`Dal Regent Greaves (Ascended),Mastercrafted,Plate,Legs,Open,True,87,115,100,0,70,125,120,10,3,0,0,False
+623665,Artificer's Ringmail Veil (Ascended),Mastercrafted,Chain,Face,The Tribunal,False,23,60,60,0,23,60,60,0,0,0,0,False
+623666,Artificer's Ringmail Neckguard (Ascended),Mastercrafted,Chain,Neck,The Tribunal,False,25,70,60,0,25,70,60,0,0,0,0,False
+623667,Artificer's Ringmail Boots (Ascended),Mastercrafted,Chain,Feet,The Tribunal,False,35,75,70,0,35,75,70,0,0,0,0,False
+623668,Artificer's Ringmail Bracer (Ascended),Mastercrafted,Chain,Wrist,The Tribunal,False,27,60,60,10,27,60,60,10,1,0,0,False
+623669,Artificer's Ringmail Coif (Ascended),Mastercrafted,Chain,Head,The Tribunal,False,38,90,80,0,38,90,80,0,0,0,0,False
+623670,Artificer's Ringmail Mantle (Ascended),Mastercrafted,Chain,Shoulders,The Tribunal,False,33,75,70,0,33,75,70,0,0,0,0,False
+623671,Artificer's Ringmail Skirt (Ascended),Mastercrafted,Chain,Waist,The Tribunal,False,34,90,80,0,34,90,80,0,0,0,0,False
+623672,Artificer's Ringmail Sleeves (Ascended),Mastercrafted,Chain,Arms,The Tribunal,False,36,80,70,0,36,80,70,0,0,0,0,False
+623673,Artificer's Ringmail Gloves (Ascended),Mastercrafted,Chain,Hands,The Tribunal,True,27,75,70,0,27,75,70,8,1,0,0,False
+623674,Artificer's Ringmail Tunic (Ascended),Mastercrafted,Chain,Chest,The Tribunal,True,65,115,105,0,69,155,115,10,1,1,0,False
+623675,Artificer's Ringmail Cape (Ascended),Mastercrafted,Chain,Back,The Tribunal,False,31,80,80,0,31,80,80,0,0,0,0,False
+623676,Artificer's Ringmail Leggings (Ascended),Mastercrafted,Chain,Legs,The Tribunal,True,49,105,90,0,56,135,90,10,1,0,0,False
+623681,Helanic Tundra Visor (Ascended),Mastercrafted,Plate,Face,The Tribunal,False,28,120,0,0,28,120,0,0,0,0,0,False
+623682,Helanic Tundra Collar (Ascended),Mastercrafted,Plate,Neck,The Tribunal,False,33,100,0,0,33,100,0,0,0,0,0,False
+623683,Helanic Tundra Boots (Ascended),Mastercrafted,Plate,Feet,The Tribunal,True,65,120,0,0,52,135,0,0,1,0,0,False
+623684,Helanic Tundra Bracer (Ascended),Mastercrafted,Plate,Wrist,The Tribunal,True,53,100,0,10,42,135,0,10,1,0,0,False
+623685,Helanic Tundra Helm (Ascended),Mastercrafted,Plate,Head,The Tribunal,True,56,120,85,0,45,135,85,0,1,0,0,False
+623686,Helanic Tundra Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,The Tribunal,False,45,120,0,0,45,120,0,0,0,0,0,False
+623687,Helanic Tundra Girdle (Ascended),Mastercrafted,Plate,Waist,The Tribunal,False,44,160,85,0,44,160,85,0,0,0,0,False
+623688,Helanic Tundra Vambraces (Ascended),Mastercrafted,Plate,Arms,The Tribunal,False,57,120,0,0,57,120,0,0,0,0,0,False
+623689,Helanic Tundra Gauntlets (Ascended),Mastercrafted,Plate,Hands,The Tribunal,False,53,100,0,0,53,100,0,0,0,0,0,False
+623690,Helanic Tundra Breastplate (Ascended),Mastercrafted,Plate,Chest,The Tribunal,False,110,160,0,0,110,160,0,0,1,2,0,False
+623691,Helanic Tundra Cloak (Ascended),Mastercrafted,Plate,Back,The Tribunal,False,37,160,70,0,37,160,70,0,0,0,0,False
+623692,Helanic Tundra Greaves (Ascended),Mastercrafted,Plate,Legs,The Tribunal,True,87,160,0,0,87,160,0,10,2,0,0,False
+623693,Black Lace-Boned Mask (Ascended),Mastercrafted,Leather,Face,The Tribunal,False,19,60,60,0,19,60,60,0,0,0,0,False
+623694,Black Lace-Boned Gorget (Ascended),Mastercrafted,Leather,Neck,The Tribunal,False,15,70,60,0,15,70,60,0,0,0,0,False
+623695,Black Lace-Boned Boots (Ascended),Mastercrafted,Leather,Feet,The Tribunal,False,23,85,70,0,23,85,70,0,0,0,0,False
+623696,Black Lace-Boned Wristguard (Ascended),Mastercrafted,Leather,Wrist,The Tribunal,False,20,60,60,10,20,60,60,10,0,0,0,False
+623697,Black Lace-Boned Skullcap (Ascended),Mastercrafted,Leather,Head,The Tribunal,False,22,90,80,0,22,90,80,0,0,0,0,False
+623698,Black Lace-Boned Shoulderpads (Ascended),Mastercrafted,Leather,Shoulders,The Tribunal,False,19,75,70,0,19,75,70,0,0,0,0,False
+623699,Black Lace-Boned Belt (Ascended),Mastercrafted,Leather,Waist,The Tribunal,False,24,90,80,0,24,90,80,0,0,0,0,False
+623700,Black Lace-Boned Sleeves (Ascended),Mastercrafted,Leather,Arms,The Tribunal,False,27,90,75,0,27,90,75,0,0,0,0,False
+623701,Black Lace-Boned Gloves (Ascended),Mastercrafted,Leather,Hands,The Tribunal,False,21,75,70,0,21,75,70,0,0,0,0,False
+623702,Black Lace-Boned Tunic (Ascended),Mastercrafted,Leather,Chest,The Tribunal,False,50,130,110,0,50,130,110,0,0,0,0,False
+623703,Black Lace-Boned Cloak (Ascended),Mastercrafted,Leather,Back,The Tribunal,False,25,80,80,0,25,80,80,0,0,0,0,False
+623704,Black Lace-Boned Pants (Ascended),Mastercrafted,Leather,Legs,The Tribunal,True,37,115,100,0,37,150,100,10,1,0,0,False
+623705,Brellium Chainmail Veil (Ascended),Mastercrafted,Chain,Face,Open,False,23,60,60,0,23,60,60,0,0,0,0,False
+623706,Brellium Chainmail Neckguard (Ascended),Mastercrafted,Chain,Neck,Open,False,25,70,60,0,25,70,60,0,0,0,0,False
+623707,Brellium Chainmail Boots (Ascended),Mastercrafted,Chain,Feet,Open,False,35,75,70,0,35,75,70,0,0,0,0,False
+623708,Brellium Chainmail Bracer (Ascended),Mastercrafted,Chain,Wrist,Open,False,27,60,60,10,27,60,60,10,1,0,0,False
+623709,Brellium Chainmail Coif (Ascended),Mastercrafted,Chain,Head,Open,False,38,90,80,0,38,90,80,0,0,0,0,False
+623710,Brellium Chainmail Mantle (Ascended),Mastercrafted,Chain,Shoulders,Open,False,33,75,70,0,33,75,70,0,0,0,0,False
+623711,Brellium Chainmail Skirt (Ascended),Mastercrafted,Chain,Waist,Open,False,34,90,80,0,34,90,80,0,0,0,0,False
+623712,Brellium Chainmail Sleeves (Ascended),Mastercrafted,Chain,Arms,Open,False,36,80,70,0,36,80,70,0,0,0,0,False
+623713,Brellium Chainmail Gloves (Ascended),Mastercrafted,Chain,Hands,Open,True,27,75,70,0,27,75,70,8,1,0,0,False
+623714,Brellium Chainmail Tunic (Ascended),Mastercrafted,Chain,Chest,Open,True,65,115,105,0,69,155,115,10,1,1,0,False
+623715,Brellium Chainmail Cape (Ascended),Mastercrafted,Chain,Back,Open,False,31,80,80,0,31,80,80,0,0,0,0,False
+623716,Brellium Chainmail Leggings (Ascended),Mastercrafted,Chain,Legs,Open,True,49,105,90,0,56,135,90,10,1,0,0,False
+623718,Underfoot Chainmail Veil (Ascended),Mastercrafted,Chain,Face,Brell Serilis,False,23,60,0,0,23,60,0,0,0,0,0,False
+623719,Underfoot Chainmail Neckguard (Ascended),Mastercrafted,Chain,Neck,Brell Serilis,False,25,70,0,0,25,70,0,0,0,0,0,False
+623720,Underfoot Chainmail Boots (Ascended),Mastercrafted,Chain,Feet,Brell Serilis,False,35,75,0,0,35,75,0,0,0,0,0,False
+623721,Underfoot Chainmail Bracer (Ascended),Mastercrafted,Chain,Wrist,Brell Serilis,False,27,110,0,10,27,110,0,10,1,0,0,False
+623722,Underfoot Chainmail Coif (Ascended),Mastercrafted,Chain,Head,Brell Serilis,False,40,100,0,0,40,100,0,0,0,0,0,False
+623723,Underfoot Chainmail Mantle (Ascended),Mastercrafted,Chain,Shoulders,Brell Serilis,False,33,75,0,0,33,75,0,0,0,0,0,False
+623724,Underfoot Chainmail Skirt (Ascended),Mastercrafted,Chain,Waist,Brell Serilis,False,34,90,80,0,34,90,80,0,0,0,0,False
+623725,Underfoot Chainmail Sleeves (Ascended),Mastercrafted,Chain,Arms,Brell Serilis,False,36,80,0,0,36,80,0,0,0,0,0,False
+623726,Underfoot Chainmail Gloves (Ascended),Mastercrafted,Chain,Hands,Brell Serilis,True,27,75,0,0,27,75,0,8,1,0,0,False
+623727,Underfoot Chainmail Tunic (Ascended),Mastercrafted,Chain,Chest,Brell Serilis,True,68,130,0,0,69,155,0,10,1,0,0,False
+623728,Underfoot Chainmail Cape (Ascended),Mastercrafted,Chain,Back,Brell Serilis,False,31,80,0,0,31,80,0,0,0,0,0,False
+623729,Underfoot Chainmail Leggings (Ascended),Mastercrafted,Chain,Legs,Brell Serilis,False,49,105,0,0,49,105,0,0,0,0,0,False
+623730,Mischievous Chainmail Veil (Ascended),Mastercrafted,Chain,Face,Bristlebane,False,23,60,0,0,23,60,0,0,0,0,0,False
+623731,Mischievous Chainmail Neckguard (Ascended),Mastercrafted,Chain,Neck,Bristlebane,False,25,70,0,0,25,70,0,0,0,0,0,False
+623732,Mischievous Chainmail Boots (Ascended),Mastercrafted,Chain,Feet,Bristlebane,False,35,75,0,0,35,75,0,0,0,0,0,False
+623733,Mischievous Chainmail Bracer (Ascended),Mastercrafted,Chain,Wrist,Bristlebane,False,26,60,0,10,26,60,0,10,1,0,0,False
+623734,Mischievous Chainmail Coif (Ascended),Mastercrafted,Chain,Head,Bristlebane,False,38,90,0,0,38,90,0,0,0,0,0,False
+623735,Mischievous Chainmail Mantle (Ascended),Mastercrafted,Chain,Shoulders,Bristlebane,False,33,75,0,0,33,75,0,0,0,0,0,False
+623736,Mischievous Chainmail Skirt (Ascended),Mastercrafted,Chain,Waist,Bristlebane,False,34,90,0,0,34,90,0,0,0,0,0,False
+623737,Mischievous Chainmail Sleeves (Ascended),Mastercrafted,Chain,Arms,Bristlebane,False,36,80,0,0,36,80,0,0,0,0,0,False
+623738,Mischievous Chainmail Gloves (Ascended),Mastercrafted,Chain,Hands,Bristlebane,True,27,75,0,0,27,75,0,8,1,0,0,False
+623739,Mischievous Chainmail Tunic (Ascended),Mastercrafted,Chain,Chest,Bristlebane,True,65,115,0,0,69,155,0,10,1,0,0,False
+623740,Mischievous Chainmail Cape (Ascended),Mastercrafted,Chain,Back,Bristlebane,False,31,80,0,0,31,80,0,0,0,0,0,False
+623741,Mischievous Chainmail Leggings (Ascended),Mastercrafted,Chain,Legs,Bristlebane,False,49,105,0,0,49,105,0,0,0,0,0,False
+623742,Brellium Platemail Visor (Ascended),Mastercrafted,Plate,Face,Open,False,27,60,60,0,27,60,60,0,0,0,0,False
+623743,Brellium Platemail Collar (Ascended),Mastercrafted,Plate,Neck,Open,False,33,75,65,0,33,75,65,0,0,0,0,False
+623744,Brellium Platemail Boots (Ascended),Mastercrafted,Plate,Feet,Open,True,63,75,70,0,50,135,90,0,1,0,0,False
+623745,Brellium Platemail Bracer (Ascended),Mastercrafted,Plate,Wrist,Open,True,53,60,60,10,42,135,90,10,1,0,0,False
+623746,Brellium Platemail Helm (Ascended),Mastercrafted,Plate,Head,Open,True,54,90,80,0,43,135,90,0,1,0,0,False
+623747,Brellium Platemail Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Open,False,45,85,70,0,45,85,70,0,0,0,0,False
+623748,Brellium Platemail Girdle (Ascended),Mastercrafted,Plate,Waist,Open,False,42,90,80,0,42,90,80,0,0,0,0,False
+623749,Brellium Platemail Vambraces (Ascended),Mastercrafted,Plate,Arms,Open,False,57,90,75,0,57,90,75,0,0,0,0,False
+623751,Brellium Platemail Breastplate (Ascended),Mastercrafted,Plate,Chest,Open,True,107,115,105,0,86,155,105,0,1,4,0,False
+623752,Brellium Platemail Cloak (Ascended),Mastercrafted,Plate,Back,Open,False,35,80,80,0,35,80,80,0,0,0,0,False
+623753,Brellium Platemail Greaves (Ascended),Mastercrafted,Plate,Legs,Open,True,87,115,100,0,70,130,105,10,4,0,0,False
+623755,Underfoot Platemail Visor (Ascended),Mastercrafted,Plate,Face,Brell Serilis,False,27,60,60,0,27,60,60,0,0,0,0,False
+623756,Underfoot Platemail Collar (Ascended),Mastercrafted,Plate,Neck,Brell Serilis,False,31,70,60,0,31,70,60,0,0,0,0,False
+623757,Underfoot Platemail Boots (Ascended),Mastercrafted,Plate,Feet,Brell Serilis,True,65,85,70,0,52,135,70,0,1,0,0,False
+623758,Underfoot Platemail Bracer (Ascended),Mastercrafted,Plate,Wrist,Brell Serilis,True,53,60,60,10,42,135,90,10,1,0,0,False
+623759,Underfoot Platemail Helm (Ascended),Mastercrafted,Plate,Head,Brell Serilis,True,56,100,85,0,45,135,85,0,1,0,0,False
+623760,Underfoot Platemail Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Brell Serilis,False,45,85,70,0,45,85,70,0,0,0,0,False
+623761,Underfoot Platemail Girdle (Ascended),Mastercrafted,Plate,Waist,Brell Serilis,False,42,90,80,0,42,90,80,0,0,0,0,False
+623762,Underfoot Platemail Vambraces (Ascended),Mastercrafted,Plate,Arms,Brell Serilis,False,57,90,75,0,57,90,75,0,0,0,0,False
+623764,Underfoot Platemail Breastplate (Ascended),Mastercrafted,Plate,Chest,Brell Serilis,True,110,130,110,0,88,155,110,0,1,3,0,False
+623765,Underfoot Platemail Cloak (Ascended),Mastercrafted,Plate,Back,Brell Serilis,False,35,80,80,0,35,80,80,0,0,0,0,False
+623766,Underfoot Platemail Greaves (Ascended),Mastercrafted,Plate,Legs,Brell Serilis,True,87,115,100,0,70,130,120,10,3,0,0,False
+623767,Mischievous Platemail Visor (Ascended),Mastercrafted,Plate,Face,Bristlebane,False,27,60,60,0,27,60,60,0,0,0,0,False
+623768,Mischievous Platemail Collar (Ascended),Mastercrafted,Plate,Neck,Bristlebane,False,31,70,60,0,31,70,60,0,0,0,0,False
+623769,Mischievous Platemail Boots (Ascended),Mastercrafted,Plate,Feet,Bristlebane,False,63,75,70,0,63,75,70,0,0,0,0,False
+623770,Mischievous Platemail Bracer (Ascended),Mastercrafted,Plate,Wrist,Bristlebane,True,53,60,60,10,42,135,90,10,1,0,0,False
+623771,Mischievous Platemail Helm (Ascended),Mastercrafted,Plate,Head,Bristlebane,False,54,90,80,0,54,90,80,0,0,0,0,False
+623772,Mischievous Platemail Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Bristlebane,False,43,75,70,0,43,75,70,0,0,0,0,False
+623773,Mischievous Platemail Girdle (Ascended),Mastercrafted,Plate,Waist,Bristlebane,False,42,90,80,0,42,90,80,0,0,0,0,False
+623774,Mischievous Platemail Vambraces (Ascended),Mastercrafted,Plate,Arms,Bristlebane,False,56,80,70,0,56,80,70,0,0,0,0,False
+623776,Mischievous Platemail Breastplate (Ascended),Mastercrafted,Plate,Chest,Bristlebane,False,107,115,105,0,107,115,105,0,0,1,0,False
+623777,Mischievous Platemail Cloak (Ascended),Mastercrafted,Plate,Back,Bristlebane,False,35,80,80,0,35,80,80,0,0,0,0,False
+623778,Mischievous Platemail Greaves (Ascended),Mastercrafted,Plate,Legs,Bristlebane,True,85,105,90,0,68,120,130,10,1,0,0,False
+623779,Artkeeper's Mithril Veil (Ascended),Mastercrafted,Chain,Face,Open,False,13,60,60,0,13,60,60,0,0,0,0,False
+623780,Artkeeper's Mithril Neckguard (Ascended),Mastercrafted,Chain,Neck,Open,False,9,70,60,0,9,70,60,0,0,0,0,False
+623781,Artkeeper's Mithril Boots (Ascended),Mastercrafted,Chain,Feet,Open,False,17,75,70,0,17,75,70,0,0,0,0,False
+623782,Artkeeper's Mithril Bracelet (Ascended),Mastercrafted,Chain,Wrist,Open,False,14,60,60,10,14,60,60,10,0,0,0,False
+623783,Artkeeper's Mithril Coif (Ascended),Mastercrafted,Chain,Head,Open,False,18,90,80,0,18,90,80,0,0,0,0,False
+623784,Artkeeper's Mithril Mantle (Ascended),Mastercrafted,Chain,Shoulders,Open,False,15,75,70,0,15,75,70,0,0,0,0,False
+623785,Artkeeper's Mithril Skirt (Ascended),Mastercrafted,Chain,Waist,Open,False,12,90,80,0,12,90,80,0,0,0,0,False
+623786,Artkeeper's Mithril Sleeves (Ascended),Mastercrafted,Chain,Arms,Open,False,18,80,70,0,18,80,70,0,0,0,0,False
+623787,Artkeeper's Mithril Gloves (Ascended),Mastercrafted,Chain,Hands,Open,False,15,75,70,0,15,75,70,0,0,0,0,False
+623788,Artkeeper's Mithril Tunic (Ascended),Mastercrafted,Chain,Chest,Open,False,35,115,105,0,35,115,105,0,0,0,0,False
+623789,Artkeeper's Mithril Cape (Ascended),Mastercrafted,Chain,Back,Open,False,19,80,80,0,19,80,80,0,0,0,0,False
+623790,Artkeeper's Mithril Leggings (Ascended),Mastercrafted,Chain,Legs,Open,False,25,105,90,0,25,105,90,0,0,0,0,False
+623792,Blessed Artkeeper's Veil (Ascended),Mastercrafted,Chain,Face,Tunare,False,14,65,60,0,14,65,60,0,0,0,0,False
+623793,Blessed Artkeeper's Neckguard (Ascended),Mastercrafted,Chain,Neck,Tunare,False,10,75,65,0,10,75,65,0,0,0,0,False
+623794,Blessed Artkeeper's Boots (Ascended),Mastercrafted,Chain,Feet,Tunare,False,19,85,70,0,19,85,70,0,0,0,0,False
+623795,Blessed Artkeeper's Bracelet (Ascended),Mastercrafted,Chain,Wrist,Tunare,False,15,60,60,10,15,60,60,10,0,0,0,False
+623796,Blessed Artkeeper's Coif (Ascended),Mastercrafted,Chain,Head,Tunare,False,20,100,85,0,20,100,85,0,0,0,0,False
+623797,Blessed Artkeeper's Mantle (Ascended),Mastercrafted,Chain,Shoulders,Tunare,False,15,75,70,0,15,75,70,0,0,0,0,False
+623798,Blessed Artkeeper's Skirt (Ascended),Mastercrafted,Chain,Waist,Tunare,False,12,90,80,0,12,90,80,0,0,0,0,False
+623799,Blessed Artkeeper's Sleeves (Ascended),Mastercrafted,Chain,Arms,Tunare,False,19,90,75,0,19,90,75,0,0,0,0,False
+623800,Blessed Artkeeper's Gloves (Ascended),Mastercrafted,Chain,Hands,Tunare,False,17,85,70,0,17,85,70,0,0,0,0,False
+623801,Blessed Artkeeper's Tunic (Ascended),Mastercrafted,Chain,Chest,Tunare,False,38,130,110,0,38,130,110,0,0,0,0,False
+623802,Blessed Artkeeper's Cape (Ascended),Mastercrafted,Chain,Back,Tunare,False,21,85,80,0,21,85,80,0,0,0,0,False
+623803,Blessed Artkeeper's Leggings (Ascended),Mastercrafted,Chain,Legs,Tunare,False,27,115,100,0,27,115,100,0,0,0,0,False
+623804,Full Mithril Visor (Ascended),Mastercrafted,Plate,Face,Open,False,27,60,60,0,27,60,60,0,0,0,0,False
+623805,Full Mithril Collar (Ascended),Mastercrafted,Plate,Neck,Open,False,31,70,60,0,31,70,60,0,0,0,0,False
+623806,Full Mithril Boots (Ascended),Mastercrafted,Plate,Feet,Open,True,65,85,70,0,52,135,70,0,1,0,0,False
+623807,Full Mithril Bracer (Ascended),Mastercrafted,Plate,Wrist,Open,True,53,60,60,10,42,135,90,10,1,0,0,False
+623808,Full Mithril Helm (Ascended),Mastercrafted,Plate,Head,Open,True,54,90,80,0,43,135,80,0,1,0,0,False
+623809,Full Mithril Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Open,False,43,75,70,0,43,75,70,0,0,0,0,False
+623810,Full Mithril Girdle (Ascended),Mastercrafted,Plate,Waist,Open,False,42,90,80,0,42,90,80,0,0,0,0,False
+623811,Full Mithril Vambraces (Ascended),Mastercrafted,Plate,Arms,Open,False,56,80,70,0,56,80,70,0,0,0,0,False
+623812,Full Mithril Gauntlets (Ascended),Mastercrafted,Plate,Hands,Open,True,51,75,70,0,51,130,130,10,1,0,0,False
+623813,Full Mithril Breastplate (Ascended),Mastercrafted,Plate,Chest,Open,True,107,115,105,0,86,155,105,0,1,4,0,False
+623814,Full Mithril Cloak (Ascended),Mastercrafted,Plate,Back,Open,False,35,80,80,0,35,80,80,0,0,0,0,False
+623815,Full Mithril Greaves (Ascended),Mastercrafted,Plate,Legs,Open,True,85,105,90,0,68,130,105,10,4,0,0,False
+623817,Blessed Full Mithril Visor (Ascended),Mastercrafted,Plate,Face,Tunare,False,27,60,60,0,27,60,60,0,0,0,0,False
+623818,Blessed Full Mithril Collar (Ascended),Mastercrafted,Plate,Neck,Tunare,False,31,70,60,0,31,70,60,0,0,0,0,False
+623819,Blessed Full Mithril Boots (Ascended),Mastercrafted,Plate,Feet,Tunare,True,65,85,70,0,52,135,70,0,1,0,0,False
+623820,Blessed Full Mithril Bracer (Ascended),Mastercrafted,Plate,Wrist,Tunare,True,53,60,60,10,42,135,90,10,1,0,0,False
+623821,Blessed Full Mithril Helm (Ascended),Mastercrafted,Plate,Head,Tunare,True,56,100,85,0,45,135,85,0,1,0,0,False
+623822,Blessed Full Mithril Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Tunare,False,45,85,70,0,45,85,70,0,0,0,0,False
+623823,Blessed Full Mithril Girdle (Ascended),Mastercrafted,Plate,Waist,Tunare,False,44,100,85,0,44,100,85,0,0,0,0,False
+623824,Blessed Full Mithril Vambraces (Ascended),Mastercrafted,Plate,Arms,Tunare,False,57,90,75,0,57,90,75,0,0,0,0,False
+623825,Blessed Full Mithril Gauntlets (Ascended),Mastercrafted,Plate,Hands,Tunare,True,53,85,70,0,53,130,130,10,1,0,0,False
+623826,Blessed Full Mithril Breastplate (Ascended),Mastercrafted,Plate,Chest,Tunare,True,110,130,110,0,88,155,110,0,1,4,0,False
+623827,Blessed Full Mithril Cloak (Ascended),Mastercrafted,Plate,Back,Tunare,False,37,85,80,0,37,85,80,0,0,0,0,False
+623828,Blessed Full Mithril Greaves (Ascended),Mastercrafted,Plate,Legs,Tunare,True,87,115,100,0,70,130,105,10,4,0,0,False
+623829,Fine Seafarer's Veil (Ascended),Mastercrafted,Chain,Face,Open,False,23,60,60,0,23,60,60,0,0,0,0,False
+623830,Fine Seafarer's Neckguard (Ascended),Mastercrafted,Chain,Neck,Open,False,25,70,60,0,25,70,60,0,0,0,0,False
+623831,Fine Seafarer's Boots (Ascended),Mastercrafted,Chain,Feet,Open,False,35,75,70,0,35,75,70,0,0,0,0,False
+623832,Fine Seafarer's Bracer (Ascended),Mastercrafted,Chain,Wrist,Open,False,26,60,60,10,26,60,60,10,1,0,0,False
+623833,Fine Seafarer's Coif (Ascended),Mastercrafted,Chain,Head,Open,False,38,90,80,0,38,90,80,0,0,0,0,False
+623834,Fine Seafarer's Mantle (Ascended),Mastercrafted,Chain,Shoulders,Open,False,33,75,70,0,33,75,70,0,0,0,0,False
+623835,Fine Seafarer's Skirt (Ascended),Mastercrafted,Chain,Waist,Open,False,34,90,80,0,34,90,80,0,0,0,0,False
+623836,Fine Seafarer's Sleeves (Ascended),Mastercrafted,Chain,Arms,Open,False,36,80,70,0,36,80,70,0,0,0,0,False
+623837,Fine Seafarer's Gloves (Ascended),Mastercrafted,Chain,Hands,Open,True,27,75,70,0,27,75,70,8,1,0,0,False
+623838,Fine Seafarer's Tunic (Ascended),Mastercrafted,Chain,Chest,Open,True,65,115,105,0,69,155,115,10,1,1,0,False
+623839,Fine Seafarer's Cape (Ascended),Mastercrafted,Chain,Back,Open,False,31,80,80,0,31,80,80,0,0,0,0,False
+623840,Fine Seafarer's Leggings (Ascended),Mastercrafted,Chain,Legs,Open,True,49,105,90,0,56,135,90,10,1,0,0,False
+623841,Fine Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Open,False,27,60,60,0,27,60,60,0,0,0,0,False
+623842,Fine Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Open,False,31,70,60,0,31,70,60,0,0,0,0,False
+623843,Fine Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Open,True,65,85,70,0,52,135,90,0,1,0,0,False
+623844,Fine Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Open,True,52,60,60,10,42,135,90,10,1,0,0,False
+623845,Fine Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Open,True,54,90,80,0,43,135,90,0,1,0,0,False
+623846,Fine Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Open,False,43,75,70,0,43,75,70,0,0,0,0,False
+623847,Fine Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Open,False,42,90,80,0,42,90,80,0,0,0,0,False
+623848,Fine Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Open,False,56,80,70,0,56,80,70,0,0,0,0,False
+623849,Fine Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Open,True,51,75,70,0,51,130,130,10,1,0,0,False
+623850,Fine Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Open,True,107,115,105,0,86,155,105,0,1,5,0,False
+623851,Fine Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Open,False,35,80,80,0,35,80,80,0,0,0,0,False
+623852,Fine Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Open,True,85,105,90,0,68,125,105,10,5,0,0,False
+623854,Radiant Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Erollisi Marr,False,27,60,60,0,27,60,60,0,0,0,0,False
+623855,Radiant Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Erollisi Marr,False,31,70,60,0,31,70,60,0,0,0,0,False
+623856,Radiant Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Erollisi Marr,True,63,75,70,0,50,135,70,0,1,0,0,False
+623857,Radiant Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Erollisi Marr,True,52,60,60,10,42,135,90,10,1,0,0,False
+623858,Radiant Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Erollisi Marr,True,54,90,80,0,43,135,80,0,1,0,0,False
+623859,Radiant Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Erollisi Marr,False,43,75,70,0,43,75,70,0,0,0,0,False
+623860,Radiant Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Erollisi Marr,False,42,90,80,0,42,90,80,0,0,0,0,False
+623861,Radiant Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Erollisi Marr,False,56,80,70,0,56,80,70,0,0,0,0,False
+623862,Radiant Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Erollisi Marr,True,51,75,70,0,51,130,130,10,1,0,0,False
+623863,Radiant Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Erollisi Marr,True,107,115,105,0,86,155,105,0,1,4,0,False
+623864,Radiant Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Erollisi Marr,False,35,80,80,0,35,80,80,0,0,0,0,False
+623865,Radiant Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Erollisi Marr,True,85,105,90,0,68,130,105,10,4,0,0,False
+623866,Hateful Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Innoruuk,False,27,60,60,0,27,60,60,0,0,0,0,False
+623867,Hateful Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Innoruuk,False,31,70,60,0,31,70,60,0,0,0,0,False
+623868,Hateful Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Innoruuk,True,63,75,70,0,50,135,90,0,1,0,0,False
+623869,Hateful Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Innoruuk,True,52,60,60,10,42,135,90,10,1,0,0,False
+623870,Hateful Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Innoruuk,True,54,90,80,0,43,135,90,0,1,0,0,False
+623871,Hateful Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Innoruuk,False,43,75,70,0,43,75,70,0,0,0,0,False
+623872,Hateful Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Innoruuk,False,42,90,80,0,42,90,80,0,0,0,0,False
+623873,Hateful Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Innoruuk,False,56,80,70,0,56,80,70,0,0,0,0,False
+623874,Hateful Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Innoruuk,True,51,75,70,0,51,130,130,10,1,0,0,False
+623875,Hateful Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Innoruuk,True,107,115,105,0,86,155,105,0,1,3,0,False
+623876,Hateful Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Innoruuk,False,35,80,80,0,35,80,80,0,0,0,0,False
+623877,Hateful Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Innoruuk,True,85,105,90,0,68,125,120,10,3,0,0,False
+623878,Luminant Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Mithaniel Marr,False,27,60,60,0,27,60,60,0,0,0,0,False
+623879,Luminant Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Mithaniel Marr,False,31,70,60,0,31,70,60,0,0,0,0,False
+623880,Luminant Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Mithaniel Marr,True,63,75,70,0,50,135,70,0,1,0,0,False
+623881,Luminant Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Mithaniel Marr,True,52,60,60,10,42,135,90,10,1,0,0,False
+623882,Luminant Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Mithaniel Marr,True,54,90,80,0,43,135,80,0,1,0,0,False
+623883,Luminant Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Mithaniel Marr,False,43,75,70,0,43,75,70,0,0,0,0,False
+623884,Luminant Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Mithaniel Marr,False,42,90,80,0,42,90,80,0,0,0,0,False
+623885,Luminant Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Mithaniel Marr,False,56,80,70,0,56,80,70,0,0,0,0,False
+623886,Luminant Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Mithaniel Marr,True,51,75,70,0,51,130,130,10,1,0,0,False
+623887,Luminant Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Mithaniel Marr,True,107,115,105,0,86,155,105,0,1,4,0,False
+623888,Luminant Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Mithaniel Marr,False,35,80,80,0,35,80,80,0,0,0,0,False
+623889,Luminant Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Mithaniel Marr,True,85,105,90,0,68,130,105,10,4,0,0,False
+623890,Thunderous Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Karana,False,27,60,60,0,27,60,60,0,0,0,0,False
+623891,Thunderous Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Karana,False,31,70,60,0,31,70,60,0,0,0,0,False
+623892,Thunderous Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Karana,True,65,85,70,0,52,135,70,0,1,0,0,False
+623893,Thunderous Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Karana,True,52,60,60,10,42,135,90,10,1,0,0,False
+623894,Thunderous Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Karana,True,54,90,80,0,43,135,80,0,1,0,0,False
+623895,Thunderous Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Karana,False,43,75,70,0,43,75,70,0,0,0,0,False
+623896,Thunderous Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Karana,False,42,90,80,0,42,90,80,0,0,0,0,False
+623897,Thunderous Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Karana,False,56,80,70,0,56,80,70,0,0,0,0,False
+623898,Thunderous Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Karana,True,53,85,70,0,53,130,130,10,1,0,0,False
+623899,Thunderous Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Karana,True,107,115,105,0,86,155,105,0,1,4,0,False
+623900,Thunderous Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Karana,False,35,80,80,0,35,80,80,0,0,0,0,False
+623901,Thunderous Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Karana,True,87,115,100,0,70,130,105,10,4,0,0,False
+623902,Fierce Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Rallos Zek,False,28,120,0,0,28,120,0,0,0,0,0,False
+623903,Fierce Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Rallos Zek,False,33,100,0,0,33,100,0,0,0,0,0,False
+623904,Fierce Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Rallos Zek,True,65,120,0,0,52,135,0,0,1,0,0,False
+623905,Fierce Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Rallos Zek,True,53,110,0,10,42,135,0,10,1,0,0,False
+623906,Fierce Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Rallos Zek,True,54,120,80,0,43,135,80,0,1,0,0,False
+623907,Fierce Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Rallos Zek,False,43,120,0,0,43,120,0,0,0,0,0,False
+623908,Fierce Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Rallos Zek,False,42,160,0,0,42,160,0,0,0,0,0,False
+623909,Fierce Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Rallos Zek,False,57,120,0,0,57,120,0,0,0,0,0,False
+623910,Fierce Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Rallos Zek,False,53,100,0,0,53,100,0,0,0,0,0,False
+623911,Fierce Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Rallos Zek,False,110,160,0,0,110,160,0,0,1,2,0,False
+623912,Fierce Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Rallos Zek,False,35,160,0,0,35,160,0,0,0,0,0,False
+623913,Fierce Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Rallos Zek,True,87,160,0,0,87,160,0,10,2,0,0,False
+623914,Salubrious Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Rodcet Nife,False,27,60,60,0,27,60,60,0,0,0,0,False
+623915,Salubrious Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Rodcet Nife,False,31,70,60,0,31,70,60,0,0,0,0,False
+623916,Salubrious Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Rodcet Nife,True,63,75,70,0,50,135,70,0,1,0,0,False
+623917,Salubrious Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Rodcet Nife,True,52,60,60,10,42,135,90,10,1,0,0,False
+623918,Salubrious Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Rodcet Nife,True,54,90,80,0,43,135,80,0,1,0,0,False
+623919,Salubrious Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Rodcet Nife,False,43,75,70,0,43,75,70,0,0,0,0,False
+623920,Salubrious Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Rodcet Nife,False,42,90,80,0,42,90,80,0,0,0,0,False
+623921,Salubrious Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Rodcet Nife,False,56,80,70,0,56,80,70,0,0,0,0,False
+623922,Salubrious Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Rodcet Nife,True,51,75,70,0,51,130,130,10,1,0,0,False
+623923,Salubrious Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Rodcet Nife,True,107,115,105,0,86,155,105,0,1,4,0,False
+623924,Salubrious Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Rodcet Nife,False,35,80,80,0,35,80,80,0,0,0,0,False
+623925,Salubrious Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Rodcet Nife,True,85,105,90,0,68,130,105,10,4,0,0,False
+623926,Fetid Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Bertoxxulous,False,27,60,60,0,27,60,60,0,0,0,0,False
+623927,Fetid Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Bertoxxulous,False,31,70,60,0,31,70,60,0,0,0,0,False
+623928,Fetid Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Bertoxxulous,True,63,75,70,0,50,135,90,0,1,0,0,False
+623929,Fetid Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Bertoxxulous,True,52,60,60,10,42,135,90,10,1,0,0,False
+623930,Fetid Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Bertoxxulous,True,54,90,80,0,43,135,90,0,1,0,0,False
+623931,Fetid Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Bertoxxulous,False,43,75,70,0,43,75,70,0,0,0,0,False
+623932,Fetid Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Bertoxxulous,False,42,90,80,0,42,90,80,0,0,0,0,False
+623933,Fetid Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Bertoxxulous,False,56,80,70,0,56,80,70,0,0,0,0,False
+623934,Fetid Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Bertoxxulous,True,51,75,70,0,51,130,130,10,1,0,0,False
+623935,Fetid Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Bertoxxulous,True,107,115,105,0,86,155,105,0,1,3,0,False
+623936,Fetid Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Bertoxxulous,False,35,80,80,0,35,80,80,0,0,0,0,False
+623937,Fetid Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Bertoxxulous,True,85,105,90,0,68,125,120,10,3,0,0,False
+623938,Dragonkin Heraldic Visor (Ascended),Mastercrafted,Plate,Face,Veeshan,False,27,60,60,0,27,60,60,0,0,0,0,False
+623939,Dragonkin Heraldic Collar (Ascended),Mastercrafted,Plate,Neck,Veeshan,False,31,70,60,0,31,70,60,0,0,0,0,False
+623940,Dragonkin Heraldic Boots (Ascended),Mastercrafted,Plate,Feet,Veeshan,False,63,75,70,0,63,75,70,0,0,0,0,False
+623941,Dragonkin Heraldic Bracer (Ascended),Mastercrafted,Plate,Wrist,Veeshan,True,52,60,60,10,42,135,90,10,1,0,0,False
+623942,Dragonkin Heraldic Helm (Ascended),Mastercrafted,Plate,Head,Veeshan,False,54,90,80,0,54,90,80,0,0,0,0,False
+623943,Dragonkin Heraldic Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Veeshan,False,43,75,70,0,43,75,70,0,0,0,0,False
+623944,Dragonkin Heraldic Girdle (Ascended),Mastercrafted,Plate,Waist,Veeshan,False,44,100,85,0,44,100,85,0,0,0,0,False
+623945,Dragonkin Heraldic Vambraces (Ascended),Mastercrafted,Plate,Arms,Veeshan,False,56,80,70,0,56,80,70,0,0,0,0,False
+623946,Dragonkin Heraldic Gauntlets (Ascended),Mastercrafted,Plate,Hands,Veeshan,False,51,75,70,0,51,75,70,0,0,0,0,False
+623947,Dragonkin Heraldic Breastplate (Ascended),Mastercrafted,Plate,Chest,Veeshan,False,107,115,105,0,107,115,105,0,0,1,0,False
+623948,Dragonkin Heraldic Cloak (Ascended),Mastercrafted,Plate,Back,Veeshan,False,35,80,80,0,35,80,80,0,0,0,0,False
+623949,Dragonkin Heraldic Greaves (Ascended),Mastercrafted,Plate,Legs,Veeshan,True,85,105,90,0,68,125,105,10,1,0,0,False
+623951,Fearsome Skyiron Mask (Ascended),Mastercrafted,Chain,Face,Cazic-Thule,False,24,65,60,0,24,65,60,0,0,0,0,False
+623952,Fearsome Skyiron Gorget (Ascended),Mastercrafted,Chain,Neck,Cazic-Thule,False,27,75,65,0,27,75,65,0,0,0,0,False
+623953,Fearsome Skyiron Boots (Ascended),Mastercrafted,Chain,Feet,Cazic-Thule,False,37,85,70,0,37,85,70,0,0,0,0,False
+623954,Fearsome Skyiron Bracelet (Ascended),Mastercrafted,Chain,Wrist,Cazic-Thule,False,27,60,60,10,27,60,60,10,1,0,0,False
+623956,Fearsome Skyiron Mantle (Ascended),Mastercrafted,Chain,Shoulders,Cazic-Thule,False,35,85,70,0,35,85,70,0,0,0,0,False
+623957,Fearsome Skyiron Belt (Ascended),Mastercrafted,Chain,Waist,Cazic-Thule,False,36,100,85,0,36,100,85,0,0,0,0,False
+623958,Fearsome Skyiron Sleeves (Ascended),Mastercrafted,Chain,Arms,Cazic-Thule,False,37,90,75,0,37,90,75,0,0,0,0,False
+623959,Fearsome Skyiron Gloves (Ascended),Mastercrafted,Chain,Hands,Cazic-Thule,True,29,85,70,0,29,85,70,8,1,0,0,False
+623960,Fearsome Skyiron Coat (Ascended),Mastercrafted,Chain,Chest,Cazic-Thule,True,68,130,110,0,69,155,115,10,1,0,0,False
+623961,Fearsome Skyiron Cape (Ascended),Mastercrafted,Chain,Back,Cazic-Thule,False,33,85,80,0,33,85,80,0,0,0,0,False
+623962,Fearsome Skyiron Leggings (Ascended),Mastercrafted,Chain,Legs,Cazic-Thule,False,51,115,100,0,51,115,100,0,0,0,0,False
+623965,Crimson Darksplint Veil (Ascended),Mastercrafted,Chain,Face,Rallos Zek,False,23,60,60,0,23,60,60,0,0,0,0,False
+623966,Crimson Darksplint Neckguard (Ascended),Mastercrafted,Chain,Neck,Rallos Zek,False,25,70,60,0,25,70,60,0,0,0,0,False
+623967,Crimson Darksplint Boots (Ascended),Mastercrafted,Chain,Feet,Rallos Zek,False,35,75,70,0,35,75,70,0,0,0,0,False
+623968,Crimson Darksplint Bracelet (Ascended),Mastercrafted,Chain,Wrist,Rallos Zek,False,26,60,60,10,26,60,60,10,0,0,0,False
+623969,Crimson Darksplint Coif (Ascended),Mastercrafted,Chain,Head,Rallos Zek,False,38,90,80,0,38,90,80,0,0,0,0,False
+623970,Crimson Darksplint Mantle (Ascended),Mastercrafted,Chain,Shoulders,Rallos Zek,False,33,75,70,0,33,75,70,0,0,0,0,False
+623971,Crimson Darksplint Skirt (Ascended),Mastercrafted,Chain,Waist,Rallos Zek,False,34,90,80,0,34,90,80,0,0,0,0,False
+623972,Crimson Darksplint Sleeves (Ascended),Mastercrafted,Chain,Arms,Rallos Zek,False,36,80,70,0,36,80,70,0,0,0,0,False
+623973,Crimson Darksplint Gloves (Ascended),Mastercrafted,Chain,Hands,Rallos Zek,False,27,75,70,0,27,75,70,0,0,0,0,False
+623974,Crimson Darksplint Tunic (Ascended),Mastercrafted,Chain,Chest,Rallos Zek,True,65,115,105,0,69,155,115,10,1,0,0,False
+623975,Crimson Darksplint Cape (Ascended),Mastercrafted,Chain,Back,Rallos Zek,False,31,80,80,0,31,80,80,0,0,0,0,False
+623976,Crimson Darksplint Leggings (Ascended),Mastercrafted,Chain,Legs,Rallos Zek,False,49,105,90,0,49,105,90,0,0,0,0,False
+623979,Fulvous Darksplint Veil (Ascended),Mastercrafted,Chain,Face,Cazic-Thule,False,23,60,60,0,23,60,60,0,0,0,0,False
+623980,Fulvous Darksplint Neckguard (Ascended),Mastercrafted,Chain,Neck,Cazic-Thule,False,25,70,60,0,25,70,60,0,0,0,0,False
+623981,Fulvous Darksplint Boots (Ascended),Mastercrafted,Chain,Feet,Cazic-Thule,False,35,75,70,0,35,75,70,0,0,0,0,False
+623982,Fulvous Darksplint Bracelet (Ascended),Mastercrafted,Chain,Wrist,Cazic-Thule,False,26,60,60,10,26,60,60,10,1,0,0,False
+623983,Fulvous Darksplint Coif (Ascended),Mastercrafted,Chain,Head,Cazic-Thule,False,38,90,80,0,38,90,80,0,0,0,0,False
+623984,Fulvous Darksplint Mantle (Ascended),Mastercrafted,Chain,Shoulders,Cazic-Thule,False,33,75,70,0,33,75,70,0,0,0,0,False
+623985,Fulvous Darksplint Skirt (Ascended),Mastercrafted,Chain,Waist,Cazic-Thule,False,34,90,80,0,34,90,80,0,0,0,0,False
+623986,Fulvous Darksplint Sleeves (Ascended),Mastercrafted,Chain,Arms,Cazic-Thule,False,36,80,70,0,36,80,70,0,0,0,0,False
+623987,Fulvous Darksplint Gloves (Ascended),Mastercrafted,Chain,Hands,Cazic-Thule,True,27,75,70,0,27,75,70,8,1,0,0,False
+623988,Fulvous Darksplint Tunic (Ascended),Mastercrafted,Chain,Chest,Cazic-Thule,True,65,115,105,0,69,155,115,10,1,1,0,False
+623989,Fulvous Darksplint Cape (Ascended),Mastercrafted,Chain,Back,Cazic-Thule,False,31,80,80,0,31,80,80,0,0,0,0,False
+623990,Fulvous Darksplint Leggings (Ascended),Mastercrafted,Chain,Legs,Cazic-Thule,True,49,105,90,0,56,135,90,10,1,0,0,False
+623991,Blackened Darksplint Veil (Ascended),Mastercrafted,Chain,Face,Innoruuk,False,23,60,60,0,23,60,60,0,0,0,0,False
+623992,Blackened Darksplint Neckguard (Ascended),Mastercrafted,Chain,Neck,Innoruuk,False,25,70,60,0,25,70,60,0,0,0,0,False
+623993,Blackened Darksplint Boots (Ascended),Mastercrafted,Chain,Feet,Innoruuk,False,35,75,70,0,35,75,70,0,0,0,0,False
+623994,Blackened Darksplint Bracelet (Ascended),Mastercrafted,Chain,Wrist,Innoruuk,False,26,60,60,10,26,60,60,10,0,0,0,False
+623995,Blackened Darksplint Coif (Ascended),Mastercrafted,Chain,Head,Innoruuk,False,38,90,80,0,38,90,80,0,0,0,0,False
+623996,Blackened Darksplint Mantle (Ascended),Mastercrafted,Chain,Shoulders,Innoruuk,False,33,75,70,0,33,75,70,0,0,0,0,False
+623997,Blackened Darksplint Skirt (Ascended),Mastercrafted,Chain,Waist,Innoruuk,False,34,90,80,0,34,90,80,0,0,0,0,False
+623998,Blackened Darksplint Sleeves (Ascended),Mastercrafted,Chain,Arms,Innoruuk,False,36,80,70,0,36,80,70,0,0,0,0,False
+623999,Blackened Darksplint Gloves (Ascended),Mastercrafted,Chain,Hands,Innoruuk,False,27,75,70,0,27,75,70,0,0,0,0,False
+624220,Blackened Darksplint Tunic (Ascended),Mastercrafted,Chain,Chest,Innoruuk,True,65,115,105,0,69,155,115,10,1,0,0,False
+624222,Blackened Darksplint Leggings (Ascended),Mastercrafted,Chain,Legs,Innoruuk,False,49,105,90,0,49,105,90,0,0,0,0,False
+624223,Crimson Darkscale Visor (Ascended),Mastercrafted,Plate,Face,Rallos Zek,False,32,90,55,0,32,90,55,0,0,0,0,False
+624224,Crimson Darkscale Collar (Ascended),Mastercrafted,Plate,Neck,Rallos Zek,False,37,80,65,0,37,80,65,0,0,0,0,False
+624225,Crimson Darkscale Boots (Ascended),Mastercrafted,Plate,Feet,Rallos Zek,True,69,90,70,0,55,135,90,0,1,0,0,False
+624226,Crimson Darkscale Bracer (Ascended),Mastercrafted,Plate,Wrist,Rallos Zek,True,57,90,45,10,46,135,90,10,1,0,0,False
+624227,Crimson Darkscale Helm (Ascended),Mastercrafted,Plate,Head,Rallos Zek,True,60,100,85,0,48,135,90,0,1,0,0,False
+624228,Crimson Darkscale Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Rallos Zek,False,49,90,70,0,49,90,70,0,0,0,0,False
+624229,Crimson Darkscale Girdle (Ascended),Mastercrafted,Plate,Waist,Rallos Zek,False,48,120,85,0,48,120,85,0,0,0,0,False
+624230,Crimson Darkscale Vambraces (Ascended),Mastercrafted,Plate,Arms,Rallos Zek,False,61,120,75,0,61,120,75,0,0,0,0,False
+624231,Crimson Darkscale Gauntlets (Ascended),Mastercrafted,Plate,Hands,Rallos Zek,False,57,85,70,0,57,85,70,0,0,0,0,False
+624232,Crimson Darkscale Breastplate (Ascended),Mastercrafted,Plate,Chest,Rallos Zek,True,114,130,110,0,91,155,110,0,1,2,0,False
+624233,Crimson Darkscale Cloak (Ascended),Mastercrafted,Plate,Back,Rallos Zek,False,41,120,70,0,41,120,70,0,0,0,0,False
+624234,Crimson Darkscale Greaves (Ascended),Mastercrafted,Plate,Legs,Rallos Zek,True,91,120,100,0,73,130,105,10,2,0,0,False
+624235,Fulvous Darkscale Visor (Ascended),Mastercrafted,Plate,Face,Cazic-Thule,False,32,90,55,0,32,90,55,0,0,0,0,False
+624236,Fulvous Darkscale Collar (Ascended),Mastercrafted,Plate,Neck,Cazic-Thule,False,37,80,65,0,37,80,65,0,0,0,0,False
+624237,Fulvous Darkscale Boots (Ascended),Mastercrafted,Plate,Feet,Cazic-Thule,True,69,90,70,0,55,135,90,0,1,0,0,False
+624238,Fulvous Darkscale Bracer (Ascended),Mastercrafted,Plate,Wrist,Cazic-Thule,True,57,90,45,10,46,135,90,10,1,0,0,False
+624239,Fulvous Darkscale Helm (Ascended),Mastercrafted,Plate,Head,Cazic-Thule,True,60,100,85,0,48,135,90,0,1,0,0,False
+624240,Fulvous Darkscale Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Cazic-Thule,False,49,90,70,0,49,90,70,0,0,0,0,False
+624241,Fulvous Darkscale Girdle (Ascended),Mastercrafted,Plate,Waist,Cazic-Thule,False,48,120,85,0,48,120,85,0,0,0,0,False
+624242,Fulvous Darkscale Vambraces (Ascended),Mastercrafted,Plate,Arms,Cazic-Thule,False,61,120,75,0,61,120,75,0,0,0,0,False
+624243,Fulvous Darkscale Gauntlets (Ascended),Mastercrafted,Plate,Hands,Cazic-Thule,False,57,85,70,0,57,85,70,0,0,0,0,False
+624244,Fulvous Darkscale Breastplate (Ascended),Mastercrafted,Plate,Chest,Cazic-Thule,True,114,130,110,0,91,155,110,0,1,2,0,False
+624245,Fulvous Darkscale Cloak (Ascended),Mastercrafted,Plate,Back,Cazic-Thule,False,41,120,70,0,41,120,70,0,0,0,0,False
+624246,Fulvous Darkscale Greaves (Ascended),Mastercrafted,Plate,Legs,Cazic-Thule,True,91,120,100,0,73,130,105,10,2,0,0,False
+624247,Blackened Darkscale Visor (Ascended),Mastercrafted,Plate,Face,Innoruuk,False,32,80,55,0,32,80,55,0,0,0,0,False
+624248,Blackened Darkscale Collar (Ascended),Mastercrafted,Plate,Neck,Innoruuk,False,37,80,65,0,37,80,65,0,0,0,0,False
+624249,Blackened Darkscale Boots (Ascended),Mastercrafted,Plate,Feet,Innoruuk,True,69,90,70,0,55,135,90,0,1,0,0,False
+624250,Blackened Darkscale Bracer (Ascended),Mastercrafted,Plate,Wrist,Innoruuk,True,57,90,45,10,46,135,90,10,1,0,0,False
+624251,Blackened Darkscale Helm (Ascended),Mastercrafted,Plate,Head,Innoruuk,True,60,100,85,0,48,135,90,0,1,0,0,False
+624252,Blackened Darkscale Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Innoruuk,False,49,90,70,0,49,90,70,0,0,0,0,False
+624253,Blackened Darkscale Girdle (Ascended),Mastercrafted,Plate,Waist,Innoruuk,False,48,120,85,0,48,120,85,0,0,0,0,False
+624254,Blackened Darkscale Vambraces (Ascended),Mastercrafted,Plate,Arms,Innoruuk,False,61,120,75,0,61,120,75,0,0,0,0,False
+624255,Blackened Darkscale Gauntlets (Ascended),Mastercrafted,Plate,Hands,Innoruuk,False,57,85,70,0,57,85,70,0,0,0,0,False
+624256,Blackened Darkscale Breastplate (Ascended),Mastercrafted,Plate,Chest,Innoruuk,True,114,130,110,0,91,155,110,0,1,2,0,False
+624257,Blackened Darkscale Cloak (Ascended),Mastercrafted,Plate,Back,Innoruuk,False,41,120,70,0,41,120,70,0,0,0,0,False
+624258,Blackened Darkscale Greaves (Ascended),Mastercrafted,Plate,Legs,Innoruuk,True,91,120,100,0,73,130,105,10,2,0,0,False
+624259,Woven Platinum Veil (Ascended),Basic,Woven,Face,Open,False,13,60,60,0,13,60,60,0,0,0,0,False
+624261,Woven Platinum Slippers (Ascended),Basic,Woven,Feet,Open,False,18,60,60,0,18,60,60,0,0,0,0,False
+624262,Woven Platinum Wristband (Ascended),Basic,Woven,Wrist,Open,False,15,60,60,10,15,60,60,10,0,0,0,False
+624263,Woven Platinum Cap (Ascended),Basic,Woven,Head,Open,False,19,60,60,0,19,60,60,0,0,0,0,False
+624264,Woven Platinum Mantle (Ascended),Basic,Woven,Shoulders,Open,False,16,60,60,0,16,60,60,0,0,0,0,False
+624265,Woven Platinum Cord (Ascended),Basic,Woven,Waist,Open,False,13,80,80,0,13,80,80,0,0,0,0,False
+624266,Woven Platinum Sleeves (Ascended),Basic,Woven,Arms,Open,False,19,60,60,0,19,60,60,0,0,0,0,False
+624267,Woven Platinum Gloves (Ascended),Basic,Woven,Hands,Open,False,16,50,50,0,16,50,50,0,0,0,0,False
+624268,Woven Platinum Robe (Ascended),Basic,Robe,Chest,Open,False,37,80,80,0,37,80,80,0,3,0,0,False
+624269,Woven Platinum Cloak (Ascended),Basic,Woven,Back,Open,False,20,80,80,0,20,80,80,0,0,0,0,False
+624270,Woven Platinum Trousers (Ascended),Basic,Woven,Legs,Open,False,26,80,80,0,26,80,80,0,0,0,0,False
+624273,Fulvous Woven Platinum Veil (Ascended),Mastercrafted,Woven,Face,Cazic-Thule,False,13,60,60,0,13,60,60,0,0,0,0,False
+624274,Fulvous Woven Platinum Choker (Ascended),Mastercrafted,Woven,Neck,Cazic-Thule,False,9,70,60,0,9,70,60,0,0,0,0,False
+624275,Fulvous Woven Platinum Slippers (Ascended),Mastercrafted,Woven,Feet,Cazic-Thule,False,17,75,70,0,17,75,70,0,0,0,0,False
+624276,Fulvous Woven Platinum Wristband (Ascended),Mastercrafted,Woven,Wrist,Cazic-Thule,False,14,60,60,10,14,60,60,10,0,0,0,False
+624277,Fulvous Woven Platinum Cap (Ascended),Mastercrafted,Woven,Head,Cazic-Thule,False,18,90,80,0,18,90,80,0,0,0,0,False
+624278,Fulvous Woven Platinum Mantle (Ascended),Mastercrafted,Woven,Shoulders,Cazic-Thule,False,15,75,70,0,15,75,70,0,0,0,0,False
+624279,Fulvous Woven Platinum Cord (Ascended),Mastercrafted,Woven,Waist,Cazic-Thule,False,12,90,80,0,12,90,80,0,0,0,0,False
+624280,Fulvous Woven Platinum Sleeves (Ascended),Mastercrafted,Woven,Arms,Cazic-Thule,False,18,80,70,0,18,80,70,0,0,0,0,False
+624281,Fulvous Woven Platinum Gloves (Ascended),Mastercrafted,Woven,Hands,Cazic-Thule,False,15,75,70,0,15,75,70,0,0,0,0,False
+624282,Fulvous Woven Platinum Robe (Ascended),Mastercrafted,Robe,Chest,Cazic-Thule,False,35,115,105,0,35,115,105,0,0,1,2,True
+624283,Fulvous Woven Platinum Cloak (Ascended),Mastercrafted,Woven,Back,Cazic-Thule,False,19,80,80,0,19,80,80,0,0,0,0,False
+624284,Fulvous Woven Platinum Trousers (Ascended),Mastercrafted,Woven,Legs,Cazic-Thule,False,25,105,90,0,25,105,90,0,0,0,0,False
+624285,Serene Woven Platinum Veil (Ascended),Mastercrafted,Woven,Face,Quellious,False,13,60,60,0,13,60,60,0,0,0,0,False
+624286,Serene Woven Platinum Choker (Ascended),Mastercrafted,Woven,Neck,Quellious,False,9,70,60,0,9,70,60,0,0,0,0,False
+624287,Serene Woven Platinum Slippers (Ascended),Mastercrafted,Woven,Feet,Quellious,False,17,75,70,0,17,75,70,0,0,0,0,False
+624288,Serene Woven Platinum Wristband (Ascended),Mastercrafted,Woven,Wrist,Quellious,False,14,60,60,10,14,60,60,10,0,0,0,False
+624289,Serene Woven Platinum Cap (Ascended),Mastercrafted,Woven,Head,Quellious,False,18,90,80,0,18,90,80,0,0,0,0,False
+624290,Serene Woven Platinum Mantle (Ascended),Mastercrafted,Woven,Shoulders,Quellious,False,15,75,70,0,15,75,70,0,0,0,0,False
+624291,Serene Woven Platinum Cord (Ascended),Mastercrafted,Woven,Waist,Quellious,False,12,90,80,0,12,90,80,0,0,0,0,False
+624292,Serene Woven Platinum Sleeves (Ascended),Mastercrafted,Woven,Arms,Quellious,False,18,80,70,0,18,80,70,0,0,0,0,False
+624294,Serene Woven Platinum Robe (Ascended),Mastercrafted,Robe,Chest,Quellious,False,35,115,105,0,35,115,105,0,0,1,5,True
+624295,Serene Woven Platinum Cloak (Ascended),Mastercrafted,Woven,Back,Quellious,False,19,80,80,0,19,80,80,0,0,0,0,False
+624296,Serene Woven Platinum Trousers (Ascended),Mastercrafted,Woven,Legs,Quellious,False,25,105,90,0,25,105,90,0,0,0,0,False
+624297,Neriad's Woven Platinum Veil (Ascended),Mastercrafted,Woven,Face,Prexus,False,13,60,60,0,13,60,60,0,0,0,0,False
+624298,Neriad's Woven Platinum Choker (Ascended),Mastercrafted,Woven,Neck,Prexus,False,9,70,60,0,9,70,60,0,0,0,0,False
+624299,Neriad's Woven Platinum Slippers (Ascended),Mastercrafted,Woven,Feet,Prexus,False,17,75,70,0,17,75,70,0,0,0,0,False
+624300,Neriad's Woven Platinum Wristband (Ascended),Mastercrafted,Woven,Wrist,Prexus,False,14,60,60,10,14,60,60,10,0,0,0,False
+624301,Neriad's Woven Platinum Cap (Ascended),Mastercrafted,Woven,Head,Prexus,False,18,90,80,0,18,90,80,0,0,0,0,False
+624302,Neriad's Woven Platinum Mantle (Ascended),Mastercrafted,Woven,Shoulders,Prexus,False,15,75,70,0,15,75,70,0,0,0,0,False
+624303,Neriad's Woven Platinum Cord (Ascended),Mastercrafted,Woven,Waist,Prexus,False,12,90,80,0,12,90,80,0,0,0,0,False
+624304,Neriad's Woven Platinum Sleeves (Ascended),Mastercrafted,Woven,Arms,Prexus,False,18,80,70,0,18,80,70,0,0,0,0,False
+624305,Neriad's Woven Platinum Gloves (Ascended),Mastercrafted,Woven,Hands,Prexus,False,15,75,70,0,15,75,70,0,0,0,0,False
+624306,Neriad's Woven Platinum Robe (Ascended),Mastercrafted,Robe,Chest,Prexus,False,35,115,105,0,35,115,105,0,0,1,5,True
+624307,Neriad's Woven Platinum Cloak (Ascended),Mastercrafted,Woven,Back,Prexus,False,19,80,80,0,19,80,80,0,0,0,0,False
+624308,Neriad's Woven Platinum Trousers (Ascended),Mastercrafted,Woven,Legs,Prexus,False,25,105,90,0,25,105,90,0,0,0,0,False
+624309,Rigid Steelweave Mask (Ascended),Mastercrafted,Chain,Face,Open,False,27,60,60,0,27,60,60,0,0,0,0,False
+624311,Rigid Steelweave Boots (Ascended),Mastercrafted,Chain,Feet,Open,False,63,75,70,0,63,75,70,0,0,0,0,False
+624312,Rigid Steelweave Bracer (Ascended),Mastercrafted,Chain,Wrist,Open,False,52,60,60,10,52,60,60,10,1,0,0,False
+624313,Rigid Steelweave Helm (Ascended),Mastercrafted,Chain,Head,Open,False,54,90,80,0,54,90,80,0,0,0,0,False
+624314,Rigid Steelweave Pauldrons (Ascended),Mastercrafted,Chain,Shoulders,Open,False,43,75,70,0,43,75,70,0,0,0,0,False
+624315,Rigid Steelweave Belt (Ascended),Mastercrafted,Chain,Waist,Open,False,42,90,80,0,42,90,80,0,0,0,0,False
+624316,Rigid Steelweave Vambraces (Ascended),Mastercrafted,Chain,Arms,Open,False,56,80,70,0,56,80,70,0,0,0,0,False
+624318,Rigid Steelweave Breastplate (Ascended),Mastercrafted,Chain,Chest,Open,False,107,115,105,0,107,115,105,0,0,0,0,False
+624319,Rigid Steelweave Cloak (Ascended),Mastercrafted,Chain,Back,Open,False,35,80,80,0,35,80,80,0,0,0,0,False
+624320,Rigid Steelweave Greaves (Ascended),Mastercrafted,Chain,Legs,Open,False,85,105,90,0,85,105,90,0,0,0,0,False
+624322,Fulvous Steelweave Mask (Ascended),Mastercrafted,Plate,Face,Cazic-Thule,False,28,65,60,0,28,65,60,0,0,0,0,False
+624323,Fulvous Steelweave Collar (Ascended),Mastercrafted,Plate,Neck,Cazic-Thule,False,33,75,65,0,33,75,65,0,0,0,0,False
+624324,Fulvous Steelweave Boots (Ascended),Mastercrafted,Plate,Feet,Cazic-Thule,True,65,85,70,0,52,135,90,0,1,0,0,False
+624325,Fulvous Steelweave Bracer (Ascended),Mastercrafted,Plate,Wrist,Cazic-Thule,True,53,60,60,10,42,135,90,10,1,0,0,False
+624326,Fulvous Steelweave Helm (Ascended),Mastercrafted,Plate,Head,Cazic-Thule,True,56,100,85,0,45,135,90,0,1,0,0,False
+624327,Fulvous Steelweave Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Cazic-Thule,False,43,75,70,0,43,75,70,0,0,0,0,False
+624328,Fulvous Steelweave Belt (Ascended),Mastercrafted,Plate,Waist,Cazic-Thule,False,44,100,85,0,44,100,85,0,0,0,0,False
+624329,Fulvous Steelweave Vambraces (Ascended),Mastercrafted,Plate,Arms,Cazic-Thule,False,57,90,75,0,57,90,75,0,0,0,0,False
+624330,Fulvous Steelweave Gauntlets (Ascended),Mastercrafted,Plate,Hands,Cazic-Thule,True,53,85,70,0,53,130,130,10,1,0,0,False
+624331,Fulvous Steelweave Breastplate (Ascended),Mastercrafted,Plate,Chest,Cazic-Thule,True,110,130,110,0,88,155,110,0,1,2,0,False
+624332,Fulvous Steelweave Cloak (Ascended),Mastercrafted,Plate,Back,Cazic-Thule,False,35,80,80,0,35,80,80,0,0,0,0,False
+624333,Fulvous Steelweave Greaves (Ascended),Mastercrafted,Plate,Legs,Cazic-Thule,True,87,115,100,0,70,125,120,10,2,0,0,False
+624334,Serene Steelweave Mask (Ascended),Mastercrafted,Plate,Face,Quellious,False,27,60,60,0,27,60,60,0,0,0,0,False
+624335,Serene Steelweave Collar (Ascended),Mastercrafted,Plate,Neck,Quellious,False,31,70,60,0,31,70,60,0,0,0,0,False
+624336,Serene Steelweave Boots (Ascended),Mastercrafted,Plate,Feet,Quellious,False,63,75,70,0,63,75,70,0,0,0,0,False
+624337,Serene Steelweave Bracer (Ascended),Mastercrafted,Plate,Wrist,Quellious,True,52,60,60,10,42,135,90,10,1,0,0,False
+624338,Serene Steelweave Helm (Ascended),Mastercrafted,Plate,Head,Quellious,False,54,90,80,0,54,90,80,0,0,0,0,False
+624339,Serene Steelweave Pauldrons (Ascended),Mastercrafted,Plate,Shoulders,Quellious,False,43,75,70,0,43,75,70,0,0,0,0,False
+624340,Serene Steelweave Belt (Ascended),Mastercrafted,Plate,Waist,Quellious,False,42,90,80,0,42,90,80,0,0,0,0,False
+624341,Serene Steelweave Vambraces (Ascended),Mastercrafted,Plate,Arms,Quellious,False,56,80,70,0,56,80,70,0,0,0,0,False
+624342,Serene Steelweave Gauntlets (Ascended),Mastercrafted,Plate,Hands,Quellious,True,51,75,70,0,51,130,130,10,1,0,0,False
+624343,Serene Steelweave Breastplate (Ascended),Mastercrafted,Plate,Chest,Quellious,False,107,115,105,0,107,115,105,0,0,3,0,False
+624344,Serene Steelweave Cloak (Ascended),Mastercrafted,Plate,Back,Quellious,False,35,80,80,0,35,80,80,0,0,0,0,False
+624345,Serene Steelweave Greaves (Ascended),Mastercrafted,Plate,Legs,Quellious,True,85,105,90,0,68,125,105,10,3,0,0,False
+624358,Stormreaper Boned Mask (Ascended),Mastercrafted,Leather,Face,Karana,False,19,60,60,0,19,60,60,0,0,0,0,False
+624359,Stormreaper Boned Gorget (Ascended),Mastercrafted,Leather,Neck,Karana,False,15,70,60,0,15,70,60,0,0,0,0,False
+624360,Stormreaper Boned Boots (Ascended),Mastercrafted,Leather,Feet,Karana,False,23,85,70,0,23,85,70,0,0,0,0,False
+624362,Stormreaper Boned Cap (Ascended),Mastercrafted,Leather,Head,Karana,False,22,90,80,0,22,90,80,0,0,0,0,False
+624363,Stormreaper Boned Shoulderpads (Ascended),Mastercrafted,Leather,Shoulders,Karana,False,19,75,70,0,19,75,70,0,0,0,0,False
+624364,Stormreaper Boned Belt (Ascended),Mastercrafted,Leather,Waist,Karana,False,26,100,85,0,26,100,85,0,0,0,0,False
+624365,Stormreaper Boned Sleeves (Ascended),Mastercrafted,Leather,Arms,Karana,False,26,80,70,0,26,80,70,0,0,0,0,False
+624366,Stormreaper Boned Gloves (Ascended),Mastercrafted,Leather,Hands,Karana,False,21,75,70,0,21,75,70,0,0,0,0,False
+624367,Stormreaper Boned Tunic (Ascended),Mastercrafted,Leather,Chest,Karana,False,50,130,110,0,50,130,110,0,0,0,0,False
+624368,Stormreaper Boned Cloak (Ascended),Mastercrafted,Leather,Back,Karana,False,25,80,80,0,25,80,80,0,0,0,0,False
+624369,Stormreaper Boned Leggings (Ascended),Mastercrafted,Leather,Legs,Karana,True,37,115,100,0,37,150,100,10,1,0,0,False
+624371,Stormreaper Chainwoven Veil (Ascended),Mastercrafted,Chain,Face,Karana,False,23,60,60,0,23,60,60,0,0,0,0,False
+624397,Tunarean Soldier Mask (Ascended),Mastercrafted,Leather,Face,Tunare,False,20,65,60,0,20,65,60,0,0,0,0,False
+624398,Tunarean Soldier Gorget (Ascended),Mastercrafted,Leather,Neck,Tunare,False,17,75,65,0,17,75,65,0,0,0,0,False
+624399,Tunarean Soldier Boots (Ascended),Mastercrafted,Leather,Feet,Tunare,False,23,85,70,0,23,85,70,0,0,0,0,False
+624400,Tunarean Soldier Wristguard (Ascended),Mastercrafted,Leather,Wrist,Tunare,False,21,60,60,10,21,60,60,10,0,0,0,False
+624401,Tunarean Soldier Cap (Ascended),Mastercrafted,Leather,Head,Tunare,False,24,100,85,0,24,100,85,0,0,0,0,False
+624402,Tunarean Soldier Shoulderpads (Ascended),Mastercrafted,Leather,Shoulders,Tunare,False,19,75,70,0,19,75,70,0,0,0,0,False
+624403,Tunarean Soldier Belt (Ascended),Mastercrafted,Leather,Waist,Tunare,False,26,100,85,0,26,100,85,0,0,0,0,False
+624404,Tunarean Soldier Sleeves (Ascended),Mastercrafted,Leather,Arms,Tunare,False,27,90,75,0,27,90,75,0,0,0,0,False
+624405,Tunarean Soldier Gloves (Ascended),Mastercrafted,Leather,Hands,Tunare,False,21,75,70,0,21,75,70,0,0,0,0,False
+624406,Tunarean Soldier Tunic (Ascended),Mastercrafted,Leather,Chest,Tunare,False,50,130,110,0,50,130,110,0,0,0,0,False
+624407,Tunarean Soldier Cloak (Ascended),Mastercrafted,Leather,Back,Tunare,False,27,85,80,0,27,85,80,0,0,0,0,False
+624408,Tunarean Soldier Leggings (Ascended),Mastercrafted,Leather,Legs,Tunare,True,37,115,100,0,37,150,100,10,1,0,0,False
+624410,Tunarean Scout Veil (Ascended),Mastercrafted,Leather,Face,Tunare,False,23,60,60,0,23,60,60,0,0,0,0,False
+624411,Tunarean Scout Gorget (Ascended),Mastercrafted,Leather,Neck,Tunare,False,25,70,60,0,25,70,60,0,0,0,0,False
+624412,Tunarean Scout Boots (Ascended),Mastercrafted,Leather,Feet,Tunare,False,35,75,70,0,35,75,70,0,0,0,0,False
+624413,Tunarean Scout Bracelet (Ascended),Mastercrafted,Leather,Wrist,Tunare,False,26,60,60,10,26,60,60,10,0,0,0,False
+624414,Tunarean Scout Coif (Ascended),Mastercrafted,Leather,Head,Tunare,False,38,90,80,0,38,90,80,0,0,0,0,False
+624415,Tunarean Scout Mantle (Ascended),Mastercrafted,Leather,Shoulders,Tunare,False,33,75,70,0,33,75,70,0,0,0,0,False
+624416,Tunarean Scout Skirt (Ascended),Mastercrafted,Leather,Waist,Tunare,False,34,90,80,0,34,90,80,0,0,0,0,False
+624417,Tunarean Scout Sleeves (Ascended),Mastercrafted,Leather,Arms,Tunare,False,36,80,70,0,36,80,70,0,0,0,0,False
+624418,Tunarean Scout Gloves (Ascended),Mastercrafted,Leather,Hands,Tunare,False,27,75,70,0,27,75,70,0,0,0,0,False
+624419,Tunarean Scout Tunic (Ascended),Mastercrafted,Leather,Chest,Tunare,False,65,115,105,0,65,115,105,0,0,0,0,False
+624420,Tunarean Scout Cape (Ascended),Mastercrafted,Leather,Back,Tunare,False,31,80,80,0,31,80,80,0,0,0,0,False
+624421,Tunarean Scout Leggings (Ascended),Mastercrafted,Leather,Legs,Tunare,False,49,105,90,0,49,105,90,0,0,0,0,False
+625666,Steelsilk Helm (Ascended),Basic,Plate,Head,Open,False,31,35,30,0,31,35,30,0,1,0,0,False
+625667,Steelsilk Mask (Ascended),Basic,Steelsilk,Face,Open,False,19,25,20,0,19,25,20,0,0,0,0,False
+625668,Steelsilk Collar (Ascended),Basic,Steelsilk,Neck,Open,False,22,25,20,0,22,25,20,0,0,0,0,False
+625669,Steelsilk Breastplate (Ascended),Basic,Steelsilk,Chest,Open,False,47,50,60,0,47,50,60,0,0,0,0,False
+625675,Steelsilk Gauntlets (Ascended),Basic,Steelsilk,Hands,Open,False,28,35,25,0,28,35,25,0,0,0,0,False
+625676,Steelsilk Greaves (Ascended),Basic,Steelsilk,Legs,Open,False,32,50,50,0,32,50,50,0,0,0,0,False
+625678,Imbued Steelsilk Helm (Ascended),Imbued,Plate,Head,Prexus,True,33,45,40,0,39,85,85,0,2,0,0,False
+625679,Imbued Steelsilk Mask (Ascended),Imbued,Steelsilk,Face,Prexus,False,21,30,25,0,21,30,25,0,0,0,0,False
+625680,Imbued Steelsilk Collar (Ascended),Imbued,Steelsilk,Neck,Prexus,False,23,35,30,0,23,35,30,0,0,0,0,False
+625681,Imbued Steelsilk Breastplate (Ascended),Imbued,Steelsilk,Chest,Prexus,False,49,60,60,0,49,60,60,0,0,0,0,False
+625682,Imbued Steelsilk Pauldron (Ascended),Imbued,Steelsilk,Shoulders,Prexus,False,28,40,35,0,28,40,35,0,0,0,0,False
+625683,Imbued Steelsilk Cloak (Ascended),Imbued,Steelsilk,Back,Prexus,False,28,40,40,0,28,40,40,0,0,0,0,False
+625684,Imbued Steelsilk Waistband (Ascended),Imbued,Steelsilk,Waist,Prexus,False,27,45,40,0,27,45,40,0,0,0,0,False
+625685,Imbued Steelsilk Vambraces (Ascended),Imbued,Steelsilk,Arms,Prexus,False,28,40,35,0,28,40,35,0,0,0,0,False
+625687,Imbued Steelsilk Gauntlets (Ascended),Imbued,Steelsilk,Hands,Prexus,False,30,40,35,0,30,40,35,0,0,0,0,False
+625688,Imbued Steelsilk Greaves (Ascended),Imbued,Steelsilk,Legs,Prexus,False,34,50,50,0,34,50,50,0,0,0,0,False
+625689,Imbued Steelsilk Boots (Ascended),Imbued,Steelsilk,Feet,Prexus,False,28,40,35,0,28,40,35,0,0,0,0,False

@@ -1,5 +1,7 @@
 # Nightcap documentation
 
+- [Wiki system guides, game catalog, checks and recovery](ops/wiki-library.md)
+
 - [Type 7 drops, zone coverage, activation and QA](items/type7-drops/README.md)
 - [Classic and Kunark chest trophy qualities and QA](items/raid-trophies/README.md)
 
