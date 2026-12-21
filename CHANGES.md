@@ -1,3 +1,13 @@
+## December 21, 2026 - Cultural armor stats, deity bonuses and Kunark progression
+
+Rebalance 944 existing Ascended outputs, including existing copies. Apply
+cumulative bonuses to 615 matching pieces across 15 deities. The Mastercrafted
+upgrade needs a Peak trophy, a compatible Prismatic Dragonstone and earned Kunark
+access at level 60. Both wrists count once. No changes to Normal items, recipe
+results, trophy drops, classes, spells or client files. The [plan and tests](docs/items/cultural-sets/README.md)
+include the exact inverse, private fight controls, player checks and cache pairing.
+Deployment and player acceptance are tracked separately in [status](docs/status.md).
+
 ## December 21, 2026 - Ascended cultural armor recipes live on OVH
 
 Make successful cultural armor combines reward the existing Ascended piece

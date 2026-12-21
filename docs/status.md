@@ -1,3 +1,11 @@
+## December 21, 2026 - Cultural armor progression candidate
+
+The [three phases and in-game checks](items/cultural-sets/README.md) cover
+944 Ascended upgrades, 15 faiths and level 60 Peak sockets. Reproduced the
+previous zone binary. Private database and native encounter checks complete.
+Game activation, owner in-game acceptance and guide publication remain open.
+No LocalDev rollout or client changes.
+
 ## December 21, 2026 - Ascended cultural armor live on OVH
 
 The [reviewed recipe list, rehearsal and player QA](releases/cultural-armor-20261221/README.md)

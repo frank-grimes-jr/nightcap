@@ -31,6 +31,39 @@ unsigned Count(Player& c)
 	return count;
 }
 
+// The caller supplies the original ID of the active type 22 trophy.
+template<class Player, class Stats, class Era>
+unsigned Peak(Player& c, Stats& b, unsigned trophy, Era era)
+{
+	if (trophy < 963223 || trophy > 963228 || c.GetLevel() < 60 || era() < 1) { return 0; }
+	unsigned seen = 0, count = 0;
+	for (int slot : {2, 3, 5, 6, 7, 8, 9, 10, 12, 17, 18, 19, 20}) {
+		const auto* inst = c.GetInv().GetItem(slot);
+		if (!inst || !inst->IsClassCommon() ||
+			!std::binary_search(std::begin(mastercrafted), std::end(mastercrafted), inst->GetID())) { continue; }
+		const auto* item = inst->GetItem();
+		if (!item || !(item->Slots & (1u << slot)) || (seen & item->Slots) ||
+			(item->Deity && item->Deity != c.GetDeityBit()) || !c.CanEquipItem(item) ||
+			c.GetLevel() < inst->GetItemRequiredLevel(true)) { continue; }
+		for (int i = 0; i < 6; ++i) {
+			if (item->AugSlotType[i] != 7 || !item->AugSlotVisible[i]) { continue; }
+			const auto* gem = inst->GetAugment(i);
+			if (!gem || !gem->IsClassCommon() || !gem->GetItem() ||
+				!(gem->GetItem()->Slots & (1u << slot)) || c.GetLevel() < gem->GetItemRequiredLevel(true)) { continue; }
+			const auto id = gem->GetID();
+			if (id > 786444 || id % 200000 < 186440 || id % 200000 > 186444) { continue; }
+			seen |= item->Slots;
+			b.HP += 25;
+			b.AC += 2;
+			if (item->Mana > 0) { b.Mana += 20; }
+			else { b.ATK += 4; }
+			++count;
+			break;
+		}
+	}
+	return count;
+}
+
 enum class Effect {
 	HP, Mana, ATK, AC, Heal, Spell, Regen, Clarity, Strength, DoTCrit, HealCrit, Leech, Valor
 };

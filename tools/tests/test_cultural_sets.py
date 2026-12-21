@@ -3,9 +3,20 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from cultural_sets import COLUMNS, ROOT, stats
+from cultural_sets import COLUMNS, ROOT, stats, grade
 
 class CulturalStats(unittest.TestCase):
+    def test_progression(self):
+        row=dict.fromkeys(COLUMNS,0)
+        row.update(id=602981,deity=0,slots=1<<20,ac=18,awis=5)
+        self.assertEqual(grade(row,262),'basic')
+        self.assertEqual(grade(dict(row,id=621191),122),'imbued')
+        self.assertEqual(grade(dict(row,deity=256),222),'imbued')
+        self.assertEqual(grade(row,275),'mastercrafted')
+        self.assertEqual(grade(dict(row,deity=256),335),'mastercrafted')
+        hp=[stats(row,t,g)[2]['hp'] for t,g in [(262,'basic'),(96,'imbued'),(222,'imbued'),(275,'mastercrafted')]]
+        self.assertEqual(hp,[40,45,60,90])
+
     def test_marr(self):
         old=dict.fromkeys(COLUMNS,0)
         old.update(ac=18,slots=1<<20,awis=4,astr=8,mr=4,heroic_str=2,heroic_wis=1)

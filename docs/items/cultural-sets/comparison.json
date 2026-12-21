@@ -1,0 +1,1035 @@
+{
+  "ordinary": {
+    "all": {
+      "count": 154,
+      "mean": {
+        "ac": 11.0,
+        "hp": 15.7,
+        "mana": 12.6,
+        "healamt": 3.6,
+        "spelldmg": 4.1,
+        "mr": 0.9
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 18,
+        "mean": {
+          "ac": 11.2,
+          "hp": 17.2,
+          "mana": 11.1,
+          "healamt": 4.2,
+          "spelldmg": 4.2,
+          "mr": 1.1
+        }
+      },
+      "8": {
+        "count": 9,
+        "mean": {
+          "ac": 5.9,
+          "hp": 2.2,
+          "mana": 0,
+          "healamt": 1.7,
+          "spelldmg": 1.7,
+          "mr": 3.8
+        }
+      },
+      "32": {
+        "count": 11,
+        "mean": {
+          "ac": 7.2,
+          "hp": 3.6,
+          "mana": 15.5,
+          "healamt": 8.2,
+          "spelldmg": 7.7,
+          "mr": 2.5
+        }
+      },
+      "64": {
+        "count": 13,
+        "mean": {
+          "ac": 11.2,
+          "hp": 23.1,
+          "mana": 21.5,
+          "healamt": 3.1,
+          "spelldmg": 1.9,
+          "mr": 1.5
+        }
+      },
+      "128": {
+        "count": 10,
+        "mean": {
+          "ac": 10.2,
+          "hp": 10,
+          "mana": 8,
+          "healamt": 1.5,
+          "spelldmg": 2.5,
+          "mr": 1.4
+        }
+      },
+      "256": {
+        "count": 13,
+        "mean": {
+          "ac": 9.8,
+          "hp": 14.6,
+          "mana": 15.4,
+          "healamt": 5,
+          "spelldmg": 5,
+          "mr": 0
+        }
+      },
+      "1536": {
+        "count": 14,
+        "mean": {
+          "ac": 6.9,
+          "hp": 2.1,
+          "mana": 12.1,
+          "healamt": 5,
+          "spelldmg": 4.3,
+          "mr": 0
+        }
+      },
+      "4096": {
+        "count": 11,
+        "mean": {
+          "ac": 11.3,
+          "hp": 14.5,
+          "mana": 22.7,
+          "healamt": 2.3,
+          "spelldmg": 2.3,
+          "mr": 0
+        }
+      },
+      "131072": {
+        "count": 24,
+        "mean": {
+          "ac": 19.0,
+          "hp": 33.3,
+          "mana": 13.5,
+          "healamt": 2.1,
+          "spelldmg": 5.6,
+          "mr": 0.4
+        }
+      },
+      "262144": {
+        "count": 12,
+        "mean": {
+          "ac": 10.8,
+          "hp": 13.8,
+          "mana": 1.7,
+          "healamt": 2.9,
+          "spelldmg": 2.5,
+          "mr": 0
+        }
+      },
+      "524288": {
+        "count": 8,
+        "mean": {
+          "ac": 11.2,
+          "hp": 17.5,
+          "mana": 18.8,
+          "healamt": 5,
+          "spelldmg": 5,
+          "mr": 1.2
+        }
+      },
+      "1048576": {
+        "count": 11,
+        "mean": {
+          "ac": 8.3,
+          "hp": 14.5,
+          "mana": 8.2,
+          "healamt": 3.2,
+          "spelldmg": 5,
+          "mr": 0
+        }
+      }
+    }
+  },
+  "deep": {
+    "all": {
+      "count": 149,
+      "mean": {
+        "ac": 23.2,
+        "hp": 52.9,
+        "mana": 42.4,
+        "healamt": 6.5,
+        "spelldmg": 4.8,
+        "mr": 3.9
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 20,
+        "mean": {
+          "ac": 27.1,
+          "hp": 66.5,
+          "mana": 41.5,
+          "healamt": 6.2,
+          "spelldmg": 4,
+          "mr": 12.3
+        }
+      },
+      "8": {
+        "count": 16,
+        "mean": {
+          "ac": 13.6,
+          "hp": 26.9,
+          "mana": 40,
+          "healamt": 5.6,
+          "spelldmg": 6.2,
+          "mr": 2
+        }
+      },
+      "32": {
+        "count": 6,
+        "mean": {
+          "ac": 12,
+          "hp": 36.7,
+          "mana": 41.7,
+          "healamt": 9.2,
+          "spelldmg": 10,
+          "mr": 8
+        }
+      },
+      "64": {
+        "count": 8,
+        "mean": {
+          "ac": 16.2,
+          "hp": 13.8,
+          "mana": 21.2,
+          "healamt": 2.5,
+          "spelldmg": 3.8,
+          "mr": 8
+        }
+      },
+      "128": {
+        "count": 21,
+        "mean": {
+          "ac": 27.7,
+          "hp": 63.6,
+          "mana": 48.1,
+          "healamt": 7.1,
+          "spelldmg": 2.9,
+          "mr": 2.1
+        }
+      },
+      "256": {
+        "count": 6,
+        "mean": {
+          "ac": 20,
+          "hp": 110,
+          "mana": 91.7,
+          "healamt": 5,
+          "spelldmg": 5,
+          "mr": 4.3
+        }
+      },
+      "1536": {
+        "count": 20,
+        "mean": {
+          "ac": 21.2,
+          "hp": 66.2,
+          "mana": 47.5,
+          "healamt": 5.5,
+          "spelldmg": 2.5,
+          "mr": 0.5
+        }
+      },
+      "4096": {
+        "count": 11,
+        "mean": {
+          "ac": 24.7,
+          "hp": 69.5,
+          "mana": 52.7,
+          "healamt": 9.1,
+          "spelldmg": 5,
+          "mr": 2.4
+        }
+      },
+      "131072": {
+        "count": 10,
+        "mean": {
+          "ac": 35.4,
+          "hp": 36,
+          "mana": 28.5,
+          "healamt": 8,
+          "spelldmg": 10,
+          "mr": 3.4
+        }
+      },
+      "262144": {
+        "count": 9,
+        "mean": {
+          "ac": 28.2,
+          "hp": 25,
+          "mana": 13.9,
+          "healamt": 6.1,
+          "spelldmg": 5.6,
+          "mr": 0.9
+        }
+      },
+      "524288": {
+        "count": 14,
+        "mean": {
+          "ac": 27.4,
+          "hp": 64.6,
+          "mana": 47.1,
+          "healamt": 6.4,
+          "spelldmg": 3.2,
+          "mr": 2.4
+        }
+      },
+      "1048576": {
+        "count": 8,
+        "mean": {
+          "ac": 13.2,
+          "hp": 26.2,
+          "mana": 33.8,
+          "healamt": 7.5,
+          "spelldmg": 6.2,
+          "mr": 0.5
+        }
+      }
+    }
+  },
+  "entry": {
+    "all": {
+      "count": 19,
+      "mean": {
+        "ac": 34,
+        "hp": 121.1,
+        "mana": 90.5,
+        "healamt": 11.6,
+        "spelldmg": 12.6,
+        "mr": 1.1
+      }
+    },
+    "slots": {
+      "8": {
+        "count": 1,
+        "mean": {
+          "ac": 0,
+          "hp": 0,
+          "mana": 60,
+          "healamt": 30,
+          "spelldmg": 30,
+          "mr": 0
+        }
+      },
+      "256": {
+        "count": 1,
+        "mean": {
+          "ac": 20,
+          "hp": 100,
+          "mana": 0,
+          "healamt": 0,
+          "spelldmg": 0,
+          "mr": 0
+        }
+      },
+      "1536": {
+        "count": 2,
+        "mean": {
+          "ac": 15,
+          "hp": 82.5,
+          "mana": 55,
+          "healamt": 0,
+          "spelldmg": 0,
+          "mr": 10
+        }
+      },
+      "4096": {
+        "count": 2,
+        "mean": {
+          "ac": 25,
+          "hp": 100,
+          "mana": 77.5,
+          "healamt": 0,
+          "spelldmg": 27.5,
+          "mr": 0
+        }
+      },
+      "131072": {
+        "count": 1,
+        "mean": {
+          "ac": 16,
+          "hp": 60,
+          "mana": 200,
+          "healamt": 0,
+          "spelldmg": 0,
+          "mr": 0
+        }
+      },
+      "262144": {
+        "count": 11,
+        "mean": {
+          "ac": 47.3,
+          "hp": 155.9,
+          "mana": 108.6,
+          "healamt": 17.3,
+          "spelldmg": 14.1,
+          "mr": 0
+        }
+      },
+      "1048576": {
+        "count": 1,
+        "mean": {
+          "ac": 10,
+          "hp": 60,
+          "mana": 0,
+          "healamt": 0,
+          "spelldmg": 0,
+          "mr": 0
+        }
+      }
+    }
+  },
+  "peak": {
+    "all": {
+      "count": 10,
+      "mean": {
+        "ac": 29,
+        "hp": 98,
+        "mana": 151,
+        "healamt": 19,
+        "spelldmg": 31.5,
+        "mr": 8.6
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 1,
+        "mean": {
+          "ac": 32,
+          "hp": 275,
+          "mana": 250,
+          "healamt": 60,
+          "spelldmg": 65,
+          "mr": 50
+        }
+      },
+      "256": {
+        "count": 1,
+        "mean": {
+          "ac": 30,
+          "hp": 235,
+          "mana": 320,
+          "healamt": 45,
+          "spelldmg": 50,
+          "mr": 0
+        }
+      },
+      "131072": {
+        "count": 7,
+        "mean": {
+          "ac": 29.1,
+          "hp": 42.1,
+          "mana": 120,
+          "healamt": 12.1,
+          "spelldmg": 28.6,
+          "mr": 5.1
+        }
+      },
+      "524288": {
+        "count": 1,
+        "mean": {
+          "ac": 24,
+          "hp": 175,
+          "mana": 100,
+          "healamt": 0,
+          "spelldmg": 0,
+          "mr": 0
+        }
+      }
+    }
+  },
+  "basic": {
+    "all": {
+      "count": 223,
+      "mean": {
+        "ac": 23.7,
+        "hp": 29.2,
+        "mana": 7.2,
+        "healamt": 1.5,
+        "spelldmg": 1.4,
+        "mr": 1.0
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 20,
+        "mean": {
+          "ac": 25.4,
+          "hp": 33,
+          "mana": 8.5,
+          "healamt": 2,
+          "spelldmg": 2,
+          "mr": 1.3
+        }
+      },
+      "8": {
+        "count": 18,
+        "mean": {
+          "ac": 14.1,
+          "hp": 23.1,
+          "mana": 6.4,
+          "healamt": 1.7,
+          "spelldmg": 1.4,
+          "mr": 0.9
+        }
+      },
+      "32": {
+        "count": 18,
+        "mean": {
+          "ac": 18,
+          "hp": 22.8,
+          "mana": 5,
+          "healamt": 2.2,
+          "spelldmg": 2.2,
+          "mr": 1
+        }
+      },
+      "64": {
+        "count": 18,
+        "mean": {
+          "ac": 20.5,
+          "hp": 26.9,
+          "mana": 7.5,
+          "healamt": 1.9,
+          "spelldmg": 1.7,
+          "mr": 1.1
+        }
+      },
+      "128": {
+        "count": 18,
+        "mean": {
+          "ac": 23.4,
+          "hp": 27.2,
+          "mana": 5,
+          "healamt": 0.6,
+          "spelldmg": 0.6,
+          "mr": 1.4
+        }
+      },
+      "256": {
+        "count": 15,
+        "mean": {
+          "ac": 22.2,
+          "hp": 28.7,
+          "mana": 9,
+          "healamt": 2.7,
+          "spelldmg": 1.7,
+          "mr": 0.5
+        }
+      },
+      "1536": {
+        "count": 19,
+        "mean": {
+          "ac": 18.8,
+          "hp": 21.6,
+          "mana": 5.8,
+          "healamt": 1.3,
+          "spelldmg": 1.3,
+          "mr": 0.9
+        }
+      },
+      "4096": {
+        "count": 19,
+        "mean": {
+          "ac": 22.1,
+          "hp": 27.4,
+          "mana": 6.8,
+          "healamt": 1.3,
+          "spelldmg": 1.3,
+          "mr": 0.5
+        }
+      },
+      "131072": {
+        "count": 22,
+        "mean": {
+          "ac": 43.7,
+          "hp": 41.6,
+          "mana": 9.8,
+          "healamt": 1.6,
+          "spelldmg": 1.6,
+          "mr": 1.0
+        }
+      },
+      "262144": {
+        "count": 20,
+        "mean": {
+          "ac": 29.8,
+          "hp": 36.5,
+          "mana": 8,
+          "healamt": 0.5,
+          "spelldmg": 0.5,
+          "mr": 1.4
+        }
+      },
+      "524288": {
+        "count": 20,
+        "mean": {
+          "ac": 22.1,
+          "hp": 27,
+          "mana": 6.8,
+          "healamt": 1.8,
+          "spelldmg": 1.5,
+          "mr": 0.9
+        }
+      },
+      "1048576": {
+        "count": 16,
+        "mean": {
+          "ac": 19,
+          "hp": 31.2,
+          "mana": 6.9,
+          "healamt": 1.2,
+          "spelldmg": 0.9,
+          "mr": 1.4
+        }
+      }
+    }
+  },
+  "imbued": {
+    "all": {
+      "count": 236,
+      "mean": {
+        "ac": 29.6,
+        "hp": 49.7,
+        "mana": 35.4,
+        "healamt": 10.8,
+        "spelldmg": 7.4,
+        "mr": 2.2
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 20,
+        "mean": {
+          "ac": 32.0,
+          "hp": 55.8,
+          "mana": 40,
+          "healamt": 12.2,
+          "spelldmg": 8.2,
+          "mr": 2.7
+        }
+      },
+      "8": {
+        "count": 20,
+        "mean": {
+          "ac": 18.3,
+          "hp": 36.2,
+          "mana": 26.8,
+          "healamt": 7.2,
+          "spelldmg": 5.5,
+          "mr": 1.8
+        }
+      },
+      "32": {
+        "count": 19,
+        "mean": {
+          "ac": 22.1,
+          "hp": 41.3,
+          "mana": 31.1,
+          "healamt": 10.3,
+          "spelldmg": 7.4,
+          "mr": 1.5
+        }
+      },
+      "64": {
+        "count": 20,
+        "mean": {
+          "ac": 27.1,
+          "hp": 46.2,
+          "mana": 37.2,
+          "healamt": 12.5,
+          "spelldmg": 8.5,
+          "mr": 2.3
+        }
+      },
+      "128": {
+        "count": 19,
+        "mean": {
+          "ac": 30.7,
+          "hp": 50.5,
+          "mana": 34.7,
+          "healamt": 11.1,
+          "spelldmg": 7.6,
+          "mr": 2.6
+        }
+      },
+      "256": {
+        "count": 21,
+        "mean": {
+          "ac": 28,
+          "hp": 46.4,
+          "mana": 33.3,
+          "healamt": 10.7,
+          "spelldmg": 7.1,
+          "mr": 1.7
+        }
+      },
+      "1536": {
+        "count": 18,
+        "mean": {
+          "ac": 22.2,
+          "hp": 32.2,
+          "mana": 22.8,
+          "healamt": 7.5,
+          "spelldmg": 5.3,
+          "mr": 1.3
+        }
+      },
+      "4096": {
+        "count": 18,
+        "mean": {
+          "ac": 28.4,
+          "hp": 46.1,
+          "mana": 31.7,
+          "healamt": 10.3,
+          "spelldmg": 6.9,
+          "mr": 2
+        }
+      },
+      "131072": {
+        "count": 20,
+        "mean": {
+          "ac": 53.2,
+          "hp": 74.5,
+          "mana": 48.8,
+          "healamt": 15,
+          "spelldmg": 10,
+          "mr": 2.8
+        }
+      },
+      "262144": {
+        "count": 20,
+        "mean": {
+          "ac": 38.4,
+          "hp": 65,
+          "mana": 44.5,
+          "healamt": 10.8,
+          "spelldmg": 7.5,
+          "mr": 3.2
+        }
+      },
+      "524288": {
+        "count": 21,
+        "mean": {
+          "ac": 28.7,
+          "hp": 46.0,
+          "mana": 33.3,
+          "healamt": 11.4,
+          "spelldmg": 7.1,
+          "mr": 2.2
+        }
+      },
+      "1048576": {
+        "count": 20,
+        "mean": {
+          "ac": 25.1,
+          "hp": 53.8,
+          "mana": 38.5,
+          "healamt": 10.8,
+          "spelldmg": 7.2,
+          "mr": 2.7
+        }
+      }
+    }
+  },
+  "mastercrafted": {
+    "all": {
+      "count": 485,
+      "mean": {
+        "ac": 42.7,
+        "hp": 87.2,
+        "mana": 68.8,
+        "healamt": 10.4,
+        "spelldmg": 8.7,
+        "mr": 0.8
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 40,
+        "mean": {
+          "ac": 43.5,
+          "hp": 94.2,
+          "mana": 77.4,
+          "healamt": 14.6,
+          "spelldmg": 17.6,
+          "mr": 0
+        }
+      },
+      "8": {
+        "count": 42,
+        "mean": {
+          "ac": 23.9,
+          "hp": 65.5,
+          "mana": 53.9,
+          "healamt": 8.0,
+          "spelldmg": 5,
+          "mr": 0
+        }
+      },
+      "32": {
+        "count": 40,
+        "mean": {
+          "ac": 25.9,
+          "hp": 73.1,
+          "mana": 55.2,
+          "healamt": 6.6,
+          "spelldmg": 5.9,
+          "mr": 0
+        }
+      },
+      "64": {
+        "count": 41,
+        "mean": {
+          "ac": 35.5,
+          "hp": 79.8,
+          "mana": 63.2,
+          "healamt": 7.4,
+          "spelldmg": 6.6,
+          "mr": 0
+        }
+      },
+      "128": {
+        "count": 41,
+        "mean": {
+          "ac": 44.0,
+          "hp": 87.3,
+          "mana": 64.8,
+          "healamt": 8.8,
+          "spelldmg": 6.5,
+          "mr": 0
+        }
+      },
+      "256": {
+        "count": 40,
+        "mean": {
+          "ac": 31.8,
+          "hp": 87.8,
+          "mana": 73,
+          "healamt": 15.2,
+          "spelldmg": 12.1,
+          "mr": 0
+        }
+      },
+      "1536": {
+        "count": 40,
+        "mean": {
+          "ac": 39.0,
+          "hp": 65.8,
+          "mana": 52.9,
+          "healamt": 5.2,
+          "spelldmg": 4.1,
+          "mr": 10
+        }
+      },
+      "4096": {
+        "count": 36,
+        "mean": {
+          "ac": 37.8,
+          "hp": 79.2,
+          "mana": 62.2,
+          "healamt": 6.9,
+          "spelldmg": 6.1,
+          "mr": 0
+        }
+      },
+      "131072": {
+        "count": 41,
+        "mean": {
+          "ac": 83.3,
+          "hp": 122.3,
+          "mana": 96.3,
+          "healamt": 14.0,
+          "spelldmg": 12.2,
+          "mr": 0
+        }
+      },
+      "262144": {
+        "count": 41,
+        "mean": {
+          "ac": 64.9,
+          "hp": 111.7,
+          "mana": 84.9,
+          "healamt": 13.0,
+          "spelldmg": 9.9,
+          "mr": 0
+        }
+      },
+      "524288": {
+        "count": 42,
+        "mean": {
+          "ac": 46.9,
+          "hp": 81.5,
+          "mana": 63.3,
+          "healamt": 6.7,
+          "spelldmg": 6.1,
+          "mr": 0
+        }
+      },
+      "1048576": {
+        "count": 41,
+        "mean": {
+          "ac": 35.2,
+          "hp": 97.6,
+          "mana": 77.6,
+          "healamt": 18.3,
+          "spelldmg": 12.1,
+          "mr": 0
+        }
+      }
+    }
+  },
+  "upgraded": {
+    "all": {
+      "count": 485,
+      "mean": {
+        "ac": 44.7,
+        "hp": 112.2,
+        "mana": 87.0,
+        "healamt": 10.4,
+        "spelldmg": 8.7,
+        "mr": 0.8
+      }
+    },
+    "slots": {
+      "4": {
+        "count": 40,
+        "mean": {
+          "ac": 45.5,
+          "hp": 119.2,
+          "mana": 96.4,
+          "healamt": 14.6,
+          "spelldmg": 17.6,
+          "mr": 0
+        }
+      },
+      "8": {
+        "count": 42,
+        "mean": {
+          "ac": 25.9,
+          "hp": 90.5,
+          "mana": 72.0,
+          "healamt": 8.0,
+          "spelldmg": 5,
+          "mr": 0
+        }
+      },
+      "32": {
+        "count": 40,
+        "mean": {
+          "ac": 27.9,
+          "hp": 98.1,
+          "mana": 73.2,
+          "healamt": 6.6,
+          "spelldmg": 5.9,
+          "mr": 0
+        }
+      },
+      "64": {
+        "count": 41,
+        "mean": {
+          "ac": 37.5,
+          "hp": 104.8,
+          "mana": 81.2,
+          "healamt": 7.4,
+          "spelldmg": 6.6,
+          "mr": 0
+        }
+      },
+      "128": {
+        "count": 41,
+        "mean": {
+          "ac": 46.0,
+          "hp": 112.3,
+          "mana": 82.8,
+          "healamt": 8.8,
+          "spelldmg": 6.5,
+          "mr": 0
+        }
+      },
+      "256": {
+        "count": 40,
+        "mean": {
+          "ac": 33.8,
+          "hp": 112.8,
+          "mana": 91.5,
+          "healamt": 15.2,
+          "spelldmg": 12.1,
+          "mr": 0
+        }
+      },
+      "1536": {
+        "count": 40,
+        "mean": {
+          "ac": 41.0,
+          "hp": 90.8,
+          "mana": 70.9,
+          "healamt": 5.2,
+          "spelldmg": 4.1,
+          "mr": 10
+        }
+      },
+      "4096": {
+        "count": 36,
+        "mean": {
+          "ac": 39.8,
+          "hp": 104.2,
+          "mana": 80,
+          "healamt": 6.9,
+          "spelldmg": 6.1,
+          "mr": 0
+        }
+      },
+      "131072": {
+        "count": 41,
+        "mean": {
+          "ac": 85.3,
+          "hp": 147.3,
+          "mana": 114.4,
+          "healamt": 14.0,
+          "spelldmg": 12.2,
+          "mr": 0
+        }
+      },
+      "262144": {
+        "count": 41,
+        "mean": {
+          "ac": 66.9,
+          "hp": 136.7,
+          "mana": 102.9,
+          "healamt": 13.0,
+          "spelldmg": 9.9,
+          "mr": 0
+        }
+      },
+      "524288": {
+        "count": 42,
+        "mean": {
+          "ac": 48.9,
+          "hp": 106.5,
+          "mana": 81.4,
+          "healamt": 6.7,
+          "spelldmg": 6.1,
+          "mr": 0
+        }
+      },
+      "1048576": {
+        "count": 41,
+        "mean": {
+          "ac": 37.2,
+          "hp": 122.6,
+          "mana": 96.6,
+          "healamt": 18.3,
+          "spelldmg": 12.1,
+          "mr": 0
+        }
+      }
+    }
+  }
+}

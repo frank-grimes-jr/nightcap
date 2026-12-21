@@ -28,9 +28,22 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def stats(item, trivial):
+def grade(item, trivial):
+    if trivial >= 275:
+        return 'mastercrafted'
+    # These twelve Imbued Cabilis pieces have no deity restriction.
+    if item['deity'] or 621191 <= item['id'] <= 621202:
+        return 'imbued'
+    return 'basic'
+
+
+def stats(item, trivial, quality=None):
     # Floors are computed once from reviewed inputs, never from an upgraded copy.
     tier,hp,mana,ac,stat,heroic,primary,secondary = max(r for r in BANDS if r[0] <= trivial)
+    if quality == 'basic' and tier >= 200:
+        hp,mana,ac,stat,heroic,primary,secondary = (35 if tier==200 else 40),25,5,10,2,10,5
+    if quality == 'imbued' and tier < 200:
+        hp,mana,ac,stat,heroic,primary,secondary = (45 if tier==0 else 50),40,7,12,3,10,5
     weight = WEIGHT[item['slots']]
     def pool(value):
         return (value * weight + 250) // 500 * 5
@@ -86,13 +99,15 @@ def plan(snapshot):
     for i in sorted(costs):
         item=items[i]
         trivial=min(costs[i])
-        band,old,new=stats(item,trivial)
+        quality=grade(item,trivial)
+        band,old,new=stats(item,trivial,quality)
         require(all(type(v) is int and old[c]<=v<= (32767 if c in ('hp','mana','ac') else 127)
                     for c,v in new.items()) and new!=old, f'stat range {i}')
         require(re.fullmatch('[a-f0-9]{64}',item['before_hash']), 'hash')
-        rows.append(dict(id=i, mask=item['deity'], slots=item['slots'], trivial=trivial, band=band,
+        rows.append(dict(id=i, mask=item['deity'], slots=item['slots'], trivial=trivial, band=band, grade=quality,
                          before=old, after=new, digest=item['before_hash']))
     require(len(rows)==944 and sum(bool(x['mask']) for x in rows)==615, 'scope')
+    require(Counter(r['grade'] for r in rows)==dict(basic=223, imbued=236, mastercrafted=485),'tier drift')
     return rows
 
 
@@ -103,6 +118,10 @@ def header(rows):
     for row in rows:
         if row['mask']:
             lines.append('\t{%d, %d, %d},' % (row['id'],row['mask'],row['slots']))
+    masters=[str(r['id']) for r in rows if r['grade']=='mastercrafted']
+    lines.extend(['};','static constexpr unsigned mastercrafted[] = {'])
+    for i in range(0,len(masters),10):
+        lines.append('\t'+', '.join(masters[i:i+10])+',')
     return '\n'.join(lines+['};','}'])+'\n'
 
 
@@ -155,14 +174,14 @@ DROP TEMPORARY TABLE nc_culture_plan;
 def generate(path, output):
     data=json.loads(path.read_bytes())
     rows=plan(data)
-    folder=ROOT/'docs/items/cultural-sets'
     output.mkdir(parents=True,exist_ok=True)
     files={'forward.sql':sql(data,rows), 'rollback.sql':sql(data,rows,True),
            'cultural_catalog.h':header(rows),'stats.json':json.dumps(rows,separators=(',',':'))+'\n'}
     for name,text in files.items():
         (output/name).write_bytes(text.encode())
     return dict(sha256={k:sha(v.encode()) for k,v in files.items()}, snapshot=sha(path.read_bytes()),
-                counts=Counter(r['band'] for r in rows), masks=Counter(r['mask'] for r in rows),
+                counts=Counter(r['band'] for r in rows), grades=Counter(r['grade'] for r in rows),
+                masks=Counter(r['mask'] for r in rows),
                 example=next(r for r in rows if r['id']==623414))
 
 

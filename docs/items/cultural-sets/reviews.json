@@ -1,0 +1,23 @@
+{
+  "CA-02": {
+    "subject": "f07366345ee612c3d19db01d90c0ed84221081b8a17cb2a204f094aac12d7a36",
+    "role": "progression",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent progression review repeated the catalog join, least trivial choice and both SQL plans. Verified 223 Basic, 236 Imbued and 485 Mastercrafted outputs and 484 stronger original fields. Static scope only."
+  },
+  "CA-03": {
+    "subject": "b2ceb0f4bcb9ade1f46d9104f7196914db0b1b6795cfb56e532f45f49bc31f0f",
+    "role": "inventory",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Independent inventory review verified identity, class, level, deity, active trophy, matching gem, distinct position and Kunark gates. Swapping the eighth piece and toggling the trophy removed and restored the expected benefits. No live client claim."
+  },
+  "CA-04": {
+    "subject": "0fbb4d4193cb2a64b67019899f2f03eddb1b7a44d7acd877e12849a2f99167c1",
+    "role": "balance",
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Initial review flagged two mutual deaths and missing event origins. The new frozen subject passed independent retest of 66 matched groups, 810 legal purchases for 3402 AA and 604 matching heals at least 12300 ms apart. Limited to three seeds on one synthetic multiclass build."
+  }
+}

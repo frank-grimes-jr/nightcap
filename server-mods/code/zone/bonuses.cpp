@@ -1,5 +1,6 @@
 #include "common/type7_drops.h"
 #include "cultural_sets.h"
+#include "nightcap_progression.h"
 #include "zone/zone_hunt.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2004 EQEMu Development Team (http://eqemu.org)
@@ -71,6 +72,8 @@ void Client::CalcBonuses()
 	memset(&itembonuses, 0, sizeof(StatBonuses));
 	CalcItemBonuses(&itembonuses);
 	CulturalArmor::Apply(itembonuses, GetDeityBit(), CulturalArmor::Count(*this), GetLevel());
+	CulturalArmor::Peak(*this, itembonuses, NightcapRaidAug::Original(raid_augment.item),
+		[this] { return NightcapProgression::EffectiveEra(this); });
 	CalcHeroicBonuses(&itembonuses);
 	CalcEdibleBonuses(&itembonuses);
 	CalcSpellBonuses(&spellbonuses);

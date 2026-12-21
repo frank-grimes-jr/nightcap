@@ -10,6 +10,9 @@ using namespace CulturalArmor;
 struct Item {
 	unsigned id=0, Deity=0, Slots=0, required=0;
 	bool common=true, allowed=true;
+	int AugSlotType[6]={7}, AugSlotVisible[6]={1}, Mana=0;
+	const Item* socket[6]={};
+	const Item* GetAugment(int i) const {return socket[i];}
 	unsigned GetID() const {return id;}
 	bool IsClassCommon() const {return common;}
 	const Item* GetItem() const {return this;}
@@ -43,6 +46,43 @@ Stats calc(unsigned m,unsigned n,int level=50) {
 	return b;
 }
 int main() {
+	static_assert(std::size(mastercrafted)==485);
+	assert(std::is_sorted(std::begin(mastercrafted),std::end(mastercrafted)));
+	Player smith;
+	smith.level=60;
+	Item gem{786440,0,1147259,60};
+	auto& belt=smith.gear[20];
+	belt=Item{623884,256,1u<<20};
+	belt.Mana=80;
+	belt.socket[0]=&gem;
+	auto peak=[&](unsigned trophy=963223,int era=1){
+		Stats b;
+		auto n=Peak(smith,b,trophy,[&]{return era;});
+		assert(b.HP==25*int(n) && b.AC==2*int(n) && b.Mana+5*b.ATK==20*int(n));
+		return n;
+	};
+	for (unsigned trophy=963223;trophy<=963228;trophy++) {
+		for (unsigned q=0;q<4;q++) {
+			gem.id=186440+200000*q;
+			assert(peak(trophy)==1);
+		}
+	}
+	assert(!peak(963222) && !peak(963229) && !peak(963223,0));
+	belt.id=623414; assert(!peak()); belt.id=623884;
+	gem.id=786432; assert(!peak()); gem.id=786443; gem.Slots=923268; assert(!peak());
+	gem.id=786440; gem.Slots=1147259;
+	belt.AugSlotVisible[0]=0; assert(!peak()); belt.AugSlotVisible[0]=1;
+	belt.AugSlotType[0]=21; assert(!peak()); belt.AugSlotType[0]=7;
+	smith.level=59; assert(!peak()); smith.level=60;
+	smith.mask=64; assert(!peak()); smith.mask=256;
+	belt.allowed=false; assert(!peak()); belt.allowed=true;
+	belt.socket[0]=nullptr; assert(!peak());
+	Item armor{786443,0,923268,60};
+	smith.gear[9]=Item{623881,256,1536};
+	smith.gear[9].socket[0]=&armor;
+	smith.gear[10]=smith.gear[9];
+	assert(peak()==1);
+	belt.socket[0]=&gem; assert(peak()==2);
 	static_assert(std::size(pieces)==615 && std::size(sets)==15);
 	std::set<decltype(Stats{}.key())> unique;
 	unsigned last=0;

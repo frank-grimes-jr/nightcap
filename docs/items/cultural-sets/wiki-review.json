@@ -1,0 +1,22 @@
+{
+  "source": "20261221-loot-filters-v2",
+  "files_verified": 950,
+  "generated_pages": 943,
+  "changes": [
+    "changes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "recent-changes.html",
+    "search-index.json",
+    "tradeskills.html"
+  ],
+  "tests": {
+    "python": 24,
+    "changes": 7,
+    "equipment": 7,
+    "search": "pass"
+  },
+  "review": "No command changes. Existing armor identities remain intact. The 824 generated item files and all generated zone files match the previous publication. Live finder values follow its regular database capture. Preserve the newer standalone Loot Finder code and review history when publishing.",
+  "guide_status": "staged only, public publication pending"
+}

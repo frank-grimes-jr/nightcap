@@ -4,7 +4,7 @@
     {
       "id": "CA-02",
       "role": "progression",
-      "claim": "Ascended stat floors use the least difficult approved recipe for each finished piece. The Mithaniel Marr girdle has 28 AC, 60 HP and 50 mana.",
+      "claim": "All 944 stat plans respect minimum approved trivial and the reviewed Basic, Imbued and Mastercrafted tiers. Ascended 623414 gives 28 AC, 60 HP and 50 mana.",
       "control": "Compare the existing Normal girdle, noncatalog items, old stats above the floor and the exact inverse.",
       "test": "tools/tests/test_cultural_sets.py",
       "inputs": {
@@ -23,13 +23,13 @@
       "actor": "Mithaniel Marr Paladin and matched controls",
       "setup": "Use recipe 27826 and distinct eligible Ascended pieces.",
       "action": "Compare equip, removal, death, re-entry and mixed equipment.",
-      "expect": "Ascended stat floors use the least difficult approved recipe for each finished piece. The Mithaniel Marr girdle has 28 AC, 60 HP and 50 mana."
+      "expect": "All 944 stat plans respect minimum approved trivial and the reviewed Basic, Imbued and Mastercrafted tiers. Ascended 623414 gives 28 AC, 60 HP and 50 mana."
     },
     {
       "id": "CA-03",
       "role": "inventory",
-      "claim": "Only eligible worn Ascended cultural armor of the owner deity counts once per armor position. Bonuses are cumulative at 2/4/6/8.",
-      "control": "Swap out the eighth piece and repeat calculation. Include both wrists, training slots, wrong deity, invalid class and unrelated armor.",
+      "claim": "Only eligible worn Ascended pieces of the owner deity count once per position at 2/4/6/8. Only worn Mastercrafted hosts with a compatible Dragonstone and active Peak trophy gain Kunark stats at 60.",
+      "control": "Swap a piece and repeat. Check duplicate wrists, training, wrong deity, class, level, lower gem, non-Peak trophy and Kunark lock.",
       "test": "tools/tests/cultural_sets.cpp",
       "inputs": {
         "source": "server-mods/code/zone/cultural_sets.h",
@@ -48,7 +48,7 @@
       "actor": "Mithaniel Marr Paladin and matched controls",
       "setup": "Use recipe 27826 and distinct eligible Ascended pieces.",
       "action": "Compare equip, removal, death, re-entry and mixed equipment.",
-      "expect": "Only eligible worn Ascended cultural armor of the owner deity counts once per armor position. Bonuses are cumulative at 2/4/6/8."
+      "expect": "Only eligible worn Ascended pieces of the owner deity count once per position at 2/4/6/8. Only worn Mastercrafted hosts with a compatible Dragonstone and active Peak trophy gain Kunark stats at 60."
     },
     {
       "id": "CA-04",
@@ -60,7 +60,10 @@
         "source": "server-mods/code/zone/cultural_sets.h",
         "attack": "server-mods/code/zone/attack.cpp",
         "trials": "docs/items/cultural-sets/trials.json",
-        "release": "docs/items/cultural-sets/build.json"
+        "release": "docs/items/cultural-sets/build.json",
+        "bonuses": "server-mods/code/zone/bonuses.cpp",
+        "fixtures": "docs/items/cultural-sets/fixtures.json",
+        "check": "docs/items/cultural-sets/check_trials.py"
       },
       "feature": "Cultural armor",
       "owner": "Game owner",

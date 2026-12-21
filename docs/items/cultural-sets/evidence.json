@@ -1,0 +1,45 @@
+{
+  "CA-02": {
+    "contract": "bcac016eb620cc46d23aca94131c989935e5d10386b612814f3fee3c9700f348",
+    "pins": {
+      "test": "0bc89597c4b18a7eaf0292bc5e4ffed6a84d871f2ab92d3faa6be0c122c6d0b5",
+      "source": "fcdc0bf7e0bbe915a9bdd08110c7eb37d4961872bb59c9368f5fc1bcc0a170c4",
+      "fixture": "03bec141204b4b652e907bf4ca923f9cd7a5f659eff64dd6508efded42ce0c97",
+      "plan": "1685b980ee16e260628bba49ca04b7b15d6f85719ada4ed151ac8d53136ec086",
+      "release": "f59e77c78e5fb9717918ba814cb8545f0ce162a7fe109e7e369a506918d60f68"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "MariaDB 10.11.19 verified all 285 columns, 944 changed and 944 unchanged, exact rollback and drift refusal. Planner and recipe tests passed."
+  },
+  "CA-03": {
+    "contract": "162789142ccbfae9ee3625825ef502299c9e50a2c64eebf12fe7b45b9d22503c",
+    "pins": {
+      "test": "5a273ef8d738f50a45da1081e28eaae345eda91fbff0fba4b844542449e9f078",
+      "source": "c5bbe4a77b3ef82d41e4c6b5ea6d0728a06e482fde732c332128e7356ebad2d0",
+      "bonuses": "ae4c1c925315065ad45c673625a0c52c916b306a004c1bb16a5f64f3f36b5e51",
+      "attack": "92f565e1c48a5762f754bdc9434194591d5794c7e3bc927c996c955b47854436",
+      "fixture": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+      "release": "f59e77c78e5fb9717918ba814cb8545f0ce162a7fe109e7e369a506918d60f68"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "C++17 fixture checked 615 identities in 40 slots, 15 sets, repeat calculation, wrist handling, 485 Mastercrafted hosts and raid gate controls. Rebuilt the production zone baseline and linked the new code."
+  },
+  "CA-04": {
+    "contract": "6b5b6d9976d0357132c8bfa8e4a8a65653c76e5f0f2c14311ff4237cae10ea13",
+    "pins": {
+      "test": "5a273ef8d738f50a45da1081e28eaae345eda91fbff0fba4b844542449e9f078",
+      "source": "c5bbe4a77b3ef82d41e4c6b5ea6d0728a06e482fde732c332128e7356ebad2d0",
+      "attack": "92f565e1c48a5762f754bdc9434194591d5794c7e3bc927c996c955b47854436",
+      "trials": "03170a4f12e5eee784b189b779447daab64837d1e5fe765add93dcf61c4050b0",
+      "release": "f59e77c78e5fb9717918ba814cb8545f0ce162a7fe109e7e369a506918d60f68",
+      "bonuses": "ae4c1c925315065ad45c673625a0c52c916b306a004c1bb16a5f64f3f36b5e51",
+      "fixtures": "55711dfbc96695c7a8c178b45345f76133f3ccbe6fc009d094813c26fb74d3a0",
+      "check": "baeea37334475c9762bfb410b546db90ff22454391f3f08f558115b65585e2c6"
+    },
+    "result": "pass",
+    "date": "2026-12-21",
+    "basis": "Rechecked 180 native simulator trials, rank costs, healing inputs, cooldowns, matched gear and fixture cleanup. Count only surviving wins."
+  }
+}

@@ -1,9 +1,9 @@
 {
   "sha256": {
-    "forward.sql": "3e9a56f9b504f59b9f69ced2f9a0f2ee7aefd7dab00da09d2fe96306449ad632",
-    "rollback.sql": "b32045ddc6b756d1db5fb9b6a489324dddffa40175f9bff934fd25abf5743c33",
-    "cultural_catalog.h": "5e1e9aa598122fb14730b33df1d3eb1e60eb78bfb661a62521451d8338f1a624",
-    "stats.json": "641e30af9f3f344d2bfd7918f4140b05255a36e5143c8dc81690456525bcd265"
+    "forward.sql": "0d2da786342397cda6ee4991bd6d47ff4399655f77a1a70e20873c3bfef902fa",
+    "rollback.sql": "8e9cd9ae3a27ae7e2fac966ecbd774109e0057047c2f35ce40367d59272d3b77",
+    "cultural_catalog.h": "6b88f42a30c12971ead5930cea582a0f397d9a4be315ad6bd2ca94fdcc199d88",
+    "stats.json": "be78eb8e8f4ff966a967010b37fd369c8e603af20e4a2e59dff89d559d772cd7"
   },
   "snapshot": "acab12e390b0070615c84ff6df21ff02f3fb3fc39acf91ab3ac298ed223c37f2",
   "counts": {
@@ -13,6 +13,11 @@
     "250": 19,
     "325": 165,
     "275": 320
+  },
+  "grades": {
+    "basic": 223,
+    "imbued": 236,
+    "mastercrafted": 485
   },
   "masks": {
     "0": 329,
@@ -38,6 +43,7 @@
     "slots": 1048576,
     "trivial": 222,
     "band": 200,
+    "grade": "imbued",
     "before": {
       "ac": 18,
       "hp": 0,
