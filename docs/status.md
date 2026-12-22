@@ -1,3 +1,11 @@
+## December 21, 2026 - Sale Satchel stack priority candidate
+
+Both automatic loot paths fill ordinary stacks first. The inventory fixture
+reproduced the previous split and passed with the fix. Merchant and Reliquary
+checks passed. The isolated zone build matched the prior release before
+linking the change. [In-game steps and rollout](ops/sale-satchel.md#stack-priority-candidate).
+No runtime or public wiki update yet. Owner acceptance remains open.
+
 ## December 21, 2026 - Trakanon’s Touch removed on OVH and LocalDev
 
 [OVH release](qa/kunark/trakanon-banish-production.json) of main eaf4375a1

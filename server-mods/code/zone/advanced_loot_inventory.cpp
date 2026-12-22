@@ -81,23 +81,27 @@ bool SameItem(InventoryRow a, InventoryRow b, bool compare_charges = true)
 	return Values(a) == Values(b);
 }
 
-// A partial stack can span both groups. Publish only a complete plan.
-bool FillSlots(Client *c, const EQ::ItemInstance &source, Plan &plan, const std::vector<int16> &slots, int &remaining)
+bool MergeStacks(Client *c, const EQ::ItemInstance &source, Plan &plan, const std::vector<int16> &slots, int &remaining)
+{
+	auto &inventory = c->GetInv();
+	for (int16 slot : slots) {
+		const auto owned = inventory.GetItem(slot);
+		if (!owned || !owned->IsStackable() || owned->GetCharges() <= 0 || owned->GetCharges() >= owned->GetItem()->StackSize ||
+			!SameItem(FromItem(c->CharacterID(), slot, *owned), FromItem(c->CharacterID(), slot, source), false)) { continue; }
+		const int amount = std::min(remaining, owned->GetItem()->StackSize - owned->GetCharges());
+		auto next = std::unique_ptr<EQ::ItemInstance>(owned->Clone());
+		next->SetCharges(owned->GetCharges() + amount);
+		plan.emplace(slot, std::move(next));
+		remaining -= amount;
+		if (!remaining) { return true; }
+	}
+	return false;
+}
+
+bool FillEmptySlots(Client *c, const EQ::ItemInstance &source, Plan &plan, const std::vector<int16> &slots, int &remaining)
 {
 	auto &inventory = c->GetInv();
 	const bool stackable = source.IsStackable();
-	if (stackable) {
-		for (int16 slot : slots) {
-			const auto owned = inventory.GetItem(slot);
-			if (!owned || !owned->IsStackable() || owned->GetCharges() <= 0 || owned->GetCharges() >= owned->GetItem()->StackSize ||
-				!SameItem(FromItem(c->CharacterID(), slot, *owned), FromItem(c->CharacterID(), slot, source), false)) { continue; }
-			const int amount = std::min(remaining, owned->GetItem()->StackSize - owned->GetCharges());
-			auto next = std::unique_ptr<EQ::ItemInstance>(owned->Clone());
-			next->SetCharges(owned->GetCharges() + amount); plan.emplace(slot, std::move(next));
-			remaining -= amount;
-			if (!remaining) { return true; }
-		}
-	}
 	for (int16 slot : slots) {
 		if (inventory.GetItem(slot) || plan.count(slot)) { continue; }
 		if (slot > EQ::invslot::GENERAL_END) {
@@ -147,9 +151,12 @@ bool BuildPlan(Client *c, const EQ::ItemInstance &source, Plan &plan, bool corps
 	const bool stackable = source.IsStackable();
 	int remaining = stackable ? source.GetCharges() : 1;
 	if (remaining <= 0 || (stackable && source.GetItem()->StackSize <= 0)) { return false; }
-	// Fill and stack inside the opted-in satchel before touching normal stacks.
-	return (!satchel.empty() && FillSlots(c, source, plan, satchel, remaining)) ||
-		FillSlots(c, source, plan, slots, remaining);
+	// Top up carried supplies before adding loot to the sale pile. Only new
+	// stacks prefer the slot-one satchel. Commit the entire drop together.
+	if (stackable && (MergeStacks(c, source, plan, slots, remaining) ||
+		MergeStacks(c, source, plan, satchel, remaining))) { return true; }
+	return FillEmptySlots(c, source, plan, satchel, remaining) ||
+		FillEmptySlots(c, source, plan, slots, remaining);
 }
 
 bool BuildCursorPlan(Client *c, const EQ::ItemInstance &source, Plan &plan)

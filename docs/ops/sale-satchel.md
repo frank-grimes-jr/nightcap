@@ -3,6 +3,58 @@
 December 19, 2026. Slot-one collection is live. [Deployment checks](satchel-loot-live.json). [Design decision](../adr/0085-sale-satchel.md)
 and [production evidence](sale-satchel-live.json). Player acceptance is pending.
 
+## Stack priority candidate
+
+December 21, 2026. For both automatic NPC loot paths, BuildPlan in
+`server-mods/code/zone/advanced_loot_inventory.cpp` calls MergeStacks on
+ordinary inventory first, then on the first-slot satchel. FillEmptySlots
+tries the satchel before ordinary space. This keeps supplies out of Sell All
+until carried stacks are full. Existing items stay where the player put them.
+Keep the same metadata checks, classic auto-equip, manual bags and single
+transaction for the whole drop.
+
+The previous planner failed the 7 + 6 case in
+`tools/tests/advanced_loot_inventory_fixture.cpp`. Run
+`python -B tools/tests/test_advanced_loot_inventory.py --root . --output inventory.json`
+from the checkout. The MSVC fixture with database and inventory doubles
+passed both routes, splits, incompatible items, stale rows and insufficient
+space. `tools/tests/test_sell_all.py` and `tools/tests/test_reliquary_zone.bat`
+passed separately. No game session or reconnect was tested.
+
+The private Linux build reproduced the zone hash in the
+[cultural tuning receipt](../items/cultural-tuning/production.json) exactly.
+Replacing only the planner object linked zone
+`7b40f28740ea74fd7bddef76227fc9490d2bbde8bc4297631822870060d20fea`
+with all libraries resolved. Private build inputs and checks are under
+`artifacts/satchel-stacks-20261221`. The independent SS-03 review covers
+the fixture only. Recheck the target build before rollout.
+
+Use the supervised game
+restart procedure for activation or restore the prior zone for rollback.
+No SQL, cache regeneration, quest reload or client update. The December 19
+BagWR migration below belongs to the original rollout.
+
+### Owner checks for the candidate
+
+1. In East Commonlands put Bartholomew Packwell’s Sale Satchel in the first
+   general slot. Keep a partial stack of Bone Chips in a regular bag. Loot
+   Bone Chips from decaying skeletons using Advanced Loot, then repeat with
+   classic auto-loot. While the stack has room, only that stack should grow.
+2. Leave space for one chip in the regular stack. Start a partial stack in
+   the satchel. Loot more chips. The first fills the ordinary stack and only
+   the rest enter the satchel stack. When both are full the next chip starts
+   a new satchel stack. Fill the satchel and verify overflow goes to free
+   regular space. Camp and return to verify the exact totals.
+3. Move the satchel to slot two and repeat. Its contents must stay unchanged.
+   Check that Packwell’s Reliquary stays manual and a manual pickup goes to
+   the cursor. Preview Sell All and cancel. Ordinary stacks must stay out of
+   the quote.
+
+The private wiki draft covers Home, Advanced Loot, Equipment, Inventory,
+Features, Changes and Recent changes. Commands, Tunnel, item and zone
+pages and merchant prices have no new rules. Keep the public instructions
+paired with the deployed zone.
+
 ## December 19 update
 
 OVH satchel-loot-20261219-v1 from a55c4a7ee supersedes

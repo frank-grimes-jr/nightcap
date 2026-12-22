@@ -441,9 +441,9 @@ int main() { try {
 	full.inventory.items[4010]=std::make_shared<EQ::ItemInstance>(Item(true,2));
 	check(ReceiveItem(&full,Item(true,1),{id})==TransferResult::Declined && database.queries.empty(),"reward filled a sale stack");
 	check(full.inventory.GetItem(4010)->GetCharges()==2,"sale stack changed");
-	satchel.data.ID=satchel.row.item_id=NightcapRelics::BagID;
-	satchel.data.BagSlots=NightcapRelics::Slots;
-	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(satchel);
+	auto reliquary=Item();reliquary.data.ID=reliquary.row.item_id=NightcapRelics::BagID;
+	reliquary.data.BagSlots=NightcapRelics::Slots;
+	full.inventory.items[23]=std::make_shared<EQ::ItemInstance>(reliquary);
 	for (auto destination:{Destination::CorpseInventory,Destination::Inventory}) {
 		check(ReceiveItem(&full,source,{id},false,destination)==TransferResult::Declined && database.queries.empty(),"automatic loot entered Reliquary");
 		check(ReceiveItem(&full,Item(true,1),{id},false,destination)==TransferResult::Declined && database.queries.empty(),"filled Reliquary stack");
@@ -456,15 +456,40 @@ int main() { try {
 		SaveRow(slot,item);
 	};
 	const auto loot=Destination::CorpseInventory;
+	auto ordinary=Item();ordinary.data.BagSlots=2;
 	for (auto destination:{loot,Destination::InventoryOrCursor}) {
 		database={};Client first;put(first,23,sale);
 		check(ReceiveItem(&first,source,{id},false,destination)==TransferResult::Delivered &&
 			first.inventory.GetItem(4010) && !first.inventory.GetItem(24) &&
 			SameItem(FromItem(77,4010,source),FromItem(77,4010,*first.inventory.GetItem(4010))),"satchel priority or metadata");
-		database={};Client merge;put(merge,23,sale);put(merge,24,Item(true,1));put(merge,4209,Item(true,18));
-		check(ReceiveItem(&merge,Item(true,6),{id},true,destination)==TransferResult::Delivered &&
-			merge.inventory.GetItem(4209)->GetCharges()==20 && merge.inventory.GetItem(4010)->GetCharges()==4 &&
-			merge.inventory.GetItem(24)->GetCharges()==1,"partial stack did not stay inside Satchel");
+		// An empty slot in either bag must not preempt a compatible stack.
+		database={};Client carried;put(carried,23,sale);put(carried,24,ordinary);put(carried,4211,Item(true,7));
+		check(ReceiveItem(&carried,Item(true,6),{id},false,destination)==TransferResult::Delivered &&
+			carried.inventory.GetItem(4211)->GetCharges()==13 && !carried.inventory.GetItem(4010) &&
+			!carried.inventory.GetItem(4210),"empty satchel preempted an ordinary bag stack");
+		database={};Client both;put(both,23,sale);put(both,24,ordinary);
+		put(both,4010,Item(true,5));put(both,4210,Item(true,19));
+		check(ReceiveItem(&both,Item(true,3),{id},false,destination)==TransferResult::Delivered &&
+			both.inventory.GetItem(4210)->GetCharges()==20 && both.inventory.GetItem(4010)->GetCharges()==7 &&
+			!both.inventory.GetItem(4011) && !both.inventory.GetItem(4211),"satchel took more than the ordinary stack overflow");
+		database={};Client loose;put(loose,23,sale);put(loose,24,Item(true,1));put(loose,4209,Item(true,18));
+		check(ReceiveItem(&loose,Item(true,6),{id},true,destination)==TransferResult::Delivered &&
+			loose.inventory.GetItem(24)->GetCharges()==7 && loose.inventory.GetItem(4209)->GetCharges()==18 &&
+			!loose.inventory.GetItem(4010),"satchel stack preempted a loose stack");
+		database={};Client merge;put(merge,23,sale);put(merge,24,ordinary);
+		put(merge,4210,Item(true,19));put(merge,4211,Item(true,18));put(merge,4209,Item(true,18));
+		check(ReceiveItem(&merge,Item(true,6),{id},false,destination)==TransferResult::Delivered &&
+			merge.inventory.GetItem(4210)->GetCharges()==20 && merge.inventory.GetItem(4211)->GetCharges()==20 &&
+			merge.inventory.GetItem(4209)->GetCharges()==20 && merge.inventory.GetItem(4010) &&
+			merge.inventory.GetItem(4010)->GetCharges()==1,"split stack lost charges or skipped a partial stack");
+		database={};Client different;put(different,23,sale);put(different,24,ordinary);
+		auto marked=Item(true,1);marked.row.custom_data="reserved";put(different,4210,marked);
+		check(ReceiveItem(&different,Item(true,3),{id},false,destination)==TransferResult::Delivered &&
+			different.inventory.GetItem(4210)->GetCharges()==1 && different.inventory.GetItem(4010) &&
+			different.inventory.GetItem(4010)->GetCharges()==3 && !different.inventory.GetItem(4211),"merged incompatible metadata or bypassed satchel");
+		database={};Client relics;put(relics,23,sale);put(relics,24,reliquary);put(relics,4210,Item(true,2));
+		check(ReceiveItem(&relics,Item(true,1),{id},false,destination)==TransferResult::Delivered &&
+			relics.inventory.GetItem(4210)->GetCharges()==2 && relics.inventory.GetItem(4010),"merged into the Reliquary");
 		database={};Client last;put(last,23,sale);
 		for(int16 slot=4010;slot<4209;++slot)put(last,slot,source);
 		check(ReceiveItem(&last,source,{id},false,destination)==TransferResult::Delivered &&
@@ -477,12 +502,24 @@ int main() { try {
 		database={};Client later;put(later,24,sale);put(later,4210,Item(true,3));
 		check(ReceiveItem(&later,Item(true,1),{id},false,destination)==TransferResult::Delivered &&
 			later.inventory.GetItem(23) && later.inventory.GetItem(4210)->GetCharges()==3,"later satchel was used");
+		database={};Client no_room;put(no_room,23,sale);put(no_room,24,ordinary);
+		for(int16 slot=4010;slot<4209;++slot)put(no_room,slot,source);
+		put(no_room,4209,Item(true,19));put(no_room,4210,Item(true,19));put(no_room,4211,source);
+		auto result=ReceiveItem(&no_room,Item(true,3),{id},false,destination);
+		check(no_room.inventory.GetItem(4209)->GetCharges()==19 && no_room.inventory.GetItem(4210)->GetCharges()==19,
+			"incomplete split left a partial inventory update");
+		if (destination==loot) {
+			check(result==TransferResult::Declined && database.queries.empty() && no_room.inventory.CursorEmpty(),"incomplete plan published");
+		} else {
+			check(result==TransferResult::Delivered && no_room.inventory.GetItem(33) &&
+				no_room.inventory.GetItem(33)->GetCharges()==3,"classic fallback did not preserve the entire stack");
+		}
 	}
-	database={};Client no_room;put(no_room,23,sale);put(no_room,24,source);
-	for(int16 slot=4010;slot<4209;++slot)put(no_room,slot,source);
-	put(no_room,4209,Item(true,19));
-	check(ReceiveItem(&no_room,Item(true,2),{id},false,loot)==TransferResult::Declined &&
-		database.queries.empty() && no_room.inventory.GetItem(4209)->GetCharges()==19 && no_room.inventory.CursorEmpty(),"incomplete plan published");
+	database={};Client stale_stack;put(stale_stack,23,sale);put(stale_stack,24,ordinary);put(stale_stack,4210,Item(true,19));
+	stale_stack.inventory.items[4210]->SetCharges(18);
+	check(ReceiveItem(&stale_stack,Item(true,3),{id},false,loot)==TransferResult::Declined &&
+		!stale_stack.packets && !stale_stack.inventory.GetItem(4010) && stale_stack.inventory.GetItem(4210)->GetCharges()==18,
+		"stale ordinary stack allowed split delivery");
 	database={};Client moved;moved.inventory.items[23]=std::make_shared<EQ::ItemInstance>(sale);SaveRow(23,source);
 	check(ReceiveItem(&moved,source,{id},false,loot)==TransferResult::Declined && !moved.packets,"stale parent accepted");
 	database={};Client click;put(click,23,sale);

@@ -1,3 +1,11 @@
+## December 21, 2026 - Sale Satchel and existing stacks
+
+Advanced Loot and classic auto-loot now top up matching stacks in ordinary
+inventory before sending the remainder to the first-slot Sale Satchel.
+This keeps carried supplies together and out of Sell All. Fresh drops still
+prefer the satchel. No existing items move. [Candidate checks and player
+steps](docs/ops/sale-satchel.md#stack-priority-candidate). Zone rebuild only.
+
 ## December 21, 2026 - Trakanon in Old Sebilis
 
 Remove Trakanon’s Touch from the two level 65 Trakanons so a solo pull
