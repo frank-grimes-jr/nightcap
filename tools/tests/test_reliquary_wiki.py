@@ -13,6 +13,17 @@ def article(slug):
 
 
 class ReliquaryGuide(unittest.TestCase):
+    def test_automatic_loot_fills_carried_stacks_first(self):
+        guide = article('advanced-loot')
+        self.assertLess(guide.index('top up matching stacks in your regular bags'),
+                        guide.index('remainder fills matching stacks in the satchel'))
+        self.assertIn('one joins that stack and two go into the satchel', article('equipment'))
+        self.assertIn('Matching stacks in regular inventory fill before', article('index'))
+        self.assertIn('id="satchel-stacks"', article('recent-changes'))
+        for slug in ('changes', 'advanced-loot', 'recent-changes'):
+            self.assertNotIn('collect corpse loot first', article(slug))
+            self.assertNotIn('before other bags', article(slug))
+
     def test_manual_storage_and_shortcuts(self):
         guide = article('equipment')
         self.assertEqual(guide.count('id="reliquary"'), 1)

@@ -1,9 +1,9 @@
 # Sale Satchel and confirmed bulk sales
 
-December 19, 2026. Slot-one collection is live. [Deployment checks](satchel-loot-live.json). [Design decision](../adr/0085-sale-satchel.md)
+December 21, 2026. Stack priority and slot-one collection are live on OVH. [Stack priority checks](satchel-stacks-live.json). [Design decision](../adr/0085-sale-satchel.md)
 and [production evidence](sale-satchel-live.json). Player acceptance is pending.
 
-## Stack priority candidate
+## Stack priority on OVH
 
 December 21, 2026. For both automatic NPC loot paths, BuildPlan in
 `server-mods/code/zone/advanced_loot_inventory.cpp` calls MergeStacks on
@@ -27,14 +27,29 @@ Replacing only the planner object linked zone
 `7b40f28740ea74fd7bddef76227fc9490d2bbde8bc4297631822870060d20fea`
 with all libraries resolved. Private build inputs and checks are under
 `artifacts/satchel-stacks-20261221`. The independent SS-03 review covers
-the fixture only. Recheck the target build before rollout.
+the fixture only.
 
-Use the supervised game
-restart procedure for activation or restore the prior zone for rollback.
+[Live receipt](satchel-stacks-live.json) for main b45489c65. The zone-only
+image extends the cultural tuning release and retains the Trakanon change.
+No players were online at the stop. The deployment and GM locks covered the
+125-second drain, clean shutdown, stopped backup and supervised restart.
+Recheck the full dump and paired files under
+`/mnt/archive/nightcap-satchel-stacks-20261221-v1`. The archive was mounted
+separately with more than 10 GiB free. Retain the operator under
+`/opt/nightcap/releases/satchel-stacks-20261221-v1`.
+
+All 15 worker executables, both caches, signed channel, 49 protected state
+groups and saved zones verified. The retention check accounted for all 305 expired
+zone records. The market advanced from 207 to 208 with a
+stable first refresh. Logins reopened at 01:03:46 UTC December 22.
+For recovery after admission, drain and back up current progress first.
+Select the prior image from the receipt under maintenance, verify state,
+market and the previous planner, then reopen. Keep all earned inventory.
+Never replay the sale or restore an older player database.
 No SQL, cache regeneration, quest reload or client update. The December 19
 BagWR migration below belongs to the original rollout.
 
-### Owner checks for the candidate
+### Owner checks
 
 1. In East Commonlands put Bartholomew Packwell’s Sale Satchel in the first
    general slot. Keep a partial stack of Bone Chips in a regular bag. Loot
@@ -50,12 +65,24 @@ BagWR migration below belongs to the original rollout.
    the cursor. Preview Sell All and cancel. Ordinary stacks must stay out of
    the quote.
 
-The private wiki draft covers Home, Advanced Loot, Equipment, Inventory,
+The [verified public wiki](satchel-stacks-wiki.json) covers Home, Advanced Loot, Equipment, Inventory,
 Features, Changes and Recent changes. Commands, Tunnel, item and zone
-pages and merchant prices have no new rules. Keep the public instructions
-paired with the deployed zone.
+pages and merchant prices have no new rules. Static source 5e6e15208 on
+`codex/satchel-stacks-public-1221` reproduces the library release plus ten
+changed outputs. Preserve the retained line endings for the catalogs,
+simple.css and build-lab.js. The HTTPS check matched 967 files and the home
+alias. The guarded publisher rehearsed rollback and preserved both timers,
+protected downloads and service identities. Apply the stack rule when
+merging later wiki work. The crafting and Trakanon drafts remain separate.
 
-## December 19 update
+The older wiki mirror on main also has the bag wording. Its full link test
+still fails. An independent link scan found the same 58 missing targets
+before and after the edit across 626 pages. The 960-page publication had
+zero broken links. Use the published source tree for future releases.
+The refresh checker also flags the separate library and Trakanon histories.
+Keep the existing ledger until those differences are reconciled.
+
+## December 19 update (original collection order)
 
 OVH satchel-loot-20261219-v1 from a55c4a7ee supersedes
 commons-market-20261219-v1. The control linked to the exact prior zone.

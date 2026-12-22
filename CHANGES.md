@@ -3,8 +3,11 @@
 Advanced Loot and classic auto-loot now top up matching stacks in ordinary
 inventory before sending the remainder to the first-slot Sale Satchel.
 This keeps carried supplies together and out of Sell All. Fresh drops still
-prefer the satchel. No existing items move. [Candidate checks and player
-steps](docs/ops/sale-satchel.md#stack-priority-candidate). Zone rebuild only.
+prefer the satchel. No existing items move. Main b45489c65 is
+[live on OVH](docs/ops/satchel-stacks-live.json) with the
+[updated public guides](docs/ops/satchel-stacks-wiki.json).
+[Rollout and player checks](docs/ops/sale-satchel.md#stack-priority-on-ovh).
+Zone update only. In-game acceptance remains open.
 
 ## December 21, 2026 - Trakanon in Old Sebilis
 

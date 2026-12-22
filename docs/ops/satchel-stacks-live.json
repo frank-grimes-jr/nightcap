@@ -1,0 +1,45 @@
+{
+  "revision": "b45489c651c84677a21c9423ce52d3282c2bb524",
+  "release": "satchel-stacks-20261221-v1",
+  "previous": "trakanon-banish-20261221-v1",
+  "manifest_sha256": "ed498e8585bdabb926167379a118dc194661ecf59a9b5f4cf9df11dfae4fc087",
+  "operator_sha256": "0565d89d4563f991c0756ba77e21c66ed78f25b318a1be7e7d0479334404ad34",
+  "backup_sha256": "62540b9f64853148f7787c339f273e8681099ce605e1a5af047ddeee6b7ed8a0",
+  "backup_bytes": 70928129,
+  "image": "sha256:819f061e4c0b4c43a062c5e38f34bba738d3b72ea6b9009f660f1cd3f688c491",
+  "base": "sha256:10547bdd42f59223fe66a5580055e6832effac9e30136dc795d016f73ee84860",
+  "binaries": {
+    "zone": "7b40f28740ea74fd7bddef76227fc9490d2bbde8bc4297631822870060d20fea",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "previous_zone": "6017fe52117576e117b5c3c64d22653a828d68b6cf3aef72797a0160fc33cd37",
+  "item_cache": "ae025105f83029be311ac91d6ff8e84aeb13d868007b0847a3913b6d1cf0c75d",
+  "spell_cache": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+  "channel_sha256": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+  "checked": "2026-12-22T01:03:34.392549+00:00",
+  "players_at_stop": 0,
+  "protected_groups": 49,
+  "saves": {
+    "before": 7432,
+    "after": 7127,
+    "expired": 305
+  },
+  "workers": 15,
+  "zones": 12,
+  "market_before": 207,
+  "market_after": 208,
+  "uninterrupted": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "restarts": 0,
+  "errors": 0,
+  "live_utc": "2026-12-22T01:03:46.533265+00:00",
+  "rechecked": "2026-12-22T01:04:07.410585+00:00",
+  "gateway_running": true,
+  "market_now": 208
+}

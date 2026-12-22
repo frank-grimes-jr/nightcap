@@ -1,10 +1,13 @@
-## December 21, 2026 - Sale Satchel stack priority candidate
+## December 21, 2026 - Sale Satchel stack priority live on OVH
 
 Both automatic loot paths fill ordinary stacks first. The inventory fixture
 reproduced the previous split and passed with the fix. Merchant and Reliquary
 checks passed. The isolated zone build matched the prior release before
-linking the change. [In-game steps and rollout](ops/sale-satchel.md#stack-priority-candidate).
-No runtime or public wiki update yet. Owner acceptance remains open.
+linking the change. [OVH](ops/satchel-stacks-live.json) reopened at
+01:03:46 UTC on December 22 after a stopped backup, 49 protected state
+checks and verification of 15 workers. [Public guides](ops/satchel-stacks-wiki.json)
+match b45489c65. No client update. [Owner checks](ops/sale-satchel.md#owner-checks)
+remain open.
 
 ## December 21, 2026 - Trakanon’s Touch removed on OVH and LocalDev
 
