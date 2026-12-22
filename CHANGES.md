@@ -1,3 +1,10 @@
+## December 21, 2026 - Sale Satchel stack priority published
+
+The [public guides](docs/ops/satchel-stacks-wiki.json) explain which stacks
+fill first and how to keep supplies out of Sell All. Static update only.
+The public library release is the baseline. Preserve the separate crafting
+and Trakanon work for a later release.
+
 ## December 21, 2026 - Published the wiki library and enabled automatic search refresh
 
 Release `20261221-library-v1` keeps the new character path and adds 16

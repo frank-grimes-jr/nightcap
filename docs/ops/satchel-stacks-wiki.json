@@ -1,0 +1,44 @@
+{
+  "source": "5e6e152082a726371d38c918ade5e1f00baf0b4c",
+  "gameplay": "b45489c651c84677a21c9423ce52d3282c2bb524",
+  "origin": {
+    "result": "PASS",
+    "release": "20261221-satchel-stacks-v1",
+    "previous_release": "20261221-library-v1",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-22T01:04:28.186454+00:00",
+    "library_timer": true,
+    "loot_timer": true
+  },
+  "public": {
+    "utc": "2026-12-22T01:05:18.675463+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 9,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "changed": [
+    "advanced-loot.html",
+    "all-pages.html",
+    "changes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "inventory.html",
+    "recent-changes.html",
+    "search-index.json",
+    "systems.html"
+  ],
+  "delivery": {
+    "deploy.py": "61287b87b690d5071020dd687f222c5e10d9cfac8789e703938dadc7601a5837",
+    "update.py": "5abac3f6c22f6bb1b19be74ddc3cdc0e7a3638cb570920459e5e620ee8fa1680",
+    "20261221-satchel-stacks-v1.tar.gz": "ce692795ae5ee7adc273b130772a6796285cc04174b1cf0c93f2265cb87e4e92",
+    "20261221-satchel-stacks-v1.tar.json": "be700b4d6c6c3cfdb3bc999cafe691ea7eea7a282ee3470528d68d41840cbe57"
+  }
+}

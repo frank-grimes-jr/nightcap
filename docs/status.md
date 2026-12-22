@@ -1,3 +1,9 @@
+## December 21, 2026 - Public Sale Satchel guide
+
+[Publication receipt](ops/satchel-stacks-wiki.json) for gameplay b45489c65.
+Ten outputs changed. All 967 public file hashes and the home alias matched.
+The library and loot timers remain active. In-game acceptance stays open.
+
 ## December 21, 2026 - Wiki library published on OVH
 
 [Release verification](ops/wiki-library.json) covers 960 HTML pages,
