@@ -57,7 +57,7 @@ TOPICS = [
      'Change the appearance of eligible equipment. Match the ornament to its socket and equipment position.',
      'equipment:ornament-artisan','equipment augments'),
     ('inventory','Bags, sorting and selling','Equipment',
-     'Put the Sale Satchel in your first general slot to collect loot. Move anything you want to keep before you sell.',
+     'Put the Sale Satchel in your first general slot. Matching stacks in regular inventory fill first. Check the satchel before selling.',
      'equipment:bags,bag-sorting,selling,reliquary', 'advanced-loot trading'),
     ('trading','Trading and the player bazaar','World',
      'Check offers in the tunnel, compare prices and trade with players.',
