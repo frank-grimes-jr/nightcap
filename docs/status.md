@@ -1,12 +1,10 @@
-## December 22, 2026 - Ascended clicks staged
+## December 23, 2026 - Ascended clicks live on OVH
 
-[Implementation, trial results and in-game checks](items/ascended-clicks/README.md)
-cover seven instant sight clicks, 65 reductions and 33 unchanged review
-items. All 57 regression tests passed. Network-disabled MariaDB verified
-apply, repeat, rollback and drift rejection. Use matching dungeon guards
-and an item cache rebuild. The new timings still require release and
-connected QA. The companion wiki is staged with two existing validation
-failures and an open refresh review.
+Main 9740068a4 reopened at 11:40:17 UTC. [Production verification](items/ascended-clicks/production.json)
+matched 72 updated and 33 held clicks, the complete item cache, 722
+dungeon checks and all 15 workers. [Wiki delivery](items/ascended-clicks/wiki.json)
+passed. The [item comparisons and in-game checks](items/ascended-clicks/README.md)
+remain available for player QA. No connected acceptance is recorded.
 
 ## December 21, 2026 - Sale Satchel stack priority live on OVH
 

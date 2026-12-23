@@ -1,15 +1,15 @@
-## December 22, 2026 - Ascended item click times (candidate)
+## December 23, 2026 - Ascended clicks on OVH
 
-Seven vision clicks become instant. Another 65 items have shorter base
-casts. [Timings](config/ascended-clicks.csv) preserve spell IDs, charges,
-reuse groups, level checks and class access. The guarded SQL and generated
-dungeon checks must travel together for the Visage and Astrolabe. The
-offline Chapterhouse and Warhelm compilers now recognize the current
-Kunark cap as well as Classic. Earlier reward and socket inputs stay frozen.
+Seven sight clicks are instant and 65 base cast times are shorter.
+[Approved timings](config/ascended-clicks.csv) preserve charges, cooldowns,
+access and spell effects. The other 33 reviewed items keep their timings.
+The Visage and Astrolabe need matching zone guards and a rebuilt item
+cache. The offline Chapterhouse and Warhelm compilers recognize Classic
+and Kunark caps while older reward and socket inputs remain frozen.
 
-The [rehearsal and balance report](docs/items/ascended-clicks/README.md)
-covers 809 item rows and 132 comparisons on 33 additional items. Those 33
-remain unchanged. No deployment, player acceptance or wiki publication.
+[Release evidence and player checks](docs/items/ascended-clicks/README.md)
+include rollback, cache verification, 132 balance comparisons and the
+published wiki. Connected player acceptance remains open.
 
 ## December 21, 2026 - Sale Satchel and existing stacks
 

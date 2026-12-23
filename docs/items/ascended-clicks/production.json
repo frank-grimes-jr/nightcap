@@ -1,0 +1,60 @@
+{
+  "revision": "9740068a4f106ba5bc20bfcdf955d1acfa228a58",
+  "release": "ascended-clicks-20261223-v1",
+  "previous": "satchel-stacks-20261221-v1",
+  "manifest_sha256": "f87cf08dd458d02d2e7784120b1743d834938d79956d6e3d25d793165967ce65",
+  "operator_sha256": "7c2469017b91442bef276966ac65f940ffb6db08e801ae61322ae566d56a016e",
+  "backup_sha256": "7c4c598c60cb0c2dc84a42c6d5c88a5835def4b385fee0aeec6c8049fe9b47d8",
+  "backup_bytes": 71484144,
+  "image": "sha256:3b1b41326dcf23e7615281c90b8a9cb3c36a020530e3374c16821428440c7e9f",
+  "base": "sha256:819f061e4c0b4c43a062c5e38f34bba738d3b72ea6b9009f660f1cd3f688c491",
+  "binaries": {
+    "zone": "2ff266930da30da0c430bb4161775105438da61c61cae68bda180e7383b736d1",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "previous_zone": "7b40f28740ea74fd7bddef76227fc9490d2bbde8bc4297631822870060d20fea",
+  "item_cache": "2cd7e218e73f64295530f8c144470a9c93a4fc6799831b7b7700218f1bd784ce",
+  "cache_before": "ae025105f83029be311ac91d6ff8e84aeb13d868007b0847a3913b6d1cf0c75d",
+  "spell_cache": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+  "channel_sha256": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+  "checked": "2026-12-23T11:40:05.040938+00:00",
+  "protected_groups": 49,
+  "saves": {
+    "before": 9045,
+    "after": 9045,
+    "expired": 0
+  },
+  "workers": 15,
+  "zones": 12,
+  "market_before": 219,
+  "market_after": 220,
+  "uninterrupted": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "restarts": 0,
+  "errors": 0,
+  "before": {
+    "guards": 722,
+    "row_digest": "54f77e1e9783700b2269664f85d8aa687b8f24b4ecfd682a315ed6736e3f4bd4",
+    "other_fields": "49055b6407a3abea5871f33ea90db20190d623038064a47426b3768b364af5b6"
+  },
+  "after": {
+    "guards": 722,
+    "row_digest": "7ba1b45b9fbbd504644aa8e7334b8dfcc62a795406b86fdd2e89c40fadf146f2",
+    "other_fields": "49055b6407a3abea5871f33ea90db20190d623038064a47426b3768b364af5b6"
+  },
+  "instant": 7,
+  "shortened": 65,
+  "reserved": 33,
+  "unchanged_cache_items": 325083,
+  "live_utc": "2026-12-23T11:40:17.172842+00:00",
+  "rechecked": "2026-12-23T11:41:00.614773+00:00",
+  "gateway_running": true,
+  "market_now": 220,
+  "post_errors": 0
+}

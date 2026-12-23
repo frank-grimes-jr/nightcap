@@ -1,0 +1,54 @@
+{
+  "source": "ee3bc9e505dac11e2f73901cf0cc95abb7ec78ba",
+  "gameplay": "9740068a4f106ba5bc20bfcdf955d1acfa228a58",
+  "origin": {
+    "result": "PASS",
+    "release": "20261223-ascended-clicks-v2",
+    "previous_release": "20261221-satchel-stacks-v1",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-23T11:41:24.307076+00:00",
+    "library_timer": true,
+    "loot_timer": true
+  },
+  "public": {
+    "clicks": 72,
+    "instant": 7,
+    "utc": "2026-12-23T11:41:53.701205+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 9,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "changed": [
+    "changes.html",
+    "dungeon-modes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "item-upgrades.html",
+    "kunark-enc.html",
+    "kunark-epics.html",
+    "kunark-gear-a.html",
+    "kunark-gear-d.html",
+    "kunark-gear-g.html",
+    "kunark-gear-j.html",
+    "kunark-gear-n.html",
+    "kunark-gear-s.html",
+    "kunark-gear-u.html",
+    "raids.html",
+    "recent-changes.html",
+    "search-index.json"
+  ],
+  "delivery": {
+    "deploy.py": "61287b87b690d5071020dd687f222c5e10d9cfac8789e703938dadc7601a5837",
+    "update.py": "5abac3f6c22f6bb1b19be74ddc3cdc0e7a3638cb570920459e5e620ee8fa1680",
+    "20261223-ascended-clicks-v2.tar.gz": "47e2b6453b69343926b2f92b6f579e402b3bd57446d0818b63af3dfea79b4801",
+    "20261223-ascended-clicks-v2.tar.json": "1f4e8c9ea30a91fb84c8e5ccd0d2856c26e8bdefeee5c7421ddb42d9f828e37e"
+  }
+}
