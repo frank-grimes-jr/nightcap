@@ -1,3 +1,13 @@
+## December 22, 2026 - Ascended clicks staged
+
+[Implementation, trial results and in-game checks](items/ascended-clicks/README.md)
+cover seven instant sight clicks, 65 reductions and 33 unchanged review
+items. All 57 regression tests passed. Network-disabled MariaDB verified
+apply, repeat, rollback and drift rejection. Use matching dungeon guards
+and an item cache rebuild. The new timings still require release and
+connected QA. The companion wiki is staged with two existing validation
+failures and an open refresh review.
+
 ## December 21, 2026 - Sale Satchel stack priority live on OVH
 
 Both automatic loot paths fill ordinary stacks first. The inventory fixture

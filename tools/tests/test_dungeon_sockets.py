@@ -37,11 +37,11 @@ class DungeonSockets(unittest.TestCase):
         self.assertEqual(counts[(7,21)]+counts[(7,21,22)],100)
 
     def test_exact_predecessor_and_saved_ids(self):
-        from dungeon_catalog import appearance_rewards
+        from dungeon_catalog import appearance_rewards, socket_rewards
         from dungeon_sockets import FIELDS
         current=items()
         self.assertEqual(json.loads((ROOT/'docs/dungeons/catalog.json').read_bytes())['items'],current)
-        for a,b in zip(appearance_rewards(),current,strict=True):
+        for a,b in zip(appearance_rewards(),socket_rewards(),strict=True):
             self.assertEqual(a,dict(b,values=dict(b['values'],**{k:0 for k in FIELDS})))
         gloves=next(r['values'] for r in current if r['id']==960229)
         self.assertEqual([gloves[k] for k in ('icon','material','augslot1type','augslot2type','augslot3type')],[2126,3,7,21,22])
@@ -59,6 +59,16 @@ def changes():
 
 
 def before_sockets(clause, ident, native):
+    # Reverse only the two subsequent cast-time changes before checking the older release.
+    if ident in (960399, 960413):
+        cast = 0 if ident == 960399 else 3000
+        for suffix in ('', '_'):
+            def timing(n):
+                if native:
+                    return f'i.CastTime{suffix}=={n}'
+                return predicate({'casttime'+suffix:n})[1:-1]
+            assert clause.count(timing(cast)) == 1, ident
+            clause = clause.replace(timing(cast), timing(10000))
     if ident not in changes():
         return clause
     for field, value in zip(FIELDS, changes()[ident]['after'], strict=True):

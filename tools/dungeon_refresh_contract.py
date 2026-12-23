@@ -132,7 +132,10 @@ def refresh():
         changes = {k:x for k,x in v.items() if x != original[v['id']][k]}
         if not changes:
             continue
-        assert changes.keys() <= {'icon','material','idfile',*FIELDS}
+        allowed = {'icon','material','idfile',*FIELDS}
+        if v['id'] in (960399, 960413):
+            allowed.update(('casttime', 'casttime_'))
+        assert changes.keys() <= allowed
         for check in contract['content']:
             if not check['label'].startswith(('vigil/items/', 'compact/items/', 'rewards/items/')):
                 continue

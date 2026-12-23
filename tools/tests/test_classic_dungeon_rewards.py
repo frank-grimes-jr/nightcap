@@ -43,7 +43,8 @@ class ClassicRewards(unittest.TestCase):
             for v in pair:
                 self.assertEqual((v['clickeffect'],v['clickname'],v['recastdelay'],v['recasttype']),(spell,name,reuse,group))
                 self.assertEqual((v['clicktype'],v['clicklevel'],v['clicklevel2'],v['reqlevel']),(4,46,46,46))
-                self.assertEqual((v['casttime'],v['casttime_'],v['maxcharges']),(10000,10000,-1))
+                cast = {960399: 0, 960413: 3000}.get(v['id'], 10000)
+                self.assertEqual((v['casttime'],v['casttime_'],v['maxcharges']),(cast,cast,-1))
                 self.assertGreaterEqual(100+group,100);self.assertLessEqual(100+group,200)
                 self.assertEqual(v['loregroup'],0)
         self.assertEqual(len({r['values']['lore'] for r in data if r['source'] not in ('chapterhouse','kael')}),42)

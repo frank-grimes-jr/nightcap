@@ -1,3 +1,16 @@
+## December 22, 2026 - Ascended item click times (candidate)
+
+Seven vision clicks become instant. Another 65 items have shorter base
+casts. [Timings](config/ascended-clicks.csv) preserve spell IDs, charges,
+reuse groups, level checks and class access. The guarded SQL and generated
+dungeon checks must travel together for the Visage and Astrolabe. The
+offline Chapterhouse and Warhelm compilers now recognize the current
+Kunark cap as well as Classic. Earlier reward and socket inputs stay frozen.
+
+The [rehearsal and balance report](docs/items/ascended-clicks/README.md)
+covers 809 item rows and 132 comparisons on 33 additional items. Those 33
+remain unchanged. No deployment, player acceptance or wiki publication.
+
 ## December 21, 2026 - Sale Satchel and existing stacks
 
 Advanced Loot and classic auto-loot now top up matching stacks in ordinary

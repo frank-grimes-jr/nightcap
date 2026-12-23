@@ -121,6 +121,11 @@ struct EntityList {Mob target;Mob* GetMob(uint32) {return &target;}} entity_list
 struct Zone {struct Random {int Int(int,int) const {return 0;}} random;
  AA::Rank* GetAlternateAdvancementRank(int) const {return nullptr;}} zone_value;
 auto* zone=&zone_value;
+// These controls use unlocked spells and no equipped Kunark sustain pieces.
+struct Client;
+namespace NightcapProgression { bool AllowsSpell(Client*,int) { return true; } }
+#include "common/kunark_sustain.h"
+namespace KunarkSustain { int Equipped(Client*, Mob*) { return 0; } }
 struct Client {
  Inventory inventory;PTimerList p_timers;
  int focus=0,skill_reduction=0,hp=100,hp_updates=0,skill_checks=0,skill_actions=0,raw_skill=200;

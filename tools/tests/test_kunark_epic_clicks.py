@@ -15,6 +15,7 @@ class EpicClickTests(unittest.TestCase):
         earn = native.body(inv, "bool Client::CanEarnEpic(")
         native.FreeTradeTests.compile_run(self, r"""
 #include "common/kunark_epics.h"
+#include "common/chapterhouse_policy.h"
 #include <array>
 #include <cassert>
 #include <string>
@@ -23,12 +24,13 @@ using uint16 = uint16_t;
 using uint8 = uint8_t;
 using uint32 = uint32_t;
 namespace EQ {
-namespace invslot { constexpr uint32 slotPowerSource=21, EQUIPMENT_END=22; }
+namespace invslot { constexpr uint32 slotHead=2, slotPowerSource=21, EQUIPMENT_END=22; }
 namespace versions { enum class ClientVersion { SoF, RoF }; }
 namespace item { enum { ItemEffectEquipClick=4, ItemEffectClick2=5 }; }
 struct ItemData {
     uint32 ID=0, Classes=0, Slots=0;
     const char *Name="test";
+    int MaxCharges=-1, CastTime=0, RecastDelay=0, RecastType=0;
     struct { int Type=5, Effect=0, Level2=50; } Click;
     bool IsEquipable(int race, uint8 cls) const {
         return race==1 && cls && (Classes & (1u<<(cls-1)));
@@ -50,6 +52,11 @@ struct Client {
     bool player=true;
     int GetLevel() const { return level; }
     bool IsClient() const { return player; }
+    uint32 GetClassMask() const {
+        uint32 mask=0;
+        for (auto c:held) if (c) mask|=1u<<c;
+        return mask;
+    }
     auto GetMulticlassList() const { return held; }
     int GetClass() const { return held[0]; }
     int GetBaseRace() const { return race; }

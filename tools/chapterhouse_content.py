@@ -27,7 +27,8 @@ def access_policy():
     assert era['zone_exception_policy']=='config/chapterhouse-access.json'
     p=json.loads((ROOT/era['zone_exception_policy']).read_text())
     assert (p['zone_id'],p['short_name'],p['version'],p['source_expansion'])==(760,'chapterhouse',0,19)
-    assert era['expansion']==0 and era['max_level']==50
+    # These Classic exceptions also supply item guards to the Kunark zone build.
+    assert (era['expansion'], era['max_level']) in ((0, 50), (1, 60))
     assert p['min_level']==50 and p['bypass_expansion_check']==1 and p['public_exit_zone']==21
     assert not p['stock_spawn_flag_enabled'] and not p['campaign_enabled_on_install']
     assert p['stock_spawn_flag']=='nightcap_chapterhouse_stock_disabled'

@@ -28,7 +28,8 @@ def access_policy():
     assert 'config/warhelm-access.json' in era['additional_zone_exception_policies']
     p=json.loads((ROOT/'config/warhelm-access.json').read_text())
     assert (p['zone_id'],p['short_name'],p['version'],p['source_expansion'])==(113,'kael',0,2)
-    assert era['expansion']==0 and era['max_level']==50
+    # These Classic exceptions also supply item guards to the Kunark zone build.
+    assert (era['expansion'], era['max_level']) in ((0, 50), (1, 60))
     assert p['min_level']==50 and p['bypass_expansion_check']==1 and p['public_exit_zone']==HOST_ZONE
     assert not p['stock_spawn_flag_enabled'] and not p['campaign_enabled_on_install']
     assert p['stock_spawn_flag']=='nightcap_kael_stock_disabled'

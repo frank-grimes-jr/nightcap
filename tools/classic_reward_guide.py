@@ -19,9 +19,9 @@ def main():
       'Different stat pairs and resistances suit each relic; no new haste, focus, proc, heroic, regeneration or multiplier is added. '
       'New recommended levels follow the dungeon band. Plane items require level 46; other new rewards have no required level. '
       'All remain tradeable, permanent, non-LORE and zero-resale, with no forging recipe.', '',
-      'Planar clicks require the item to be equipped, level 46 and a 10-second cast. '
+      'Equip planar rewards at level 46. Polished clicks take 10 seconds. The Ascended Visage is instant. The Ascended Astrolabe takes 3 seconds. Both versions of the Requiem take 10 seconds. '
       'Polished/Ascended versions and duplicate copies share their respective cooldown: Fear 5 minutes, Hate 10 minutes, Sky 15 minutes. '
-      'Ascended does not improve the click. Cast/reuse figures are base values subject to native focus reductions. The Astrolabe uses ordinary Levitate, requiring one Bat Wing (13068); '
+      'Cast/reuse figures are base values subject to native focus reductions. The Astrolabe uses ordinary Levitate, requiring one Bat Wing (13068); '
       'it respects native no-levitation zones, including the Plane of Sky itself, and does not replace island keys.', '',
       'The item descriptions below are original Nightcap fiction. Their broad themes draw on official accounts of '
       '[Cazic Thule, the Faceless](https://www.everquest.com/news/imported-eq-enus-51455), '

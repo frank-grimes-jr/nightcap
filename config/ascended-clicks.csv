@@ -1,0 +1,73 @@
+id,name,effect,spell_id,old_ms,new_ms,secondary_ms,clicktype,clicklevel,clicklevel2,reqlevel,classes,races,slots,maxcharges,recastdelay,recasttype
+601194,Mountain Death Belt (Ascended),Skin like Rock,263,6000,3000,0,5,0,1,0,33031,19584,1048576,5,0,0
+601605,Robe of the Spring (Ascended),Skin like Nature,423,12000,6000,0,5,0,50,0,32,65535,131072,-1,0,0
+602469,Guise of the Deceiver (Ascended),Illusion: Dark Elf,590,6000,1000,0,1,0,0,0,65535,65535,8,-1,0,0
+602472,Mask of Deception (Ascended),Illusion: Dark Elf,590,6000,1000,0,5,0,15,0,384,60651,8,-1,0,0
+602738,Mask of Obtenebration (Ascended),Illusion: Erudite,587,6000,1000,0,5,0,15,0,384,65535,8,-1,0,0
+602741,Iksar Hide Mask (Ascended),Illusion: Iksar,243,6000,1000,0,5,0,38,0,384,65535,8,-1,0,0
+604517,Cobalt Vambraces (Ascended),Lesser Shielding,246,9000,5000,0,5,0,45,0,1,61439,128,-1,0,0
+604518,Cobalt Bracer (Ascended),Shrink,345,7350,1000,0,5,0,45,0,1,61439,1536,-1,0,0
+604519,Cobalt Gauntlets (Ascended),Reckless Strength,215,10000,5000,0,5,0,45,0,1,61439,4096,-1,0,0
+604521,Cobalt Boots (Ascended),Strength of the Kunzar,1829,10000,5000,0,5,0,45,0,1,61439,524288,-1,0,0
+604522,Blood Ember Helm (Ascended),Deadeye,352,6000,0,0,5,0,45,0,16,52005,4,-1,0,0
+604523,Blood Ember Breastplate (Ascended),Major Shielding,65,10000,5000,0,5,0,45,0,16,52005,131072,-1,0,0
+604524,Blood Ember Vambraces (Ascended),Vampiric Embrace,359,6000,3000,0,5,0,45,0,16,52005,128,-1,0,0
+604529,Jaundiced Bone Helm (Ascended),Glamour,155,10000,5000,0,5,0,45,0,512,25346,4,-1,0,0
+604530,Jaundiced Bone Breastplate (Ascended),Bramblecoat,517,12000,6000,0,5,0,45,0,512,25346,131072,-1,0,0
+604531,Jaundiced Bone Vambraces (Ascended),Furious Strength,153,10000,5000,0,5,0,45,0,512,25346,128,-1,0,0
+604533,Jaundiced Bone Gauntlets (Ascended),Deftness,152,10000,5000,0,5,0,45,0,512,25346,4096,-1,0,0
+604534,Jaundiced Bone Greaves (Ascended),Health,161,10000,5000,0,5,0,45,0,512,25346,262144,-1,0,0
+604535,Jaundiced Bone Boots (Ascended),Nimble,160,10000,5000,0,5,0,45,0,512,25346,524288,-1,0,0
+604539,Tolan's Darkwood Bracer (Ascended),Summon Arrows,101,15000,5000,0,5,0,45,0,8,36863,1536,-1,0,0
+604542,Tolan's Darkwood Boots (Ascended),Serpent Sight,276,7000,0,0,5,0,45,0,8,36863,524288,-1,0,0
+604543,Deepwater Helm (Ascended),Daring,89,10000,5000,0,5,0,45,0,4,53247,4,-1,0,0
+604544,Deepwater Breastplate (Ascended),Symbol of Pinzarn,487,10000,5000,0,5,0,45,0,4,53247,131072,-1,55,2
+604548,Deepwater Greaves (Ascended),Spirit Strength,147,10000,5000,0,5,0,45,0,4,53247,262144,-1,0,0
+604549,Deepwater Boots (Ascended),Endure Magic,228,5000,3000,0,5,0,45,0,4,53247,524288,-1,0,0
+604550,Mrylokar's Helm (Ascended),Ultravision,46,10000,0,0,5,0,45,0,256,61439,4,-1,0,0
+604552,Mrylokar's Vambraces (Ascended),Strength of Earth,268,10000,5000,0,5,0,45,0,256,61439,128,-1,0,0
+604553,Mrylokar's Bracer (Ascended),Summon Throwing Dagger,100,15000,5000,0,5,0,45,0,256,61439,1536,-1,0,0
+604555,Mrylokar's Greaves (Ascended),Serpent Sight,276,7000,0,0,5,0,45,0,256,61439,262144,-1,0,0
+604557,Singing Steel Helm (Ascended),Eye of Zomm,323,8000,3000,0,5,0,45,0,128,41033,4,-1,0,0
+604559,Singing Steel Vambraces (Ascended),Serpent Sight,276,2500,0,0,5,0,45,0,128,41033,128,-1,0,0
+604560,Singing Steel Bracer (Ascended),Shield of Flame,411,5000,2500,0,5,0,45,0,128,41033,1536,-1,0,0
+604563,Singing Steel Boots (Ascended),Agilmente's Aria of Eagles,1328,3500,2000,0,5,0,45,0,128,41033,524288,-1,0,0
+604566,Donal's Vambraces of Mourning (Ascended),Valor,312,12000,6000,0,5,0,45,0,2,53247,128,-1,0,0
+604568,Donal's Gauntlets of Mourning (Ascended),Armor of Faith,19,10000,5000,0,5,0,45,0,2,53247,4096,-1,0,0
+604569,Donal's Leggings of Mourning (Ascended),Symbol of Naltron,488,10000,5000,0,5,0,45,0,2,53247,262144,-1,55,2
+604574,Elder Spiritist's Bracer (Ascended),Share Wolf Form,428,12000,6000,0,5,0,45,0,32,33865,1536,-1,0,0
+604576,Elder Spiritist's Greaves (Ascended),Skin like Diamond,422,12000,6000,0,5,0,45,0,32,33865,262144,-1,0,0
+604577,Elder Spiritist's Boots (Ascended),Levitate,261,6000,3000,0,5,0,45,0,32,33865,524288,-1,0,0
+605460,Wild Lord's Crown (Ascended),Endure Magic,228,8000,3000,0,5,0,45,0,16384,13066,4,-1,0,0
+605461,Wild Lord's Tunic (Ascended),Bramblecoat,517,9000,4500,0,5,0,45,0,16384,13066,131072,-1,0,0
+605462,Wild Lord's Sleeves (Ascended),Turtle Skin,283,8000,3000,0,5,0,45,0,16384,13066,128,-1,0,0
+605463,Wild Lord's Bracer (Ascended),Furious Strength,153,8000,3000,0,5,0,45,0,16384,13066,1536,-1,0,0
+605465,Wild Lord's Trousers (Ascended),Health,161,11000,5000,0,5,0,45,0,16384,13066,262144,-1,0,0
+605466,Wild Lord's Sandals (Ascended),Shrink,345,5500,1000,0,5,0,45,0,16384,13066,524288,-1,0,0
+605702,Earring of Blazing Energy (Ascended),Feedback,191,4000,2500,0,5,0,49,0,8192,34869,18,-1,0,0
+605712,Stained Cloth Mask (Ascended),Ultravision,46,5000,0,0,5,0,0,0,65535,65535,8,10,0,0
+605713,Inlaid Jade Hoop (Ascended),Illusion: High Elf,589,1500,750,0,5,0,45,0,8192,34869,98322,-1,0,0
+605744,Shai`din Revenant Bauble (Ascended),Bobbing Corpse,1742,1500,1000,0,5,0,49,0,1040,56101,18,-1,0,0
+605746,Earring of Everfount (Ascended),Everfount,56,4000,2000,0,5,0,44,0,4096,34869,18,-1,0,0
+605796,Desiccated Halfling Mask (Ascended),Illusion: Halfling,594,8000,1000,0,5,0,49,0,8576,65535,8,-1,0,0
+605813,Earring of Twisted Leaves (Ascended),Scale of Wolf,424,4500,2500,0,5,0,49,0,544,65535,18,-1,0,0
+606674,Diamond Encrusted Staff (Ascended),Elemental Armor,109,20000,6000,0,5,0,50,0,2048,65535,8192,-1,0,0
+606678,Waters of Impenetrable Aura (Ascended),Resist Magic,64,13500,6000,0,5,0,50,0,2,65535,8192,-1,0,0
+606679,Lycanthropic Staff (Ascended),Form of the Great Wolf,427,16000,6000,0,5,0,50,0,32,65535,8192,-1,0,0
+608096,Burnoose of the Halfbreed (Ascended),Illusion: Half-Elf,583,9000,1000,0,5,0,34,0,384,65535,8,-1,0,0
+610854,Bone Amulet of Blade Turning (Ascended),Guard,18,4000,2500,0,5,0,20,0,546,65535,32,5,0,0
+610914,Shissar Protection Staff (Ascended),Shield of Words,20,7000,3000,0,5,0,50,0,2,65535,8192,-1,0,0
+611633,Ravener Tail Whip (Ascended),Levitation,970,6000,3000,0,5,0,25,0,385,65515,24576,5,0,0
+624610,Robe of Burning Rage (Ascended),Burnout III,107,8000,4500,0,5,0,50,0,4096,65535,131072,-1,0,0
+624623,Robe of Adversity (Ascended),Dead Man Floating,457,12000,6000,0,5,0,50,0,1024,65535,131072,-1,0,0
+624636,Blood Orchid Katana (Ascended),Spirit of Wolf,278,8000,3000,0,5,0,50,0,413,65535,24576,-1,0,0
+631801,Breastplate of the Untamed (Ascended),Call of Earth,1462,10000,5000,0,5,0,1,0,8,33865,131072,-1,0,0
+631813,Sandals of Harmony (Ascended),Spirit of Wolf,278,5500,3000,0,5,0,46,0,32,33865,524288,-1,0,0
+655494,Bracer of Wrath (Ascended),Spirit Strength,147,7350,3000,0,5,0,45,0,32768,9090,1536,-1,0,0
+655496,Gloves of Wrath (Ascended),Lesser Shielding,246,10000,5000,0,5,0,45,0,32768,9090,4096,-1,0,0
+655498,Coif of Wrath (Ascended),Skin like Steel,421,8500,4500,0,5,0,45,0,32768,9090,4,-1,0,0
+655499,Boots of Wrath (Ascended),Endure Poison,227,10000,4000,0,5,0,45,0,32768,9090,524288,-1,0,0
+655500,Sleeves of Wrath (Ascended),Endure Cold,225,9000,4000,0,5,0,45,0,32768,9090,128,-1,0,0
+810650,Staff of the Serpent (Ascended),Speed of the Shissar,1939,6000,3000,0,5,0,50,0,8192,34869,8192,-1,0,0
+960399,Ascended Visage of Unbroken Will,See Invisible,80,10000,0,10000,4,46,46,46,65535,65535,8,-1,300,91
+960413,Ascended Astrolabe of the Eighth Island,Levitate,261,10000,3000,10000,4,46,46,46,65535,65535,32,-1,900,93

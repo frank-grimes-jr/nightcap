@@ -145,11 +145,17 @@ def appearance_rewards():
         dress(row['values'], row['quality'])
     return result
 
-def items():
+def socket_rewards():
     from dungeon_sockets import add_sockets
     result = appearance_rewards()
     for row in result:
         add_sockets(row['values'])
+    return result
+
+def items():
+    from ascended_clicks import apply_planar
+    result = socket_rewards()
+    apply_planar(result)
     return result
 
 def objectives(snapshot):

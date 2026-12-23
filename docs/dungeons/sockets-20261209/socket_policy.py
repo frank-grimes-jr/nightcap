@@ -10,7 +10,7 @@ COUNT = 390
 
 
 def plan():
-    from dungeon_catalog import appearance_rewards, items
+    from dungeon_catalog import appearance_rewards, socket_rewards as items
     from dungeon_sockets import MINIBOSSES
     from chapterhouse_content import compile_rows as vigil
     from warhelm_content import compile_rows as compact
