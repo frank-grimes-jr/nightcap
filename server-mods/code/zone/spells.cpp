@@ -83,6 +83,7 @@ Copyright (C) 2001-2002 EQEMu Development Team (http://eqemu.org)
 #include "nightcap_sympathetic.h"
 #include "nightcap_heroic_cast.h"
 #include "nightcap_fixed_aa_duration.h"
+#include "ascended_effects.h"
 #include "common/classes.h"
 #include "common/epic05.h"
 #include "common/data_bucket.h"
@@ -333,7 +334,7 @@ bool Mob::CastSpell(uint16 spell_id, uint16 target_id, CastingSlot slot,
 	}
 
 	//Casting a spell from an item click will also stop bard pulse.
-	if (HasActiveSong() && (IsBardSong(spell_id) || slot == CastingSlot::Item)) {
+	if (HasActiveSong() && (IsBardSong(spell_id) || slot == CastingSlot::Item) && spell_id != Ascended::Encore) {
 		LogSpells("Casting a new song while singing a song. Killing old song [{}]", bardsong);
 		//Note: this does NOT tell the client
 		ZeroBardPulseVars();
@@ -2606,6 +2607,18 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 	if(!IsValidSpell(spell_id))
 		return false;
 
+	const auto *ability = Ascended::Find(spell_id);
+	if (ability) {
+		if (!IsClient() || isproc || aa_id || slot != CastingSlot::Item ||
+			inventory_slot != uint32(ability->slot) || spells[spell_id].target_type != ST_Self) { return false; }
+		auto *client = CastToClient();
+		const auto *inst = client->GetInv().GetItem(inventory_slot);
+		if (!inst || !inst->GetItem() || inst->GetItem()->Click.Effect != spell_id ||
+			!CheckItemRaceClassDietyRestrictionsOnCast(inventory_slot) ||
+			client->HasItemRecastTimer(spell_id, inventory_slot) || FindBuff(spell_id)) { return false; }
+		spell_target = this;
+	}
+
 	const bool raid_gem = IsClient() && from_casted_spell && slot < CastingSlot::MaxGems && !isproc && !aa_id;
 	const auto* heroic_rank = IsClient() && !isproc && aa_id && slot == CastingSlot::AltAbility ?
 		zone->GetAlternateAdvancementRank(aa_id) : nullptr;
@@ -2836,10 +2849,12 @@ bool Mob::SpellFinished(uint16 spell_id, Mob *spell_target, CastingSlot slot, in
 
 				else if (!deliver_single([&] {
 					return Cast::Deliver(CastAction == SingleTarget ? sympathetic : nullptr, [&] {
-						return SpellOnTarget(spell_id, spell_target, 0, true, resist_adjust, false, level_override);
+						return Ascended::Delivery::Send(ability ? spell_id : 0, [&] {
+							return SpellOnTarget(spell_id, spell_target, 0, true, resist_adjust, false, level_override);
+						});
 					});
 				})) {
-					if(single_charge || thj_resource || (IsBuffSpell(spell_id) && IsBeneficialSpell(spell_id))) {
+					if(ability || single_charge || thj_resource || (IsBuffSpell(spell_id) && IsBeneficialSpell(spell_id))) {
 						return false;
 					}
 				}
@@ -3543,6 +3558,11 @@ int Mob::CheckStackConflict(uint16 spellid1, int caster_level1, uint16 spellid2,
 		!caster2 ? "Nobody" : caster2->GetName()
 	);
 
+	// Temporary click windows never overwrite a lasting resist or movement buff.
+	if (Ascended::Find(spellid1) || Ascended::Find(spellid2)) {
+		return spellid1 == spellid2 ? -1 : 0;
+	}
+
 	if (IsResurrectionEffects(spellid1)) {
 		return 0;
 	}
@@ -4002,7 +4022,8 @@ int Mob::AddBuff(Mob *caster, uint16 spell_id, int duration, int32 level_overrid
 	else
 		caster_level = caster ? caster->GetCasterLevel(spell_id) : GetCasterLevel(spell_id);
 
-	const int fixed_ms = IsClient() && RuleB(Spells, NightcapTHJBehaviors) ? NightcapFixedAA::Milliseconds(spell_id) : 0;
+	const int fixed_ms = IsClient() && (Ascended::Find(spell_id) || RuleB(Spells, NightcapTHJBehaviors)) ?
+		NightcapFixedAA::Milliseconds(spell_id) : 0;
 	if (duration == 0) {
 		duration = CalcBuffDuration(caster, this, spell_id);
 
@@ -4364,6 +4385,10 @@ bool Mob::SpellOnTarget(
 	int duration_override,
 	bool disable_buff_overwrite
 ) {
+	const bool ability_delivery = Ascended::Delivery::Take(spell_id);
+	if (Ascended::Find(spell_id) && (!ability_delivery || spelltar != this || isproc || reflect_effectiveness)) {
+		return false;
+	}
 	auto *sympathetic = Cast::Take();
 	// Native bolts set isproc for aggro even when their retained launch was a real cast.
 	const bool original_bolt = NightcapHeroicCast::Cast::Take();
@@ -4961,6 +4986,18 @@ bool Mob::SpellOnTarget(
 			);
 		}
 
+		// Preserve the ward on a natural resist (including Fearless). Use the ordinary
+		// full-resist path so fear never enters the buff list or starts fear movement.
+		if (spell_effectiveness == 100 && spelltar->IsClient() && IsDetrimentalSpell(spell_id) && IsFearSpell(spell_id)) {
+			const int ward = Ascended::LiveSlot(spelltar, Ascended::Will);
+			if (ward >= 0 && spelltar->buffs[ward].hit_number > 0) {
+				spelltar->buffs[ward].hit_number = 0;
+				spelltar->buffs[ward].UpdateClient = true;
+				spelltar->Message(Chat::Spells, "Indomitable Will turns aside fear.");
+				spell_effectiveness = 0;
+			}
+		}
+
 		if (spell_effectiveness < 100) {
 			if (spell_effectiveness == 0 || !IsPartialResistableSpell(spell_id)) {
 				LogSpells("Spell [{}] was completely resisted by [{}]", spell_id, spelltar->GetName());
@@ -5079,8 +5116,10 @@ bool Mob::SpellOnTarget(
 	}
 	if (!Cast::Deliver(receipt, [&] {
 		return NightcapHeroicCast::Cast::Deliver(heroic, [&] {
-			return spelltar->SpellEffect(this, spell_id, spell_effectiveness, level_override,
-				reflect_effectiveness, duration_override, disable_buff_overwrite);
+			return Ascended::Delivery::Send(ability_delivery ? spell_id : 0, [&] {
+				return spelltar->SpellEffect(this, spell_id, spell_effectiveness, level_override,
+					reflect_effectiveness, duration_override, disable_buff_overwrite);
+			});
 		});
 	})) {
 		// if SpellEffect returned false there's a problem applying the
@@ -7343,7 +7382,7 @@ void Client::SetItemRecastTimer(int32 spell_id, uint32 inventory_slot)
 
 	//must use SPA 415 with focus (SPA 310) to reduce item recast
 	if (item_id > 0xfffff) { return; }
-	const int64 reduction = GetFocusEffect(focusReduceRecastTime, spell_id);
+	const int64 reduction = Ascended::Find(spell_id) ? 0 : GetFocusEffect(focusReduceRecastTime, spell_id);
 	recast_delay = static_cast<uint32>(std::max<int64>(0, static_cast<int64>(recast_delay) - reduction));
 
 	if (recast_delay > 0) {
@@ -7876,7 +7915,10 @@ int16 Mob::GetItemSlotToConsumeCharge(int32 spell_id, uint32 inventory_slot)
 		break;
 	}
 
-	if (item && item->IsClassCommon() && (item->GetItem()->Click.Effect == spell_id) && item->GetCharges() || fromaug){
+	const bool unlimited_mask = item && item->GetItem() && item->GetItem()->ID == 605712 &&
+		spell_id == Ascended::Purify && item->GetItem()->MaxCharges == -1;
+	if ((item && item->IsClassCommon() && item->GetItem()->Click.Effect == spell_id &&
+		(item->GetCharges() || unlimited_mask)) || fromaug) {
 		int16 charges = item->GetItem()->MaxCharges;
 
 		if (fromaug) { charges = -1; } //Don't destroy the parent item
@@ -7915,6 +7957,17 @@ bool Mob::CheckItemRaceClassDietyRestrictionsOnCast(uint32 inventory_slot) {
 		!(itm->GetItem()->Slots & (uint32{1} << EQ::invslot::slotPowerSource))) {
 		CastToClient()->Message(Chat::Yellow, "Remove your training item from the Power Source slot before using its effects.");
 		return false;
+	}
+	if (itm && itm->GetItem()) {
+		const auto& item = *itm->GetItem();
+		if (const auto *a = Ascended::Find(item.Click.Effect)) {
+			auto *client = CastToClient();
+			if (Ascended::Matches(*a, item, inventory_slot, client->GetLevel()) && client->CanEquipItem(&item)) {
+				return true;
+			}
+			Message(Chat::Yellow, "Equip the matching Ascended item and meet its class, race and level requirements.");
+			return false;
+		}
 	}
 	// Camil accepts Paladin in any held slot. Keep the ordinary primary-class
 	// click restrictions for every other item and never allow a bag click.

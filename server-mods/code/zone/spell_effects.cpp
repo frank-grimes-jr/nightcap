@@ -22,6 +22,7 @@
 #include "nightcap_aa_execute.h"
 #include "nightcap_heroic_cast.h"
 #include "nightcap_fixed_aa_duration.h"
+#include "ascended_effects.h"
 
 #include "common/bodytypes.h"
 #include "common/classes.h"
@@ -50,6 +51,7 @@ extern WorldServer worldserver;
 // in this case false will be returned, true otherwise
 bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_override, int reflect_effectiveness, int32 duration_override, bool disable_buff_overwrite)
 {
+	const bool ability_delivery = Ascended::Delivery::Take(spell_id);
 	auto *const sympathetic = NightcapSympathetic::Cast::Take();
 	const bool heroic = NightcapHeroicCast::Cast::Take() && !reflect_effectiveness;
 	auto direct_damage = [&](int64 amount) {
@@ -72,6 +74,23 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 		return false;
 
 	const SPDat_Spell_Struct &spell = spells[spell_id];
+
+	if (Ascended::Find(spell_id) && (!ability_delivery || caster != this || !IsClient())) { return false; }
+	if (spell_id == Ascended::Encore) {
+		int extended = 0;
+		for (int slot = 0; slot < GetMaxTotalSlots(); ++slot) {
+			auto& song = buffs[slot];
+			const auto id = song.spellid;
+			if (!IsValidSpell(id) || NightcapFixedAA::Marked(song) ||
+				!Ascended::Song(song.casterid == GetID(), IsBardSong(id), IsBeneficialSpell(id),
+					IsCharmSpell(id), song.ticsremaining)) { continue; }
+			song.ticsremaining += 2;
+			CastToClient()->SendBuffDurationPacket(song, slot);
+			++extended;
+		}
+		if (!extended) { Message(Chat::Yellow, "You have no active songs to extend."); }
+		return extended > 0;
+	}
 
 	if (spell.disallow_sit && IsBuffSpell(spell_id) && IsClient() && (CastToClient()->IsSitting() || CastToClient()->GetHorseId() != 0))
 		return false;
@@ -153,7 +172,24 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 	{
 		buffs[buffslot].melee_rune = 0;
 		buffs[buffslot].magic_rune = 0;
-		buffs[buffslot].hit_number = 0;
+		const auto *ability = Ascended::Find(spell_id);
+		buffs[buffslot].hit_number = ability ? ability->hits : 0;
+		if (spell_id == Ascended::Escape) {
+			// A whole-buff fade must never cure a root, DoT or other bundled penalty.
+			for (int slot = 0; slot < GetMaxTotalSlots(); ++slot) {
+				const auto id = buffs[slot].spellid;
+				if (!IsValidSpell(id) || !IsDetrimentalSpell(id) || buffs[slot].ticsremaining <= 0) { continue; }
+				const auto& debuff = spells[id];
+				bool snared = false, mixed = false;
+				for (int j = 0; j < EFFECT_COUNT; ++j) {
+					if (IsBlankSpellEffect(id, j)) { continue; }
+					if (debuff.effect_id[j] != SpellEffect::MovementSpeed) { mixed = true; break; }
+					if (CalcSpellEffectValue_formula(debuff.formula[j], debuff.base_value[j],
+						debuff.max_value[j], buffs[slot].casterlevel, id) < 0) { snared = true; }
+				}
+				if (snared && !mixed) { BuffFadeBySlot(slot); }
+			}
+		}
 
 		if (spells[spell_id].hit_number > 0) {
 
@@ -1411,9 +1447,14 @@ bool Mob::SpellEffect(Mob* caster, uint16 spell_id, float partial, int level_ove
 					int buff_count = GetMaxBuffSlots();
 					for (int slot = 0; slot < buff_count; slot++) {
 						if (IsValidSpell(buffs[slot].spellid) && IsEffectInSpell(buffs[slot].spellid, SpellEffect::Blind)) {
-							if (caster && TryDispel(caster->GetCasterLevel(spell_id), buffs[slot].casterlevel, 1)) {
+							const bool purify = spell_id == Ascended::Purify;
+							// Do not bypass a counter pool by fading a mixed blindness spell.
+							if (purify && (buffs[slot].counters ||
+								IsEffectInSpell(buffs[slot].spellid, SpellEffect::Root))) { continue; }
+							if (purify ? IsDetrimentalSpell(buffs[slot].spellid) :
+								(caster && TryDispel(caster->GetCasterLevel(spell_id), buffs[slot].casterlevel, 1))) {
 								BuffFadeBySlot(slot);
-								slot = buff_count;
+								if (!purify) { slot = buff_count; }
 							}
 						}
 					}

@@ -135,6 +135,8 @@ def refresh():
         allowed = {'icon','material','idfile',*FIELDS}
         if v['id'] in (960399, 960413):
             allowed.update(('casttime', 'casttime_'))
+        if v['id'] == 960399:
+            allowed.update(('clickeffect', 'clickname'))
         assert changes.keys() <= allowed
         for check in contract['content']:
             if not check['label'].startswith(('vigil/items/', 'compact/items/', 'rewards/items/')):

@@ -2,10 +2,12 @@
 
 #include <chrono>
 #include <cstdint>
+#include "../common/ascended_abilities.h"
 
 namespace NightcapFixedAA {
 constexpr int Milliseconds(uint32_t spell)
 {
+	if (const auto* a = Ascended::Find(spell)) { return a->seconds * 1000; }
 	return spell == 21773 ? 12000 : spell == 30736 ? 24000 : 0;
 }
 
@@ -17,7 +19,7 @@ inline int64_t Now()
 
 constexpr int Ticks(int remaining_ms) { return (remaining_ms + 5999) / 6000; }
 
-// Both reviewed self buffs contain only SPA 200. Their distance removal
+// The reviewed self buffs have no distance-removal effects. Their
 // coordinates are unused and persist as three signed integers in character_buffs.
 // x/y hold Unix minutes and milliseconds in that minute, or 0/remaining while paused.
 // z tags both the spell and the representation. These fields never go on the wire.

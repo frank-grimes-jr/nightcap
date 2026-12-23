@@ -156,6 +156,9 @@ def items():
     from ascended_clicks import apply_planar
     result = socket_rewards()
     apply_planar(result)
+    visage, = (row['values'] for row in result if row['id'] == 960399)
+    assert (visage['clickeffect'], visage['clickname'], visage['recasttype']) == (80, 'See Invisible', 91)
+    visage.update(clickeffect=44406, clickname='Indomitable Will')
     return result
 
 def objectives(snapshot):

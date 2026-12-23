@@ -1,6 +1,7 @@
 // test_sympathetic_cast.py inserts the actual native methods and dispatch blocks.
 #include "nightcap_sympathetic.h"
 #include "nightcap_heroic_cast.h"
+#include "nightcap_aa_execute.h"
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
@@ -53,6 +54,12 @@ public:
 	Mob *CastToNPC() { return this; }
 	bool IsClient() { return client; }
 	bool IsOfClientBotMerc() { return client; }
+	bool IsOfClientBot() { return client; }
+	bool IsRaidTarget() { return false; }
+	bool IsRareSpawn() { return false; }
+	int GetLevel() { return 60; }
+	int GetOwnerID() { return 0; }
+	bool GetSwarmInfo() { return false; }
 	bool IsNPC() { return !client; }
 	bool IsCorpse() { return corpse; }
 	bool IsDead() { return dead; }

@@ -41,7 +41,8 @@ class ClassicRewards(unittest.TestCase):
             pair=[r['values'] for r in clicks if (r['source'],r['design'])==key]
             self.assertEqual(len(pair),2)
             for v in pair:
-                self.assertEqual((v['clickeffect'],v['clickname'],v['recastdelay'],v['recasttype']),(spell,name,reuse,group))
+                expected = (44406, 'Indomitable Will') if v['id']==960399 else (spell,name)
+                self.assertEqual((v['clickeffect'],v['clickname'],v['recastdelay'],v['recasttype']),(*expected,reuse,group))
                 self.assertEqual((v['clicktype'],v['clicklevel'],v['clicklevel2'],v['reqlevel']),(4,46,46,46))
                 cast = {960399: 0, 960413: 3000}.get(v['id'], 10000)
                 self.assertEqual((v['casttime'],v['casttime_'],v['maxcharges']),(cast,cast,-1))

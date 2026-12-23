@@ -57553,7 +57553,7 @@
         "size": 2,
         "icon": 677,
         "idfile": "IT63",
-        "clickeffect": 80,
+        "clickeffect": 44406,
         "worneffect": -1,
         "focuseffect": -1,
         "proceffect": -1,
@@ -57569,7 +57569,7 @@
         "maxcharges": -1,
         "recastdelay": 300,
         "recasttype": 91,
-        "clickname": "See Invisible"
+        "clickname": "Indomitable Will"
       }
     },
     {

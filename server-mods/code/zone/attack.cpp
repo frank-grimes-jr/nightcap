@@ -1,3 +1,4 @@
+#include "ascended_effects.h"
 #include "common/rulesys.h"
 #include "nightcap_progression.h"
 #include "cultural_sets.h"
@@ -1854,6 +1855,14 @@ bool Mob::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 		my_hit.tohit = GetTotalToHit(my_hit.skill, hit_chance_bonus);
 
 		DoAttack(other, my_hit, opts, bRiposte);
+		if (IsClient() && weapon && !IsFromSpell && my_hit.damage_done > 0 &&
+			(my_hit.skill == EQ::skills::Skill1HPiercing || my_hit.skill == EQ::skills::Skill2HPiercing)) {
+			const int slot = Ascended::LiveSlot(this, Ascended::Expose);
+			if (slot >= 0 && Ascended::Pierce(my_hit.damage_done, buffs[slot].hit_number)) {
+				if (!buffs[slot].hit_number) { BuffFadeBySlot(slot); }
+				else { buffs[slot].UpdateClient = true; }
+			}
+		}
 
 		LogCombatDetail("Final damage after all reductions [{}]", my_hit.damage_done);
 	}
@@ -4293,7 +4302,20 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 
 				healed = RuleB(Spells, CompoundLifetapHeals) ? attacker->GetActSpellHealing(spell_id, healed) : healed;
 				LogCombat("Applying lifetap heal of [{}] to [{}]", healed, attacker->GetName());
+				const int64 before_tap = attacker->GetHP();
 				attacker->HealDamage(healed);
+				const auto *origin = NightcapRaidAug::CastOrigin::current;
+				if (attacker->IsClient() && !iBuffTic && !IsBuffSpell(spell_id) && origin &&
+					origin->caster == attacker && origin->spell == spell_id && origin->gem && !origin->triggered) {
+					const int slot = Ascended::LiveSlot(attacker, Ascended::Covenant);
+					if (slot >= 0 && attacker->buffs[slot].hit_number == 1) {
+						auto& buff = attacker->buffs[slot];
+						buff.hit_number = 0;
+						buff.melee_rune = Ascended::Shield(int64(attacker->GetHP()) - before_tap);
+						if (!buff.melee_rune) { attacker->BuffFadeBySlot(slot); }
+						else { buff.UpdateClient = true; }
+					}
+				}
 
 				//we used to do a message to the client, but its gone now.
 				// emote goes with every one ... even npcs
@@ -4472,7 +4494,14 @@ void Mob::CommonDamage(Mob* attacker, int64 &damage, const uint16 spell_id, cons
 			damage = 0;
 		}
 
-		if (IsClient()) { NightcapRaidAug::Incoming(*CastToClient(), attacker, damage); }
+		if (IsClient()) {
+			NightcapRaidAug::Incoming(*CastToClient(), attacker, damage);
+			const int slot = damage > 0 ? Ascended::LiveSlot(this, Ascended::Covenant) : -1;
+			if (slot >= 0 && buffs[slot].melee_rune > 0) {
+				Ascended::Absorb(damage, buffs[slot].melee_rune);
+				if (!buffs[slot].melee_rune) { BuffFadeBySlot(slot); }
+			}
+		}
 		SetHP(int64(GetHP() - damage));
 		if (!iBuffTic && !FromDamageShield) {
 			NightcapRaidAug::AfterHit(*this, attacker, damage, spell_id, spell_id == SPELL_UNKNOWN);

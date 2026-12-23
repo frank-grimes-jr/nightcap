@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-23",
+  "status": "offline candidate only",
+  "gameplay_base": "f9cac5434770",
+  "client_manifest_release": 2026121906,
+  "clicks": [
+    604522,
+    604555,
+    604550,
+    604559,
+    605712,
+    604542,
+    960399
+  ],
+  "spell_ids": [
+    44400,
+    44401,
+    44402,
+    44403,
+    44404,
+    44405,
+    44406
+  ],
+  "input": {
+    "read_only_content_sha256": "d058749ff5f1d5e0e1be5e288b0189be667d0d47a2caf8aeca2af3b9c07f0182",
+    "plans_revision": "c3ab49a07",
+    "windows_plans_sha256": "6a5fdec0ef0daa43333385a919d2d531dd00fb6c24ed1af8816eb9f59d9d4115",
+    "summit_plans_sha256": "115a169ea5aa0d4a0915fe9273b7149bd842102552df92f422d7d833271a6885"
+  },
+  "migration": {
+    "apply_sha256": "ac53c9d6b808f220b803ca7727f73ba99a290a580460df27739cc1acf58c97ea",
+    "disable_sha256": "0ae75929aeac1762c220b334a25c927371977023f15965b565e1542892f1cbbe",
+    "mariadb": "10.11.4 isolated bootstrap, replay and six conflict controls"
+  },
+  "native": {
+    "compiled": [
+      "special_attacks",
+      "spell_effects",
+      "spells",
+      "attack",
+      "client_packet",
+      "zonedb",
+      "dungeon_service",
+      "bonuses"
+    ],
+    "zone_sha256": "2dce54d18e8fc88e3174269cb9819a4267cc1d6148b92a1325f3591c2d2d7589",
+    "verification": "retained zone link inputs, rebuilt changed units, ldd and configuration-free loader",
+    "backstab_cases": 71
+  },
+  "balance": {
+    "plans": 13,
+    "purchases_including_free": 5533,
+    "distinct_ranks": 896,
+    "results_sha256": "1098a1cc122f8b02b2ca3a5933cfc34977c1104bd8bcf45d71c8c05c42930120",
+    "reproduced": [
+      "MSVC",
+      "Clang",
+      "GCC"
+    ],
+    "connected": false
+  },
+  "wiki": {
+    "source": "6b818f6b109bad0872cb03e09a5c318cafff1daf",
+    "published": false,
+    "preview_delta": 12,
+    "files_compared": 967,
+    "unittests": 24,
+    "node": [
+      "equipment",
+      "search",
+      "build lab",
+      "experience"
+    ],
+    "refresh": "broader source drift remains under review"
+  },
+  "deployment": false,
+  "owner_acceptance": false
+}

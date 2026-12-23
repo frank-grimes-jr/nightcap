@@ -1,3 +1,11 @@
+## December 23, 2026 - Ascended ability candidate
+
+The [seven equipped abilities](items/ascended-abilities/README.md) have an
+offline migration rehearsal, a private client overlay, a matching zone
+build and [13 multiclass comparisons](items/ascended-abilities/balance.csv).
+The guide changes are private. Live items still use the sight effects
+from the timing release below. Connected gameplay and approval remain open.
+
 ## December 23, 2026 - Ascended clicks live on OVH
 
 Main 9740068a4 reopened at 11:40:17 UTC. [Production verification](items/ascended-clicks/production.json)

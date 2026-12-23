@@ -166,14 +166,14 @@ def migration(disable=False, rollback=False):
     return "\n".join(sql)
 
 
-def overlay(raw, name):
+def overlay(raw, name, *, rows=None, spells_by_id=SPELLS):
     """Append only missing exact identities; preserve all previous asset bytes."""
     spells = name == "spells_us.txt"
     wanted = {
         (str(r["id"]).encode(),): "^".join("" if v is None else str(v) for v in r.values()).encode("ascii")
-        for r in spell_rows()
+        for r in (spell_rows() if rows is None else rows)
     } if spells else {
-        (str(sid).encode(), b"6"): f"{sid}^6^{desc}^0".encode("ascii") for sid, (_, desc) in SPELLS.items()
+        (str(sid).encode(), b"6"): f"{sid}^6^{desc}^0".encode("ascii") for sid, (_, desc) in spells_by_id.items()
     }
     seen = set()
     for raw_line in raw.split(b"\n"):
@@ -192,20 +192,20 @@ def overlay(raw, name):
     if not additions:
         return raw
     ending = b"\r\n" if b"\r\n" in raw else b"\n"
-    return raw + (b"" if raw.endswith(b"\n") else ending) + ending.join(additions) + ending
+    return raw + (b"" if not raw or raw.endswith(b"\n") else ending) + ending.join(additions) + ending
 
 
-def stage(source, out):
+def stage(source, out, *, release=RELEASE, manifest_hash=MANIFEST, rows=None, spells_by_id=SPELLS):
     source = source.resolve(strict=True)
     out = out.resolve()
     if out == source or source in out.parents:
         raise ValueError("Stage outside the installed client")
     active = json.loads((source / ".nightcap/active.json").read_bytes())
     manifest_bytes = base64.b64decode(active["Manifest"], validate=True)
-    if hashlib.sha256(manifest_bytes).hexdigest() != MANIFEST:
+    if hashlib.sha256(manifest_bytes).hexdigest() != manifest_hash:
         raise ValueError("Unexpected launcher manifest digest")
     manifest = json.loads(manifest_bytes)
-    if active["Release"] != RELEASE or manifest["release"] != RELEASE or active["ManifestDigest"] != MANIFEST:
+    if active["Release"] != release or manifest["release"] != release or active["ManifestDigest"] != manifest_hash:
         raise ValueError("Unexpected launcher release")
     files = {f["path"]: f for f in manifest["files"]}
     result, payload = {}, {}
@@ -214,17 +214,17 @@ def stage(source, out):
         digest = hashlib.sha256(raw).hexdigest()
         if digest != files[name]["sha256"] or len(raw) != files[name]["size"]:
             raise ValueError(f"Installed {name} differs from signed release")
-        candidate = overlay(raw, name)
-        if not candidate.startswith(raw) or candidate == raw or overlay(candidate, name) != candidate:
+        candidate = overlay(raw, name, rows=rows, spells_by_id=spells_by_id)
+        if not candidate.startswith(raw) or len(candidate.splitlines()) - len(raw.splitlines()) != len(spells_by_id) or overlay(candidate, name, rows=rows, spells_by_id=spells_by_id) != candidate:
             raise ValueError(f"Invalid append-only overlay for {name}")
         payload[name] = candidate
         result[name] = dict(source_sha256=digest, staged_sha256=hashlib.sha256(candidate).hexdigest(),
-                            bytes_added=len(candidate)-len(raw), appended_rows=2)
+                            bytes_added=len(candidate)-len(raw), appended_rows=len(spells_by_id))
     out.mkdir(parents=True, exist_ok=False)
     for name, data in payload.items():
         (out / name).write_bytes(data)
-    receipt = dict(status="unsigned local test overlay", launcher_release=RELEASE,
-                   source_manifest_sha256=MANIFEST, files=result)
+    receipt = dict(status="unsigned local test overlay", launcher_release=release,
+                   source_manifest_sha256=manifest_hash, files=result)
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
 

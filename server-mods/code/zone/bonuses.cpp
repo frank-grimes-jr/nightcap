@@ -1,3 +1,4 @@
+#include "../common/ascended_abilities.h"
 #include "common/type7_drops.h"
 #include "cultural_sets.h"
 #include "nightcap_progression.h"
@@ -1913,9 +1914,15 @@ void Mob::CalcSpellBonuses(StatBonuses* newbon)
 	newbon->AggroRange = -1;
 	newbon->AssistRange = -1;
 
+	bool escaping = false;
 	int buff_count = GetMaxTotalSlots();
 	for (i = 0; i < buff_count; i++) {
 		if (IsValidSpell(buffs[i].spellid)) {
+			// Escape is a temporary speed floor. SPA 3 is normally additive.
+			if (buffs[i].spellid == Ascended::Escape) {
+				escaping = true;
+				continue;
+			}
 			ApplySpellsBonuses(buffs[i].spellid, buffs[i].casterlevel, newbon, buffs[i].casterid, 0, buffs[i].ticsremaining, i, buffs[i].instrument_mod);
 
 			if (buffs[i].hit_number > 0) {
@@ -1923,6 +1930,8 @@ void Mob::CalcSpellBonuses(StatBonuses* newbon)
 			}
 		}
 	}
+
+	if (escaping) { newbon->movementspeed = Ascended::Speed(newbon->movementspeed); }
 
 	//Applies any perma NPC spell bonuses from npc_spells_effects table.
 	if (IsNPC())

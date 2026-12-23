@@ -17,6 +17,7 @@
 	*/
 
 #include "mob.h"
+#include "ascended_effects.h"
 #include "nightcap_aa_execute.h"
 
 #include "common/rulesys.h"
@@ -868,6 +869,18 @@ void Mob::TryBackstab(Mob *other, int ReuseTime) {
 
 		if (FrontalBSChance && zone->random.Roll(FrontalBSChance)) {
 			bCanFrontalBS = true;
+		}
+	}
+
+	// Consume one legal attempt. Keep ordinary position and Seized Opportunity
+	// rolls, including earned extra attacks. Only rescue a failed frontal roll.
+	const int step = IsClient() ? Ascended::LiveSlot(this, Ascended::Shadowstep) : -1;
+	if (step >= 0) {
+		BuffFadeBySlot(step);
+		if (!bIsBehind && !bCanFrontalBS) {
+			RogueBackstab(other, false, ReuseTime);
+			CastToClient()->CheckIncreaseSkill(EQ::skills::SkillBackstab, other, 10);
+			return;
 		}
 	}
 

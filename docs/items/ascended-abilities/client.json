@@ -1,0 +1,19 @@
+{
+  "status": "unsigned local test overlay",
+  "launcher_release": 2026121906,
+  "source_manifest_sha256": "2b1341c1a65eeea93702c94e3fc6cb6a6ab481cbc785a0ed638acdce73d0fc89",
+  "files": {
+    "spells_us.txt": {
+      "source_sha256": "2204fa97fa2c5c0a294660b1ffe67e2355bd418874d1ba9a1d0f3ddf79d5bf98",
+      "staged_sha256": "2869158749d93199e3a4bfdef4eb8fcb9f21e935d3429f98846cb70208b34ba5",
+      "bytes_added": 4597,
+      "appended_rows": 7
+    },
+    "dbstr_us.txt": {
+      "source_sha256": "186e8989a0e4b0cca3f7244c7aeef2aefa5f7606a53c6724c6691d1ffdc26573",
+      "staged_sha256": "c40696184739fbfdf947fadb95a21255f45fe141859b5f8384c2a380d9428214",
+      "bytes_added": 1021,
+      "appended_rows": 7
+    }
+  }
+}

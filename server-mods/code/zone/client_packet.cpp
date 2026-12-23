@@ -1,3 +1,4 @@
+#include "../common/ascended_abilities.h"
 #include "common/tunnel_kunark.h"
 #include "zone/nightcap_progression.h"
 #include "common/visible_ornaments.h"
@@ -9582,7 +9583,8 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 				Bards on live can click items while casting spell gems, it stops that song cast and replaces it with item click cast.
 				Can not click while casting other items.
 			*/
-			if (GetClass() == Class::Bard && IsCasting() && casting_spell_slot < CastingSlot::MaxGems)
+			if ((GetClass() == Class::Bard || (spell_id == Ascended::Encore && IsMulticlassMember(Class::Bard) &&
+				IsBardSong(casting_spell_id))) && IsCasting() && casting_spell_slot < CastingSlot::MaxGems)
 			{
 				is_casting_bard_song = true;
 			}
@@ -9699,7 +9701,7 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 					(item->Click.Type == EQ::item::ItemEffectClick2)
 				)
 			) {
-				if (inst->GetCharges() == 0)
+				if (inst->GetCharges() == 0 && !(item->ID == 605712 && item->Click.Effect == Ascended::Purify && item->MaxCharges == -1))
 				{
 					//Message(Chat::White, "This item is out of charges.");
 					MessageString(Chat::Red, ITEM_OUT_OF_CHARGES);
@@ -9744,7 +9746,7 @@ void Client::Handle_OP_ItemVerifyRequest(const EQApplicationPacket *app)
 						if (!IsCastWhileInvisibleSpell(item->Click.Effect)) {
 							CommonBreakInvisible(); // client can't do this for us :(
 						}
-						if (GetClass() == Class::Bard){
+						if (GetClass() == Class::Bard || (item->Click.Effect == Ascended::Encore && IsMulticlassMember(Class::Bard))) {
 							DoBardCastingFromItemClick(is_casting_bard_song, item->CastTime, item->Click.Effect, target_id, CastingSlot::Item, slot_id, item->RecastType, item->RecastDelay);
 						}
 						else {

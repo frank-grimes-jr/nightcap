@@ -32,7 +32,7 @@ struct ItemInstance {
 }
 namespace Chat { constexpr int Red=1, White=2; }
 namespace Class { constexpr int Rogue=9; }
-constexpr int BACKSTAB_WEAPON=1;
+[[maybe_unused]] constexpr int BACKSTAB_WEAPON=1;
 enum class eSpecialAttacks { None, ChaoticStab };
 #define RuleI(group,key) 55
 struct Random {
@@ -55,6 +55,8 @@ struct Inventory {
 };
 class Mob {
 public:
+ bool step=false;
+ void BuffFadeBySlot(int slot) { assert(step && slot==0); step=false; }
  int level=1,kind=0,hp=100,stabs=0,minimum_stabs=0,swings=0,kill_on_stab=0;
  bool behind=true,double_success=true,facestab=false;
  int double_checks=0;
@@ -94,6 +96,7 @@ public:
  void TryBackstab(Mob*,int);
 };
 using Client=Mob;
+namespace Ascended { enum { Shadowstep=44401 }; int LiveSlot(Mob* m,int) { return m->step?0:-1; } }
 '''
 
 TESTS = r'''
@@ -129,6 +132,14 @@ int main() {
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.TryBackstab(&t,10);assert(c.stabs==0 && c.swings==1);++cases; }
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.aabonuses.FrontalBackstabMinDmg=true;c.TryBackstab(&t,10);assert(c.stabs==1 && c.minimum_stabs==1);++cases; }
  { Mob c,t;c.aabonuses.TripleBackstab=45;c.behind=false;c.aabonuses.FrontalBackstabChance=100;c.TryBackstab(&t,10);assert(c.stabs==3);++cases; }
+#ifdef ASCENDED_STEP
+ for(bool behind : {false,true}) for(bool seized : {false,true}) for(bool chaotic : {false,true}) {
+  Mob c,t;c.step=true;c.behind=behind;c.aabonuses.FrontalBackstabChance=seized?65:0;
+  c.aabonuses.FrontalBackstabMinDmg=chaotic;c.aabonuses.TripleBackstab=45;
+  c.TryBackstab(&t,10);assert(!c.step && !c.minimum_stabs && c.stabs==((behind||seized)?3:1));++cases;
+ }
+ { Mob c,t;c.step=true;c.inventory.present=false;c.TryBackstab(&t,10);assert(c.step && !c.stabs);++cases; }
+#endif
 #ifdef TWIN_GRIP
  for(int primary : {1,4,35}) for(int secondary : {1,4,35}) for(bool legal : {false,true}) for(bool rogue : {false,true}) {
   Mob c,t;c.twin_grip=legal;c.rogue=rogue;c.behind=false;
@@ -150,6 +161,8 @@ def main():
     source = root / 'zone/special_attacks.cpp'
     text = source.read_text()
     body = method(text, 'void Mob::TryBackstab(')
+    if 'Ascended::Shadowstep' in body:
+        body = '#define ASCENDED_STEP 1\n' + body
     if 'BackstabWeaponInHand(' in body:
         body = '#define TWIN_GRIP 1\n' + method(text, 'const EQ::ItemInstance* BackstabWeaponInHand(') + '\n' + body
     elif 'BackstabPiercer(' in body:

@@ -124,6 +124,7 @@ auto* zone=&zone_value;
 // These controls use unlocked spells and no equipped Kunark sustain pieces.
 struct Client;
 namespace NightcapProgression { bool AllowsSpell(Client*,int) { return true; } }
+#include "common/ascended_abilities.h"
 #include "common/kunark_sustain.h"
 namespace KunarkSustain { int Equipped(Client*, Mob*) { return 0; } }
 struct Client {

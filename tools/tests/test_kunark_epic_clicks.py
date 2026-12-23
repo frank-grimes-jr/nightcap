@@ -14,6 +14,7 @@ class EpicClickTests(unittest.TestCase):
         equip = native.body(mods, "bool Client::CanEquipItem(")
         earn = native.body(inv, "bool Client::CanEarnEpic(")
         native.FreeTradeTests.compile_run(self, r"""
+#include "common/ascended_abilities.h"
 #include "common/kunark_epics.h"
 #include "common/chapterhouse_policy.h"
 #include <array>
@@ -30,7 +31,8 @@ namespace item { enum { ItemEffectEquipClick=4, ItemEffectClick2=5 }; }
 struct ItemData {
     uint32 ID=0, Classes=0, Slots=0;
     const char *Name="test";
-    int MaxCharges=-1, CastTime=0, RecastDelay=0, RecastType=0;
+    unsigned RecastDelay=0;
+    int MaxCharges=-1, CastTime=0, RecastType=0;
     struct { int Type=5, Effect=0, Level2=50; } Click;
     bool IsEquipable(int race, uint8 cls) const {
         return race==1 && cls && (Classes & (1u<<(cls-1)));
@@ -80,6 +82,26 @@ struct Mob : Client {
 #endif
 """ + membership + "\n" + equip + "\n" + earn + "\n" + gate + "\n" + haste + r"""
 int main() {
+    for (const auto& a : Ascended::abilities) {
+        Mob m;
+        auto& item=m.instance.data;
+        item.ID=a.item; item.Classes=a.classes; item.Click={4,a.spell,a.level};
+        item.RecastDelay=a.reuse; item.RecastType=a.group;
+        m.level=a.level;
+        uint8 owner=1;
+        while (!(item.Classes & (1u<<(owner-1)))) ++owner;
+        auto click=[&]() {return m.CheckItemRaceClassDietyRestrictionsOnCast(a.slot);};
+        for (int position=0;position<3;position++) {
+            m.held={1,2,3}; m.held[position]=owner; assert(click());
+        }
+        m.level--; assert(!click()); m.level++;
+        m.race=2; assert(!click()); m.race=1;
+        assert(!m.CheckItemRaceClassDietyRestrictionsOnCast(23));
+        ++item.ID; assert(!click()); --item.ID;
+        item.RecastType=0; assert(!click()); item.RecastType=a.group;
+        item.Click.Type=5; assert(!click()); item.Click.Type=4;
+        m.held={1,2,3}; assert(click()==(item.Classes==65535));
+    }
     struct Case { uint8 owner; uint32 original, ascended; int effect; };
     const Case cases[] = {
         {2,5532,805532,1524}, {6,20490,820490,1926}, {7,10652,810652,1940},

@@ -72,6 +72,8 @@ class Clicks(unittest.TestCase):
             ms = {960399: 0, 960413: 3000}.get(row['id'])
             if ms is not None:
                 row['values'].update(casttime=ms, casttime_=ms)
+            if row['id'] == 960399:
+                row['values'].update(clickeffect=44406, clickname='Indomitable Will')
         self.assertEqual(before, after)
         self.assertEqual(after, json.loads((ROOT/'docs/dungeons/catalog.json').read_bytes())['items'])
         with self.assertRaises(ValueError):

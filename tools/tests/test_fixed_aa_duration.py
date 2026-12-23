@@ -46,7 +46,8 @@ def measure(source, baseline):
         path = zone / "nightcap_fixed_aa_duration.h"
         fingerprints["zone/" + path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
         # Keep the actual duration/encoding logic. Only replace the OS clock read.
-        helper = path.read_text(encoding="utf-8")
+        helper = path.read_text(encoding="utf-8").replace(
+            '../common/ascended_abilities.h', (source/'common/ascended_abilities.h').as_posix())
         helper = helper.replace(function(helper, "inline int64_t Now()"),
                                 "inline int64_t Now() { return ::now_ms; }")
         header_text += 'extern int64_t now_ms;\n' + helper + '\n'
