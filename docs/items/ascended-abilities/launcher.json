@@ -1,0 +1,42 @@
+{
+  "archive_sha256": {
+    "dbstr_us.txt": "c40696184739fbfdf947fadb95a21255f45fe141859b5f8384c2a380d9428214",
+    "spells_us.txt": "2869158749d93199e3a4bfdef4eb8fcb9f21e935d3429f98846cb70208b34ba5"
+  },
+  "assets_preserved": 149,
+  "candidate_proxy_catalog_pair": "passed",
+  "changed_assets": 2,
+  "channel_sha256": "755860295b0ee7e74be79ef42fcda7b88c26f1e123e515e83bbb7ffe750664de",
+  "exact_executable_preflight": "passed",
+  "native_player_acceptance": "pending",
+  "previous_channel_sha256": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+  "previous_release": 2026121906,
+  "release": 2026122301,
+  "signature": "verified against shipped production key",
+  "status": "published and verified over HTTPS",
+  "unchanged_asset_urls_preserved": true,
+  "hosted": {
+    "changed_assets": 2,
+    "channel_sha256": "755860295b0ee7e74be79ef42fcda7b88c26f1e123e515e83bbb7ffe750664de",
+    "existing_assets_preserved": 149,
+    "history_preserved": true,
+    "hosted": true,
+    "managed_files": 151,
+    "release": 2026122301,
+    "signature": "valid against shipped production key",
+    "verified_bytes": 303320661
+  },
+  "isolated_upgrade": {
+    "old": 2026121906,
+    "current": 2026122301,
+    "files": 151,
+    "changed": [
+      "dbstr_us.txt",
+      "spells_us.txt"
+    ],
+    "settings_and_executable_preserved": true,
+    "isolated": true
+  },
+  "desktop_release": 2026121705,
+  "desktop_channel_sha256": "031a1a62e7f6768f50cd868d0e57c02b1223a7ad65e305e608c913137dadf3c9"
+}

@@ -1,0 +1,68 @@
+{
+  "revision": "a7bcea9670a98b3ea30fe9592b6a90df661a3dbb",
+  "release": "ascended-abilities-20261223-v1",
+  "previous": "ascended-clicks-20261223-v1",
+  "manifest_sha256": "9cc2a138e1f85f3f90601e97c42dd876a93dc26c80f006829c10e11637ef8755",
+  "operator_sha256": "94cb1ca8814ad416125a65b56cbb4760e418e17c190e83d08887847b1eef94c9",
+  "backup_sha256": "8780b94f0dd84967cdfd93f5e3a64bd5735d501a51c2c771157fdf16772b8819",
+  "backup_bytes": 71484188,
+  "image": "sha256:761cc65569b5571f1cf06577ff994f43dbe5be79e906cd63f4383adac0457c35",
+  "base": "sha256:3b1b41326dcf23e7615281c90b8a9cb3c36a020530e3374c16821428440c7e9f",
+  "binaries": {
+    "zone": "2dce54d18e8fc88e3174269cb9819a4267cc1d6148b92a1325f3591c2d2d7589",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "previous_zone": "2ff266930da30da0c430bb4161775105438da61c61cae68bda180e7383b736d1",
+  "item_cache": "cfde95ab1c500784dffd3a582808db3667e878bc683f26f502713bf09ecd3238",
+  "cache_before": "2cd7e218e73f64295530f8c144470a9c93a4fc6799831b7b7700218f1bd784ce",
+  "spell_cache": "57d982c118a12af37b474c4a79074f88f41465ad79fbe18adb557b142497f063",
+  "spell_cache_before": "b3f795a4fd8ecd24af6c72a7f510c3c72520e00984a3c5cf66a70b04bb5a14c3",
+  "channel_sha256": "755860295b0ee7e74be79ef42fcda7b88c26f1e123e515e83bbb7ffe750664de",
+  "channel_before": "7784556fd18f989dfdf7fe671a835a7bcf0cf1a2ce56b86f485d75eaa3191801",
+  "client": 2026122301,
+  "assets": {
+    "dbstr_us.txt": "c40696184739fbfdf947fadb95a21255f45fe141859b5f8384c2a380d9428214",
+    "spells_us.txt": "2869158749d93199e3a4bfdef4eb8fcb9f21e935d3429f98846cb70208b34ba5"
+  },
+  "checked": "2026-12-23T13:33:49.450887+00:00",
+  "protected_groups": 49,
+  "saves": {
+    "before": 9045,
+    "after": 9045,
+    "expired": 0
+  },
+  "workers": 15,
+  "zones": 12,
+  "market_before": 220,
+  "market_after": 221,
+  "uninterrupted": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "restarts": 0,
+  "errors": 0,
+  "before": {
+    "guards": 722,
+    "row_digest": "7ba1b45b9fbbd504644aa8e7334b8dfcc62a795406b86fdd2e89c40fadf146f2",
+    "other_fields": "1acd04a5a00326aba69bbcdebf835e804c4e08cab9b893860b5e60c69da7882b"
+  },
+  "after": {
+    "guards": 722,
+    "row_digest": "f74d164f3d6a002ce6ac7ddedcb66cf6949ae5d8deb90448dfaa48548197b656",
+    "other_fields": "1acd04a5a00326aba69bbcdebf835e804c4e08cab9b893860b5e60c69da7882b"
+  },
+  "instant": 7,
+  "shortened": 65,
+  "reserved": 33,
+  "unchanged_cache_items": 325148,
+  "abilities": 7,
+  "live_utc": "2026-12-23T13:34:01.746675+00:00",
+  "rechecked": "2026-12-23T13:34:42.969222+00:00",
+  "gateway_running": true,
+  "market_now": 221,
+  "post_errors": 0
+}

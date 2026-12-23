@@ -1,12 +1,15 @@
-## December 23, 2026 - Seven Ascended abilities in development
+## December 23, 2026 - Seven Ascended abilities on OVH
 
-Replace seven Ascended sight clicks with equipped combat and utility
-abilities. Preserve other qualities and the Visage family timer. The mask
-uses unlimited charges at level 45. A new zone, item and spell caches,
-the Visage contract and paired client text must ship together.
-[Balance results and rollout checks](docs/items/ascended-abilities/README.md)
-cover purchased multiclass AA plans, spell IDs, saved buffs and rollback.
-This candidate has no public release or connected player acceptance.
+Seven equipped instant abilities replace the Ascended sight effects.
+They keep class and race restrictions and use level 45 except for the
+level 46 Visage. The Visage shares Polished reuse. The mask becomes
+unlimited. Existing copies, gear swaps and AA interactions need player QA.
+The 65 cast reductions and 33 held timings remain unchanged.
+
+The zone, both caches, Visage contract and signed game 2026122301 shipped
+together. Keep the spell and text rows on disable to protect saved buffs.
+[Balance results, release evidence and player checks](docs/items/ascended-abilities/README.md)
+include the launcher and published wiki.
 
 ## December 23, 2026 - Ascended clicks on OVH
 

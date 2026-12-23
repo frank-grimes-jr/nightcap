@@ -1,10 +1,12 @@
-## December 23, 2026 - Ascended ability candidate
+## December 23, 2026 - Seven Ascended abilities live on OVH
 
-The [seven equipped abilities](items/ascended-abilities/README.md) have an
-offline migration rehearsal, a private client overlay, a matching zone
-build and [13 multiclass comparisons](items/ascended-abilities/balance.csv).
-The guide changes are private. Live items still use the sight effects
-from the timing release below. Connected gameplay and approval remain open.
+Main a7bcea967 reopened at 13:34:01 UTC. [Production verification](items/ascended-abilities/production.json)
+matched the seven new effects, all 105 timings, 722 dungeon checks and
+15 workers. Fully exit EverQuest and use Play for [game 2026122301](items/ascended-abilities/launcher.json).
+[Wiki delivery](items/ascended-abilities/wiki.json) passed. The [13 multiclass
+comparisons](items/ascended-abilities/balance.csv) support keeping the
+tested values. [Connected player checks](items/ascended-abilities/README.md#in-game-checks-still-required)
+remain open.
 
 ## December 23, 2026 - Ascended clicks live on OVH
 

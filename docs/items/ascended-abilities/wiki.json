@@ -1,0 +1,49 @@
+{
+  "source": "6b818f6b109bad0872cb03e09a5c318cafff1daf",
+  "gameplay": "a7bcea9670a98b3ea30fe9592b6a90df661a3dbb",
+  "origin": {
+    "result": "PASS",
+    "release": "20261223-ascended-abilities-v1",
+    "previous_release": "20261223-ascended-clicks-v2",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-23T13:35:20.442920+00:00",
+    "library_timer": true,
+    "loot_timer": true
+  },
+  "public": {
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-23T13:35:34.486913+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 9,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "changed": [
+    "changes.html",
+    "dungeon-modes.html",
+    "equipment.html",
+    "features.html",
+    "index.html",
+    "item-upgrades.html",
+    "kunark-gear-a.html",
+    "kunark-gear-j.html",
+    "kunark-gear-s.html",
+    "raids.html",
+    "recent-changes.html",
+    "search-index.json"
+  ],
+  "delivery": {
+    "deploy.py": "61287b87b690d5071020dd687f222c5e10d9cfac8789e703938dadc7601a5837",
+    "update.py": "5abac3f6c22f6bb1b19be74ddc3cdc0e7a3638cb570920459e5e620ee8fa1680",
+    "20261223-ascended-abilities-v1.tar.gz": "fbc35ab4dfdada1b569c0a93834b191f548608456824d699fd226421d0dfbd93",
+    "20261223-ascended-abilities-v1.tar.json": "fffe7debde3f2314bae2bf2c135ffe38139d786007682b4b900c0c77a86c63be"
+  }
+}
