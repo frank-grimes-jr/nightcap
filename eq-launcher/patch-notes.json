@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026122301,
+    "date": "2026-12-23",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Seven Ascended items gain instant abilities. Equip the matching helm, greaves, vambraces, boots or mask to use them. The Stained Cloth Mask now has unlimited charges at level 45."
+      }
+    ]
+  },
+  {
     "release": 2026121906,
     "date": "2026-12-19",
     "changes": [
