@@ -1,36 +1,65 @@
 # Nightcap wiki system guides and database
 
-## Guide and crafting preview
+## Guides and crafting in production
 
-December 25, 2026. Local branch `feature/wiki-guides-1225` starts at
-`6ffc1b404`, the [December 23 publication](ascended-abilities-wiki.json).
-This integrates the crafting work from `7cf3e593c` with the public articles.
-It excludes the separate Monk and Trakanon drafts. No production change.
-The December 21 release details below are historical.
+December 25, 2026. [Cultural armor](https://wiki.nightcapgame.org/cultural-armor.html)
+and the [systems directory](https://wiki.nightcapgame.org/systems.html) are
+part of `20261225-crafting-guides-v1`, over `20261223-ascended-abilities-v1`.
+The [release receipt](wiki-guides-20261225.json) covers the separate
+reader and static changes. All 967 prior files matched. Excluding the
+shared CSS and script versions, 29 HTML pages changed. No Nginx reload,
+game or client release, calendar change or game data write was needed.
 
-The public cultural guide, search index and both shared assets matched
-the previous build over HTTPS on December 25. The 16:20 UTC public library
-and the December 21 15:55 UTC extended projection agree on the shared
-fields for 1,041 recipes and 944 graded pieces. The latter supplies the
-local farm routes, gathering spots, spells, returned tools and ornaments.
-Source lists describe possible routes. They cannot guarantee stock or
-eligibility. The six worked recipes come from the December 25 catalog.
+### Reader and refresh checks
 
-Before a future publication, reconcile the source review and any intervening
-releases. Check the current pointer, exact file hashes and config again.
-Rebuild the private reader using `library_bundle.py`, including
-`craft_sources.py`, its matching capture and projection, and the seed.
-Rehearse it with current content before switching. Preserve the installed
-timer, prior reader, last good library, Loot Finder and private routes.
-A reader upgrade needs its own checked replacement with preimages under
-the shared website lock. The initial installation and full removal steps
-below assume different starting states. Never replace the library by
-publishing a local snapshot. Verify the new fields and two scheduled runs
-15 minutes apart before switching the static site via the guarded updater.
-Verify public hashes, old links, the reader time and denied paths again.
-On recovery revert the static site first, then restore the verified reader
-and previous projection together under the lock. No gameplay SQL, game
-restart, client update or change to refresh frequency is required.
+The installed service uses `/opt/nightcap/wiki-library`. The previous
+reader, previous compressed data, rehearsed projection, installation
+receipt, bundle and unit files remain private under
+`/opt/nightcap/releases/wiki-guide-reader-20261225-v1`. The new reader
+ran privately under 768 MiB before the switch. A reversible directory
+exchange preserved the original files under `before/reader`. Hold the
+deployment lock, shared website lock and refresh lock while changing
+the reader. Verify the installed script hashes, unit file hashes, no
+overrides, a successful idle service and a gap to the next run. Preserve
+the current service configuration and the independent Loot Finder.
+
+The private seed pairs class levels, recipe outputs, deities and 500
+published augment identities to the reviewed sources. Rerun the bundle
+builder if those identities change. Every run reads current ingredients,
+vendors, NPC and gathering sources, spells, tools, visible sockets, augments
+and ornaments. The browser uses the current mask per quality together with
+the guide's reward names and families. Static walkthroughs, prose, stat
+descriptions and new family pages need a reviewed site release. Check
+`cultural_guide.py` against the new index before replacing examples.
+
+The 22:05 and 22:20 UTC timer triggers were 900 seconds apart.
+The second run waited for Loot Finder to finish at 22:20:40.774 UTC.
+The reader started at 22:20:40.788 and finished at 22:21:06.437. The public
+library matched each corresponding production file after decompression.
+Both generations passed the six walkthroughs, 1,041 complete crafting
+routes for 944 items, 255 supplies and socket checks. Visible item and
+recipe views recheck on a 15-minute cache interval. Background tabs
+catch up on return. The browser test changes a material quantity, farm
+source and fit in a local response and checks retained shopping mode,
+filter and quality. Only a successfully checked projection replaces
+`index.json.gz`. Inspect the service journal and freshness label on
+failure and retain the last good file.
+
+### Recovery
+
+The private static package, updater and prior manifest are in
+`/opt/nightcap/releases/wiki-crafting-guides-20261225-v1`. Website history
+retains the static preimages, manifested releases and verification.
+Check disk, active relative pointer, config and protected resources before
+another change. Restore a verified earlier static build with the guarded
+updater under a fresh release name. A static rollback can keep the
+backwards-compatible reader. For a reader rollback, check the recorded
+hashes and the live data generation first. Under the same locks with no
+run in flight, exchange the verified original reader directory back.
+Validate the old reader against current content privately and refresh the
+index atomically. Retain both projections and recheck the HTTPS data and
+two timer triggers. Never use the initial installer removal path for this
+upgrade. Keep unrelated timers, game workers, config and downloads intact.
 
 ### Player checks
 

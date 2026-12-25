@@ -1,0 +1,115 @@
+{
+  "source": "d83764c9eb4e5f2161eef9347eda3e89771c5376",
+  "game_source": "348b9fe5112778b2b1caceb74579f10280c9eb38",
+  "monk_quests": "bf4a91240",
+  "origin": {
+    "result": "PASS",
+    "release": "20261225-crafting-guides-v1",
+    "previous_release": "20261223-ascended-abilities-v1",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-25T22:21:50.278039+00:00",
+    "library_timer": true,
+    "loot_timer": true,
+    "captured": "2026-12-25T22:20:40.980673+00:00"
+  },
+  "public": {
+    "captured": "2026-12-25T22:20:40.980673+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-25T22:22:30.724845+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "reader": {
+    "activation": "2026-12-25T21:57:52.236049+00:00",
+    "previous_index": "1f876c746c7a921a2417e7bd33c37fdf15c1bfc6422db14eb9e31693037e9db3",
+    "files": {
+      "craft_sources.py": "60f7cc6c82e0e7c197a85d11a6c017a1493aa1db26b8aa7c4223969743e09754",
+      "library_capture.py": "65641a5dbf05104749e5d4de215ef32344331e7ff59706857e2faef17d679237",
+      "library_index.py": "129aced6f9c07c5e37eff0ba8c277a61d387741a350b8a52e4bc07a1d027c411",
+      "library_refresh.py": "7708d2f5f12d76c664bb8a3c472014b116c4677d1d8064d72b5a011d721a42ae",
+      "loot_capture.py": "21d57ba1086d82e3d102e15864b6c19a8e1749e87237445238384816b5edbe65",
+      "loot_model.py": "9ba0be7558cbaebcc58c567e419c6ea5564ce47c2e7ca454b73f5fab40d292da",
+      "loot_refresh.py": "c8188ed7ccb6ce8506b42d2a30287b38a0397037599fcfcfec9659252a7c0bd5",
+      "seed.json": "ff160c634f65689e7189706c9936c284b7bf98c968792375dd90280079bc442b"
+    },
+    "calendar": "*-*-* *:05,20,35,50:00 UTC",
+    "installed_units": {
+      "nightcap-wiki-library.service": "800145659eee279f760e39e54851a0ac02176c8fe6434fe6b986dccfc1f61ee5",
+      "nightcap-wiki-library.timer": "7feb2e7eacebc4b5a37ba77cc35d44ab92ba271c48e581e2da286cd6dbbb3bcf"
+    },
+    "schedule_unchanged": true,
+    "second_run_order": [
+      "2026-12-25T22:19:37.655098+00:00 Starting nightcap-wiki-loot.service - Refresh public Nightcap wiki item and loot data...",
+      "2026-12-25T22:20:40.774523+00:00 Finished nightcap-wiki-loot.service - Refresh public Nightcap wiki item and loot data.",
+      "2026-12-25T22:20:40.788830+00:00 Starting nightcap-wiki-library.service - Refresh the Nightcap player reference...",
+      "2026-12-25T22:21:06.437161+00:00 Finished nightcap-wiki-library.service - Refresh the Nightcap player reference."
+    ],
+    "rollback_test": true,
+    "scheduled": [
+      {
+        "trigger": "2026-12-25T22:05:00+00:00",
+        "captured": "2026-12-25T22:05:00.238928+00:00",
+        "loot": "2026-12-25T22:03:07.732546+00:00",
+        "utc": "2026-12-25T22:05:38.713944+00:00",
+        "sha256": "268fc28b9cc2fd53c5ba424a4358fa704d925021a7abeaf39253b7ea246f5eaf",
+        "https": true,
+        "items": 31160,
+        "recipes": 18301,
+        "farm": 1132,
+        "gather": 140,
+        "casts": 27,
+        "vendors": 4603,
+        "augment": 3107,
+        "ornaments": 10725,
+        "fits": 500,
+        "recipes_checked": 1041,
+        "service": "Result=success\nExecMainStartTimestamp=Fri 2026-12-25 22:05:00 UTC\nExecMainExitTimestamp=Fri 2026-12-25 22:05:25 UTC\nActiveState=inactive\nSubState=dead\nDropInPaths=\nUnitFileState=static",
+        "timer": "NextElapseUSecRealtime=Fri 2026-12-25 22:20:00 UTC\nLastTriggerUSec=Fri 2026-12-25 22:05:00 UTC\nResult=success\nActiveState=active\nSubState=waiting\nDropInPaths=\nUnitFileState=enabled"
+      },
+      {
+        "trigger": "2026-12-25T22:20:00+00:00",
+        "captured": "2026-12-25T22:20:40.980673+00:00",
+        "loot": "2026-12-25T22:19:37.741916+00:00",
+        "utc": "2026-12-25T22:21:21.510944+00:00",
+        "sha256": "59c27ef13467c4aa577ae9010095229e3259d5086a0ed81041d191f764990169",
+        "https": true,
+        "items": 31160,
+        "recipes": 18301,
+        "farm": 1132,
+        "gather": 140,
+        "casts": 27,
+        "vendors": 4603,
+        "augment": 3107,
+        "ornaments": 10725,
+        "fits": 500,
+        "recipes_checked": 1041,
+        "service": "Result=success\nExecMainStartTimestamp=Fri 2026-12-25 22:20:40 UTC\nExecMainExitTimestamp=Fri 2026-12-25 22:21:06 UTC\nActiveState=inactive\nSubState=dead\nDropInPaths=\nUnitFileState=static",
+        "timer": "NextElapseUSecRealtime=Fri 2026-12-25 22:35:00 UTC\nLastTriggerUSec=Fri 2026-12-25 22:20:00 UTC\nResult=success\nActiveState=active\nSubState=waiting\nDropInPaths=\nUnitFileState=enabled"
+      }
+    ]
+  },
+  "tests": {
+    "working_recipes": 1041,
+    "graded_items": 944,
+    "supplies": 255,
+    "native_heal_comparisons": 6008,
+    "public_library_browser": "PASS",
+    "public_system_guides_browser": "PASS",
+    "open_page_refresh_loopback": "PASS",
+    "full_archive_sha256": "ab26d067fab5fceaf28aae4a04b9f7cb00a0e181d5f9407f2c8f0def9c8f30e3",
+    "content_pages_changed": 29
+  },
+  "gameplay_changed": false,
+  "gameplay_qa": "separate"
+}

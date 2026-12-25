@@ -1,11 +1,15 @@
-## December 25, 2026 - Wiki guides and cultural recipes, local preview
+## December 25, 2026 - Published system guides, crafting data and Build Lab
 
-Sixteen system pages explain the feature and compare EQ with Nightcap before
-the detailed rules. Cultural armor now gives six worked recipes, shows when
-set bonuses change, and links to filters, subcombines, sources, shopping
-totals and compatible augments on the same page. Older links still work.
-The [reader upgrade](docs/ops/wiki-library.md#guide-and-crafting-preview)
-needs a separate release for the extra source details. No gameplay change.
+[Wiki release](docs/ops/wiki-guides-20261225.json) includes 16 introductions,
+six recipes and a filterable Cultural Armor guide. Item trees, sources and
+per-quality augment matches use the automatic 15-minute reader. Both observed
+public generations passed all 1,041 routes. Preserve the matching private
+seed and public site, separate service locks and previous projections.
+
+Build Lab now applies Light Healing’s 125% minimum and instant player DoTs.
+The [formula review](docs/build-lab/README.md) preserves historical controls
+and saved builds. Reconciled the deployed Monk and Trakanon changes, keeping
+Sale Satchel and Ascended updates. No game, DB, client or timer change.
 
 ## December 21, 2026 - Sale Satchel stack priority published
 

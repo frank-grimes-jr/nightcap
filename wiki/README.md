@@ -72,8 +72,8 @@ After building, run `python -B -m unittest test_system_guides test_library`,
 `node test_crafting.cjs INDEX.json` with the enhanced public projection and
 `node test_system_guides_browser.cjs http://127.0.0.1:8795/` with that
 projection served at `/library-data/index.json` on the preview. Run the
-existing library browser checks too. See the [reader upgrade and player
-checks](../docs/ops/wiki-library.md#guide-and-crafting-preview).
+existing library browser checks too. See the [reader operations and player
+checks](../docs/ops/wiki-library.md#guides-and-crafting-in-production).
 
 ### Maintaining refreshed craft data
 

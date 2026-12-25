@@ -1,9 +1,9 @@
-## December 25, 2026 - Cultural armor and system guides in local preview
+## December 25, 2026 - Wiki guides, Build Lab and crafting search live
 
-[Guide checks and remaining work](milestones/phase-wiki-guides-report.md)
-cover the 960-page build and the private reader package. Neither is live.
-The latest verified [public release](ops/ascended-abilities-wiki.json) is
-`20261223-ascended-abilities-v1`. Retain the running search and loot timers.
+[Release evidence](ops/wiki-guides-20261225.json) confirms both automatic
+captures, all 967 public files, private exclusions, browser search and
+rollback. Use the [runbook](ops/wiki-library.md) and the [source review](milestones/phase-wiki-guides-report.md).
+The separate gameplay and quest acceptance checks remain open.
 
 ## December 21, 2026 - Public Sale Satchel guide
 

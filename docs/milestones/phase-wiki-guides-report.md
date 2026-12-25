@@ -1,29 +1,27 @@
-# Wiki introductions and cultural recipes
+# Wiki introductions, recipes and Build Lab
 
-December 25, 2026. Local preview from the
-[December 23 public source](../ops/ascended-abilities-wiki.json). All
-16 focused guides start with a definition and an EQ comparison. Cultural
-armor offers six waist recipes and a filterable list of all 1,041 final
-recipes for 944 pieces. A reader update adds crafting sources to the
-item and recipe views. The six examples, level guidance and previous
-reference anchors are available without scripts.
+December 25, 2026. Published on the [Nightcap wiki](https://wiki.nightcapgame.org/).
+The [release receipt](../ops/wiki-guides-20261225.json) and
+[recovery notes](../ops/wiki-library.md) cover the separate reader and
+static package. The definition and comparison on 16 system guides precede
+the details. Cultural armor shows six complete belt recipes without a
+network request. Filters and deep links open the full crafting tree,
+shopping list, farming and buying locations, and compatible augments.
 
 ## Verification
 
-* The 960-page build and all 967 archived file hashes matched the output.
-  The 11 files in the private reader manifest verified separately.
-* The Windows wiki suite ran 94 cases with 27 skips. The isolated Linux
-  release suite passed 36 cases. All seven historical comparison checks
-  and seven Node suites passed. The extended projection covered all
-  cultural recipes and 255 supplies, including alternate combines,
-  reusable tools, batch counts, shopping totals and equipment fits.
-* Chrome on loopback passed at 1360, 375 and 320 pixels. Checked trade
-  and grade selection, deity variants, ingredient and class filters,
-  direct links, saved pages, section navigation, unavailable data, the
-  December 25 public reader format and reading without JavaScript.
-* Reviewed Start here, Features, Changes, Change Log, Tradeskills,
-  the systems directory and the shared search. The item search fields
-  describe existing rewards. No command, zone, rule, stat or client change.
+The 960-page build passed all public link, text and historical checks.
+There were 98 Python cases on Windows, 27 skipped there, with 36 release
+tests run separately on Linux. The OVH stage passed 16 additional release
+checks. The seven Node suites, seven historical checks and ten related
+guide tests passed. Build Lab matched 6,008 extracted native healing
+results. Chrome checks cover 320, 375 and 1360 pixels, both catalog
+formats, changing live data on loopback, old links, saved builds, blocked
+data and no-script reading. Public verification covered the search and
+guide journeys, all file hashes, the home alias and private exclusions.
+The [Build Lab scope](../build-lab/README.md) remains Classic level 50.
+Public source lists describe possible acquisition routes and do not
+guarantee stock, quest eligibility or drop success.
 
 ## December 25 source review
 

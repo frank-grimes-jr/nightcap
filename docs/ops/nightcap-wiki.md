@@ -4,15 +4,13 @@ Updated December 25, 2026.
 
 ## Current state
 
-The most recent verified [Nightcap Wiki](https://wiki.nightcapgame.org/)
-publication is `20261223-ascended-abilities-v1` over
-`20261223-ascended-clicks-v2`. See the [receipt](ascended-abilities-wiki.json)
-and the [previous library activation](wiki-library.json). Check the live
+The [Nightcap Wiki](https://wiki.nightcapgame.org/) serves
+`20261225-crafting-guides-v1` over `20261223-ascended-abilities-v1`.
+The [receipt](wiki-guides-20261225.json) records the new catalog
+reader, two scheduled refreshes, static update and public checks.
+See [the operating guide](wiki-library.md) for recovery. Check the live
 pointer, configuration and subsequent releases before staging another
 update. Keep the library and Loot Finder routes and timers separate.
-
-The [guide and crafting preview](wiki-library.md#guide-and-crafting-preview)
-is local. It pairs a static package with an enhanced library reader.
 Preserve the public catalog line endings when reproducing the base.
 
 ## Previous Dragonstones release
