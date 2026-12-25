@@ -109,8 +109,14 @@ def capture(base=BASE, *, query=statements, tables=FIELDS):
                            ('Database error '+error.group(1)+' at SQL line '+error.group(2) if error else 'Process failure')+
                            '; completed row counts '+json.dumps(completed))
     result={key:[] for key in tables}
-    for line in p.stdout.splitlines():
-        key,row=json.loads(line)
+    # Avoid holding a second copy of every line. Decode in one pass and
+    # share fixed column names between rows in the larger wiki library.
+    fields = {}
+    def share_keys(pairs):
+        return {fields.setdefault(k,k):v for k,v in pairs}
+    decoder = json.JSONDecoder(object_pairs_hook=share_keys)
+    for match in re.finditer(r'[^\n]+',p.stdout):
+        key,row=decoder.decode(match.group())
         if key=='meta':
             for name in ['era','default_ruleset']:
                 value=row.get(name)

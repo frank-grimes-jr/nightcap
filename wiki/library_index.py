@@ -4,6 +4,7 @@ from datetime import datetime
 import re
 from loot_model import DRAGONS, TRIGGERS, content_passes
 from library_capture import STATS
+from craft_sources import farm_sources, gather_sources, spell_routes
 
 # No public SQL surface. Only these kinds and their explicitly selected values leave this module.
 SKILLS = {55:'Fishing', 56:'Poison', 57:'Tinkering', 58:'Research', 59:'Alchemy',
@@ -37,20 +38,28 @@ def project(raw, loot, seed):
     active = {f['flag_name'] for f in raw['flags'] if f['enabled']}
     inactive = {f['flag_name'] for f in raw['flags'] if not f['enabled']}
 
-    def allowed(row):
-        return content_passes(row, era, active, inactive, sql=True)
+    def allowed(row, sql=True):
+        return content_passes(row, era, active, inactive, sql=sql)
 
     zones = {z['short_name']:z['long_name'] for z in raw['zones']
              if not z['min_status'] and z['expansion'] <= era and allowed(z)}
     disabled = {s['spawn2_id'] for s in raw['disabled_spawns'] if s['disabled']}
+    zone_names = {z['zoneidnumber']:z['short_name'] for z in raw['zones']
+                  if z['short_name'] in zones and 'zoneidnumber' in z}
+    conditions = {(r['zone'],r['id']):r['value'] for key in ('conditions','saved') for r in raw.get(key,())}
     groups = defaultdict(set)
     for s in raw['spawns']:
         if s['zone'] in zones and s['version'] in (0,-1) and s['id'] not in disabled and allowed(s):
-            groups[s['spawngroupID']].add(s['zone'])
+            flag = s.get('_condition',0)
+            value = conditions.get((s['zone'],flag),0)
+            if not flag or value >= s['cond_value']:
+                groups[s['spawngroupID']].add((s['zone'], value if flag else None))
     areas = defaultdict(set)
     for r in raw['spawn_entries']:
         if r['chance'] > 0 and allowed(r):
-            areas[r['npcID']].update(groups.get(r['spawngroupID'], ()))
+            for zone, value in groups.get(r['spawngroupID'], ()):
+                if value is None or not r.get('condition_value_filter') or value == r['condition_value_filter']:
+                    areas[r['npcID']].add(zone)
     # Include only scripted dragons already resolved by the public loot model.
     dragons = {int(k):v for k,v in loot.get('dragons',{}).items() if int(k) in DRAGONS}
     for ident in dragons.keys() & TRIGGERS.keys():
@@ -84,6 +93,11 @@ def project(raw, loot, seed):
         if (m['item'] in definitions and m['level_required'] <= cap and m['probability'] > 0
                 and allowed(m) and m['merchantid'] in vendors):
             stock[m['item']].update(vendors[m['merchantid']])
+    places = defaultdict(set)
+    for obj in raw.get('stations',()):
+        if obj['zoneid'] in zone_names and allowed(obj):
+            places[obj['type']].add(zone_names[obj['zoneid']])
+    materials = set()
     parts = defaultdict(list)
     for row in raw['parts']:
         parts[row['recipe_id']].append(row)
@@ -110,6 +124,25 @@ def project(raw, loot, seed):
         recipes.append(dict(id=r['id'], name=public_name(r), skill=SKILLS[r['tradeskill']],
                             trivial=r['trivial'], inputs=inputs, outputs=products, stations=stations,
                             required=r['skillneeded'], learn=bool(r['must_learn'])))
+        materials.update(k for k,_ in inputs)
+        returns = [[x['item_id'],min(x['successcount'],x['componentcount'])] for x in rows
+                   if x['componentcount'] and x['successcount']]
+        if returns:
+            recipes[-1]['returns'] = returns
+        if any(k > 100 for k in containers):
+            recipes[-1]['kits'] = [k for k in containers if k > 100]
+            materials.update(recipes[-1]['kits'])
+        locations = {str(i):sorted(places[k]) for i,k in enumerate(containers) if k in places}
+        if locations:
+            recipes[-1]['places'] = locations
+
+    casts = spell_routes(raw, spells, definitions, materials)
+    for paths in casts.values():
+        for _, reagents in paths:
+            materials.update(k for k,_ in reagents)
+    used.update(materials)
+    farm = farm_sources(raw, allowed, zones, npcs, materials, definitions, cap)
+    gather = gather_sources(raw, allowed, zone_names, materials)
     drop_items = {r['id']:r for r in loot['items'] if public_name(r)}
     items = []
     for key in sorted(used | drop_items.keys()):
@@ -124,6 +157,14 @@ def project(raw, loot, seed):
         if key in drop_items:
             item['drops'] = True
             item['zones'] = drop_items[key]['zones']
+        if key in farm:
+            item['farm'] = sorted(farm[key])
+        if key in gather:
+            item['gather'] = sorted(gather[key])
+        if key in casts:
+            item['casts'] = casts[key]
+        if x.get('augtype') and x['augrestrict'] in (0,1) and x.get('reqlevel',0) <= cap:
+            item['augment'] = x['augtype']
         if key in stock:
             item['vendors'] = sorted(stock[key])
         if x.get('scrolleffect') in spells:
@@ -137,7 +178,9 @@ def project(raw, loot, seed):
             item['faith'] = seed['deities'][str(x['deity'])] if x['deity'] else 'Unrestricted'
         items.append(item)
 
-    return dict(schema=1, captured=raw['captured_at'], lootCaptured=loot['captured_at'], era=era,
+    looks = [[v['id'],public_name(v),v['slots']] for v in raw.get('ornaments',())
+             if v['slots'] and public_name(v)]
+    return dict(schema=1, ornaments=looks, captured=raw['captured_at'], lootCaptured=loot['captured_at'], era=era,
                 zones=zones, item=items, recipe=recipes, npc=npcs, spell=list(spells.values()))
 
 
@@ -158,6 +201,17 @@ def validate(doc, previous=None):
                 any(type(v['id']) is not int or v['id'] <= 0 or not v['name'] for v in rows)):
             raise ValueError('Incomplete '+key+' projection')
     if doc['era']==1:
+        # Protect useful coverage across upgrades, including the first reader
+        # upgrade from a library without ingredient links.
+        keys = {x['id']:x for x in doc['item']}
+        for field,minimum in [('farm',800),('gather',100),('casts',20),('augment',10)]:
+            if sum(bool(v.get(field)) for v in keys.values()) < minimum:
+                raise ValueError('Missing material or augment links: '+field)
+        if len(doc.get('ornaments',()))<9000:
+            raise ValueError('Incomplete armor ornament list')
+        if not all(keys.get(k,{}).get(field) for k,field in
+                   [(22519,'farm'),(10440,'casts'),(22549,'casts'),(10489,'vendors')]):
+            raise ValueError('Missing cultural supplies')
         armor = [v for v in doc['item'] if v.get('grade')]
         if Counter(x['grade'] for x in armor) != dict(Basic=223, Imbued=236, Mastercrafted=485):
             raise ValueError('Unexpected cultural grade coverage')

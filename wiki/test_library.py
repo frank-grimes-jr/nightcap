@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import craft_sources
 import library_bundle
 import library_capture
 import library_index
@@ -88,6 +89,40 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(doc['spell'][0]['levels'],[[11,47]])
         self.assertEqual(len(doc['spell']),1)
         self.assertNotIn('SECRET',json.dumps(doc))
+
+    def test_material_links(self):
+        def allowed(r,sql=True):
+            return not r.get('locked')
+        raw = dict(forage=[dict(zoneid=1,Itemid=5),dict(zoneid=2,Itemid=5)],
+                   fishing=[dict(zoneid=0,Itemid=5)],ground=[dict(zoneid=1,item=5,locked=True)])
+        self.assertEqual(craft_sources.gather_sources(raw,allowed,{1:'a'},{5})[5],
+                         {('Forage','a'),('Fish','')})
+        spell = dict(id=9,effect_base_value1=5,components1=1,component_counts1=2,
+                     components2=0,components3=-1,components4=-1)
+        raw['craft_spells'] = [spell]
+        self.assertFalse(craft_sources.spell_routes(raw,{}, {1}, {5}))
+        self.assertFalse(craft_sources.spell_routes(raw,{9}, {}, {5}))
+        self.assertEqual(craft_sources.spell_routes(raw,{9}, {1}, {5})[5],[[9,[[1,2]]]])
+
+    def test_material_farms(self):
+        actor=dict(id=1,loottable_id=3,skip_global_loot=True)
+        e=dict(item_id=5,lootdrop_id=4,chance=10,multiplier=1,trivial_min_level=0,
+               trivial_max_level=0,npc_min_level=1,npc_max_level=0)
+        link=dict(loottable_id=3,lootdrop_id=4,probability=50,multiplier=1,droplimit=0,mindrop=0)
+        raw=dict(drops=[dict(id=4)],tables=[dict(id=3)],npcs=[actor],global_loot=[],no_combat=[],
+                 entries=[e],links=[link],zones=[dict(short_name='a')],default_ruleset=1,rules=[])
+        def farm():
+            return craft_sources.farm_sources(raw,lambda row,sql:True,{'a'},
+                [dict(id=1,level=5,high=6,zones=['a'])],{5},{5:dict(id=5)},60)
+        self.assertEqual(farm()[5],{(1,'a')})
+        for field,value in [('chance',0),('npc_min_level',7),('npc_max_level',4),
+                            ('trivial_min_level',61),('multiplier',0)]:
+            with patch.dict(e,{field:value}):
+                self.assertFalse(farm())
+        with patch.dict(link,probability=0):
+            self.assertFalse(farm())
+        raw['no_combat']=[dict(id=1)]
+        self.assertFalse(farm())
 
     def test_preserve_last_good(self):
         at=datetime.now(timezone.utc)

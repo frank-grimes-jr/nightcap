@@ -6,7 +6,7 @@ from pathlib import Path
 import library_seed
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = ('library_capture.py', 'library_index.py', 'library_refresh.py',
+SCRIPTS = ('craft_sources.py', 'library_capture.py', 'library_index.py', 'library_refresh.py',
            'loot_capture.py', 'loot_refresh.py', 'loot_model.py')
 CONFIG = ('nightcap-wiki-library.service', 'nightcap-wiki-library.timer', 'library-nginx.conf')
 
