@@ -2,8 +2,9 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const url=new URL('cultural-armor.html',process.argv[2]||'http://127.0.0.1:8795/');
-assert.equal(url.hostname,'127.0.0.1');
+const production=process.argv[2]==='--production';
+const url=new URL('cultural-armor.html',production?'https://wiki.nightcapgame.org/':process.argv[2]||'http://127.0.0.1:8795/');
+if(!production)assert.equal(url.hostname,'127.0.0.1');
 
 (async()=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});

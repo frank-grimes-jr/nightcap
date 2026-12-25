@@ -221,6 +221,11 @@
   if(kinds){
     // Keep the index in memory for filters, detail links, pagination and Back.
     window.addEventListener('popstate',render);
+    api.watch(()=>!!list.querySelector('.craft-layout'),()=>{
+      const text=input.value;
+      render();
+      input.value=text;
+    });
     for(const owner of [list,pager,one('library')]){
       owner.addEventListener('click',event=>{
         if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;

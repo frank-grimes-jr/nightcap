@@ -70,6 +70,19 @@ if(process.argv[2]){
     assert.equal(g.rows.length,n);
     assert(g.rows.every(v=>v.variants.length===4));
   }
+  if(db.rewardFits){
+    assert.equal(Object.keys(db.rewardFits).length,500);
+    const gem=groups.find(g=>g.title==='Gems').rows[0];
+    const key=gem.variants[1].source.id;
+    const saved=db.rewardFits[key];
+    for(const replacement of [[64,4,65535],[2097152,x.slots,65535],[64,x.slots,0]]){
+      db.rewardFits[key]=replacement;
+      const count=n=>craft.matches(c,x,n).find(g=>g.title==='Gems').rows.length;
+      assert.equal(count(0),12);
+      assert.equal(count(1),11);
+    }
+    db.rewardFits[key]=saved;
+  }
   const other=groups.find(g=>g.title==='Other augments');
   assert(other.rows.every(v=>!v.source.reqlevel||v.source.reqlevel<=60));
   const looks=groups.find(g=>g.type===21).rows;

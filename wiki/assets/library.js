@@ -161,10 +161,29 @@ const NightcapLibrary = (() => {
     }
     return {search,db,tables,supplies,summons,families:[...families.values()].map(group=>group[0]),stock,output,ingredient,scroll,hasPage:slug=>safe(slug+'.html')&&guides.has(slug)};
   }
+  const interval=15*60*1000;
   let cached, validUntil=0;
+  // Keep open crafting views current. No polling on static guides. Hidden
+  // tabs catch up on return and a failed fetch leaves the last tree usable.
+  function watch(active,update){
+    let pending=false;
+    async function refresh(){
+      if(document.hidden||pending||!active()||Date.now()<validUntil)return;
+      pending=true;
+      try{
+        const before=await cached;
+        const after=await load();
+        if(active()&&after.db&&after.guides&&after.db.captured!==before?.db?.captured)update(after);
+      }catch{
+        // Network failure. The next check can retry without clearing the page.
+      }finally{pending=false;}
+    }
+    window.setInterval(refresh,60000);
+    document.addEventListener('visibilitychange',refresh);
+  }
   function load(){
     if(cached&&Date.now()<validUntil)return cached;
-    validUntil=Date.now()+15*60*1000;
+    validUntil=Date.now()+interval;
     const read=async url=>{
       const response=await fetch(url,{cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(15000):undefined});
       if(!response.ok)throw Error('Search index unavailable');
@@ -185,5 +204,5 @@ const NightcapLibrary = (() => {
     }).catch(error=>{cached=null;throw error});
     return cached;
   }
-  return {create,load,path,armorName,classes,slots,labels,positions,classList,statName};
+  return {create,load,watch,path,armorName,classes,slots,labels,positions,classList,statName};
 })();

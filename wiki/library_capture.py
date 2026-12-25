@@ -16,6 +16,7 @@ EXTRA = {
     'stations': ('object', 'zoneid type '+GATES),
     'craft_spells': ('spells_new', 'id effect_base_value1 '+
                      ' '.join(f'components{i} component_counts{i}' for i in range(1,5))),
+    'fits': ('items', 'id augtype augrestrict slots classes reqlevel'),
     'ornaments': ('items', 'id Name slots'),
     'no_combat': ('npc_types', 'id'),
     'npcs': ('npc_types', 'id name level maxlevel class merchant_id untargetable loottable_id race bodytype rare_spawn raid_target skip_global_loot'),
@@ -34,6 +35,7 @@ SCOPE = {
     'fishing': 'chance>0 AND skill_level<=250',
     'stations': 'version IN (-1,0) AND type>0',
     'craft_spells': CAST,
+    'fits': 'minstatus=0 AND (augtype & 2097216)<>0 AND id BETWEEN 1 AND 1048575',
     'ornaments': 'minstatus=0 AND augtype=1048576 AND id IN (SELECT id FROM nightcap_ornament_design WHERE active=1)',
     'no_combat': "id IN (SELECT id FROM n) AND special_abilities REGEXP '(^|[\\\\^])19,1([\\\\^]|$)'",
     'recipes': 'enabled=1 AND quest=0 AND tradeskill>0',

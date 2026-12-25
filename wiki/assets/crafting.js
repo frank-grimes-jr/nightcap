@@ -92,18 +92,26 @@ const NightcapCrafting = (() => {
     cached.set(catalog,plan);
     return plan;
   }
-  function matches(catalog,item){
+  function matches(catalog,item,quality=0){
     const sockets=item.sockets||[], slots=NightcapLibrary.positions(item);
     const groups=[];
-    const fits=row=>row.source.fit?.some(slot=>slots.includes(slot));
+    function fits(row,type){
+      const table=catalog.db.rewardFits;
+      // A previous-generation reader only supplies the published family rules.
+      if(!table)return row.source.hunt||row.source.fit?.some(slot=>slots.includes(slot));
+      const variant=row.variants?.[quality]||row;
+      const [mask,positions,classes]=table[variant.source.id]||[];
+      return !!((mask & (1<<(type-1))) && (positions & item.slots) &&
+        (!item.classes || (classes & item.classes)));
+    }
     const armor=slots.some(s=>['Head','Arms','Hands','Chest','Legs','Feet'].includes(s));
     function add(type,title,rows,href){
       if(sockets.includes(type)&&rows.length)groups.push({type,title,rows,href});
     }
     const families=catalog.families;
-    add(7,'Gems',families.filter(v=>v.gem&&fits(v)),'type-7-augments.html');
-    add(22,'Raid trophies',families.filter(v=>v.trophy&&fits(v)),'raid-trophies.html');
-    if(armor)add(22,'Zone Hunt',families.filter(v=>v.source.hunt),'zone-hunt.html');
+    add(7,'Gems',families.filter(v=>v.gem&&fits(v,7)),'type-7-augments.html');
+    add(22,'Raid trophies',families.filter(v=>v.trophy&&fits(v,22)),'raid-trophies.html');
+    if(armor)add(22,'Zone Hunt',families.filter(v=>v.source.hunt&&fits(v,22)),'zone-hunt.html');
     if(sockets.includes(7)){
       const extras=catalog.db.item.filter(x=>x.augment&64&&x.slots&item.slots&&
         (!x.classes||!item.classes||x.classes&item.classes)&&planner(catalog).reachable(x.id)&&!catalog.hasPage('item-'+x.id));
@@ -116,7 +124,13 @@ const NightcapCrafting = (() => {
     return groups;
   }
 
+  let view;
   function display(parent,catalog,item,forced,ui){
+    // Keep alternate routes, shopping mode and filters on a scheduled update.
+    if(view?.id!==item.id||view.forced!==forced){
+      view={id:item.id,forced,choices:new Map(),shopping:false,filter:'',quality:0};
+    }
+    const state=view;
     const {element:el,link,record}=ui;
     const {db,tables}=catalog;
     const api=NightcapLibrary;
@@ -181,7 +195,7 @@ const NightcapCrafting = (() => {
       }
     }
 
-    const choices=new Map(), plan=planner(catalog);
+    const choices=state.choices, plan=planner(catalog);
     const shell=div('craft-layout'), left=el('section',undefined,'craft-main');
     const groups=matches(catalog,item);
     shell.append(left);
@@ -190,8 +204,8 @@ const NightcapCrafting = (() => {
     left.append(heading,tree);
     const craft=forced||catalog.output.has(item.id)||item.casts;
     heading.append(el('h2',craft?'Crafting tree':'Sources'));
-    let shopping=false;
-    const toggle=button('Shopping list',()=>{shopping=!shopping;draw();});
+    let shopping=state.shopping;
+    const toggle=button('Shopping list',()=>{state.shopping=shopping=!shopping;draw();});
     if(craft)heading.append(toggle);
     if(groups.length)heading.append(link('#fits','Augments ↓'));
     function station(container,r){
@@ -309,6 +323,8 @@ const NightcapCrafting = (() => {
     const tier=el('select');
     tier.setAttribute('aria-label','Augment quality');
     for(const label of ['Original / Base','Polished','Exalted','Ascended / Ascension'])tier.append(el('option',label));
+    tier.selectedIndex=state.quality;
+    filter.value=state.filter;
     const line=div('fits-controls');
     line.append(filter,tier);
     right.append(line);
@@ -333,9 +349,11 @@ const NightcapCrafting = (() => {
       return {name,origin,bonus,href:v.href,peak:name.includes('Prismatic Dragonstone')||!!row.trophy&&origin.includes('Veeshan')};
     }
     function showFits(){
+      state.filter=filter.value;
+      state.quality=tier.selectedIndex;
       results.replaceChildren();
       const query=filter.value.toLowerCase().trim().split(/\s+/);
-      for(const group of groups){
+      for(const group of tier.selectedIndex?matches(catalog,item,tier.selectedIndex):groups){
         const rows=group.rows.map(option).filter(x=>{
           const words=[x.name,x.origin,x.bonus,group.title,'type '+group.type].join(' ').toLowerCase();
           return query.every(w=>words.includes(w));

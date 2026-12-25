@@ -144,6 +144,15 @@ def project(raw, loot, seed):
     farm = farm_sources(raw, allowed, zones, npcs, materials, definitions, cap)
     gather = gather_sources(raw, allowed, zone_names, materials)
     drop_items = {r['id']:r for r in loot['items'] if public_name(r)}
+    fits = {v['id']:v for v in raw.get('fits',())}
+    rewards = {}
+    for key in seed.get('rewards',()):
+        v = fits.get(key)
+        if v is None:
+            raise ValueError('Missing reviewed reward '+str(key))
+        # Zero masks withhold incompatible or level-gated definitions.
+        mask = v['augtype'] if v['augrestrict'] in (0,1) and v['reqlevel'] <= cap else 0
+        rewards[str(key)] = [mask, v['slots'], v['classes']]
     items = []
     for key in sorted(used | drop_items.keys()):
         x = definitions.get(key) or drop_items[key]
@@ -163,8 +172,11 @@ def project(raw, loot, seed):
             item['gather'] = sorted(gather[key])
         if key in casts:
             item['casts'] = casts[key]
-        if x.get('augtype') and x['augrestrict'] in (0,1) and x.get('reqlevel',0) <= cap:
-            item['augment'] = x['augtype']
+        fit = fits.get(key, x)
+        if fit.get('augtype') and fit['augrestrict'] in (0,1) and fit.get('reqlevel',0) <= cap:
+            item['augment'] = fit['augtype']
+            item['slots'] = fit['slots']
+            item['classes'] = fit['classes']
         if key in stock:
             item['vendors'] = sorted(stock[key])
         if x.get('scrolleffect') in spells:
@@ -180,7 +192,7 @@ def project(raw, loot, seed):
 
     looks = [[v['id'],public_name(v),v['slots']] for v in raw.get('ornaments',())
              if v['slots'] and public_name(v)]
-    return dict(schema=1, ornaments=looks, captured=raw['captured_at'], lootCaptured=loot['captured_at'], era=era,
+    return dict(schema=1, rewardFits=rewards, ornaments=looks, captured=raw['captured_at'], lootCaptured=loot['captured_at'], era=era,
                 zones=zones, item=items, recipe=recipes, npc=npcs, spell=list(spells.values()))
 
 
@@ -207,6 +219,8 @@ def validate(doc, previous=None):
         for field,minimum in [('farm',800),('gather',100),('casts',20),('augment',10)]:
             if sum(bool(v.get(field)) for v in keys.values()) < minimum:
                 raise ValueError('Missing material or augment links: '+field)
+        if len(doc.get('rewardFits',{})) != 500:
+            raise ValueError('Incomplete augment compatibility list')
         if len(doc.get('ornaments',()))<9000:
             raise ValueError('Incomplete armor ornament list')
         if not all(keys.get(k,{}).get(field) for k,field in
@@ -215,6 +229,10 @@ def validate(doc, previous=None):
         armor = [v for v in doc['item'] if v.get('grade')]
         if Counter(x['grade'] for x in armor) != dict(Basic=223, Imbued=236, Mastercrafted=485):
             raise ValueError('Unexpected cultural grade coverage')
+        armor_ids = {v['id'] for v in armor}
+        crafts = [r for r in doc['recipe'] if any(k in armor_ids for k,n in r['outputs'])]
+        if len(crafts) != 1041 or any(v.get('reqlevel') for v in armor):
+            raise ValueError('Review cultural recipe coverage or level guidance')
         if sum(22 in x.get('sockets',[]) for x in armor if x['grade']=='Mastercrafted')!=41:
             raise ValueError('Missing released cultural armor or trophy sockets')
         if not set(range(31500,31514)) <= {r['id'] for r in doc['recipe']}:

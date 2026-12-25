@@ -27,7 +27,13 @@ def seed(root=ROOT):
     deity = dict(re.findall(r'^\s*\{(\d+), "([^"]+)", ', (root/'server-mods/code/zone/cultural_sets.h').read_text('utf-8'), re.M))
     if len(levels) < 500 or len(outputs) != 1041 or len(set(outputs.values())) != 944 or len(deity) != 15:
         raise ValueError('Review the release lookups before changing scope')
-    return dict(schema=1, levels=levels, cultural=outputs, deities=deity)
+    # Only item identities already on the public reward pages can enter
+    # the special-family lookup. Re-read their fit fields on every capture.
+    from build import load_articles
+    rewards = sorted(int(a['slug'][5:]) for a in load_articles() if a.get('reward') or a.get('hunt'))
+    if len(set(rewards)) != 500 or len(rewards) != 500:
+        raise ValueError('Review the public augment family roster')
+    return dict(schema=1, levels=levels, cultural=outputs, deities=deity, rewards=rewards)
 
 
 if __name__ == '__main__':

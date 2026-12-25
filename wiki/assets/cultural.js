@@ -156,8 +156,11 @@
       }
       show();
     }
-    function start(id){
-      for(const field of [cls,slot,grade,trade,faith,query])field.value='';
+    function start(id,saved){
+      for(const field of [cls,slot,grade,trade,faith,query]){
+        field.value=saved?.get(field.getAttribute('aria-label'))||'';
+        if(field.selectedIndex===-1)field.value='';
+      }
       filter(id);
     }
     options.addEventListener('input',()=>filter());
@@ -167,13 +170,13 @@
   }
 
   let request=0;
-  async function browse(id,scroll=true){
+  async function browse(id,scroll=true,updated=null){
     const current=++request;
     status.textContent='Loading recipes…';
     open.disabled=true;
     if(scroll)finder.scrollIntoView({block:'start'});
     try{
-      const catalog=await api.load();
+      const catalog=updated||await api.load();
       if(current!==request)return;
       if(!catalog.db)throw Error('Incomplete sources');
       const entries=[];
@@ -188,7 +191,9 @@
       }
       if(!entries.length)throw Error('Missing armor');
       entries.sort((a,b)=>a.recipe.trivial-b.recipe.trivial||a.recipe.name.localeCompare(b.recipe.name));
-      controls(catalog,entries)(id);
+      const saved=updated&&new Map([...builder.querySelectorAll('.recipe-options [aria-label]')]
+        .map(el=>[el.getAttribute('aria-label'),el.value]));
+      controls(catalog,entries)(id,saved);
       open.hidden=true;
       if(scroll)builder.querySelector(id?'#chosen-recipe':'input')?.focus({preventScroll:true});
     }catch(error){
@@ -213,6 +218,10 @@
     if(match)browse(Number(match[1]));
     else if(location.hash==='#recipe-book'&&!open.hidden)browse();
   }
+  api.watch(()=>open.hidden,updated=>{
+    const id=Number(builder.querySelector('#chosen-recipe')?.value);
+    browse(id,false,updated);
+  });
   follow(true);
   window.addEventListener('hashchange',()=>follow(false));
 })();

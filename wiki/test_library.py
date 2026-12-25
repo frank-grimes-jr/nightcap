@@ -64,6 +64,8 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(seed['levels']['44381'], [[17,1]])
         self.assertIn([2,1],seed['levels']['11'])
         self.assertEqual(len(seed['deities']),15)
+        self.assertEqual(len(seed['rewards']),500)
+        self.assertTrue({963200,186400,940024} <= set(seed['rewards']))
 
     def test_projection(self):
         seed = dict(schema=1, cultural={}, levels={'6':[[11,47],[5,61]]},deities={})
@@ -89,6 +91,16 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(doc['spell'][0]['levels'],[[11,47]])
         self.assertEqual(len(doc['spell']),1)
         self.assertNotIn('SECRET',json.dumps(doc))
+        seed['rewards']=[77]
+        raw['fits']=[dict(id=k,augtype=64,augrestrict=0,slots=4,classes=7,reqlevel=45) for k in (77,88)]
+        def project():
+            return library_index.project(raw,dict(era=1,max_level=60,schema=1,items=[],captured_at=raw['captured_at']),seed)
+        self.assertEqual(project()['rewardFits'],{'77':[64,4,7]})
+        raw['fits'][0].update(slots=128,reqlevel=61)
+        self.assertEqual(project()['rewardFits'],{'77':[0,128,7]})
+        raw['fits'].pop(0)
+        with self.assertRaisesRegex(ValueError,'Missing reviewed reward'):
+            project()
 
     def test_material_links(self):
         def allowed(r,sql=True):
