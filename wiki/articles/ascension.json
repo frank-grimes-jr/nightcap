@@ -2,7 +2,7 @@
   "slug": "ascension",
   "title": "Epic Ascension",
   "summary": "How to exchange an original epic and track a new reward.",
-  "body": "<p>Hail the <strong>Epic Forgemaster</strong> in the East Commonlands tradeskill workshop. Any held class can qualify. Complete The Road to Kunark first, except for the Paladin path. Choose the tracking phrase before finishing the quest to record new rewards in your Quest window.</p><p>Quest completions award Ascended epics directly. For an existing original, put a single matching item in a top-level inventory slot, outside a bag. Unequip it and leave combat. Say the exchange phrase to the Forgemaster. <strong>No payment or trade window is needed.</strong> If refused, check duplicates, sockets and lore conflicts. Check inventory before retrying.</p><p>For eligible epic clicks, the matching class can be in your second or third slot. Race, level and equipment requirements still apply. Keeping an epic after releasing its class does not preserve access to that class’s click.</p><h2 id=\"thj-behavior-candidate\">Find your class</h2><p><a href=\"kunark-epics.html\">Epic quests</a> lists all 16 final encounters and the exact words to use. Magicians earn their Orb from the Master of Elements.</p><h2 id=\"paladin-grip-preview\">Fiery Defender</h2><p>Paladins can say <code>ascend fiery defender</code> for the free exchange. Existing Defender grips carry over. No automatic conversion occurs.</p>",
+  "body": "<p>Hail the <strong>Epic Forgemaster</strong> in the East Commonlands tradeskill workshop. Any held class can qualify. Complete The Road to Kunark first, except for the Paladin path. Choose the tracking phrase before finishing the quest to record new rewards in your Quest window.</p><p>Quest completions award Ascended epics directly. For an existing original, put a single matching item in a top-level inventory slot, outside a bag. Unequip it and leave combat. Say the exchange phrase to the Forgemaster. <strong>No payment or trade window is needed.</strong> If refused, check duplicates, sockets and lore conflicts. Check inventory before retrying.</p><p>For eligible epic clicks, the matching class can be in your second or third slot. Race, level and equipment requirements still apply. Keeping an epic after releasing its class does not preserve access to that class’s click.</p><h2 id=\"thj-behavior-candidate\">Find your class</h2><p><a href=\"kunark-epics.html\">Epic quests</a> lists all 16 final encounters and the exact words to use. Monks can use any class slot for the <a href=\"kunark-mnk.html#charred-scale\">Charred Scale hand-in</a> in Sky. Magicians earn their Orb from the Master of Elements.</p><h2 id=\"paladin-grip-preview\">Fiery Defender</h2><p>Paladins can say <code>ascend fiery defender</code> for the free exchange. Existing Defender grips carry over. No automatic conversion occurs.</p>",
   "category": "Quests",
   "status": "Live testing",
   "sources": [
@@ -14,7 +14,8 @@
     "config/kunark-classes.csv",
     "docs/releases/kunark-wiki/catalog.json",
     "server-mods/code/common/kunark_sustain.h",
-    "server-mods/code/common/kunark_roles.h"
+    "server-mods/code/common/kunark_roles.h",
+    "docs/quests/kunark-epics/monk-sky.md (December 22 Sky quest update)"
   ],
-  "updated": "2026-12-17"
+  "updated": "2026-12-25"
 }

@@ -125,6 +125,7 @@
       ["Pet orders", "pets#animation-commands", "Enchanter animations normally react when their owner comes under attack.", "Give Enchanter animations direct orders without buying a control ability. Choose the pet first to avoid giving the order to your whole roster."]
     ],
     "Bosses and special attacks": [
+      ["Trakanon", "kunark-raids#trakanon", "Trakanon’s Touch can send you to another part of Old Sebilis.", "Trakanon cannot banish you. Prepare for fear, poison and a lifetap."],
       ["NPC Death Touch", "combat#death-touch", "Some bosses can kill a player with a single Death Touch.", "Master Yael, the Keeper of Souls and other NPCs cannot use Death Touch against players. Their other attacks can still kill you."],
       ["Cazic Thule", "combat#fear-cazic", "The god of fear can call nearby enemies into battle.", "In the Plane of Fear, Cazic Thule is level 55 with 24,000 HP. He loses Avatar Power but keeps fear, Panic and calls for help."],
       ["Kick and Frenzy", "combat#melee-builds", "Your primary class determines which combat buttons work.", "A qualifying class in any slot can supply Kick or Frenzy. Check your trained skills before assigning the buttons."],
@@ -152,7 +153,7 @@
       ["The Vigil of the Dawn", "camil-vigil", "Chapterhouse is outside the Classic era.", "At level 50 with Paladin in any slot, hail Camil Silvermist. Enter the Chapterhouse expedition from West Commonlands. Return to Camil for the Ascended helm."],
       ["The Ashen Compact", "ashen-compact", "Kael is normally part of Velious.", "At level 50 with Shadow Knight in any slot, find Drazhul and the Kael Keeper for a separate helmet campaign."],
       ["Kunark Archaeologist", "kunark-archaeologist", "These ten quest routes are absent from the usual progression.", "Visit Firiona Vie, The Overthere or Cabilis. Earn each final item once per character. Your first completion grants a suffix. Each route has a server-first announcement."],
-      ["Class epics", "kunark-epics", "One class gives you one epic path.", "Track quests for your held classes with the Epic Forgemaster. Complete The Road to Kunark first, except for the Paladin path."],
+      ["Class epics", "kunark-epics", "One class gives you one epic path.", "Track quests for your held classes with the Epic Forgemaster. Complete The Road to Kunark first, except for the Paladin path. In the Plane of Sky, Monk in any slot qualifies for the Charred Scale hand-in at level 46 or higher."],
       ["Fiery Defender", "kunark-pal#defender", "The traditional route uses shared camps.", "Any Paladin slot qualifies. Use the public Hole for the Keeper of the Tombs. Find Thought Destroyer in public Hate or Grind, outside the Raid objectives."],
       ["Oath paths", "adventure-journal#oath-paths", "Each quest line can have its own reward.", "Any build can choose Guardian, Striker, Arcanist, Warden or Binder. Complete more paths to change the same charm’s power. All choices share ten minutes of reuse."],
       ["Story memories", "adventure-journal#memories", "Public quest events can involve nearby players.", "Ask the Chronicler to open an hour-long expedition for up to six players. Solo self-found characters enter alone."],
@@ -258,7 +259,7 @@
       ["Models and art", "launcher#classic-models", "RoF2 includes newer character and creature models.", "Nightcap uses Classic models where available, restores elemental colors and adds original loading paintings. Custom helms and ornaments change your appearance."],
       ["Commands", "commands", "Standard slash commands cover basic actions.", "Use #classes, #aaexp, #instances, #itemxp and #factions to check your character. Use /advloot, /bazaar and /clickies to open Nightcap windows."],
       ["Loot finder", "loot-finder", "An item description rarely tells you its drop chance.", "Search by item name, class, slot, stat, quality or zone. Select an item to compare drop chances by enemy."],
-      ["Build Lab", "build-lab", "Character windows show one equipped build at a time.", "Compare two Classic builds and spell priorities on the wiki. Use the results as estimates. Check Kunark gear and encounter rules in the Kunark guides."],
+      ["Build Lab", "build-lab", "Character windows show one equipped build at a time.", "Compare two Classic builds and spell priorities. The estimates include instant player DoTs and Light Healing’s minimum bonus."],
       ["Situational Awareness", "multiclass#awareness", "Tracking usually requires a class with the skill.", "Any class can buy five ranks at five AA points each. Use Track or #awareness to see eight nearby NPCs per page."],
       ["Tracking a contact", "commands#awareness", "Select an entry from the tracking window.", "Use #awareness target followed by the contact number. The map faces north. Select a numbered chat link to start tracking."],
       ["Casting bar", "launcher#cast-bar-repair", "The casting bar shows how long a spell takes.", "The Nightcap update fixes bars that stayed full until the last moment. Your spell still takes the same time to cast."]

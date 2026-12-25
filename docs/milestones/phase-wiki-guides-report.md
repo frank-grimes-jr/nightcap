@@ -25,13 +25,41 @@ reference anchors are available without scripts.
   the systems directory and the shared search. The item search fields
   describe existing rewards. No command, zone, rule, stat or client change.
 
-## Remaining checks
+## December 25 source review
 
-The [release guide](../ops/wiki-library.md#guide-and-crafting-preview)
-records the separate site and reader steps and player checks. The local
-source lists use the December 21 extended projection. Refresh and compare
-them before publication. The source review against origin/main at
-348b9fe51 still includes changes across branches, including Trakanon.
-The older Build Lab formula audit still flags effects.cpp and ruletypes.h.
-Keep the existing pins until a separate formula review. No new public
-release, production timer observation or in-game acceptance is claimed.
+Compared the prior review at 9b2190bab with game source 348b9fe51,
+the verified public base 6ffc1b404, this wiki checkout and the separate
+Monk deployment. Reviewed both branch histories and the worktree. The
+runtime hooks and content receipts below establish the player changes.
+
+* **Old Sebilis** — eaf4375a1 and cbb70cbac removed Trakanon’s Touch
+  from both level 65 encounters. Integrated 82079c0be in Kunark raids,
+  Features, Changes and Change Log. Keep the Fabled variant separate.
+* **Sale Satchel** — b45489c65 and 5e102984b match the deployed
+  stack priority. Kept ordinary bags first and Sell All protections.
+  Verified the published [receipt](../ops/satchel-stacks-wiki.json).
+* **Monk epic** — OVH quest scripts and receipts at bf4a91240,
+  `docs/quests/kunark-epics/monk-route-live.json` and the Sky pair are
+  outside the main branch. Integrated 64f476db5 with the later published
+  home and epic links. Keep the level 46, held Monk and personal Kunark
+  conditions. No gameplay files or state changed here.
+* **Ascended clicks** — 9740068a4 and a7bcea967 plus 348b9fe51 cover
+  72 shortened casts including seven replacements. Kept the published
+  [timings](../ops/ascended-clicks-wiki.json), [abilities](../ops/ascended-abilities-wiki.json),
+  equipment notes, helm, dungeon reward and item pages. Matched the
+  launcher notes, catalog changes, timer hooks and the signed release.
+  The 33 other candidates remain outside the guide.
+* **Wiki and Build Lab** — retained the Loot Finder and public guide
+  histories independently of the older game branch copy. Checked the
+  cultural catalog, set rules and all recipe outputs, the extra slot
+  masks, build calculations, Start here, directory, Features, Changes,
+  Change Log and search. No new commands, item stats, zone definitions,
+  reward probabilities or signed client changes. Source tools, fixtures,
+  test, documentation and packaging changes in the review introduce
+  no additional player behavior.
+
+`check_refresh.py` now compares the game and maintained wiki with their
+own reviewed commits. The checkout comparison also includes committed,
+staged, unstaged and untracked work. A merged history must be reviewed
+against the game again. These checks and deployed wiki tests are
+separate from owner acceptance of gameplay.

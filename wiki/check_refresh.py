@@ -16,13 +16,33 @@ def git(repo, *args):
 
 
 def changed_sources(repo, review, ref, working_tree=False):
-    base = git(repo, 'rev-parse', '--verify', '--end-of-options', review['reviewed_revision']+'^{commit}')
-    target = git(repo, 'rev-parse', '--verify', '--end-of-options', ref+'^{commit}')
+    def resolve(value):
+        return git(repo, 'rev-parse', '--verify', '--end-of-options', value+'^{commit}')
+
+    game = resolve(review['reviewed_revision'])
+    wiki = resolve(review['reviewed_wiki_revision']) if review.get('reviewed_wiki_revision') else None
     scopes = review['source_paths']
-    changed = set(git(repo, 'diff', '--name-only', base, target, '--', *scopes).splitlines())
+    changed = set()
+
+    def compare(target):
+        # The published wiki and the game have separate histories. Only a
+        # descendant of the reviewed wiki can use its baseline. After a merge
+        # into game history, require review against the game baseline again.
+        base = game
+        if wiki and git(repo, 'merge-base', wiki, target) == wiki and git(repo, 'merge-base', game, target) != game:
+            base = wiki
+        changed.update(git(repo, 'diff', '--name-only', base, target, '--', *scopes).splitlines())
+
+    target = resolve(ref)
+    compare(target)
     if working_tree:
-        changed.update(git(repo, 'diff', '--cached', '--name-only', target, '--', *scopes).splitlines())
-        changed.update(git(repo, 'diff', '--name-only', target, '--', *scopes).splitlines())
+        head = resolve('HEAD')
+        if head != target:
+            compare(head)
+        # Compare each worktree layer independently. A staged revert must
+        # not hide a committed edit, or an unstaged revert a staged edit.
+        changed.update(git(repo, 'diff', '--cached', '--name-only', head, '--', *scopes).splitlines())
+        changed.update(git(repo, 'diff', '--name-only', head, '--', *scopes).splitlines())
         changed.update(git(repo, 'ls-files', '--others', '--exclude-standard', '--', *scopes).splitlines())
     return sorted(changed)
 

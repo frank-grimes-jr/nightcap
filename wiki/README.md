@@ -75,6 +75,25 @@ projection served at `/library-data/index.json` on the preview. Run the
 existing library browser checks too. See the [reader upgrade and player
 checks](../docs/ops/wiki-library.md#guide-and-crafting-preview).
 
+### Maintaining refreshed craft data
+
+The installed reader owns the complete recipe, merchant, material, spawn,
+ornament and augment compatibility projection. Bundle it from the same
+guide checkout. The seed includes the IDs of 500 published rewards.
+The capture rereads their type, slot, class and restriction fields on every
+run. Keep the public family names, sources and tier descriptions in their
+reviewed guide generators. Changes to the set of published reward IDs
+require seed review and a reader upgrade. The timer fires at 05, 20, 35
+and 50 minutes past every UTC hour. Release checks and recovery are in
+[the library runbook](../docs/ops/wiki-library.md).
+
+Run `node test_library_refresh_browser.cjs http://127.0.0.1:8796/`
+against the new projection on loopback. It changes fixtures inside one
+browser to verify refresh of quantities, sources and augments without a
+page reload. Also run `python -B ../tools/tests/test_build_lab_heals.py`
+on the Windows build machine. The [Build Lab review](../docs/build-lab/README.md)
+explains the dated controls and current casts.
+
 ## Simple player wiki
 
 The November 13 redesign uses a Project 1999-style reading layout: a narrow
@@ -223,6 +242,13 @@ python -B check_refresh.py --repo PATH_TO_TASK_CHECKOUT --ref HEAD --include-wor
 
 The checker returns 1 when scoped committed source changed, including new/deleted
 files; `--include-worktree` also checks index, working copy and untracked sources.
+The ledger uses `reviewed_revision` for game history and
+`reviewed_wiki_revision` only on the independent wiki line. Run both
+checks after a change. With `--include-worktree`, both the requested
+revision and the checked-out HEAD are compared, then staged, unstaged
+and new source files are included. When the two branches are merged,
+review the combined source against the game baseline.
+
 Return 2 means comparison failed. Neither a clean result nor advancing the ledger
 proves live deployment: separately read current release/QA records, operational
 changes outside Git and the installed skill's source references. Never advance

@@ -50,6 +50,30 @@ class RefreshTests(unittest.TestCase):
         path.write_text('original\n')
         self.assertEqual(changed_sources(self.repo,self.review,'HEAD',True),['server-mods/rule.txt'])
 
+    def test_separate_game_and_wiki_branches_are_both_checked(self):
+        path=self.repo/'server-mods/rule.txt'
+        path.write_text('game')
+        self.commit()
+        game=git(self.repo,'rev-parse','HEAD')
+        git(self.repo,'switch','-q','-c','wiki',self.review['reviewed_revision'])
+        path.write_text('wiki')
+        self.commit()
+        review=dict(self.review,reviewed_revision=game,reviewed_wiki_revision=git(self.repo,'rev-parse','HEAD'))
+        self.assertEqual(changed_sources(self.repo,review,game,True),[])
+        self.assertEqual(changed_sources(self.repo,review,'HEAD',True),[])
+        path.write_text('unreviewed')
+        self.commit()
+        path.write_text('wiki')
+        git(self.repo,'add','.')
+        self.assertEqual(changed_sources(self.repo,review,game,True),['server-mods/rule.txt'])
+        self.assertEqual(changed_sources(self.repo,review,'HEAD'),['server-mods/rule.txt'])
+        git(self.repo,'restore','--staged','--','server-mods/rule.txt')
+        path.write_text('unreviewed')
+        git(self.repo,'switch','-q','-c','game',game)
+        path.write_text('new game change')
+        self.commit()
+        self.assertEqual(changed_sources(self.repo,review,'HEAD'),['server-mods/rule.txt'])
+
     def test_missing_revision_cannot_pass(self):
         with self.assertRaises(subprocess.CalledProcessError):
             changed_sources(self.repo,self.review,'missing-reference')
