@@ -45,6 +45,36 @@ Keep identifiers, fits and bonuses in their reward generators. The static
 site alone supports guides, search by section and reward comparisons.
 Full database search also needs the single public projection.
 
+### Writing a system introduction
+
+Give each focused guide a plain definition in `systems.START`. Each entry
+names a row in `changes/topics.json`. Use that row for the original EQ rule
+and the corresponding Nightcap rule. The rest of each guide comes from
+the owning article. Keep all old section IDs, including IDs moved into a
+disclosure. Make the first action visible above the long tables.
+
+The Cultural armor walkthrough in `cultural_guide.py` builds from six
+reviewed waist recipes in `cultural-examples.json`. Check them against a
+current public library projection with `python -B cultural_guide.py INDEX.json`.
+Review the item, skill gates, quantities, stations, returned tools and
+tips before regenerating with `--write`. The checker also compares the
+complete set of graded outputs and their minimum levels. Keep the small
+selection in Git. Keep the full capture and private reader outside the site.
+
+`assets/cultural.js` selects an example with `#recipe-27826` or opens the
+recipe browser directly with `#craft-27826`. The latter reuses the item
+page's `assets/crafting.js` for subcombines, sources, totals and socket fits.
+The browser downloads the public index on demand. Older catalogs offer
+only the ingredient links. The six walkthroughs work without a download.
+`assets/guides.css` is bundled with the rest of the site.
+
+After building, run `python -B -m unittest test_system_guides test_library`,
+`node test_crafting.cjs INDEX.json` with the enhanced public projection and
+`node test_system_guides_browser.cjs http://127.0.0.1:8795/` with that
+projection served at `/library-data/index.json` on the preview. Run the
+existing library browser checks too. See the [reader upgrade and player
+checks](../docs/ops/wiki-library.md#guide-and-crafting-preview).
+
 ## Simple player wiki
 
 The November 13 redesign uses a Project 1999-style reading layout: a narrow

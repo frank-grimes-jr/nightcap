@@ -16,7 +16,7 @@ import systems
 ROOT = Path(__file__).resolve().parent
 ORIGIN = 'https://wiki.nightcapgame.org'
 CATEGORIES = ['Getting started', 'Character', 'Equipment', 'Adventuring', 'World', 'Quests', 'Reference']
-ASSET_VERSION = hashlib.sha256(b''.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'clarity.css', 'build-lab.css', 'loot-finder.css', 'library.js', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js', 'simple.css', 'library.css'])).hexdigest()[:12]
+ASSET_VERSION = hashlib.sha256(b''.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'clarity.css', 'build-lab.css', 'loot-finder.css', 'library.js', 'crafting.js', 'cultural.js', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js', 'simple.css', 'library.css', 'guides.css'])).hexdigest()[:12]
 
 
 def plain(value):
@@ -93,8 +93,8 @@ def build():
     for name in ['wiki.css', 'search.js', 'moon.svg', 'traders-at-dusk.png']:
         shutil.copyfile(ROOT / 'assets' / name, out / 'assets' / name)
     # Keep the existing public asset allowlist: bundle the two small browser features.
-    (out/'assets/search.js').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['library.js', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js']))
-    (out/'assets/wiki.css').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'build-lab.css', 'loot-finder.css', 'clarity.css', 'simple.css', 'library.css']))
+    (out/'assets/search.js').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['library.js', 'crafting.js', 'cultural.js', 'search.js', 'equipment.js', 'experience.js', 'build-lab-model.js', 'build-lab.js', 'loot-finder-model.js', 'loot-finder.js']))
+    (out/'assets/wiki.css').write_bytes(b'\n'.join((ROOT/'assets'/name).read_bytes() for name in ['wiki.css', 'equipment.css', 'experience.css', 'build-lab.css', 'loot-finder.css', 'clarity.css', 'simple.css', 'library.css', 'guides.css']))
     for a in articles:
         headings = [(m[0] or m[2],m[1] or m[3]) for m in re.findall(r'<h2 id="([^"]+)">(.+?)</h2>|<details class="guide-topic" id="([^"]+)"><summary>(.+?)</summary>',a['body'])]
         toc = ''
@@ -129,7 +129,7 @@ def build():
     search_body = (ROOT/'library.html').read_text(encoding='utf-8') + '<p id="search-status" role="status" aria-live="polite">Enter a name, command, or topic in the search above.</p><ol id="search-results" class="article-list"></ol><noscript><p>Search needs JavaScript. Browse <a href="all-pages.html">all articles</a>, the <a href="zones.html">zone directory</a> or <a href="items.html">item index</a> instead.</p></noscript>'
     (out / 'search.html').write_text(render('Game database', 'Search by name, number, ingredient, class, zone or question.', search_body, 'search'), encoding='utf-8')
     (out / '404.html').write_text(render('Page not found', 'The requested page is unavailable.', '<p>Try the search above, <a href="all-pages.html">browse all articles</a>, or return to the <a href="index.html">main page</a>.</p>', '404'), encoding='utf-8')
-    index = [{k:a[k] for k in ['slug', 'title', 'summary', 'category']} | {'reward':a.get('reward'), 'sections':systems.sections(a), 'keywords':a.get('keywords', []), 'text':re.sub(r'\s+', ' ', plain(a['body']))} for a in articles]
+    index = [{k:a[k] for k in ['slug', 'title', 'summary', 'category']} | {'reward':a.get('reward'), 'hunt':a.get('hunt'), 'sections':systems.sections(a), 'keywords':a.get('keywords', []), 'text':re.sub(r'\s+', ' ', plain(a['body']))} for a in articles]
     (out / 'search-index.json').write_text(json.dumps(index, ensure_ascii=False), encoding='utf-8')
     urls = [ORIGIN + ('/' if p.name == 'index.html' else '/' + p.name) for p in sorted(out.glob('*.html')) if p.stem not in ['404', 'search']]
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{u}</loc></url>' for u in urls)+'</urlset>', encoding='utf-8')

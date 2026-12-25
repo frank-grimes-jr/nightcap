@@ -1,3 +1,10 @@
+## December 25, 2026 - Cultural armor and system guides in local preview
+
+[Guide checks and remaining work](milestones/phase-wiki-guides-report.md)
+cover the 960-page build and the private reader package. Neither is live.
+The latest verified [public release](ops/ascended-abilities-wiki.json) is
+`20261223-ascended-abilities-v1`. Retain the running search and loot timers.
+
 ## December 21, 2026 - Public Sale Satchel guide
 
 [Publication receipt](ops/satchel-stacks-wiki.json) for gameplay b45489c65.

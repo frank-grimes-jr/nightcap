@@ -29,35 +29,8 @@
     const row=element('div',undefined,'related-results');
     row.append(element('b',label));
     for(const obj of objects.slice(0,8))row.append(record(kind,obj));
-    if(objects.length>8)row.append(link(url({kind,related:label==='Stock'?'vendor':label==='Ingredient in'?'ingredient':label==='Merchants'?'merchants':label==='Scrolls and tomes'?'scroll':'output',source}),'All '+objects.length));
+    if(objects.length>8)row.append(link(url({kind,related:label==='Stock'?'vendor':label==='Drops'?'supplies':label==='Creates'?'summons':label==='Ingredient in'?'ingredient':label==='Merchants'?'merchants':label==='Scrolls and tomes'?'scroll':'output',source}),'All '+objects.length));
     parent.append(row);
-  }
-  function recipe(parent,r,catalog,showParts=false){
-    const el=element('div',undefined,'recipe-info');
-    el.append(link(api.path('recipe',r.id),r.skill+' · Recipe '+r.id+' · Trivial '+r.trivial));
-    if(r.required||r.learn)el.append(element('p',[r.required?'Required skill '+r.required:'',r.learn?'Learning restrictions apply':''].filter(Boolean).join(' · ')));
-    if(r.stations.length)el.append(element('p',r.stations.join(' or ')));
-    for(const [label,parts] of [['Combine',r.inputs],['Produces',r.outputs]]){
-      const line=element('p');
-      line.append(element('b',label+'  '));
-      parts.forEach(([key,count],i)=>{
-        const x=catalog.tables.item.get(key);
-        line.append((i?' · ':'')+count+' × ',record('item',x));
-        if(x.faith)line.append(' ('+x.faith+')');
-      });
-      el.append(line);
-    }
-    parent.append(el);
-    if(showParts){
-      for(const [key] of r.inputs){
-        const supplies=(catalog.output.get(key)||[]).filter(other=>other!==r);
-        const kunark=supplies.find(other=>other.id>=31500&&other.id<31514);
-        if(kunark){
-          parent.append(element('b','Make '+catalog.tables.item.get(key).name));
-          recipe(parent,kunark,catalog);
-        }else if(supplies.length)related(parent,'Make '+catalog.tables.item.get(key).name,'recipe',supplies,key);
-      }
-    }
   }
   function show(recordRow,catalog){
     const {title,href,kind,source:x,summary,variants}=recordRow;
@@ -82,15 +55,21 @@
     if(!x||x.article)return li;
     li.dataset.id=String(x.id);
     const {tables,ingredient,output,stock,scroll}=catalog;
+    const detail=!!id&&!!kinds;
     if(kind==='item'){
       const stats=['ac','hp','mana','damage','delay'].filter(k=>x[k]).map(k=>x[k]+' '+k.toUpperCase());
       for(const [name,value] of Object.entries(x.stats||{}))stats.push(value+' '+api.statName(name));
       if(stats.length)li.append(element('p',stats.join(' · ')));
       if(x.classes&&x.classes!==65535)li.append(element('p',api.classList(x).join(', ')));
+      const crafts=output.get(x.id)||[];
+      if(!detail&&(crafts.length||x.casts||x.farm||x.gather||x.grade||x.vendors)){
+        li.append(link(href,crafts.length||x.casts?'Crafting tree · sources'+(x.sockets?.length?' · augments':''):'View sources'));
+        return li;
+      }
       if(x.sockets?.length){
         const row=element('p','Sockets  ');
         for(const type of x.sockets){
-          const target=type===7?url({kind:'item',gem:1,slot:api.positions(x)[0]}):type===22?'raid-trophies.html':[20,21].includes(type)?'ornaments.html':'equipment.html';
+          const target=type===7?url({kind:'item',gem:1,slot:api.positions(x)[0]}):type===22?(api.positions(x).includes('Chest')?'raid-trophies.html':'zone-hunt.html'):[20,21].includes(type)?'ornaments.html':'equipment.html';
           row.append(link(target,'Type '+type),'  ');
         }
         li.append(row);
@@ -98,22 +77,31 @@
       if(x.grade)li.append(link('cultural-armor.html#cultural-sets','Deity bonuses and armor progression'));
       if(x.drops)li.append(link('loot-finder.html?item='+x.id,'NPC drops, locations and chances'));
       if(x.spell)related(li,'Teaches','spell',[tables.spell.get(x.spell)]);
-      const crafts=output.get(x.id)||[];
-      for(const r of crafts.slice(0,3))recipe(li,r,catalog,!!id);
-      if(crafts.length>3)related(li,'Recipes','recipe',crafts);
+      if(detail&&(crafts.length||x.vendors||x.casts||x.gather||x.farm||x.sockets?.length||x.zones)){
+        NightcapCrafting.display(li,catalog,x,null,{element,link,record});
+      }
       related(li,'Ingredient in','recipe',ingredient.get(x.id));
-      related(li,'Merchants','npc',(x.vendors||[]).map(n=>tables.npc.get(n)));
+
     }else if(kind==='recipe'){
-      recipe(li,x,catalog,!!id);
+      if(detail){
+        const products=x.outputs.map(([key])=>tables.item.get(key));
+        related(li,'Produces','item',products);
+        NightcapCrafting.display(li,catalog,products[0],x.id,{element,link,record});
+      }else{
+        li.append(element('p',x.inputs.map(([key,count])=>count+' × '+tables.item.get(key).name).join(' · ')));
+        li.append(link(href,'Crafting tree and sources'));
+      }
     }else if(kind==='npc'){
       if(x.dragon)li.append(link('loot-finder.html?dragon='+x.id,'Dragon drops and chances'));
       for(const zone of x.zones){
         if(catalog.hasPage('zone-'+zone))li.append(link('zone-'+zone+'.html',catalog.db.zones[zone]+' guide'));
       }
+      related(li,'Drops','item',catalog.supplies.get(x.id));
       related(li,'Stock','item',stock.get(x.id));
       if(catalog.search(x.name,{kind:'mechanic'}).length)li.append(link(url({kind:'mechanic',q:x.name}),'Find related guides'));
     }else if(kind==='spell'){
       li.append(element('p','Base cost '+x.mana+' mana · '+x.cast/1000+' s cast · '+x.reuse/1000+' s reuse · '+x.distance+' range'));
+      related(li,'Creates','item',catalog.summons.get(x.id));
       related(li,'Scrolls and tomes','item',scroll.get(x.id));
       li.append(link('spells.html','Scribing and class restrictions'));
     }
@@ -177,6 +165,11 @@
     id=/^[1-9]\d{0,7}$/.test(params.get('id'))?params.get('id'):'';
     filters={kind,id,gem:kind==='item'&&params.get('gem')==='1'?'1':''};
     input.value=q;
+    if(kinds){
+      one('content').classList.remove('record-view');
+      one('content').querySelector('h1').textContent='Game database';
+      document.title='Game database · Nightcap Wiki';
+    }
     if(kinds)for(const el of [kinds,one('filters'),list,pager])el.replaceChildren();
     status.textContent='Searching…';
     const catalog=await api.load();
@@ -186,9 +179,15 @@
     const rel=params.get('related'), source=Number(params.get('source'));
     let rows=catalog.search(q||id,filters);
     if(source&&rel){
-      const rels=rel==='vendor'?catalog.stock:rel==='ingredient'?catalog.ingredient:rel==='scroll'?catalog.scroll:catalog.output;
+      const rels=rel==='vendor'?catalog.stock:rel==='supplies'?catalog.supplies:rel==='summons'?catalog.summons:rel==='ingredient'?catalog.ingredient:rel==='scroll'?catalog.scroll:catalog.output;
       const allowed=new Set(rel==='merchants'?(catalog.tables.item?.get(source)?.vendors||[]).map(n=>catalog.tables.npc.get(n)):rels.get(source)||[]);
       rows=rows.filter(r=>allowed.has(r.source));
+    }
+    // A unique armor name opens its full record. Duplicate names still
+    // need the deity and grade in the result list to disambiguate them.
+    if(kinds&&!id&&q&&!rel&&rows[0]?.source?.grade){
+      const exact=rows.filter(r=>r.source?.grade&&api.armorName(r.title)===api.armorName(q));
+      if(exact.length===1){rows=exact;id=String(rows[0].source.id);}
     }
     const size=20;
     const page=Math.max(1,Math.min(Math.ceil(rows.length/size),Number.parseInt(params.get('page'),10)||1));
@@ -203,6 +202,11 @@
           pager.append(link('search.html?'+target,label));
         }
       }
+    }
+    if(kinds&&id&&rows.length===1&&!rows[0].source?.article){
+      one('content').classList.add('record-view');
+      document.title=rows[0].title+' · Nightcap Wiki';
+      one('content').querySelector('h1').textContent=rows[0].title;
     }
     for(const row of rows.slice(start,start+size))list.append(show(row,catalog));
   }
@@ -228,7 +232,7 @@
     }
     input.form.addEventListener('submit',event=>{
       event.preventDefault();
-      visit(url({...filters,id:'',q:input.value.trim()}));
+      visit(url({...(id?{}:filters),id:'',q:input.value.trim()}));
     });
   }
   render();

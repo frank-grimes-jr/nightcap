@@ -32,6 +32,35 @@ if(!production)assert.equal(base.hostname,'127.0.0.1');
     assert.match(await first.innerText(),/Heroic WIS/);
     assert.match(await first.innerText(),/3 × Infused High Quality Rings/);
     assert.match(await first.innerText(),/Sarnak Blood/);
+    // The richer reader and its UI release separately from the older projection.
+    if(await first.locator('.craft-layout').count()){
+      assert.match(await first.innerText(),/Enchant Steel.*Enchanter 46/);
+      assert.match(await first.innerText(),/Imbue Diamond.*Cleric 29/);
+      assert.match(await first.innerText(),/Haldra.*East Commonlands/);
+      const source=first.locator('.craft-line').filter({hasText:'3 × Sarnak Blood'}).first();
+      await source.locator('summary').click();
+      await source.getByRole('searchbox').fill('Burning');
+      await source.locator('.source-list .supply:visible').first().waitFor();
+      assert.match(await source.innerText(),/Burning/);
+      await source.locator('summary').click();
+      await first.getByRole('button',{name:'Shopping list'}).click();
+      assert.equal(await first.getByText('1 × Smithy Hammer',{exact:true}).count(),1);
+      assert.match(await first.innerText(),/6 × Large Brick of High Quality Ore/);
+      await first.getByRole('button',{name:'Crafting tree'}).click();
+      await first.getByLabel('Source for Leather Padding').selectOption('r2874');
+      assert.match(await first.innerText(),/Low Quality Bear Skin/);
+      const fits=first.locator('.fits');
+      await fits.getByRole('searchbox').fill('Bastion');
+      assert.match(await fits.innerText(),/Prismatic Dragonstone of Bastion/);
+      assert.doesNotMatch(await fits.innerText(),/of Embers/);
+      await fits.getByLabel('Augment quality').selectOption({index:3});
+      assert.match(await fits.innerText(),/Bastion \(Ascended\)/);
+      await fits.getByRole('searchbox').fill('Cinder of the Ashen');
+      assert.match(await fits.innerText(),/Cinder of the Ashen Compact \(Ascension\)/);
+      await fits.getByRole('searchbox').fill('ornaments');
+      assert.match(await fits.innerText(),/Type 21/);
+      console.log('PASS farm filter, spell levels, route switch, tools, shopping totals and matching augments');
+    }
     const before=requests;
     await first.getByText('Type 7',{exact:true}).click();
     await page.waitForSelector('.tier-values');
@@ -59,6 +88,24 @@ if(!production)assert.equal(base.hostname,'127.0.0.1');
       if(route.includes('spell'))assert.match(await first.innerText(),/Cleric 39/);
       if(route.includes('npc'))assert.match(await first.innerText(),/Artisan Veyra/);
       if(route.includes('recipe'))assert.equal(await page.locator('#search-results>li').count(),14);
+    }
+    if(!production){
+      await go('search.html?kind=recipe&id=5411');
+      assert.match(await first.innerText(),/Sarnak Blood/);
+      await first.getByText('Augments ↓',{exact:true}).click();
+      await page.waitForFunction(()=>location.hash==='#fits');
+      await first.locator('.fits button:visible').first().click();
+      assert(await first.locator('.fit-list').first().locator('.fit-row').count()>=12);
+      await go('search.html?kind=item&id=22519');
+      assert.match(await first.innerText(),/Farm.*Sarnak/i);
+      await first.locator('.supply a[href*="kind=npc"]').first().click();
+      await page.waitForFunction(()=>document.querySelector('#search-results')?.textContent.includes('Drops'));
+      await page.fill('#wiki-search','Luminant Heraldic Breastplate');
+      await page.press('#wiki-search','Enter');
+      await page.waitForFunction(()=>document.querySelector('#search-results a')?.href.includes('id=623887'));
+      await page.waitForSelector('.craft-main');
+      await go('search.html?kind=spell&id=1895');
+      assert.match(await first.innerText(),/Creates.*Imbued Diamond/s);
     }
     await go('search.html?kind=npc&q=Phara+Dar');
     await page.selectOption('select[name=zone]','veeshan');

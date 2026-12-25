@@ -149,7 +149,14 @@ class ChangesTests(unittest.TestCase):
                 links = lambda html: re.findall(r'href="#([^"]+)"', html)
                 current_links = links(after.split('class="contents">')[1].split('</nav>')[0])
                 old_links = links(before)
-                self.assertEqual(old_links, [x for x in current_links if x in old_links], path.name)
+                if path.name == 'cultural-armor.html':
+                    # The walkthrough now precedes the set tables. Keep every
+                    # previous destination, including direct links into both.
+                    self.assertCountEqual(old_links, [x for x in current_links if x in old_links])
+                    self.assertLess(current_links.index('cultural-armor'), current_links.index('cultural-sets'))
+                    self.assertEqual(current_links[:2], ['cultural-armor','recipe-book'])
+                else:
+                    self.assertEqual(old_links, [x for x in current_links if x in old_links], path.name)
                 for fragment in current_links:
                     self.assertIn(f'id="{fragment}"', after.split('<article>')[1], path.name)
         self.assertIn('tradeskills.html', tested)

@@ -1,3 +1,12 @@
+## December 25, 2026 - Wiki guides and cultural recipes, local preview
+
+Sixteen system pages explain the feature and compare EQ with Nightcap before
+the detailed rules. Cultural armor now gives six worked recipes, shows when
+set bonuses change, and links to filters, subcombines, sources, shopping
+totals and compatible augments on the same page. Older links still work.
+The [reader upgrade](docs/ops/wiki-library.md#guide-and-crafting-preview)
+needs a separate release for the extra source details. No gameplay change.
+
 ## December 21, 2026 - Sale Satchel stack priority published
 
 The [public guides](docs/ops/satchel-stacks-wiki.json) explain which stacks

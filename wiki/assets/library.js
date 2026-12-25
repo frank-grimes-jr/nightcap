@@ -31,6 +31,7 @@ const NightcapLibrary = (() => {
   const noise = new Set('the is it my your for an a i can where how do does get by to from when and or about what with in on at using of which work are vs find show me please understand explain new newly implemented system'.split(' '));
   const norm = text => String(text).normalize('NFKD').replace(/[\u0300-\u036f'’\x60]/g,'').toLowerCase().replace(/[^a-z0-9#]+/g,' ').trim();
   const words = text => [...new Set(norm(text).split(' ').filter(t=>t&&!noise.has(t)).map(t=>Object.hasOwn(names,t)?names[t]:t))];
+  const armorName = text => norm(text).replace(/ ascended$/,'');
   const key = text => words(text).join(' ');
   const classList = item => classes.slice(0,16).filter((_,n)=>item.classes & (1<<n));
   const positions = item => item.fit||[...new Set(slots.filter((_,n)=>item.slots & (1<<n)))];
@@ -49,7 +50,7 @@ const NightcapLibrary = (() => {
       if(source?.id)track(exact,String(source.id),row);
       return row;
     };
-    const families=new Map();
+    const families=new Map(), supplies=new Map(), summons=new Map();
     const fits={ears:'Ear',fingers:'Finger',wrists:'Wrist'};
     for(const a of articles){
       const id=/^item-(\d+)$/.exec(a.slug)?.[1];
@@ -58,7 +59,7 @@ const NightcapLibrary = (() => {
       const gem=a.reward?.socket===7;
       const fit=a.reward?norm(a.reward.fit).split(' ').map(t=>fits[t]||t[0].toUpperCase()+t.slice(1)).filter(s=>slots.includes(s)):null;
       const row=add(kind,a.title,a.slug+'.html',a.summary,
-        [a.text,a.reward?.hunting,...(a.keywords||[])].join(' '),id?{id:Number(id),article:true,fit,reward:a.reward}:null,keywords[a.slug]||[]);
+        [a.text,a.reward?.hunting,...(a.keywords||[])].join(' '),id?{id:Number(id),article:true,fit,reward:a.reward,hunt:a.hunt}:null,keywords[a.slug]||[]);
       if(id){
         const family=a.title.replace(/ \((?:Polished|Exalted|Ascension|Ascended)\)$/,'');
         track(families,a.reward?.family||family,row);
@@ -84,6 +85,8 @@ const NightcapLibrary = (() => {
         add('item',x.name,path('item',x.id),info.join(' · '),tags.join(' '),x);
         for(const npc of x.vendors||[])track(stock,npc,x);
         if(x.spell)track(scroll,x.spell,x);
+        for(const id of new Set((x.farm||[]).map(([id])=>id)))track(supplies,id,x);
+        for(const [id] of x.casts||[])track(summons,id,x);
       }
       for(const x of db.recipe){
         const products=x.outputs.map(([id])=>tables.item.get(id));
@@ -97,7 +100,7 @@ const NightcapLibrary = (() => {
         for(const [id] of x.inputs)track(ingredient,id,x);
       }
       for(const x of db.npc)add('npc',x.name,path('npc',x.id),
-        'Level '+x.level+(x.high>x.level?'–'+x.high:'')+' · '+areas(x).join(', '),[...x.zones,...(stock.get(x.id)||[]).map(i=>i.name)].join(' '),x);
+        'Level '+x.level+(x.high>x.level?'–'+x.high:'')+' · '+areas(x).join(', '),[...x.zones,...(stock.get(x.id)||[]).map(i=>i.name),...(supplies.get(x.id)||[]).map(i=>i.name)].join(' '),x);
       for(const x of db.spell)add('spell',x.name,path('spell',x.id),x.levels.map(([i,n])=>classes[i-1]+' '+n).join(' · '),'',x);
     }
     const guides=new Set(articles.map(a=>a.slug));
@@ -148,7 +151,7 @@ const NightcapLibrary = (() => {
           matchedFamilies.add(x.reward.family);
         }
         const score=!raw?0:number&&String(x?.id)===number?2000:row.aliases.includes(phrase)?1500:
-          (norm(row.title)===raw?1000:row.head===phrase?920:row.head.startsWith(phrase)?610:row.head.includes(phrase)?430:0)+
+          (x?.grade&&armorName(row.title)===raw?1100:norm(row.title)===raw?1000:row.head===phrase?920:row.head.startsWith(phrase)?610:row.head.includes(phrase)?430:0)+
           (row.ingredients?.includes(phrase)?390:0)+(x?.id>=31500&&x?.id<31514&&kind==='recipe'?12:0)+terms.filter(t=>row.head.split(' ').includes(t)).length*30+
           (row.href.includes('#')?-8:0)+(kind==='item'&&x?.faith&&key(x.faith)===phrase?410:0)+(kind==='mechanic'?10:0);
         const dest=kind==='mechanic'?row.href.split('#')[0]+'|'+row.head:row.href;
@@ -156,7 +159,7 @@ const NightcapLibrary = (() => {
       }
       return [...picked.values()].sort((a,b)=>b.score-a.score||order.get(a.row)-order.get(b.row)).map(x=>x.row);
     }
-    return {search,db,tables,stock,output,ingredient,scroll,hasPage:slug=>safe(slug+'.html')&&guides.has(slug)};
+    return {search,db,tables,supplies,summons,families:[...families.values()].map(group=>group[0]),stock,output,ingredient,scroll,hasPage:slug=>safe(slug+'.html')&&guides.has(slug)};
   }
   let cached, validUntil=0;
   function load(){
@@ -182,5 +185,5 @@ const NightcapLibrary = (() => {
     }).catch(error=>{cached=null;throw error});
     return cached;
   }
-  return {create,load,path,classes,slots,labels,positions,classList,statName};
+  return {create,load,path,armorName,classes,slots,labels,positions,classList,statName};
 })();

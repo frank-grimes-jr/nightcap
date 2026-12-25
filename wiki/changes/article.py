@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
-DATE = '2026-12-21'
+DATE = '2026-12-25'
 
 
 def read_topics():
@@ -62,7 +62,7 @@ def article():
                 summary='How Nightcap differs from standard RoF2, from your first class choice to Kunark raids.',
                 body=intro + ''.join(index + sections),
                 sources=['wiki/changes/topics.json', 'docs/ops/wiki-changes.md'] +
-                        ['wiki/catalog.py' if slug == 'zones' else 'wiki/articles/' + slug + '.json'
+                        ['wiki/catalog.py' if slug == 'zones' else 'wiki/cultural_guide.py' if slug == 'cultural-armor' else 'wiki/articles/' + slug + '.json'
                          for slug in sorted(guides)])
 
 

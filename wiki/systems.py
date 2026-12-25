@@ -3,6 +3,7 @@
 Old links still point at the complete articles. Centralize prose and numbers so
 edits in tradeskills, equipment, etc. also update these shorter reading paths.
 """
+import cultural_guide
 import html
 import json
 from pathlib import Path
@@ -51,8 +52,8 @@ TOPICS = [
      'type-7-augments:fit,upgrade zone-hunt:sockets,forging item-upgrades:trophies',
      'type-7-augments zone-hunt raid-trophies item-training cultural-armor'),
     ('cultural-armor','Cultural armor','Equipment',
-     'Basic, Imbued and Mastercrafted are grades of Ascended cultural armor. Craft a different piece to change grades.',
-     'tradeskills:cultural-sets,cultural-armor', 'augments tradeskills raid-trophies'),
+     'Craft Basic, Imbued or Mastercrafted armor. Compare the recipe grades and find the ingredients.',
+     'tradeskills:cultural-sets', 'augments tradeskills raid-trophies'),
     ('ornaments','Equipment ornaments','Equipment',
      'Change the appearance of eligible equipment. Match the ornament to its socket and equipment position.',
      'equipment:ornament-artisan','equipment augments'),
@@ -90,15 +91,53 @@ SPECIAL = {
 <p>In Kunark, <a href="type-7-augments.html#level-55">Opals</a> start at 55. Find <a href="type-7-augments.html#level-60">Dragonstones</a> in the original Veeshan’s Peak at 60. Training a Quartz never makes a Jasper.</p>
 <p><a href="search.html?kind=item&amp;gem=1">Find a gem by equipment position</a>. Compare <a href="search.html?q=Prismatic+Dragonstone">Dragonstones</a> or <a href="search.html?q=Frostbound+Pearl">Frostbound Pearl</a> across all four qualities. See the separate <a href="tradeskills.html#prismatic">level 50 scale recipes</a>.</p>
 <p>For the level 60 armor bonus, see <a href="cultural-armor.html#kunark-cultural">how the Type 7 gem and Type 22 trophy work together</a>.</p>""",
-'cultural-armor': """<p class="key-rule">Check your deity before you choose a recipe. Items with the same name can require different gems.</p>
-<p>Browse <a href="search.html?kind=item&amp;grade=All">all cultural pieces</a>, <a href="search.html?kind=recipe&amp;q=Sarnak+Blood+Kunark">Kunark supply recipes</a> or <a href="search.html?kind=item&amp;faith=Mithaniel+Marr">Mithaniel Marr armor</a>.</p>
-<table><thead><tr><th>Grade</th><th>Example waist piece</th><th>AC</th><th>HP</th><th>Mana</th></tr></thead><tbody>
-<tr><th>Basic</th><td><a href="search.html?kind=item&amp;id=602981">Field Plate Girdle</a></td><td>23</td><td>35</td><td>0</td></tr>
-<tr><th>Imbued</th><td><a href="search.html?kind=item&amp;id=623414">Imbued Field Plate Girdle</a></td><td>28</td><td>60</td><td>50</td></tr>
-<tr><th>Mastercrafted</th><td><a href="search.html?kind=item&amp;id=623884">Luminant Heraldic Girdle</a></td><td>42</td><td>90</td><td>80</td></tr>
-</tbody></table><p>The last two examples use Mithaniel Marr. <a href="#kunark-smithing">Find materials</a> · <a href="#kunark-cultural">Check the Peak bonus</a> · <a href="#cultural-armor">Try the girdle recipe</a></p>""",
 'spells':'<p><a href="search.html?kind=spell">Browse spells by class</a></p>',
 }
+# The one-line definition is also the system directory description. The
+# comparison comes from the same rule as changes.html, before any details.
+START = {
+    'classes': ('Three classes', 'A class determines which skills, spells and equipment you can use.'),
+    'alternate-advancement': ('Early AA', 'Alternate Advancement (AA) lets you spend experience points on permanent improvements and new abilities.'),
+    'solo-self-found': ('Solo self-found', 'Solo self-found is an optional challenge for players who want to earn their own equipment and supplies.'),
+    'spells': ('Spell access', 'Scrolls teach spells and songs. Tomes teach combat abilities called disciplines.'),
+    'buffs': ('Lasting buffs', 'A buff is a beneficial spell effect. It can improve your defenses, damage or recovery.'),
+    'heroic-stats': ('Focus and heroics', 'Heroic stats are extra attributes on equipment and augments. They can improve your defenses, healing or spell damage.'),
+    'equipment-quality': ('Ordinary drops', 'Quality measures the strength of a particular item. The same piece can have several versions with different stats.'),
+    'item-training': ('Training', 'Item training lets you improve gear you already own while you fight.'),
+    'raid-trophies': ('Raid trophies', 'A raid trophy is an augment from a boss. Put one in a compatible chest piece to gain its bonuses.'),
+    'augments': ('Type 7 gems', 'An augment adds bonuses to gear. Its type and equipment position must match a socket on the item.'),
+    'cultural-armor': ('Cultural armor', 'Cultural armor is gear you craft in a local style, such as Freeport plate or Vale leather. Smiths use special forges. Tailors use sewing kits.'),
+    'ornaments': ('Appearance', 'An ornament changes how a weapon or piece of armor looks. Your equipped item keeps its stats.'),
+    'inventory': ('Sale Satchel', 'The Sale Satchel separates items you plan to sell from the gear and materials you want to keep.'),
+    'trading': ('Player Bazaar', 'Use the Bazaar to buy and sell with players. Tunnel merchants also buy and sell limited stock.'),
+    'recall': ('Nightcap Recall', 'Nightcap Recall is a free ability that takes you back to the East Commonlands tunnel.'),
+    'raids': ('Private runs', 'A private dungeon gives you a separate copy of a zone. Choose a boss run or a place to fight returning enemies.'),
+}
+
+
+def introductions():
+    rows = json.loads((ROOT/'changes/topics.json').read_bytes())
+    comparisons = {(label, target):(original, custom) for group in rows.values()
+                   for topics in group.values() for label,target,original,custom in topics}
+    for slug,(label,definition) in START.items():
+        # The class-training row has the same label as equipment training.
+        choices = [value for (title,target),value in comparisons.items() if title == label and
+                   (label != 'Training' or target.startswith('item-upgrades#'))]
+        (original,custom), = choices
+        base = 'Original EQ' if slug == 'cultural-armor' else 'Standard EQ'
+        yield slug, (definition, '<dl class="eq-comparison">'
+            f'<div><dt>{base}</dt><dd>{html.escape(original)}</dd></div>'
+            f'<div><dt>Nightcap</dt><dd>{html.escape(custom)}</dd></div></dl>')
+
+
+def section_links(body):
+    links = [f'<a href="#{key}">{title}</a>' for key,title in
+             re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body)]
+    if len(links) < 3:
+        return ''
+    return '<nav class="guide-links" aria-label="Guide topics">' + ''.join(links) + '</nav>'
+
+
 def section(source, anchor, body):
     parts = re.split(r'(?=<h2 id=")', body)
     block, = [s for s in parts if s.startswith(f'<h2 id="{anchor}">')]
@@ -111,25 +150,35 @@ def articles(original):
     pages = {a['slug']:a for a in original}
     def links(slugs):
         return ' · '.join(f'<a href="{k}.html">{html.escape(pages[k]["title"])}</a>' for k in slugs.split())
+    starts = dict(introductions())
     for slug,title,category,summary,groups,related in TOPICS:
         body = SPECIAL.get(slug,'')
         for group in groups.split():
             source, keys = group.split(':')
             for anchor in keys.split(','):
                 body += section(source,anchor,pages[source]['body'])
-        pages[slug] = dict(slug=slug,title=title,summary=summary,body=body,category=category,
-                           updated='2026-12-21',status='Reference',sources=['wiki/systems.py',groups])
+        definition,comparison = starts[slug]
+        sources = ['wiki/systems.py','wiki/changes/topics.json',groups]
+        if slug == 'cultural-armor':
+            body = cultural_guide.guide(body)
+            sources.extend(['wiki/cultural_guide.py','wiki/cultural-examples.json'])
+        else:
+            body = section_links(body) + body
+        pages[slug] = dict(slug=slug,title=title,summary=definition,body=comparison+body,category=category,
+                           updated='2026-12-25',status='Reference',sources=sources,keywords=[summary])
     for slug,*_,related in TOPICS:
         pages[slug]['body'] += '<h2 id="next-guides">Related guides</h2><p>'+links(related)+'</p>'
         yield pages[slug]
-    body = '<p><a href="changes.html">Compare Nightcap rules with standard EQ</a> · <a href="features.html">Custom adventures and features</a> · <a href="all-pages.html">All guides</a></p>'
+    body = '<nav class="guide-links" aria-label="System categories">' + ''.join(
+        f'<a href="#group-{i}">{html.escape(title)}</a>' for i,(title,_) in enumerate(GROUPS)) + '</nav>'
+    body += '<p><a href="changes.html">Compare Nightcap rules with standard EQ</a> · <a href="features.html">Custom adventures and features</a> · <a href="all-pages.html">All guides</a></p>'
     for i,(title,slugs) in enumerate(GROUPS):
         body += f'<h2 id="group-{i}">{title}</h2><dl class="system-directory">'
         for k in slugs.split():
             body += f'<dt>{links(k)}</dt><dd>{html.escape(pages[k]["summary"])}</dd>'
         body += '</dl>'
     yield dict(slug='systems',title='Game systems',summary='Choose a system to see its rules, progression and examples.',
-               body=body,category='Reference',status='Reference',updated='2026-12-21',sources=['wiki/systems.py'])
+               body=body,category='Reference',status='Reference',updated='2026-12-25',sources=['wiki/systems.py'])
 
 
 def sections(article):

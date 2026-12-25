@@ -1,0 +1,330 @@
+[
+  {
+    "recipe": 4375,
+    "item": 602981,
+    "name": "Field Plate Girdle",
+    "grade": "Basic",
+    "skill": "Smithing",
+    "trivial": 195,
+    "stations": [
+      "Freeport Forge",
+      "Royal Qeynos Forge"
+    ],
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "faith": "Unrestricted",
+    "ac": 23,
+    "hp": 35,
+    "mana": 0,
+    "inputs": [
+      [
+        10482,
+        "High Quality Folded Sheet Metal",
+        2
+      ],
+      [
+        10489,
+        "Smithy Hammer",
+        1
+      ],
+      [
+        10491,
+        "Chain Jointing",
+        1
+      ],
+      [
+        16488,
+        "Leather Padding",
+        1
+      ],
+      [
+        22006,
+        "Plate Belt Mold",
+        1
+      ],
+      [
+        22546,
+        "Sea Temper",
+        1
+      ]
+    ]
+  },
+  {
+    "recipe": 27826,
+    "item": 623414,
+    "name": "Imbued Field Plate Girdle",
+    "grade": "Imbued",
+    "skill": "Smithing",
+    "trivial": 222,
+    "stations": [
+      "Freeport Forge",
+      "Royal Qeynos Forge"
+    ],
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Bard"
+    ],
+    "faith": "Mithaniel Marr",
+    "ac": 28,
+    "hp": 60,
+    "mana": 50,
+    "inputs": [
+      [
+        10482,
+        "High Quality Folded Sheet Metal",
+        2
+      ],
+      [
+        10489,
+        "Smithy Hammer",
+        1
+      ],
+      [
+        10491,
+        "Chain Jointing",
+        1
+      ],
+      [
+        16488,
+        "Leather Padding",
+        1
+      ],
+      [
+        22006,
+        "Plate Belt Mold",
+        1
+      ],
+      [
+        22546,
+        "Sea Temper",
+        1
+      ],
+      [
+        22549,
+        "Imbued Diamond",
+        1
+      ]
+    ]
+  },
+  {
+    "recipe": 5415,
+    "item": 623884,
+    "name": "Luminant Heraldic Girdle",
+    "grade": "Mastercrafted",
+    "skill": "Smithing",
+    "trivial": 275,
+    "stations": [
+      "Freeport Forge",
+      "Royal Qeynos Forge"
+    ],
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Bard"
+    ],
+    "faith": "Mithaniel Marr",
+    "ac": 42,
+    "hp": 90,
+    "mana": 80,
+    "inputs": [
+      [
+        23853,
+        "Infused High Quality Rings",
+        2
+      ],
+      [
+        10435,
+        "Enchanted Chain Jointing",
+        1
+      ],
+      [
+        10489,
+        "Smithy Hammer",
+        1
+      ],
+      [
+        16488,
+        "Leather Padding",
+        1
+      ],
+      [
+        22006,
+        "Plate Belt Mold",
+        1
+      ],
+      [
+        22525,
+        "Royal Temper",
+        1
+      ],
+      [
+        22549,
+        "Imbued Diamond",
+        1
+      ]
+    ]
+  },
+  {
+    "recipe": 3475,
+    "item": 601983,
+    "name": "Vale Studded Belt",
+    "grade": "Basic",
+    "skill": "Tailoring",
+    "trivial": 107,
+    "stations": [
+      "Worn Vale Sewing Kit",
+      "Vale Sewing Kit"
+    ],
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Beastlord",
+      "Berserker"
+    ],
+    "faith": "Unrestricted",
+    "ac": 13,
+    "hp": 20,
+    "mana": 0,
+    "inputs": [
+      [
+        12072,
+        "Studs",
+        2
+      ],
+      [
+        13807,
+        "Belt Pattern",
+        1
+      ],
+      [
+        16497,
+        "Acorn Oil",
+        1
+      ],
+      [
+        30356,
+        "Brute Hide",
+        1
+      ]
+    ]
+  },
+  {
+    "recipe": 2778,
+    "item": 601935,
+    "name": "Imbued Vale Studded Belt",
+    "grade": "Imbued",
+    "skill": "Tailoring",
+    "trivial": 122,
+    "stations": [
+      "Worn Vale Sewing Kit",
+      "Vale Sewing Kit"
+    ],
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Druid",
+      "Bard",
+      "Rogue"
+    ],
+    "faith": "Karana",
+    "ac": 16,
+    "hp": 45,
+    "mana": 40,
+    "inputs": [
+      [
+        12072,
+        "Studs",
+        2
+      ],
+      [
+        13807,
+        "Belt Pattern",
+        1
+      ],
+      [
+        16497,
+        "Acorn Oil",
+        1
+      ],
+      [
+        22553,
+        "Imbued Plains Pebble",
+        1
+      ],
+      [
+        30356,
+        "Brute Hide",
+        1
+      ]
+    ]
+  },
+  {
+    "recipe": 3311,
+    "item": 624364,
+    "name": "Stormreaper Boned Belt",
+    "grade": "Mastercrafted",
+    "skill": "Tailoring",
+    "trivial": 335,
+    "stations": [
+      "Worn Vale Sewing Kit",
+      "Vale Sewing Kit"
+    ],
+    "classes": [
+      "Druid"
+    ],
+    "faith": "Karana",
+    "ac": 26,
+    "hp": 100,
+    "mana": 85,
+    "inputs": [
+      [
+        24370,
+        "Infused Vale Boning",
+        2
+      ],
+      [
+        9724,
+        "Embroidering Needle",
+        1
+      ],
+      [
+        13807,
+        "Belt Pattern",
+        1
+      ],
+      [
+        16497,
+        "Acorn Oil",
+        1
+      ],
+      [
+        22553,
+        "Imbued Plains Pebble",
+        1
+      ],
+      [
+        30358,
+        "High Quality Brute Hide",
+        1
+      ]
+    ]
+  }
+]

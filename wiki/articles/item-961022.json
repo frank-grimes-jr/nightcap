@@ -2,6 +2,7 @@
   "slug": "item-961022",
   "title": "Cinder of the Ashen Compact (Exalted)",
   "summary": "Augment · Kael ·.",
+  "hunt": {"zone": "Kael · The Ashen Compact", "level": 50, "bonus": "5 AC · 114 HP · 114 Mana · 8 Heroic STA · 8 Heroic INT · 5 Mana preservation maximum (%)"},
   "body": "<table class=\"item-stats\"><caption></caption><tbody><tr><th scope=\"row\">Item ID</th><td>961022</td></tr><tr><th scope=\"row\">Family</th><td>Augment</td></tr><tr><th scope=\"row\">Required level</th><td>50</td></tr><tr><th scope=\"row\">Recommended level</th><td>50</td></tr><tr><th scope=\"row\">Slots</th><td>Head, Arms, Hands, Chest, Legs, Feet</td></tr><tr><th scope=\"row\">Classes</th><td>All held classes</td></tr><tr><th scope=\"row\">AC</th><td>5</td></tr><tr><th scope=\"row\">HP</th><td>114</td></tr><tr><th scope=\"row\">Mana</th><td>114</td></tr><tr><th scope=\"row\">Heroic STA</th><td>8</td></tr><tr><th scope=\"row\">Heroic INT</th><td>8</td></tr><tr><th scope=\"row\">Mana preservation maximum (%)</th><td>5</td></tr></tbody></table><h2 id=\"source\">Source</h2><p>Any unowned killable enemy in the managed Ashen Compact expedition, including scripted combat adds:1.5% family roll, then Base60/Polished30/Exalted8/Ascension2percent. <a href=\"zone-kael.html\">Kael reward rules</a>.</p>",
   "category": "Equipment",
   "status": "Live testing",

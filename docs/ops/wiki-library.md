@@ -1,5 +1,56 @@
 # Nightcap wiki system guides and database
 
+## Guide and crafting preview
+
+December 25, 2026. Local branch `feature/wiki-guides-1225` starts at
+`6ffc1b404`, the [December 23 publication](ascended-abilities-wiki.json).
+This integrates the crafting work from `7cf3e593c` with the public articles.
+It excludes the separate Monk and Trakanon drafts. No production change.
+The December 21 release details below are historical.
+
+The public cultural guide, search index and both shared assets matched
+the previous build over HTTPS on December 25. The 16:20 UTC public library
+and the December 21 15:55 UTC extended projection agree on the shared
+fields for 1,041 recipes and 944 graded pieces. The latter supplies the
+local farm routes, gathering spots, spells, returned tools and ornaments.
+Source lists describe possible routes. They cannot guarantee stock or
+eligibility. The six worked recipes come from the December 25 catalog.
+
+Before a future publication, reconcile the source review and any intervening
+releases. Check the current pointer, exact file hashes and config again.
+Rebuild the private reader using `library_bundle.py`, including
+`craft_sources.py`, its matching capture and projection, and the seed.
+Rehearse it with current content before switching. Preserve the installed
+timer, prior reader, last good library, Loot Finder and private routes.
+A reader upgrade needs its own checked replacement with preimages under
+the shared website lock. The initial installation and full removal steps
+below assume different starting states. Never replace the library by
+publishing a local snapshot. Verify the new fields and two scheduled runs
+15 minutes apart before switching the static site via the guarded updater.
+Verify public hashes, old links, the reader time and denied paths again.
+On recovery revert the static site first, then restore the verified reader
+and previous projection together under the lock. No gameplay SQL, game
+restart, client update or change to refresh frequency is required.
+
+### Player checks
+
+* From Start here open Cultural armor. Compare each grade in Smithing,
+  then switch to Tailoring. Verify that the selected grade is retained.
+  Try the Imbued Field Plate Girdle for Mithaniel Marr. Only the variant
+  with an Imbued Diamond should appear for recipe 27826.
+* Open the full tree. Search for Luminant Heraldic Breastplate. Expand
+  the Sarnak Blood sources, check the six large bricks in the shopping
+  list and compare Type 7 gems with chest trophies. A waist piece should
+  offer waist gems and no chest trophy.
+* Choose Druid, Karana, Waist, Mastercrafted and Tailoring. Select recipe
+  3311. Confirm the Stormreaper Boned Belt and High Quality Brute Hide.
+  Open the level 60 bonus from an old bookmark. Repeat on a phone.
+* Block the catalog in the test browser. Verify that the six examples
+  still work and the lookup offers a retry. Disable scripts and check
+  the six complete recipes, level notes and older sections.
+
+## Initial library release
+
 December 21, 2026. [Nightcap Wiki](https://wiki.nightcapgame.org/) now serves
 `20261221-library-v1` over `20261221-loot-filters-v2`. The static package
 has 967 files. The independent reader and its timer are installed on OVH.

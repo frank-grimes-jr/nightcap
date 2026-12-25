@@ -58,6 +58,9 @@ def catalog_articles():
                     body += f'<li><a href="item-{sibling["id"]}.html">{e(sibling["name"])}</a> · {QUALITIES[sibling["tier"]]}</li>'
             body += '</ul><p>Use <a href="zone-hunt.html#forging">#zoneforge</a> with three identical Base copies or four identical Polished/Exalted copies for the next quality. The <a href="item-upgrades.html#box">Reforging Box</a> also handles three Base copies for Polished and the four-copy higher steps. Ascension is the final quality. These items can be traded, but cannot be sold to merchants.</p>'
             add('item-'+str(i['id']), i['name'], f'{QUALITIES[i["tier"]]} {i["kind"].lower()} · {z["name"]} · Required level {i["required_level"]}.', body, 'Equipment')
+            if i['kind'] == 'Augment':
+                articles[-1]['hunt'] = dict(tier=QUALITIES[i['tier']], zone=z['name'],
+                    level=i['required_level'], bonus=' · '.join(f'{v} {k}' for k,v in i['stats'].items()))
     zone_links = ''.join(f'<li><a href="zone-{z["slug"]}.html">{html.escape(z["name"])}</a></li>' for z in sorted(data['zones'], key=lambda z:z['name']))
     add('zones', 'Zones & rewards', 'Explore all 50 enabled Classic reward zones.', '<p>Each listed zone has a custom augment family. The original 48 zones also retain their equipment families; Cazic-Thule and newer Hate add augment-only pools. Click a zone for all four qualities and their item details. The level shown on an item is its required level, not a recommended adventuring level.</p><ul class="article-list">'+zone_links+'</ul><h2 id="excluded">Outside this reward release</h2><p>Highpass, Splitpaw, Jaggedpine, Nedaria and both tutorial zones remain outside the reward pool . Cities and Plane of Knowledge have no new random drops. This does not mean every excluded zone is inaccessible. Cazic-Thule has restored Classic encounters in public and private runs, but remains outside this Hunt equipment pool.</p>', 'World')
     add('items', 'Equipment', '48 gear families. 50 augments. Four qualities for every reward.', equipment_directory(data), 'Equipment')
@@ -65,6 +68,11 @@ def catalog_articles():
         from chapterhouse_catalog import articles as chapterhouse_articles
         articles.extend(chapterhouse_articles(data['chapterhouse']))
         next(a for a in articles if a['slug']=='zones')['body'] += '<h2 id="chapterhouse">Custom expedition</h2><p><a href="zone-chapterhouse.html">Chapterhouse of the Fallen</a> has a separate curated capstone reward pool. Its scoped access exception does not expand the 48 Classic Hunt zones.</p>'
+        for i in data['chapterhouse']['items']:
+            if i['kind'] == 'Augment':
+                article = next(a for a in articles if a['slug'] == f"item-{i['id']}")
+                article['hunt'] = dict(zone='Chapterhouse', level=i['required_level'],
+                    bonus=' · '.join(f'{v} {k}' for k,v in i['stats'].items()))
     next(a for a in articles if a['slug']=='zones')['body'] += '<h2 id="ashen-compact">The Ashen Compact</h2><p><a href="zone-kael.html">Kael: The Ashen Compact</a> is a separate curated campaign.</p>'
     from last_lantern_catalog import articles as lantern_articles
     articles.extend(lantern_articles(json.loads((ROOT/'last-lantern-catalog.json').read_text(encoding='utf-8'))))

@@ -1,16 +1,19 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated December 21, 2026.
+Updated December 25, 2026.
 
 ## Current state
 
-[Nightcap Wiki](https://wiki.nightcapgame.org/) serves
-`20261221-library-v1` over `20261221-loot-filters-v2`. The
-[system guides and search](wiki-library.md) cover the three cultural releases,
-the independent Loot Finder and 960 HTML pages. See the
-[production receipt](wiki-library.json). Recheck the active pointer,
-configuration and later publications before another release. Keep both
-data routes and timers independent of the guarded static updater.
+The most recent verified [Nightcap Wiki](https://wiki.nightcapgame.org/)
+publication is `20261223-ascended-abilities-v1` over
+`20261223-ascended-clicks-v2`. See the [receipt](ascended-abilities-wiki.json)
+and the [previous library activation](wiki-library.json). Check the live
+pointer, configuration and subsequent releases before staging another
+update. Keep the library and Loot Finder routes and timers separate.
+
+The [guide and crafting preview](wiki-library.md#guide-and-crafting-preview)
+is local. It pairs a static package with an enhanced library reader.
+Preserve the public catalog line endings when reproducing the base.
 
 ## Previous Dragonstones release
 

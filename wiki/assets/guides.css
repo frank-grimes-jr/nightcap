@@ -1,0 +1,110 @@
+
+/* Short system introductions and the cultural armor walkthrough. */
+main:has(.eq-comparison) .title-row {display:flex;flex-flow:row wrap;align-items:center;gap:4px 8px}
+main:has(.eq-comparison) .subtitle {font:15px/1.4 var(--sans);max-width:94ch;color:var(--ink);margin:7px 0}
+main:has(.eq-comparison) .article-tools {display:none}
+main:has(.eq-comparison) .title-row .article-tools:not([hidden]) {display:flex;margin:0;flex-shrink:0}
+main:has(.eq-comparison) .article-tools button {padding:3px 6px;min-height:26px}
+.eq-comparison,.guide-links,.cultural-guide {max-width:1060px}
+.eq-comparison {margin:10px 0 7px;display:grid;grid-template-columns:2fr 3fr;background:#f5f6f7;border-block:1px solid #cbd8d2}
+.eq-comparison div {padding:8px 12px}
+.eq-comparison div+div {background:var(--mint);border-left:2px solid #61927e}
+.eq-comparison dt {font-weight:bold;color:#3e4945}
+.eq-comparison div+div dt {color:var(--pine)}
+.eq-comparison dd {margin:1px 0 0}
+.guide-links {display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 10px;font-size:13px}
+.guide-links a {text-decoration:underline;text-decoration-color:#a4bcd6;text-underline-offset:3px}
+.cultural-guide p {max-width:95ch}
+.cultural-guide h2 {margin-top:15px}
+.cultural-guide h3 {margin-top:0}
+.walkthrough {position:relative}
+.trade-switch {display:flex;gap:0;margin:8px 0}
+.trade-switch button,.book-open,.recipe-options button {min-height:33px;padding:5px 14px;cursor:pointer;font-weight:600;border:1px solid #789787;background:white;color:var(--pine)}
+.trade-switch button+button {margin-left:-1px}
+.trade-switch [aria-pressed=true],.book-open {background:var(--pine);color:white}
+.trade-switch button:hover,.book-open:hover,.recipe-options button:hover {background:#275e50;color:white}
+.trade-example {display:grid;grid-template-columns:minmax(285px,39fr) minmax(0,61fr);gap:18px;align-items:start;margin:8px 0}
+.trade-example>* {min-width:0}
+.grade-list h3 {font-size:14px;color:var(--pine);margin-bottom:5px}
+.grade-choice {display:grid;grid-template-columns:1fr auto;gap:3px 5px;border-bottom:1px solid #d5dfdb;border-left:3px solid transparent;padding:8px 9px;align-items:baseline}
+.grade-choice span:first-child {grid-column:1/-1}
+.grade-choice span+span,.grade-choice:visited span+span {font-size:12px;color:#475850;font-variant-numeric:tabular-nums}
+.grade-choice:hover,.grade-choice[aria-current] {background:#f3f8f6;border-left-color:#83ad9b}
+.grade-choice[aria-current] {background:#e3f1e9;border-left-color:#206248;color:#0a422d}
+.grade-choice[aria-current]>span:first-child::after {content:" ✓";font-weight:bold}
+.grade-choice:focus-visible {outline-offset:-2px}
+.skill-note,.book-hint {color:#45534e;font-size:12.5px;margin:8px 0 0}
+.small-stats {display:none}
+.waist-recipe {border:1px solid #c4d2cc;padding:10px 13px;margin-bottom:6px}
+.waist-recipe h3,.chosen-craft>h3 {color:var(--pine);font:normal 19px/1.25 var(--serif)}
+.waist-recipe h3 span {color:var(--muted);font:12px var(--sans);white-space:nowrap}
+.cultural-guide .waist-recipe p {margin:4px 0}
+.parts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;background:#f5f8f6;list-style:none;padding:8px 9px;margin:7px 0}
+.parts li {font-size:13px;margin:0}
+.parts b {white-space:nowrap;color:#385045}
+.parts small {color:#385045}
+.waist-recipe .yield {border-top:1px solid #dde6e1;padding-top:6px}
+.full-route {font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.station-help summary {color:var(--link);cursor:pointer}
+.level-notes {display:grid;grid-template-columns:max-content minmax(0,1fr);margin:6px 0 10px}
+.level-notes dt,.level-notes dd {margin:0;padding:6px 10px;border-bottom:1px solid #dae3de}
+.level-notes dt {color:var(--pine);font-weight:bold;background:#f3f7f5}
+.cultural-guide .guide-topic summary {color:var(--link);cursor:pointer}
+.cultural-guide .guide-topic[open] {background:white}
+.cultural-guide .guide-topic {overflow-x:auto}
+.cultural-guide .guide-topic table {min-width:600px}
+.cultural-guide .guide-topic th {text-align:left}
+#armor-finder {scroll-margin-top:3.6rem}
+.recipe-options {display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(5,minmax(92px,1fr)) auto;align-items:end;gap:6px}
+.recipe-browser label {min-width:0;display:grid;gap:3px;font-size:13px;font-weight:bold;margin:4px 0}
+.recipe-browser :is(input,select) {display:block;width:100%;max-width:100%;min-width:0;background:white;border:1px solid #93a69c;color:#142e27;min-height:33px;font:normal 13px var(--sans);padding:4px}
+.recipe-options button {margin-bottom:4px;font-size:13px;padding:5px 8px}
+.chosen-craft>h3 {margin-top:12px}
+.chosen-craft>.craft-layout h2 {margin:0}
+#armor-finder [role=status] {font-size:12px;color:var(--muted)}
+#armor-finder:has(.chosen-craft:not(:empty))>p:last-child {display:none}
+@media(max-width:1170px){
+  .recipe-options {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .recipe-options label:first-child {grid-column:span 2}
+}
+@media(max-width:960px){
+  .trade-example {grid-template-columns:1fr;gap:9px}
+  .grade-list h3 {font-size:13px}
+  .grade-choice {padding:5px 7px}
+  .waist-recipe {padding:8px 10px}
+  .parts {grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr))}
+}
+@media(max-width:680px){
+  main:has(.eq-comparison) .subtitle {font-size:14px}
+  main:has(.eq-comparison) h1 {text-align:left}
+  .grade-list:has([aria-current]) {display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:0}
+  .grade-list:has([aria-current]) h3,.grade-list:has([aria-current]) :is(.grade-stats,.grade-piece) {display:none}
+  .grade-list:has([aria-current]) .grade-choice {display:block;padding:4px 2px;text-align:center;font-size:13px;border-left:0;border-bottom:2px solid #c6d7d0}
+  .grade-list:has([aria-current]) .grade-choice[aria-current] {border-color:var(--pine)}
+  .grade-list .grade-choice>span {display:block}
+  .grade-choice[aria-current]>span:first-child::after {content:""}
+  .grade-list .skill-note {grid-column:1/-1;margin-top:5px}
+  .waist-recipe .small-stats {display:block;color:var(--pine)}
+  .cultural-guide h2 {margin-top:11px}
+  .eq-comparison {display:block;margin:6px 0}
+  .eq-comparison div {padding:6px 8px}
+  .eq-comparison :is(dt,dd) {display:inline}
+  .eq-comparison dt {margin-right:6px}
+  .guide-links {gap:6px 13px}
+  .level-notes {display:block}
+  .level-notes dt,.level-notes dd {padding:4px 6px;border:0}
+  .level-notes dd {margin-bottom:4px}
+  .recipe-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .recipe-browser :is(input,select) {font-size:16px;min-height:37px}
+  .trade-switch button {min-height:36px;flex:1}
+  .grade-choice span+span {font-size:12.5px}
+}
+
+.title-row:has(.contents) h1 {margin-right:auto}
+.title-row details.contents {margin:0;font-size:12px;flex-shrink:0}
+.title-row details.contents>summary {padding:4px 6px;font-weight:normal}
+.title-row details.contents[open] {order:3;flex-basis:100%;margin:4px 0}
+@media(max-width:680px){
+  .title-row:has(.contents) h1 {font-size:20px}
+  .title-row:has(.contents) .article-tools button {font-size:11px;padding-inline:4px}
+}
