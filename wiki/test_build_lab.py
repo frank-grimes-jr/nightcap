@@ -19,6 +19,10 @@ class BuildLabTests(unittest.TestCase):
     def test_frozen_formula_and_fixture_inputs_match_review(self):
         root = build.ROOT.parent
         pins = json.loads((root/'docs/build-lab/data-provenance.json').read_text())
+        self.assertTrue({'server-mods/code/zone/effects.cpp', 'server-mods/code/common/ruletypes.h',
+                         'server-mods/code/zone/spells.cpp', 'server-mods/code/zone/spell_effects.cpp',
+                         'server-mods/code/zone/nightcap_heroic_cast.h',
+                         'tools/tests/test_fast_healing.py'} <= pins.keys())
         for name, expected in pins.items():
             self.assertEqual(hashlib.sha256((root/name).read_bytes()).hexdigest(),expected,name)
 

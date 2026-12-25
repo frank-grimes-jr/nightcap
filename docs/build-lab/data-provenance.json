@@ -2,7 +2,11 @@
   "tools/balance/fixtures/classic-20260912-v2.json.gz": "e4b06f462a32b5463a608efae7ddde4d303b2422c863aecedc3427da06c08dae",
   "docs/pok/hub-stock-audit.json": "f4afa6dbc55196c5ecaef15355710ac0f45ba50578da75c4529db56f9cbd3f70",
   "docs/releases/thj-parity-20261018/evidence/native-results.tar.gz": "80e8e06b84ed5ffb0344574dae06ede971f4d249630dfcf35a96c4b3676715b7",
-  "server-mods/code/zone/effects.cpp": "a306af310942ac2dd35d47b28cdd09d203bbb214943d6fbf827c5b63a1063da1",
+  "server-mods/code/zone/effects.cpp": "7663c36780dcf9fcaeeac3222014183fe8bea9670a87c6970fdc6f509a0c3ee6",
   "server-mods/code/common/nightcap_spell_scaling.h": "3a9e99e3e01e71acd780f568b9186695b491258869bd630725f23a83ec36a6ac",
-  "server-mods/code/common/ruletypes.h": "d29ad746ecc8b81d1de66b4cd8faaa831c275403334559ca2cca156d6b16f390"
+  "server-mods/code/common/ruletypes.h": "dabacfad794863b1da3ffa910933970d1f38fcfa6e278a248ee6ef9641f0f91a",
+  "server-mods/code/zone/nightcap_heroic_cast.h": "11449b8fb6c0cbce5440ec4e2381512be5e3fc31dc82f573e5b9e4a64eb5c66c",
+  "server-mods/code/zone/spells.cpp": "f96e7d8f4c1dfd8dca169de81830443e0f712115caeb14220321d75d0226c5ac",
+  "server-mods/code/zone/spell_effects.cpp": "523d462724f2fedf78b9b7b64848454c83ebdd7663718fcdf20879d1927114ad",
+  "tools/tests/test_fast_healing.py": "9ebbee481b0e78437fdb8cc6f63b9dd7e6ca907906ce7fda68e988dcebdc5cf0"
 }

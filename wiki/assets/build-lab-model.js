@@ -25,7 +25,7 @@
       const out={id,name:label(a.name,'Action'),kind:a.kind,enabled:a.enabled!==false,
         scaling:a.scaling==='spell'?'spell':'resolved',group:label(a.group,''),spell:label(a.spell,''),
         base:number(a.base,0,1000000,'Effect'),mana:number(a.mana,0,100000,'Mana cost'),
-        cast:number(a.cast,0.1,60,'Cast time'),recovery:number(a.recovery,0,60,'Recovery'),
+        cast:number(a.cast,a.scaling==='spell'&&a.kind==='dot'&&instantDot(a.spell)?0:0.1,60,'Cast time'),recovery:number(a.recovery,0,60,'Recovery'),
         cooldown:number(a.cooldown,0,900,'Reuse'),ticks:number(a.ticks,0,100,'Ticks')};
       if (!Number.isInteger(out.ticks)||(out.kind==='dot'&&out.ticks<1)) throw new Error('DoTs need a whole number of ticks (1–100).');
       return out;
@@ -40,11 +40,17 @@
     if(action.scaling!=='spell') return action.base;
     const sd=Math.min(750,Math.floor(stats.sd)), ha=Math.min(750,Math.floor(stats.ha));
     if(action.kind==='dot') return action.base+Math.floor(sd/2);
-    const base=action.kind==='heal' ? action.base+Math.floor(action.base*ha/100)+(primary===2?Math.floor(action.base*5/100):0) : action.base+sd;
+    // Only an original player cast of Light Healing gets this minimum.
+    // The class bonus uses the unmodified base. Heroic WIS applies last.
+    const extra=Math.max(Math.floor(action.base*ha/100),action.spell==='17'?Math.floor(ha*125/100):0);
+    const base=action.kind==='heal' ? action.base+extra+(primary===2?Math.floor(action.base*5/100):0) : action.base+sd;
     return base+Math.floor(base*Math.floor(action.kind==='heal'?stats.hwis:stats.hint)/1000);
   }
+  // The frozen spell rows contain base cast times. Nightcap overrides these
+  // two player DoTs without removing their recovery, mana cost or reuse.
+  const instantDot=id=>id==='6'||id==='360';
   function fromSpell(spell) {
-    return {id:'s'+spell.id,name:spell.name,spell:spell.id,kind:spell.kind,base:spell.base,cast:spell.cast,recovery:spell.recovery,cooldown:spell.cooldown,mana:spell.mana,ticks:spell.ticks,group:spell.group,scaling:'spell',enabled:true};
+    return {id:'s'+spell.id,name:spell.name,spell:spell.id,kind:spell.kind,base:spell.base,cast:instantDot(spell.id)?0:spell.cast,recovery:spell.recovery,cooldown:spell.cooldown,mana:spell.mana,ticks:spell.ticks,group:spell.group,scaling:'spell',enabled:true};
   }
   function available(spell, classes) { return spell.classes.some(c=>classes.includes(c)); }
   function checkLibrary(build, spells) {
@@ -68,6 +74,14 @@
     for (const a of actions) breakdown[a.id]={name:a.name,kind:a.kind,damage:0,healing:0,casts:0};
     if(s.passive) breakdown.passive={name:'Resolved melee / pet DPS',kind:'damage',damage:0,healing:0,casts:0};
     function hit(amount,id,t) { damage+=amount;breakdown[id].damage+=amount;if(t<=100)burst+=amount; }
+    function complete(a,t) {
+      if(a.kind==='heal') {const effective=Math.min(s.hp-hp,a.value);hp+=effective;healing+=effective;overheal+=a.value-effective;breakdown[a.id].healing+=effective;}
+      else if(a.kind==='dot') dots.push({id:a.id,group:a.group,value:a.value,left:a.ticks});
+      else hit(a.value*e.landed/100,a.id,t);
+      a.ready=t+step(a.cooldown);
+      if(a.group)groups.set(a.group,a.ready);
+      busy=t+step(a.recovery);
+    }
     for(let t=0;t<=total;t++) {
       const seconds=Math.min(t/10,e.duration);
       if(t>0) {
@@ -86,12 +100,8 @@
         for(const dot of dots) if(dot.left>0) {hit(dot.value*e.landed/100,dot.id,t);dot.left--;}
       }
       if(casting&&casting.end===t) {
-        const a=casting.action;
-        if(a.kind==='heal') {const effective=Math.min(s.hp-hp,a.value);hp+=effective;healing+=effective;overheal+=a.value-effective;breakdown[a.id].healing+=effective;}
-        else if(a.kind==='dot') dots.push({id:a.id,group:a.group,value:a.value,left:a.ticks});
-        else hit(a.value*e.landed/100,a.id,t);
-        a.ready=t+step(a.cooldown);if(a.group)groups.set(a.group,a.ready);
-        busy=t+step(a.recovery);casting=null;
+        complete(casting.action,t);
+        casting=null;
       }
       const record=()=>{if(options.trace!==false&&(t%10===0||t===total))trace.push({time:seconds,mana,hp,damage});};
       if(t===total||casting||t<busy) {record();continue;}
@@ -102,6 +112,7 @@
       mana-=a.mana;spent+=a.mana;breakdown[a.id].casts++;
       casting={action:a,end:t+step(a.cast)};
       if(options.trace!==false)timeline.push({id:a.id,name:a.name,kind:a.kind,start:seconds,end:casting.end/10});
+      if(!a.cast){complete(a,t);casting=null;}
       record();
     }
     const elapsed=death??e.duration;
@@ -130,7 +141,13 @@
     if(typeof text!=='string'||text.length>40000)throw new Error('Build data is too large.');
     const d=JSON.parse(text);
     if(d.version!==VERSION||!Array.isArray(d.builds)||d.builds.length!==2)throw new Error('Unsupported Build Lab save.');
-    const builds=d.builds.map(validateBuild);builds.forEach(b=>checkLibrary(b,spells));
+    const builds=d.builds.map(validateBuild);
+    for(const b of builds){
+      // Migrate only the two original v1 library entries. Revalidate every
+      // other field, including user-defined resolved actions, as before.
+      for(const a of b.actions)if(a.scaling==='spell'&&instantDot(a.spell)&&a.cast===3)a.cast=0;
+      checkLibrary(b,spells);
+    }
     return {version:VERSION,builds,encounter:validateEncounter(d.encounter)};
   }
   const api={VERSION,validateBuild,validateEncounter,spellValue,fromSpell,available,checkLibrary,simulate,optimize,decode};

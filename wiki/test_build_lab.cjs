@@ -9,7 +9,40 @@ const build=(actions,more={})=>({name:'Test',classes:[11,2,12],stats:{...stats,.
 const encounter=(more={})=>({duration:10,incoming:0,landed:100,healAt:60,...more});
 let count=0;const check=(name,fn)=>{fn();count++;console.log('PASS '+name);};
 check('12 native landed spell-value controls',()=>{
-  for(const c of data.controls){const a=M.fromSpell(data.spells.find(s=>s.id===c.spell));assert.ok(c.landed.includes(M.spellValue(a,{...stats,...c},11)),JSON.stringify(c));}
+  for(const c of data.controls){
+    const a=M.fromSpell(data.spells.find(s=>s.id===c.spell));
+    // October controls predate the Light Healing minimum. They still
+    // exercise the original percentage path and final heroic rounding.
+    const archived=c.spell==='17'?{...a,spell:''}:a;
+    assert.ok(c.landed.includes(M.spellValue(archived,{...stats,...c},11)),JSON.stringify(c));
+  }
+});
+check('current Light Healing minimum, Cleric focus and final heroic rounding',()=>{
+  const light=M.fromSpell(data.spells.find(s=>s.id==='17'));
+  const greater=M.fromSpell(data.spells.find(s=>s.id==='15'));
+  for(const [ha,hwis,expected] of [[0,0,65],[39,0,113],[100,0,190],[170,0,277],[460,119,716],[750,0,1002],[910,0,1002]]){
+    assert.equal(M.spellValue(light,{...stats,ha,hwis},11),expected);
+  }
+  assert.equal(M.spellValue(light,{...stats,ha:100,hwis:100},2),212);
+  assert.equal(M.spellValue(greater,{...stats,ha:750},2),2992);
+  assert.equal(M.spellValue({...light,scaling:'resolved'},{...stats,ha:750},2),65);
+});
+check('instant player DoTs, retained recovery, no extra landing hit and old saves',()=>{
+  for(const spell of data.spells.filter(s=>s.kind==='dot')){
+    const dot=M.fromSpell(spell);
+    assert.equal(dot.cast,0);
+    const b=build([dot,action()]);
+    const r=M.simulate(b,encounter({duration:6}));
+    assert.equal(r.timeline[0].end,0);
+    assert.equal(r.timeline[1].start,1.5);
+    assert.equal(r.breakdown[dot.id].damage,dot.base);
+    assert.equal(M.simulate(b,encounter({duration:5})).breakdown[dot.id].damage,0);
+    const save=()=>M.decode(JSON.stringify({version:1,builds:[b,b],encounter:encounter()}),data.spells);
+    dot.cast=3;
+    assert.equal(save().builds[0].actions[0].cast,0);
+    dot.cast=2;
+    assert.throws(save);
+  }
 });
 check('SD and HA caps, integer half-SD and direct-only heroics',()=>{
   assert.equal(M.spellValue(action({scaling:'spell',base:14}),{...stats,sd:1000,hint:100},11),840);

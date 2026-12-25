@@ -81,6 +81,11 @@ class ChangesTests(unittest.TestCase):
                 if path.stem == 'zone-hunt':
                     expected = expected.replace(b'with60/30/8/2quality weights',
                                                 b'with 60%, 30%, 8% and 2% chances by quality')
+                # Preserve the entire workbench, fixture data and previous copy.
+                # Only these two source-reviewed formula notes were added.
+                if path.stem == 'build-lab' and b'With 100 Heal Amount' not in expected:
+                    expected = expected.replace("Ordinary DoTs receive half effective Spell Damage per tick.".encode(),
+                        "Ordinary DoTs receive half effective Spell Damage per tick. Heat Blood and Ignite Blood cast instantly. Damage starts on the next tick.</p><p>Light Healing adds at least 125% of your Heal Amount, rounded down. With 100 Heal Amount, it heals 190 HP before other bonuses.".encode())
                 actual = content(current / 'dist' / path.name)
                 # Once both releases include Type 7 pages, compare the complete
                 # articles, including gem and trophy sections, without stripping.
