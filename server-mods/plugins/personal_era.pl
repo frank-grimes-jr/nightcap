@@ -3,13 +3,36 @@ use strict;
 use warnings;
 
 sub personal_era_completed {
+    return _personal_credential($_[0], 9840);
+}
+
+sub personal_velious_completed {
+    return _personal_credential($_[0], 9841);
+}
+
+sub personal_era_effective {
     my ($character_id) = @_;
-    return unless defined($character_id) && $character_id =~ /^\d+$/ && $character_id > 0;
+    my $release = quest::get_rule('Expansion:CurrentExpansion');
+    return undef unless defined($release) && $release =~ /\A\d+\z/ && $release <= 30;
+    return 0 unless $release;
+    my $kunark = personal_era_completed($character_id);
+    return undef unless defined $kunark;
+    return 0 unless $kunark;
+    return 1 if $release == 1;
+    my $velious = personal_velious_completed($character_id);
+    return undef unless defined $velious;
+    return $velious ? 2 : 1;
+}
+
+sub _personal_credential {
+    my ($character_id, $task) = @_;
+    return undef unless defined($character_id) && $character_id =~ /\A\d+\z/ && $character_id > 0;
+    return undef unless $task == 9840 || $task == 9841;
     my $result;
     my $ok = eval {
         my $db = Database->new();
         my $statement = $db->prepare(
-            'SELECT COUNT(*) AS earned FROM completed_tasks WHERE charid=? AND taskid=9840 AND activityid=-1'
+            "SELECT COUNT(*) AS earned FROM completed_tasks WHERE charid=? AND taskid=$task AND activityid=-1"
         ) or die 'prepare failed';
         $statement->execute($character_id); # Native execute returns void.
         my $row = $statement->fetch_hashref() or die 'missing result';
@@ -19,7 +42,7 @@ sub personal_era_completed {
     };
     if (!$ok) {
         warn '[PersonalEra] Completion lookup failed; offer refused.';
-        return;
+        return undef;
     }
     return $result;
 }
@@ -36,17 +59,39 @@ sub personal_era_dialogue {
         $client->Message(13, 'Your record could not be checked. Please try again later.');
         return;
     }
+    if ($earned && $client->GetLevel() < 60) {
+        $client->Message(15, 'The Road to Kunark is complete. Return at level 60 for The Road to Velious. Access follows the server release schedule.');
+        return;
+    }
     if ($earned) {
-        $client->Message(15, 'The Road to Kunark is recorded as complete. Your access still follows the server release schedule.');
+        my $era = personal_era_effective($client->CharacterID());
+        my $velious = personal_velious_completed($client->CharacterID());
+        if (!defined($era) || !defined($velious)) {
+            $client->Message(13, 'Your record could not be checked. Please try again later.');
+            return;
+        }
+        if ($velious) {
+            $client->Message(15, 'The Road to Velious is complete. Access follows the server release schedule.');
+            return;
+        }
+        if ($era < 1) {
+            $client->Message(15, 'The Road to Kunark is complete. Return when the server opens Kunark.');
+            return;
+        }
+    }
+    my $task = $earned ? 9841 : 9840;
+    my $title = $earned ? 'The Road to Velious' : 'The Road to Kunark';
+    if ($client->IsTaskActive($task)) {
+        $client->Message(15, "Open your Quest window for $title. Once the four objectives are complete, hail me to record your journey. If recording fails, keep the quest and hail me again.");
         return;
     }
-    if ($client->IsTaskActive(9840)) {
-        $client->Message(15, 'Open your Quest window for The Road to Kunark. Once the four objectives are complete, hail me to record your journey. If recording fails, keep the quest and hail me again.');
-        return;
-    }
-    $client->AssignTask(9840, $npc->GetID(), 1);
-    if ($client->IsTaskActive(9840)) {
-        $client->Message(15, 'The Road to Kunark is in your Quest window. Defeat Nagafen, Vox, Master Yael, and either Innoruuk or Cazic-Thule after accepting this quest, then hail me. Eligible public encounters and personal Raid objectives count; Yael is public-only.');
+    $client->AssignTask($task, $npc->GetID(), 1);
+    if ($client->IsTaskActive($task)) {
+        my $targets = $earned
+            ? 'Venril Sathir, Trakanon, Drusella Sathir, and either Gorenaire or Talendor'
+            : 'Nagafen, Vox, Master Yael, and either Innoruuk or Cazic-Thule';
+        my $public = $earned ? 'Gorenaire and Talendor are public only.' : 'Master Yael is public only.';
+        $client->Message(15, "$title is in your Quest window. Defeat $targets after accepting this quest, then hail me. Eligible public encounters and personal Raid objectives count. $public");
     } else {
         $client->Message(13, 'The quest could not be added. Check your available Quest slots and try again.');
     }

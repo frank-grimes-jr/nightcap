@@ -20,12 +20,15 @@ class PersonalEraPolicy(unittest.TestCase):
         check_release(self.policy, 0, 50)
 
     def test_no_unreviewed_future_release_or_cap(self):
-        for era in (-1, 2, 6, 99):
+        for era in (-1, 3, 6, 99):
             with self.subTest(era=era), self.assertRaises(ValueError):
                 check_release(self.policy, era)
         with self.assertRaises(ValueError):
             check_release(self.policy, 0, 60)
         check_release(self.policy, 1, 60)
+        check_release(self.policy, 2, 60)
+        with self.assertRaises(ValueError):
+            check_release(self.policy, 2, 65)
         with self.assertRaises(ValueError):
             check_release(self.policy, 1, 50)
         self.policy['eras'][1]['credential'] = 0
@@ -60,11 +63,12 @@ int main() {
  using namespace NightcapPersonalEra;
  for(int global=0;global<25;++global) for(int earned=0;earned<25;++earned) {
   const auto era=EffectiveEra(global,earned);
-  assert(era<=global && era<=earned && era<=1);
+  assert(era==std::min({global,earned,2}));
  }
- assert(EarnedEra(false)==0 && EarnedEra(true)==1);
+ assert(IsUnlockTask(9840) && IsUnlockTask(9841) && !IsUnlockTask(9842));
+ assert(EffectiveEra(-1,2)==0 && EffectiveEra(2,-1)==0);
  assert(EffectiveEra(0,1)==0 && EffectiveEra(1,0)==0 && EffectiveEra(1,1)==1);
- assert(LevelCap(0)==50 && LevelCap(1)==60);
+ assert(LevelCap(0)==50 && LevelCap(1)==60 && LevelCap(2)==60);
  for(const auto &row:Spells) assert(RequiredSpellEra(row.id)==0);
  for(const auto &row:AARanks) assert(RequiredAAEra(row.id)==0);
  assert(RequiredSpellEra(0)==-1 && RequiredSpellEra(999999)==-1);

@@ -20,14 +20,16 @@ def validate(policy, root=ROOT):
     if policy.get('version') != 1 or policy.get('unlock_task') != 9840:
         raise ValueError('Unsupported personal-era contract')
     eras = policy['eras']
-    if [e['era'] for e in eras] != list(range(len(eras))) or len(eras) != 2:
-        raise ValueError('Only the reviewed Classic/Kunark credential is implemented')
-    if [e['level_cap'] for e in eras] != [50, 60]:
+    if [e['era'] for e in eras] != [0, 1, 2] or [e['name'] for e in eras] != ['Classic', 'Kunark', 'Velious']:
+        raise ValueError('Only Classic, Kunark and Velious have reviewed permissions')
+    if [e['level_cap'] for e in eras] != [50, 60, 60]:
         raise ValueError('Unreviewed personal level caps')
     if (any(e.get('release_ready') is not True for e in eras)
             or eras[0]['credential'] is not None or eras[1]['credential'] != 9840
-            or eras[1].get('destination') != 'config/kunark-destination.json'):
-        raise ValueError('Missing reviewed Kunark destination or credential')
+            or eras[1].get('destination') != 'config/kunark-destination.json'
+            or eras[2]['credential'] != 9841
+            or eras[2].get('destination') != 'config/velious-destination.json'):
+        raise ValueError('Missing reviewed destination or credential')
     expected_sources = {'server-mods/code/common/spell_class_catalog.h',
                         'server-mods/code/common/nightcap_aa_policy.h',
                         'server-mods/code/common/cairnwright.h'}
@@ -65,11 +67,14 @@ def check_release(policy, era, max_level=None):
         raise ValueError('Server level cap differs from reviewed personal-era manifest')
 
 
-    if era == 1:
+    if era in (1, 2):
         import kunark_destination as target
         if policy != json.loads(CONFIG.read_bytes()):
-            raise ValueError('Unreviewed Kunark policy')
+            raise ValueError('Unreviewed personal-era policy')
         target.verify(json.loads(target.MANIFEST.read_bytes()))
+    if era == 2:
+        import velious_destination
+        velious_destination.verify(json.loads(velious_destination.MANIFEST.read_bytes()))
 
 
 def generate(policy):
@@ -78,8 +83,9 @@ def generate(policy):
              '// Manifest SHA256: ' + digest, '#pragma once', '#include <algorithm>',
              '#include <cstdint>', '#include <cstddef>', '#include <iterator>', 'namespace NightcapPersonalEra {',
              'inline constexpr int UnlockTaskId = 9840;',
-             'inline int EarnedEra(bool kunark_completed) { return kunark_completed ? 1 : 0; }',
-             'inline int EffectiveEra(int global, int earned) { return std::max(0, std::min({global, earned, 1})); }',
+             'inline constexpr int VeliousTaskId = 9841;',
+             'inline constexpr bool IsUnlockTask(int task) { return task == UnlockTaskId || task == VeliousTaskId; }',
+             'inline int EffectiveEra(int global, int earned) { return std::max(0, std::min({global, earned, 2})); }',
              'inline int LevelCap(int era) { return era >= 1 ? 60 : 50; }',
              'struct Permission { uint32_t id; int first_era; };']
     for name, field in (('Spells', 'spells'), ('AARanks', 'aa_ranks')):

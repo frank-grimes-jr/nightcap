@@ -11,9 +11,9 @@ sub quest::get_rule { die unless $_[0] eq 'Expansion:CurrentExpansion'; return $
 do shift @ARGV;
 die $@ if $@;
 for $doorid (56,57) {
-    for $era (1,2) {
-        my @active = $era==1 ? (108509,108511,108512,108513,108517) : (108050,108053,108040,108047,108043);
-        for my $set ([@active], (map { [$_] } @active), [], [108510,108048], [$era==1 ? 108053 : 108511], [$active[0]]) {
+    for $era (1,2,3) {
+        my @active = $era<=2 ? (108509,108511,108512,108513,108517) : (108050,108053,108040,108047,108043);
+        for my $set ([@active], (map { [$_] } @active), [], [108510,108048], [$era<=2 ? 108053 : 108511], [$active[0]]) {
             %up=map {$_=>1} @$set;
             @opened=();
             $messages=0;

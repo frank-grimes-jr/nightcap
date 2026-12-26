@@ -795,12 +795,12 @@ int64 Client::CalcBaseManaRegen()
 
 bool KunarkSustain::Encounter(Client *c, Mob *opponent)
 {
-	if (!c || !zone || RuleI(Expansion, CurrentExpansion) != 1 || zone->GetInstanceVersion() != 0 ||
+	if (!c || !zone || RuleI(Expansion, CurrentExpansion) < 1 || zone->GetInstanceVersion() != 0 ||
 		c->GetLevel() <= 50 || c->GetLevel() > 60 || !c->GetAggroCount()) {
 		return 0;
 	}
 	const auto area = zone->GetZoneID();
-	if (area < 86 || area > 108 || NightcapProgression::EffectiveEra(c) != 1) { return false; }
+	if (area < 86 || area > 108 || NightcapProgression::EffectiveEra(c) < 1) { return false; }
 	auto engaged = [area, c](Mob *npc) {
 		return npc && npc->IsNPC() && Raid(area, npc->GetNPCTypeID()) && npc->CheckAggro(c);
 	};

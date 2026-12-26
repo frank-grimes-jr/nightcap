@@ -109,7 +109,7 @@ constexpr int Expansion(uint32_t zone_id)
 constexpr int Band(uint32_t zone_id, int expansion, int level)
 {
 	const int era = Expansion(zone_id);
-	if (level < 1 || era < 0 || expansion < era || expansion > 1) { return -1; }
+	if (level < 1 || era < 0 || expansion < era || expansion > 2) { return -1; }
 	return level >= 55 && era == 1 ? 4 : level >= 45 ? 3 : level >= 30 ? 2 : level >= 15 ? 1 : 0;
 }
 

@@ -16,15 +16,16 @@ def native_fixture():
     save = function(manager, 'bool TaskManager::SaveClientState(')
     # The preceding active-checkpoint writer is a collaborator of this test.
     save_tail = save[save.index('\tif (!RuleB(TaskSystem, RecordCompletedTasks)'):]
-    retry = function(task, '\t\tif (client_task.task_id==NightcapPersonalEra::UnlockTaskId)')
-    guard = function(task, '\tif (info->task_id==NightcapPersonalEra::UnlockTaskId &&')
+    retry = function(task, '\t\tif (NightcapPersonalEra::IsUnlockTask(client_task.task_id))')
+    guard = function(task, '\tif (NightcapPersonalEra::IsUnlockTask(info->task_id) &&')
     final_start = task.index('\t\tif (task_complete && ((info->task_id>=9500')
     final_gate = task[final_start:task.index('\t\t// shared tasks only send update messages', final_start)]
     consume = function(progression, 'bool ConsumeIncrement(')
-    complete_gate = function(task[task.index('bool ClientTaskState::CompleteTask('):], '\tif (task_id==')
-    ledger_gate = function(task[task.index('bool ClientTaskState::RecordCompletedTaskFromLedger('):], '\tif (task_id==')
-    shared_gate = function(task[task.index('void ClientTaskState::SharedTaskIncrementDoneCount('):], '\tif (task_id==')
-    sync_gate = function(task[task.index('void ClientTaskState::SyncSharedTaskZoneClientDoneCountState('):], '\tif (p_client->GetSharedTaskId()==')
+    protected = '\tif (NightcapPersonalEra::IsUnlockTask('
+    complete_gate = function(task[task.index('bool ClientTaskState::CompleteTask('):], protected)
+    ledger_gate = function(task[task.index('bool ClientTaskState::RecordCompletedTaskFromLedger('):], protected)
+    shared_gate = function(task[task.index('void ClientTaskState::SharedTaskIncrementDoneCount('):], protected)
+    sync_gate = function(task[task.index('void ClientTaskState::SyncSharedTaskZoneClientDoneCountState('):], protected)
     return STUB + '\nnamespace NightcapProgression {\n' + consume + '\n}\n' + record + '''
 bool TaskManager::SaveClientState(Client *client, ClientTaskState *cts) {
  bool saved=checkpoint_success,completed_saved=true; int character_id=client->CharacterID();
@@ -79,7 +80,7 @@ STUB = r'''
 #include <set>
 #include <string>
 #include <vector>
-namespace NightcapPersonalEra { constexpr int UnlockTaskId=9840; }
+#include "personal_era_policy.h"
 using uint32_t=std::uint32_t;
 enum class TaskType { Quest, Shared };
 enum { ActivityCompleted=2 };
@@ -124,11 +125,11 @@ struct TaskManager {
  bool SaveClientState(Client*,ClientTaskState*);
 };
 namespace NightcapProgression {
- struct Permit {uint32_t character=0;int activity=-1;};thread_local Permit permit;
- struct ScopedPermit {Permit previous;ScopedPermit(uint32_t c,int a):previous(permit){permit={c,a};}~ScopedPermit(){permit=previous;}};
+ struct Permit {uint32_t character=0;int task=0,activity=-1;};thread_local Permit permit;
+ struct ScopedPermit {Permit previous;ScopedPermit(uint32_t c,int a,int task=9840):previous(permit){permit={c,task,a};}~ScopedPermit(){permit=previous;}};
  int invalidations=0;bool valid_task=true;
- bool ValidTask(const TaskInformation*){return valid_task;}
- bool ValidFinalHail(Client*,const Filter&filter){return filter.valid;}
+ bool ValidTask(const TaskInformation*,int){return valid_task;}
+ bool ValidFinalHail(Client*,const Filter&filter,int){return filter.valid;}
  void Invalidate(uint32_t){++invalidations;}
  bool ConsumeIncrement(Client*,int,int,int);
 }
@@ -150,6 +151,26 @@ struct ClientTaskState {
 
 class PersonalEraPersistence(unittest.TestCase):
     compile_and_run = test_multiclass_spell_access.SpellAccess.compile_and_run
+
+    def test_velious_checkpoint_history_and_cross_task_guards(self):
+        self.compile_and_run(native_fixture() + r'''
+int main(){
+ Client c; ClientTaskState s;
+ s.active.task_id=9841; s.m_active_tasks[0].task_id=9841;
+ database.completed.insert(9840);
+ { NightcapProgression::ScopedPermit wrong_task(7,0,9840);assert(s.Increment(&c,0,1)==0); }
+ { NightcapProgression::ScopedPermit right_task(7,0,9841);assert(s.Increment(&c,0,1,true)==1); }
+ assert(s.mutations==1 && !direct_complete(9841) && !direct_ledger(9841));
+ int writes=0; c.shared=9841; direct_shared(9841,writes); direct_sync(&c,writes); assert(writes==0);
+ s.RecordCompletedTask(7,task_definition,s.active);
+ database.success=false; s.Finalize(&c,1,true);
+ assert(database.completed.count(9841)==0 && s.completion_callbacks==0 && c.cancelled==0);
+ database.success=true;assert(s.Retry(&c,Filter{false})==0);
+ assert(s.Retry(&c,Filter{})==1 && c.cancelled==1 && NightcapProgression::invalidations==1);
+ assert(database.completed.count(9841)==1 && database.completed.count(9840)==1 && s.deletes==0);
+ s.RecordCompletedTask(7,task_definition,s.active); assert(s.deletes==0);
+}
+''')
 
     def test_completion_callback_waits_for_save(self):
         self.compile_and_run(native_fixture() + r'''

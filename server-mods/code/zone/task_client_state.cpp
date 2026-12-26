@@ -415,7 +415,7 @@ void ClientTaskState::RecordCompletedTask(uint32_t character_id, const TaskInfor
 {
 	// If we are only keeping one completed record per task, and the player has done
 	// the same task again, erase the previous completed entry for this task.
-	if (client_task.task_id!=NightcapPersonalEra::UnlockTaskId && RuleB(TasksSystem, KeepOneRecordPerCompletedTask))
+	if (!NightcapPersonalEra::IsUnlockTask(client_task.task_id) && RuleB(TasksSystem, KeepOneRecordPerCompletedTask))
 	{
 		size_t before = m_completed_tasks.size();
 
@@ -544,10 +544,10 @@ int ClientTaskState::UpdateTasks(Client* client, const TaskUpdateFilter& filter,
 			continue;
 		}
 
-		if (client_task.task_id==NightcapPersonalEra::UnlockTaskId) {
-			if (!NightcapProgression::ValidTask(task)) { continue; }
+		if (NightcapPersonalEra::IsUnlockTask(client_task.task_id)) {
+			if (!NightcapProgression::ValidTask(task,client_task.task_id)) { continue; }
 			// Retry a durable completion before removing its active checkpoint.
-			if (NightcapProgression::ValidFinalHail(client,filter) &&
+			if (NightcapProgression::ValidFinalHail(client,filter,client_task.task_id) &&
 				GetTaskActivityDoneCountFromTaskID(client_task.task_id,4)==1) {
 				if (!RuleB(TaskSystem,RecordCompletedTasks) || !TaskManager::Instance()->SaveClientState(client,this)) {
 					client->Message(Chat::Yellow,"Your completed journey is waiting for storage. Hail the Chronicler again to retry.");
@@ -600,8 +600,8 @@ int ClientTaskState::UpdateTasks(Client* client, const TaskUpdateFilter& filter,
 					count
 				);
 
-				int updated = client_task.task_id==NightcapPersonalEra::UnlockTaskId ?
-					NightcapProgression::IncrementFinalHail(client,task,client_task.slot,client_activity.activity_id,count,filter) :
+				int updated = NightcapPersonalEra::IsUnlockTask(client_task.task_id) ?
+					NightcapProgression::IncrementFinalHail(client,task,client_task.task_id,client_activity.activity_id,count,filter) :
 					IncrementDoneCount(client, task, client_task.slot, client_activity.activity_id, count);
 				max_updated = std::max(max_updated, updated);
 
@@ -829,8 +829,8 @@ int ClientTaskState::IncrementDoneCount(
 		count
 	);
 
-	if (info->task_id==NightcapPersonalEra::UnlockTaskId &&
-		(!NightcapProgression::ValidTask(task_data) || !RuleB(TaskSystem,RecordCompletedTasks) ||
+	if (NightcapPersonalEra::IsUnlockTask(info->task_id) &&
+		(!NightcapProgression::ValidTask(task_data,info->task_id) || !RuleB(TaskSystem,RecordCompletedTasks) ||
 		 !NightcapProgression::ConsumeIncrement(client,info->task_id,activity_id,count))) { return 0; }
 
 	int remaining = task_data->activity_information[activity_id].goal_count - info->activity[activity_id].done_count;
@@ -920,12 +920,14 @@ int ClientTaskState::IncrementDoneCount(
 		LogTasks("task_complete is [{}]", task_complete);
 		// Campaign completion must be durable before removing its active checkpoint.
 		// Failed native writes retain the dirty task/history for an idempotent retry.
-		if (task_complete && ((info->task_id>=9500 && info->task_id<=9515) || info->task_id==NightcapPersonalEra::UnlockTaskId) &&
+		if (task_complete && ((info->task_id>=9500 && info->task_id<=9515) || NightcapPersonalEra::IsUnlockTask(info->task_id)) &&
 			!TaskManager::Instance()->SaveClientState(client,this)) {
-			client->Message(Chat::Yellow,"Your journal completion is waiting for storage. Keep this task; speak with the company again to retry.");
+			client->Message(Chat::Yellow,NightcapPersonalEra::IsUnlockTask(info->task_id) ?
+				"Your journey is waiting for storage. Keep the quest and hail the Chronicler again." :
+				"Your journal completion is waiting for storage. Keep this task and speak with the company again.");
 			return count;
 		}
-		if (task_complete && info->task_id==NightcapPersonalEra::UnlockTaskId) { NightcapProgression::Invalidate(client->CharacterID()); }
+		if (task_complete && NightcapPersonalEra::IsUnlockTask(info->task_id)) { NightcapProgression::Invalidate(client->CharacterID()); }
 		// shared tasks only send update messages on activity completion
 		if (task_data->type == TaskType::Shared) {
 			client->MessageString(Chat::DefaultText, TASK_UPDATED, task_data->title.c_str());
@@ -1418,7 +1420,7 @@ void ClientTaskState::ResetTaskActivity(Client *client, int task_id, int activit
 
 bool ClientTaskState::RecordCompletedTaskFromLedger(Client *client, int task_id, int completed_time)
 {
-	if (task_id==NightcapPersonalEra::UnlockTaskId) { return false; }
+	if (NightcapPersonalEra::IsUnlockTask(task_id)) { return false; }
 	const auto task = TaskManager::Instance()->GetTaskData(task_id);
 	if (!client || !task || task->type != TaskType::Quest || completed_time <= 0 ||
 		!RuleB(TaskSystem, RecordCompletedTasks)) { return false; }
@@ -1469,7 +1471,7 @@ bool ClientTaskState::RecordCompletedTaskFromLedger(Client *client, int task_id,
 
 bool ClientTaskState::CompleteTask(Client *c, uint32 task_id)
 {
-	if (task_id==NightcapPersonalEra::UnlockTaskId) { return false; }
+	if (NightcapPersonalEra::IsUnlockTask(task_id)) { return false; }
 	const auto task_data = TaskManager::Instance()->GetTaskData(task_id);
 	if (!task_data) {
 		return false;
@@ -2086,6 +2088,15 @@ void ClientTaskState::AcceptNewTask(
 		return;
 	}
 
+	if (NightcapPersonalEra::IsUnlockTask(task_id) &&
+		(!RuleB(TaskSystem,RecordCompletedTasks) || !NightcapProgression::ValidTask(task,task_id) ||
+		 !NightcapProgression::AtChronicler(client,entity_list.GetNPCByID(npc_entity_id),task_id))) {
+		client->Message(Chat::Yellow,task_id==NightcapPersonalEra::VeliousTaskId ?
+			"Visit the Ancient Chronicler at level 60 after completing The Road to Kunark." :
+			"Visit the Ancient Chronicler in East Commonlands at level 50.");
+		return;
+	}
+
 	// shared task
 	// intercept and pass to world first before processing normally
 	if (!client->m_requesting_shared_task && task->type == TaskType::Shared) {
@@ -2349,7 +2360,7 @@ void ClientTaskState::SharedTaskIncrementDoneCount(
 	bool ignore_quest_update
 )
 {
-	if (task_id==NightcapPersonalEra::UnlockTaskId) { return; }
+	if (NightcapPersonalEra::IsUnlockTask(task_id)) { return; }
 	const auto t = TaskManager::Instance()->GetTaskData(task_id);
 
 	auto info = GetClientTaskInfo(t->type, TASKSLOTSHAREDTASK);
@@ -2537,7 +2548,7 @@ void ClientTaskState::SyncSharedTaskZoneClientDoneCountState(
 	uint32 done_count
 )
 {
-	if (p_client->GetSharedTaskId()==NightcapPersonalEra::UnlockTaskId) { return; }
+	if (NightcapPersonalEra::IsUnlockTask(p_client->GetSharedTaskId())) { return; }
 	for (auto &e : entity_list.GetClientList()) {
 		auto c = e.second;
 		if (c->GetSharedTaskId() == p_client->GetSharedTaskId()) {

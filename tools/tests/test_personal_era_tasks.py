@@ -36,6 +36,39 @@ class TaskContract(unittest.TestCase):
             with self.subTest(table=table), self.assertRaises(ValueError):
                 p.plan(before)
 
+    def test_velious_journal_is_separate_and_unrewarded(self):
+        with self.assertRaises(ValueError):
+            p.plan(self.before, 9841)
+        self.before['scopes'] = p.scopes_for(9841)
+        after = p.plan(self.before, 9841)
+        task = after['rows']['tasks'][0]
+        self.assertEqual([task[k] for k in ('id','title','type','min_level','max_level','repeatable')],
+                         ['9841','The Road to Velious','2','60','0','0'])
+        self.assertTrue(all(task[k] == '0' for k in ('cash_reward','exp_reward','reward_points','faction_reward')))
+        self.assertEqual(task['reward_id_list'], '')
+        rows = after['rows']['task_activities']
+        self.assertEqual([r['npc_match_list'] for r in rows], ['102112','89154','105153','86014|91093','999220'])
+        self.assertEqual([r['zones'] for r in rows], ['102','89','105','86;91','22'])
+        self.assertEqual([r['step'] for r in rows], ['0']*4+['1'])
+        self.assertEqual([r['activitytype'] for r in rows], ['2']*4+['4'])
+        self.assertTrue(all(r['taskid']=='9841' and r['goalcount']=='1' and r['optional']=='0' for r in rows))
+        forward = p.migration(self.before, after, 9841)
+        rollback = p.migration(after, self.before, 9841)
+        self.assertNotIn('9840', forward + rollback)
+        self.assertEqual(forward.count('INSERT INTO `'), 6)
+        self.assertNotIn('DELETE FROM', forward)
+        self.assertNotIn('npc_types', forward + rollback)
+        for table, column in p.REFERENCES.items():
+            for sql in [forward, rollback]:
+                self.assertIn(f'FROM `{table}` WHERE `{column}`=9841 FOR UPDATE', sql)
+            before = copy.deepcopy(self.before)
+            before['counts'][table] = 1
+            with self.assertRaises(ValueError):
+                p.plan(before, 9841)
+        after['rows']['tasks'][0]['id'] = '9840'
+        with self.assertRaises(ValueError):
+            p.migration(self.before, after, 9841)
+
     def test_content_collision_and_partial_refuse(self):
         for table in p.SCOPES:
             before = copy.deepcopy(self.before)
