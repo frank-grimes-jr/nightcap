@@ -59,7 +59,7 @@ def article():
              'For updates by date, see the <a href="recent-changes.html">Change Log</a>.</p>')
     return dict(slug='changes', title='Changes', category='Getting started', status='Reference',
                 updated=DATE, keywords=keywords,
-                summary='How Nightcap differs from standard RoF2, from your first class choice to Kunark raids.',
+                summary='How Nightcap differs from standard RoF2, from your first class choice to Velious.',
                 body=intro + ''.join(index + sections),
                 sources=['wiki/changes/topics.json', 'docs/ops/wiki-changes.md'] +
                         ['wiki/catalog.py' if slug == 'zones' else 'wiki/cultural_guide.py' if slug == 'cultural-armor' else 'wiki/articles/' + slug + '.json'

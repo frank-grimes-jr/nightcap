@@ -163,6 +163,8 @@
     "Expansion access": [
       ["Raid recovery", "kunark-raids#combat", "Your worn stats supply mana recovery and casting bonuses.", "Against listed Kunark bosses, five qualifying pieces give 25 mana per tick and up to ten percentage points of Channeling. Movement can still interrupt you."],
       ["Raid mana costs", "kunark-raids#combat", "A spell’s cost depends on its normal focus effects.", "Each eligible piece saves 3% on listed self-heals and cures or 5% on selected damage spells. Remedy saves another fifth below 35% HP."],
+      ["Kunark to Velious", "velious", "Expansion access usually follows the server release.", "At level 60, complete The Road to Velious on each character. Track four objectives in the Quest window and hail the Ancient Chronicler again."],
+      ["Velious spells", "velious#spells", "Spells can come from merchants, quests and drops.", "Earn Velious access to open more tunnel stock. Other spells still require quests or drops."],
       ["Classic to Kunark", "personal-progression", "The RoF2 client supports many expansions.", "Each character starts in Classic with a level 50 cap. Accept The Road to Kunark before the boss kills. Hail the Chronicler again to unlock levels 51–60."],
       ["Four objectives", "personal-progression#road-to-kunark", "These boss kills usually give loot without opening an expansion.", "Defeat Nagafen, Vox, public Master Yael and either Innoruuk or Cazic-Thule. Stay alive within 200 units. Eligible Raid credit counts except for Yael. Grind kills never count."],
       ["Class merchants", "kunark-classes#kunark-vendors", "You visit merchants in different zones to find new spells.", "After the final hail, reopen the tunnel merchants. The 16 class merchants offer 210 additional entries across spells, songs and disciplines."],
@@ -173,7 +175,7 @@
     "Dungeons and raids": [
       ["High Keep faction", "dungeon-modes#recovery", "Fighting guards can damage your standing.", "The rescue Raid uses a temporary alarm without permanent faction loss. Public High Keep and Grind keep their own faction rules."],
       ["Old private runs", "dungeon-modes#recovery", "An existing instance can keep you tied to one run.", "If an old instance hides Raid and Grind, confirm departure with the Keeper. Choose a new mode after leaving."],
-      ["Private runs", "dungeon-modes", "Many Classic and Kunark camps are shared.", "Hail an Instance Keeper for Raid or Grind in 21 Classic and 10 Kunark dungeons. Runs last up to 12 hours. Check #instances for timers."],
+      ["Private runs", "dungeon-modes", "Many Classic and Kunark camps are shared.", "Hail an Instance Keeper for Raid or Grind in 21 Classic, 10 Kunark and six Velious dungeons. Runs last up to 12 hours. Check #instances for timers."],
       ["Raid", "dungeon-modes#modes", "Defeated enemies usually return on a timer.", "Enemies keep normal health and damage but stay dead. Clear the required minibosses to unlock the final boss. Personal completion gives 90% Polished or 10% Ascended."],
       ["Grind", "dungeon-modes#kunark-runs", "A normal camp has no personal Keeper checklist.", "Enemies respawn. All objectives are available from the start. Complete your own checklist for a Normal item. Bosses keep their ordinary drops."],
       ["High Keep", "dungeon-modes#highkeep-rescue", "The public keep has no Keeper rescue objective.", "In Raid, hail the Gate Sergeant. Defeat four bosses and lead Osargen out. Target him directly to heal him during the escort."],
@@ -202,7 +204,7 @@
     ],
     "Titles and faction": [
       ["Earned titles", "titles#using-titles", "The Titles window lists your earned titles.", "Kills, bosses, full Raid clears, skill mastery and stories unlock cosmetic titles automatically. Use #titles to check requirements. A prefix also unlocks its matching suffix."],
-      ["Exploration", "waypoints", "Knowledge of a route is usually its own reward.", "Find the original 74 destinations for Explorer and all 26 Kunark destinations for Kunark Pathfinder. Each character earns these separately."],
+      ["Exploration", "waypoints", "Knowledge of a route is usually its own reward.", "Find the original 74 destinations for Explorer and all 26 Kunark destinations for Kunark Pathfinder. Find 19 more for Velious Pathfinder. Each character earns these separately."],
       ["Relic Hunts", "equipment#relic-hunts", "Collecting click items gives no permanent journal credit.", "Refresh Clickies to record discoveries. Find three items per set for eight suffixes. Keep your items. Unlock Kunark to see the second trail."],
       ["Faction standings", "commands#factions", "Consider gives a general reaction.", "Use #factions to see numbers and bars, search by name or check your target. In Kunark, eligible goblin kills give 5 Brood standing and cost 5 goblin standing."],
       ["Slayer credit", "titles#kill-credit", "Kill rewards can depend on who lands the final blow.", "Stay alive within 200 units for shared credit on eligible natural spawns. Gray enemies do not count. Pet kills can count for the owner."],

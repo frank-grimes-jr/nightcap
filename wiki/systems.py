@@ -67,7 +67,7 @@ TOPICS = [
      'Use Nightcap Recall to return to the East Commonlands tunnel from level 1. Your bind point stays the same.',
      'travel:recall,waypoint-travel,saved-npc-home', 'travel waypoints tunnel'),
     ('raids','Raid progression','Adventuring',
-     'Choose Raid for boss objectives. Grind enemies respawn. Grind kills give no credit for The Road to Kunark.',
+     'Choose Raid for boss objectives. Grind enemies respawn. Grind kills give no credit for either expansion quest.',
      'dungeon-modes:modes,credit,rewards,recovery combat:death-touch,finishing-attacks',
      'personal-progression classic-raid-augments kunark-raids dungeon-modes'),
 ]
@@ -76,7 +76,7 @@ GROUPS = [
     ('Equipment and crafting','augments type-7-augments cultural-armor item-training item-upgrades equipment-quality heroic-stats ornaments equipment tradeskills'),
     ('Dungeons and adventures','zone-hunt dungeon-modes raids raid-trophies classic-raid-augments adventure-journal ascension camil-vigil ashen-compact'),
     ('Travel and services','tunnel recall waypoints travel trading inventory advanced-loot commands launcher'),
-    ('Classic to Kunark','personal-progression kunark kunark-classes kunark-travel kunark-epics kunark-equipment kunark-raids kunark-archaeologist'),
+    ('Classic to Velious','personal-progression velious kunark kunark-classes kunark-travel kunark-epics kunark-equipment kunark-raids kunark-archaeologist'),
 ]
 NAV = [('index','Start here'),('systems','Systems'),('augments','Augments'),
        ('cultural-armor','Cultural armor'),('search','Database'),('recent-changes','Updates')]
