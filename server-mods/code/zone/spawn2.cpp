@@ -1,6 +1,7 @@
 #include "common/rulesys.h"
 #include "zone/dungeon_service.h"
 #include "zone/kunark_hole_zone.h"
+#include "zone/velious_kael.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2002 EQEMu Development Team (http://eqemu.org)
 
@@ -586,6 +587,21 @@ bool ZoneDatabase::PopulateZoneSpawnList(uint32 zoneid, LinkedList<Spawn2*> &spa
 		)
 	);
 
+	if (VeliousKael::Stock(zoneid, zone->GetInstanceID())) {
+		if (version || RuleI(Expansion, CurrentExpansion) != 2 || NightcapDungeon::Managed()) { return false; }
+		auto owner = database.QueryDatabase(
+			"SELECT 1 FROM instance_list WHERE id=30113 AND zone=113 AND version=0 "
+			"AND is_global=1 AND never_expires=1 AND BINARY notes='nightcap-velious-kael'");
+		if (!owner.Success() || owner.RowCount() != 1) { return false; }
+		// Only the separately reserved city sees the stock rows hidden by the
+		// Compact. The normal group, entry, timer and saved-state paths still apply.
+		spawns = Spawn2Repository::GetWhere(content_db, VeliousKael::StockCriteria);
+		if (spawns.size() != 243) { return false; }
+		for (const auto &s : spawns) {
+			if (!s.spawngroupID && s.id == 250501) { continue; } // Empty stock placeholder.
+			if (!zone->spawn_group_list.GetSpawnGroup(s.spawngroupID)) { return false; }
+		}
+	}
 	NightcapDungeon::PrivateSpawns(spawns);
 	if (KunarkHole::Enabled(zone)) {
 		for (const auto &pool : KunarkHole::Pools) {

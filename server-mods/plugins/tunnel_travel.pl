@@ -4,10 +4,8 @@ use warnings;
 # Recheck on every hail and selection, including typed or saved saylinks.
 sub tunnel_travel_era {
     my ($client)=@_;
-    my $era=quest::get_rule('Expansion:CurrentExpansion');
-    return undef unless defined $era && $era =~ /\A\d+\z/ && $era<=30;
-    return 0 unless $era && plugin::personal_era_completed($client->CharacterID());
-    return $era;
+    # The release ceiling alone is not a credential for later destinations.
+    return plugin::personal_era_effective($client->CharacterID());
 }
 
 sub tunnel_travel_hail {

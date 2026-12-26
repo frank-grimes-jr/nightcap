@@ -45,7 +45,9 @@ RINGS=[
     dict(zone='greatdivide',label='Great Divide',era=2,spell=1438,x=3651,y=-3766,z=-237),
     dict(zone='wakening',label='Wakening Lands',era=2,spell=1398,x=-3032,y=-3040,z=28),
     dict(zone='cobaltscar',label='Cobalt Scar',era=2,spell=1440,x=-1634,y=-1065,z=299),
-    dict(zone='qrg',label='Surefall Glade',era=2,spell=2020,x=-391,y=-209,z=9),
+    # The PEQ spell heights are 14.44 and 8 units above these floors.
+    dict(zone='stonebrunt',label='Stonebrunt Mountains',era=2,spell=3792,x=673,y=-4531,z=-10),
+    dict(zone='qrg',label='Surefall Glade',era=2,spell=2020,x=-391,y=-209,z=5),
     dict(zone='grimling',label='Grimling Forest',era=3,spell=2419,x=-1170,y=-690,z=13),
     dict(zone='twilight',label='Twilight Sea',era=3,spell=2424,x=-125,y=-656,z=-22),
     dict(zone='dawnshroud',label='Dawnshroud Peaks',era=3,spell=2429,x=-996,y=325,z=121),

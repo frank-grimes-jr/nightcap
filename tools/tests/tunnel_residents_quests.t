@@ -8,7 +8,11 @@ our $root=shift @ARGV or die 'Expected server-mods root';
     do "$main::root/plugins/tunnel_chatter.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_resident_data.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_residents.pl" or die $@ || $!;
-    sub personal_era_completed { $_[0]==42 }
+    sub personal_era_effective {
+        die unless $_[0]==42;
+        my $era=quest::get_rule('Expansion:CurrentExpansion');
+        return defined $era && $era =~ /\A[012]\z/ ? $era : undef;
+    }
     package quest;
     our $era=0;
     our $lavastorm_ready='1';

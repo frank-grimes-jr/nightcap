@@ -19,5 +19,12 @@ sub tunnel_spire_catalog { return [
     {zone=>'dreadlands',zone_id=>86,label=>'Dreadlands',era=>1,min_level=>0,x=>9658,y=>3047,z=>1052,heading=>249},
     {zone=>'skyfire',zone_id=>91,label=>'Skyfire Mountains',era=>1,min_level=>0,x=>787,y=>-3097,z=>-158,heading=>372},
     {zone=>'emeraldjungle',zone_id=>94,label=>'Emerald Jungle',era=>1,min_level=>0,x=>3504,y=>-1259,z=>-341,heading=>431},
+    # Portal spells 1418, 1423, 1399, 1425 and 3793. The last landing uses
+    # terrain height plus 4.44 to avoid the original fourteen-unit drop.
+    {zone=>'iceclad',zone_id=>110,label=>'Iceclad Ocean',era=>2,min_level=>0,x=>4925,y=>-630,z=>113,heading=>425},
+    {zone=>'greatdivide',zone_id=>118,label=>'Great Divide',era=>2,min_level=>0,x=>3651,y=>-3766,z=>-237,heading=>255},
+    {zone=>'wakening',zone_id=>119,label=>'Wakening Lands',era=>2,min_level=>0,x=>-3032,y=>-3040,z=>28,heading=>85},
+    {zone=>'cobaltscar',zone_id=>117,label=>'Cobalt Scar',era=>2,min_level=>0,x=>-1634,y=>-1065,z=>299,heading=>116},
+    {zone=>'stonebrunt',zone_id=>100,label=>'Stonebrunt Mountains',era=>2,min_level=>0,x=>673,y=>-4531,z=>-10,heading=>47},
 ]; }
 1;

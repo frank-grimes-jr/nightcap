@@ -4,6 +4,11 @@ use Test::More;
 our $root=shift @ARGV or die 'Expected server-mods root';
 {
     package plugin;
+    sub personal_era_effective {
+        die unless $_[0]==42;
+        my $era=quest::get_rule('Expansion:CurrentExpansion');
+        return defined $era && $era =~ /\A[012]\z/ ? $era : undef;
+    }
     do "$main::root/plugins/tunnel_travel.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_spire_data.pl" or die $@ || $!;
     do "$main::root/plugins/tunnel_spires.pl" or die $@ || $!;
@@ -17,6 +22,7 @@ our $root=shift @ARGV or die 'Expected server-mods root';
     sub GetX { 0 } sub GetY { 0 } sub GetZ { 0 }
     sub ReturnHandinItems { $_[0]->{returned}++ }
     package SpireClient;
+    sub CharacterID { 42 }
     sub GetZoneID { $_[0]->{zone}//22 } sub GetInstanceID { $_[0]->{instance}//0 }
     sub GetX { $_[0]->{x}//0 } sub GetY { 0 } sub GetZ { 0 }
     sub GetLevel { $_[0]->{level}//50 } sub GetHP { $_[0]->{hp}//100 }
