@@ -1,5 +1,7 @@
 # The Road to Velious
 
+[Regular OVH activation and owner QA status](release.md) supersede the pre-release installation status below.
+
 December 26, 2026. Candidate for in-game QA. This is a personal, nonrepeatable
 Quest in the native Quest window. The Adventure Journal campaign and its
 Last Lantern ending remain separate. There is no item, spell, XP, faction,

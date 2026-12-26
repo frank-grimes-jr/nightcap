@@ -1,5 +1,7 @@
 # Velious instances and exploration
 
+[Regular OVH activation and owner QA status](release.md) supersede the pre-release installation status below.
+
 December 26, 2026 candidate. Local content reads and private fixture tests do not establish deployment or owner gameplay acceptance.
 
 ## Content and boundaries

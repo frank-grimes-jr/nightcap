@@ -1,10 +1,9 @@
 # Earned Velious
 
-December 26, 2026. Source candidate for the regular world based on
-`20590216c`. [Player route and installation](../velious/README.md) and
-[decision record](../adr/0096-earned-velious.md). No release to main,
-game installation, client change, website publication or owner acceptance
-is recorded here. Leave the separate Single Class world unchanged.
+December 26, 2026. [Regular OVH activation](../velious/release.md) verified
+at `8f95c6420` over `20590216c`. See the [player route](../velious/README.md)
+and [decision record](../adr/0096-earned-velious.md). The client and separate
+Single Class world were unchanged. Player QA and guide publication are open.
 
 ## What changed
 

@@ -1,5 +1,7 @@
 # Earned Velious spells and East Commonlands stock
 
+[Regular OVH activation and owner QA status](release.md) supersede the pre-release installation status below.
+
 December 26, 2026. Candidate for private QA. No shared installation or player acceptance.
 
 ## What unlocks

@@ -1,3 +1,11 @@
+## December 26, 2026 - Earned Velious live on regular OVH
+
+Main `8f95c6420` and the [paired release](docs/velious/release.md) activate
+expansion 2 with earned character access, public Phara Dar, 30 additional
+tunnel offers, six Keepers, 19 crystals and shared Kael. No NPC combat,
+client, LocalDev or Single Class changes. Verify the Quest window and
+physical encounters during owner QA. Retain earned data on recovery.
+
 ## December 26, 2026 - Velious production pairing
 
 OVH has a Reliquary title at 995503/102. Reserve 995701/113 for Velious

@@ -1,9 +1,9 @@
 # The Road to Velious
 
-December 26, 2026. Source candidate for the regular Nightcap world. No
-shared data, server, launcher or public website has been changed by this work.
-The separate Single Class world keeps its own data and deployment decision.
-Native client, encounter balance and player acceptance remain open.
+December 26, 2026. [Live on regular OVH for owner QA](release.md).
+Use the existing launcher and a normal account on Nightcap. The separate
+Single Class world, LocalDev and client channel were unchanged. Public
+guide publication, native client and encounter balance checks remain open.
 
 ## Play the unlock
 

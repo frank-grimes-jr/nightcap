@@ -1,12 +1,13 @@
-## December 26, 2026 - Earned Velious candidate
+## December 26, 2026 - Earned Velious live for QA
 
 [The Road to Velious](velious/README.md) adds task 9841, paired spells
 and stock, travel, Keepers, exploration and a separate shared Kael city.
 Level 60 and completed 9840 remain prerequisites. The first four objectives
 unlock public Phara Dar, followed by the Chronicler hail. The five-guardian
-seal stays intact. No Raid completion is required. Source and isolated
-checks only. Server installation, guide publication and in-game QA are
-pending. Preserve all existing NPC health and abilities through owner QA.
+seal stays intact. No Raid completion is required. [Regular OVH](velious/release.md)
+and the paired main revision are verified. All pre-existing NPC definitions
+and ability tables matched. No client update. Public guide publication and
+owner gameplay and balance QA remain open.
 
 ## December 26, 2026 - Tessa Farcoin live for owner QA
 
