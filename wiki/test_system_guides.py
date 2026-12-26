@@ -12,6 +12,15 @@ class GuideTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pages = {a['slug']:a for a in build.load_articles()}
 
+    def test_velious_final_objective_and_seal(self):
+        guide = self.pages['velious']['body']
+        self.assertLess(guide.index('Talendor'), guide.index('id="phara-dar"'))
+        self.assertLess(guide.index('Defeat Phara Dar'), guide.index('hail the Ancient Chronicler again'))
+        self.assertIn('Grind kills do not count', guide)
+        self.assertIn('kunark-raids.html#seal', guide)
+        self.assertIn('velious.html#phara-dar', self.pages['kunark-raids']['body'])
+        self.assertIn('then defeat Phara Dar', self.pages['changes']['body'])
+
     def test_systems_explain_before_instructing(self):
         self.assertEqual(len(systems.START), len(systems.TOPICS))
         for slug,*_ in systems.TOPICS:
