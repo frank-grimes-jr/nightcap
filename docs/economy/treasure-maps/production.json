@@ -1,0 +1,110 @@
+{
+  "revision": "d28945d0ea0fdf50ddf54cc894f327b721f6f9a9",
+  "source": "e02679af6c4fd6e412ece80654766d0f62daba0c",
+  "release": "gilded-court-20261226-v1",
+  "previous": "dock-translocators-20261226-v1",
+  "operator_sha256": "6758cbd249fa5e7bb281c10ad7185512fc04de5f44ae61a75837bd2d003e4be1",
+  "image": "sha256:cf435556f99dfb2e0d8a1a34bf731e1a90d2c20d4e56433a82ebaedba7b3d9b5",
+  "base": "sha256:761cc65569b5571f1cf06577ff994f43dbe5be79e906cd63f4383adac0457c35",
+  "binaries": {
+    "zone": "4472e24fa460281e83675cc6effcfb07290cb27bd49cd90563f420e3c0123265",
+    "world": "d047ba978a852a7bf29bd149b63d0fdc3afd66cc3f53ab8e7f0081111c051ec0",
+    "shared_memory": "8a9d279e7f194b5e2c2519f5579016c16d514924aa45702ef9a53c36b14e7878",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "previous_zone": "2dce54d18e8fc88e3174269cb9819a4267cc1d6148b92a1325f3591c2d2d7589",
+  "item_cache": "cfde95ab1c500784dffd3a582808db3667e878bc683f26f502713bf09ecd3238",
+  "spell_cache": "57d982c118a12af37b474c4a79074f88f41465ad79fbe18adb557b142497f063",
+  "backup_sha256": "1a2b422e4fa7a29e6e047b52ac1feb4527e65a51f4f9298aa303b9028f5e00e5",
+  "backup_bytes": 71401967,
+  "protected_groups": 49,
+  "saved": {
+    "before": 8561,
+    "after": 8561,
+    "expired": 0
+  },
+  "workers": 15,
+  "zones": 12,
+  "market_before": 248,
+  "market_after": 249,
+  "started": "2026-12-26T21:26:07.427731+00:00",
+  "errors": 0,
+  "players_at_stop": 0,
+  "uninterrupted": [
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "client": 2026122601,
+  "channel_sha256": "3293215ad48c29a213ebb398cf6d6be91e2657a8ea9dcad55902dc131bb36152",
+  "channel_before": "755860295b0ee7e74be79ef42fcda7b88c26f1e123e515e83bbb7ffe750664de",
+  "court": 10,
+  "placements": 18,
+  "guardians": 3,
+  "scripts": 10,
+  "command_access": 0,
+  "verified": "2026-12-26T21:28:54.556158+00:00",
+  "free_mib": [
+    2221,
+    7947
+  ],
+  "health": true,
+  "gateway_running": true,
+  "live": "2026-12-26T21:29:14.197534+00:00",
+  "rechecked": "2026-12-26T21:30:11.238293+00:00",
+  "sales": {
+    "time": "2026-12-26T21:29:02.328752+00:00",
+    "sales": 1,
+    "changed": 1,
+    "revision": 2026122601
+  },
+  "market_now": 249,
+  "upgrade": {
+    "files": 152,
+    "added": "ecommons_obj.s3d",
+    "unchanged": 151,
+    "channel": "3293215ad48c29a213ebb398cf6d6be91e2657a8ea9dcad55902dc131bb36152"
+  },
+  "wiki": {
+    "treasure_maps": true,
+    "translocators": 6,
+    "release": "20261226-gilded-court-v2",
+    "captured": "2026-12-26T21:20:00.273338+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-26T21:31:37.114914+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "wiki_origin": {
+    "result": "PASS",
+    "release": "20261226-gilded-court-v2",
+    "previous_release": "20261226-dock-crossings-v2",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-26T21:31:01.568451+00:00",
+    "library_timer": true,
+    "loot_timer": true,
+    "captured": "2026-12-26T21:20:00.273338+00:00"
+  },
+  "changed_pages": [
+    "changes.html",
+    "commands.html",
+    "features.html",
+    "index.html",
+    "recent-changes.html",
+    "search-index.json",
+    "tunnel.html"
+  ],
+  "player_acceptance": "pending"
+}

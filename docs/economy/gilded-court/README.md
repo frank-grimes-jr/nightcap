@@ -1,7 +1,8 @@
 # The Gilded Court
 
-December 26, 2026. QA release candidate based on 348b9fe51. No installed client,
-LocalDev runtime, OVH, signed manifest, player balances or public guide changes.
+**Live for owner QA on December 26.** Signed game 2026122601 and the
+paired server are active. Map sales are open. Connected gameplay and
+balance acceptance remain pending. See the [release and recovery record](../treasure-maps/release.md).
 
 ![Blender preview of the ten specialists and the treasure court](court.png)
 
@@ -23,7 +24,7 @@ displays, two standards, a runner and the gold seal use 18 static door records.
 | Marro Keystone, Brynn Silkrein, Hob Saffron | Guildmaster, Stablemaster, Provisioner |
 
 Hail Tessa for [treasure maps](../treasure-maps/README.md). Her script requires
-the matching zone binary, map ledger and guardians. New sales start closed.
+the matching zone binary, map ledger and guardians. The installation starts with sales closed. The live switch is on.
 The other nine specialists provide dialogue and directions. All ten return
 hand-ins and carry no merchant stock. The existing Chronicler, Keeper,
 banking and tradeskills remain separate.
@@ -47,7 +48,7 @@ Blender 5.2 can regenerate court.png with -b --factory-startup -P render_gilded_
 * gilded_archive.build takes bytes of the pinned ecommons_obj.s3d. It adds
   five original actor definitions and a palette bitmap in memory. Existing
   fragments, actor names and all unrelated archive entries are preserved.
-  The 8 KiB reader passed. Candidate SHA-256 on this build was
+  The 8 KiB reader passed. The signed archive SHA-256 is
   0d129a329ec6283e50b8080b7c6c7e8a8fb4a3d340fe28991b3f1e2a8ccc7c4a.
   Test all 36,360 placed triangles in native RoF2 for alignment, palette,
   collision, visibility, frame time, clickable props and nameplate occlusion.
@@ -62,19 +63,10 @@ ecommons_obj.s3d and rejects a different digest before signing. The asset
 generator accepts the original archive or the identical reviewed result.
 Keep the generated archive private and outside Git.
 
-Before signing, verify both live signed channels and the current release
-inventory. Add the following feature to the next dated entry in
-eq-launcher/patch-notes.json, preserving every earlier entry, and include
-the history with nightcap-package -patch-notes patch-notes.json.
-
-> Find the Gilded Court south of the East Commonlands tunnel traders.
-> Hail Tessa Farcoin to buy a treasure map, then use #treasure to track
-> the cache and challenge its guardian.
-
-Retain the current signed files including all intervening spell and model
-updates. Compare the complete manifest against the verified active channel.
-This feature adds ecommons_obj.s3d. Stop on any unexpected asset change.
-No release counter has been allocated in this source change.
+Signed game 2026122601 adds ecommons_obj.s3d to the 151 retained files.
+Keep the [patch history](../../../eq-launcher/patch-notes.json) with the
+signed package. On any correction verify both current channels and use a
+higher release number. Check every asset against the active inventory.
 
 ## Release and recovery
 
@@ -104,12 +96,9 @@ No release counter has been allocated in this source change.
    hand-in returns with disposable inventory, campfire, workshop, routes,
    bankers and existing trader interactions. No player QA recorded.
 
-## Guide review
+## Player documentation
 
-Reviewed the 86 article sources on wiki directory branch dc8fdf52f and the
-NPC directory routing. The refresh check against origin/main with local work
-flags this candidate and unrelated pending work. Keep the public guide and
-review ledger unchanged while offline. Upon activation add the court and
-directions to Tunnel, refresh NPCs by zone and include a dated Change Log
-entry. Coordinate the map guide and command updates with activation of
-Tessa's sales. The other nine services are still proposals.
+The [published guide](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
+covers directions, prices, commands and claims. Only Tessa sells a service.
+Keep the guardians out of ordinary loot tables. Refresh the separate NPC
+directory preview from installed data before publishing that preview.
