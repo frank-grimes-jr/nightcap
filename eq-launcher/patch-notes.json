@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026122601,
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Find the Gilded Court south of the East Commonlands tunnel traders. Hail Tessa Farcoin to buy a map, then use #treasure to track the cache and challenge its guardian."
+      }
+    ]
+  },
+  {
     "release": 2026122301,
     "date": "2026-12-23",
     "changes": [
