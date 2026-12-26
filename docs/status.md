@@ -1,3 +1,11 @@
+## December 26, 2026 - Earned Velious candidate
+
+[The Road to Velious](velious/README.md) adds task 9841, paired spells
+and stock, travel, Keepers, exploration and a separate shared Kael city.
+Level 60 and completed 9840 remain prerequisites. Source and isolated
+checks only. Server installation, guide publication and in-game QA are
+pending. Preserve all existing NPC health and abilities through owner QA.
+
 ## December 26, 2026 - Dock translocators live for QA
 
 [OVH and wiki verification](ops/translocators-live.json) passed on

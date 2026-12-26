@@ -74,6 +74,16 @@ All commands run from `akk-stack/`:
 
 ## Domain knowledge
 
+- **Earned Velious candidate, December 26.** Use [the release checklist](docs/velious/README.md)
+  and `python -B tools/personal_era_policy.py --check --era 2 --max-level 60`.
+  The server ceiling and both final task records (9840 then 9841) govern
+  access. Keep the level-50 Kael foyer and managed Compact separate from
+  shared city 30113. Use the same protected city filter for groups, fresh
+  placements and missing saved spawns. Never enable the global stock flag.
+  No NPC health or ability changes before owner in-game QA. Keep current
+  progress, the two task IDs, all journal indices and original Peak roster.
+  No gameplay or website activation is implied.
+
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across
  48zones, preserving other door fields and all player/keyring data. Future content

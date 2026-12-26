@@ -1,3 +1,18 @@
+## December 26, 2026 - Earned Velious candidate
+
+The Ancient Chronicler offers **The Road to Velious** (9841) to level-60
+characters with earned Kunark. Four journal objectives and a final public
+hail unlock expansion 2 per character. Keep both completed credentials,
+the level-60 ceiling and existing AA policy. Add 77 class assignments,
+30 tunnel offers, North Ro travel, 19 waypoint discoveries and six Keeper
+dungeons. Shared Kael uses reserved instance 30113 so the original foyer
+and private Ashen Compact remain intact. Preserve Peak guardians, Kunark
+player sustain and prior Type 7 sources when the server ceiling rises.
+
+No NPC health or ability tuning, automatic unlock, client publication or
+server activation. Pair compiled zone, quest files, guarded content and
+declarative era. [Installation, recovery and owner QA](docs/velious/README.md).
+
 ## December 26, 2026 - Nightcap - Single Class (activation pending)
 
 The second world uses the same private login and separate characters.
