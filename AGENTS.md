@@ -500,6 +500,12 @@ claims about live state).
 
 ### Branch flow
 
+**December 26 dock repair exception.** The owner authorized main, OVH
+live QA and the dock guide for fd96f64c9. Preserve the two Timorous Deep
+landings, earned Kunark access and existing stock quest files. Scope,
+recovery and in-game checks are in `docs/ops/translocators.md`.
+This release excludes Gilded Court gameplay and unrelated wiki previews.
+
 **November 7 advanced-loot repair exception:** the owner explicitly approved
 main promotion and publication of signed client2026110605 for live QA. Scope is
 the loot auto-open/search repairs,32px icons and main-window Inspect, with matched

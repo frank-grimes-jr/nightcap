@@ -1,3 +1,10 @@
+## December 26, 2026 - Dock translocators ready for QA
+
+[Four missing spawns and both Timorous Deep crossings](ops/translocators.md)
+passed isolated database, quest, terrain and water checks. OVH and
+LocalDev were inspected read-only. The paired content and quest install,
+connected player tests and publication of the separate wiki update remain open.
+
 ## December 23, 2026 - Seven Ascended abilities live on OVH
 
 Main a7bcea967 reopened at 13:34:01 UTC. [Production verification](items/ascended-abilities/production.json)

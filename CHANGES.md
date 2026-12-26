@@ -1,3 +1,12 @@
+## December 26, 2026 - Timorous Deep translocators (QA candidate)
+
+Restore Tradil in Oasis, Breya in The Overthere, Drabilt in Firiona Vie
+and Jorbin in northern Timorous Deep. All four had NPC definitions with
+no spawns. Six dock quests now provide the paired crossings through
+Jorbin and Deela. Recheck earned Kunark access on each selection.
+Use the [guarded migration and QA route](docs/ops/translocators.md).
+No production deployment, client change or gameplay acceptance yet.
+
 ## December 26, 2026 - Tessa Farcoin's treasure maps (QA candidate)
 
 Hail Tessa in the Gilded Court to choose a Weathered, Gilded or Royal map.
