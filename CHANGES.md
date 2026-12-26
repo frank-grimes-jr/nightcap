@@ -1,3 +1,12 @@
+## December 26, 2026 - Gilded Court and treasure maps live for QA
+
+Tessa Farcoin sells three map tiers in the East Commonlands tunnel.
+The maps lead to 24 sites across twelve outdoor zones. The ten
+specialists, eighteen decorations and three personal guardians pair
+with the rebuilt zone and signed game 2026122601. Exit and use Play.
+Keep the journal and advanced loot receipts when pausing sales.
+[Deployment and owner checks](docs/economy/treasure-maps/release.md).
+
 ## December 26, 2026 - Nightcap - Single Class (activation pending)
 
 The second world uses the same private login and separate characters.
@@ -16,22 +25,6 @@ Drabilt in Firiona Vie connect through Deela on the southern dock.
 The four missing spawns and six quest bindings use earned Kunark access.
 No client update. [Deployment and player checks](docs/ops/translocators.md)
 and [dock locations](https://wiki.nightcapgame.org/travel.html#dock-crossings).
-
-## December 26, 2026 - Tessa Farcoin's treasure maps (QA candidate)
-
-Hail Tessa in the Gilded Court to choose a Weathered, Gilded or Royal map.
-Follow the chart to one of 24 sites, defeat a personal guardian and claim
-crafting supplies, a prize and a chance at Essence of Ascension. Unfinished
-maps and outstanding rewards survive reconnects. [Player guide](docs/economy/treasure-maps/guide.md)
-and [installation and QA](docs/economy/treasure-maps/README.md). Sales start
-closed. No game deployment, client publication or player acceptance yet.
-
-## December 26, 2026 - The Gilded Court (QA candidate)
-
-Ten specialists gather behind the east market in a gold-lined alcove.
-The [preview and test plan](docs/economy/gilded-court/README.md) cover the
-original decorations, NPC dialogue and reversible placement. Only Tessa has
-a paid service in this candidate. No live spawns or payments yet.
 
 ## December 23, 2026 - Seven Ascended abilities on OVH
 

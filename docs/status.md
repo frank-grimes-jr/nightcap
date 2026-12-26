@@ -1,3 +1,9 @@
+## December 26, 2026 - Tessa Farcoin live for owner QA
+
+[OVH, signed game 2026122601 and sales](economy/treasure-maps/release.md)
+verified. Tessa is the only paid specialist. Native visuals, hails,
+combat balance, wallet persistence and claim recovery need a player pass.
+
 ## December 26, 2026 - Dock translocators live for QA
 
 [OVH and wiki verification](ops/translocators-live.json) passed on

@@ -74,6 +74,12 @@ All commands run from `akk-stack/`:
 
 ## Domain knowledge
 
+- **Gilded Court and Tessa Farcoin, December 26.** Signed game 2026122601,
+  zone, ten EC scripts, placement and the map journal are paired for OVH QA.
+  Pause new sales separately from claims. Preserve paid sites, wallet and
+  receipt history. Rebuild every zone library after Client layout changes.
+  Recovery and manual checks live in docs/economy/treasure-maps/release.md.
+
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across
  48zones, preserving other door fields and all player/keyring data. Future content
@@ -499,6 +505,12 @@ The current project assessment and observed balance baseline are recorded in
 claims about live state).
 
 ### Branch flow
+
+**December 26 Gilded Court exception.** The owner requested main and
+production for QA of the Court and Tessa's treasure maps. Scope covers
+the paired zone, scripts, content, signed game and guide. The Single Class
+world and AA Paths are separate. Gameplay acceptance remains open.
+See `docs/economy/treasure-maps/release.md`.
 
 **December 26 dock repair exception.** The owner authorized main, OVH
 live QA and the dock guide for fd96f64c9. Preserve the two Timorous Deep

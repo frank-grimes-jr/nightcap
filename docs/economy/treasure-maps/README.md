@@ -1,6 +1,9 @@
 # Tessa Farcoin • treasure maps
 
-December 26, 2026 · QA release candidate based on 348b9fe51 · revision 2026122601.
+**Live for owner QA on December 26.** Signed game 2026122601 and the
+paired server are active. Map sales are open. Connected gameplay and
+balance acceptance remain pending. See the [release and recovery record](release.md).
+
 [Player walkthrough](guide.md) · [Gilded Court placement and client prerequisites](../gilded-court/README.md)
 
 The server owns one journal per character. It exposes a north-up popup and chat fallback through the player command `#treasure` and Tessa's `Client::TreasureMap` binding. There is no physical chart or lootable chest. Only the quoted amount of carried platinum is charged. No loot rate, ordinary market, crafting recipe, bank balance, Essence spend or other paid specialist changes.
@@ -33,7 +36,7 @@ In an isolated checkout, set NIGHTCAP_TEST_ASSETS to the original development wo
 * tests/test_treasure_maps.py -v passed. The actual C++ map functions ran with simulated clients, NPCs, clock expiry, item cache and inventory API against a network-disabled disposable MariaDB 10.11 instance. The migration, guarded switches and SQL journal ran against real MariaDB using captured court schemas and simplified player and reward tables. All 24 routes closed once. Expected debit 320,000 pp, unchanged bank, gold and second character, 60 receipts. The 12 Essence rolls deliberately exercised threshold boundaries. This sample does not estimate drop rates.
 * Negative cases included underlevel or locked Royal, stale or wrong quote, missing item, conflicting balance, failed insert, lost commit acknowledgment, duplicate active owner, instance, elevation, duplicate dig, outside killer, death, disconnect, leash, timeout, partial delivery, failed close and repeat claim. The two injected error messages are expected. Sales refused mismatched revisions, equipment, augments, ornament pools and guardian drift. Pausing preserved claims.
 * 408 floor samples and 24 walking polygon checks passed on local files. These checks do not prove end-to-end pathing or line of sight. tests/test_gilded_court.py -v passed all five tests including three new rollback refusals. The three test_classic_model_pfs.py regressions passed.
-* Eight affected translation units compiled separately to Windows MSVC C++20 objects against local headers with the Perl binding enabled. Docker access was unavailable. No linked Linux zone, running quest API, actual game inventory, visual or player test, server install, signed client or public publication is claimed.
+* Eight affected translation units compiled separately to Windows MSVC C++20 objects against local headers with the Perl binding enabled. The subsequent [Linux build, deployment and delivery checks](release.md) cover the production pairing. Connected gameplay remains open.
 
 ## Installation and player acceptance
 
@@ -45,4 +48,7 @@ In an isolated checkout, set NIGHTCAP_TEST_ASSETS to the original development wo
 
 ## Player documentation
 
-Reviewed all 86 article sources in the NPC directory checkout dc8fdf52f and the guide refresh report against origin/main including this working tree. Review is still required for this candidate and unrelated work. No existing Farcoin or #treasure entry. Stage [guide.md](guide.md) for Tunnel, link from Features, Commands and Changes, and include a dated Recent Changes note at verified activation. Refresh NPCs by zone and cross-link augment, cosmetic, loot and personal progression guides. Do not advertise guardian corpses as ordinary loot sources. No changes to class, recipe, spell, raid or item definition pages. Leave public assets and approval ledger unchanged until release.
+The [published guide](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
+covers directions, prices, commands and claims. Only Tessa sells a service.
+Keep the guardians out of ordinary loot tables. Refresh the separate NPC
+directory preview from installed data before publishing that preview.
