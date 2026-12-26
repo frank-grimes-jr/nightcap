@@ -62,61 +62,64 @@ BEGIN NOT ATOMIC
   IF (SELECT COUNT(*) FROM titles WHERE id=398 AND title_set=100 AND suffix='the Explorer') <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Title template';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=100 AND short_name='stonebrunt' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-1643 AND safe_y=-3428 AND safe_z=-7) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=128 AND short_name='sleeper' AND version=0 AND expansion=2 AND bypass_expansion_check=0) <> 1 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck Sleeper access';
+  END IF;
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=100 AND short_name='stonebrunt' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-1643 AND safe_y=-3428 AND safe_z=-7) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck stonebrunt landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=101 AND short_name='warrens' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-930 AND safe_y=748 AND safe_z=-37) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=101 AND short_name='warrens' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-930 AND safe_y=748 AND safe_z=-37) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck warrens landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=110 AND short_name='iceclad' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=340 AND safe_y=5330 AND safe_z=-17) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=110 AND short_name='iceclad' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=340 AND safe_y=5330 AND safe_z=-17) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck iceclad landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=111 AND short_name='frozenshadow' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=200 AND safe_y=120 AND safe_z=0) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=111 AND short_name='frozenshadow' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=200 AND safe_y=120 AND safe_z=0) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck frozenshadow landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=112 AND short_name='velketor' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-65 AND safe_y=581 AND safe_z=-152) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=112 AND short_name='velketor' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-65 AND safe_y=581 AND safe_z=-152) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck velketor landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=114 AND short_name='skyshrine' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-730 AND safe_y=-210 AND safe_z=0) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=114 AND short_name='skyshrine' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-730 AND safe_y=-210 AND safe_z=0) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck skyshrine landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=115 AND short_name='thurgadina' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=0 AND safe_y=-1222 AND safe_z=0) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=115 AND short_name='thurgadina' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=0 AND safe_y=-1222 AND safe_z=0) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck thurgadina landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=116 AND short_name='eastwastes' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-4296 AND safe_y=-5049 AND safe_z=147) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=116 AND short_name='eastwastes' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-4296 AND safe_y=-5049 AND safe_z=147) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck eastwastes landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=117 AND short_name='cobaltscar' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=895 AND safe_y=-939 AND safe_z=318) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=117 AND short_name='cobaltscar' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=895 AND safe_y=-939 AND safe_z=318) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck cobaltscar landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=118 AND short_name='greatdivide' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-965 AND safe_y=-7720 AND safe_z=-557) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=118 AND short_name='greatdivide' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-965 AND safe_y=-7720 AND safe_z=-557) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck greatdivide landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=119 AND short_name='wakening' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-5000 AND safe_y=-673 AND safe_z=-195) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=119 AND short_name='wakening' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-5000 AND safe_y=-673 AND safe_z=-195) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck wakening landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=120 AND short_name='westwastes' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-3499 AND safe_y=-4099 AND safe_z=-18) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=120 AND short_name='westwastes' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-3499 AND safe_y=-4099 AND safe_z=-18) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck westwastes landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=121 AND short_name='crystal' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=303 AND safe_y=487 AND safe_z=-74) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=121 AND short_name='crystal' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=303 AND safe_y=487 AND safe_z=-74) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck crystal landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=123 AND short_name='necropolis' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=2000 AND safe_y=-100 AND safe_z=5) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=123 AND short_name='necropolis' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=2000 AND safe_y=-100 AND safe_z=5) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck necropolis landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=124 AND short_name='templeveeshan' AND version=0 AND expansion=2 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-499 AND safe_y=-2086 AND safe_z=-36) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=124 AND short_name='templeveeshan' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-499 AND safe_y=-2086 AND safe_z=-36) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck templeveeshan landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=125 AND short_name='sirens' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-33 AND safe_y=196 AND safe_z=4) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=125 AND short_name='sirens' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-33 AND safe_y=196 AND safe_z=4) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck sirens landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=126 AND short_name='mischiefplane' AND version=0 AND expansion=2 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-395 AND safe_y=-1410 AND safe_z=115) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=126 AND short_name='mischiefplane' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=-395 AND safe_y=-1410 AND safe_z=115) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck mischiefplane landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=127 AND short_name='growthplane' AND version=0 AND expansion=2 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=3016 AND safe_y=-2522 AND safe_z=-19) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=127 AND short_name='growthplane' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=46 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=3016 AND safe_y=-2522 AND safe_z=-19) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck growthplane landing';
   END IF;
-  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=129 AND short_name='thurgadinb' AND version=0 AND expansion=2 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=0 AND safe_y=250 AND safe_z=0) <> 1 THEN
+  IF (SELECT COUNT(*) FROM zone WHERE zoneidnumber=129 AND short_name='thurgadinb' AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level=0 AND COALESCE(flag_needed,'')='' AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name AND safe_x=0 AND safe_y=250 AND safe_z=0) <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Recheck thurgadinb landing';
   END IF;
   IF (SELECT COUNT(*) FROM spawn2 s JOIN spawnentry e ON s.spawngroupID=e.spawngroupID JOIN npc_types n ON n.id=e.npcID WHERE s.zone='warrens' AND s.version=0 AND s.id=20360 AND n.id=101016 AND REPLACE(TRIM(LEADING '#' FROM n.name),'_',' ')='High Shaman Drogik' AND e.chance>0 AND s._condition=0 AND s.min_expansion<=2 AND (s.max_expansion=-1 OR s.max_expansion>=2) AND COALESCE(s.content_flags,'')='' AND COALESCE(s.content_flags_disabled,'')='' AND e.min_expansion<=2 AND (e.max_expansion=-1 OR e.max_expansion>=2) AND COALESCE(e.content_flags,'')='' AND COALESCE(e.content_flags_disabled,'')='') <> 1 THEN

@@ -74,7 +74,10 @@ Kunark class assignments. Spells, items and NPC combat data require no edits.
    210 Kunark offers and later expedition data. It is unsuitable for running
    this delta unchanged. Never replay an initial Kunark installation on
    an occupied database.
-2. Build the matching zone over the target's authenticated native source.
+2. Rebuild the shared content service, world and zone over the target's
+   authenticated native source. Rebuild shared_memory with the same sources.
+   World login and zone transfers both call `WorldContentService::FindZone`.
+   An old process can direct an ordinary Kael foyer visit to the stock city.
    Use all files in the [destination](../../config/velious-destination.json)
    with the established native task, dungeon and zone state interfaces.
    Verify the active world and shared-memory rule catalogs and caches.
@@ -87,7 +90,9 @@ Kunark class assignments. Spells, items and NPC combat data require no edits.
    that target. Compare the existing 1,957 fixed offers, 33 Keeper entries,
    100 destinations and Kael stock before applying anything. Check the
    installed scripts and active spawns for both Wizard quests, Coldain,
-   Skyshrine, Eastern Wastes, Kael and the ice crossing.
+   Skyshrine, Eastern Wastes, Kael and the ice crossing. Verify that the 20
+   ordinary Velious zones require expansion 2 without a bypass, including
+   Sleeper's Tomb. All five Kael crossings must be nonvirtual.
 4. Apply the generated 9841 forward SQL, [fixed offers](spells.sql),
    [Keeper and waypoint additions](../../server-mods/sql/2026-12-26-velious-expeditions.sql)
    and [Kael reservation](kael.sql) separately under the stop. Require each

@@ -47,7 +47,7 @@ def schema():
            'version INT,target_instance INT,zoneinst INT);')
     yield ("INSERT INTO zone_points VALUES(582,'eastwastes',2,113,0,0,0),(787,'wakening',2,113,0,0,0),"
            "(950,'skyshrine',43,113,0,0,0),(879,'kael',1,30,0,0,0),(880,'kael',2,30,0,0,0);")
-    yield ('ALTER TABLE zone_points ADD min_expansion INT DEFAULT -1, ADD max_expansion INT DEFAULT -1,'
+    yield ('ALTER TABLE zone_points ADD is_virtual INT DEFAULT 0, ADD min_expansion INT DEFAULT -1, ADD max_expansion INT DEFAULT -1,'
            'ADD content_flags VARCHAR(100), ADD content_flags_disabled VARCHAR(100),'
            'ADD target_x FLOAT, ADD target_y FLOAT, ADD target_z FLOAT, ADD target_heading FLOAT;')
     yield 'UPDATE zone_points SET target_x=-653.84,target_y=-11.95,target_z=124,target_heading=65.9 WHERE id=582;'
@@ -134,6 +134,8 @@ class Kael(unittest.TestCase):
             run(use,'DELETE FROM content_flags;','UPDATE zone_points SET target_z=99 WHERE id=582;',
                 block,error='Ashen Compact drift')
             run(use,'UPDATE zone_points SET target_z=124 WHERE id=582;',
+                'UPDATE zone_points SET is_virtual=1 WHERE id=950;',block,error='Ashen Compact drift')
+            run(use,'UPDATE zone_points SET is_virtual=0 WHERE id=950;',
                 'CREATE TRIGGER bad_insert BEFORE INSERT ON instance_list FOR EACH ROW SET NEW.is_global=0;',
                 block,error='reservation mismatch')
             out = Path(tmp)/'installed'

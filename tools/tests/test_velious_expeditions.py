@@ -21,6 +21,8 @@ class VeliousExpeditions(unittest.TestCase):
         self.assertEqual(54, sql.count("INSERT INTO task_activities "))
         self.assertEqual(21, sql.count("FROM spawn2 s JOIN spawnentry e"))
         self.assertEqual(19, sql.count("INSERT INTO nightcap_waypoints "))
+        self.assertEqual(20, sql.count("expansion=2 AND bypass_expansion_check=0"))
+        self.assertIn("zoneidnumber=128 AND short_name='sleeper'", sql)
         self.assertEqual(6, sql.count("INSERT INTO npc_types SELECT * FROM vel_keeper_copy;"))
         self.assertNotRegex(sql, r"(?im)^\s*(?:REPLACE|DELETE|TRUNCATE|UPDATE (?!vel_keeper_copy SET id=\d+,lastname='[a-z]+';))")
         self.assertNotRegex(sql, r"(?i)INSERT INTO (?:character|npc_spells|loot|player_|completed_|zone_state)")

@@ -117,6 +117,14 @@ python -B -m unittest discover -s tools/tests -p 'test_velious_kael_sql.py'
 
 ## Shared Kael
 
+Pair common/content/world_content_service.cpp with **both** world and zone.
+The default static instance resolver must skip the shared city unless the
+caller explicitly requests 30113. Foyer and managed run IDs stay distinct.
+Keep the same stock predicate in spawngroup.cpp, spawn2.cpp and the
+missing-spawn repair in zone_save_state.cpp. Do not use per-group fallback
+queries in place of the original bulk loader with its NPC spawn limits.
+Check the city owner row and its never-expiring global flags at boot.
+
 Only the paired native release can route to this separate copy of zone 113.
 With the game stopped, a verified current backup and exclusive deployment
 lock, run [kael.sql](kael.sql) once against the reviewed target. This reserves

@@ -51,7 +51,7 @@ BEGIN NOT ATOMIC
             AND (id,spawngroupID) IN ((9230025,998860),(9230026,999240)))<>2
         OR EXISTS (SELECT 1 FROM doors WHERE zone='kael' AND dest_zone<>'NONE')
         OR (SELECT COUNT(*) FROM zone_points WHERE zone='kael')<>2
-        OR (SELECT COUNT(*) FROM zone_points WHERE version=0 AND target_instance=0 AND zoneinst=0
+        OR (SELECT COUNT(*) FROM zone_points WHERE version=0 AND target_instance=0 AND zoneinst=0 AND is_virtual=0
             AND min_expansion=-1 AND max_expansion=-1 AND content_flags IS NULL AND content_flags_disabled IS NULL
             AND (id,zone,number,target_zone_id) IN ((582,'eastwastes',2,113),(787,'wakening',2,113),
                 (950,'skyshrine',43,113),(879,'kael',1,30),(880,'kael',2,30))

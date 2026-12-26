@@ -10,7 +10,7 @@ and private Ashen Compact remain intact. Preserve Peak guardians, Kunark
 player sustain and prior Type 7 sources when the server ceiling rises.
 
 No NPC health or ability tuning, automatic unlock, client publication or
-server activation. Pair compiled zone, quest files, guarded content and
+server activation. Pair rebuilt common, world and zone, quest files, guarded content and
 declarative era. [Installation, recovery and owner QA](docs/velious/README.md).
 
 ## December 26, 2026 - Gilded Court and treasure maps live for QA

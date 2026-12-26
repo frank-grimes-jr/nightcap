@@ -1,4 +1,4 @@
-"""Compile changed translation units against the retained private Linux toolchain.
+"""Compile common routing and zone units using the retained private Linux toolchain.
 
 Run from the gameplay checkout. No game/database connection, installation or restart.
 """
@@ -14,7 +14,7 @@ CODE = ROOT / "server-mods/code"
 CONTAINER = "nightcap-qa-build-20261127"
 UNITS = ["nightcap_progression", "task_client_state", "client_mods", "client_packet",
          "client_process", "dungeon_service", "zone_hunt", "zoning", "zone", "spawn2", "zone_save_state",
-         "spawngroup"]
+         "spawngroup", "world_content_service"]
 DRIVER = r"""
 import json, shlex, shutil, subprocess, sys, tarfile
 from pathlib import Path
@@ -32,17 +32,20 @@ with tarfile.open(root / 'overlay.tar') as files:
             path.unlink()
         path.write_bytes(files.extractfile(entry).read())
 commands = json.loads((base / 'build/compile_commands.json').read_text())
-pch = root / "current-pch.hxx"
-pch.write_text((base / 'build/zone/CMakeFiles/zone.dir/cmake_pch.hxx').read_text().replace(str(base / 'source'), str(src)))
 failed = []
 for name in sys.argv[2:]:
-    target = 'zone/' + name + '.cpp'
+    module = "common" if name == "world_content_service" else "zone"
+    pch = root / (module + "-pch.hxx")
+    built = root / (module + ".pch")
+    target = ("common/content/" if module == "common" else "zone/") + name + ".cpp"
     command = next(i['command'] for i in commands if i['file'].endswith('/' + target))
     args = shlex.split(command.replace(str(base / 'source'), str(src)))
     args = args[:args.index('-Winvalid-pch')]
-    if not (root / 'current.pch').exists():
-        subprocess.run([*args, '-O0', '-w', '-x', 'c++-header', str(pch), '-o', str(root / 'current.pch')], check=True)
-    args.extend(['-O0', '-w', '-include-pch', str(root / 'current.pch'), '-c', str(src / target), '-o', str(root / (name + '.o'))])
+    if not built.exists():
+        generated = base / "build" / module / "CMakeFiles" / (module + ".dir") / "cmake_pch.hxx"
+        pch.write_text(generated.read_text().replace(str(base / 'source'), str(src)))
+        subprocess.run([*args, '-O0', '-w', '-x', 'c++-header', str(pch), '-o', str(built)], check=True)
+    args.extend(['-O0', '-w', '-include-pch', str(built), '-c', str(src / target), '-o', str(root / (name + '.o'))])
     proc = subprocess.run(args, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (root / (name + '.log')).write_bytes(proc.stdout)
     print(name, proc.returncode, flush=True)

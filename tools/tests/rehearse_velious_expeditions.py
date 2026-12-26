@@ -81,6 +81,10 @@ def test():
             raise ValueError("Stale SQL")
         before = sql("CHECKSUM TABLE " + ",".join(v.TABLES))
         original_npcs = sql("SELECT * FROM npc_types ORDER BY id")
+        for zone, label in ((110, "iceclad"), (128, "Sleeper access")):
+            sql(f"UPDATE zone SET bypass_expansion_check=1 WHERE zoneidnumber={zone}")
+            sql(migration, "Recheck " + label)
+            sql(f"UPDATE zone SET bypass_expansion_check=0 WHERE zoneidnumber={zone}")
         sql(migration.replace("s.id=20360", "s.id=0"), "Recheck High Shaman Drogik")
         sql(migration.replace("  COMMIT;", "  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='late refusal';"),
             "late refusal")

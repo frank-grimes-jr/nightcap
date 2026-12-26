@@ -136,11 +136,13 @@ BEGIN NOT ATOMIC
     check("SELECT COUNT(*) FROM npc_types WHERE id=999233 AND name='Instance_Keeper'", 1, "Keeper template")
     check("SELECT COUNT(*) FROM spawnentry WHERE spawngroupID=999240 AND npcID=999240 AND chance=100", 1, "Crystal group")
     check("SELECT COUNT(*) FROM titles WHERE id=398 AND title_set=100 AND suffix='the Explorer'", 1, "Title template")
+    check("SELECT COUNT(*) FROM zone WHERE zoneidnumber=128 AND short_name='sleeper' "
+          "AND version=0 AND expansion=2 AND bypass_expansion_check=0", 1, "Recheck Sleeper access")
     for w in POINTS:
         x, y, z = w["safe"]
         level = 46 if w["id"] in (124, 126, 127) else 0
         check(f"SELECT COUNT(*) FROM zone WHERE zoneidnumber={w['id']} AND short_name={quote(w['zone'])} "
-              f"AND version=0 AND expansion=2 AND min_level={level} AND COALESCE(flag_needed,'')='' "
+              f"AND version=0 AND expansion=2 AND bypass_expansion_check=0 AND min_level={level} AND COALESCE(flag_needed,'')='' "
               f"AND COALESCE(NULLIF(map_file_name,''),short_name)=short_name "
               f"AND safe_x={x} AND safe_y={y} AND safe_z={z}", 1, f"Recheck {w['zone']} landing")
     for d in DUNGEONS:

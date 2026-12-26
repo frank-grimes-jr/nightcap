@@ -56,10 +56,11 @@
     "config/velious-expeditions.json": "54d625057f0871d9e10b8606b0879e9cab49b352876841aea6e3f06fc854af5d",
     "config/velious-waypoints.json": "85b52413a5db0cd9d3b356e241f94a87d1d2a3db1a6837ec9c88994a6c085aa2",
     "config/warhelm-access.json": "bcbb4bc3e32b5334f5a8f751042d41084740761183574f344e1e9035fa776f9a",
-    "docs/velious/kael.sql": "088c569eabf7ad69c859d11eab1c69084c39991484ebf20bdf46de625a6cff54",
+    "docs/velious/kael.sql": "7d773717189c88211411f3ae34f0d3bf3866ae0a3d6b105ee1fb2e252feb1fc8",
     "docs/velious/spells-rollback.sql": "41779bd7264d154c8ab1da8fcbb86c48e2488385db1a93ed37d0cf453dfa2252",
     "docs/velious/spells.sql": "b4d64fbd2a2808840f714b96338d174013ec4cb5a79a97096d92b40ff05e4a93",
     "era.json": "59108524cd8768227ff7fd6c8ba00f20dd81a3d89730f1daa70b3ea2d2c9f8fe",
+    "server-mods/code/common/content/world_content_service.cpp": "ac4b7b5e7f4b6c2ffadd94a019eccd28699c3ea24e7bf1645ee1cddfe57f1a19",
     "server-mods/code/common/tunnel_kunark.h": "501070eca16101acc4c72414be0032908c71f5d29823edb23b7cc876a31eb5d0",
     "server-mods/code/common/type7_drops.h": "956775d7970a21345ab9cd921f6b125cb40a95497b8ef74a57060598793e88e5",
     "server-mods/code/common/velious_classes.h": "5afcf509d8f14fa38fea834e36fbace55e13ba9f326fc0bed946b93a68956ecd",
@@ -91,9 +92,9 @@
     "server-mods/quests/iceclad/110073.pl": "e86c2e01766a135c83a0b3b56b47165f9edeaa9fa00a7b3509fe2254a0675e52",
     "server-mods/quests/nro/34066.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
     "server-mods/quests/veeshan/player.pl": "a2ddcb295a9824d90cb0cf626fcc318f148bba5043cf115d8bdfd9a3d3de10e0",
-    "server-mods/sql/2026-12-26-velious-expeditions.sql": "3cc21e4836d6fa30d4fb510162c3f50c9e0306dd7787de32e55c53b8aa65d465",
+    "server-mods/sql/2026-12-26-velious-expeditions.sql": "47f6537d8d56270719f0263e7228f67a4527ac06399c5b22f699aa3407cdd0e2",
     "tools/personal_era_tasks.py": "5c23fbf94e04a9e4d4637c8458fc378c16ca9e7ec764e5ef08644b492ce0ee57",
-    "tools/velious_expeditions.py": "46c3b4500b67208a7bb0b9645a25efe3f3fe953442ddc9fa4c1012141288e301",
+    "tools/velious_expeditions.py": "e184a9aec5383e4ab23aa450f718422c97cd08f4cc1adb1dc63920a493a65b54",
     "tools/velious_spells.py": "23b60be8465ed5201bc5320d9fe5b642487bef7eb81bed948d4c03e441fb4a23"
   }
 }

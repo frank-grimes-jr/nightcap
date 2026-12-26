@@ -19,6 +19,7 @@ config/warhelm-access.json docs/velious/spells.sql docs/velious/spells-rollback.
 docs/velious/kael.sql server-mods/sql/2026-12-26-velious-expeditions.sql
 tools/personal_era_tasks.py tools/velious_expeditions.py tools/velious_spells.py
 server-mods/code/common/velious_classes.h server-mods/code/common/tunnel_kunark.h
+server-mods/code/common/content/world_content_service.cpp
 server-mods/code/common/type7_drops.h server-mods/code/zone/velious_kael.h
 server-mods/code/zone/velious_expeditions.h server-mods/code/zone/kunark_expeditions.h
 server-mods/code/zone/nightcap_progression.h server-mods/code/zone/nightcap_progression.cpp
