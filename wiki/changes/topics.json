@@ -147,6 +147,7 @@
   },
   "Adventures": {
     "Quests": [
+      ["Treasure maps", "tunnel#gilded-court", "The East Commonlands tunnel has no map seller named Tessa Farcoin.", "From level 25, spend carried platinum on a map. Use #treasure to find a personal guardian and claim a cache."],
       ["Epic exchanges", "kunark-epics#rewards", "An original epic usually stays at its original quality.", "Rejoin the Warrior blades before exchanging them. Paladins keep their chosen grip. Rangers can track both blades in the journal."],
       ["Quest ingredients", "equipment#quest-ingredients", "A hand-in usually expects an exact item.", "Ordinary Normal requests can consume the matching Polished, Exalted or Ascended version. The reward stays the same. Save valuable copies for upgrades."],
       ["The Last Lantern", "adventure-journal#begin", "The Tasks window tracks your existing quests.", "At level 20, ask the Chronicler for the Adventure Journal. Follow 12 chapters, choose an oath and enter private memories for rescues, escorts and defenses."],
