@@ -1,3 +1,12 @@
+## December 26, 2026 - Timorous Deep crossings
+
+Travel lists all six dock locations, the northern route from Oasis to
+The Overthere and the southern route from Butcherblock to Firiona Vie.
+Both directions use existing personal progression. Compare rules,
+Features, Travel in Kunark and the Change Log link to the dock guide.
+The reader, asset bundle and other page content stay at the published
+December 25 version.
+
 ## December 25, 2026 - Published system guides, crafting data and Build Lab
 
 [Wiki release](docs/ops/wiki-guides-20261225.json) includes 16 introductions,

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
-DATE = '2026-12-25'
+DATE = '2026-12-26'
 
 
 def read_topics():
