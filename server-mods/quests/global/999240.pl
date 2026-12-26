@@ -47,13 +47,14 @@ sub EVENT_ENTER {
     my $char_id = $client->CharacterID();
     my $db = Database->new();
     my $kunark = grep { $_ eq $zonesn } qw(fieldofbone warslikswood droga cabwest swampofnohope firiona lakeofillomen dreadlands burningwood kaesora sebilis citymist skyfire frontiermtns overthere emeraldjungle trakanon timorous kurn karnor chardok dalnir charasis cabeast nurga veeshan);
-    if ($kunark) {
-        return if $instanceid || quest::get_rule("Expansion:CurrentExpansion") < 1;
+    # Kael is already an original waypoint. Never add a recall past the Sleeper's Key.
+    return if $zonesn eq 'sleeper';
+    my $velious = grep { $_ eq $zonesn } qw(stonebrunt warrens iceclad frozenshadow velketor skyshrine thurgadina eastwastes cobaltscar greatdivide wakening westwastes crystal necropolis templeveeshan sirens mischiefplane growthplane thurgadinb);
+    my $set = $velious ? 2 : $kunark ? 1 : 0;
+    if ($set) {
+        return if $instanceid || (plugin::tunnel_travel_era($client) // 0) < $set;
         return if $zonesn eq "veeshan" && $client->GetLevel() < 55;
-        my $access = $db->prepare("SELECT 1 FROM completed_tasks WHERE charid=? AND taskid=9840 AND activityid=-1 LIMIT 1");
-        return unless $access;
-        $access->execute($char_id);
-        return unless $access->fetch_hashref();
+        return if $zonesn =~ /\A(?:templeveeshan|growthplane|mischiefplane)\z/ && $client->GetLevel() < 46;
     }
     my $ins = $db->prepare(
         "INSERT IGNORE INTO nightcap_character_waypoints (character_id, zone) VALUES (?, ?)"
@@ -67,17 +68,18 @@ sub EVENT_ENTER {
         "SELECT COUNT(c.character_id) AS found, COUNT(*) AS total
          FROM nightcap_waypoints w JOIN zone z ON z.zoneidnumber=w.zone_id AND z.version=0
          LEFT JOIN nightcap_character_waypoints c ON c.zone=w.zone AND c.character_id=?
-         WHERE (z.expansion=1)=?"
+         WHERE CASE WHEN z.zoneidnumber IN (113,760) THEN 0 ELSE z.expansion END=?
+         AND z.zoneidnumber<>128"
     );
     return unless $cnt;
-    $cnt->execute($char_id, $kunark ? 1 : 0);
+    $cnt->execute($char_id, $set);
     my $row = $cnt->fetch_hashref();
     return unless $row && $row->{total};
-    my $label = $kunark ? "Kunark" : "Original";
+    my $label = (qw(Original Kunark Velious))[$set];
     $client->Message(15, "$label waypoints discovered: $row->{found} of $row->{total}.");
     if ($row->{found} == $row->{total}) {
-        quest::enabletitle($kunark ? 101 : 100);
-        my $title = $kunark ? "the Kunark Pathfinder" : "the Explorer";
+        quest::enabletitle(100 + $set);
+        my $title = $set ? "the $label Pathfinder" : "the Explorer";
         $client->Message(15, "You have earned the title '$title'.");
     }
 }

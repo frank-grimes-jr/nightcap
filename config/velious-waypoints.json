@@ -1,0 +1,330 @@
+[
+  {
+    "id": 100,
+    "zone": "stonebrunt",
+    "safe": [
+      -1643,
+      -3428,
+      -7
+    ],
+    "crystal": [
+      -1643,
+      -3416,
+      -7.28
+    ],
+    "keeper": null,
+    "map_sha256": "7fddc36619a3a531347c5160a594b5a459f36a4374034670261c35693d5b4cb7"
+  },
+  {
+    "id": 101,
+    "zone": "warrens",
+    "safe": [
+      -930,
+      748,
+      -37
+    ],
+    "crystal": [
+      -930,
+      736,
+      -38.47
+    ],
+    "keeper": [
+      -930,
+      760,
+      -38.47
+    ],
+    "map_sha256": "f1a41109fcb0b773c3a2ef86fb90748a9e2d3acf005acbd21c11fb40ed6f6657"
+  },
+  {
+    "id": 110,
+    "zone": "iceclad",
+    "safe": [
+      340,
+      5330,
+      -17
+    ],
+    "crystal": [
+      352,
+      5330,
+      -17.5
+    ],
+    "keeper": null,
+    "map_sha256": "63118398574c27ab12a02cd2f07fa7dd14b32207ddad6bfd2cb2684c07428b8b"
+  },
+  {
+    "id": 111,
+    "zone": "frozenshadow",
+    "safe": [
+      200,
+      120,
+      0
+    ],
+    "crystal": [
+      200,
+      132,
+      -3.5
+    ],
+    "keeper": [
+      200,
+      108,
+      -2.5
+    ],
+    "map_sha256": "5fcea45b2a65b3f223ff47afd3fcc3510c8d1526cb6e61d0431bf5454ed157cf"
+  },
+  {
+    "id": 112,
+    "zone": "velketor",
+    "safe": [
+      -65,
+      581,
+      -152
+    ],
+    "crystal": [
+      -77,
+      581,
+      -153.44
+    ],
+    "keeper": [
+      -65,
+      593,
+      -153.44
+    ],
+    "map_sha256": "8a4728fdddcafd8b75072c24f526c7f1b3eaeac9a93103d2a49491a31cdd0d12"
+  },
+  {
+    "id": 114,
+    "zone": "skyshrine",
+    "safe": [
+      -730,
+      -210,
+      0
+    ],
+    "crystal": [
+      -730,
+      -222,
+      2.5
+    ],
+    "keeper": null,
+    "map_sha256": "86268f427d5ea08ba32d7d8fd7f2a5afc61733205449c10733538844f9ce119a"
+  },
+  {
+    "id": 115,
+    "zone": "thurgadina",
+    "safe": [
+      0,
+      -1222,
+      0
+    ],
+    "crystal": [
+      -12,
+      -1222,
+      -2.5
+    ],
+    "keeper": null,
+    "map_sha256": "9e7a796413bdcf160775709fb87957ce767ac16eec50294ed6faa04b6f84dddd"
+  },
+  {
+    "id": 116,
+    "zone": "eastwastes",
+    "safe": [
+      -4296,
+      -5049,
+      147
+    ],
+    "crystal": [
+      -4308,
+      -5049,
+      145.44
+    ],
+    "keeper": null,
+    "map_sha256": "d518d6c3cc95ff82a6c13a9a81703a54bdf3a5836d8785fc843d16de7db0cc14"
+  },
+  {
+    "id": 117,
+    "zone": "cobaltscar",
+    "safe": [
+      895,
+      -939,
+      318
+    ],
+    "crystal": [
+      895,
+      -927,
+      318.11
+    ],
+    "keeper": null,
+    "map_sha256": "86fa333e0a278a30193d6d9beec21dbabb53bbecae5b3263663738cfab8fe37a"
+  },
+  {
+    "id": 118,
+    "zone": "greatdivide",
+    "safe": [
+      -965,
+      -7720,
+      -557
+    ],
+    "crystal": [
+      -973,
+      -7712,
+      -557.51
+    ],
+    "keeper": null,
+    "map_sha256": "70434fe46aba6163bfb272355dd0075709bdd60810a8d7854241c65fdff11c96"
+  },
+  {
+    "id": 119,
+    "zone": "wakening",
+    "safe": [
+      -5000,
+      -673,
+      -195
+    ],
+    "crystal": [
+      -5012,
+      -673,
+      -195.91
+    ],
+    "keeper": null,
+    "map_sha256": "7b06858b1f7ce87686f413cb1bda503d7d35ab6c8290930ef2162a08d5fa6293"
+  },
+  {
+    "id": 120,
+    "zone": "westwastes",
+    "safe": [
+      -3499,
+      -4099,
+      -18
+    ],
+    "crystal": [
+      -3511,
+      -4099,
+      -17.46
+    ],
+    "keeper": null,
+    "map_sha256": "ee0ae8bebc0718039494536e87745d760bdffc94d91d6b45c89a5c303e007512"
+  },
+  {
+    "id": 121,
+    "zone": "crystal",
+    "safe": [
+      303,
+      487,
+      -74
+    ],
+    "crystal": [
+      291,
+      487,
+      -75.47
+    ],
+    "keeper": [
+      315,
+      487,
+      -75.47
+    ],
+    "map_sha256": "6f41b9f405cc7aef4283e015c48a59489965c15672242a3310c008a9f4a1f0bc"
+  },
+  {
+    "id": 123,
+    "zone": "necropolis",
+    "safe": [
+      2000,
+      -100,
+      5
+    ],
+    "crystal": [
+      1988,
+      -100,
+      2.5
+    ],
+    "keeper": [
+      2012,
+      -100,
+      2.5
+    ],
+    "map_sha256": "8ad9e2f4f0b47b482f79ef2812a0701b74951cf719358f7cbd5ef70f4c2e064a"
+  },
+  {
+    "id": 124,
+    "zone": "templeveeshan",
+    "safe": [
+      -499,
+      -2086,
+      -36
+    ],
+    "crystal": [
+      -511,
+      -2086,
+      -37.47
+    ],
+    "keeper": null,
+    "map_sha256": "d72f06140bfd13b67d09d0f0246525d8cc8ee5cc3e842fb992156fa09d2c04e7"
+  },
+  {
+    "id": 125,
+    "zone": "sirens",
+    "safe": [
+      -33,
+      196,
+      4
+    ],
+    "crystal": [
+      -45,
+      196,
+      2.5
+    ],
+    "keeper": [
+      -21,
+      196,
+      2.5
+    ],
+    "map_sha256": "534bccb3304cb75822c02a1cf15b9c27b8d8d5313c765679ceaf8aa3844cc2b2"
+  },
+  {
+    "id": 126,
+    "zone": "mischiefplane",
+    "safe": [
+      -395,
+      -1410,
+      115
+    ],
+    "crystal": [
+      -407,
+      -1410,
+      113.47
+    ],
+    "keeper": null,
+    "map_sha256": "7a6343b1a6a29bf3a9a9d11db7eb82efa49a219e324d31d9b689a2390db5d47c"
+  },
+  {
+    "id": 127,
+    "zone": "growthplane",
+    "safe": [
+      3016,
+      -2522,
+      -19
+    ],
+    "crystal": [
+      3004,
+      -2522,
+      -23.23
+    ],
+    "keeper": null,
+    "map_sha256": "172de594fc01607c7272a633dfd6c349bc211e1dd08e03dca260828993979254"
+  },
+  {
+    "id": 129,
+    "zone": "thurgadinb",
+    "safe": [
+      0,
+      250,
+      0
+    ],
+    "crystal": [
+      0,
+      238,
+      1.5
+    ],
+    "keeper": null,
+    "map_sha256": "bc23abaafc5dc8c68f43e24d4cb89cac26eb9e9cdcbf133e0f08a7cff3619c7b"
+  }
+]

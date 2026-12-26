@@ -1,0 +1,161 @@
+[
+  {
+    "zone": 101,
+    "short": "warrens",
+    "name": "The Warrens",
+    "keeper": 997960,
+    "band": 1,
+    "bosses": [
+      {
+        "spawn": 20360,
+        "npc": 101016,
+        "name": "High Shaman Drogik"
+      },
+      {
+        "spawn": 20439,
+        "npc": 101060,
+        "name": "The Muglwump"
+      },
+      {
+        "spawn": 20607,
+        "npc": 101109,
+        "name": "King Gragnar"
+      }
+    ]
+  },
+  {
+    "zone": 111,
+    "short": "frozenshadow",
+    "name": "The Tower of Frozen Shadow",
+    "keeper": 997961,
+    "band": 2,
+    "bosses": [
+      {
+        "spawn": 22561,
+        "npc": 111021,
+        "name": "Librarian"
+      },
+      {
+        "spawn": 22523,
+        "npc": 111132,
+        "name": "Zorglim the Dead"
+      },
+      {
+        "spawn": 22616,
+        "npc": 111135,
+        "name": "Incoherent spirit"
+      }
+    ]
+  },
+  {
+    "zone": 112,
+    "short": "velketor",
+    "name": "Velketor's Labyrinth",
+    "keeper": 997962,
+    "band": 3,
+    "bosses": [
+      {
+        "spawn": 25921,
+        "npc": 112068,
+        "name": "Failed Experiment"
+      },
+      {
+        "spawn": 26037,
+        "npc": 112053,
+        "name": "Khelkar Icepaw"
+      },
+      {
+        "spawn": 26039,
+        "npc": 112049,
+        "name": "Lord Doljonijiarnimorinar"
+      },
+      {
+        "spawn": 25935,
+        "npc": 112025,
+        "name": "Velketor the Sorcerer"
+      }
+    ]
+  },
+  {
+    "zone": 121,
+    "short": "crystal",
+    "name": "The Crystal Caverns",
+    "keeper": 997963,
+    "band": 2,
+    "bosses": [
+      {
+        "spawn": 22131,
+        "npc": 121062,
+        "name": "Foreman Rixact"
+      },
+      {
+        "spawn": 22153,
+        "npc": 121070,
+        "name": "Foreman Smason"
+      },
+      {
+        "spawn": 22119,
+        "npc": 121072,
+        "name": "Queen Dracnia"
+      }
+    ]
+  },
+  {
+    "zone": 123,
+    "short": "necropolis",
+    "name": "Dragon Necropolis",
+    "keeper": 997964,
+    "band": 3,
+    "bosses": [
+      {
+        "spawn": 24221,
+        "npc": 123131,
+        "name": "Warmaster Utvara"
+      },
+      {
+        "spawn": 24305,
+        "npc": 123036,
+        "name": "Vilefang"
+      },
+      {
+        "spawn": 24222,
+        "npc": 123154,
+        "name": "Queen Raltaas"
+      },
+      {
+        "spawn": 24432,
+        "npc": 123115,
+        "name": "Zlandicar"
+      }
+    ]
+  },
+  {
+    "zone": 125,
+    "short": "sirens",
+    "name": "Siren's Grotto",
+    "keeper": 997965,
+    "band": 3,
+    "bosses": [
+      {
+        "spawn": 3265999,
+        "npc": 125098,
+        "name": "Fellspine"
+      },
+      {
+        "spawn": 3265912,
+        "npc": 125091,
+        "name": "Helsia Mindreaver"
+      },
+      {
+        "spawn": 3265962,
+        "npc": 125096,
+        "name": "Priestess Sercema"
+      },
+      {
+        "spawn": 3265914,
+        "npc": 125092,
+        "name": "Mistress Latazura"
+      }
+    ]
+  }
+]
