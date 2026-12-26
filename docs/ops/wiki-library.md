@@ -1,5 +1,26 @@
 # Nightcap wiki system guides and database
 
+## December 26 regular world compatibility
+
+The first capture after regular Nightcap changed to Velious held the
+previous public snapshot. The reader rejected expansion 2. The new
+[reader and checks](wiki-single-class.json) accept only matching raw
+and Loot Finder eras 0 through 2. All Kunark material, socket, reward,
+crafting and spell checks also run on Velious. Keep the existing private
+seed and all level and status filters. Run python -B -m unittest
+test_library from wiki. Verify both timestamps and sample actual HTTPS
+details against fresh origin data. Preserve the last good file if a
+reader fails. Single Class still uses its separate Kunark seed.
+
+The private rehearsal and completed live job each produced 36,260 items,
+14,498 NPCs, 18,301 recipes and 1,879 spells. All 944 cultural outputs,
+1,041 cultural routes, 500 augment entries and 10,725 ornament entries
+verified. Only library_index.py changed on this service. The original
+file and prior compressed snapshot remain in library-compat under
+/opt/nightcap/releases/single-class-20261226-v1. Preserve newer valid
+snapshots during recovery. The original reader rejects expansion 2,
+so restore its behavior only with compatible data. Keep the timer active.
+
 ## Guides and crafting in production
 
 December 25, 2026. [Cultural armor](https://wiki.nightcapgame.org/cultural-armor.html)

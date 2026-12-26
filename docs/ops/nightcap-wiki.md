@@ -1,17 +1,29 @@
 # Official Nightcap wiki — hosting and maintenance
 
-Updated December 25, 2026.
+Updated December 26, 2026.
 
 ## Current state
 
-The [Nightcap Wiki](https://wiki.nightcapgame.org/) serves
-`20261225-crafting-guides-v1` over `20261223-ascended-abilities-v1`.
-The [receipt](wiki-guides-20261225.json) records the new catalog
-reader, two scheduled refreshes, static update and public checks.
-See [the operating guide](wiki-library.md) for recovery. Check the live
-pointer, configuration and subsequent releases before staging another
-update. Keep the library and Loot Finder routes and timers separate.
-Preserve the public catalog line endings when reproducing the base.
+[AA paths and the two worlds](https://wiki.nightcapgame.org/multiclass.html#aa-paths)
+are live in 20261226-single-class-v2 over 20261226-gilded-court-v2.
+The [receipt](wiki-single-class.json) records 967 HTTPS file checks, the
+home alias, search, 17 private exclusions and both live data sources.
+Thirteen static files changed. Equipment, command syntax, drop rules,
+item stats and the separate private player site are unchanged.
+
+Both automatic readers reflect the regular world. See the
+[library](wiki-library.md) and [Loot Finder](wiki-loot-reader.md).
+Keep the same service units, private permission boundaries, timers,
+Nginx configuration and separate history lock. Preserve both source
+changes on the next release. Merge the separate earned Velious article
+branch with these AA instructions before publishing the next guide.
+
+## Previous crafting release
+
+The [crafting release](wiki-guides-20261225.json) records the
+December 25 reader, two scheduled refreshes and static site checks.
+Preserve the original mixed CSS and historical JSON line endings
+when reproducing the public package.
 
 ## Previous Dragonstones release
 

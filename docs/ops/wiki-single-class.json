@@ -1,0 +1,97 @@
+{
+  "guide": {
+    "single_class": true,
+    "treasure_maps": true,
+    "translocators": 6,
+    "release": "20261226-single-class-v2",
+    "captured": "2026-12-26T23:21:39.517226+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-26T23:23:25.809205+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "public_data": {
+    "era": 2,
+    "loot": "2026-12-26T23:18:26.932194+00:00",
+    "index": "2026-12-26T23:21:39.517226+00:00",
+    "items": 15360,
+    "zones": 121,
+    "checked": [
+      "iceclad",
+      "velketor",
+      "sebilis",
+      "ecommons"
+    ],
+    "status": "PASS"
+  },
+  "library": {
+    "snapshot": {
+      "era": 2,
+      "captured": "2026-12-26T23:21:39.517226+00:00",
+      "loot": "2026-12-26T23:18:26.932194+00:00",
+      "items": 36260,
+      "spells": 1879,
+      "npcs": 14498,
+      "recipes": 18301,
+      "fits": 500,
+      "armor": 944,
+      "crafts": 1041,
+      "ornaments": 10725
+    },
+    "sha256": "2d3050495e7050809a62d0e479fdc1104d677041e34f473d31ec257555fc2321",
+    "verified": "2026-12-26T23:22:11.441855+00:00"
+  },
+  "loot": {
+    "era": 2,
+    "captured": "2026-12-26T23:18:26.932194+00:00",
+    "zones": 121,
+    "items": 15360,
+    "dragons": 17,
+    "velious": [
+      "cobaltscar",
+      "eastwastes",
+      "greatdivide",
+      "growthplane",
+      "iceclad",
+      "necropolis",
+      "sirens",
+      "skyshrine",
+      "templeveeshan",
+      "velketor",
+      "wakening",
+      "westwastes"
+    ],
+    "files": {
+      "loot_model.py": "9ba0be7558cbaebcc58c567e419c6ea5564ce47c2e7ca454b73f5fab40d292da",
+      "loot_capture.py": "21d57ba1086d82e3d102e15864b6c19a8e1749e87237445238384816b5edbe65",
+      "loot_refresh.py": "c8188ed7ccb6ce8506b42d2a30287b38a0397037599fcfcfec9659252a7c0bd5"
+    },
+    "prior": "eb44f74ee7a1ad94e5274be74e7604a246db90cd99d1b197eb5c9d9f608ec49d",
+    "peak": "[not set]",
+    "verified_after_install": true
+  },
+  "reader_sha256": "719f5b97f309fe0b6fcfdb4d464e3828fd794a76dbe0127ebfaf1fc1434cc389",
+  "delta": [
+    "all-pages.html",
+    "build-lab.html",
+    "changes.html",
+    "classes.html",
+    "commands.html",
+    "equipment.html",
+    "features.html",
+    "getting-started.html",
+    "index.html",
+    "multiclass.html",
+    "recent-changes.html",
+    "search-index.json",
+    "systems.html"
+  ],
+  "rollback_rehearsed": true,
+  "owner_qa": "pending"
+}

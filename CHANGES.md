@@ -1,3 +1,11 @@
+## December 26, 2026 - Single Class guide and wiki catalog refresh
+
+Published the [AA path guide](docs/ops/nightcap-wiki.md). The regular
+world's larger Velious catalog required the memory-efficient Loot Finder
+reader and a matching expansion check for Library. Preserve the last good
+data, existing limits and all coverage checks on refresh. These readers
+describe the regular world. No gameplay or data writes by the wiki.
+
 ## December 26, 2026 - Timorous Deep translocators live for QA
 
 Tradil in Oasis and Breya in The Overthere now connect through Jorbin

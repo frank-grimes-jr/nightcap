@@ -4,6 +4,20 @@ Installed and published October 22, 2026 (EDT), following explicit owner approva
 Owner choices: any held class by default; automatic refresh. The active wiki is
 recorded in `nightcap-wiki.md`. This runbook grants no standing deployment permission.
 
+## December 26 Velious capture on regular Nightcap
+
+The previous capture exceeded the service's 1 GiB memory limit. Only
+loot_capture.py changed on the reader. The deployed source from 4e34a1900
+uses a single pass and reuses repeated column names. The query, service
+unit, memory limit, data directory and refresh schedule are unchanged.
+The private rehearsal and live refresh both yielded 15,360 items in 121
+zones. [Public sample and installed hashes](wiki-single-class.json).
+The original script and preview receipt remain in loot-compat under
+/opt/nightcap/releases/single-class-20261226-v1. Inspect the actual current
+pointer and service result before any recovery. Never replay a successful
+refresh solely because the completed unit no longer reports MemoryPeak.
+Prefer a verified forward fix to restoring the memory-heavy reader.
+
 ## Scope and operation
 
 `wiki/loot_capture.py` runs fixed allowlisted SELECTs in a read-only consistent
