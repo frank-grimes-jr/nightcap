@@ -124,8 +124,8 @@ BEGIN NOT ATOMIC
         "spawnentry": f"spawngroupID {keepers} OR npcID {keepers}",
         "spawn2": f"id {spawns} OR spawngroupID {keepers} OR (spawngroupID=999240 AND zone IN ({names}))",
         "zone_state_spawns": f"spawn2_id {spawns} OR npc_id {keepers} OR spawngroup_id {keepers}",
-        "titles": "id=995503 OR title_set=102 OR suffix='the Velious Pathfinder'",
-        "player_titlesets": "title_set=102",
+        "titles": "id=995701 OR title_set=113 OR suffix='the Velious Pathfinder'",
+        "player_titlesets": "title_set=113",
         "nightcap_waypoints": f"zone_id IN ({zones}) OR zone IN ({names})",
         "nightcap_character_waypoints": f"zone IN ({names})",
         "tasks": f"id {tasks}",
@@ -159,9 +159,9 @@ BEGIN NOT ATOMIC
     out += ["  CREATE TEMPORARY TABLE vel_keeper_copy LIKE npc_types;",
             "  INSERT INTO vel_keeper_copy SELECT * FROM npc_types WHERE id=999233;",
             "  INSERT INTO titles (id,skill_id,min_skill_value,max_skill_value,min_aa_points,max_aa_points,class,"
-            "gender,char_id,status,item_id,prefix,suffix,title_set) SELECT 995503,skill_id,min_skill_value,"
+            "gender,char_id,status,item_id,prefix,suffix,title_set) SELECT 995701,skill_id,min_skill_value,"
             "max_skill_value,min_aa_points,max_aa_points,class,gender,char_id,status,item_id,prefix,"
-            "'the Velious Pathfinder',102 FROM titles WHERE id=398;"]
+            "'the Velious Pathfinder',113 FROM titles WHERE id=398;"]
     for index, d in enumerate(DUNGEONS, FIRST_INDEX):
         kid, short = d["keeper"], d["short"]
         out += [f"  UPDATE vel_keeper_copy SET id={kid},lastname={quote(short)};",

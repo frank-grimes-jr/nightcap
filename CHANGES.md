@@ -1,3 +1,13 @@
+## December 26, 2026 - Velious production pairing
+
+OVH has a Reliquary title at 995503/102. Reserve 995701/113 for Velious
+Pathfinder, preserve the existing awards and use explicit title sets in
+the crystal script. The regular Chronicler keeps its installed multiclass
+dialogue plus the new expansion prompt. Never install unpaired Single Class
+scripts or replay the initial expansion package. The owner authorized
+[regular OVH activation for live QA](docs/velious/release.md). NPC health
+and abilities must remain unchanged.
+
 ## December 26, 2026 - Earned Velious candidate
 
 The Ancient Chronicler offers **The Road to Velious** (9841) to level-60

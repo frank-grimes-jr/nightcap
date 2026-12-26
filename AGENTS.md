@@ -74,6 +74,13 @@ All commands run from `akk-stack/`:
 
 ## Domain knowledge
 
+- **Velious live QA authorization, December 26.** The owner requested main and
+  OVH for earned Velious on the regular world. Keep all NPC health and abilities
+  unchanged. This covers the paired activation and title ID correction for
+  this release only. Preserve the Single Class staging directory and database.
+  Its prior runtime checks will require revalidation after the regular restart.
+  See [activation and recovery](docs/velious/release.md).
+
 - **Earned Velious candidate, December 26.** Use [the release checklist](docs/velious/README.md)
   and `python -B tools/personal_era_policy.py --check --era 2 --max-level 60`.
   The server ceiling and both final task records (9840 then 9841) govern

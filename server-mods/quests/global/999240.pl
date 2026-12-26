@@ -78,7 +78,9 @@ sub EVENT_ENTER {
     my $label = (qw(Original Kunark Velious))[$set];
     $client->Message(15, "$label waypoints discovered: $row->{found} of $row->{total}.");
     if ($row->{found} == $row->{total}) {
-        quest::enabletitle(100 + $set);
+        # Sets 102 through 109 already belong to the Reliquary.
+        my @title_sets = (100, 101, 113);
+        quest::enabletitle($title_sets[$set]);
         my $title = $set ? "the $label Pathfinder" : "the Explorer";
         $client->Message(15, "You have earned the title '$title'.");
     }

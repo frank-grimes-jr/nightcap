@@ -106,7 +106,7 @@ for my $point (@$points) {
     enter($point->{zone});
 }
 is(count_found(),22,'one character discovery per zone');
-is_deeply(\@quest::titles,[100,101,102],'Velious Pathfinder only once after all 19 crystals');
+is_deeply(\@quest::titles,[100,101,113],'Velious Pathfinder only once after all 19 crystals');
 like(browse('Hail'),qr/Velious Pathfinder progress: 19 of 19/,'correct total');
 my $links=browse('waypoints Velious');
 for my $point (@$points) {

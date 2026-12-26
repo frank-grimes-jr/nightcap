@@ -26,10 +26,10 @@ BEGIN NOT ATOMIC
   IF (SELECT COUNT(*) FROM zone_state_spawns WHERE spawn2_id BETWEEN 9940042 AND 9940066 OR npc_id BETWEEN 997960 AND 997965 OR spawngroup_id BETWEEN 997960 AND 997965) <> 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Occupied Velious keys in zone_state_spawns';
   END IF;
-  IF (SELECT COUNT(*) FROM titles WHERE id=995503 OR title_set=102 OR suffix='the Velious Pathfinder') <> 0 THEN
+  IF (SELECT COUNT(*) FROM titles WHERE id=995701 OR title_set=113 OR suffix='the Velious Pathfinder') <> 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Occupied Velious keys in titles';
   END IF;
-  IF (SELECT COUNT(*) FROM player_titlesets WHERE title_set=102) <> 0 THEN
+  IF (SELECT COUNT(*) FROM player_titlesets WHERE title_set=113) <> 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Occupied Velious keys in player_titlesets';
   END IF;
   IF (SELECT COUNT(*) FROM nightcap_waypoints WHERE zone_id IN (100,101,110,111,112,114,115,116,117,118,119,120,121,123,124,125,126,127,129) OR zone IN ('stonebrunt','warrens','iceclad','frozenshadow','velketor','skyshrine','thurgadina','eastwastes','cobaltscar','greatdivide','wakening','westwastes','crystal','necropolis','templeveeshan','sirens','mischiefplane','growthplane','thurgadinb')) <> 0 THEN
@@ -187,7 +187,7 @@ BEGIN NOT ATOMIC
   END IF;
   CREATE TEMPORARY TABLE vel_keeper_copy LIKE npc_types;
   INSERT INTO vel_keeper_copy SELECT * FROM npc_types WHERE id=999233;
-  INSERT INTO titles (id,skill_id,min_skill_value,max_skill_value,min_aa_points,max_aa_points,class,gender,char_id,status,item_id,prefix,suffix,title_set) SELECT 995503,skill_id,min_skill_value,max_skill_value,min_aa_points,max_aa_points,class,gender,char_id,status,item_id,prefix,'the Velious Pathfinder',102 FROM titles WHERE id=398;
+  INSERT INTO titles (id,skill_id,min_skill_value,max_skill_value,min_aa_points,max_aa_points,class,gender,char_id,status,item_id,prefix,suffix,title_set) SELECT 995701,skill_id,min_skill_value,max_skill_value,min_aa_points,max_aa_points,class,gender,char_id,status,item_id,prefix,'the Velious Pathfinder',113 FROM titles WHERE id=398;
   UPDATE vel_keeper_copy SET id=997960,lastname='warrens';
   INSERT INTO npc_types SELECT * FROM vel_keeper_copy;
   INSERT INTO spawngroup (id,name,spawn_limit) VALUES (997960,'VeliousKeeper_warrens',0);
@@ -338,7 +338,7 @@ BEGIN NOT ATOMIC
   IF (SELECT COUNT(*) FROM nightcap_waypoints WHERE zone_id IN (100,101,110,111,112,114,115,116,117,118,119,120,121,123,124,125,126,127,129) OR zone IN ('stonebrunt','warrens','iceclad','frozenshadow','velketor','skyshrine','thurgadina','eastwastes','cobaltscar','greatdivide','wakening','westwastes','crystal','necropolis','templeveeshan','sirens','mischiefplane','growthplane','thurgadinb')) <> 19 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Velious insert mismatch in nightcap_waypoints';
   END IF;
-  IF (SELECT COUNT(*) FROM titles WHERE id=995503 OR title_set=102 OR suffix='the Velious Pathfinder') <> 1 THEN
+  IF (SELECT COUNT(*) FROM titles WHERE id=995701 OR title_set=113 OR suffix='the Velious Pathfinder') <> 1 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Velious insert mismatch in titles';
   END IF;
   IF (SELECT COUNT(*) FROM tasks WHERE id BETWEEN 9766 AND 9777) <> 12 THEN

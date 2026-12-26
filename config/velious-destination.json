@@ -87,14 +87,14 @@
     "server-mods/plugins/tunnel_travel_data.pl": "76a0e0a333908f275b8ef311231345cc177f17a08781ade08005a3b0858e7300",
     "server-mods/quests/ecommons/The_Ancient_Chronicler.pl": "e3a2b343b0ce4b9fe9ae16060efb0f2a3a422a10c6aa84b9c7f75a287ec9f320",
     "server-mods/quests/ecommons/Waypoint_Master.pl": "f67dd160a6f9bbfd0770e50d82b1c4dd40ec936a3dcac1b2c2b3da10a84b562a",
-    "server-mods/quests/global/999240.pl": "349d5846f48107c56b729856c7e4c5e49898d379e5f0b6da15d5dfe8fde55d8d",
+    "server-mods/quests/global/999240.pl": "199638e6296199591992c333e384886f6d7887dd9abe4e54b0a1440f3a2c1204",
     "server-mods/quests/global/Instance_Keeper.pl": "94b76f135f1cd46f9193844fc62fe8d125bc95a32432032eb23b3052d58aed2c",
     "server-mods/quests/iceclad/110073.pl": "e86c2e01766a135c83a0b3b56b47165f9edeaa9fa00a7b3509fe2254a0675e52",
     "server-mods/quests/nro/34066.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
     "server-mods/quests/veeshan/player.pl": "a2ddcb295a9824d90cb0cf626fcc318f148bba5043cf115d8bdfd9a3d3de10e0",
-    "server-mods/sql/2026-12-26-velious-expeditions.sql": "47f6537d8d56270719f0263e7228f67a4527ac06399c5b22f699aa3407cdd0e2",
+    "server-mods/sql/2026-12-26-velious-expeditions.sql": "fd3b4f3d0283424e2f65e6a77bc8c8d1607fcf055fefca3150c1acd8cc78c1e8",
     "tools/personal_era_tasks.py": "864153cf69a541aaae33a0347e86cbeb6015692a0bb9b74e0d1a8c9e9f4e095c",
-    "tools/velious_expeditions.py": "e184a9aec5383e4ab23aa450f718422c97cd08f4cc1adb1dc63920a493a65b54",
+    "tools/velious_expeditions.py": "4d142dad310e1d877c56f0326f151c24bb98f17307905e52332114b1fd709921",
     "tools/velious_spells.py": "23b60be8465ed5201bc5320d9fe5b642487bef7eb81bed948d4c03e441fb4a23"
   }
 }
