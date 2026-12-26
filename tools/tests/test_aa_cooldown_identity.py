@@ -148,7 +148,7 @@ struct Client {
  uint32 CharacterID() const {return 1;} int GetID() const {return 1;}
  EQ::versions::ClientVersion ClientVersion() const {return EQ::versions::ClientVersion::RoF2;}
  NightcapAAClock::Projection m_aa_clock_projection;
- uint32 GetClassMask() const {return held;}
+ uint32 GetAAClassMask(int = 0, int = 1, unsigned = 0) const {return held;}
  bool HasValidEarnedAAState() const {return valid;}
  bool CanUseAlternateAdvancementRank(AA::Rank* rank) const {
   return rank && rank->base_ability && (held&rank->base_ability->classes) &&

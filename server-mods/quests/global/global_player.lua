@@ -264,6 +264,16 @@ local function show_class_summary(client, c2, c3)
     local function slot_name(id)
         return id > 0 and (CLASS_NAMES[id] or "Unknown") or "Not selected"
     end
+    if client:IsSingleClassWorld() and client:GetAAPath(2) == 0 then
+        client:Message(MT.Yellow, "Nightcap - Single Class | " .. slot_name(base) .. " | Hail the Ancient Chronicler to choose a Specialization and an Affinity for AAs only.")
+        return
+    end
+    if client:GetAAPath(2) > 0 then
+        client:Message(MT.Yellow, "Primary class: " .. slot_name(base) .. " | Specialization: " ..
+            slot_name(client:GetAAPath(2)) .. " | Affinity: " .. slot_name(client:GetAAPath(3)))
+        client:Message(MT.Yellow, "Use #classes anytime. Visit the Ancient Chronicler to replace one AA path.")
+        return
+    end
     client:Message(MT.Yellow, "Your classes: " .. slot_name(base) .. " (Primary) | " ..
         slot_name(c2) .. " (Second) | " .. slot_name(c3) .. " (Third)")
     client:Message(MT.Yellow, "Use #classes anytime. Visit The Ancient Chronicler in the East Commonlands tunnel to choose an additional class.")

@@ -670,7 +670,7 @@ void Mob::CalcAABonuses(StatBonuses *newbon)
 {
 	memset(newbon, 0, sizeof(StatBonuses)); // start fresh
 
-	const int combat_fury = IsClient() ? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetClassMask(), aa_ranks) : 0;
+	const int combat_fury = IsClient() ? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetAAClassMask(), aa_ranks) : 0;
 	for (const auto &aa : aa_ranks) {
 		if (combat_fury && NightcapAAAvailability::IsCombatFury(aa.first) && aa.first != combat_fury) {
 			continue;

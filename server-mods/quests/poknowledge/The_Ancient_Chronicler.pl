@@ -79,6 +79,9 @@ sub _show_preview {
 
 sub EVENT_SAY {
     my $say     = lc($text);
+    if (plugin::mc_path_dialogue($client, $say)) {
+        return;
+    }
     my $char_id = $client->CharacterID();
     my $base    = $client->GetClass();
     my ($c2, $c3) = plugin::mc_get_classes($char_id);
@@ -136,6 +139,7 @@ sub EVENT_SAY {
 sub EVENT_POPUPRESPONSE {
     my $char_id = $client->CharacterID();
 
+    return if plugin::mc_path_confirm($client, $popupid);
     if ($popupid == $POPUP_RELEASE_2 || $popupid == $POPUP_RELEASE_3) {
         my ($ok, $msg) = plugin::mc_revoke_slot($client, $popupid == $POPUP_RELEASE_2 ? 2 : 3);
         $client->Message($ok ? 15 : 13, $msg);

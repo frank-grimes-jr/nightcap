@@ -37,6 +37,11 @@ struct Client {
 	bool IsZoning() { return false; }
 	int GetLevel() { return level; }
 	int GetAA(int id) { assert(id == 16001); return owned_aa; }
+	unsigned GetAAClassMask() {
+		unsigned mask = 0;
+		for (int id : classes) { if (id) mask |= 1u << id; }
+		return mask;
+	}
 	int GetClass() { return classes[0]; }
 	int GetClass2() { return classes[1]; }
 	int GetClass3() { return classes[2]; }

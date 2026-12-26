@@ -1574,12 +1574,13 @@ void Client::Handle_Connect_OP_ZoneEntry(const EQApplicationPacket *app)
 	ReloadExpansionProfileSetting();
 
 	// The multiclass mask MUST be built before loading AAs. LoadAlternateAdvancement()
-	// calls CanUseAlternateAdvancementRank() per AA, which gates on GetClassMask().
+	// calls CanUseAlternateAdvancementRank() per AA, which gates on the AA class mask.
 	// That mask is 0 until LoadMulticlassMask() runs (otherwise only set later in
 	// CompleteConnect/SendZoneInPackets). With a 0 mask every owned AA fails the class
 	// check and is silently dropped on zone-in â€” the AA disappears and its spent points
 	// are not refunded. Build the mask here so loaded AAs survive.
 	LoadMulticlassMask();
+	if (!m_multiclass_state_valid) { return; }
 	LoadSSF();
 
 	if (!database.LoadAlternateAdvancement(this)) {

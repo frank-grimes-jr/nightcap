@@ -23,7 +23,7 @@ struct Mob {
 	std::map<unsigned, std::pair<unsigned,unsigned>> aa_ranks;
 	bool IsClient() const { return true; }
 	Mob *CastToClient() { return this; }
-	unsigned GetClassMask() const { return held; }
+	unsigned GetAAClassMask() const { return held; }
 	void ApplyAABonuses(const Rank &r, StatBonuses *result) { result->critical_chance += r.effects.at(0); }
 	void CalcAABonuses(StatBonuses *);
 };

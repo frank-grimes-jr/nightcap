@@ -44,7 +44,7 @@ func main() {
 			}
 		}
 	}()
-	g := &gametunnel.Gateway{Target: target, TrustedProxies: prefixes("TRUSTED_PROXIES", true), Access: access, Deny: prefixes("DENY_CIDRS", false)}
+	g := &gametunnel.Gateway{Target: target, SingleTarget: os.Getenv("SINGLE_GAME_TARGET"), TrustedProxies: prefixes("TRUSTED_PROXIES", true), Access: access, Deny: prefixes("DENY_CIDRS", false)}
 	s := newServer(g)
 	log.Print("Nightcap gateway listening; trusted proxy and player credentials required")
 	log.Fatal(s.ListenAndServe())

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightcap · AA Paths</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f1e7;--rule:#c7beac;--ink:#202b29;--red:#8a3d2d;--green:#214839}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',sans-serif}
+main{width:min(1240px,94%);margin:auto;padding:32px 0 50px}
+header,.bar,.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--ink);padding-bottom:15px}
+small,label,.eyebrow{font:700 12px/1.5 'Segoe UI',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.18}
+h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.045em;margin:25px 0 8px}h2{font-size:34px}h3{font-size:23px}
+p{margin:7px 0 14px} .intro{max-width:800px;font-size:18px}
+button,select,input{font:inherit;color:inherit;padding:9px 14px;border:1px solid var(--rule);background:#fffdf7;border-radius:4px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,button:focus-visible{background:var(--green);color:white}
+button{border-color:var(--green);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);margin-top:20px}
+section{padding:23px;min-width:0;background:#eee9db}section+section{border-left:1px solid var(--rule);background:#e8e1d2}section:last-child{background:#e1dacb}
+section select{width:100%;font:30px Georgia,serif;letter-spacing:-.02em;background:transparent;padding:9px 0;border:none;border-bottom:1px solid var(--rule);border-radius:0;margin:9px 0 14px}
+.line{padding:10px 0;border-top:1px solid #b9b09d;font-size:15px}
+.line .pair{gap:5px;align-items:baseline}.cost{font-size:13px;font-weight:600;white-space:nowrap;color:var(--green)}
+.sub{color:#4b514a;font-size:14px;line-height:1.4;margin:4px 0}.total{font-weight:600;margin:0 0 14px}
+.note{border-left:2px solid var(--red);margin:18px 0 0;padding-left:14px;font-size:14px}
+summary{font-weight:600;padding:10px 0}.strip{background:var(--green);color:white;padding:18px 24px;margin:0 0 40px}
+.strip button{background:transparent;border-color:#e5ddca}.strip button:hover{background:#f5f1e7;color:var(--green)}
+.tablebox{overflow:auto;max-height:570px;margin:15px 0 25px;border:1px solid var(--rule)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;text-align:left;background:#fffdf7}th{position:sticky;top:0;background:#dbd5c6;z-index:1}
+td,th{padding:10px 13px;border-bottom:1px solid #dfd9cc}tr:hover td{background:#eee9db}td:nth-child(n+3){font-variant-numeric:tabular-nums} .on{color:var(--green);font-weight:700;background:#eaf0e6}.off{color:#88877e}
+.tools{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}footer{border-top:1px solid var(--rule);margin-top:28px;padding-top:15px;color:#525750;font-size:14px}
+@media(max-width:910px){.grid{display:block}section+section{border-left:0;border-top:1px solid var(--rule)}section{padding:17px}th,td{padding:8px}main{padding-top:16px}.strip{padding:15px}input{width:100%}}
+</style>
+<main>
+<header><small>Nightcap &nbsp; / &nbsp; Character design</small><span>December 26, 2026 &nbsp; · &nbsp; Local balance draft</span></header>
+<h1>AA Paths</h1>
+<p class="intro">On Nightcap - Single Class, keep one full class. Your Specialization offers eight AA lines. Your Affinity offers four. You can train each line to its full Nightcap rank at the usual cost.</p>
+<div class="grid">
+<section><label for="primary">01 &nbsp; Primary</label><select id="primary"></select><div id="full"></div></section>
+<section><label for="major">02 &nbsp; Specialization</label><select id="major"></select><div id="middle"></div></section>
+<section><label for="minor">03 &nbsp; Affinity</label><select id="minor"></select><div id="last"></div></section>
+</div>
+<div class="bar strip"><div id="sum" aria-live="polite"></div><button id="swap">Reverse the two paths ⇄</button></div>
+<h2>Class AA catalog</h2>
+<p>Compare the maximum ranks for each slot. A dash means the line stays with the primary or a higher tier. Select any class to audit its full list.</p>
+<div class="tools"><select id="owner" aria-label="Class to inspect"></select><select id="scope" aria-label="Eligibility"><option value="all">All lines</option><option value="borrow">Borrowable</option><option value="only">Primary only</option><option value="minor">Affinity eligible</option></select><input type="search" id="query" placeholder="Find a class AA or family ID" aria-label="Find an AA"></div>
+<div id="count" class="sub" aria-live="polite"></div><div class="tablebox"><table><thead><tr><th>Class</th><th>AA line</th><th>Primary</th><th>Specialization</th><th>Affinity</th><th>Family</th></tr></thead><tbody id="body"></tbody></table></div>
+<details><summary id="sharedTitle"></summary><p>Shared class eligibility follows your primary. This preview groups lines by server class masks. The labels in the client can differ. Existing prerequisites, race, grant and era rules still apply.</p><div id="shared"></div></details>
+<footer>AA Paths v2 · 362 class-specific lines · 131 shared lines · 81 general or native lines. The illustration uses the current catalog and rank costs. Totals exclude primary, shared and General purchases. Damage and survival depend on the encounter. Playtesting is pending.</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), classes=data.classes, all=[...classes,{id:17,name:'Cairnwright',primary:[]}];
+let chosen=[1,2,9];
+const ids=['primary','major','minor'];
+const price=(x,key)=>x.costs.slice(0,x[key]).reduce((a,b)=>a+b,0);
+const total=(c,key)=>c.lines.reduce((v,x)=>v+price(x,key),0);
+function choices(list,selected){return list.map(c=>'<option value="'+c.id+'" '+(selected===c.id?'selected':'')+'>'+c.name+'</option>').join('')}
+function requires(p){
+ const needs=Object.entries(p.requires).map(([id,n])=>
+   (id==='13'?'Innate Run Speed (General)':classes.flatMap(c=>c.lines).find(x=>x.family===Number(id)).name)+' rank '+n);
+ return needs.length?'<div class="sub"><b>Requires</b> '+needs.join(', ')+'</div>':'';
+}
+function path(c,key){
+ const list=c.lines.filter(p=>p[key]);
+ return '<div class="total">'+list.length+' lines · '+total(c,key)+' AA points</div>'+list.map(p=>'<div class="line"><div class="pair"><strong>'+p.name+'</strong><span class="cost">Rank '+p[key]+' · '+price(p,key)+' AA</span></div><div class="sub">'+p.effect+'</div>'+requires(p)+'</div>').join('')+
+ '<div class="note"><b>Balance check</b><br>'+c.watch+'</div>';
+}
+function render(){
+ ids.forEach((id,i)=>$(id).innerHTML=choices((i===0?all:classes).filter(c=>!chosen.includes(c.id)||c.id===chosen[i]),chosen[i]));
+ const [p,s,a]=chosen.map(n=>all[n-1]), shared=data.sharedLines.filter(x=>x.mask&(1<<(p.id-1)));
+ $('full').innerHTML='<div class="total">'+p.primary.length+' class lines · '+shared.length+' shared lines</div><h3>Full class access</h3><p>Only '+p.name+' determines baseline resources, gear, skills, spells and combat disciplines. You can also use active abilities that an AA grants.</p>'+
+ '<div class="line"><small>Specialization · '+s.name+'</small><p>'+s.style+'</p><small>Affinity · '+a.name+'</small><p>'+a.lines.filter(x=>x.affinity).map(x=>x.effect).join(' ')+'</p></div>'+
+ '<div class="note">Shared Archetype AAs follow the primary in this draft. No extra spellbook, pet or mana pool comes with a path.</div>' +
+ (p.primary.length?'<details><summary>All '+p.name+' class lines</summary>'+p.primary.map(x=>'<div class="pair sub"><span>'+x.name+'</span><b>'+x.total+'</b></div>').join('')+'</details>':'<p>Cairnwright has no dedicated AA tree.</p>');
+ $('middle').innerHTML=path(s,'specialization');$('last').innerHTML=path(a,'affinity');
+ const cost=total(s,'specialization')+total(a,'affinity'),reverse=total(a,'specialization')+total(s,'affinity');
+ $('sum').innerHTML='<strong>'+cost+' AA points</strong> to train all twelve borrowed lines &nbsp; · &nbsp; '+reverse+' points with paths reversed';
+ $('sharedTitle').textContent='Shared AA lines for '+p.name+' ('+shared.length+')';
+ $('shared').innerHTML=shared.map(x=>'<div class="line pair"><span>'+x.name+'</span><b>Rank '+x.total+'</b></div>').join('');
+}
+function filter(){
+ let q=$('query').value.trim().toLowerCase(),owner=+$('owner').value,scope=$('scope').value,n=0,html='';
+ for(const c of classes){
+  if(owner&&c.id!==owner)continue;
+  for(const x of c.primary){
+   const p=c.lines.find(y=>y.family===x.family);
+   if(!(x.name+' '+x.family+' '+c.name).toLowerCase().includes(q)||scope==='only'&&p||scope==='borrow'&&!p||scope==='minor'&&!p?.affinity)continue;
+   n++;
+   const cell=v=>v?'<td class="on">'+v+'</td>':'<td class="off">—</td>';
+   html+='<tr><td>'+c.name+'</td><td>'+x.name+(x.grant?' (grant)':'')+'</td><td>'+x.total+'</td>'+cell(p?.specialization)+cell(p?.affinity)+'<td>'+x.family+'</td></tr>';
+  }
+ }
+ $('body').innerHTML=html||'<tr><td colspan="6">No matches. Try another class or clear your search.</td></tr>';
+ $('count').textContent=n+' of 362 class lines';$('body').closest('.tablebox').scrollTop=0;
+}
+ids.forEach((id,i)=>$(id).onchange=()=>{chosen[i]=+$(id).value;render()});
+$('swap').onclick=()=>{[chosen[1],chosen[2]]=[chosen[2],chosen[1]];render()};
+$('owner').innerHTML='<option value="0">All 16 classes</option>'+choices(classes,0);
+$('owner').onchange=$('scope').onchange=$('query').oninput=filter;
+render();filter();
+</script></html>

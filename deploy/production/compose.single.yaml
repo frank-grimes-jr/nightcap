@@ -1,0 +1,67 @@
+# Add to the current production Compose files. Never replace existing overrides.
+services:
+  db-single:
+    image: ${MARIADB_IMAGE:?Set the reviewed MariaDB image}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      MARIADB_DATABASE: peq
+      MARIADB_USER: nightcap
+      MARIADB_PASSWORD_FILE: /run/secrets/single_db_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/single_root_password
+    secrets: [single_db_password, single_root_password, single_backup]
+    volumes: [single_database:/var/lib/mysql]
+    networks: [single_data]
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 2g
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+  single:
+    image: ${NIGHTCAP_SINGLE_IMAGE:?Set the reviewed second-world image}
+    restart: unless-stopped
+    init: true
+    user: "1000:1000"
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    working_dir: /srv/nightcap
+    entrypoint: [python3, /opt/nightcap/start.py]
+    environment:
+      NIGHTCAP_WORLD: NightcapSingle
+      NIGHTCAP_ZONE_WORKERS: ${NIGHTCAP_SINGLE_WORKERS:-4}
+    volumes:
+      - ./data/single:/srv/nightcap
+      - ./private-single/eqemu_config.json:/srv/nightcap/eqemu_config.json:ro
+    networks: [single_data, game]
+    depends_on:
+      db-single: {condition: service_healthy}
+      game: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python3, /opt/nightcap/start.py, --health]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
+    mem_limit: 4500m
+    pids_limit: 512
+    stop_grace_period: 90s
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+  gateway:
+    image: ${NIGHTCAP_DUAL_GATEWAY_IMAGE:?Set the dual-world gateway image}
+    environment:
+      SINGLE_GAME_TARGET: single
+
+networks:
+  single_data: {internal: true}
+volumes:
+  single_database: {}
+secrets:
+  single_db_password: {file: ./private-single/db_password}
+  single_root_password: {file: ./private-single/db_root_password}
+  single_backup: {file: ./private-single/db_backup.cnf}

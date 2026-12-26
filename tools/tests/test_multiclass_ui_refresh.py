@@ -129,6 +129,10 @@ struct Timer {
     void Start(unsigned) { started = true; }
 };
 struct Client {
+    struct { int a=0,b=0; bool Active() const { return a!=0; } } m_aa_paths;
+    bool single = false;
+    bool IsSingleClassWorld() const { return single; }
+    int GetAAPath(int slot) const { return slot == 2 ? m_aa_paths.a : m_aa_paths.b; }
     uint8 m_class2 = 0, m_class3 = 0;
     uint8 stored_class2 = 0, stored_class3 = 0;
     uint8 level = 1;
@@ -136,7 +140,7 @@ struct Client {
     bool m_nightcap_ui_enabled = false;
     bool m_nightcap_grip_ui_enabled = false, m_nightcap_grip_ui_active = false;
     bool trained = false;
-    bool HasBerserkerTwinGrip() const { return trained && (m_class2 == 16 || m_class3 == 16); }
+    bool HasBerserkerTwinGrip() const { return trained && (m_class2 == 16 || m_class3 == 16 || GetAAPath(3) == 16); }
     void EnableTwinGripUI();
     void SendTwinGripUI();
     bool m_multiclass_state_valid = true;
@@ -208,6 +212,29 @@ int main(int argc, char** argv) {
         Ability ability;
         fixture_zone.aa_abilities = {{1, &ability}};
         Client client;
+        if (scenario == "paths") {
+            client.single = true;
+            client.SetMulticlassSlot(2,4);
+            check(!client.stored_class2, "unselected single-world character gained a full class");
+            client.m_aa_paths = {2,16};
+            client.EnableTwinGripUI();
+            client.RefreshNightcapUI();
+            check(client.inventory.Classes()=="WAR S:CLR A:BER", "paths missing from inventory");
+            check(client.inventory.ClassMask()==1 && !client.inventory.TwinGrip(), "paths gave unearned rights");
+            check(!client.inventory.Consume("[NCUI1]P|1|42|22|0|7|4|6"), "duplicate paths accepted");
+            client.trained = true;
+            client.SendTwinGripUI();
+            check(!client.inventory.TwinGrip(), "path granted exclusive Twin Grip");
+            client.SetMulticlassSlot(2,4);
+            check(!client.stored_class2, "full class added to path character");
+            client.m_aa_paths = {2,12};
+            client.SendLoadedAlternateAdvancementTable();
+            check(!client.inventory.TwinGrip() && client.inventory.ClassMask()==1, "stale grip after swap");
+            check(!client.inventory.Consume("[NCUI1]P|1|42|22|0|7|2|16"), "stale path identity");
+            client.inventory.Clear();
+            check(client.inventory.Classes()=="---/---/---", "paths survived clear");
+            return 0;
+        }
         if (scenario == "grip") {
             client.stored_class2 = 16;
             client.ReconcileMulticlassSkills();
@@ -336,6 +363,9 @@ class MulticlassUIRefresh(unittest.TestCase):
     def run_scenario(self, scenario):
         result = subprocess.run([self.executable, scenario], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_paths_do_not_expand_equipment_mask(self):
+        self.run_scenario("paths")
 
     def test_second_class_updates_inventory_without_zoning(self):
         self.run_scenario("second")
