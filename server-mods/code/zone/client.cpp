@@ -302,6 +302,7 @@ Client::Client() : Mob(
 	m_ClientVersion = EQ::versions::ClientVersion::Unknown;
 	m_ClientVersionBit = 0;
 	m_multiclass_mask = 0; m_class2 = 0; m_class3 = 0;
+	m_has_class_record = false; m_aa_paths = {};
 	AggroCount = 0;
 	ooc_regen = false;
 	AreaHPRegen = 1.0f;
@@ -614,6 +615,7 @@ Client::Client(EQStreamInterface *ieqs) : Mob(
 	m_ClientVersion = EQ::versions::ClientVersion::Unknown;
 	m_ClientVersionBit = 0;
 	m_multiclass_mask = 0; m_class2 = 0; m_class3 = 0;
+	m_has_class_record = false; m_aa_paths = {};
 	AggroCount = 0;
 	ooc_regen = false;
 	AreaHPRegen = 1.0f;
@@ -1245,7 +1247,15 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 		if (saved_wallet != static_cast<uint32>(reserved_wallet) && saved_wallet != wallet) { return failed(); }
 	}
 	if (studying && !NightcapLoot::StudyLearningItem(this, study_slot)) { return failed(); }
-	if (release) {
+	if (release && release->paths.Active()) {
+		// Compare both old paths under the same transaction as the AA refund.
+		// Full slots stay NULL and no skill rows are touched.
+		auto changed = database.QueryDatabase(fmt::format(
+			"UPDATE character_multiclass SET aa_class2={},aa_class3={} WHERE character_id={} "
+			"AND class2 IS NULL AND class3 IS NULL AND aa_class2={} AND aa_class3={}",
+			release->paths.second, release->paths.third, CharacterID(), m_aa_paths.second, m_aa_paths.third), false);
+		if (!changed.Success() || changed.RowsAffected() != 1) { return failed(); }
+	} else if (release) {
 		auto classes = database.QueryDatabase(fmt::format(
 			"SELECT COALESCE(class2,0),COALESCE(class3,0) FROM character_multiclass WHERE character_id={} FOR UPDATE", CharacterID()), false);
 		if (!classes.Success() || classes.RowCount() != 1 ||
@@ -1312,6 +1322,7 @@ bool Client::PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, ui
 		m_class2 = release->class2;
 		m_class3 = release->class3;
 		m_multiclass_mask = release->mask;
+		m_aa_paths = release->paths;
 		for (const auto &skill : release->skills) { m_pp.skills[skill.skill] = skill.after; }
 	}
 	m_earned_aa_ranks = std::move(earned);
@@ -3602,6 +3613,7 @@ uint32 Client::ReconcileMulticlassSkills()
 	const auto previous_class2 = GetClass2();
 	const auto previous_class3 = GetClass3();
 	LoadMulticlassMask();
+	if (!m_multiclass_state_valid) { return 0; }
 	ScribeCairnwrightSpells();
 
 	const auto held_classes = GetMulticlassList();

@@ -61,6 +61,7 @@ struct Mob {
 	Timer attack_timer, attack_dw_timer, ranged_timer;
 	const Mob* CastToClient() const { return this; }
 	bool IsClient() const { return player; }
+	unsigned GetAAClassMask() const { return (1u<<class_) | (1u<<held2) | (1u<<held3); }
 	bool IsMulticlassMember(int cls) const { return class_==cls || held2==cls || held3==cls; }
 	bool HasValidEarnedAAState() const { return valid_aa; }
 	int GetEarnedAACount(int rank) const { assert(rank==NightcapTwinGrip::Rank); return earned; }
@@ -201,7 +202,9 @@ int main()
 		p.SetAttackTimer();
 		assert(!p.attack_dw_timer.Enabled() && p.attack_timer.Enabled());
 	};
-	p.held3=0; disabled(); p.held2=Class::Berserker;
+	p.held3=0; disabled();
+	assert(!p.IsMulticlassMember(Class::Berserker) && !p.HasBerserkerTwinGrip());
+	p.held2=Class::Berserker;
 	p.earned=0; disabled(); p.earned=1;
 	p.usable=0; disabled(); p.usable=1;
 	p.valid_aa=false; disabled(); p.valid_aa=true;

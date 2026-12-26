@@ -1,0 +1,22 @@
+# AA Paths by class
+
+Numbers show the current Nightcap maximum. Both paths allow every available rank at normal cost. Choose a different class for each slot. Costs exclude General prerequisites. Weightless Steps and Selo's Enduring Cadence require Innate Run Speed V. All other class lines stay with the primary. General rules remain in force. Shared lines follow the primary.
+
+| Class | Specialization | Affinity | AA cost for all listed ranks |
+|---|---|---|---|
+| Warrior | Sturdiness 10, Press the Attack 1, Call of Challenge 1, Warlord's Tenacity 6, Blast of Anger 1, Mark of the Mage Hunter 1, Gut Punch 1, Infused by Rage 1 | Sturdiness 10, Press the Attack 1, Call of Challenge 1, Gut Punch 1 | 139 / 81 |
+| Cleric | Turn Undead 6, Celestial Hammer 6, Exquisite Benediction 8, Divine Avatar 6, Divine Retribution 2, Ward of Purity 6, Hastened Celestial Hammer 6, Sanctuary 1 | Turn Undead 6, Celestial Hammer 6, Divine Retribution 2, Hastened Celestial Hammer 6 | 271 / 147 |
+| Paladin | Cloak of Light 1, Purification 1, Divine Stun 3, Armor of the Inquisitor 3, Hand of Disruption 1, Holy Steed 1, Valiant Steed 1, Rush to Judgment 3 | Cloak of Light 1, Purification 1, Holy Steed 1, Valiant Steed 1 | 98 / 38 |
+| Ranger | Precision of the Pathfinder 9, Coat of Thistles 5, Hunter's Fury 3, Protection of the Spirit Wolf 3, Guardian of the Forest 9, Archery Mastery 3, Trick Shot 7, Flaming Arrows 3 | Precision of the Pathfinder 9, Coat of Thistles 5, Hunter's Fury 3, Archery Mastery 3 | 235 / 115 |
+| Shadow Knight | Intense Hatred 5, Unholy Steed 1, Touch of the Cursed 6, Explosion of Spite 1, Vicious Bite of Chaos 1, Leech Touch 1, Consumption of the Soul 8, Abyssal Steed 1 | Intense Hatred 5, Unholy Steed 1, Explosion of Spite 1, Abyssal Steed 1 | 136 / 48 |
+| Druid | Wrath of the Wild 3, Nature's Guardian 6, Spirit of the Wood 9, Nature's Boon 11, Teleport Bind 1, Enhanced Root 1, Viscid Roots 2, Convergence of Spirits 6 | Wrath of the Wild 3, Nature's Guardian 6, Teleport Bind 1, Enhanced Root 1 | 196 / 59 |
+| Monk | Distant Strike 1, Unflinching Resolve 3, Eye Gouge 3, Crippling Strike 3, Purify Body 1, Hastened Purification of the Body 3, Stunning Kick 6, Weightless Steps 3 | Distant Strike 1, Unflinching Resolve 3, Eye Gouge 3, Weightless Steps 3 | 129 / 60 |
+| Bard | Fleet of Foot 2, Song of Stone 3, Cacophony 6, Shield of Notes 6, Bladed Song 2, Selo's Enduring Cadence 3, Hymn of the Last Stand 3, Furious Refrain 3 | Fleet of Foot 2, Song of Stone 3, Selo's Enduring Cadence 3, Furious Refrain 3 | 159 / 51 |
+| Rogue | Purge Poison 1, Dirty Fighting 3, Ligament Slice 3, Twisted Shank 1, Appraisal 1, Hastened Purification 3, Tumble 1, Envenomed Blades 1 | Purge Poison 1, Dirty Fighting 3, Appraisal 1, Hastened Purification 3 | 75 / 32 |
+| Shaman | Spirit Call 5, Virulent Paralysis 3, Ancestral Aid 6, Ancestral Guard 3, Call of the Ancients 8, Rabid Bear 3, Hastened Rabidity 3, Union of Spirits 3 | Spirit Call 5, Virulent Paralysis 3, Ancestral Guard 3, Rabid Bear 3 | 160 / 69 |
+| Necromancer | Dead Mesmerization 1, Swarm of Decay 3, Call to Corpse 1, Wake the Dead 3, Pestilent Paralysis 1, Fear Storm 1, Flesh to Bone 1, Graverobbing 3 | Dead Mesmerization 1, Swarm of Decay 3, Call to Corpse 1, Flesh to Bone 1 | 71 / 30 |
+| Wizard | Translocational Anchor 3, Mind Crash 3, Call of Xuzl 5, Ward of Destruction 5, Strong Root 1, Hastened Root 6, Hastened Mind Crash 5, Teleport Bind 1 | Translocational Anchor 3, Mind Crash 3, Strong Root 1, Hastened Mind Crash 5 | 118 / 66 |
+| Magician | Turn Summoned 8, Elemental Form: Air 3, Servant of Ro 6, Elemental Form: Earth 3, Elemental Form: Fire 3, Elemental Form: Water 3, Heart of Vapor 1, Heart of Flames 1 | Turn Summoned 8, Elemental Form: Air 3, Elemental Form: Fire 3, Elemental Form: Water 3 | 171 / 108 |
+| Enchanter | Soothing Words 3, Eldritch Rune 8, Stasis 3, Color Shock 1, Bite of Tashani 1, Nightmare Stasis 3, Permanent Illusion 1, Project Illusion 1 | Soothing Words 3, Eldritch Rune 8, Bite of Tashani 1, Permanent Illusion 1 | 113 / 61 |
+| Beastlord | Bestial Frenzy 10, Roar of Thunder 6, Bite of the Asp 3, Feral Swipe 2, Chameleon Strike 2, Hastened Thunder 5, Frenzied Swipes 1, Frenzy of Spirit 1 | Bestial Frenzy 10, Roar of Thunder 6, Chameleon Strike 2, Hastened Thunder 5 | 166 / 114 |
+| Berserker | Tireless Sprint 3, Distraction Attack 3, Blood Pact 4, Uncanny Resilience 3, Blinding Fury 3, Desperation 1, Throwing Mastery 3, Dead Aim 3 | Tireless Sprint 3, Distraction Attack 3, Throwing Mastery 3, Dead Aim 3 | 139 / 66 |

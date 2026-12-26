@@ -1,0 +1,32 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const file = require('node:path').join(__dirname,'../../docs/ops/aa-paths/AA-Paths.html');
+const html=fs.readFileSync(file,'utf8');
+const elements={};
+for (const m of html.matchAll(/\bid="([\w-]+)"/g)) elements[m[1]]={value:'',closest(){return this}};
+elements.scope.value='all';
+const sandbox=vm.createContext({document:{getElementById(id){return elements[id]}}});
+vm.runInContext(html.split('<script>')[1].split('</script>')[0],sandbox);
+const run=code=>vm.runInContext(code,sandbox);
+assert.match(elements.count.textContent,/^362 /);
+assert.match(elements.sum.innerHTML,/303 AA points.*222 points/);
+assert.match(elements.middle.innerHTML,/Exquisite Benediction/);
+assert.match(elements.last.innerHTML,/Dirty Fighting/);
+assert.doesNotMatch(elements.last.innerHTML,/Ligament Slice/);
+elements.swap.onclick();
+assert.match(elements.sum.innerHTML,/222 AA points.*303 points/);
+assert.doesNotMatch(elements.last.innerHTML,/Exquisite Benediction/);
+assert.match(elements.middle.innerHTML,/Ligament Slice/);
+for(const [scope,count] of [['borrow',128],['only',234],['minor',64]]){
+    elements.scope.value=scope;elements.scope.onchange();assert.equal(elements.count.textContent,count+' of 362 class lines');
+}
+elements.scope.value='all';elements.owner.value='2';elements.query.value='resurrection';elements.query.oninput();
+assert.equal(elements.count.textContent,'1 of 362 class lines');
+assert.match(elements.body.innerHTML,/Divine Resurrection/);
+const result=run("(()=>{let n=0,lo=Infinity,hi=0;for(const c of classes)for(const d of classes){if(c===d)continue;let p=c.id===1||d.id===1?17:1;chosen=[p,c.id,d.id];render();const cost=total(c,'specialization')+total(d,'affinity');n++;lo=Math.min(cost,lo);hi=Math.max(cost,hi)}return [n,lo,hi]})()");
+console.log('Ordered pairs and cost range',...result);
+assert.deepEqual([...result],[240,103,386]);
+assert.match(run("path(classes[6],'affinity')"),/Innate Run Speed .*rank 5/);
+assert.match(run("path(classes[1],'specialization')"),/Exquisite Benediction rank 5/);
+assert.match(run("path(classes[1],'affinity')"),/Celestial Hammer rank 6/);

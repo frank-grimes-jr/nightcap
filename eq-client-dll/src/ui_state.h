@@ -13,6 +13,7 @@ namespace nightcap {
 class UIState {
     std::array<uint32_t, 5> identity_{}; // generation, character, zone, instance, spawn
     std::array<uint32_t, 3> classes_{};
+    std::array<uint32_t, 2> paths_{};
     std::string name_;
     std::unordered_map<uint32_t, uint32_t> aa_classes_;
     bool twin_grip_ = false;
@@ -42,7 +43,7 @@ class UIState {
     }
 public:
     const std::array<uint32_t,5>& Identity() const { return identity_; }
-    void Clear() { identity_ = {}; classes_ = {}; name_.clear(); aa_classes_.clear(); twin_grip_ = false; ClearRecommendations(); }
+    void Clear() { identity_ = {}; classes_ = {}; paths_ = {}; name_.clear(); aa_classes_.clear(); twin_grip_ = false; ClearRecommendations(); }
     bool TwinGrip() const { return twin_grip_; }
     bool RecommendationsReady() const { return recommendations_ready_; }
     size_t RecommendationCount() const { return recommended_.size(); }
@@ -63,6 +64,7 @@ public:
         return identity_[0] && identity_[4] == spawn && name && name_ == name;
     }
     std::string Classes() const {
+        if (paths_[0]) return std::string(names_[classes_[0]]) + " S:" + names_[paths_[0]] + " A:" + names_[paths_[1]];
         return std::string(names_[classes_[0]]) + "/" + names_[classes_[1]] + "/" + names_[classes_[2]];
     }
     std::string AAClasses(uint32_t rank) const {
@@ -85,7 +87,7 @@ public:
         const std::string_view text(message, size);
         if (text.size() < 10 || text.substr(0, 7) != "[NCUI1]" || text[8] != '|') return false;
         const char type = text[7];
-        if (type != 'S' && type != 'A' && type != 'B' && type != 'R' && type != 'E' && type != 'G') return false;
+        if (type != 'S' && type != 'A' && type != 'B' && type != 'R' && type != 'E' && type != 'G' && type != 'P') return false;
         std::array<std::string_view, 9> fields{};
         size_t count = 0, start = 9;
         while (start <= size) {
@@ -95,7 +97,7 @@ public:
             fields[count++] = text.substr(start, end - start);
             start = end + 1;
         }
-        const size_t expected = type == 'S' || type == 'R' ? 9u : type == 'A' ? 7u : type == 'E' ? 5u : 6u;
+        const size_t expected = type == 'S' || type == 'R' ? 9u : (type == 'A' || type == 'P') ? 7u : type == 'E' ? 5u : 6u;
         if (count != expected) return false;
         std::array<uint32_t, 9> values{};
         for (size_t i = 0; i < (type == 'S' ? 8u : expected); ++i) {
@@ -104,6 +106,15 @@ public:
         if (!values[0] || !values[1] || !values[2] || !values[4] || values[4] > 65535) return false;
         std::array<uint32_t, 5> identity{};
         for (size_t i = 0; i < identity.size(); ++i) identity[i] = values[i];
+        // Paths label the build but never contribute to ClassMask(), which
+        // also drives training, spell and equipment checks.
+        if (type == 'P') {
+            if (identity != identity_ || paths_[0] || classes_[1] || classes_[2] ||
+                !values[5] || values[5] > 16 || !values[6] || values[6] > 16 ||
+                values[5] == values[6] || values[5] == classes_[0] || values[6] == classes_[0]) return false;
+            paths_ = {values[5], values[6]};
+            return true;
+        }
         if (type == 'G') {
             if (identity != identity_ || values[5] > 1) return false;
             constexpr uint32_t berserker = 1u << (16 - 1);
@@ -147,6 +158,7 @@ public:
             identity_[3] == identity[3] && identity_[4] == identity[4] && identity[0] <= identity_[0]) return false;
         identity_ = identity;
         classes_ = {values[5],values[6],values[7]};
+        paths_ = {};
         twin_grip_ = false;
         name_ = name;
         aa_classes_.clear();

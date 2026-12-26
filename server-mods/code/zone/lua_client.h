@@ -350,6 +350,8 @@ public:
 	bool CanReceiveEpic(int id);
 	bool GrantEpic(int id);
 	void RecordEpic(int id);
+	bool IsSingleClassWorld();
+	int GetAAPath(int slot);
 	int GetClass2();
 	int GetClass3();
 	void SetMulticlassSlot(int slot, int class_id);

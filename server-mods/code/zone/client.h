@@ -17,6 +17,7 @@
 */
 
 #pragma once
+#include "aa_paths.h"
 
 class Client;
 class EQApplicationPacket;
@@ -527,6 +528,14 @@ public:
 	bool ReleaseMulticlassSlot(int slot);
 	void SetMulticlassSlot(int slot, int class_id);
 	inline uint32 GetClassMask() const { return m_multiclass_mask; }
+	// Only AA eligibility, AA effects and AA presentation may use these sources.
+	uint32 GetAAClassMask(int family = 0, int ordinal = 1, uint32 classes = 0) const {
+		return m_aa_paths.Access(GetClassMask(), family, ordinal, classes);
+	}
+	int GetAAPath(int slot) const { return slot == 2 ? m_aa_paths.second : slot == 3 ? m_aa_paths.third : 0; }
+	bool IsSingleClassWorld() const;
+	bool CanStartAAPaths() const { return IsSingleClassWorld() && m_multiclass_state_valid && !m_has_class_record && !m_class2 && !m_class3; }
+	bool ChooseAAPaths(int second, int third);
 	inline uint8 GetClass2() const { return m_class2; }
 	inline uint8 GetClass3() const { return m_class3; }
 	void RefreshNightcapUI();
@@ -2445,6 +2454,8 @@ private:
 
 	EQ::versions::ClientVersion m_ClientVersion;
 	uint32 m_ClientVersionBit;
+	bool m_has_class_record = false;
+	NightcapAAPaths::Pair m_aa_paths;
 	uint32 m_multiclass_mask;
 	bool m_ssf = false;
 	NightcapPetArmor::Collection m_pet_armor;
@@ -2633,6 +2644,7 @@ private:
 		uint16 after;
 	};
 	struct MulticlassReleaseState {
+		NightcapAAPaths::Pair paths;
 		uint8 old_class2;
 		uint8 old_class3;
 		uint8 class2;
@@ -2640,6 +2652,7 @@ private:
 		uint32 mask;
 		std::vector<MulticlassSkillChange> skills;
 	};
+	bool CommitClassRelease(MulticlassReleaseState &release);
 	void InvalidateMulticlassState();
 	void SendLoadedAlternateAdvancementTable();
 	bool PersistEarnedAAState(EarnedAAState earned, UsableAAState usable, uint32 wallet, uint32 expended,

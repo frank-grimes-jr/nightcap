@@ -116,8 +116,29 @@ bool Perl_Client_IsMulticlassMember(Client* self, uint8 class_id)
 	return self->IsMulticlassMember(class_id);
 }
 
+bool Perl_Client_IsSingleClassWorld(Client* self)
+{
+	return self->IsSingleClassWorld();
+}
+
+int Perl_Client_GetAAPath(Client* self, int slot)
+{
+	return self->GetAAPath(slot);
+}
+
+bool Perl_Client_CanStartAAPaths(Client* self)
+{
+	return self->CanStartAAPaths();
+}
+
+bool Perl_Client_ChooseAAPaths(Client* self, int second, int third)
+{
+	return self->ChooseAAPaths(second, third);
+}
+
 bool Perl_Client_AdoptCairnwright(Client* self)
 {
+	if (self->IsSingleClassWorld()) { return false; }
 	if (self->IsMulticlassMember(Cairnwright::ClassId) || (self->GetClass2() && self->GetClass3())) {
 		return false;
 	}
@@ -3589,6 +3610,10 @@ void perl_register_client()
 	package.add("Disconnect", &Perl_Client_Disconnect);
 	package.add("IsMulticlassMember", &Perl_Client_IsMulticlassMember);
 	package.add("AdoptCairnwright", &Perl_Client_AdoptCairnwright);
+	package.add("IsSingleClassWorld", &Perl_Client_IsSingleClassWorld);
+	package.add("GetAAPath", &Perl_Client_GetAAPath);
+	package.add("CanStartAAPaths", &Perl_Client_CanStartAAPaths);
+	package.add("ChooseAAPaths", &Perl_Client_ChooseAAPaths);
 	package.add("ReleaseMulticlassSlot", &Perl_Client_ReleaseMulticlassSlot);
 	package.add("PurgeAfterClassRelease", &Perl_Client_PurgeAfterClassRelease);
 	package.add("ReconcileMulticlassSkills", &Perl_Client_ReconcileMulticlassSkills);

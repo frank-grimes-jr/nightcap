@@ -55,38 +55,89 @@ Copyright (C) 2001-2016 EQEMu Development Team (http://eqemulator.net)
 #include "zone/titles.h"
 #include "zone/worldserver.h"
 #include "zone/zonedb.h"
+#include "zone/zone_config.h"
 
 extern WorldServer worldserver;
 extern QueryServ* QServ;
 
-// ponytail: loads class2/class3 from character_multiclass so non-primary-class AAs
-// show in the AA window. Called on every zone-in so selection changes take effect
-// after a zone. Upgrade path: cache invalidation if we add an in-zone reclass command.
+bool Client::IsSingleClassWorld() const
+{
+	return ZoneConfig::get()->ShortName == "NightcapSingle";
+}
+
+// Load both authorities before projecting earned AAs. AA paths must never
+// populate the ordinary class list, client identity or equipment mask.
 void Client::LoadMulticlassMask() {
-	// Bit format MUST match the in-memory ability->classes, which is loaded as
-	// (db_classes << 1) â€” i.e. bit N = class N ("EQ client format"). The old
-	// (1 << (GetClass()-1)) mask was off by one bit against that: every character
-	// was granted the AAs of class_id-1 instead of their own (the root cause of
-	// the recurring vanish/wrong-class-AA bugs).
-	m_multiclass_mask = (1 << GetClass());
-
-	auto results = database.QueryDatabase(
-		StringFormat("SELECT class2, class3 FROM character_multiclass WHERE character_id = %u", CharacterID())
-	);
-
-	if (!results.Success() || results.RowCount() == 0) {
+	if (!m_multiclass_state_valid) { return; }
+	// The ordinary database has no AA path columns and requires no migration.
+	auto results = database.QueryDatabase(fmt::format(
+		"SELECT COALESCE(class2,0),COALESCE(class3,0),{} "
+		"FROM character_multiclass WHERE character_id={}",
+		IsSingleClassWorld() ? "aa_class2,aa_class3" : "0,0", CharacterID()), false);
+	if (!results.Success() || results.RowCount() > 1 || (!results.RowCount() && m_has_class_record)) {
+		InvalidateMulticlassState();
 		return;
 	}
+	uint32 second = 0, third = 0;
+	NightcapAAPaths::Pair paths;
+	if (results.RowCount()) {
+		auto row = results.begin();
+		second = Strings::ToUnsignedInt(row[0]);
+		third = Strings::ToUnsignedInt(row[1]);
+		paths = {Strings::ToInt(row[2]), Strings::ToInt(row[3])};
+	}
+	if ((IsSingleClassWorld() && results.RowCount() && (!paths.Active() || second || third)) ||
+		(!IsSingleClassWorld() && paths.Active()) || second > Cairnwright::ClassId || third > Cairnwright::ClassId ||
+		(paths.Active() && (!paths.Valid(GetClass()) || second || third)) ||
+		(m_aa_paths.Active() && !paths.Active())) {
+		InvalidateMulticlassState();
+		return;
+	}
+	m_has_class_record = results.RowCount() != 0;
+	m_class2 = second;
+	m_class3 = third;
+	m_aa_paths = paths;
+	m_multiclass_mask = (1u << GetClass()) | (second ? 1u << second : 0) | (third ? 1u << third : 0);
+}
 
-	auto row = results.begin();
-	m_class2 = row[0] ? Strings::ToUnsignedInt(row[0]) : 0;
-	m_class3 = row[1] ? Strings::ToUnsignedInt(row[1]) : 0;
-	if (m_class2 > 0) m_multiclass_mask |= (1 << m_class2);
-	if (m_class3 > 0) m_multiclass_mask |= (1 << m_class3);
+bool Client::ChooseAAPaths(int second, int third)
+{
+	const NightcapAAPaths::Pair next{second, third};
+	if (!IsSingleClassWorld() || !zone || (zone->GetZoneID() != 22 && zone->GetZoneID() != 202) || zone->GetInstanceID() ||
+		!Connected() || !client_data_loaded || !m_multiclass_state_valid || !HasValidEarnedAAState() ||
+		IsZoning() || IsDead() || IsCasting() || IsEngaged() || GetAggroCount() || auto_attack ||
+		m_class2 || m_class3 || !m_aa_paths.CanChange(GetClass(), m_has_class_record, next)) { return false; }
+
+	if (m_aa_paths.Active()) {
+		if (!HasTwinGripRecoverySpace()) {
+			Message(Chat::Yellow, "Make room for your offhand weapon before changing AA paths.");
+			return false;
+		}
+		MulticlassReleaseState release = {};
+		release.paths = next;
+		release.mask = 1u << GetClass();
+		return CommitClassRelease(release);
+	}
+
+	// Insert only. Even a fully released ordinary build has a saved row.
+	auto inserted = database.QueryDatabase(fmt::format(
+		"INSERT INTO character_multiclass (character_id,aa_class2,aa_class3) VALUES ({},{},{})",
+		CharacterID(), second, third), false);
+	if (!inserted.Success() || inserted.RowsAffected() != 1) {
+		InvalidateMulticlassState();
+		return false;
+	}
+	m_has_class_record = true;
+	m_aa_paths = next;
+	if (!ReprojectEarnedAAs()) { InvalidateMulticlassState(); return false; }
+	CalcBonuses();
+	SendLoadedAlternateAdvancementTable();
+	SendAlternateAdvancementStats();
+	return true;
 }
 
 void Client::SetMulticlassSlot(int slot, int class_id) {
-	if (!m_multiclass_state_valid || slot < 2 || slot > 3 || class_id < 0 || class_id > Cairnwright::ClassId) { return; }
+	if (IsSingleClassWorld() || !m_multiclass_state_valid || m_aa_paths.Active() || slot < 2 || slot > 3 || class_id < 0 || class_id > Cairnwright::ClassId) { return; }
 	if (!class_id) { ReleaseMulticlassSlot(slot); return; }
 	const auto selected = slot == 2 ? m_class2 : m_class3;
 	if (selected == class_id) { return; }
@@ -952,7 +1003,7 @@ bool Client::HasBerserkerTwinGrip() const
 	return m_multiclass_state_valid && HasValidEarnedAAState() &&
 		GetLevel() >= NightcapTwinGrip::MinimumLevel &&
 		GetEarnedAACount(NightcapTwinGrip::Rank) > 0 &&
-		GetAAByAAID(NightcapTwinGrip::Family) > 0 && IsMulticlassMember(Class::Berserker);
+		GetAAByAAID(NightcapTwinGrip::Family) > 0 && (GetAAClassMask() & (1u << Class::Berserker));
 }
 
 bool Client::RefundAA() {
@@ -998,7 +1049,7 @@ bool Client::RefundAA() {
 // retained classes. Expansion suspension must not erase a paid refund entitlement.
 bool Client::ReleaseMulticlassSlot(int slot)
 {
-	if (!m_multiclass_state_valid || !HasValidEarnedAAState() || (slot != 2 && slot != 3)) { return false; }
+	if (IsSingleClassWorld() || m_aa_paths.Active() || !m_multiclass_state_valid || !HasValidEarnedAAState() || (slot != 2 && slot != 3)) { return false; }
 	const auto primary = GetClass();
 	if (primary < 1 || primary > Cairnwright::ClassId || m_class2 > Cairnwright::ClassId || m_class3 > Cairnwright::ClassId ||
 		(m_class2 && m_class2 == primary) || (m_class3 && m_class3 == primary) ||
@@ -1015,6 +1066,12 @@ bool Client::ReleaseMulticlassSlot(int slot)
 	release.class2 = slot == 2 ? m_class3 : m_class2;
 	release.class3 = 0;
 	release.mask = (1u << primary) | (release.class2 ? 1u << release.class2 : 0);
+	return CommitClassRelease(release);
+}
+
+bool Client::CommitClassRelease(MulticlassReleaseState &release)
+{
+	const auto primary = GetClass();
 	auto earned = m_earned_aa_ranks;
 	auto usable = aa_ranks;
 	uint64 wallet = GetAAPoints();
@@ -1026,7 +1083,8 @@ bool Client::ReleaseMulticlassSlot(int slot)
 			InvalidateMulticlassState();
 			return false;
 		}
-		if (ability->classes & release.mask) { ++it; continue; }
+		const auto retained = release.paths.Access(release.mask, ability->id, rank->current_value, ability->classes);
+		if (ability->classes & retained) { ++it; continue; }
 		if (!ability->grant_only && (ability->charges < 1 || it->second.second > 0)) {
 			wallet += rank->total_cost;
 			if (wallet > UINT32_MAX) { return false; }
@@ -1034,15 +1092,17 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		usable.erase(ability->id);
 		it = earned.erase(it);
 	}
-	for (const auto &entry : EQ::skills::GetSkillTypeMap()) {
-		const auto skill = entry.first;
-		uint16 cap = SkillCaps::Instance()->GetSkillCap(primary, skill, GetLevel()).cap;
-		if (release.class2) {
-			const uint16 other_cap = SkillCaps::Instance()->GetSkillCap(release.class2, skill, GetLevel()).cap;
-			cap = std::max(cap, other_cap);
+	if (!release.paths.Active()) {
+		for (const auto &entry : EQ::skills::GetSkillTypeMap()) {
+			const auto skill = entry.first;
+			uint16 cap = SkillCaps::Instance()->GetSkillCap(primary, skill, GetLevel()).cap;
+			if (release.class2) {
+				const uint16 other_cap = SkillCaps::Instance()->GetSkillCap(release.class2, skill, GetLevel()).cap;
+				cap = std::max(cap, other_cap);
+			}
+			const uint16 current = GetRawSkill(skill);
+			release.skills.push_back({skill, current, std::min(current, cap)});
 		}
-		const uint16 current = GetRawSkill(skill);
-		release.skills.push_back({skill, current, std::min(current, cap)});
 	}
 	const auto refund = wallet - GetAAPoints();
 	if (!PersistEarnedAAState(std::move(earned), std::move(usable), static_cast<uint32>(wallet), m_epp.expended_aa, &release)) {
@@ -1050,7 +1110,7 @@ bool Client::ReleaseMulticlassSlot(int slot)
 		return false;
 	}
 	// Persistence published slots, raw skills, ownership and profile together.
-	if ((slot == 2 ? release.old_class2 : release.old_class3) == Cairnwright::ClassId) {
+	if ((release.old_class2 == Cairnwright::ClassId || release.old_class3 == Cairnwright::ClassId) && release.class2 != Cairnwright::ClassId) {
 		DeleteEntityVariable("cairnwright.stone");
 	}
 	// No SetSkill/Save calls or second DB class read may follow the commit.
@@ -1068,7 +1128,7 @@ bool Client::ReleaseMulticlassSlot(int slot)
 	}
 	SendLoadedAlternateAdvancementTable();
 	SendAlternateAdvancementStats();
-	LogInfo("[ReleaseMulticlassSlot] [{}] released slot [{}]: refunded [{}] AA points", CharacterID(), slot, refund);
+	LogInfo("[CommitClassRelease] [{}] refunded [{}] AA points", CharacterID(), refund);
 	return true;
 }
 
@@ -1142,7 +1202,7 @@ bool Client::ReprojectEarnedAAs() {
 
 void Client::SendAlternateAdvancementTable() {
 	LoadMulticlassMask();
-	if (!ReprojectEarnedAAs()) { return; }
+	if (!m_multiclass_state_valid || !ReprojectEarnedAAs()) { return; }
 	CalcBonuses();
 	SendLoadedAlternateAdvancementTable();
 	SendAlternateAdvancementStats();
@@ -1185,6 +1245,11 @@ void Client::SendLoadedAlternateAdvancementTable() {
 		Message(Chat::White, "[NCUI1]S|%u|%u|%u|%u|%u|%u|%u|%u|%s",
 			m_nightcap_ui_generation, CharacterID(), zone->GetZoneID(), zone->GetInstanceID(),
 			GetID(), GetClass(), GetClass2(), GetClass3(), GetCleanName());
+		if (m_aa_paths.Active()) {
+			Message(Chat::White, "[NCUI1]P|%u|%u|%u|%u|%u|%u|%u",
+				m_nightcap_ui_generation, CharacterID(), zone->GetZoneID(), zone->GetInstanceID(),
+				GetID(), static_cast<unsigned>(GetAAPath(2)), static_cast<unsigned>(GetAAPath(3)));
+		}
 	}
 	for(auto &aa : zone->aa_abilities) {
 		uint32 charges = 0;
@@ -1220,7 +1285,7 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 		return;
 	}
 
-	if(!(ability->classes & GetClassMask())) {
+	if (!rank || !(ability->classes & GetAAClassMask(ability->id, rank->current_value, ability->classes))) {
 		return;
 	}
 
@@ -1237,10 +1302,10 @@ void Client::SendAlternateAdvancementRank(int aa_id, int level) {
 	if (ability->id == 341 && prerequisites.count(30)) {
 		const auto points = prerequisites.at(30);
 		prerequisites.erase(30);
-		prerequisites[NightcapAAAvailability::CombatFuryFamily(GetClassMask(), aa_ranks)] = points;
+		prerequisites[NightcapAAAvailability::CombatFuryFamily(GetAAClassMask(), aa_ranks)] = points;
 	}
 	for (auto it = prerequisites.begin(); it != prerequisites.end();) {
-		if (NightcapAAAvailability::WaivesPrerequisite(ability->id, it->first, GetClassMask())) {
+		if (NightcapAAAvailability::WaivesPrerequisite(ability->id, it->first, GetAAClassMask())) {
 			it = prerequisites.erase(it);
 		} else {
 			++it;
@@ -1371,7 +1436,8 @@ int Client::GetAlternateAdvancementTimerSlot(int family_id) {
 	for (const auto &entry : zone->aa_ranks) {
 		const auto *rank = entry.second.get();
 		const auto *ability = rank->base_ability;
-		if (!ability || !(ability->classes & GetClassMask()) || !IsValidSpell(rank->spell) ||
+		if (!ability || !(ability->classes & GetAAClassMask(ability->id, rank->current_value, ability->classes)) ||
+			!IsValidSpell(rank->spell) ||
 			(!rank->effects.empty() && !UseTogglePassiveHotkey(*rank)) ||
 			!NightcapAA::RequiredLevel(rank->id, ability->id, rank->current_value, rank->expansion)) {
 			continue;
@@ -2100,7 +2166,8 @@ bool Mob::CanUseAlternateAdvancementRank(AA::Rank *rank)
 		if (!NightcapProgression::AllowsAA(CastToClient(), rank->id)) { return false; }
 	}
 
-	uint32 class_mask = IsClient() ? CastToClient()->GetClassMask() : (1 << GetClass());
+	uint32 class_mask = IsClient()
+		? CastToClient()->GetAAClassMask(a->id, rank->current_value, a->classes) : (1u << GetClass());
 	if (!(a->classes & class_mask)) {
 		return false;
 	}
@@ -2236,11 +2303,11 @@ bool Mob::CanPurchaseAlternateAdvancementRank(AA::Rank *rank, bool check_price, 
 
 	//check prereqs
 	for (auto &prereq: rank->prereqs) {
-		if (IsClient() && NightcapAAAvailability::WaivesPrerequisite(a->id, prereq.first, CastToClient()->GetClassMask())) {
+		if (IsClient() && NightcapAAAvailability::WaivesPrerequisite(a->id, prereq.first, CastToClient()->GetAAClassMask())) {
 			continue;
 		}
 		const int family = IsClient() && a->id == 341 && prereq.first == 30
-			? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetClassMask(), aa_ranks) : prereq.first;
+			? NightcapAAAvailability::CombatFuryFamily(CastToClient()->GetAAClassMask(), aa_ranks) : prereq.first;
 		AA::Ability *prereq_ability = zone->GetAlternateAdvancementAbility(family);
 
 		if (!prereq_ability || GetAA(prereq_ability->first_rank_id) < prereq.second) {

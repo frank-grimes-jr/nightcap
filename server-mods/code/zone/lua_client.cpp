@@ -1366,6 +1366,16 @@ void Lua_Client::RecordEpic(int id) {
 	return self->RecordEpic(id);
 }
 
+bool Lua_Client::IsSingleClassWorld() {
+	Lua_Safe_Call_Bool();
+	return self->IsSingleClassWorld();
+}
+
+int Lua_Client::GetAAPath(int slot) {
+	Lua_Safe_Call_Int();
+	return self->GetAAPath(slot);
+}
+
 int Lua_Client::GetClass2() {
 	Lua_Safe_Call_Int();
 	return self->GetClass2();
@@ -4093,6 +4103,8 @@ luabind::scope lua_register_client() {
 	.def("CanReceiveEpic", &Lua_Client::CanReceiveEpic)
 	.def("GrantEpic", &Lua_Client::GrantEpic)
 	.def("RecordEpic", &Lua_Client::RecordEpic)
+	.def("IsSingleClassWorld", &Lua_Client::IsSingleClassWorld)
+	.def("GetAAPath", &Lua_Client::GetAAPath)
 	.def("GetClass2", &Lua_Client::GetClass2)
 	.def("GetClass3", &Lua_Client::GetClass3)
 	.def("SetMulticlassSlot", &Lua_Client::SetMulticlassSlot)

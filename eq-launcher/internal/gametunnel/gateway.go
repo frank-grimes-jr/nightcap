@@ -22,6 +22,7 @@ type AccessVerifier interface {
 
 type Gateway struct {
 	Target               string
+	SingleTarget         string
 	dial                 func(int) (*net.UDPConn, error)
 	TrustedProxies, Deny []netip.Prefix
 	Access               AccessVerifier
@@ -197,11 +198,29 @@ func (g *Gateway) serve(conn *websocket.Conn) {
 	}
 }
 
-func (g *Gateway) dialPort(port int) (*net.UDPConn, error) {
+func (g *Gateway) route(id int) (string, int, error) {
+	host, port, ok := endpoint(id)
+	if !ok {
+		return "", 0, fmt.Errorf("unknown service")
+	}
+	if host == SingleLoopback {
+		if g.SingleTarget == "" || g.SingleTarget == g.Target {
+			return "", 0, fmt.Errorf("single class unavailable")
+		}
+		return g.SingleTarget, port, nil
+	}
+	return g.Target, port, nil
+}
+
+func (g *Gateway) dialPort(id int) (*net.UDPConn, error) {
+	target, port, err := g.route(id)
+	if err != nil {
+		return nil, err
+	}
 	if g.dial != nil {
 		return g.dial(port)
 	}
-	destination, err := net.ResolveUDPAddr("udp4", net.JoinHostPort(g.Target, strconv.Itoa(port)))
+	destination, err := net.ResolveUDPAddr("udp4", net.JoinHostPort(target, strconv.Itoa(port)))
 	if err != nil {
 		return nil, err
 	}
