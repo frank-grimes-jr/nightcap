@@ -218,6 +218,9 @@ int command_init(void)
 		command_add("scribespells", "[Max level] [Min level] - Scribe all spells for you or your player target that are usable by them, up to level specified. (may freeze client for a few seconds)", AccountStatus::GMLeadAdmin, command_scribespells) ||
 		command_add("bazaar", "Post items, manage listings and collect sale proceeds in East Commonlands", AccountStatus::Player, command_bazaar) ||
 		command_add("sortbags", "Sort ordinary carried bags by category and name.", AccountStatus::Player, command_sort_bags) ||
+		command_add("treasure", "Read Tessa's map, get a hint, dig or claim a cache.", AccountStatus::Player, [](Client *c, const Seperator *sep) {
+			c->TreasureMap(0, sep->argnum ? sep->argplus[1] : "map");
+		}) ||
 		command_add("twingrip", "Equip or remove your second two-handed weapon using the first inventory slot.", AccountStatus::Player, [](Client *c, const Seperator *sep) {
 			if (sep->argnum) { c->Message(Chat::White, "Usage: #twingrip"); return; }
 			c->ToggleBerserkerTwinGrip();

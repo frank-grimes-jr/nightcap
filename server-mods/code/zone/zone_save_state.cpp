@@ -1,4 +1,5 @@
 #include "zone/dungeon_service.h"
+#include "zone/treasure.h"
 #include "zone/kunark_hole_zone.h"
 #include "zone/advanced_loot.h"
 #include "zone_save_state.h"
@@ -764,6 +765,7 @@ void Zone::SaveZoneState()
 	for (auto &n: entity_list.GetNPCList()) {
 		// everything below here is dynamically spawned
 		bool ignore_npcs =
+				 NightcapTreasure::Guardian(n.second) ||
 				 n.second->GetSpawnGroupId() > 0 ||
 				 n.second->GetNPCTypeID() < 100 ||
 				 n.second->GetNPCTypeID() == 500 || // Trap::CreateHiddenTrigger

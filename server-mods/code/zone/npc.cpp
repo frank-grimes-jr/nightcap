@@ -28,6 +28,7 @@
 #include "common/linked_list.h"
 #include "common/misc_functions.h"
 #include "common/nightcap_doppelganger.h"
+#include "zone/treasure.h"
 #include "common/quest_item_policy.h"
 #include "common/repositories/npc_types_repository.h"
 #include "common/repositories/spawn2_repository.h"
@@ -802,6 +803,7 @@ void NPC::SetTarget(Mob* mob) {
 
 bool NPC::Process()
 {
+	if (!p_depop && NightcapTreasure::Guardian(this)) { NightcapTreasure::Tick(this); }
 	if (p_depop)
 	{
 		Mob* owner = entity_list.GetMob(ownerid);

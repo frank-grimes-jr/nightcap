@@ -1006,6 +1006,10 @@ public:
 	struct BazaarQuote { uint32 price, item_id, quantity; uint64 deadline; };
 	std::map<uint32, BazaarQuote> m_bazaar_quotes;
 	void LivingEconomy(uint32 npc_entity_id, const std::string &text);
+	void TreasureMap(uint32 npc_entity_id, const std::string &text);
+	std::string m_treasure_confirm;
+	uint64 m_treasure_deadline = 0;
+	uint32 m_treasure_tier = 0;
 	void MarketAnnouncement(uint32 npc_entity_id, uint32 variant);
 	void TunnelChatter(uint32 npc_entity_id, const std::string &message);
 	void SendMarketFind(uint32 npc_id, uint32 slot);

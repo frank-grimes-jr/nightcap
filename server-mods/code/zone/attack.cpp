@@ -6,6 +6,7 @@
 #include "zone/earned_titles.h"
 #include "common/warhelm_policy.h"
 #include "zone/zone_hunt.h"
+#include "zone/treasure.h"
 /*	EQEMu: Everquest Server Emulator
 Copyright (C) 2001-2002 EQEMu Development Team (http://eqemulator.net)
 
@@ -2613,6 +2614,7 @@ bool NPC::Attack(Mob* other, int Hand, bool bRiposte, bool IsStrikethrough, bool
 }
 
 void NPC::Damage(Mob* other, int64 damage, uint16 spell_id, EQ::skills::SkillType attack_skill, bool avoidable, int8 buffslot, bool iBuffTic, eSpecialAttacks special) {
+	if (NightcapTreasure::Blocked(this,other)) { return; }
 	if (spell_id == 0)
 		spell_id = SPELL_UNKNOWN;
 
@@ -2701,13 +2703,15 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 	}
 
 	auto* killer = GetHateDamageTop(this);
+	const bool treasure_guardian = NightcapTreasure::Guardian(this);
+	if (treasure_guardian) { NightcapTreasure::Defeat(this,killer_mob); }
 	// Killable merchants in an enabled augment zone need a lootable corpse too.
 	// This does not change merchants in cities or other zones without a pool.
 	const bool allow_merchant_corpse = RuleB(Merchant, AllowCorpse) || NightcapHunt::CanDropAugment(*this, hunt_owned);
 	const bool is_merchant = (class_ == Class::Merchant || class_ == Class::AdventureMerchant || MerchantType != 0);
 	const bool is_ldon_treasure = GetClass() == Class::LDoNTreasure;
 	Corpse* corpse = nullptr;
-	const auto leaves_corpse = [&]() { return (
+	const auto leaves_corpse = [&]() { return !treasure_guardian && (
 		(
 			!HasOwner() &&
 			!IsMerc() &&
@@ -2988,7 +2992,8 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 	}
 
 	//do faction hits even if we are a merchant, so long as a player killed us
-	const bool keep_faction=NightcapDungeon::HighkeepNoFaction(this);
+	if (treasure_guardian) { give_exp_client = nullptr; }
+	const bool keep_faction=treasure_guardian || NightcapDungeon::HighkeepNoFaction(this);
 	if (!keep_faction && !IsCharmed() && give_exp_client && !RuleB(NPC, EnableMeritBasedFaction)) {
 		hate_list.DoFactionHits(GetNPCFactionID(), GetPrimaryFaction(), GetFactionAmount());
 	}
@@ -3273,6 +3278,7 @@ bool NPC::Death(Mob* killer_mob, int64 damage, uint16 spell, EQ::skills::SkillTy
 
 void Mob::AddToHateList(Mob* other, int64 hate /*= 0*/, int64 damage /*= 0*/, bool iYellForHelp /*= true*/, bool bFrenzy /*= false*/, bool iBuffTic /*= false*/, uint16 spell_id, bool pet_command)
 {
+	if (NightcapTreasure::Blocked(this,other)) { return; }
 	if (!other)
 		return;
 

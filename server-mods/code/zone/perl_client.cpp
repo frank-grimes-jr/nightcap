@@ -61,6 +61,11 @@ bool Perl_Client_DungeonAction(Client* self, uint32 npc_entity_id, const char* t
 	return NightcapDungeon::Keeper(self, entity_list.GetNPCByID(npc_entity_id), Strings::ToLower(text ? text : ""));
 }
 
+void Perl_Client_TreasureMap(Client* self, uint32 npc_entity_id, const char* text)
+{
+	self->TreasureMap(npc_entity_id, text);
+}
+
 void Perl_Client_LivingEconomy(Client* self, uint32 npc_entity_id, const char* text)
 {
 	self->LivingEconomy(npc_entity_id, text);
@@ -3545,6 +3550,7 @@ void perl_register_client()
 	package.add("CharacterID", &Perl_Client_CharacterID);
 	package.add("DungeonAction", &Perl_Client_DungeonAction);
 	package.add("LivingEconomy", &Perl_Client_LivingEconomy);
+	package.add("TreasureMap", &Perl_Client_TreasureMap);
 	package.add("CanEarnEpic", &Perl_Client_CanEarnEpic);
 	package.add("CanReceiveEpic", &Perl_Client_CanReceiveEpic);
 	package.add("GrantEpic", &Perl_Client_GrantEpic);

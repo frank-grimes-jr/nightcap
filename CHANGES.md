@@ -1,3 +1,19 @@
+## December 26, 2026 - Tessa Farcoin's treasure maps (QA candidate)
+
+Hail Tessa in the Gilded Court to choose a Weathered, Gilded or Royal map.
+Follow the chart to one of 24 sites, defeat a personal guardian and claim
+crafting supplies, a prize and a chance at Essence of Ascension. Unfinished
+maps and outstanding rewards survive reconnects. [Player guide](docs/economy/treasure-maps/guide.md)
+and [installation and QA](docs/economy/treasure-maps/README.md). Sales start
+closed. No game deployment, client publication or player acceptance yet.
+
+## December 26, 2026 - The Gilded Court (QA candidate)
+
+Ten specialists gather behind the east market in a gold-lined alcove.
+The [preview and test plan](docs/economy/gilded-court/README.md) cover the
+original decorations, NPC dialogue and reversible placement. Only Tessa has
+a paid service in this candidate. No live spawns or payments yet.
+
 ## December 23, 2026 - Seven Ascended abilities on OVH
 
 Seven equipped instant abilities replace the Ascended sight effects.

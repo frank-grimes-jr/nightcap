@@ -22,6 +22,7 @@
 #include "common/spdat.h"
 #include "zone/bot.h"
 #include "zone/dungeon_service.h"
+#include "zone/treasure.h"
 #include "zone/client.h"
 #include "zone/entity.h"
 #include "zone/map.h"
@@ -370,6 +371,7 @@ void NPC::DescribeAggro(Client *to_who, Mob *mob, bool verbose) {
 	to keep the #aggro command accurate.
 */
 bool Mob::CheckWillAggro(Mob *mob) {
+	if (NightcapTreasure::Guardian(this) || NightcapTreasure::Guardian(mob)) { return false; }
 	if(!mob) {
 		return false;
 	}
@@ -741,6 +743,7 @@ bool Mob::IsAttackAllowed(Mob *target, bool isSpellAttack)
 		return false;
 	}
 	if (NightcapDungeon::HighkeepProtected(this,target)) { return false; }
+	if (NightcapTreasure::Blocked(this,target)) { return false; }
 
 	if (this == target) {    // you can attack yourself
 		return true;
@@ -984,6 +987,7 @@ type', in which case, the answer is yes.
 // also goes for their pets
 bool Mob::IsBeneficialAllowed(Mob *target)
 {
+	if (target != this && NightcapTreasure::Guardian(target)) { return false; }
 	if (IsNPC() && CastToNPC()->IsNightcapDoppelganger()) {
 		auto owner = CastToNPC()->GetNightcapDoppelgangerOwner();
 		return owner && owner->IsBeneficialAllowed(target);

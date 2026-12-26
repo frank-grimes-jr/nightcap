@@ -258,6 +258,8 @@ def main():
     plan=json.loads((ROOT/'docs/ecommons-hub/plan.json').read_bytes())
     files = {'spells_us.txt': recall_spell(spells,plan['arrival'])}
     files.update(hub_files(client,plan))
+    from gilded_archive import build as court_archive
+    files['ecommons_obj.s3d'] = court_archive((client/'ecommons_obj.s3d').read_bytes())
     from client_zone_archives import zone_files
     files.update(zone_files(client))
     from hate_client import files as hate_files
@@ -288,7 +290,7 @@ def main():
         target = output/name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    audit = {'schema':1, 'features':['three_classes','aa_class_column','instant_dots','target_details','private_item_notes','pet_armor','merchant_sell_all','reliquary','tradeskill_repeat','advanced_loot','compact_hub_models','ecommons_tunnel_hub','ancient_attunement_recall','classic_nektulos','classic_lavastorm','classic_models','winged_paladin_helmet','classic_race_robes'],
+    audit = {'schema':1, 'features':['three_classes','aa_class_column','instant_dots','target_details','private_item_notes','pet_armor','merchant_sell_all','reliquary','tradeskill_repeat','advanced_loot','compact_hub_models','ecommons_tunnel_hub','gilded_court','ancient_attunement_recall','classic_nektulos','classic_lavastorm','classic_models','winged_paladin_helmet','classic_race_robes'],
              'status':'generated_not_installed',
              'source_spells_sha256':hashlib.sha256(raw).hexdigest(),
              'canonical_spell_source_sha256':SOURCE_SHA256, 'restored_spell_class_ids':restored,

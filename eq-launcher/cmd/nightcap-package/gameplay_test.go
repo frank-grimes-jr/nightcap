@@ -67,6 +67,7 @@ func TestGameplayAssetGenerationIsCompleteAndBoundToInputs(t *testing.T) {
 		"cazicthule_obj.s3d",
 		"commons.s3d",
 		"commons_obj.s3d",
+		"ecommons_obj.s3d",
 		"everfrost.s3d",
 		"everfrost_obj.s3d",
 		"feerrott.s3d",

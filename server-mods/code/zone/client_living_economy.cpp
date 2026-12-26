@@ -1,4 +1,13 @@
 #include "zone/client.h"
+#include "zone/treasure.h"
+#include "zone/map.h"
+#include "zone/advanced_loot_inventory.h"
+#include "zone/zone_hunt.h"
+#include "zone/zonedb.h"
+#include "common/visible_ornaments.h"
+#include "common/strings.h"
+#include <chrono>
+#include <stdexcept>
 #include "zone/nightcap_progression.h"
 #include "zone/npc.h"
 #include "zone/zone.h"
@@ -9,6 +18,8 @@
 #include <limits>
 
 extern Zone *zone;
+
+#include "zone/treasure.inc"
 
 namespace {
 int MarketEra() { return WorldContentService::Instance()->GetCurrentExpansion(); }

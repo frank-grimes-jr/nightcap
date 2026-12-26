@@ -142,6 +142,9 @@ func buildWithNotes(client, assets, keyPath string, create bool, release uint64,
 	if err != nil {
 		return err
 	}
+	if manifest.Digest(gameplay["ecommons_obj.s3d"]) != "0d129a329ec6283e50b8080b7c6c7e8a8fb4a3d340fe28991b3f1e2a8ccc7c4a" {
+		return fmt.Errorf("Gilded Court archive mismatch")
+	}
 	if err = validateClassicModels(gameplay); err != nil {
 		return err
 	}

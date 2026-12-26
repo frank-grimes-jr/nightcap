@@ -84,6 +84,12 @@ void AwardType7(NPC &npc, bool excluded, bool &rolled)
 	npc.AddLootDrop(database.GetItem(base), entry, false);
 }
 
+unsigned TreasureOrnament()
+{
+	if (!zone || ornament_pool.empty()) { return 0; }
+	return ornament_pool[zone->random.Int(0, static_cast<int>(ornament_pool.size())-1)];
+}
+
 void LoadOrnaments()
 {
 	ornament_pool.clear();
