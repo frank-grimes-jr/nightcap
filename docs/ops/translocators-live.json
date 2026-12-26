@@ -1,0 +1,85 @@
+{
+  "game": {
+    "revision": "4ce3413fa46917ec91c8444e461008e7de777db9",
+    "release": "dock-translocators-20261226-v1",
+    "image": "sha256:761cc65569b5571f1cf06577ff994f43dbe5be79e906cd63f4383adac0457c35",
+    "backup_sha256": "b382421aefbc0b8887785be301ea3296cb6a6475e235f597464655d86884fde4",
+    "backup_bytes": 72180637,
+    "workers": 15,
+    "zone_workers": 12,
+    "protected_groups": 49,
+    "saved": {
+      "before": 11293,
+      "after": 8561,
+      "expired": 2732
+    },
+    "rows": 12,
+    "files": {
+      "plugins/dock_translocators.pl": "b7d97f87a3816fcf713df1332376fb919569b6734006c29360df654b481188b0",
+      "quests/butcher/68134.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+      "quests/firiona/84208.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+      "quests/oasis/37066.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+      "quests/overthere/93157.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+      "quests/timorous/96070.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+      "quests/timorous/96071.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4"
+    },
+    "market_before": 247,
+    "market_after": 248,
+    "contracts": 722,
+    "assertions": 188,
+    "players_at_stop": 0,
+    "startup_errors": 0,
+    "started": "2026-12-26T20:50:25.145974+00:00",
+    "verified": "2026-12-26T20:51:31.743984+00:00",
+    "free_mib": [
+      2049,
+      8538
+    ],
+    "channels_unchanged": true,
+    "live_utc": "2026-12-26T20:51:43.910161+00:00",
+    "rechecked": "2026-12-26T20:52:25.138288+00:00",
+    "health": true
+  },
+  "origin": {
+    "result": "PASS",
+    "release": "20261226-dock-crossings-v2",
+    "previous_release": "20261225-crafting-guides-v1",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-26T20:59:07.696979+00:00",
+    "library_timer": true,
+    "loot_timer": true,
+    "captured": "2026-12-26T20:50:00.266575+00:00"
+  },
+  "public": {
+    "translocators": 6,
+    "release": "20261226-dock-crossings-v2",
+    "captured": "2026-12-26T20:50:00.266575+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-26T20:59:27.806244+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "changed_public_files": [
+    "changes.html",
+    "features.html",
+    "kunark-travel.html",
+    "recent-changes.html",
+    "search-index.json",
+    "travel.html"
+  ],
+  "source": "ee1eab62e20e491065a1b35b357d2272b1a4ea5f",
+  "main": "4ce3413fa46917ec91c8444e461008e7de777db9",
+  "approval": "Owner authorized main, OVH live QA, disconnect and wiki publication for the dock repair.",
+  "qa": "In-game acceptance pending."
+}

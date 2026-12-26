@@ -1,11 +1,11 @@
-## December 26, 2026 - Timorous Deep crossings
+## December 26, 2026 - Timorous Deep translocators live for QA
 
-Travel lists all six dock locations, the northern route from Oasis to
-The Overthere and the southern route from Butcherblock to Firiona Vie.
-Both directions use existing personal progression. Compare rules,
-Features, Travel in Kunark and the Change Log link to the dock guide.
-The reader, asset bundle and other page content stay at the published
-December 25 version.
+Tradil in Oasis and Breya in The Overthere now connect through Jorbin
+on the northern shore of Timorous Deep. Gethia in Butcherblock and
+Drabilt in Firiona Vie connect through Deela on the southern dock.
+The four missing spawns and six quest bindings use earned Kunark access.
+No client update. [Deployment evidence](docs/ops/translocators-live.json)
+and [dock locations](https://wiki.nightcapgame.org/travel.html#dock-crossings).
 
 ## December 25, 2026 - Published system guides, crafting data and Build Lab
 
