@@ -1,0 +1,125 @@
+{
+  "release": "earned-velious-20261226-v1",
+  "revision": "8f95c6420df10f2d0f4170c9b5448476ff09bafe",
+  "native": "1d2f224ee6ce0649a2b647b28e69f5a6ad787dc1",
+  "previous": "gilded-court-20261226-v1",
+  "base": "sha256:cf435556f99dfb2e0d8a1a34bf731e1a90d2c20d4e56433a82ebaedba7b3d9b5",
+  "image": "sha256:7521fdc1cb8adc794aedd1af60d214ae1f479f32682ca2d96f530635da6b3269",
+  "binaries": {
+    "zone": "922734c31ee864d25fc18c068ae1363711f3a478e930071d26acfcf7a430334f",
+    "world": "f328d09ea0df5d484488b31b5ca3078c1f3d6adc3926ba4b05ee60f9d91199b0",
+    "shared_memory": "1205ab7f790b82f78d9aab49a230560049984d349525c4639047e7ac5c7671b6",
+    "loginserver": "754373bd4a647138869c93e0f459afbae74cb979edc5d2a5b8c597311c28babf",
+    "ucs": "63b72f4f81dcaccf56ba76602db0e64e300f3ec2eb2715ade9a514f570086714"
+  },
+  "started": "2026-12-26T22:59:15.925390+00:00",
+  "operator_sha256": "30ef1870818f7ba31a130463a2047bee88be96d32ec02379600e8e159b5979db",
+  "manifest_sha256": "74a9dfd9b2bab814663be6ed96fcdd54c813f15582698eb8edb0ecca48d6b6c5",
+  "zone_workers": 12,
+  "workers": 15,
+  "players_at_stop": 0,
+  "restarts": 0,
+  "errors": 0,
+  "protected_groups": 49,
+  "extra_checks": 15,
+  "saved": {
+    "before": 8561,
+    "after": 8561,
+    "expired": 0
+  },
+  "backup_bytes": 71404049,
+  "backup_sha256": "c60fab73aea4b6ae31ddecc769dd8986484b2b9c5ebb81521bd4b45ac8628fa5",
+  "item_cache": "cfde95ab1c500784dffd3a582808db3667e878bc683f26f502713bf09ecd3238",
+  "spell_cache": "57d982c118a12af37b474c4a79074f88f41465ad79fbe18adb557b142497f063",
+  "client": 2026122601,
+  "channel_sha256": "3293215ad48c29a213ebb398cf6d6be91e2657a8ea9dcad55902dc131bb36152",
+  "market_before": 249,
+  "market_after": 250,
+  "unchanged": [
+    "web",
+    "db",
+    "tunnel"
+  ],
+  "original_npcs": [
+    67804,
+    "c19fb6f0091b3233f342857d4f30fec7fcf8cd733888aaa3ef79d97b70ea8751"
+  ],
+  "ability_tables": {
+    "npc_spells": [
+      1898,
+      "fdfe247d3d12ddd3a772e1035f1875fcd1560abd0a58b161a11baf11b27bd9fe"
+    ],
+    "npc_spells_entries": [
+      5218,
+      "1475c0651b457fc286e975cef53d9c2986daf2cb4b2826bfcfaa1d0e8effc0f9"
+    ],
+    "npc_spells_effects": [
+      30,
+      "00d9e4f6e33634cfe3852ba965ee9656695e444f3c9e0e1c9bd5e3083d2842a9"
+    ],
+    "npc_spells_effects_entries": [
+      30,
+      "187239138a193553dba0b5a870c40f7e1d9fea175f57ce69302eef38c69c6a82"
+    ],
+    "npc_scale_global_base": [
+      270,
+      "f02a35137426f845cbd52816e605970360824965853c80abd7e1fd7883e29fa4"
+    ],
+    "spells_new": [
+      40764,
+      "854effee525424acaef89e8b14cccd07ed5eb8593d2db2ee133024dd943a9197"
+    ]
+  },
+  "npc_filters_changed": 0,
+  "quest_files": {
+    "plugins/dock_translocators.pl": "005e14f7e96818811e651dcce6527a90db6eace50608118a49abe5c61180ab5f",
+    "plugins/personal_era.pl": "7f88baa056cf576eb1afd6bc14f8b8b7fda9a39f19046197ca25db0aba8d9201",
+    "plugins/tunnel_resident_data.pl": "21663b3a5292279a793426ac3e40dc79321c19e629d654d9000284a6c1f301c6",
+    "plugins/tunnel_spire_data.pl": "a09183e3868dd19542d832f5c7dade63fadd0fec93be5bfb1afdb4c7fd19b568",
+    "plugins/tunnel_travel.pl": "0aecd30089a7fe2dd8d16a129e241d459add398773533ea697d6b176b913c244",
+    "plugins/tunnel_travel_data.pl": "76a0e0a333908f275b8ef311231345cc177f17a08781ade08005a3b0858e7300",
+    "quests/ecommons/The_Ancient_Chronicler.pl": "826c0e5f78c320adb0aa4eb4422cce347f6dbbf5487b114ae981c3667076eb40",
+    "quests/ecommons/Waypoint_Master.pl": "f67dd160a6f9bbfd0770e50d82b1c4dd40ec936a3dcac1b2c2b3da10a84b562a",
+    "quests/global/999240.pl": "199638e6296199591992c333e384886f6d7887dd9abe4e54b0a1440f3a2c1204",
+    "quests/global/Instance_Keeper.pl": "94b76f135f1cd46f9193844fc62fe8d125bc95a32432032eb23b3052d58aed2c",
+    "quests/iceclad/110073.pl": "e86c2e01766a135c83a0b3b56b47165f9edeaa9fa00a7b3509fe2254a0675e52",
+    "quests/nro/34066.pl": "da2b6744c7a335eb1f259f6e49ab0236fae861e6fd28377e4e647f907637a3b4",
+    "quests/veeshan/player.pl": "a2ddcb295a9824d90cb0cf626fcc318f148bba5043cf115d8bdfd9a3d3de10e0"
+  },
+  "era": 2,
+  "max_level": 60,
+  "max_exp_level": 60,
+  "task": 9841,
+  "activities": 6,
+  "tunnel_rows": 1987,
+  "keepers": 39,
+  "waypoints": 119,
+  "pathfinder": [
+    995701,
+    113
+  ],
+  "stock_kael": 30113,
+  "free_mib": [
+    1595,
+    5924
+  ],
+  "verified": "2026-12-26T23:02:34.394294+00:00",
+  "verification_sha256": "db735f18700e6fd34b75f305fec0aa69eeac8bcf4790f10c68ebf0f40e180d70",
+  "phase": "Post-start verification continued with expansion 2, no release replay",
+  "offers": 42,
+  "tunnel_offers": 32,
+  "live": "2026-12-26T23:02:55.958114+00:00",
+  "rechecked": "2026-12-26T23:03:26.409176+00:00",
+  "gateway": true,
+  "health": "healthy",
+  "compiled_units": 351,
+  "transactions": {
+    "journal": "b93cfadcfe31684f216d375e33ad391f58988cbf2d6e8cbc282009b9e1d88369",
+    "spells": "b4d64fbd2a2808840f714b96338d174013ec4cb5a79a97096d92b40ff05e4a93",
+    "expeditions": "fd3b4f3d0283424e2f65e6a77bc8c8d1607fcf055fefca3150c1acd8cc78c1e8",
+    "kael": "7d773717189c88211411f3ae34f0d3bf3866ae0a3d6b105ee1fb2e252feb1fc8",
+    "rules": "f46b3a066063f32f02ecd8e292c56cd8d205877bc8c681497eb753bfaee88993"
+  },
+  "status": "Operational checks passed. Connected player QA remains open.",
+  "wiki": "Separate guide source, publication pending."
+}

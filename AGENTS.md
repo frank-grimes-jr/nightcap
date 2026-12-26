@@ -81,7 +81,7 @@ All commands run from `akk-stack/`:
   Its prior runtime checks will require revalidation after the regular restart.
   See [activation and recovery](docs/velious/release.md).
 
-- **Earned Velious candidate, December 26.** Use [the release checklist](docs/velious/README.md)
+- **Earned Velious live for QA, December 26.** Use [the release checklist](docs/velious/README.md)
   and `python -B tools/personal_era_policy.py --check --era 2 --max-level 60`.
   The server ceiling and both final task records (9840 then 9841) govern
   access. Keep the level-50 Kael foyer and managed Compact separate from
@@ -92,7 +92,7 @@ All commands run from `akk-stack/`:
   Task 9841 has four parallel kills, then public Phara Dar (108510 at 58800),
   then the Chronicler hail. Preserve the shared five-guardian seal. No Keeper
   completion is required. Never use the old five-activity draft for 9841.
-  No gameplay or website activation is implied.
+  See the [verified regular deployment](docs/velious/release.md). Player QA remains open.
 
 - **Gilded Court and Tessa Farcoin, December 26.** Signed game 2026122601,
   zone, ten EC scripts, placement and the map journal are paired for OVH QA.

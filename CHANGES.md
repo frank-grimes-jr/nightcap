@@ -1,3 +1,11 @@
+## December 26, 2026 - Earned Velious live on regular OVH
+
+Main `8f95c6420` and the [paired release](docs/velious/release.md) activate
+expansion 2 with earned character access, public Phara Dar, 30 additional
+tunnel offers, six Keepers, 19 crystals and shared Kael. No NPC combat,
+client, LocalDev or Single Class changes. Verify the Quest window and
+physical encounters during owner QA. Retain earned data on recovery.
+
 ## December 26, 2026 - Staged Single Class for activation
 
 Desktop 0.8.1, proxy 0.14.8-dev and the four-worker build passed
