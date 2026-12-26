@@ -1,10 +1,31 @@
 # Timorous Deep dock repair
 
-December 26, 2026. The owner explicitly authorized the tested dock repair
-fd96f64c9 for main, OVH live QA and the public wiki. This covers the
-guarded spawn migration and seven quest/plugin files. Keep the Gilded
-Court, treasure maps, client channels and unreleased wiki readers out of
-this activation. Deployment evidence and in-game acceptance are separate.
+December 26, 2026. The owner authorized main, OVH live QA including
+disconnect and public wiki delivery for the dock repair from fd96f64c9.
+Main 4ce3413fa deployed. [Production receipt](translocators-live.json).
+The in-game checks below remain open.
+
+## Live deployment
+
+Admission reopened at 2026-12-26T20:51:43.910161+00:00. The gateway closed with one
+player online. The server reported zero players before the clean stop.
+A verified stopped PEQ dump and quest archive remain on the separate
+volume at `/mnt/archive/nightcap-dock-translocators-20261226-v1`. Operator,
+preimages, manifest and guarded recovery SQL are in
+`/opt/nightcap/releases/dock-translocators-20261226-v1`. Do not replay activation.
+The seven new paths were absent before the install. On recovery check
+each hash in the receipt before retiring any file.
+
+Checked all twelve rows, the server and container quest hashes, five
+terrain and water pairs, 188 staged and installed Perl assertions,
+722 gameplay contracts and 49 protected state groups.
+Of 11293 saved rows, 8561 remained byte-equivalent by field hash
+and 2732 expired under the existing seven-day rule. World startup
+rotated the market once from epoch 247 to 248.
+All twelve zone workers and three other native processes used the
+previous executable hashes. Both shared caches and signed channels
+were unchanged. Database, web and tunnel services stayed up. No
+Gilded Court, treasure maps, client or unrelated preview was installed.
 
 ## Findings and routes
 
@@ -137,10 +158,12 @@ protection, a saved public actor and successful reinstall.
 
 ## Wiki review
 
-The independent guide candidate `feature/translocators-wiki-1226` uses
-the reviewed NPC-directory source dc8fdf52f. Travel, Travel in Kunark,
-Features, Compare rules and Change Log carry the two crossings. The home
-summary, command reference, rewards, zone loot and item catalog are
-unchanged. Refresh the NPC directory from deployed data after activation.
-No manual stock or loot entries. Keep the unrelated Gilded Court and
-treasure-map review on main separate. No public publication here.
+Published [the dock guide](https://wiki.nightcapgame.org/travel.html#dock-crossings)
+in 20261226-dock-crossings-v2 from ee1eab62e on release/translocators-wiki-1226,
+based on the live December 25 wiki. Travel, Travel in Kunark, Features,
+Compare rules, Change Log and search were the only six changed outputs.
+Verified the prior and new release, pointer rollback, all 967 files over
+HTTPS, the home alias and 17 private-path denials. The existing library
+and loot timers, Nginx configuration and other pages are unchanged.
+The separate NPC directory and augment previews remain unpublished.
+Reconcile these guide edits when those previews move forward.

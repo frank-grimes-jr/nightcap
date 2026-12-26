@@ -1,9 +1,10 @@
-## December 26, 2026 - Dock translocators ready for QA
+## December 26, 2026 - Dock translocators live for QA
 
-[Four missing spawns and both Timorous Deep crossings](ops/translocators.md)
-passed isolated database, quest, terrain and water checks. OVH and
-LocalDev were inspected read-only. The paired content and quest install,
-connected player tests and publication of the separate wiki update remain open.
+[OVH and wiki verification](ops/translocators-live.json) passed on
+main 4ce3413fa. Four restored spawns and six numeric quests use the
+existing Kunark release. All 15 native processes and five services
+verified. No launcher or binary change. [Both round trips and player
+access checks](ops/translocators.md#in-game-checks-still-required) remain open.
 
 ## December 23, 2026 - Seven Ascended abilities live on OVH
 
