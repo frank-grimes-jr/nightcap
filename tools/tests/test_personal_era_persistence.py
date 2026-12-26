@@ -85,9 +85,9 @@ using uint32_t=std::uint32_t;
 enum class TaskType { Quest, Shared };
 enum { ActivityCompleted=2 };
 struct Activity { int activity_state=ActivityCompleted; bool optional=false; };
-struct TaskInformation { TaskType type=TaskType::Quest; int activity_count=5; Activity activity_information[5]; } task_definition;
-struct ClientTaskInformation {int task_id=9840,slot=3;Activity activity[5];};
-struct CompletedTaskInformation {int task_id=0,completed_time=0;bool activity_done[5]={};};
+struct TaskInformation { TaskType type=TaskType::Quest; int activity_count=5; Activity activity_information[6]; } task_definition;
+struct ClientTaskInformation {int task_id=9840,slot=3;Activity activity[6];};
+struct CompletedTaskInformation {int task_id=0,completed_time=0;bool activity_done[6]={};};
 bool record_enabled=true,keep_one=true,optional_enabled=false,checkpoint_success=true;
 #define RuleB(category,name) Rule_##name()
 bool Rule_RecordCompletedTasks(){return record_enabled;}
@@ -141,7 +141,9 @@ struct ClientTaskState {
  int deletes=0,final_done=1,mutations=0,completion_callbacks=0;
  void DeleteCompletedTaskFromDatabase(uint32_t,int id){++deletes;database.completed.erase(id);}
  void RecordCompletedTask(uint32_t,const TaskInformation&,const ClientTaskInformation&);
- int GetTaskActivityDoneCountFromTaskID(int,int){return final_done;}
+ int GetTaskActivityDoneCountFromTaskID(int task, int activity){
+  assert(activity==(task==9841 ? 5 : 4)); return final_done;
+ }
  int Retry(Client*,const Filter&);
  int Increment(Client*,int,int,bool=false);
  int Finalize(Client*,int,bool);
@@ -157,6 +159,9 @@ class PersonalEraPersistence(unittest.TestCase):
 int main(){
  Client c; ClientTaskState s;
  s.active.task_id=9841; s.m_active_tasks[0].task_id=9841;
+ task_definition.activity_count=6;
+ s.final_done=0;assert(s.Retry(&c,Filter{})==0 && c.cancelled==0 && !database.writes);
+ s.final_done=1;
  database.completed.insert(9840);
  { NightcapProgression::ScopedPermit wrong_task(7,0,9840);assert(s.Increment(&c,0,1)==0); }
  { NightcapProgression::ScopedPermit right_task(7,0,9841);assert(s.Increment(&c,0,1,true)==1); }

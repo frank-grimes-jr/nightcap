@@ -80,23 +80,31 @@ def plan(before, task_id=TASK):
     ]
     if task_id == VELIOUS:
         task.update(id=str(task_id), title='The Road to Velious', min_level='60',
-                    description='Defeat Venril Sathir, Trakanon, Drusella Sathir, and either Gorenaire or Talendor after accepting this quest. Public encounters and personal Raid objectives count. Gorenaire and Talendor are public only. Hail the Ancient Chronicler in East Commonlands to earn Velious access when the server opens it.')
+                    description=("After accepting this quest, defeat Venril Sathir, Trakanon and Drusella Sathir in public or earn their personal Raid objectives. "
+                                 "Also defeat either Gorenaire or Talendor in public. Complete these four objectives in any order. "
+                                 "Then defeat Phara Dar in public Veeshan's Peak and hail the Ancient Chronicler in East Commonlands. "
+                                 "Velious access follows the server release schedule."))
         objectives = [
             ('Venril Sathir', '102112', '102'),
             ('Trakanon', '89154', '89'),
             ('Drusella Sathir', '105153', '105'),
             ('Gorenaire or Talendor', '86014|91093', '86;91'),
+            ('Phara Dar', '108510', '108'),
             ('The Ancient Chronicler', '999220', '22'),
         ]
     after['rows']['tasks'] = [task]
     activities = []
     for activity, (name, npcs, zones) in enumerate(objectives):
+        # Both journeys start with four parallel objectives. Each subsequent
+        # objective is a separate step, with a public Chronicler hail last.
+        step = max(0, activity - 3)
+        hail = activity == len(objectives) - 1
         row = defaults(before, 'task_activities')
         row.update(taskid=str(task_id), activityid=str(activity), req_activity_id='-1',
-                   step='1' if activity == 4 else '0', activitytype='4' if activity == 4 else '2',
+                   step=str(step), activitytype='4' if hail else '2',
                    target_name=name, goalmethod='0', goalcount='1', npc_match_list=npcs,
-                   zones=zones, zone_version='0' if activity == 4 else '-1', optional='0',
-                   description_override=('Speak with ' if activity == 4 else 'Defeat ') + name)
+                   zones=zones, zone_version='0' if step else '-1', optional='0',
+                   description_override=('Speak with ' if hail else 'Defeat ') + name)
         activities.append(row)
     after['rows']['task_activities'] = activities
     for table in SCOPES:

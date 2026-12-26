@@ -27,6 +27,8 @@ def run(before, task_id=p.TASK):
     after = p.plan(before, task_id)
     forward, inverse = p.migration(before, after, task_id), p.migration(after, before, task_id)
     cases = ['roundtrip', 'partial', 'case_drift', 'schema_drift']
+    if task_id == p.VELIOUS:
+        cases += ['stale_five_activities', 'alternate_phara_dar', 'premature_hail']
     cases += ['before_'+t for t in p.REFERENCES] + ['after_'+t for t in p.REFERENCES]
     results = []
     for case in cases:
@@ -48,6 +50,19 @@ def run(before, task_id=p.TASK):
             sql(database,insert('task_activities',after['rows']['task_activities'][0]));sql(database,forward,False)
         elif case=='schema_drift':
             sql(database,'ALTER TABLE tasks ADD unexpected INT DEFAULT 0;');sql(database,forward,False)
+        elif case=='stale_five_activities':
+            # Model the prior candidate, which went directly to a step-1 hail.
+            old_task = dict(after['rows']['tasks'][0],
+                            description='Defeat Venril Sathir, Trakanon, Drusella Sathir, and either Gorenaire or Talendor after accepting this quest. Public encounters and personal Raid objectives count. Gorenaire and Talendor are public only. Hail the Ancient Chronicler in East Commonlands to earn Velious access when the server opens it.')
+            activities = after['rows']['task_activities']
+            old_rows = activities[:4] + [dict(activities[5], activityid='4', step='1')]
+            sql(database, '\n'.join([insert('tasks', old_task)] + [insert('task_activities', row) for row in old_rows]))
+            sql(database, forward, False)
+            sql(database, inverse, False)
+            assert sql(database, 'SELECT COUNT(*) FROM tasks WHERE '+p.exact(old_task)+';').strip() == '1'
+            assert sql(database, 'SELECT COUNT(*) FROM task_activities WHERE taskid=9841;').strip() == '5'
+            for row in old_rows:
+                assert sql(database, 'SELECT COUNT(*) FROM task_activities WHERE '+p.exact(row)+';').strip() == '1'
         else:
             sql(database,forward)
             for table,rows in after['rows'].items():
@@ -63,6 +78,13 @@ def run(before, task_id=p.TASK):
                 sql(database,insert(table,row));sql(database,inverse,False)
             elif case=='case_drift':
                 sql(database,f'UPDATE tasks SET title=LOWER(title) WHERE id={task_id};');sql(database,inverse,False)
+            elif case in ('alternate_phara_dar','premature_hail'):
+                activity, change = ((4, "npc_match_list='108048'") if case == 'alternate_phara_dar'
+                                    else (5, 'step=1'))
+                sql(database, f'UPDATE task_activities SET {change} WHERE taskid=9841 AND activityid={activity};')
+                sql(database, inverse, False)
+                assert sql(database, 'SELECT COUNT(*) FROM task_activities WHERE taskid=9841;').strip() == '6'
+                assert sql(database, f'SELECT COUNT(*) FROM task_activities WHERE taskid=9841 AND activityid={activity} AND {change};').strip() == '1'
             else:
                 sql(database,inverse)
                 assert sql(database,f'SELECT COUNT(*) FROM tasks WHERE id={task_id};').strip()=='0'

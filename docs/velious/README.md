@@ -17,27 +17,33 @@ Native client, encounter balance and player acceptance remain open.
 3. Defeat either Gorenaire in the public Dreadlands or Talendor in the
    public Skyfire Mountains. Any order works. Stay alive and within 200 units.
    Camp partway through and verify that each completed objective persists.
-4. Hail the same Chronicler in public East Commonlands. Verify completion
+4. Check that **Phara Dar** becomes active only after all four counters
+   are complete. An earlier kill must give no credit. Hail the Chronicler
+   now and confirm the quest stays active. Camp and check the new objective
+   again. Enter public Veeshan's Peak from Skyfire. Check the inner doors
+   with a guardian up and again with all five down. Defeat Phara Dar
+   alive and within 200 units. No Keeper run or Raid completion is required.
+5. Hail the same Chronicler in public East Commonlands. Verify completion
    in history and after reconnect. The cap remains 60. Another character
    on the account must still earn access. Verify that your progress, AAs,
    book, currency, equipment, titles and past dungeon credit remain intact.
-5. Reopen Brynn Valeward for Divine Glory and Holyforge. Check Chloroblast
+6. Reopen Brynn Valeward for Divine Glory and Holyforge. Check Chloroblast
    at Faelira Willowbend and Astrid Winterhorn. Check a secondary class,
    a lost class, a stale window and a character with only Kunark access.
    Aegolism stays a drop. Look for the two Wizard quests with the Dragon
    Sage in Western Wastes and Lawyla in Skyshrine.
-6. Use Ionie in North Ro to reach Iceclad Ocean and Kurione to return.
+7. Use Ionie in North Ro to reach Iceclad Ocean and Kurione to return.
    Try Merrin for Great Divide and both tunnel casters for Velious. Check
    that an unearned passenger cannot use a group port or saved link.
-7. Visit the public Coldain quest givers in Thurgadin and Eastern Wastes.
+8. Visit the public Coldain quest givers in Thurgadin and Eastern Wastes.
    Hail Loremaster Sarl, Grand Historian Thoridain and Garadain Glacierbane.
    Verify faction, dialogue, hand-ins and returns. Test Skyshrine and Kael
    faction armor separately. Keep the original factions and rewards.
-8. Enter Kael from Eastern Wastes and Wakening Lands on two qualified
+9. Enter Kael from Eastern Wastes and Wakening Lands on two qualified
    characters. Check for a shared stock city and correct return paths.
    Test Skyshrine separately. Use the Everfrost passage and original
    waypoint for the old foyer. Check both layouts after a saved resume.
-9. Check the six new Keeper checklists, 19 discoveries, all three titles
+10. Check the six new Keeper checklists, 19 discoveries, all three titles
    and the Waypoint Master. Confirm old Raid saves, the five original Peak
    guardians and the public Hole still behave as before.
 
@@ -100,7 +106,7 @@ Kunark class assignments. Spells, items and NPC combat data require no edits.
    the configured paths. Apply [era.json](../../era.json) through the
    target's declarative release process last. Never cap or reset characters.
 5. Compare all original NPC rows and ability tables, player state and saved
-   runs. Check task 9841 and five activities, 1,987 fixed offers, 39 dungeon
+   runs. Check task 9841 and six activities, 1,987 fixed offers, 39 dungeon
    entries, 119 destinations and the owned instance. Verify expansion 2,
    both level ceilings 60, AA policy, the two original Peak conditions
    (1 enabled, 2 disabled), runtime hashes, worker count, clean logs and

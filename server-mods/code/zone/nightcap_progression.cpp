@@ -79,7 +79,19 @@ int Activity(NPC *n, int &task_id) {
 	if (z==105 && id==105153 && spawn==12465) { return 2; }
 	if (!zone->GetInstanceID() && ((z==86 && id==86014 && spawn==12829) ||
 		(z==91 && id==91093 && spawn==18606))) { return 3; }
+	// The original Peak is public. Never accept a private copy, even with a run receipt.
+	if (z==108 && !zone->GetInstanceID() && !zone->GetInstanceVersion() &&
+		id==108510 && spawn==58800) { return 4; }
 	return -1;
+}
+int FinalHailActivity(int task_id) {
+	return task_id==NightcapPersonalEra::VeliousTaskId ? 5 : 4;
+}
+bool CompletedBefore(Client *c, int task_id, int activity) {
+	for (int i=0;i<activity;++i) {
+		if (c->GetTaskState()->GetTaskActivityDoneCountFromTaskID(task_id,i)!=1) { return false; }
+	}
+	return true;
 }
 bool PrivateProof(Client *c, NPC *n) {
 	const auto run=n->GetEntityVariable("nightcap:dungeon-death-committed");
@@ -135,20 +147,23 @@ bool EvacuateIfLocked(Client *c) {
 }
 bool ValidTask(const TaskInformation *t, int task_id) {
 	const bool velious=task_id==NightcapPersonalEra::VeliousTaskId;
+	const int hail=FinalHailActivity(task_id);
 	if (!t || !NightcapPersonalEra::IsUnlockTask(task_id) || t!=TaskManager::Instance()->GetTaskData(task_id) ||
-		t->duration || t->type!=TaskType::Quest || t->repeatable || t->activity_count!=5 || t->min_level!=(velious ? 60 : 50) || t->max_level!=0 ||
+		t->duration || t->type!=TaskType::Quest || t->repeatable || t->activity_count!=hail+1 || t->min_level!=(velious ? 60 : 50) || t->max_level!=0 ||
 		t->cash_reward || t->experience_reward || t->faction_reward || t->reward_points || !t->reward_id_list.empty()) { return false; }
 	static const char *const kunark_matches[]={"32040","73057","39138","76007|72003","999220"};
-	static const char *const velious_matches[]={"102112","89154","105153","86014|91093","999220"};
+	static const char *const velious_matches[]={"102112","89154","105153","86014|91093","108510","999220"};
 	static const std::vector<std::vector<int>> kunark_zones={{32},{73},{39},{72,76,186},{22}};
-	static const std::vector<std::vector<int>> velious_zones={{102},{89},{105},{86,91},{22}};
+	static const std::vector<std::vector<int>> velious_zones={{102},{89},{105},{86,91},{108},{22}};
 	const auto matches=velious ? velious_matches : kunark_matches;
 	const auto &zones=velious ? velious_zones : kunark_zones;
-	for (int i=0;i<5;++i) {
+	for (int i=0;i<=hail;++i) {
 		const auto &a=t->activity_information[i];
-		if (a.activity_type!=(i==4 ? TaskActivityType::SpeakWith : TaskActivityType::Kill) || a.optional || a.goal_count!=1 ||
-			a.req_activity_id!=-1 || a.zone_ids!=zones[i] || a.zone_version!=(i==4 ? 0 : -1) ||
-			a.step!=(i==4 ? 1 : 0) || a.goal_method!=METHODSINGLEID || a.npc_match_list!=matches[i] || a.has_area || a.dz_switch_id || !a.item_id_list.empty()) { return false; }
+		// Both quests start with four parallel kills. Each later step is sequential.
+		const int step=i<4 ? 0 : i-3;
+		if (a.activity_type!=(i==hail ? TaskActivityType::SpeakWith : TaskActivityType::Kill) || a.optional || a.goal_count!=1 ||
+			a.req_activity_id!=-1 || a.zone_ids!=zones[i] || a.zone_version!=(step ? 0 : -1) ||
+			a.step!=step || a.goal_method!=METHODSINGLEID || a.npc_match_list!=matches[i] || a.has_area || a.dz_switch_id || !a.item_id_list.empty()) { return false; }
 	}
 	return true;
 }
@@ -159,8 +174,7 @@ bool AtChronicler(Client *c, NPC *n, int task_id) {
 bool ValidFinalHail(Client *c, const TaskUpdateFilter &f, int task_id) {
 	if (f.type!=TaskActivityType::SpeakWith || !f.mob || !f.mob->IsNPC() ||
 		!AtChronicler(c,f.mob->CastToNPC(),task_id) || !c->HasTaskState()) { return false; }
-	for (int i=0;i<4;++i) { if (c->GetTaskState()->GetTaskActivityDoneCountFromTaskID(task_id,i)!=1) { return false; } }
-	return true;
+	return CompletedBefore(c,task_id,FinalHailActivity(task_id));
 }
 bool ConsumeIncrement(Client *c, int task, int activity, int count) {
 	if (!NightcapPersonalEra::IsUnlockTask(task)) { return true; }
@@ -168,8 +182,8 @@ bool ConsumeIncrement(Client *c, int task, int activity, int count) {
 	permit={}; return valid;
 }
 int IncrementFinalHail(Client *c, const TaskInformation *t, int task_id, int activity, int count, const TaskUpdateFilter &f) {
-	if (activity!=4 || count!=1 || !ValidTask(t,task_id) || !ValidFinalHail(c,f,task_id)) { return 0; }
-	ScopedPermit permission(c->CharacterID(),task_id,4);
+	if (activity!=FinalHailActivity(task_id) || count!=1 || !ValidTask(t,task_id) || !ValidFinalHail(c,f,task_id)) { return 0; }
+	ScopedPermit permission(c->CharacterID(),task_id,activity);
 	c->UpdateTaskActivity(task_id,activity,count);
 	return permit.character==0 ? 1 : 0;
 }
@@ -185,6 +199,7 @@ void RecordKill(NPC *n, Client *credit, bool excluded) {
 	for (auto c : credit->GetPartyMembers()) {
 		if (!Eligible(c,task_id) || !Near(c,n) || !c->HasTaskState() || !seen.insert(c->CharacterID()).second ||
 			!c->GetTaskState()->IsTaskActivityActive(task_id,activity)) { continue; }
+		if (activity==4 && !CompletedBefore(c,task_id,activity)) { continue; }
 		if (zone->GetInstanceID()!=0 && !PrivateProof(c,n)) { continue; }
 		ScopedPermit permission(c->CharacterID(),task_id,activity);
 		c->UpdateTaskActivity(task_id,activity,1);

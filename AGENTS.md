@@ -82,6 +82,9 @@ All commands run from `akk-stack/`:
   placements and missing saved spawns. Never enable the global stock flag.
   No NPC health or ability changes before owner in-game QA. Keep current
   progress, the two task IDs, all journal indices and original Peak roster.
+  Task 9841 has four parallel kills, then public Phara Dar (108510 at 58800),
+  then the Chronicler hail. Preserve the shared five-guardian seal. No Keeper
+  completion is required. Never use the old five-activity draft for 9841.
   No gameplay or website activation is implied.
 
 - **Gilded Court and Tessa Farcoin, December 26.** Signed game 2026122601,

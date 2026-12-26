@@ -25,7 +25,7 @@ def emit(folder):
  assert increment.index('ConsumeIncrement')<increment.index('done_count += count')<increment.index('EVENT_TASK_UPDATE')
  attack=(ROOT/'server-mods/code/zone/attack.cpp').read_text()
  assert attack.index('const bool hunt_owned')<attack.index('BuffFadeAll();',attack.index('const bool hunt_owned'))<attack.index('NightcapProgression::RecordKill(')
- signatures=['bool Player(', 'bool Near(', 'int Earned(', 'int Activity(', 'void Invalidate(', 'int EffectiveEra(', 'int LevelCap(', 'bool AllowsSpell(', 'bool AllowsAA(', 'bool ConsumeIncrement(', 'bool ValidTask(', 'bool Eligible(', 'bool AtChronicler(', 'bool ValidFinalHail(', 'int IncrementFinalHail(', 'bool PrivateProof(', 'void RecordKill(']
+ signatures=['bool Player(', 'bool Near(', 'int Earned(', 'int Activity(', 'int FinalHailActivity(', 'bool CompletedBefore(', 'void Invalidate(', 'int EffectiveEra(', 'int LevelCap(', 'bool AllowsSpell(', 'bool AllowsAA(', 'bool ConsumeIncrement(', 'bool ValidTask(', 'bool Eligible(', 'bool AtChronicler(', 'bool ValidFinalHail(', 'int IncrementFinalHail(', 'bool PrivateProof(', 'void RecordKill(']
  code=STUB+source[source.index('struct ScopedPermit {'):source.index('bool Player(')]+'\n'.join(function(source,s) for s in signatures)+TEST
  folder.mkdir(parents=True,exist_ok=True)
  (folder/'test.cpp').write_text(code)
@@ -44,7 +44,7 @@ STUB=r'''#include <algorithm>
 #include "kunark_classes.h"
 #include "velious_classes.h"
 struct FakeState {
- int active=9840,done[5]={1,1,1,1,0};
+ int active=9840,done[6]={1,1,1,1,0,0};
  bool IsTaskActivityActive(int id,int i){return id==active && done[i]==0;}
  int GetTaskActivityDoneCountFromTaskID(int id,int i){return id==active ? done[i] : -1;}
 } state;
@@ -55,7 +55,7 @@ struct NPC {std::map<std::string,std::string> vars;std::string GetEntityVariable
 struct Zone {uint32_t id=32,instance=0;int version=0;int GetInstanceVersion(){return version;}uint32_t GetZoneID(){return id;}uint32_t GetInstanceID(){return instance;}} zone_value; Zone *zone=&zone_value;
 enum class TaskType {Quest,Shared}; enum class TaskActivityType {Kill,SpeakWith}; constexpr int METHODSINGLEID=0;
 struct ActivityInformation {TaskActivityType activity_type=TaskActivityType::Kill;bool optional=false,has_area=false;int goal_count=1,req_activity_id=-1,zone_version=-1,step=0,goal_method=0,dz_switch_id=0;std::vector<int> zone_ids;std::string npc_match_list,item_id_list;};
-struct TaskInformation {TaskType type=TaskType::Quest;bool repeatable=false;int duration=0,activity_count=5,min_level=50,max_level=0,cash_reward=0,experience_reward=0,faction_reward=0,reward_points=0;std::string reward_id_list;ActivityInformation activity_information[5];} task,velious;
+struct TaskInformation {TaskType type=TaskType::Quest;bool repeatable=false;int duration=0,activity_count=5,min_level=50,max_level=0,cash_reward=0,experience_reward=0,faction_reward=0,reward_points=0;std::string reward_id_list;ActivityInformation activity_information[6];} task,velious;
 struct TaskManager {static TaskManager *Instance(){static TaskManager m;return &m;}TaskInformation *GetTaskData(int id){return id==9840 ? &task : id==9841 ? &velious : nullptr;}};
 struct TaskUpdateFilter {TaskActivityType type=TaskActivityType::SpeakWith;NPC *mob=nullptr;};
 struct Rows {bool success;int count;bool Success(){return success;}int RowCount(){return count;}};
@@ -106,9 +106,17 @@ int main(){
 
  // A new task never inherits a Kunark permit, kill or final hail.
  velious=task; velious.min_level=60;
- const char *targets[]={"102112","89154","105153","86014|91093","999220"};
- const std::vector<std::vector<int>> target_zones={{102},{89},{105},{86,91},{22}};
- for(int i=0;i<5;++i){auto &a=velious.activity_information[i];a.npc_match_list=targets[i];a.zone_ids=target_zones[i];}
+ const char *targets[]={"102112","89154","105153","86014|91093","108510","999220"};
+ const std::vector<std::vector<int>> target_zones={{102},{89},{105},{86,91},{108},{22}};
+ for(int i=0;i<6;++i){auto &a=velious.activity_information[i];a.npc_match_list=targets[i];a.zone_ids=target_zones[i];}
+ velious.activity_information[4].activity_type=TaskActivityType::Kill;
+ auto &hail=velious.activity_information[5];hail.activity_type=TaskActivityType::SpeakWith;hail.step=2;hail.zone_version=0;
+ assert(!ValidTask(&velious,9841));velious.activity_count=6;
+ auto &peak=velious.activity_information[4];
+ peak.step=0;assert(!ValidTask(&velious,9841));peak.step=1;
+ peak.zone_version=-1;assert(!ValidTask(&velious,9841));peak.zone_version=0;
+ peak.npc_match_list="108048";assert(!ValidTask(&velious,9841));peak.npc_match_list=targets[4];
+ hail.step=1;assert(!ValidTask(&velious,9841));hail.step=2;
  assert(ValidTask(&velious,9841) && !ValidTask(&task,9841) && !ValidTask(&velious,9840));
  velious.cash_reward=1;assert(!ValidTask(&velious,9841));velious.cash_reward=0;
  velious.min_level=50;assert(!ValidTask(&velious,9841));velious.min_level=60;
@@ -133,11 +141,32 @@ int main(){
   RecordKill(&n,&c,false);RecordKill(&n,&c,false);assert(delivered==objective+1 && state.done[objective]==1);
  }
  zone_value.id=22;n.id=999220;n.spawn=3266022;f.type=TaskActivityType::SpeakWith;
+ assert(!ValidFinalHail(&c,f,9841) && !IncrementFinalHail(&c,&velious,9841,5,1,f));
+ assert(delivered==4 && !state.done[4] && !state.done[5]);
+ zone_value.id=108;n.id=108510;n.spawn=58800;
+ assert(Activity(&n,id)==4 && id==9841);
+ // Even when the fake task state reports an active row, no early or banked credit.
+ for(int missing=0;missing<4;++missing) {
+  n.vars.clear();state.done[missing]=0;RecordKill(&n,&c,false);state.done[missing]=1;
+  RecordKill(&n,&c,false);assert(delivered==4 && !state.done[4]);
+ }
+ n.vars.clear();n.vars["nightcap:dungeon-death-committed"]="run-a";
+ zone_value.instance=77;assert(Activity(&n,id)==-1);RecordKill(&n,&c,false);zone_value.instance=0;
+ zone_value.version=1;assert(Activity(&n,id)==-1);zone_value.version=0;
+ n.spawn=58801;assert(Activity(&n,id)==-1);n.spawn=58800;
+ n.id=108048;assert(Activity(&n,id)==-1);n.id=108510;
+ zone_value.id=89;assert(Activity(&n,id)==-1);zone_value.id=108;
+ n.vars.clear();c.dead=true;RecordKill(&n,&c,false);c.dead=false;
+ n.vars.clear();c.x=201;RecordKill(&n,&c,false);c.x=0;
+ n.vars.clear();RecordKill(&n,&c,true);assert(delivered==4 && !state.done[4]);
+ RecordKill(&n,&c,false);RecordKill(&n,&c,false);assert(delivered==5 && state.done[4]==1 && !state.done[5]);
+ zone_value.id=22;n.id=999220;n.spawn=3266022;
  assert(ValidFinalHail(&c,f,9841) && !ValidFinalHail(&c,f,9840));
  n.spawn=1;assert(!AtChronicler(&c,&n,9841));n.spawn=3266022;
  c.level=59;assert(!ValidFinalHail(&c,f,9841));c.level=60;
- state.done[1]=0;assert(!IncrementFinalHail(&c,&velious,9841,4,1,f));state.done[1]=1;
- assert(IncrementFinalHail(&c,&velious,9841,4,1,f)==1 && state.done[4]==1 && delivered==5);
+ state.done[1]=0;assert(!IncrementFinalHail(&c,&velious,9841,5,1,f));state.done[1]=1;
+ assert(!IncrementFinalHail(&c,&velious,9841,4,1,f));
+ assert(IncrementFinalHail(&c,&velious,9841,5,1,f)==1 && state.done[5]==1 && delivered==6);
  database.success=false;
  for(uint32_t i=2;i<4200;++i){c.id=i;assert(!Earned(&c));}assert(credentials.size()==4096);
  return 0;

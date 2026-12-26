@@ -548,7 +548,7 @@ int ClientTaskState::UpdateTasks(Client* client, const TaskUpdateFilter& filter,
 			if (!NightcapProgression::ValidTask(task,client_task.task_id)) { continue; }
 			// Retry a durable completion before removing its active checkpoint.
 			if (NightcapProgression::ValidFinalHail(client,filter,client_task.task_id) &&
-				GetTaskActivityDoneCountFromTaskID(client_task.task_id,4)==1) {
+				GetTaskActivityDoneCountFromTaskID(client_task.task_id,task->activity_count-1)==1) {
 				if (!RuleB(TaskSystem,RecordCompletedTasks) || !TaskManager::Instance()->SaveClientState(client,this)) {
 					client->Message(Chat::Yellow,"Your completed journey is waiting for storage. Hail the Chronicler again to retry.");
 					return 0;

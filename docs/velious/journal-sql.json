@@ -20,6 +20,18 @@
       "status": "PASS"
     },
     {
+      "case": "stale_five_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "alternate_phara_dar",
+      "status": "PASS"
+    },
+    {
+      "case": "premature_hail",
+      "status": "PASS"
+    },
+    {
       "case": "before_character_tasks",
       "status": "PASS"
     },
@@ -84,7 +96,7 @@
       "status": "PASS"
     }
   ],
-  "forward_sha256": "4869b7dc07d3479bc9d0f8a54fd4ff993ffd522fc2d49868cadfcb7fc80ba1a4",
-  "rollback_sha256": "1c06c85ada46d3820d3c8406bebad7b2abb7a487ece6f69157572109193cf204",
+  "forward_sha256": "b93cfadcfe31684f216d375e33ad391f58988cbf2d6e8cbc282009b9e1d88369",
+  "rollback_sha256": "db16657c6ddb3a28bceb86e60f19f9afc1178c194c4023dd8fbeeb517f5833bb",
   "scope": "Fresh network-none fixture schemas only; no live PEQ mutations or player rows"
 }

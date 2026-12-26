@@ -1,8 +1,12 @@
 ## December 26, 2026 - Earned Velious candidate
 
 The Ancient Chronicler offers **The Road to Velious** (9841) to level-60
-characters with earned Kunark. Four journal objectives and a final public
-hail unlock expansion 2 per character. Keep both completed credentials,
+characters with earned Kunark. Four parallel objectives unlock public
+Phara Dar as the final boss. The five-guardian seal stays shared. No Raid
+completion is required. Early kills and private copies cannot count. A
+final public hail unlocks expansion 2 per character. Pair the six-activity
+task with the updated native credit and retry checks and Chronicler dialogue.
+Reject the previous five-activity draft. Keep both completed credentials,
 the level-60 ceiling and existing AA policy. Add 77 class assignments,
 30 tunnel offers, North Ro travel, 19 waypoint discoveries and six Keeper
 dungeons. Shared Kael uses reserved instance 30113 so the original foyer

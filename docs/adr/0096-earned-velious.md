@@ -10,10 +10,12 @@ counts. Duplicate records do not advance the character. The level cap stays
 At 60 the Ancient Chronicler offers four parallel Kunark objectives in the
 Quest window. The first three allow public kills and personal Raid credit.
 The fourth is a choice of two public dragons. This gives the player a choice
-of outdoor spawn while keeping the three dungeon clears meaningful. A required
-Peak clear would also impose the five-guardian seal on every build. Keep that
-encounter available separately. A final hail commits progress. Preserve the
-checkpoint on a failed save.
+of outdoor spawn while keeping the three dungeon clears meaningful. The
+owner chose Phara Dar as the final Kunark encounter after these four.
+Require the original public kill in Veeshan's Peak. Its shared five-guardian
+seal remains intact. No personal guardian checklist or Raid completion is
+required. Reject earlier kills and all private copies. A final hail commits
+progress. Preserve the checkpoint on a failed save.
 
 Preserve the curated AA pool and every previously learned spell. Only the
 reviewed assignments gain new use permissions. Existing quest rewards and rare

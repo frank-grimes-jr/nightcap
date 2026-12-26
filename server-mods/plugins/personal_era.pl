@@ -82,7 +82,10 @@ sub personal_era_dialogue {
     my $task = $earned ? 9841 : 9840;
     my $title = $earned ? 'The Road to Velious' : 'The Road to Kunark';
     if ($client->IsTaskActive($task)) {
-        $client->Message(15, "Open your Quest window for $title. Once the four objectives are complete, hail me to record your journey. If recording fails, keep the quest and hail me again.");
+        my $finish = $earned
+            ? "After the first four objectives, defeat Phara Dar in public Veeshan's Peak, then hail me."
+            : 'Once the four objectives are complete, hail me to record your journey.';
+        $client->Message(15, "Open your Quest window for $title. $finish If recording fails, keep the quest and hail me again.");
         return;
     }
     $client->AssignTask($task, $npc->GetID(), 1);
@@ -90,8 +93,12 @@ sub personal_era_dialogue {
         my $targets = $earned
             ? 'Venril Sathir, Trakanon, Drusella Sathir, and either Gorenaire or Talendor'
             : 'Nagafen, Vox, Master Yael, and either Innoruuk or Cazic-Thule';
-        my $public = $earned ? 'Gorenaire and Talendor are public only.' : 'Master Yael is public only.';
-        $client->Message(15, "$title is in your Quest window. Defeat $targets after accepting this quest, then hail me. Eligible public encounters and personal Raid objectives count. $public");
+        if ($earned) {
+            $client->Message(15, "$title is in your Quest window. Defeat $targets in any order. The first three count in public or as personal Raid objectives. The outdoor dragons are public only.");
+            $client->Message(15, "Once all four are complete, defeat Phara Dar in public Veeshan's Peak, then hail me. The inner seal opens when all five guardians are down. No Raid is required. Grind kills do not count.");
+        } else {
+            $client->Message(15, "$title is in your Quest window. Defeat $targets after accepting this quest, then hail me. Eligible public encounters and personal Raid objectives count. Master Yael is public only.");
+        }
     } else {
         $client->Message(13, 'The quest could not be added. Check your available Quest slots and try again.');
     }

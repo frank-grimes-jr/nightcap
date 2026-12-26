@@ -46,16 +46,22 @@ class TaskContract(unittest.TestCase):
                          ['9841','The Road to Velious','2','60','0','0'])
         self.assertTrue(all(task[k] == '0' for k in ('cash_reward','exp_reward','reward_points','faction_reward')))
         self.assertEqual(task['reward_id_list'], '')
+        self.assertIn("Then defeat Phara Dar in public Veeshan's Peak", task['description'])
         rows = after['rows']['task_activities']
-        self.assertEqual([r['npc_match_list'] for r in rows], ['102112','89154','105153','86014|91093','999220'])
-        self.assertEqual([r['zones'] for r in rows], ['102','89','105','86;91','22'])
-        self.assertEqual([r['step'] for r in rows], ['0']*4+['1'])
-        self.assertEqual([r['activitytype'] for r in rows], ['2']*4+['4'])
-        self.assertTrue(all(r['taskid']=='9841' and r['goalcount']=='1' and r['optional']=='0' for r in rows))
+        self.assertEqual([r['activityid'] for r in rows], ['0','1','2','3','4','5'])
+        self.assertEqual([r['npc_match_list'] for r in rows], ['102112','89154','105153','86014|91093','108510','999220'])
+        self.assertEqual([r['zones'] for r in rows], ['102','89','105','86;91','108','22'])
+        self.assertEqual([r['zone_version'] for r in rows], ['-1']*4+['0','0'])
+        self.assertEqual([r['step'] for r in rows], ['0']*4+['1','2'])
+        self.assertEqual([r['activitytype'] for r in rows], ['2']*5+['4'])
+        self.assertEqual(rows[4]['description_override'], 'Defeat Phara Dar')
+        self.assertEqual(rows[5]['description_override'], 'Speak with The Ancient Chronicler')
+        self.assertTrue(all(r['taskid']=='9841' and r['goalcount']=='1' and r['optional']=='0' and
+                            r['req_activity_id']=='-1' and r['goalmethod']=='0' for r in rows))
         forward = p.migration(self.before, after, 9841)
         rollback = p.migration(after, self.before, 9841)
         self.assertNotIn('9840', forward + rollback)
-        self.assertEqual(forward.count('INSERT INTO `'), 6)
+        self.assertEqual(forward.count('INSERT INTO `'), 7)
         self.assertNotIn('DELETE FROM', forward)
         self.assertNotIn('npc_types', forward + rollback)
         for table, column in p.REFERENCES.items():
@@ -68,6 +74,25 @@ class TaskContract(unittest.TestCase):
         after['rows']['tasks'][0]['id'] = '9840'
         with self.assertRaises(ValueError):
             p.migration(self.before, after, 9841)
+
+    def test_velious_rejects_old_journal_and_wrong_peak_or_hail(self):
+        self.before['scopes'] = p.scopes_for(9841)
+        after = p.plan(self.before, 9841)
+        stale = copy.deepcopy(after)
+        rows = stale['rows']['task_activities']
+        del rows[4]
+        rows[4].update(activityid='4', step='1')
+        with self.assertRaisesRegex(ValueError, 'occupied'):
+            p.plan(stale, 9841)
+        for left, right in [(self.before, stale), (stale, self.before)]:
+            with self.assertRaisesRegex(ValueError, 'migration content'):
+                p.migration(left, right, 9841)
+        for index, changes in [(4, {'npc_match_list':'108048'}), (4, {'zone_version':'-1'}),
+                               (4, {'step':'0'}), (4, {'optional':'1'}), (5, {'step':'1'})]:
+            altered = copy.deepcopy(after)
+            altered['rows']['task_activities'][index].update(changes)
+            with self.subTest(index=index, changes=changes), self.assertRaisesRegex(ValueError, 'migration content'):
+                p.migration(self.before, altered, 9841)
 
     def test_content_collision_and_partial_refuse(self):
         for table in p.SCOPES:
