@@ -88,6 +88,43 @@ Keep the full release under /opt/nightcap/releases/single-class-20261226-v1
 and single-class-pair-20261226-v1. No raw production player dump is a seed.
 Production account privileges remain world-local. Review bans on both worlds.
 
+## Staged on OVH, awaiting promotion
+
+As of December 26 at 22:17 UTC the separate database was healthy. The
+Single Class world was stopped and unregistered on the real login service.
+No game, gateway or public channel switch occurred. Source PR 595 is on
+main. Commit 3ecda7056 holds the tested pairing for promotion. The public
+game remains 2026122601 with desktop 2026121705. Do not confuse these
+with the independently numbered candidates. The current wiki remains
+20261226-gilded-court-v2. The staged guide is 20261226-single-class-v2.
+
+Use E:/EQ_Local_Dev/artifacts/single-class-deploy-1226 for the private
+operators and logs. The staging scripts and initial registration are
+one-shot. Never rerun provisioning, seed or startup to check for success.
+Verify the host, release manifest, new backup, disk, current channels and
+live image again before activation. Root had 1,940 MiB and the separate
+disk had 6,597 MiB available after retiring only the rehearsal copy.
+Keep the mounted archive available. Do not delete old rollback assets.
+The initial database backup is 20261226T221029Z, SHA-256
+3c8a3b753d7cd91c794da53b4b8602e5ffe5087acc7ddf2ce419dd2bac33f36b.
+Keep the coordinate comparison and recovery against the correct content
+revision. A normal SQL export rounds the 372 positions in this revision.
+
+After approval, promote only the paired release changes. Verify immutables
+again. Switch desktop first and check the signed download, then the game
+channel and all 152 payloads. Recheck original occupancy and active gateway
+sessions. During an idle maintenance window hold deployment and GM locks,
+save the existing registration tables, add only the new untrusted world,
+and verify the unique pair before continuing. Switch only the gateway to the
+dual target and start the separate service. Confirm the original game, DB,
+web and tunnel never restarted. Verify registration, public routes, the
+second world's four workers, independent market epoch and account isolation
+before publishing the staged guide. Retain forward-only signed release
+recovery. If a step fails, inspect the actual live state before taking action.
+
+The area below records the original design. The separate Compose project,
+memory limits, pinned image and read-only mounts above govern this OVH host.
+
 ## General staging and recovery
 
 1. Recheck source, running images, active Compose files, overlay hashes,
@@ -189,6 +226,28 @@ line and repeat at the same budget. Preserve full progression on retained
 lines. Check a primary that cannot use a bow or cast illusions for choices
 that deliver too little value.
 
+
+## Verification and remaining player checks
+
+The local Windows suite ran 54 checks. Its three database skips subsequently
+passed against a network-disabled, temporary MariaDB with only the required
+schemas, 12 study items and AA catalog. All 7 Linux startup tests, 20 dialogue
+checks, Lua grant test, 240 planner pairs, 7,603,200 rank decisions and four
+seed safety tests passed. Native verification included the restored private
+server authenticating to an isolated login service with four zones, UCS,
+native listener health, one market rotation and zero player accounts.
+The rehearsal services and scratch copy were removed. The 152-file disposable
+upgrade used actual protected-host downloads. The wiki package retains 967
+paths, with 13 changed outputs and 16 Linux publisher checks passed.
+
+For connected QA use the same ordinary login on each world. Check the existing
+character list on Nightcap, then create a Warrior on Single Class. At the
+East Commonlands Ancient Chronicler select Cleric and Rogue. Check eight and
+four lines, spells, gear limits, AA costs and a granted ability. Zone to
+Plane of Knowledge and check #classes. Replace one path, test refunds and
+reconnect. Switch back and compare inventory, banks, AA state and chat.
+The original Chronicler must still offer full multiclass. Repeat the
+matched encounter checks above before accepting balance.
 
 ## Checks
 

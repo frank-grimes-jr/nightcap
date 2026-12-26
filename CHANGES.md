@@ -1,9 +1,10 @@
-## December 26, 2026 - Prepared Single Class with an independent database and tested native registration
+## December 26, 2026 - Staged Single Class for activation
 
 Desktop 0.8.1, proxy 0.14.8-dev and the four-worker build passed
 separate upgrade and registration checks. Preserve the Gilded Court,
 original login and exact float coordinates during database recovery.
-Connected player QA is open. [Release guide](docs/ops/aa-paths/README.md).
+The new database and daily backup are active. The game, gateway,
+public channels and guide remain pending. Connected player QA is open. [Release guide](docs/ops/aa-paths/README.md).
 
 ## December 26, 2026 - Gilded Court and treasure maps live for QA
 
