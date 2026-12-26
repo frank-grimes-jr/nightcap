@@ -4,7 +4,7 @@
       ["Ascended clicks", "item-upgrades#ascended-clicks", "The base item has a fixed cast time.", "Seven Ascended items have instant abilities. Another 65 items cast faster at Ascended quality."],
       ["Cultural armor", "cultural-armor#cultural-armor", "A smith uses a cultural forge to make a regular Field Plate Girdle.", "The same recipe gives an Ascended girdle, the highest quality. Wear two or more pieces dedicated to your deity for extra bonuses."],
       ["Dungeon rewards", "dungeon-modes#sockets", "Your item determines which augments you can use.", "Eligible dungeon armor on the head, arms, hands, chest, legs and feet has types 7, 21 and 22. Wrist items have types 7 and 21."],
-      ["Who can wear it", "equipment#eligibility", "Your class and race can exclude an item.", "Any of your classes can qualify you. Ordinary class-matching armor and augments allow all playable races. Level, deity and slot limits still apply."],
+      ["Who can wear it", "equipment#eligibility", "Your class and race can exclude an item.", "Any full class can qualify you. AA paths do not count. Ordinary class-matching armor and augments allow all playable races. Level, deity and slot limits still apply."],
       ["Classic quest sets", "equipment#class-armor-candidate", "A class armor quest gives its standard piece.", "Crafted, Lambent, Darkforge, Ivy Etched and Totemic quests give Ascended armor. You still supply the materials."],
       ["Kunark sets", "kunark-equipment#quests", "Each quest has a fixed reward.", "All eight pieces of Dreadscale, Trooper Scale and Scaled Mystic come Ascended."],
       ["Defensive effects", "equipment#classic-defense", "Many early pieces give only armor class and basic stats.", "Selected Classic pieces add dodge, parry or block. Some helms and boots improve regeneration. Only the strongest matching avoidance effect applies."],
@@ -62,13 +62,14 @@
   "Your character": {
     "Classes and skills": [
       ["Cairnwright spells", "multiclass#cairnwright", "New classes usually start with a set of class skills.", "Place a stone for 90 seconds with Strike Cairn. Cast Sound the Seam within 60 units. Only enemies fighting you or your group qualify."],
-      ["Starting out", "getting-started#first-steps", "Starting areas and supplies depend on your character.", "Start in the East Commonlands tunnel with 100 platinum, a weapon and a robe. Hail the Ancient Chronicler to choose two extra classes."],
+      ["Starting out", "getting-started#first-steps", "Starting areas and supplies depend on your character.", "Start in the East Commonlands tunnel with 100 platinum, a weapon and a robe. Hail the Ancient Chronicler for two extra classes on Nightcap or AA Paths on Nightcap - Single Class."],
+      ["AA Paths", "multiclass#aa-paths", "Your class determines which class AAs you can learn.", "Keep one full class and choose two other classes for AAs only. You can replace one path at the Ancient Chronicler."],
       ["Three classes", "multiclass#three-classes", "One class determines your abilities and base resources.", "Keep your first class and combine three different classes. You get the best base HP and mana calculations among them. Type #classes to check."],
       ["Changing classes", "multiclass#alternate-abilities", "A character keeps one class.", "The Chronicler can release an extra class and refund eligible AA purchases. Shared abilities and scribed spells remain. Your remaining classes determine what you can use."],
       ["Training", "multiclass#earned-skills", "Only your starting class supplies skills.", "Eligible skills start at 1 when they unlock. Train with your class trainers or improve through use. Assign extra-class attacks in Actions."],
       ["Safe Fall", "multiclass#safe-fall", "The skill belongs to specific classes.", "Monk at level 1, Rogue at 10 or Bard at 20 grants Safe Fall in any slot. Even a fully prevented fall can improve it."],
       ["Cairnwright", "multiclass#cairnwright", "RoF2 offers the original 16 classes.", "Use Hailstone to create a Dwarf Cairnwright or add the discipline. Place a stone and strike up to two enemies along its line."],
-      ["Class display", "multiclass#class-display", "Inventory shows one class.", "Check all three classes in Inventory. Use #classes to check your choices before you change an extra class."],
+      ["Class display", "multiclass#class-display", "Inventory shows one class.", "Check your full classes or AA paths in Inventory. Use #classes to check your choices before you change an extra class."],
       ["Solo companions", "multiclass#solo-self-found", "Ordinary characters can use shared storage and join other players.", "The solo self-found oath still permits bots, mercenaries and NPC quests. It blocks parcels, both bazaars and guild storage."],
       ["Starting robe", "multiclass#starter-provisions", "A new character’s equipment depends on class and starting city.", "New characters receive a robe with 10 AC and five points in their main stat. Changing classes does not grant another kit."]
     ],
