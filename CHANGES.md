@@ -1,3 +1,12 @@
+## December 26, 2026 - Single Class activation
+
+Desktop 0.8.1, proxy 0.14.8-dev and game 2026122602 passed the upgrade
+and protected download checks. The original game still owns login and
+multiclass. NightcapSingle has independent Kunark content and state,
+a primary class and eight plus four trainable AA lines. Preserve the
+paired gateway and registration. Connected QA is open.
+[Release and recovery](docs/ops/aa-paths/README.md).
+
 ## December 26, 2026 - Earned Velious live on regular OVH
 
 Main `8f95c6420` and the [paired release](docs/velious/release.md) activate

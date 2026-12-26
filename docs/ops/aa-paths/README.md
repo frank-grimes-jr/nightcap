@@ -18,10 +18,9 @@ normal class choices and has no AA path option.
 
 ## Release boundary
 
-The owner requested main and production on December 26, then specified a
-separate world. Activation is pending. The GitHub source release by itself
-does not run a second server. Keep all current production overlays, image
-pins and signed channels until independently checked. Connected QA remains open.
+The owner requested a separate world, then approved promotion to main
+and activation on OVH for live QA on December 26. That approval covered
+this release and a gateway switch at zero occupancy. Connected QA remains open.
 
 - The original game owns login_accounts, login_server_admins and
   login_world_servers. It runs the only loginserver. World registration
@@ -88,44 +87,60 @@ Keep the full release under /opt/nightcap/releases/single-class-20261226-v1
 and single-class-pair-20261226-v1. No raw production player dump is a seed.
 Production account privileges remain world-local. Review bans on both worlds.
 
-## Staged on OVH, awaiting promotion
+## Live on OVH for QA
 
-As of December 26 at 22:17 UTC the separate database was healthy. The
-Single Class world was stopped and unregistered on the real login service.
-No game, gateway or public channel switch occurred. Source PR 595 is on
-main. Commit 3ecda7056 holds the tested pairing for promotion. The public
-game remains 2026122601 with desktop 2026121705. Do not confuse these
-with the independently numbered candidates. The current wiki remains
-20261226-gilded-court-v2. The staged guide is 20261226-single-class-v2.
+Main 88d8ac753 pairs PR 595 with the signed clients. See the [production
+receipt](production.json) for the running hashes and timestamps. The regular
+[Velious release](../../velious/release.md) completed first. Its new image,
+12 workers, deployed registry and unchanged client channels were checked
+again. All 111 original Single Class content checksums matched the seed.
+Single Class keeps its tested Kunark rules and content. It has no task
+9841. Never project the regular world's Velious unlock onto Single Class.
 
-Use E:/EQ_Local_Dev/artifacts/single-class-deploy-1226 for the private
-operators and logs. The staging scripts and initial registration are
-one-shot. Never rerun provisioning, seed or startup to check for success.
-Verify the host, release manifest, new backup, disk, current channels and
-live image again before activation. Root had 1,940 MiB and the separate
-disk had 6,597 MiB available after retiring only the rehearsal copy.
-Keep the mounted archive available. Do not delete old rollback assets.
-The initial database backup is 20261226T221029Z, SHA-256
-3c8a3b753d7cd91c794da53b4b8602e5ffe5087acc7ddf2ce419dd2bac33f36b.
-Keep the coordinate comparison and recovery against the correct content
-revision. A normal SQL export rounds the 372 positions in this revision.
+The desktop switched first, followed by game 2026122602. The two channels,
+desktop, source archive and all 152 game assets passed 156 HTTPS checks.
+After backing up only the registration tables, a single untrusted world
+was added to the existing login authority. Both occupancy and gateway
+connections were zero. The regular game, database, tunnel and web services
+retained their identities and start times throughout this switch.
 
-After approval, promote only the paired release changes. Verify immutables
-again. Switch desktop first and check the signed download, then the game
-channel and all 152 payloads. Recheck original occupancy and active gateway
-sessions. During an idle maintenance window hold deployment and GM locks,
-save the existing registration tables, add only the new untrusted world,
-and verify the unique pair before continuing. Switch only the gateway to the
-dual target and start the separate service. Confirm the original game, DB,
-web and tunnel never restarted. Verify registration, public routes, the
-second world's four workers, independent market epoch and account isolation
-before publishing the staged guide. Retain forward-only signed release
-recovery. If a step fails, inspect the actual live state before taking action.
+Single Class authenticated at 127.77.0.2, started four zones and UCS,
+and rotated its independent market from epoch zero to one. Account and
+character counts were zero immediately before opening. It has no login
+listener. The gateway started at 23:07:33 UTC. An anonymous request to
+/connect returned the expected HTTP 401 challenge with no-store caching.
+This verifies transport access control. Native player login is still open.
+
+Use E:/EQ_Local_Dev/artifacts/single-class-deploy-1226 for private operators
+and logs. Use action.py verify for this pairing only. It checks the two
+worlds, service identities, channels, backup timer and installed gateway.
+Recheck the original and new world separately on future maintenance.
+The regular Compose directory has a compose.override.yaml selecting the
+dual gateway image by digest and SINGLE_GAME_TARGET=single. Always include
+it if specifying explicit files. Do not replace it with the combined
+compose.single.yaml template. Keep the separate project's external game
+network and read-only maps. Future regular-world restarts also interrupt
+shared login. Check both worlds and their connections before maintenance.
+
+Preserve the registration and all earned state, including the new database,
+during recovery. Retain the backup from 20261226T221029Z, SHA-256
+3c8a3b753d7cd91c794da53b4b8602e5ffe5087acc7ddf2ce419dd2bac33f36b,
+subject to the 14-set local retention policy. Use exact matching content
+when recovering the 372 rounded coordinates. Never repeat the seed,
+registration or a startup merely to check its result. Keep both signed
+channels forward-only. Monitor disk headroom before backups and builds.
+The first post-switch check found 1,595 MiB free on root and 5,404 MiB on
+the archive. No original character or client data was migrated.
+
+The [public AA guide](https://wiki.nightcapgame.org/multiclass.html#aa-paths)
+and comparison pages cover the world choice and restrictions. The separate
+static guide for regular-world Velious is outside this package. The live
+catalog and Loot Finder read regular-world content only.
 
 The area below records the original design. The separate Compose project,
 memory limits, pinned image and read-only mounts above govern this OVH host.
 
-## General staging and recovery
+## Original provisioning design for an empty host only
 
 1. Recheck source, running images, active Compose files, overlay hashes,
    login listener binding, backup availability, free disk, CPU and memory
@@ -258,7 +273,3 @@ Test ./internal/gametunnel and ./cmd/nightcap-gateway inside eq-launcher with go
 Run python -B -m unittest test_single test_production inside deploy/production.
 The zone fixtures use isolated engine doubles. Confirm a complete native build
 and embedded Perl and Lua methods before use. Player acceptance is pending.
-
-Stage the wiki with stage_wiki.py against the current guide source. Verify all
-affected guides before publication. Include launcher-change.json in the next
-signed release after verifying live counters. Neither publication has occurred.

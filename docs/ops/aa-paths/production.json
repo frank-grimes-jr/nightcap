@@ -1,0 +1,74 @@
+{
+  "started": "2026-12-26T23:06:59.989390647Z",
+  "healthy": true,
+  "workers": 4,
+  "original_workers": 12,
+  "registered": true,
+  "trusted": false,
+  "login_authorities": 1,
+  "market_epoch": 1,
+  "single_log_errors": 0,
+  "single_restarts": 0,
+  "zone": "746792faac82680b277d708a4e5b25bf92913c9fdbbeab983e417b3812d3038b",
+  "original_image": "sha256:7521fdc1cb8adc794aedd1af60d214ae1f479f32682ca2d96f530635da6b3269",
+  "original_started": "2026-12-26T22:59:17.714341716Z",
+  "original_preserved": [
+    "game",
+    "db",
+    "web",
+    "tunnel"
+  ],
+  "game": "d4e4ffff50282c8afdde58e5551242808c869c1c1998d253088bfcf3bc847cac",
+  "desktop": "70d686f0bf69ded56e01aefb7512dc52551a40eb22be16ffc26228c5dc68b960",
+  "world_addresses_verified": true,
+  "gateway": "sha256:fe2fa494f44379cf251ecaa1f230ca2745748fb8d79721e725c5cce935816bc7",
+  "gateway_start": "2026-12-26T23:07:33.789564834Z",
+  "backup_timer": true,
+  "idle_switch": true,
+  "space_mib": [
+    1595,
+    5404
+  ],
+  "verified": "2026-12-26T23:07:58.546359+00:00",
+  "clean_start": true,
+  "player_qa": "pending",
+  "rechecked": "2026-12-26T23:23:26.670393+00:00",
+  "rechecked_space_mib": [
+    1565,
+    5404
+  ],
+  "source": "88d8ac7532feeba86b90e56be6a95d5e15629a6f",
+  "desktop_release": 2026122601,
+  "game_release": 2026122602,
+  "access": {
+    "status": 401,
+    "bearer": true,
+    "cache": "no-store"
+  },
+  "https": {
+    "mode": "live",
+    "urls": 156,
+    "bytes": 396066828,
+    "game": "d4e4ffff50282c8afdde58e5551242808c869c1c1998d253088bfcf3bc847cac",
+    "launcher": "70d686f0bf69ded56e01aefb7512dc52551a40eb22be16ffc26228c5dc68b960"
+  },
+  "wiki": {
+    "single_class": true,
+    "treasure_maps": true,
+    "translocators": 6,
+    "release": "20261226-single-class-v2",
+    "captured": "2026-12-26T23:21:39.517226+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-26T23:23:25.809205+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "regular_era": 2,
+  "single_era": 1
+}

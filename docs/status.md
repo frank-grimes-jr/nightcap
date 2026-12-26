@@ -1,3 +1,11 @@
+## December 26, 2026 - Single Class live on OVH for QA
+
+[Release and player route](ops/aa-paths/README.md). Restart the launcher
+through the stable starter for desktop 0.8.1 and game 2026122602. Both
+worlds share one login service. Nightcap keeps Velious and
+12 zone workers. Single Class has four, an independent Kunark database
+and AA paths. Server select, zoning, exchanges and balance need player QA.
+
 ## December 26, 2026 - Earned Velious live for QA
 
 [The Road to Velious](velious/README.md) adds task 9841, paired spells
@@ -8,14 +16,6 @@ seal stays intact. No Raid completion is required. [Regular OVH](velious/release
 and the paired main revision are verified. All pre-existing NPC definitions
 and ability tables matched. No client update. Public guide publication and
 owner gameplay and balance QA remain open.
-
-## December 26, 2026 - Single Class passed the isolated restore and registration rehearsal
-
-Desktop 0.8.1, proxy 0.14.8-dev and the four-worker build passed
-separate upgrade and registration checks. Preserve the Gilded Court,
-original login and exact float coordinates during database recovery.
-The new database and daily backup are active. The real login registry,
-gateway and public channels are unchanged. Connected player QA is open. [Release guide](ops/aa-paths/README.md).
 
 ## December 26, 2026 - Tessa Farcoin live for owner QA
 

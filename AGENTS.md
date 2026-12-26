@@ -74,12 +74,18 @@ All commands run from `akk-stack/`:
 
 ## Domain knowledge
 
-- **Velious live QA authorization, December 26.** The owner requested main and
-  OVH for earned Velious on the regular world. Keep all NPC health and abilities
-  unchanged. This covers the paired activation and title ID correction for
-  this release only. Preserve the Single Class staging directory and database.
-  Its prior runtime checks will require revalidation after the regular restart.
-  See [activation and recovery](docs/velious/release.md).
+- **Single Class live QA, December 26.** The owner approved this release
+  on main and OVH with a brief idle gateway switch. Keep the common login
+  and dual gateway override, desktop 0.8.1, signed game 2026122602 and
+  the separate nightcap-single project. Check both worlds before downtime.
+  NightcapSingle uses Kunark data, one full class and two AA paths.
+  Never apply its seed, schema or scripts to Nightcap. Preserve both sets
+  of progress. [Recovery and owner checks](docs/ops/aa-paths/README.md).
+
+- **Velious live QA authorization, December 26.** The owner requested main
+  and OVH for earned Velious on the regular world. Keep all NPC health and
+  abilities unchanged. This covers the paired activation and title ID
+  correction for this release only. See [recovery](docs/velious/release.md).
 
 - **Earned Velious live for QA, December 26.** Use [the release checklist](docs/velious/README.md)
   and `python -B tools/personal_era_policy.py --check --era 2 --max-level 60`.
