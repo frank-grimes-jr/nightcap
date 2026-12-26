@@ -1,0 +1,774 @@
+{
+  "version": 2,
+  "shared": "primary",
+  "classes": [
+    {
+      "id": 1,
+      "name": "Warrior",
+      "style": "Hold a target and survive a short spike.",
+      "watch": "Protect Area Taunt and sustained tank defenses. Test flat HP at low levels.",
+      "lines": [
+        {
+          "family": 299,
+          "affinity": true,
+          "effect": "Raise maximum health."
+        },
+        {
+          "family": 467,
+          "affinity": true,
+          "effect": "Push a foe away."
+        },
+        {
+          "family": 552,
+          "affinity": true,
+          "effect": "Keep a fleeing foe nearby."
+        },
+        {
+          "family": 300,
+          "affinity": false,
+          "effect": "Borrow temporary health with a recovery cost."
+        },
+        {
+          "family": 3646,
+          "affinity": false,
+          "effect": "Draw one enemy's attention."
+        },
+        {
+          "family": 606,
+          "effect": "Reduce incoming spell damage briefly.",
+          "affinity": false
+        },
+        {
+          "family": 3732,
+          "effect": "Reduce enemy accuracy with a short melee attack.",
+          "affinity": true
+        },
+        {
+          "family": 3731,
+          "effect": "Periodically generate extra threat against your foe.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cleric",
+      "style": "Bring limited healing and divine offense.",
+      "watch": "Save resurrection, immunity and death prevention for Clerics. Measure healing ward uptime.",
+      "lines": [
+        {
+          "family": 558,
+          "affinity": true,
+          "effect": "Damage undead over time."
+        },
+        {
+          "family": 391,
+          "affinity": true,
+          "effect": "Call a temporary hammer to attack."
+        },
+        {
+          "family": 255,
+          "affinity": false,
+          "effect": "Place a stationary healing ward."
+        },
+        {
+          "family": 254,
+          "affinity": false,
+          "effect": "Gain a short melee boost."
+        },
+        {
+          "family": 392,
+          "affinity": true,
+          "effect": "Give attackers a chance to be stunned."
+        },
+        {
+          "family": 506,
+          "effect": "Place a ward that cleanses poison and disease.",
+          "affinity": false
+        },
+        {
+          "family": 8506,
+          "effect": "Reduce the reuse time of Celestial Hammer.",
+          "affinity": true
+        },
+        {
+          "family": 396,
+          "effect": "Make enemies prefer other targets temporarily.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Paladin",
+      "style": "Interrupt casters and protect yourself.",
+      "watch": "Keep Lay on Hands and Slay Undead exclusive. Check interrupt chaining against bosses.",
+      "lines": [
+        {
+          "family": 529,
+          "affinity": true,
+          "effect": "Hide from undead."
+        },
+        {
+          "family": 286,
+          "affinity": true,
+          "effect": "Cleanse yourself on a long cooldown."
+        },
+        {
+          "family": 73,
+          "affinity": false,
+          "effect": "Interrupt a susceptible target."
+        },
+        {
+          "family": 701,
+          "affinity": false,
+          "effect": "Temporarily improve armor and incoming heals."
+        },
+        {
+          "family": 702,
+          "affinity": false,
+          "effect": "Interrupt a cast after training Divine Stun II."
+        },
+        {
+          "family": 77,
+          "effect": "Summon a mount where permitted.",
+          "affinity": true
+        },
+        {
+          "family": 570,
+          "effect": "Upgrade the mount after learning Holy Steed.",
+          "affinity": true
+        },
+        {
+          "family": 196,
+          "effect": "Reduce the reuse time of Divine Stun.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ranger",
+      "style": "Improve accuracy and fight in short bursts.",
+      "watch": "Keep Headshot and Endless Quiver exclusive. Test burst with fast melee weapons.",
+      "lines": [
+        {
+          "family": 287,
+          "affinity": true,
+          "effect": "Improve melee accuracy."
+        },
+        {
+          "family": 288,
+          "affinity": true,
+          "effect": "Improve a damage shield already on you."
+        },
+        {
+          "family": 661,
+          "affinity": true,
+          "effect": "Chance to recover endurance on a qualifying kill."
+        },
+        {
+          "family": 778,
+          "affinity": false,
+          "effect": "Call a brief defensive ward."
+        },
+        {
+          "family": 184,
+          "affinity": false,
+          "effect": "Take wolf form for a short offensive burst."
+        },
+        {
+          "family": 82,
+          "effect": "Improve damage with a bow your primary can use.",
+          "affinity": true
+        },
+        {
+          "family": 557,
+          "effect": "Chance to fire another arrow after training Archery Mastery.",
+          "affinity": false
+        },
+        {
+          "family": 289,
+          "effect": "Add fire damage to eligible bow shots.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Shadow Knight",
+      "style": "Gain melee sustain and threat control.",
+      "watch": "Reserve base Harm Touch and Mortal Coil for the primary. Leech Touch is a separate AA. Check lifetaps on fast dual wielders.",
+      "lines": [
+        {
+          "family": 296,
+          "affinity": true,
+          "effect": "Improve an existing damage shield."
+        },
+        {
+          "family": 85,
+          "affinity": true,
+          "effect": "Summon a mount where permitted."
+        },
+        {
+          "family": 442,
+          "affinity": false,
+          "effect": "Chance to drain life on a melee attack."
+        },
+        {
+          "family": 749,
+          "affinity": true,
+          "effect": "Attract nearby enemies."
+        },
+        {
+          "family": 825,
+          "affinity": false,
+          "effect": "Strike with a short-reuse magical bite."
+        },
+        {
+          "family": 87,
+          "effect": "Drain life from an enemy on a long cooldown.",
+          "affinity": false
+        },
+        {
+          "family": 198,
+          "effect": "Increase Leech Touch damage and healing.",
+          "affinity": false
+        },
+        {
+          "family": 571,
+          "effect": "Upgrade the mount after learning Unholy Steed.",
+          "affinity": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Druid",
+      "style": "Protect allies and recover between pulls.",
+      "watch": "Keep Dire Charm and Spirit of the Bear exclusive. Check overlapping regeneration and wards.",
+      "lines": [
+        {
+          "family": 170,
+          "affinity": true,
+          "effect": "Reflect damage from one hit."
+        },
+        {
+          "family": 520,
+          "affinity": true,
+          "effect": "Call a temporary bear to attack."
+        },
+        {
+          "family": 185,
+          "affinity": false,
+          "effect": "Give the group brief regeneration and protection."
+        },
+        {
+          "family": 257,
+          "affinity": false,
+          "effect": "Place a stationary healing ward."
+        },
+        {
+          "family": 7009,
+          "affinity": true,
+          "effect": "Take the group to your bind point where allowed."
+        },
+        {
+          "family": 45,
+          "effect": "Reduce the chance your damage spells break root.",
+          "affinity": true
+        },
+        {
+          "family": 190,
+          "effect": "Further reduce root breaks from spell damage.",
+          "affinity": false
+        },
+        {
+          "family": 519,
+          "effect": "Channel woodland healing and protection into one target.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Monk",
+      "style": "Control pulls and resist disruption.",
+      "watch": "Keep Imitate Death, Mend and Master Wu exclusive. Check attack effects on non-Monks.",
+      "lines": [
+        {
+          "family": 376,
+          "affinity": true,
+          "effect": "Pull from range with low damage."
+        },
+        {
+          "family": 539,
+          "affinity": true,
+          "effect": "Gain a chance to resist a stun."
+        },
+        {
+          "family": 470,
+          "affinity": true,
+          "effect": "Attempt a strike that impairs enemy vision."
+        },
+        {
+          "family": 468,
+          "affinity": false,
+          "effect": "Attempt a slowing strike."
+        },
+        {
+          "family": 98,
+          "affinity": false,
+          "effect": "Clear many negative effects on a long cooldown."
+        },
+        {
+          "family": 165,
+          "effect": "Shorten the cooldown of Purify Body.",
+          "affinity": false
+        },
+        {
+          "family": 469,
+          "effect": "Attempt a stunning kick as an AA.",
+          "affinity": false
+        },
+        {
+          "family": 540,
+          "effect": "Improve unbuffed run speed after Innate Run Speed V.",
+          "affinity": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bard",
+      "style": "Use short performances for pressure and defense.",
+      "watch": "Keep Fading Memories and group run speed exclusive. Check short buffs with other defenses.",
+      "lines": [
+        {
+          "family": 211,
+          "affinity": true,
+          "effect": "Raise the movement speed limit."
+        },
+        {
+          "family": 544,
+          "affinity": true,
+          "effect": "Call temporary stone guardians."
+        },
+        {
+          "family": 553,
+          "affinity": false,
+          "effect": "Deal damage over time with discordant sound."
+        },
+        {
+          "family": 361,
+          "affinity": false,
+          "effect": "Absorb part of incoming damage."
+        },
+        {
+          "family": 669,
+          "affinity": false,
+          "effect": "Punish a target for attacking."
+        },
+        {
+          "family": 560,
+          "effect": "Improve unbuffed run speed after Innate Run Speed V.",
+          "affinity": true
+        },
+        {
+          "family": 668,
+          "effect": "Trade a temporary health increase for gradual health loss.",
+          "affinity": false
+        },
+        {
+          "family": 918,
+          "effect": "Chance for an extra attack when you riposte.",
+          "affinity": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Rogue",
+      "style": "Disrupt opponents with tricks and poison.",
+      "watch": "Keep Escape, stealth and Backstab upgrades exclusive. Check the debuffs against raid bosses.",
+      "lines": [
+        {
+          "family": 107,
+          "affinity": true,
+          "effect": "Remove poison from yourself."
+        },
+        {
+          "family": 671,
+          "affinity": true,
+          "effect": "Chance to blind a foe during melee."
+        },
+        {
+          "family": 672,
+          "affinity": false,
+          "effect": "Slow movement and weaken defense."
+        },
+        {
+          "family": 670,
+          "affinity": false,
+          "effect": "Wound a foe and impair healing."
+        },
+        {
+          "family": 536,
+          "affinity": true,
+          "effect": "Estimate an item's sale value."
+        },
+        {
+          "family": 167,
+          "effect": "Shorten the cooldown of Purge Poison.",
+          "affinity": true
+        },
+        {
+          "family": 673,
+          "effect": "Trade damage for temporary avoidance and speed.",
+          "affinity": false
+        },
+        {
+          "family": 3515,
+          "effect": "Add a temporary poison effect to melee attacks.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Shaman",
+      "style": "Use spirits to support and control a fight.",
+      "watch": "Keep Turgur's Swarm and Cannibalization exclusive. Test group ward and slow combinations.",
+      "lines": [
+        {
+          "family": 177,
+          "affinity": true,
+          "effect": "Call temporary spirit attackers."
+        },
+        {
+          "family": 171,
+          "affinity": true,
+          "effect": "Root and displace a susceptible enemy."
+        },
+        {
+          "family": 447,
+          "affinity": false,
+          "effect": "Give allies a short restorative boost."
+        },
+        {
+          "family": 528,
+          "affinity": true,
+          "effect": "Reduce incoming melee damage briefly."
+        },
+        {
+          "family": 321,
+          "affinity": false,
+          "effect": "Place a stationary healing ward."
+        },
+        {
+          "family": 50,
+          "effect": "Take bear form for a brief offensive boost.",
+          "affinity": true
+        },
+        {
+          "family": 158,
+          "effect": "Shorten the cooldown of Rabid Bear.",
+          "affinity": false
+        },
+        {
+          "family": 662,
+          "effect": "Give one ally a fast heal and lingering recovery.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Necromancer",
+      "style": "Exploit corpses and control undead.",
+      "watch": "Keep Life Burn, Blood Magic and death recovery exclusive. Test corpse requirements and swarm damage.",
+      "lines": [
+        {
+          "family": 69,
+          "affinity": true,
+          "effect": "Mesmerize nearby undead."
+        },
+        {
+          "family": 320,
+          "affinity": true,
+          "effect": "Call temporary skeletal archers."
+        },
+        {
+          "family": 72,
+          "affinity": true,
+          "effect": "Summon a corpse under normal restrictions."
+        },
+        {
+          "family": 175,
+          "affinity": false,
+          "effect": "Animate a nearby corpse temporarily."
+        },
+        {
+          "family": 431,
+          "affinity": false,
+          "effect": "Displace and root a foe."
+        },
+        {
+          "family": 70,
+          "effect": "Fear nearby susceptible enemies.",
+          "affinity": false
+        },
+        {
+          "family": 71,
+          "effect": "Turn suitable remains into bone chips.",
+          "affinity": true
+        },
+        {
+          "family": 525,
+          "effect": "Shorten the cooldown of Wake the Dead.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Wizard",
+      "style": "Control enemy movement and place magical damage.",
+      "watch": "Keep Mana Burn, Harvest and critical multipliers exclusive. Check gate denial and area pulls.",
+      "lines": [
+        {
+          "family": 512,
+          "affinity": true,
+          "effect": "Prevent an enemy from gating."
+        },
+        {
+          "family": 451,
+          "affinity": true,
+          "effect": "Lower one enemy's threat toward you."
+        },
+        {
+          "family": 208,
+          "affinity": false,
+          "effect": "Call temporary magical swords."
+        },
+        {
+          "family": 307,
+          "affinity": false,
+          "effect": "Place an area damage ward."
+        },
+        {
+          "family": 117,
+          "affinity": true,
+          "effect": "Root one susceptible enemy."
+        },
+        {
+          "family": 160,
+          "effect": "Reduce the reuse time of Strong Root.",
+          "affinity": false
+        },
+        {
+          "family": 551,
+          "effect": "Reduce the reuse time of Mind Crash.",
+          "affinity": true
+        },
+        {
+          "family": 456,
+          "effect": "Take your group to your bind point where allowed.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Magician",
+      "style": "Borrow elemental forms and a temporary servant.",
+      "watch": "Keep permanent pet development and Dimensional Armory exclusive. Forms are alternatives. Test stacking.",
+      "lines": [
+        {
+          "family": 559,
+          "affinity": true,
+          "effect": "Damage summoned creatures over time."
+        },
+        {
+          "family": 64,
+          "affinity": true,
+          "effect": "Use air form for levitation."
+        },
+        {
+          "family": 174,
+          "affinity": false,
+          "effect": "Call a temporary fire servant."
+        },
+        {
+          "family": 63,
+          "affinity": false,
+          "effect": "Take earth form for defense."
+        },
+        {
+          "family": 61,
+          "affinity": true,
+          "effect": "Take fire form for a damage shield."
+        },
+        {
+          "family": 62,
+          "effect": "Take water form for mana regeneration.",
+          "affinity": true
+        },
+        {
+          "family": 785,
+          "effect": "Reduce threat from harmful spells while the effect lasts.",
+          "affinity": false
+        },
+        {
+          "family": 784,
+          "effect": "Increase fire spell damage for a short time.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Enchanter",
+      "style": "Reduce threat and disrupt a single enemy.",
+      "watch": "Keep charm, beam control and large group protection exclusive. Check rune chaining and mez limits.",
+      "lines": [
+        {
+          "family": 414,
+          "affinity": true,
+          "effect": "Reduce an enemy's anger."
+        },
+        {
+          "family": 173,
+          "affinity": true,
+          "effect": "Absorb damage with a personal rune."
+        },
+        {
+          "family": 409,
+          "affinity": false,
+          "effect": "Put one susceptible enemy to sleep."
+        },
+        {
+          "family": 412,
+          "affinity": false,
+          "effect": "Chance to stun attackers for a short time."
+        },
+        {
+          "family": 1125,
+          "affinity": true,
+          "effect": "Reduce nearby enemies' magic resistance."
+        },
+        {
+          "family": 748,
+          "effect": "Put an enemy to sleep and impair it on waking.",
+          "affinity": false
+        },
+        {
+          "family": 55,
+          "effect": "Keep eligible illusions until removed.",
+          "affinity": true
+        },
+        {
+          "family": 217,
+          "effect": "Project a compatible illusion onto another player.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Beastlord",
+      "style": "Mix attack tempo with short debuffs.",
+      "watch": "Keep Paragon and warder progression exclusive. Test extra attacks without a trained weapon skill.",
+      "lines": [
+        {
+          "family": 186,
+          "affinity": true,
+          "effect": "Increase double attack chance."
+        },
+        {
+          "family": 362,
+          "affinity": true,
+          "effect": "Weaken a foe and reduce threat."
+        },
+        {
+          "family": 986,
+          "affinity": false,
+          "effect": "Deliver a short poison attack."
+        },
+        {
+          "family": 247,
+          "affinity": false,
+          "effect": "Make an extra attack through an AA."
+        },
+        {
+          "family": 11080,
+          "affinity": true,
+          "effect": "Strike and reduce threat."
+        },
+        {
+          "family": 503,
+          "effect": "Shorten the cooldown of Roar of Thunder.",
+          "affinity": true
+        },
+        {
+          "family": 1240,
+          "effect": "Temporarily reduce the reuse time of Feral Swipe.",
+          "affinity": false
+        },
+        {
+          "family": 127,
+          "effect": "Increase melee speed and offense for a brief period.",
+          "affinity": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Berserker",
+      "style": "Trade safety for melee pressure.",
+      "watch": "Keep Twin Grip, Decapitation and Frenzy upgrades exclusive. Check extra damage under high haste.",
+      "lines": [
+        {
+          "family": 372,
+          "affinity": true,
+          "effect": "Sprint briefly."
+        },
+        {
+          "family": 962,
+          "affinity": true,
+          "effect": "Chance to distract a foe with attacks."
+        },
+        {
+          "family": 387,
+          "affinity": false,
+          "effect": "Trade health for offensive pressure."
+        },
+        {
+          "family": 609,
+          "affinity": false,
+          "effect": "Reduce incoming melee damage briefly."
+        },
+        {
+          "family": 610,
+          "affinity": false,
+          "effect": "Enter a risky offensive rage."
+        },
+        {
+          "family": 373,
+          "effect": "Attack faster as your health falls.",
+          "affinity": false
+        },
+        {
+          "family": 367,
+          "effect": "Increase damage with eligible throwing weapons.",
+          "affinity": true
+        },
+        {
+          "family": 370,
+          "effect": "Improve accuracy with eligible throwing weapons.",
+          "affinity": true
+        }
+      ]
+    }
+  ]
+}

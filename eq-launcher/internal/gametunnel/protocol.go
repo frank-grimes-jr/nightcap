@@ -12,6 +12,26 @@ import (
 )
 
 const Loopback = "127.77.0.1"
+const SingleLoopback = "127.77.0.2"
+
+// Reserve a disjoint set of wire IDs. Both game processes still bind the
+// standard native ports. Login is always served by the original stack.
+const singleOffset = 10000
+
+func worldPort(port int) bool {
+	return port == 9000 || port == 7778 || port >= 7000 && port <= 7030
+}
+
+func endpoint(port int) (string, int, bool) {
+	if port == 5998 || worldPort(port) {
+		return Loopback, port, true
+	}
+	if worldPort(port - singleOffset) {
+		return SingleLoopback, port - singleOffset, true
+	}
+	return "", 0, false
+}
+
 const MaxPayload = 65507
 const maxFlows = 128
 
@@ -20,10 +40,14 @@ func Ports() []int {
 	for n := 7000; n <= 7030; n++ {
 		p = append(p, n)
 	}
+	for _, port := range p[1:] {
+		p = append(p, port+singleOffset)
+	}
 	return p
 }
 func allowed(port int) bool {
-	return port == 5998 || port == 9000 || port == 7778 || port >= 7000 && port <= 7030
+	_, _, ok := endpoint(port)
+	return ok
 }
 
 type packet struct {

@@ -13,7 +13,7 @@ def private_file(path, value):
         f.flush()
         os.fsync(f.fileno())
 
-def configure(base, destination):
+def configure(base, destination, single=False):
     if os.name != 'posix':
         raise RuntimeError('Run on Linux so owner-only secret permissions are enforced')
     original = json.loads(base.read_text(encoding='utf-8'))
@@ -43,6 +43,14 @@ def configure(base, destination):
     server.pop('mailserver',None)
     server.setdefault('zones',{})['ports'] = {'low':'7000','high':'7030'}
     server['zones']['defaultstatus'] = '0'
+    if single:
+        world.update(address='127.77.0.2', localaddress='127.77.0.2',
+                     shortname='NightcapSingle', longname='Nightcap - Single Class')
+        world['loginserver'].update(host='game',account='nightcap-single')
+        server['ucs']['host']='127.77.0.2'
+        for key in ('database','content_database','qsdatabase'):
+            if key in server:
+                server[key]['host']='db-single'
     login = {
         'database': {'host':'db','port':3306,'user':'nightcap','password':password,'db':'peq'},
         'general': {'listen_port':5998,'default_loginserver_name':'local'},
@@ -56,12 +64,14 @@ def configure(base, destination):
                        ('eqemu_config.json',json.dumps(original,indent=2)),
                        ('login.json',json.dumps(login,indent=2)),
                        ('db_backup.cnf',f'[client]\nuser=root\npassword={root_password}\n')]:
-        private_file(destination/name,value+'\n')
+        if name != 'login.json' or not single:
+            private_file(destination/name,value+'\n')
     print('Private configuration created. Keep this directory out of release uploads and source control.')
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--single',action='store_true')
     parser.add_argument('--base',required=True,type=Path,help='private copy of the accepted server configuration')
     parser.add_argument('--output',default='private',type=Path)
     args=parser.parse_args()
-    configure(args.base,args.output)
+    configure(args.base,args.output,args.single)

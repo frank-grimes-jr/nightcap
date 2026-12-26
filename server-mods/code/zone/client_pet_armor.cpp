@@ -35,8 +35,8 @@ bool Client::CanAccessDimensionalArmory()
 		return false;
 	}
 	if (GetLevel() < 50 || !GetAA(NightcapPetArmor::DimensionalArmoryRank) ||
-		(GetClass() != Class::Magician && GetClass2() != Class::Magician && GetClass3() != Class::Magician)) {
-		Message(Chat::Yellow, "A level 50 Magician with Dimensional Armory must open the ring.");
+		!(GetAAClassMask() & (1u << Class::Magician))) {
+		Message(Chat::Yellow, "You need level 50 and the Magician AA Dimensional Armory to open the ring.");
 		return false;
 	}
 	if (IsDead() || IsEngaged() || GetAggroCount() > 0 || auto_attack || IsCasting() ||

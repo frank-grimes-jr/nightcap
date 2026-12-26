@@ -1,3 +1,13 @@
+## December 26, 2026 - Nightcap - Single Class (activation pending)
+
+The second world uses the same private login and separate characters.
+Keep one starting class and choose eight Specialization AA lines and
+four Affinity lines at normal prices and full Nightcap progression.
+The original Nightcap world keeps its existing multiclass choices.
+[Player guide and deployment](docs/ops/aa-paths/README.md) and
+[full AA lists](docs/ops/aa-paths/classes.md). Server activation, signed
+launcher delivery, wiki publication and connected QA remain pending.
+
 ## December 26, 2026 - Timorous Deep translocators live for QA
 
 Tradil in Oasis and Breya in The Overthere now connect through Jorbin

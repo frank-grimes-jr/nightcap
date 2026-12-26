@@ -7,6 +7,7 @@ MT = {Yellow = 1}
 bit = {band = function(mask, flag) return math.floor(mask / flag) % 2 * flag end}
 dofile("server-mods/quests/global/global_player.lua")
 local level, classes, age, don, omens, flags = 49, {1,0,13}, 0, false, false, nil
+local paths = {0,0,0}
 local owned, granted = {[2220]=1}, {}
 eq = {
     is_dragons_of_norrath_enabled = function() return don end,
@@ -16,6 +17,8 @@ eq = {
 local player = {
     GetLevel = function() return level end,
     GetClass = function() return classes[1] end,
+    IsSingleClassWorld = function() return paths[2] > 0 end,
+    GetAAPath = function(_, slot) return paths[slot] end,
     GetClass2 = function() return classes[2] end,
     GetClass3 = function() return classes[3] end,
     GetAccountAge = function() return age end,
@@ -57,3 +60,7 @@ flags = "127"
 owned[466]=nil
 event_connect(e)
 assert(owned[466]==nil and owned[488]==nil)
+classes={1,0,0}
+paths={0,2,13}
+event_connect(e)
+assert(owned[16001]==nil and granted[16001]==1 and player:GetClass3()==0)

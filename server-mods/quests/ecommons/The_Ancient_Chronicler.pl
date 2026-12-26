@@ -101,6 +101,10 @@ sub EVENT_SAY {
         $client->Message(15, 'Your journal follows the lost company to the Last Lantern, with armor earned along the road. [' .
             quest::saylink('journal', 0, 'Open the Adventure Journal') . ']');
     }
+    if (plugin::mc_path_dialogue($client, $say)) {
+        _ssf_line() if $say =~ /hail/ || $say eq 'classes' || $say eq 'my classes';
+        return;
+    }
     my $char_id = $client->CharacterID();
     my $base    = $client->GetClass();
     my ($c2, $c3) = plugin::mc_get_classes($char_id);
@@ -180,6 +184,7 @@ sub EVENT_POPUPRESPONSE {
         return;
     }
 
+    return if plugin::mc_path_confirm($client, $popupid);
     if ($popupid == $POPUP_RELEASE_2 || $popupid == $POPUP_RELEASE_3) {
         my ($ok, $msg) = plugin::mc_revoke_slot($client, $popupid == $POPUP_RELEASE_2 ? 2 : 3);
         $client->Message($ok ? 15 : 13, $msg);

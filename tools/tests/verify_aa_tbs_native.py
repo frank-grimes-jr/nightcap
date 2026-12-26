@@ -99,7 +99,7 @@ public:
  struct { uint32 expended_aa=5; } m_epp;
  int character_id=1;
  int CharacterID() { return character_id; }
- int GetClassMask() { return mask; }
+ int GetAAClassMask(int = 0, int = 1, unsigned = 0) { return mask; }
  int ClientVersionBit() { return 2; }
  EQ::versions::ClientVersion client_version=EQ::versions::ClientVersion::RoF2;
  EQ::versions::ClientVersion ClientVersion() const { return client_version; }

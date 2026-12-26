@@ -42,6 +42,15 @@ def sql_for(action,username,hashed):
     if action=='reset':
         statement="UPDATE login_accounts SET account_password=? WHERE account_name=? AND source_loginserver=CHAR(108,111,99,97,108)"
         return prefix+f'PREPARE p FROM "{statement}"; EXECUTE p USING @hash,@name; SELECT ROW_COUNT();\n'
+    if action=='single-world':
+        if username != 'nightcap-single':
+            raise ValueError('Unexpected registration identity')
+        # The same login_accounts authority serves both worlds. Only the new
+        # world registration and its unique server admin are inserted here.
+        sql=sql_for('world',username,hashed)
+        return sql.replace('short_name=CHAR(78,105,103,104,116,99,97,112)',
+                           "(short_name='NightcapSingle' OR long_name='Nightcap - Single Class')").replace(
+                           "'Nightcap','Nightcap','Private'", "'Nightcap - Single Class','NightcapSingle',''")
     if action=='world':
         # Provision on an isolated restored DB. Existing registered worlds are not replaced.
         return prefix+"""SET autocommit=0;
@@ -77,12 +86,21 @@ def run_sql(config,sql):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['create','reset','world'])
+    parser.add_argument('action',choices=['create','reset','world','single-world'])
     parser.add_argument('username',nargs='?')
     args=parser.parse_args()
     cfg=json.loads(Path('eqemu_config.json').read_text())['server']
     subprocess.run(['/opt/nightcap/bin/loginserver','--nightcap-crypto-self-test'],check=True)
-    if args.action=='world':
+    if args.action=='single-world':
+        if cfg['world']['shortname'] != 'Nightcap' or cfg['database']['host'] != 'db':
+            raise ValueError('Register only from the original account authority')
+        single=json.loads(Path('/run/secrets/single-world.json').read_text())['server']['world']
+        if (single['shortname'], single['longname'], single['loginserver']['host']) != (
+                'NightcapSingle', 'Nightcap - Single Class', 'game'):
+            raise ValueError('Wrong world configuration')
+        username=single['loginserver']['account']
+        password=single['loginserver']['password']
+    elif args.action=='world':
         username=cfg['world']['loginserver']['account']
         password=cfg['world']['loginserver']['password']
     else:

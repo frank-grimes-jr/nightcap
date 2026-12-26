@@ -40,7 +40,13 @@ func Start(ctx context.Context, address string, hosts []string, token string) (*
 	if err != nil {
 		return nil, err
 	}
-	return startClient(c, Loopback, Ports())
+	return startClientListening(c, Ports(), func(id int) (*net.UDPConn, error) {
+		host, port, ok := endpoint(id)
+		if !ok {
+			return nil, fmt.Errorf("unsupported service %d", id)
+		}
+		return net.ListenUDP("udp4", &net.UDPAddr{IP: net.ParseIP(host), Port: port})
+	})
 }
 
 func dialAuthenticated(ctx context.Context, address string, hosts []string, token string, d *websocket.Dialer) (*websocket.Conn, error) {
