@@ -876,13 +876,14 @@ void Client::BulkSendMerchantInventory(int merchant_id, int npcid) {
 
 	auto temporary_merchant_list = zone->tmpmerchanttable[npcid];
 	uint32 slot_id = 1;
+	const int tunnel_era = NightcapTunnel::IsClassMerchant(merchant_id) ? NightcapProgression::EffectiveEra(this) : 0;
 	uint8 handy_chance = 0;
 	for (const auto& ml : merchant_list) {
 		if (slot_id > merchant_slots) {
 			break;
 		}
 
-		if (NightcapTunnel::IsKunarkStock(merchant_id, ml.slot) && NightcapProgression::EffectiveEra(this) < 1) {
+		if (!NightcapTunnel::AllowsStock(merchant_id, ml.slot, ml.item, tunnel_era)) {
 			if (ml.slot >= slot_id) { slot_id = ml.slot + 1; }
 			continue;
 		}

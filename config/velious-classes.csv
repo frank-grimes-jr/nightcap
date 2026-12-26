@@ -1,0 +1,78 @@
+class,level,id,name,item,classes,price,route,source
+CLR,55,1446,Stun Command,30446,2,42539,Drop,velketor
+CLR,60,1447,Aegolism,30447,2,59914,Drop,velketor
+PAL,51,4585,Resistant Discipline,66200,52189,3332,Tunnel,Rathe Mountains and bypass scribes
+PAL,53,1288,Divine Glory,19505,4,36788,Tunnel,Rushka Deklamoor
+PAL,54,4587,Fearless Discipline,66201,52189,10043,Tunnel,Rathe Mountains and bypass scribes
+PAL,55,1455,Wave of Healing,30455,4,42566,Drop,velketor
+PAL,55,4500,Holyforge Discipline,66230,4,39297,Tunnel,Hybrid discipline scribes
+PAL,59,1283,Celestial Cleansing,19500,4,57029,Tunnel,Rushka Deklamoor
+PAL,60,1456,Divine Strength,30456,4,60027,Drop,velketor
+PAL,60,4518,Sanctification Discipline,66231,4,56375,Tunnel,Hybrid discipline scribes
+RNG,51,1397,Strength of Nature,30476,8,31380,Tunnel,Cerila Windrider
+RNG,51,4585,Resistant Discipline,66200,52189,3332,Tunnel,Rathe Mountains and bypass scribes
+RNG,54,4587,Fearless Discipline,66201,52189,10043,Tunnel,Rathe Mountains and bypass scribes
+RNG,55,1296,Cinder Jolt,30477,8,42406,Tunnel,Rushka Deklamoor
+RNG,55,1463,Call of Fire,30463,8,42187,Drop,velketor
+RNG,55,4506,Trueshot Discipline,66240,8,39825,Tunnel,Hybrid discipline scribes
+RNG,56,426,Greater Wolf Form,15426,300,3353,Tunnel,Faelira Willowbend
+RNG,60,1464,Call of the Predator,30464,8,60446,Drop,velketor
+RNG,60,4519,Weapon Shield Discipline,66241,8,56806,Tunnel,Hybrid discipline scribes
+SHD,51,4585,Resistant Discipline,66200,52189,3332,Tunnel,Rathe Mountains and bypass scribes
+SHD,52,1285,Summon Companion,19502,32565,3719,Tunnel,Rushka Deklamoor
+SHD,54,4587,Fearless Discipline,66201,52189,10043,Tunnel,Rathe Mountains and bypass scribes
+SHD,55,1459,Shroud of Death,30459,16,42574,Drop,velketor
+SHD,55,4520,Unholy Aura Discipline,66250,16,39239,Tunnel,Hybrid discipline scribes
+SHD,60,1460,Death Peace,30460,3344,60938,Drop,velketor
+SHD,60,4504,Leechcurse Discipline,66251,16,56818,Tunnel,Hybrid discipline scribes
+DRU,52,1553,Call of Karana,19235,292,31040,Drop,sebilis
+DRU,55,1290,Chloroblast,19507,17196,42273,Tunnel,Rushka Deklamoor
+DRU,55,1475,Nature Walker's Behest,30475,292,42455,Drop,velketor
+DRU,58,1560,Shield of Blades,19254,292,49802,Tunnel,Arial Fern
+DRU,59,1607,Wildfire,19257,292,52254,Tunnel,Arial Fern
+DRU,60,1291,Nature's Touch,19508,292,60283,Tunnel,Rushka Deklamoor
+DRU,60,1442,Protection of the Glades,30442,292,60517,Drop,velketor
+BRD,51,4585,Resistant Discipline,66200,52189,3332,Tunnel,Rathe Mountains and bypass scribes
+BRD,54,4587,Fearless Discipline,66201,52189,10043,Tunnel,Rathe Mountains and bypass scribes
+BRD,55,1451,Occlusion of Sound,30451,2948,42043,Drop,velketor
+BRD,55,4516,Deftdance Discipline,66210,2948,39263,Tunnel,Hybrid discipline scribes
+BRD,60,1452,Composition of Ervaj,30452,2948,59909,Drop,velketor
+BRD,60,4586,Puretone Discipline,66211,2948,55949,Tunnel,Hybrid discipline scribes
+SHM,55,1290,Chloroblast,19507,17196,42273,Tunnel,Rushka Deklamoor
+SHM,55,1431,Form of the Great Bear,30431,516,42367,Drop,velketor
+SHM,60,1377,Primal Avatar,19491,516,56948,Drop,sleeper
+SHM,60,1432,Focus of Spirit,30432,516,60780,Drop,velketor
+NEC,52,1630,Defoliation,19296,3328,30917,Drop,westwastes
+NEC,53,1621,Minion of Shadows,19297,3328,34270,Drop,sebilis
+NEC,53,1733,Convergence,19423,3328,33424,Drop,westwastes
+NEC,54,1624,Thrall of Bones,19299,3328,36201,Drop,westwastes
+NEC,55,1414,Augmentation of Death,30414,3344,42835,Drop,velketor
+NEC,55,1626,Levant,19303,3328,38859,Drop,sebilis
+NEC,55,2015,Conglaciation of Bone,19480,3328,39754,Drop,velketor
+NEC,56,1611,Demi Lich,19314,3328,42083,Drop,westwastes
+NEC,60,1416,Arch Lich,30416,3328,61441,Drop,velketor
+NEC,60,1460,Death Peace,30460,3344,60938,Drop,velketor
+WIZ,52,1334,Translocate: Group,19474,2304,34012,Drop,greatdivide
+WIZ,55,1406,Improved Invisibility,30406,11520,29191,Drop,velketor
+WIZ,60,1310,Porlos' Fury,19469,2304,56022,Quest,westwastes/The_Dragon_Sage.pl
+WIZ,60,1311,Hsagra's Wrath,19470,2304,56200,Quest,skyshrine/Lawyla.pl
+WIZ,60,1426,Ice Spear of Solist,30426,2304,60194,Drop,velketor
+MAG,51,1680,Gift of Xev,19347,7941,28605,Drop,westwastes
+MAG,54,1683,Bandoleer of Luclin,19356,7941,36885,Drop,sebilis
+MAG,55,1405,Wrath of the Elements,30405,7941,43008,Drop,velketor
+MAG,55,1472,Burnout IV,30472,7941,42202,Drop,velketor
+MAG,55,1684,Pouch of Quellious,19361,7941,39705,Drop,sebilis
+MAG,55,1770,Rage of Zomm,19417,7941,39212,Drop,sebilis
+MAG,59,1284,Valiant Companion,19501,7941,55842,Tunnel,Rushka Deklamoor
+MAG,60,1404,Monster Summoning III,30404,7941,61246,Drop,velketor
+ENC,54,1698,Dementia,19384,11520,36182,Drop,westwastes
+ENC,55,1409,Gift of Insight,30409,11520,42017,Drop,velketor
+ENC,55,1723,Zumaik's Animation,19389,11520,39599,Drop,sebilis
+ENC,58,1713,Bedlam,19400,11520,49270,Drop,sebilis
+ENC,58,2016,Dementing Visions,19481,11520,48794,Drop,templeveeshan
+ENC,60,1410,Gift of Brilliance,30410,11520,60017,Drop,velketor
+ENC,60,1710,Visions of Grandeur,19407,11520,56962,Drop,westwastes
+BST,51,4585,Resistant Discipline,66200,52189,3332,Tunnel,Rathe Mountains and bypass scribes
+BST,54,4587,Fearless Discipline,66201,52189,10043,Tunnel,Rathe Mountains and bypass scribes
+BST,55,2624,Sha's Restoration,7724,16388,39208,Drop,velketor
+BST,59,2629,Spiritual Purity,7729,16388,52854,Drop,velketor

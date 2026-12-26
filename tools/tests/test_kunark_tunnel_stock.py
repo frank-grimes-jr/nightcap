@@ -40,7 +40,7 @@ int main() {
         display=native.body((zone/'client_process.cpp').read_text(encoding='utf8'),'void Client::BulkSendMerchantInventory(')
         buy=native.body((zone/'client_packet.cpp').read_text(encoding='utf8'),'void Client::Handle_OP_ShopPlayerBuy(')
         for src,mid,target in [(display,'merchant_id','SendItemPacket('),(buy,'merchantid','item_id = ml.item;')]:
-            guard=f'NightcapTunnel::IsKunarkStock({mid}, ml.slot) && NightcapProgression::EffectiveEra(this) < 1'
+            guard=f'!NightcapTunnel::AllowsStock({mid}, ml.slot, ml.item,'
             self.assertLess(src.index(guard),src.index(target))
         self.assertIn('slot_id = ml.slot + 1;',display.split('auto bucket_name')[0])
-        self.assertIn('SendMerchantEnd();',buy.split('IsKunarkStock')[1].split('item_id = ml.item;')[0])
+        self.assertIn('SendMerchantEnd();',buy.split('AllowsStock')[1].split('item_id = ml.item;')[0])

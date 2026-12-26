@@ -48,6 +48,7 @@ class Kunark(unittest.TestCase):
 #include "personal_era_policy.h"
 #include "spell_class_catalog.h"
 #include "kunark_classes.h"
+#include "velious_classes.h"
 #include "pet_class_policy.h"
 struct Client {
 	std::vector<uint8_t> held;
@@ -61,6 +62,7 @@ struct Client {
 		return best;
 	}
 };
+int EffectiveEra(Client *c) { return NightcapPersonalEra::EffectiveEra(c->global,c->earned); }
 int LevelCap(Client *c,int level) {
 	return std::min(level,NightcapPersonalEra::LevelCap(NightcapPersonalEra::EffectiveEra(c->global,c->earned)));
 }

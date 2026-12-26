@@ -97,7 +97,7 @@ sub EVENT_SAY {
         return;
     }
     if ($say =~ /hail/) {
-        $client->Message(15, 'At level 50, begin [' . quest::saylink('progression', 0, 'The Road to Kunark') . '] in your Quest window.');
+        $client->Message(15, 'Select [' . quest::saylink('progression', 0, 'Expansion quests') . '] to begin The Road to Kunark at level 50 or The Road to Velious at level 60 after Kunark.');
         $client->Message(15, 'Your journal follows the lost company to the Last Lantern, with armor earned along the road. [' .
             quest::saylink('journal', 0, 'Open the Adventure Journal') . ']');
     }
