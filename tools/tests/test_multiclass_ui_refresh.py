@@ -130,6 +130,8 @@ struct Timer {
 };
 struct Client {
     struct { int a=0,b=0; bool Active() const { return a!=0; } } m_aa_paths;
+    bool single = false;
+    bool IsSingleClassWorld() const { return single; }
     int GetAAPath(int slot) const { return slot == 2 ? m_aa_paths.a : m_aa_paths.b; }
     uint8 m_class2 = 0, m_class3 = 0;
     uint8 stored_class2 = 0, stored_class3 = 0;
@@ -211,6 +213,9 @@ int main(int argc, char** argv) {
         fixture_zone.aa_abilities = {{1, &ability}};
         Client client;
         if (scenario == "paths") {
+            client.single = true;
+            client.SetMulticlassSlot(2,4);
+            check(!client.stored_class2, "unselected single-world character gained a full class");
             client.m_aa_paths = {2,16};
             client.EnableTwinGripUI();
             client.RefreshNightcapUI();
