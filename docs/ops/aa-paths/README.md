@@ -46,7 +46,49 @@ pins and signed channels until independently checked. Connected QA remains open.
   second target, two independent character lists and no cross-world UI
   state using one disposable account.
 
-## Staging and recovery
+## December 26 rehearsal and recovery
+
+The [build and restore receipt](stage.json) covers main 20590216c,
+the 149-unit zone, native login self-test, binding checks, four workers
+and an isolated registration. Desktop 0.8.1 (2026122601) precedes game
+2026122602 with the 0.14.8-dev DLL and 133-site catalog. The disposable
+upgrade retained 150 files, the base executable and settings. Close EQ
+and the desktop fully, then use the existing starter and Play.
+
+OVH uses the merged Compose model to derive a separate project named
+nightcap-single. Use docker compose -p nightcap-single -f
+/mnt/archive/nightcap-single/compose.json for its db-single and single
+services. First check that /mnt/archive is mounted on its distinct disk.
+Only the game network is external to this project. No host ports are published.
+The game uses the verified Gilded Court image with read-only zone and start.py
+mounts. Only maps are shared read-only. Quests, plugins, opcodes, logs,
+cache, world secret and MariaDB files are independent. Never apply Single
+Class SQL or quests to Nightcap. Limits are 1 GiB for the isolated database
+and 2500 MiB for the game. Monitor host memory and both filesystems.
+
+[seed.py](seed.py) reads schema and two routines, copies 111 content tables,
+filters four tables and initializes a fresh market at zero. Check the pinned
+source and target containers, private networks and stopped gameplay writers.
+The one-shot seed stops on checksum drift. December 26 required
+[coordinates.py](coordinates.py) for MariaDB text rounding on 161 grid
+points, 209 dungeon spawns, one waypoint and one zone. Compare the exact
+source and target before repair. Only repair an empty, unopened seed.
+The verified comparison included 182 empty tables and 3,037,647 rows.
+Do not replay a seed or uncertain write. Run python -B -m unittest test_seed
+in this directory for safety, selection and rounding controls.
+
+The independent nightcap-single-backup.timer runs daily at 09:35 UTC with
+up to five minutes of jitter. [backup-single.sh](backup-single.sh) retains
+14 complete private snapshot sets on the archive disk. Keep these files
+private. This is local recovery only. Restore into an isolated empty
+database and verify both hashes, schema, exact coordinate values and all
+player receipts before any cutover. The rehearsal restored to a separate
+private network and authenticated the world with no real accounts.
+Keep the full release under /opt/nightcap/releases/single-class-20261226-v1
+and single-class-pair-20261226-v1. No raw production player dump is a seed.
+Production account privileges remain world-local. Review bans on both worlds.
+
+## General staging and recovery
 
 1. Recheck source, running images, active Compose files, overlay hashes,
    login listener binding, backup availability, free disk, CPU and memory

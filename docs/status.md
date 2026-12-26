@@ -1,3 +1,10 @@
+## December 26, 2026 - Single Class passed the isolated restore and registration rehearsal
+
+Desktop 0.8.1, proxy 0.14.8-dev and the four-worker build passed
+separate upgrade and registration checks. Preserve the Gilded Court,
+original login and exact float coordinates during database recovery.
+Connected player QA is open. [Release guide](ops/aa-paths/README.md).
+
 ## December 26, 2026 - Tessa Farcoin live for owner QA
 
 [OVH, signed game 2026122601 and sales](economy/treasure-maps/release.md)

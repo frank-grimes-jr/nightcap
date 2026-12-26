@@ -1,0 +1,48 @@
+{
+  "source": "20590216c",
+  "zone_units": 149,
+  "native_bindings": [
+    "Client::ChooseAAPaths",
+    "Client::IsSingleClassWorld",
+    "Lua_Client::GetAAPath",
+    "Perl_Client_ChooseAAPaths"
+  ],
+  "game": 2026122602,
+  "desktop": 2026122601,
+  "version": "0.8.1",
+  "signed_assets": 152,
+  "unchanged_assets": 150,
+  "database": {
+    "tables": 298,
+    "empty_required": 182,
+    "content_rows": 3037647,
+    "full_checksums": 111,
+    "checksum_sha256": "88f402cd325e8729699311e908d3a0d8ee4f0eea391461549cc5844f30380ab5",
+    "restore_match": true,
+    "float_rows": 372
+  },
+  "isolated_registration": {
+    "workers": 4,
+    "login_accounts": 0,
+    "market_epoch": 1,
+    "trusted": false,
+    "remote_ip": "127.77.0.2"
+  },
+  "player_qa": "pending",
+  "staged_files": {
+    "nightcap-gateway": "c6dc4edac630b41077674310f90b247277712f5021c23f4ced572ca15d002b7c",
+    "Dockerfile.gateway.binary": "d8607b346821e2eb66038359c611b9745920c6bb3696e40c3d2bcd2416c8535d",
+    "backup-single.sh": "2e0015413b5e4e896c065e4ed878de4fbced24823ffe2fc082f6fb1d71a1859d",
+    "zone": "746792faac82680b277d708a4e5b25bf92913c9fdbbeab983e417b3812d3038b",
+    "plugins_multiclass.pl": "7629037bb0ac98f0ca5bbc393eec45478ca7fdea48dc00d015286e0724d3b27f",
+    "quests_ecommons_The_Ancient_Chronicler.pl": "03cf66787167204345baaf8ff67124e428ecdc6504705a264c2bb1d4bdaf27ff",
+    "quests_poknowledge_The_Ancient_Chronicler.pl": "059ff8f9a36ba7397523d8abcb3479707c4e9db8dbbbb64d63a349db7d39ca34",
+    "quests_global_global_player.lua": "60c90ccf7a467ba583034ee65c7ba135a748a1a5ed837bf031f3b001e3e5baec",
+    "channel.json": "d4e4ffff50282c8afdde58e5551242808c869c1c1998d253088bfcf3bc847cac",
+    "dinput8.dll": "b304c083af6f98ef3cc36519c8664faf5f419a6dc5a2042161b0bb8aff851a95",
+    "nightcap-patch-sites.json": "e8a08e24186ea8d4bca88c6cb796216e179bacd5731ae8b26b916668f6585d58",
+    "launcher-channel.json": "70d686f0bf69ded56e01aefb7512dc52551a40eb22be16ffc26228c5dc68b960",
+    "nightcap-desktop.exe": "fe010723d9e15754dbbe15a501ab34e970223cf8d0cffd736facd321c623365a",
+    "nightcap-hailstone-source.zip": "b90ec8a5f56305cd7936999c3803e1d88f681df1da9cd0a9055490b59f46d75f"
+  }
+}
