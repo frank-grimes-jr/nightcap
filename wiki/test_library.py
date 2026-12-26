@@ -91,6 +91,18 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(doc['spell'][0]['levels'],[[11,47]])
         self.assertEqual(len(doc['spell']),1)
         self.assertNotIn('SECRET',json.dumps(doc))
+        # The regular world advanced to Velious. Both inputs must agree
+        # before the first expansion-2 recipe can be advertised.
+        velious = dict(raw, era=2)
+        loot = dict(era=2, max_level=60, schema=1, items=[], captured_at=raw['captured_at'])
+        current = library_index.project(velious, loot, seed)
+        self.assertEqual([v['id'] for v in current['recipe']], [1, 2])
+        self.assertEqual(current['npc'], doc['npc'])
+        self.assertEqual(current['item'], doc['item'])
+        self.assertNotIn('SECRET', json.dumps(current))
+        for game_era, loot_era in [(2, 1), (1, 2), (3, 3)]:
+            with self.assertRaisesRegex(ValueError, 'Review expansion'):
+                library_index.project(dict(raw, era=game_era), dict(loot, era=loot_era), seed)
         seed['rewards']=[77]
         raw['fits']=[dict(id=k,augtype=64,augrestrict=0,slots=4,classes=7,reqlevel=45) for k in (77,88)]
         def project():
@@ -141,6 +153,10 @@ class LibraryTests(unittest.TestCase):
         doc={kind:[dict(id=i+1,name='Row') for i in range(n)]
              for kind,n in zip(library_index.KINDS,[5000,1000,1000,500])}
         doc.update(captured=at.isoformat(),lootCaptured=at.isoformat(),schema=1,era=0)
+        with self.assertRaisesRegex(ValueError, 'Missing material'):
+            library_index.validate(dict(doc, era=2))
+        with self.assertRaisesRegex(ValueError, 'Review expansion'):
+            library_index.validate(dict(doc, era=3))
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
             library_refresh.publish(root,doc)

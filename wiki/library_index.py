@@ -18,6 +18,7 @@ STATIONS = {9:'Medicine Bag', 10:'Toolbox', 12:'Mortar', 14:'Mixing Bowl',
             33:'Oggok forge', 34:'Kaladim forge', 36:'Halas forge', 38:'Cabilis forge',
             39:'Freeport Forge', 40:'Royal Qeynos Forge', 47:'Grobb forge', 50:'Erudite forge'}
 KINDS = ('item', 'recipe', 'npc', 'spell')
+REVIEWED_ERAS = (0, 1, 2)
 PRIVATE = re.compile(r'\b(?:GM|guide only|test|debug|unused|placeholder|invisible man|do not use)\b|^(\*|!|~|#?_)', re.I)
 
 
@@ -30,7 +31,7 @@ def public_name(row):
 def project(raw, loot, seed):
     """Do not import the broad spell columns, raw rows, internal flags or coordinates."""
     era = raw['era']
-    if seed.get('schema') != 1 or era != loot.get('era') or era not in (0, 1) or loot.get('schema') != 1:
+    if seed.get('schema') != 1 or era != loot.get('era') or era not in REVIEWED_ERAS or loot.get('schema') != 1:
         raise ValueError('Review expansion or input schema before indexing')
     cap = int(loot['max_level'])
     if not 1 <= cap <= 60:
@@ -197,6 +198,8 @@ def project(raw, loot, seed):
 
 
 def validate(doc, previous=None):
+    if doc.get('era') not in REVIEWED_ERAS:
+        raise ValueError('Review expansion before publication')
     if doc.get('schema') != 1:
         raise ValueError('Unknown library schema')
     at = datetime.fromisoformat(doc['captured'])
@@ -212,7 +215,7 @@ def validate(doc, previous=None):
                 len(rows) != len({v['id'] for v in rows}) or
                 any(type(v['id']) is not int or v['id'] <= 0 or not v['name'] for v in rows)):
             raise ValueError('Incomplete '+key+' projection')
-    if doc['era']==1:
+    if doc['era'] in (1, 2):
         # Protect useful coverage across upgrades, including the first reader
         # upgrade from a library without ingredient links.
         keys = {x['id']:x for x in doc['item']}
