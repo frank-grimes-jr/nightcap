@@ -31,6 +31,14 @@
       "release_ready": true,
       "credential": 9840,
       "destination": "config/kunark-destination.json"
+    },
+    {
+      "era": 2,
+      "name": "Velious",
+      "level_cap": 60,
+      "release_ready": true,
+      "credential": 9841,
+      "destination": "config/velious-destination.json"
     }
   ],
   "spells": [

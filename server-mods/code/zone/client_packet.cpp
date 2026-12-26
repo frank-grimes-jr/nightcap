@@ -4786,7 +4786,7 @@ void Client::Handle_OP_ClickDoor(const EQApplicationPacket *app)
 
 	// The original Peak seal must never take the linked-door fallback below.
 	if (!within_distance && zone->GetZoneID() == 108 && zone->GetInstanceVersion() == 0 &&
-		RuleI(Expansion, CurrentExpansion) == 1 &&
+		RuleI(Expansion, CurrentExpansion) >= 1 &&
 		(currentdoor->GetDoorDBID() == 7818 || currentdoor->GetDoorDBID() == 7819)) {
 		return;
 	}
@@ -14241,8 +14241,9 @@ void Client::Handle_OP_ShopPlayerBuy(const EQApplicationPacket *app)
 		}
 
 		if (mp->itemslot == ml.slot) {
-			if (NightcapTunnel::IsKunarkStock(merchantid, ml.slot) && NightcapProgression::EffectiveEra(this) < 1) {
-				Message(Chat::Yellow, "Complete The Road to Kunark before purchasing this entry.");
+			if (NightcapTunnel::IsClassMerchant(merchantid) &&
+				!NightcapTunnel::AllowsStock(merchantid, ml.slot, ml.item, NightcapProgression::EffectiveEra(this))) {
+				Message(Chat::Yellow, "This entry is unavailable. Check your expansion journey and reopen the merchant.");
 				SendMerchantEnd();
 				return;
 			}

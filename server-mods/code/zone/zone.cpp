@@ -23,6 +23,7 @@
 #include "common/data_verification.h"
 #include "common/eqemu_logsys.h"
 #include "common/features.h"
+#include "zone/velious_kael.h"
 #include "common/repositories/alternate_currency_repository.h"
 #include "common/repositories/buyer_repository.h"
 #include "common/repositories/character_exp_modifiers_repository.h"
@@ -2183,6 +2184,7 @@ bool ZoneDatabase::LoadStaticZonePoints(LinkedList<ZonePoint *> *zone_point_list
 		zp->is_virtual           = zone_point.is_virtual > 0;
 		zp->height               = zone_point.height;
 		zp->width                = zone_point.width;
+		VeliousKael::Route(*zp, zone->GetZoneID(), zone->GetInstanceID(), version, RuleI(Expansion, CurrentExpansion));
 
 		LogZonePoints(
 			"Loading ZP x [{}] y [{}] z [{}] heading [{}] target x y z zone_id instance_id [{}] [{}] [{}] [{}] [{}] number [{}] is_virtual [{}] height [{}] width [{}]",

@@ -28,7 +28,7 @@ int main() {
  for (int era=-1;era<=10;++era) {
   WorldContentService::Instance()->era=era;
   for (rows=0;rows<=2;++rows)
-   assert(Enabled()==(rows==1 && (era==0 || era==1)));
+   assert(Enabled()==(rows==1 && (era==0 || era==1 || era==2)));
  }
 }
 ''')

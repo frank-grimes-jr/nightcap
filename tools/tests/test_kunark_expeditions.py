@@ -29,7 +29,7 @@ class KunarkExpeditions(unittest.TestCase):
 #include <cassert>
 using namespace NightcapDungeon;
 int main(){
- static_assert(Expeditions::Catalog.size()==33);
+ static_assert(DungeonCount + std::size(Expeditions::Additions)==33);
  assert(!Expeditions::Lookup(108));
  assert(Expeditions::Keeper(22,0,998812)==FindDungeon(186));
  for (const auto& d:Expeditions::Catalog){

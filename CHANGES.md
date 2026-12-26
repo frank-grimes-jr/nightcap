@@ -6,6 +6,35 @@ original login and exact float coordinates during database recovery.
 The new database and daily backup are active. The game, gateway,
 public channels and guide remain pending. Connected player QA is open. [Release guide](docs/ops/aa-paths/README.md).
 
+## December 26, 2026 - Velious production pairing
+
+OVH has a Reliquary title at 995503/102. Reserve 995701/113 for Velious
+Pathfinder, preserve the existing awards and use explicit title sets in
+the crystal script. The regular Chronicler keeps its installed multiclass
+dialogue plus the new expansion prompt. Never install unpaired Single Class
+scripts or replay the initial expansion package. The owner authorized
+[regular OVH activation for live QA](docs/velious/release.md). NPC health
+and abilities must remain unchanged.
+
+## December 26, 2026 - Earned Velious candidate
+
+The Ancient Chronicler offers **The Road to Velious** (9841) to level-60
+characters with earned Kunark. Four parallel objectives unlock public
+Phara Dar as the final boss. The five-guardian seal stays shared. No Raid
+completion is required. Early kills and private copies cannot count. A
+final public hail unlocks expansion 2 per character. Pair the six-activity
+task with the updated native credit and retry checks and Chronicler dialogue.
+Reject the previous five-activity draft. Keep both completed credentials,
+the level-60 ceiling and existing AA policy. Add 77 class assignments,
+30 tunnel offers, North Ro travel, 19 waypoint discoveries and six Keeper
+dungeons. Shared Kael uses reserved instance 30113 so the original foyer
+and private Ashen Compact remain intact. Preserve Peak guardians, Kunark
+player sustain and prior Type 7 sources when the server ceiling rises.
+
+No NPC health or ability tuning, automatic unlock, client publication or
+server activation. Pair rebuilt common, world and zone, quest files, guarded content and
+declarative era. [Installation, recovery and owner QA](docs/velious/README.md).
+
 ## December 26, 2026 - Gilded Court and treasure maps live for QA
 
 Tessa Farcoin sells three map tiers in the East Commonlands tunnel.

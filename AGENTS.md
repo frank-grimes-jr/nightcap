@@ -74,6 +74,26 @@ All commands run from `akk-stack/`:
 
 ## Domain knowledge
 
+- **Velious live QA authorization, December 26.** The owner requested main and
+  OVH for earned Velious on the regular world. Keep all NPC health and abilities
+  unchanged. This covers the paired activation and title ID correction for
+  this release only. Preserve the Single Class staging directory and database.
+  Its prior runtime checks will require revalidation after the regular restart.
+  See [activation and recovery](docs/velious/release.md).
+
+- **Earned Velious candidate, December 26.** Use [the release checklist](docs/velious/README.md)
+  and `python -B tools/personal_era_policy.py --check --era 2 --max-level 60`.
+  The server ceiling and both final task records (9840 then 9841) govern
+  access. Keep the level-50 Kael foyer and managed Compact separate from
+  shared city 30113. Use the same protected city filter for groups, fresh
+  placements and missing saved spawns. Never enable the global stock flag.
+  No NPC health or ability changes before owner in-game QA. Keep current
+  progress, the two task IDs, all journal indices and original Peak roster.
+  Task 9841 has four parallel kills, then public Phara Dar (108510 at 58800),
+  then the Chronicler hail. Preserve the shared five-guardian seal. No Keeper
+  completion is required. Never use the old five-activity draft for 9841.
+  No gameplay or website activation is implied.
+
 - **Gilded Court and Tessa Farcoin, December 26.** Signed game 2026122601,
   zone, ten EC scripts, placement and the map journal are paired for OVH QA.
   Pause new sales separately from claims. Preserve paid sites, wallet and

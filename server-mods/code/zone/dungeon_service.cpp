@@ -149,7 +149,7 @@ bool Enabled() {
 	if (r.RowCount()!=1) { return false; }
 	// This is the server era. Character admission remains in CanEnterZone.
 	const auto era=WorldContentService::Instance()->GetCurrentExpansion();
-	return era==0 || era==1;
+	return era==0 || era==1 || era==2;
 }
 void Enroll(const Run &run, uint32_t character) {
 	auto exists=Query(fmt::format("SELECT character_id FROM nightcap_dungeon_members WHERE run_id={} AND character_id={}",Q(run.id),character));
@@ -399,7 +399,7 @@ void PrivateSpawns(std::vector<Spawn2Repository::Spawn2> &spawns) {
 	if (Lantern::owned) { spawns.clear(); return; }
 	if (!Managed()) { return; }
 	Highkeep::Layout(spawns);
-	if (Expeditions::Kunark(*current.dungeon)) {
+	if (Expeditions::RequiredEra(*current.dungeon)) {
 		spawns.erase(std::remove_if(spawns.begin(),spawns.end(),[](const auto &s) {
 			return s.spawngroupID==999240;
 		}),spawns.end());
@@ -700,7 +700,8 @@ void Connected(Client *c) {
 		if (Managed()) {
 			auto admitted=ReadRun("r.run_id="+Q(current.id),true);
 			auto member=Query(fmt::format("SELECT character_id FROM nightcap_dungeon_members WHERE run_id={} AND character_id={}",Q(current.id),c->CharacterID()));
-			if ((Expeditions::Kunark(*current.dungeon) && NightcapProgression::EffectiveEra(c)<1) || admitted.id.empty() || admitted.expiry<=Now() || !member.RowCount()) {
+			const auto required=Expeditions::RequiredEra(*current.dungeon);
+			if ((required && NightcapProgression::EffectiveEra(c)<required) || admitted.id.empty() || admitted.expiry<=Now() || !member.RowCount()) {
 				tx.Commit(); c->Message(Chat::Yellow,"This dungeon run is no longer available."); c->GoToBind(); return;
 			}
 		}
@@ -728,7 +729,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 	if (Highkeep::Action(c,keeper,action)) { return true; }
 	if (Vigil::Action(c,keeper,action) || Ashen::Action(c,keeper,action)) { return true; }
 	auto d=Expeditions::Keeper(zone->GetZoneID(),zone->GetInstanceID(),keeper->GetNPCTypeID());
-	if (!d) { return (keeper->GetNPCTypeID()>=997950 && keeper->GetNPCTypeID()<=997959) || keeper->GetNPCTypeID()==998812 || keeper->GetNPCTypeID()==998820 || keeper->GetNPCTypeID()==998860; }
+	if (!d) { return Expeditions::ExpansionKeeper(keeper->GetNPCTypeID()) || keeper->GetNPCTypeID()==998812 || keeper->GetNPCTypeID()==998820 || keeper->GetNPCTypeID()==998860; }
 	// False means the Perl legacy implementation may mutate instance_list.
 	// Invalid input must be consumed, never translated into legacy permission.
 	if (!c || !c->Connected() || !c->ClientDataLoaded()) { return true; }
@@ -748,8 +749,9 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 			if (!destination) { throw std::runtime_error("Overlapping Hate allocations require reconciliation; neither run was changed."); }
 			d=Expeditions::Lookup(destination);
 		}
-		if (Expeditions::Kunark(*d) && NightcapProgression::EffectiveEra(c)<1) {
-			c->Message(Chat::Yellow,"Complete The Road to Kunark first."); return true;
+		const auto required=Expeditions::RequiredEra(*d);
+		if (required && NightcapProgression::EffectiveEra(c)<required) {
+			c->Message(Chat::Yellow,"Complete The Road to %s first.",required==2 ? "Velious" : "Kunark"); return true;
 		}
 		if (d->zone==760 && action!="claim rewards" && (!Vigil::Installed() || c->GetLevel()<50)) {
 			throw std::runtime_error("Chapterhouse requires level 50 and an active curated expedition release.");
@@ -771,7 +773,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 		auto table=database.QueryDatabase(std::string("SELECT enabled FROM nightcap_dungeon_state WHERE id=1"),false);
 		if (!table.Success() || !table.RowCount()) {
 			if (d->zone==760 || d->zone==113 || d->zone==186) { throw std::runtime_error("Curated campaign storage is unavailable."); }
-			if (Expeditions::Kunark(*d) || native_managed || Managed()) { throw std::runtime_error("Managed dungeon storage is unavailable."); }
+			if (required || native_managed || Managed()) { throw std::runtime_error("Managed dungeon storage is unavailable."); }
 			auto installed=Query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='nightcap_dungeon_state'");
 			if (std::string(installed.begin()[0])!="0") { throw std::runtime_error("Dungeon feature state is unavailable."); }
 			return false;
@@ -822,7 +824,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 				if (zone->GetInstanceID() || c->IsDead() || c->IsEngaged() || c->IsCasting() || c->IsAIControlled() || c->IsLooting()) { return true; }
 				const auto destination=GetZoneVersionWithFallback(d->zone,0);
 				if (!destination) { throw std::runtime_error("Dungeon destination unavailable."); }
-				c->Message(Chat::Yellow,"This old instance gives no Raid or Kunark quest credit.");
+				c->Message(Chat::Yellow,"This old instance gives no Raid or expansion quest credit.");
 				c->MovePC(d->zone,native_id,destination->safe_x,destination->safe_y,destination->safe_z,destination->safe_heading);
 				return true;
 			}
@@ -832,7 +834,7 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 				c->Message(Chat::Yellow,"Leave your old instance? Only your access will be removed. %s, then choose a mode.",Saylink::Silent("confirm reset","Confirm Reset").c_str());
 				return true;
 			}
-			c->Message(Chat::Yellow,"Old instance active. No Kunark credit there. Choose %s for boss credit or %s for farming. %s releases your old access after confirmation.",
+			c->Message(Chat::Yellow,"Old instance active. No expansion quest credit there. Choose %s for boss credit or %s for farming. %s releases your old access after confirmation.",
 				Saylink::Silent("raid","Raid").c_str(),Saylink::Silent("grind","Grind").c_str(),Saylink::Silent("reset","Reset").c_str());
 			return true;
 		}
@@ -925,9 +927,9 @@ bool Keeper(Client *c, NPC *keeper, const std::string &action) {
 					Q(run.id),run.instance,run.start,d->zone,run.owner,unsigned(run.mode),run.seed,Revision,run.expiry));
 				Highkeep::Create(run);
 				Enroll(run,c->CharacterID());
-				// Kunark keeps its native boss loot and personal ledger reward.
+				// Expansion dungeons keep native boss loot and the personal ledger reward.
 				// No synthetic exclusive Classic item IDs beyond the existing catalog.
-				if (run.mode==Mode::Raid && !Expeditions::Kunark(*d)) {
+				if (run.mode==Mode::Raid && !required) {
 					const auto order=BossOrder(run.seed); const auto count=BossCount(Roll(run.seed,0,3,10000));
 					for (unsigned i=0;i<count;++i) {
 						const auto item=FinalBossItem(d->index,d->band,order[i],RollQuality(Mode::Raid,Roll(run.seed,0,10+i,10000)));

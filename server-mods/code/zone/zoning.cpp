@@ -18,6 +18,7 @@
 
 #include "client.h"
 #include "nightcap_progression.h"
+#include "velious_kael.h"
 
 #include "common/eqemu_logsys.h"
 #include "common/events/player_event_logs.h"
@@ -147,6 +148,18 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 				return;
 			}
 		}
+	}
+
+	// Both forms of a zone-line request use the server's selected Kael copy.
+	if (zone_point && (VeliousKael::Stock(target_zone_id, zone_point->target_zone_instance) ||
+		VeliousKael::Stock(zone->GetZoneID(), zone->GetInstanceID()))) {
+		target_instance_id = zone_point->target_zone_instance;
+	}
+	if (VeliousKael::Stock(target_zone_id, target_instance_id) && !GetGM() &&
+		(RuleI(Expansion, CurrentExpansion) != 2 || NightcapProgression::EffectiveEra(this) < 2)) {
+		Message(Chat::Red, "Complete The Road to Velious before entering the city of Kael Drakkel.");
+		SendZoneCancel(zc);
+		return;
 	}
 
 	if (target_instance_id) {
@@ -1432,6 +1445,11 @@ bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_ver
 		return false;
 	}
 
+	if (!GetGM() && zone && z->zoneidnumber == VeliousKael::ZoneID &&
+		VeliousKael::Stock(zone->GetZoneID(), zone->GetInstanceID()) &&
+		(RuleI(Expansion, CurrentExpansion) != 2 || NightcapProgression::EffectiveEra(this) < 2)) {
+		return false;
+	}
 	if (!GetGM() && !z->bypass_expansion_check && z->expansion > NightcapProgression::EffectiveEra(this)) {
 		return false;
 	}

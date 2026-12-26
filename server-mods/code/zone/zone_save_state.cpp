@@ -1,6 +1,7 @@
 #include "zone/dungeon_service.h"
 #include "zone/treasure.h"
 #include "zone/kunark_hole_zone.h"
+#include "zone/velious_kael.h"
 #include "zone/advanced_loot.h"
 #include "zone_save_state.h"
 
@@ -560,8 +561,10 @@ bool Zone::LoadZoneState(
 
 	// compare state spawns to spawn2 list, if there are any missing, we need to add them
 	// this is to cover the rare case where a spawn2 is created in the database but not in the zone state
+	// The validated stock city has separate persistent timers. Never add
+	// the public foyer's services to it when filling missing saved spawns.
 	auto zone_spawns = Spawn2Repository::GetWhere(
-		content_db, fmt::format(
+		content_db, VeliousKael::Stock(zoneid, zone->GetInstanceID()) ? VeliousKael::StockCriteria : fmt::format(
 			"TRUE {} AND zone = '{}' AND (version = {} OR version = -1) ",
 			ContentFilterCriteria::apply(),
 			zone->GetShortName(),

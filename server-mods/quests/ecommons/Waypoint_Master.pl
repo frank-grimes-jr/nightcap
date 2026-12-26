@@ -2,6 +2,7 @@
 sub waypoint_continent {
 	my ($zone, $expansion) = @_;
 	return 'Kunark' if $expansion == 1;
+	return 'Velious' if $expansion == 2 && $zone ne 'kael';
 	return 'Odus' if $zone =~ /\A(?:erudnint|erudnext|erudsxing|kerraridge|paineel|tox|hole)\z/;
 	return 'Faydwer' if $zone =~ /\A(?:gfaydark|lfaydark|akanon|steamfont|crushbone|mistmoore|kaladima|kaladimb|felwithea|felwitheb|unrest|kedge|butcher|cauldron|oot)\z/;
 	return 'Planes' if $zone =~ /\A(?:airplane|fearplane|hateplane)\z/;
@@ -12,9 +13,12 @@ sub waypoint_continent {
 sub EVENT_SAY {
 	my $char_id = $client->CharacterID();
 	my $db = Database->new();
-	my $kunark = (plugin::tunnel_travel_era($client) // 0) >= 1 ? 1 : 0;
-	my $eligible = " AND (z.expansion<>1 OR (?=1 AND (z.zoneidnumber<>108 OR ?>=55)))";
-	my @continents = qw(Antonica Kunark Odus Faydwer Planes);
+	my $era = plugin::tunnel_travel_era($client) // 0;
+	# Kael and Chapterhouse already belong to the original exploration set.
+	my $eligible = " AND (z.expansion<>1 OR (?>=1 AND (z.zoneidnumber<>108 OR ?>=55)))
+		AND (z.expansion IN (0,1) OR z.zoneidnumber IN (113,760)
+			OR (z.expansion=2 AND ?>=2 AND z.zoneidnumber<>128 AND (z.zoneidnumber NOT IN (124,126,127) OR ?>=46)))";
+	my @continents = qw(Antonica Kunark Velious Odus Faydwer Planes);
 	my ($selected) = grep { lc($text) eq lc("waypoints $_") } @continents;
 	if ($text =~ /^hail/i || $selected) {
 		my $sth = $db->prepare(
@@ -24,7 +28,7 @@ sub EVENT_SAY {
 			 LEFT JOIN nightcap_character_waypoints c ON c.zone = w.zone AND c.character_id = ?
 			 WHERE 1 $eligible ORDER BY z.long_name");
 		return unless $sth;
-		$sth->execute($char_id, $kunark, $client->GetLevel());
+		$sth->execute($char_id, $era, $client->GetLevel(), $era, $client->GetLevel());
 
 		my %destinations;
 		my ($found, $total) = (0, 0);
@@ -47,16 +51,18 @@ sub EVENT_SAY {
 			return;
 		}
 
-		if ($kunark) {
-			my $progress = $db->prepare("SELECT COUNT(c.character_id) AS found,COUNT(*) AS total FROM nightcap_waypoints w JOIN zone z ON z.zoneidnumber=w.zone_id AND z.version=0 LEFT JOIN nightcap_character_waypoints c ON c.zone=w.zone AND c.character_id=? WHERE z.expansion=1");
+		for my $region (qw(Kunark Velious)) {
+			my $expansion = $region eq 'Kunark' ? 1 : 2;
+			next if $era < $expansion;
+			my $progress = $db->prepare("SELECT COUNT(c.character_id) AS found,COUNT(*) AS total FROM nightcap_waypoints w JOIN zone z ON z.zoneidnumber=w.zone_id AND z.version=0 LEFT JOIN nightcap_character_waypoints c ON c.zone=w.zone AND c.character_id=? WHERE z.expansion=? AND z.zoneidnumber<>113");
 			if ($progress) {
-				$progress->execute($char_id);
+				$progress->execute($char_id, $expansion);
 				my $row=$progress->fetch_hashref();
-				quest::say("Kunark Pathfinder progress: $row->{found} of $row->{total} crystals.") if $row;
+				quest::say("$region Pathfinder progress: $row->{found} of $row->{total} crystals.") if $row && $row->{total};
 			}
 		}
 		if (!$found) {
-			quest::say("Hail, $name. I sense no attunements upon you. Stand upon a waypoint in the wilds or the deep places, and I can return you to it. The original waypoints earn the Explorer title. Kunark has its own Pathfinder title.");
+			quest::say("Hail, $name. I sense no attunements upon you. Stand upon a waypoint to learn the way back. The original waypoints earn the Explorer title. Each expansion has its own Pathfinder title.");
 			return;
 		}
 
@@ -76,7 +82,7 @@ sub EVENT_SAY {
 			 JOIN zone z ON z.zoneidnumber = w.zone_id AND z.version = 0
 			 WHERE c.character_id = ? AND LOWER(z.long_name) = LOWER(?) $eligible");
 		return unless $sth;
-		$sth->execute($char_id, $text, $kunark, $client->GetLevel());
+		$sth->execute($char_id, $text, $era, $client->GetLevel(), $era, $client->GetLevel());
 		my $row = $sth->fetch_hashref();
 		if ($row) {
 			quest::say("Safe travels, $name.");

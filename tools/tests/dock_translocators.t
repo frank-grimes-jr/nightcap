@@ -13,7 +13,12 @@ our (@links, @moves, @lines);
     sub saylink { push @main::links, $_[0]; return "[$_[2]]" }
 
     package plugin;
-    sub personal_era_completed { die unless $_[0] == 101; $main::earned }
+    sub personal_era_effective {
+        die unless $_[0] == 101;
+        my $era=quest::get_rule('Expansion:CurrentExpansion');
+        return 0 unless defined $era && $era =~ /\A[012]\z/ && $main::earned;
+        return $era < $main::earned ? $era : $main::earned;
+    }
     for my $file (qw(tunnel_travel dock_translocators)) {
         do "$main::root/plugins/$file.pl" or die $@ || $!;
     }

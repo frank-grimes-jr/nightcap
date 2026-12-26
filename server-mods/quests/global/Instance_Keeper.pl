@@ -114,9 +114,19 @@ sub EVENT_SIGNAL {
     keeper_position();
 }
 
+sub expansion_keeper {
+    my $id = $npc->GetNPCTypeID();
+    return $id >= 997950 && $id <= 997965;
+}
+
 sub EVENT_SAY {
     my $say     = lc($text);
     return if $client->can("DungeonAction") && $client->DungeonAction($npc->GetID(), $say);
+    # A missing or mismatched zone binary must never grant legacy group entry.
+    if (expansion_keeper()) {
+        quest::say("This expedition is unavailable.");
+        return;
+    }
     my $name    = $client->GetName();
     my $char_id = $client->CharacterID();
     my $zone    = _zone();
@@ -214,6 +224,7 @@ sub EVENT_POPUPRESPONSE {
     # A client-supplied popup ID is not authorization. Managed resets require
     # the native run-bound confirmation, owner and occupancy checks.
     return if $client->can("DungeonAction") && $client->DungeonAction($npc->GetID(), 'confirm reset');
+    return if expansion_keeper();
 
     my $zone    = _zone();
     my $char_id = $client->CharacterID();

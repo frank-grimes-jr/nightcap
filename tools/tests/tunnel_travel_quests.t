@@ -34,6 +34,7 @@ if (defined $runtime) {
 }
 {
     package plugin;
+    sub personal_era_effective { die unless $_[0]==42; 0 }
     do $main::travel_data or die $@ || $!;
     do $main::travel_plugin or die $@ || $!;
     package quest;
@@ -45,6 +46,7 @@ if (defined $runtime) {
     sub GetNPCTypeID { $_[0]->{id}//999810 }
     sub GetX { 0 } sub GetY { 0 } sub GetZ { 0 }
     package TravelClient;
+    sub CharacterID { 42 }
     sub GetZoneID { $_[0]->{zone}//22 }
     sub GetInstanceID { $_[0]->{instance}//0 }
     sub GetX { $_[0]->{x}//0 } sub GetY { 0 } sub GetZ { $_[0]->{z}//0 }

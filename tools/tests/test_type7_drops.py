@@ -76,10 +76,10 @@ class Type7Tests(unittest.TestCase):
         for z in self.data["zones"]:
             values.append(f'static_assert(Expansion({z["id"]}) == {z["expansion"]});')
         for era, zone in enumerate((17, 89)):
-            for current in (-1, 0, 1, 2):
+            for current in (-1, 0, 1, 2, 3):
                 for level in (0, 1, 14, 15, 29, 30, 44, 45, 54, 55, 70):
                     expected = -1
-                    if level and era <= current <= 1:
+                    if level and era <= current <= 2:
                         expected = sum(level >= l for l in [15, 30, 45] + ([55] if era else []))
                     values.append(f"static_assert(Band({zone},{current},{level}) == {expected});")
         code = code.replace("// INSERT_CATALOG", "\n".join(values))

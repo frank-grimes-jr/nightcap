@@ -1,6 +1,7 @@
 #pragma once
 // Zone-only extension. Keep existing shared item limits, indices and ledger revision.
 #include "common/dungeon_policy.h"
+#include "zone/velious_expeditions.h"
 namespace NightcapDungeon::Expeditions {
 inline constexpr Dungeon Additions[] = {
 	{102,997950,3,4,23,"karnor"},
@@ -49,23 +50,31 @@ inline constexpr Boss Encounters[] = {
 	{107,3264855,107179,1,false,"a sleeping ogre"},
 	{107,3264766,107171,2,true,"Overseer Dlubish"},
 };
-static_assert(DungeonCount == 23);
-template<class T, size_t A, size_t B>
-constexpr auto Combine(const T (&original)[A], const T (&added)[B]) {
-	std::array<T,A+B> result{};
+static_assert(DungeonCount == 23 && DungeonCount + std::size(Additions) == 33);
+template<class T, size_t A, size_t B, size_t C>
+constexpr auto Combine(const T (&original)[A], const T (&added)[B], const T (&velious)[C]) {
+	std::array<T,A+B+C> result{};
 	for (size_t i=0;i<A;++i) { result[i]=original[i]; }
 	for (size_t i=0;i<B;++i) { result[A+i]=added[i]; }
+	for (size_t i=0;i<C;++i) { result[A+B+i]=velious[i]; }
 	return result;
 }
-inline constexpr auto Catalog=Combine(Dungeons,Additions);
-inline constexpr auto Objectives=Combine(Bosses,Encounters);
+inline constexpr auto Catalog=Combine(Dungeons,Additions,VeliousAdditions);
+inline constexpr auto Objectives=Combine(Bosses,Encounters,VeliousEncounters);
+inline constexpr int RequiredEra(const Dungeon &d) {
+	return d.index < DungeonCount ? 0 : d.index < DungeonCount + std::size(Additions) ? 1 : 2;
+}
+inline constexpr bool ExpansionKeeper(uint32_t id) {
+	for (const auto &d:Catalog) { if (RequiredEra(d) && d.keeper==id) { return true; } }
+	return false;
+}
 inline const Dungeon *Lookup(uint32_t id) {
-	for (const auto &d:Additions) { if (d.zone==id) { return &d; } }
+	for (const auto &d:Catalog) { if (RequiredEra(d) && d.zone==id) { return &d; } }
 	return FindDungeon(id);
 }
 inline const Dungeon *Keeper(uint32_t host,uint32_t instance,uint32_t keeper) {
-	for (const auto &d:Additions) { if (host==d.zone && keeper==d.keeper) { return &d; } }
+	for (const auto &d:Catalog) { if (RequiredEra(d) && host==d.zone && keeper==d.keeper) { return &d; } }
 	return KeeperDungeon(host,instance,keeper);
 }
-inline bool Kunark(const Dungeon &d) { return d.index>=DungeonCount; }
+inline bool Kunark(const Dungeon &d) { return RequiredEra(d)==1; }
 }

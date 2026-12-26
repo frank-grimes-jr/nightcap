@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "environment": "local",
+  "task": 9841,
+  "cases": [
+    {
+      "case": "roundtrip",
+      "status": "PASS"
+    },
+    {
+      "case": "partial",
+      "status": "PASS"
+    },
+    {
+      "case": "case_drift",
+      "status": "PASS"
+    },
+    {
+      "case": "schema_drift",
+      "status": "PASS"
+    },
+    {
+      "case": "stale_five_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "alternate_phara_dar",
+      "status": "PASS"
+    },
+    {
+      "case": "premature_hail",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_enabledtasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_completed_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_tasksets",
+      "status": "PASS"
+    },
+    {
+      "case": "before_character_task_timers",
+      "status": "PASS"
+    },
+    {
+      "case": "before_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "before_completed_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_activities",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_enabledtasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_completed_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_tasksets",
+      "status": "PASS"
+    },
+    {
+      "case": "after_character_task_timers",
+      "status": "PASS"
+    },
+    {
+      "case": "after_shared_tasks",
+      "status": "PASS"
+    },
+    {
+      "case": "after_completed_shared_tasks",
+      "status": "PASS"
+    }
+  ],
+  "forward_sha256": "b93cfadcfe31684f216d375e33ad391f58988cbf2d6e8cbc282009b9e1d88369",
+  "rollback_sha256": "db16657c6ddb3a28bceb86e60f19f9afc1178c194c4023dd8fbeeb517f5833bb",
+  "scope": "Fresh network-none fixture schemas only; no live PEQ mutations or player rows"
+}

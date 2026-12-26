@@ -60,13 +60,16 @@ class Docks(unittest.TestCase):
         plugin = (ROOT/'server-mods/plugins/dock_translocators.pl').read_text()
         sites = {d[1]: (d[4], *d[5:8]) for d in docks.DOCKS}
         sites.update({68134: ('butcher',3180.6,851.88,11.66), 96071: ('timorous',-3254,-4535,17.5)})
+        sites.update({34066: ('nro',-889.17,786.9,2.36), 110073: ('iceclad',374.63,5327.56,-15.27)})
         arrivals = re.findall(r"(\d+) => \[\d+, '[^']+',\s*([-\d.]+),\s*([-\d.]+),\s*([-\d.]+),", plugin)
         self.assertEqual({int(a[0]) for a in arrivals}, set(sites))
         for npc, x, y, z in arrivals:
             zone, nx, ny, nz = sites[int(npc)]
             water = (MAPS / (zone+'.wtr')).read_bytes()
             x, y, z = map(float, (x,y,z))
-            self.assertLess((x-nx)**2 + (y-ny)**2 + (z-nz)**2, 20**2)
+            # Ionie has water under the dock. Arrive on shore within hail range.
+            radius = 50 if int(npc) == 34066 else 20
+            self.assertLess((x-nx)**2 + (y-ny)**2 + (z-nz)**2, radius**2)
             for a,b,c in [(x,y,z), (nx,ny,nz)]:
                 self.assertIn(region(water,a,b,c), (-1,0), (npc,a,b,c))
 
