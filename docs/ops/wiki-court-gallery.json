@@ -1,0 +1,46 @@
+{
+  "source": "c1c850771d7fe014ed6a951348c693f2cbd8936b",
+  "gameplay": "5d98baf50d6a18c0c4115d6bfd91a6845bb9800c",
+  "static": [
+    "changes.html",
+    "commands.html",
+    "features.html",
+    "index.html",
+    "recent-changes.html",
+    "search-index.json",
+    "tunnel.html"
+  ],
+  "public": {
+    "gallery": true,
+    "single_class": true,
+    "treasure_maps": true,
+    "translocators": 6,
+    "release": "20261227-court-gallery-v1",
+    "captured": "2026-12-27T12:50:00.326675+00:00",
+    "checked_augments": 500,
+    "clicks": 72,
+    "instant": 7,
+    "new_abilities": 7,
+    "utc": "2026-12-27T12:52:19.866384+00:00",
+    "files": 967,
+    "home_alias": true,
+    "private_paths": 17,
+    "search_verified": true,
+    "status": "PASS"
+  },
+  "origin": {
+    "result": "PASS",
+    "release": "20261227-court-gallery-v1",
+    "previous_release": "20261226-single-class-v2",
+    "files": 967,
+    "config_sha256": "acf892ed656ae03ff0364cf5993d93de8c38911b6c8dcfeeb5fe001f2149310a",
+    "rollback_rehearsed": true,
+    "private_downloads_preserved": true,
+    "service_ids_start_times_preserved": true,
+    "nginx_reload_required": false,
+    "utc": "2026-12-27T12:51:40.769669+00:00",
+    "library_timer": true,
+    "loot_timer": true,
+    "captured": "2026-12-27T12:50:00.326675+00:00"
+  }
+}

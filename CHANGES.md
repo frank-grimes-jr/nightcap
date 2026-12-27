@@ -1,3 +1,10 @@
+## December 27, 2026 - Court gallery route
+
+Published the new East Commonlands chest directions and the return route
+in the wiki. Updated Home, Features, Changes, Commands, Tunnel, the dated
+log and search. Verified the release and private exclusions. See the
+[wiki runbook](docs/ops/nightcap-wiki.md).
+
 ## December 26, 2026 - Single Class guide and wiki catalog refresh
 
 Published the [AA path guide](docs/ops/nightcap-wiki.md). The regular

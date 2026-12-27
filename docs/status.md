@@ -1,3 +1,9 @@
+## December 27, 2026 - Court gallery guide live
+
+[Publication receipt](ops/wiki-court-gallery.json). The guide covers both
+chests, Tessa on the left, existing maps and the return to East Commonlands.
+AA Paths and the dynamic readers remain intact. All public routes passed.
+
 ## December 25, 2026 - Wiki guides, Build Lab and crafting search live
 
 [Release evidence](ops/wiki-guides-20261225.json) confirms both automatic
