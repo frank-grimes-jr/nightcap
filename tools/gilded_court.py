@@ -1,4 +1,4 @@
-"""The Gilded Court. East Commonlands world coordinates, positive Y faces the market."""
+"""Original EC release coordinates for migration checks and current versioned Court quests."""
 import math
 from pathlib import Path
 
@@ -51,7 +51,7 @@ def roster():
 def quests():
     for p in roster():
         if p['id']==FIRST:
-            yield ROOT / f"server-mods/quests/ecommons/{FIRST}.pl", '''# Generated from tools/gilded_court.py. Tessa's map ledger is server-owned.
+            yield ROOT / f"server-mods/quests/somnium/v71/{FIRST}.pl", '''# Generated from tools/gilded_court.py. Tessa's map ledger is server-owned.
 sub EVENT_SAY {
     if ($text =~ /^(?:hail.*|weathered|gilded|royal|maps?|hint|claim|court)$/i) {
         $client->TreasureMap($npc->GetID(), lc($text) eq "court" ? "maps" : $text);
@@ -65,13 +65,13 @@ sub EVENT_ITEM {
 1;
 '''
             continue
-        yield ROOT / f"server-mods/quests/ecommons/{p['id']}.pl", f'''# Generated from tools/gilded_court.py. Display and directions only.
+        yield ROOT / f"server-mods/quests/somnium/v71/{p['id']}.pl", f'''# Generated from tools/gilded_court.py. Display and directions only.
 sub EVENT_SAY {{
     if ($text =~ /\\bhail\\b/i) {{
         my $guide = quest::saylink("court", 1, "Gilded Court");
         $client->Message(15, "{p['name'].replace('_', ' ')} says, '{p['greeting']} Ask about the $guide.'");
     }} elsif ($text =~ /^court$/i) {{
-        $client->Message(15, "Hail Tessa Farcoin for treasure maps. Hand over no payment or deposits. She stands with the Quartermaster and Jeweler, across from the Provisioner, Stablemaster and Guildmaster. The Artificer, Collector, Court Chronicler and Archivist gather by the seal.");
+        $client->Message(15, "Hail Tessa Farcoin for treasure maps. Hand over no payment or deposits. She stands on the left as you enter. Click the emerald chest by the entrance to return to the East Commonlands tunnel.");
     }}
 }}
 
@@ -85,6 +85,7 @@ sub EVENT_ITEM {{
 
 if __name__ == "__main__":
     for path, script in quests():
+        path.parent.mkdir(parents=True,exist_ok=True)
         if path.exists() and not path.read_text().startswith("# Generated from tools/gilded_court.py."):
             raise ValueError(f"Quest collision at {path}")
         path.write_text(script, encoding="ascii", newline="\n")

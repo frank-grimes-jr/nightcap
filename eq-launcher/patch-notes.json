@@ -1,5 +1,15 @@
 [
   {
+    "release": 2026122603,
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "kind": "feature",
+        "text": "Click the emerald chest between the banners in the East Commonlands tunnel to visit the Gilded Court. Tessa sells treasure maps on your left. Use the matching chest to return."
+      }
+    ]
+  },
+  {
     "release": 2026122602,
     "date": "2026-12-26",
     "changes": [

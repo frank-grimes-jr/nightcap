@@ -2337,6 +2337,7 @@ private:
 
 	glm::vec4 m_ZoneSummonLocation;
 	uint16 zonesummon_id;
+	uint64 m_court_crossing_until = 0;
 	uint8 zonesummon_ignorerestrictions;
 	ZoneMode zone_mode;
 

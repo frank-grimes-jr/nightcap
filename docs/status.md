@@ -1,11 +1,10 @@
-## December 26, 2026 - Gilded Court graphics approved for the layout study
+## December 26, 2026 - Gilded Court gallery candidate
 
-[Textured props and in-game checks](economy/gilded-court/README.md).
-The owner approved the revised graphics in d077b428f. Signed publication and
-RoF2 checks remain open. The [spacing study](economy/gilded-court/spacing.md)
-compares wider tunnel positions with a chest leading to a separate Nexus
-Court. Neither layout has been selected or installed. Keep both worlds and
-Tessa's sales unchanged.
+The selected [Somnium gallery](economy/gilded-court/vault.md) moves ten
+specialists into a shared versioned room per world, reached through a
+chest in East Commonlands. The approved art, paired archives, guarded
+placement, scripts and zone changes are local. Both live worlds keep
+the existing tunnel Court. Publication, activation and native QA are open.
 
 ## December 26, 2026 - Single Class live on OVH for QA
 

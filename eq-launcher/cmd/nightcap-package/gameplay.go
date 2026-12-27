@@ -30,6 +30,7 @@ var gameplayNames = append(append([]string{
 	"commons.s3d",
 	"commons_obj.s3d",
 	"ecommons_obj.s3d",
+	"somnium.eqg",
 	"everfrost.s3d",
 	"everfrost_obj.s3d",
 	"hateplane.s3d", "hateplane_obj.s3d",

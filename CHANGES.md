@@ -1,3 +1,11 @@
+## December 26, 2026 - Gilded Court gallery candidate
+
+Move all ten specialists into the [Sanctum Somnium treasury](docs/economy/gilded-court/vault.md)
+with at least 21.6 feet between neighbors. A guarded pair of emerald chests
+connects the tunnel to one private room per world. Pair the versioned scripts,
+new zone builds, stopped placement and both launcher archives. Preserve existing
+maps and receipts. Activation, publication and native play checks are pending.
+
 ## December 26, 2026 - Gilded Court graphics and spacing
 
 The owner approved the textured props in d077b428f. The

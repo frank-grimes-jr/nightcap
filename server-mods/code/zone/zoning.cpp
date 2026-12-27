@@ -19,6 +19,7 @@
 #include "client.h"
 #include "nightcap_progression.h"
 #include "velious_kael.h"
+#include "gilded_court.h"
 
 #include "common/eqemu_logsys.h"
 #include "common/events/player_event_logs.h"
@@ -75,6 +76,8 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 
 	uint16 target_zone_id = 0;
 	auto target_instance_id = zc->instanceID;
+	const auto court_deadline = m_court_crossing_until;
+	m_court_crossing_until = 0;
 	ZonePoint* zone_point = nullptr;
 
 	//figure out where they are going.
@@ -150,6 +153,16 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 		}
 	}
 
+	const bool court_transfer = GildedCourt::Authorize(court_deadline, GildedCourt::Millis(),
+		zone_mode == ZoneSolicited, zonesummon_id, zone->GetZoneID(), zone->GetInstanceID(),
+		zone->GetInstanceVersion(), target_zone_id, target_instance_id);
+	const bool court_entry = court_transfer && target_zone_id == GildedCourt::Hall;
+	if ((court_deadline && !court_transfer) ||
+		(target_zone_id == GildedCourt::Hall && target_instance_id == GildedCourt::Room && !court_entry)) {
+		SendZoneCancel(zc);
+		return;
+	}
+
 	// Both forms of a zone-line request use the server's selected Kael copy.
 	if (zone_point && (VeliousKael::Stock(target_zone_id, zone_point->target_zone_instance) ||
 		VeliousKael::Stock(zone->GetZoneID(), zone->GetInstanceID()))) {
@@ -215,7 +228,8 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 		ZoneID(target_zone_name),
 		target_instance_version
 	);
-	if (!zone_data) {
+	if (!zone_data || (court_entry && (target_instance_version != GildedCourt::Version ||
+		zone_data->version != GildedCourt::Version))) {
 		Message(Chat::Red, "Invalid target zone while getting safe points.");
 		LogError("Zoning [{}]: Unable to get safe coordinates for zone [{}]", GetName(), target_zone_name);
 		SendZoneCancel(zc);
@@ -351,7 +365,7 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 
 	// Check Minimum Status, Minimum Level, Maximum Level, and Zone Flag
 	if (
-		!ignore_restrictions &&
+		!court_entry && !ignore_restrictions &&
 		!CanEnterZone(ZoneName(target_zone_id), target_instance_version)
 	) {
 		zoning_message = ZoningMessage::ZoneNoExperience;
@@ -360,7 +374,7 @@ void Client::Handle_OP_ZoneChange(const EQApplicationPacket *app) {
 	//TODO: ADVENTURE ENTRANCE CHECK
 
 	// Expansion checks and routing
-	if (WorldContentService::Instance()->GetCurrentExpansion() >= Expansion::Classic && !GetGM()) {
+	if (!court_entry && WorldContentService::Instance()->GetCurrentExpansion() >= Expansion::Classic && !GetGM()) {
 		bool meets_zone_expansion_check = false;
 
 		auto z = ZoneStore::Instance()->GetZoneWithFallback(ZoneID(target_zone_name), 0);
@@ -763,6 +777,7 @@ void Client::ProcessMovePC(uint32 zoneID, uint32 instance_id, float x, float y, 
 }
 
 void Client::ZonePC(uint32 zoneID, uint32 instance_id, float x, float y, float z, float heading, uint8 ignorerestrictions, ZoneMode zm) {
+	m_court_crossing_until = 0; // superseding moves invalidate an unacknowledged chest click
 	bool ReadyToZone = true;
 	int iZoneNameLength = 0;
 	const char*	pShortZoneName = nullptr;
@@ -1117,6 +1132,8 @@ void NPC::Gate(uint8 bind_number) {
 
 void Client::SetBindPoint(int bind_number, int to_zone, int to_instance, const glm::vec3 &location)
 {
+	if ((to_zone == -1 && GildedCourt::Here(zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion())) ||
+		(to_zone == GildedCourt::Hall && to_instance == GildedCourt::Room)) { return; }
 	if (bind_number < 0 || bind_number >= 4) {
 		bind_number = 0;
 	}
@@ -1143,6 +1160,8 @@ void Client::SetBindPoint(int bind_number, int to_zone, int to_instance, const g
 
 void Client::SetBindPoint2(int bind_number, int to_zone, int to_instance, const glm::vec4 &location)
 {
+	if ((to_zone == -1 && GildedCourt::Here(zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion())) ||
+		(to_zone == GildedCourt::Hall && to_instance == GildedCourt::Room)) { return; }
 	if (bind_number < 0 || bind_number >= 4)
 		bind_number = 0;
 
@@ -1428,6 +1447,13 @@ void Client::SetPEQZoneFlag(uint32 zone_id) {
 }
 
 bool Client::CanEnterZone(const std::string& zone_short_name, int16 instance_version) {
+	// Arrival/login only. Named destinations still use ordinary expansion and status checks.
+	if (zone_short_name.empty() && instance_version == -1 &&
+		GildedCourt::Here(zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion())) {
+		auto cfg = GetZoneVersionWithFallback(GildedCourt::Hall, GildedCourt::Version);
+		return cfg && cfg->version == GildedCourt::Version &&
+			database.CheckInstanceByCharID(GildedCourt::Room, CharacterID());
+	}
 	//check some critial rules to see if this char needs to be booted from the zone
 	//only enforce rules here which are serious enough to warrant being kicked from
 	//the zone

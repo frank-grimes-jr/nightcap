@@ -1,12 +1,15 @@
 # The Gilded Court
 
-**Revised graphics approved, December 26, 2026.** Game 2026122601 introduced
+**Somnium gallery selected, December 26, 2026.** The [local candidate](vault.md)
+moves the specialists to the treasury and keeps a chest between two
+standards in the tunnel. The image below shows the earlier tunnel art study.
+
+Game 2026122601 introduced
 the [live Court and treasure maps](../treasure-maps/release.md). Player
 feedback called out the flat, bright palette. This branch replaces the
 five decorative models and their UVs. The owner approved the revised graphics
 in d077b428f. Signed publication and native visual acceptance are open.
-The [spacing and chest route study](spacing.md) leaves the ten specialists,
-journal and live locations unchanged.
+The [spacing and chest route study](spacing.md) records the earlier options.
 
 ![Emerald standards and the woven runner approaching the compass seal](court.png)
 
@@ -102,7 +105,7 @@ The independent export check matched every face, position, UV and bitmap.
 Reopening the Blender study verified 18 placements and 13 linked images,
 including two terrain textures. Retain the local export beside the study.
 
-## Package for QA
+## Tunnel archive
 
 The new archive SHA-256 is
 `e8ad0c5270b6a03c07eaf9829899a01128141e3d3163dc9a6951706b6f21aa34`.
@@ -111,21 +114,10 @@ only stock, the previous signed Court or this exact candidate. It verifies
 the recovered stock WLD before replacing the old palette. Keep the archive
 private. The previous release approval covers the original package only.
 
-Before publishing, compare both current signed channels and preserve all
-later client work including Single Class. Assign a higher game release,
-append the correction at the top of the [patch history](../../../eq-launcher/patch-notes.json)
-and sign the complete retained inventory. Proposed fix text follows.
-
-> The Gilded Court now has carved chests, woven griffin standards, stamped
-> gold bars and a compass seal in the East Commonlands tunnel.
-
-Fully exit EQ and use launcher Play. Approach from the east traders and
-walk the runner in both directions. Check the seal faces the entrance, cloth
-and keyholes are upright, coins sit on the ground and all 18 displays load
-without shimmer or missing textures. Check nameplates, interactions,
-frame time, Tessa's hail and both adjacent trader rows. Rezone and relog.
-Repeat on both worlds where the Court is present. Visual recovery needs a
-higher signed correction preserving the active client inventory.
+The gallery candidate requires the corresponding Somnium archive, new
+placements and matching zone code on each world. Use the [paired QA and
+recovery steps](vault.md) for subsequent work. The installation below
+describes the original tunnel release only.
 
 ## Original server installation and recovery
 
@@ -157,10 +149,9 @@ higher signed correction preserving the active client inventory.
 
 ## Player documentation
 
-The verified guide source at 68c5b59de still gives the correct directions,
-emerald standards, prices, command names and restrictions. No feature,
-item, zone or gameplay guide change. At publication add a dated visual fix
-to Recent Changes. No wiki update has shipped for the proposed art.
+The verified guide source at 68c5b59de describes the existing tunnel Court.
+The local gallery guide changes the route to Tessa and adds a return chest.
+Publish it only with the matching gameplay and client release.
 
 The [published guide](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
 covers directions, prices, commands and claims. Only Tessa sells a service.

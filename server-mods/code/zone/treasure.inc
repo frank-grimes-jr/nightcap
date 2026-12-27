@@ -133,7 +133,7 @@ bool Public(uint32 id)
 
 bool AtTessa(Client *c, uint32 id)
 {
-	if (!Public(22)) { return false; }
+	if (!zone || !GildedCourt::Here(zone->GetZoneID(),zone->GetInstanceID(),zone->GetInstanceVersion())) { return false; }
 	auto n = id ? entity_list.GetMob(id) : entity_list.GetMobByNpcTypeID(Tessa);
 	return n && n->IsNPC() && n->GetNPCTypeID()==Tessa && !n->CastToNPC()->GetDepop() &&
 		DistanceSquared(c->GetPosition(),n->GetPosition())<=USE_NPC_RANGE2 && c->CheckLosFN(n);
@@ -363,7 +363,7 @@ void Client::TreasureMap(uint32 entity, const std::string &text)
 			return;
 		}
 		if (!tessa) {
-			Message(Chat::White,"Hail Tessa Farcoin in the East Commonlands tunnel at /loc -1788, -82, 3.75 to buy a map.");
+			Message(Chat::White,"Click the emerald chest in the East Commonlands tunnel at /loc -1780, -53. Hail Tessa Farcoin on the left inside the Gilded Court to buy a map.");
 			return;
 		}
 		if (!Sales(false)) { Message(Chat::Yellow,"Tessa's map case is closed for now."); return; }

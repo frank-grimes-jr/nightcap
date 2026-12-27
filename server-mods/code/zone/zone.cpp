@@ -1,4 +1,5 @@
 #include "zone/zone_hunt.h"
+#include "zone/gilded_court.h"
 /*	EQEMu: Everquest Server Emulator
 	Copyright (C) 2001-2003 EQEMu Development Team (http://eqemulator.net)
 
@@ -2156,6 +2157,9 @@ bool ZoneDatabase::LoadStaticZonePoints(LinkedList<ZonePoint *> *zone_point_list
 	zone_point_list->Clear();
 	zone->numzonepoints = 0;
 	zone->virtual_zone_point_list.clear();
+	if (GildedCourt::Here(zone->GetZoneID(), zone->GetInstanceID(), version)) {
+		return true;
+	}
 
 	auto zone_points = ZonePointsRepository::GetWhere(content_db,
 		fmt::format(

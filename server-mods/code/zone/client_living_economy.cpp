@@ -1,5 +1,6 @@
 #include "zone/client.h"
 #include "zone/treasure.h"
+#include "zone/gilded_court.h"
 #include "zone/map.h"
 #include "zone/advanced_loot_inventory.h"
 #include "zone/zone_hunt.h"

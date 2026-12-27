@@ -1,5 +1,6 @@
 #include "../common/ascended_abilities.h"
 #include "common/tunnel_kunark.h"
+#include "zone/gilded_court.h"
 #include "zone/nightcap_progression.h"
 #include "common/visible_ornaments.h"
 #include "common/imitate_death.h"
@@ -4783,6 +4784,55 @@ void Client::Handle_OP_ClickDoor(const EQApplicationPacket *app)
 	);
 
 	bool within_distance = distance < RuleI(Range, MaxDistanceToClickDoors);
+
+	// These two doors are server-controlled. Never fall through to linked doors,
+	// stock port scripts or a destination supplied by the client.
+	const auto court_door = currentdoor->GetDoorDBID();
+	if (court_door == GildedCourt::EntryDoor || court_door == GildedCourt::ExitDoor) {
+		const auto &at = currentdoor->GetPosition();
+		if (!GildedCourt::Door(court_door, currentdoor->GetDoorID(), zone->GetZoneID(),
+				zone->GetInstanceID(), zone->GetInstanceVersion(), at.x, at.y, at.z) ||
+			currentdoor->GetOpenType() != 58 || strcmp(currentdoor->GetDoorName(), "NCGHOARD") != 0) {
+			return;
+		}
+		if (!within_distance || !(Distance(GetPosition(), at) <= 24.f) ||
+			!CheckLosFN(at.x, at.y, at.z + 3.f, 1.f)) {
+			Message(Chat::Yellow, "Move closer to the emerald chest and face it.");
+			return;
+		}
+		const auto now = GildedCourt::Millis();
+		if (!Connected() || !ClientDataLoaded() || IsZoning() || IsDead() || IsHoveringForRespawn() ||
+			m_court_crossing_until > now || zone_mode != ZoneUnsolicited) {
+			return;
+		}
+		if (IsEngaged() || AutoAttackEnabled() || IsCasting() || IsStunned() || IsMezzed() ||
+			IsFeared() || trade->With() || GetTradeskillObject() || IsLooting() || GetMerchantSessionEntityID()) {
+			Message(Chat::Yellow, "Finish your current activity before using the chest.");
+			return;
+		}
+		const bool entering = court_door == GildedCourt::EntryDoor;
+		if (entering) {
+			// Persistent private membership permits camping and reconnecting here.
+			// A public static instance would hijack other routes to Sanctum Somnium.
+			auto room = database.QueryDatabase(fmt::format(
+				"SELECT id FROM instance_list WHERE id={} AND zone={} AND version={} "
+				"AND never_expires=1 AND is_global=0 AND notes='Nightcap Gilded Court'",
+				GildedCourt::Room, GildedCourt::Hall, GildedCourt::Version));
+			const auto cfg = GetZoneVersionWithFallback(GildedCourt::Hall, GildedCourt::Version);
+			if (!room.Success() || room.RowCount() != 1 || !cfg || cfg->version != GildedCourt::Version ||
+				(!database.CheckInstanceByCharID(GildedCourt::Room, CharacterID()) &&
+				 !database.AddClientToInstance(GildedCourt::Room, CharacterID()))) {
+				Message(Chat::Yellow, "The Gilded Court is closed.");
+				return;
+			}
+		}
+		const auto &to = entering ? GildedCourt::Inside : GildedCourt::Outside;
+		MovePC(to.area, to.instance, to.x, to.y, to.z, to.heading, 0, ZoneSolicited);
+		if (zone_mode == ZoneSolicited && zonesummon_id == to.area) {
+			m_court_crossing_until = now + 30000;
+		}
+		return;
+	}
 
 	// The original Peak seal must never take the linked-door fallback below.
 	if (!within_distance && zone->GetZoneID() == 108 && zone->GetInstanceVersion() == 0 &&

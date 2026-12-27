@@ -194,6 +194,7 @@ TransferResult ReceiveItem(Client *c,EQ::ItemInstance &i,std::vector<std::string
 	return TransferResult::Delivered;
 }
 }
+#include "zone/gilded_court.h"
 #include "zone/treasure.inc"
 
 int main(){
@@ -220,6 +221,17 @@ int main(){
 		}
 		assert(!Prize(tier,Essence) && !Prize(tier,600000+GemBase(tier)));
 	}
+	auto court=[&](){
+		zone->id=GildedCourt::Hall;
+		zone->instance=GildedCourt::Room;
+		zone->version=GildedCourt::Version;
+	};
+	assert(!AtTessa(&c,71));
+	zone->id=GildedCourt::Hall;
+	assert(!AtTessa(&c,71));
+	court();zone->instance++;assert(!AtTessa(&c,71));
+	court();zone->version=0;assert(!AtTessa(&c,71));
+	court();assert(AtTessa(&c,71));
 	ask("hail");assert(c.last.find("closed")!=std::string::npos);
 	database.QueryDatabase("UPDATE nightcap_treasure_config SET sales=1");
 	c.era=0;buy("royal");c.level=24;buy("weathered");c.level=44;buy("gilded");
@@ -239,7 +251,7 @@ int main(){
 	for(unsigned index=0;index<24;++index) {
 		auto tier=index/8;
 		auto &s=Sites[index];
-		c.pos={0,0,0}; zone->id=22;zone->random.site=index%8;
+		c.pos={0,0,0};court();zone->random.site=index%8;
 		zone->random.prize=index%3==0 ? 10 : index%3==1 ? 60 : 90;
 		zone->random.essence=index%2==0 ? Tiers[tier].essence : Tiers[tier].essence+1;
 		database.lose_commit=index==0;
@@ -259,7 +271,7 @@ int main(){
 		assert(Read(93).id.empty());
 		auto count=entity_list.all.size();
 		cmd("claim");cmd("dig");assert(c.items==delivered && entity_list.all.size()==count);
-		zone->id=s.zone_id;c.pos={s.x,s.y,s.z+20};cmd("dig");
+		zone->id=s.zone_id;zone->instance=0;zone->version=0;c.pos={s.x,s.y,s.z+20};cmd("dig");
 		c.pos.z=s.z;zone->instance=2;cmd("dig");zone->instance=0;zone->version=1;cmd("dig");zone->version=0;
 		assert(entity_list.all.size()==count);
 		c.pos.x+=500;cmd("map");assert(c.popup.find("<table>")!=std::string::npos && c.popup.find("/loc")==std::string::npos);
@@ -284,7 +296,7 @@ int main(){
 		c.room=0;cmd("claim");assert(c.items==delivered);
 		c.room=1;NightcapLoot::uncertain=index==0;cmd("claim");
 		assert(c.items==delivered+1);sync();
-		c.room=4;zone->id=22;c.pos={0,0,0};
+		c.room=4;court();c.pos={0,0,0};
 		if(index==1) database.fail="UPDATE nightcap_treasure_maps SET claimed_at";
 		cmd("claim");cmd("claim");
 		delivered+=index%2==0?3:2;

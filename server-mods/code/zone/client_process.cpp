@@ -1,4 +1,5 @@
 #include "common/tunnel_kunark.h"
+#include "zone/gilded_court.h"
 #include "zone/nightcap_progression.h"
 #include "../common/item_trade_policy.h"
 #include "../common/cairnwright.h"
@@ -58,6 +59,13 @@ extern WorldServer worldserver;
 extern EntityList entity_list;
 
 bool Client::Process() {
+	if (client_data_loaded && Connected() && !IsZoning() && !IsDead() && !IsHoveringForRespawn() &&
+		GildedCourt::Here(zone->GetZoneID(), zone->GetInstanceID(), zone->GetInstanceVersion()) &&
+		!GildedCourt::InGallery(GetX(), GetY(), GetZ())) {
+		const auto &p = GildedCourt::Inside;
+		GMMove(p.x, p.y, p.z, p.heading);
+		MovePC(p.area, p.instance, p.x, p.y, p.z, p.heading, 0, ZoneSolicited);
+	}
 	if (client_data_loaded) { ProcessFixedAADurations(); }
 	NightcapLoot::Pulse(this);
 	if (!m_multiclass_state_valid || !m_pet_armor_transfer_valid || !m_pet_state_valid) { OnDisconnect(true); return false; }

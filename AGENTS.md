@@ -107,9 +107,11 @@ All commands run from `akk-stack/`:
   Recovery and manual checks live in docs/economy/treasure-maps/release.md.
   For art changes review local EQ materials and inspect Lantern exports of
   the finished archive on actual tunnel surfaces. The owner approved the
-  revised graphics in d077b428f. Native acceptance, publication and placement
-  remain separate. See docs/economy/gilded-court/spacing.md for both studies
-  and the public EC dependency in AtTessa.
+  revised graphics in d077b428f and selected the Somnium treasury.
+  The offline candidate moves AtTessa and ten scripts to Somnium v71
+  instance 30708 per world. Pair both archives, versioned scripts, guarded
+  placement and each world's rebuilt zone. Public Somnium stays restricted.
+  See docs/economy/gilded-court/vault.md for release boundaries and native QA.
 
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across
