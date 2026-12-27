@@ -106,8 +106,10 @@ All commands run from `akk-stack/`:
   receipt history. Rebuild every zone library after Client layout changes.
   Recovery and manual checks live in docs/economy/treasure-maps/release.md.
   For art changes review local EQ materials and inspect Lantern exports of
-  the finished archive on actual tunnel surfaces. The textured Court is a
-  client candidate. See docs/economy/gilded-court/README.md.
+  the finished archive on actual tunnel surfaces. The owner approved the
+  revised graphics in d077b428f. Native acceptance, publication and placement
+  remain separate. See docs/economy/gilded-court/spacing.md for both studies
+  and the public EC dependency in AtTessa.
 
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across

@@ -1,9 +1,11 @@
-## December 26, 2026 - Gilded Court art candidate
+## December 26, 2026 - Gilded Court graphics approved for the layout study
 
 [Textured props and in-game checks](economy/gilded-court/README.md).
-The original palette was rejected in player review. The revised archive
-passed offline checks. Visual approval, signed publication and RoF2 checks
-are open. Keep both worlds and Tessa's sales unchanged.
+The owner approved the revised graphics in d077b428f. Signed publication and
+RoF2 checks remain open. The [spacing study](economy/gilded-court/spacing.md)
+compares wider tunnel positions with a chest leading to a separate Nexus
+Court. Neither layout has been selected or installed. Keep both worlds and
+Tessa's sales unchanged.
 
 ## December 26, 2026 - Single Class live on OVH for QA
 

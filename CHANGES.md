@@ -1,4 +1,10 @@
-## December 26, 2026 - Gilded Court art revision for review
+## December 26, 2026 - Gilded Court graphics and spacing
+
+The owner approved the textured props in d077b428f. The
+[layout study](docs/economy/gilded-court/spacing.md) compares a wider
+walk-up Court with an isolated Nexus hall reached through a tunnel chest.
+Both options give the nearest specialists at least 20 feet of separation.
+No layout decision or deployment. The live seller still requires public EC.
 
 The first release used a 16-color strip that made the chest panels,
 flags and gold read as solid blocks. The [revised Court](docs/economy/gilded-court/README.md)

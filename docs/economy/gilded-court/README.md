@@ -1,10 +1,12 @@
 # The Gilded Court
 
-**Revised art for review, December 26, 2026.** Game 2026122601 introduced
+**Revised graphics approved, December 26, 2026.** Game 2026122601 introduced
 the [live Court and treasure maps](../treasure-maps/release.md). Player
 feedback called out the flat, bright palette. This branch replaces the
-five decorative models and their UVs. Signed publication and native visual
-acceptance are open. The ten specialists, journal and locations stay as shipped.
+five decorative models and their UVs. The owner approved the revised graphics
+in d077b428f. Signed publication and native visual acceptance are open.
+The [spacing and chest route study](spacing.md) leaves the ten specialists,
+journal and live locations unchanged.
 
 ![Emerald standards and the woven runner approaching the compass seal](court.png)
 
