@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-12-26",
-  "reviewed_revision": "ec48a6fa6ac5761d45dac5728e712cefbea1e51a",
+  "reviewed_revision": "5d98baf50d6a18c0c4115d6bfd91a6845bb9800c",
   "source_paths": [
     "server-mods/",
     "eq-client-dll/",
@@ -142,7 +142,8 @@
     "Checked the regular release receipt and accompanying documentation at a4a44d1c7 against the separate guide review at 1527f1faa. No player behavior changed in those eleven files. The paired public desktop and game channels passed 156 HTTPS checks. Preserve the separate Velious guide scope on the next guide merge.",
     "Verified separate OVH captured data against regular expansion 2. Wiki reader d5e47d988 requires a matching Loot Finder snapshot and retains the full material, augment, armor, recipe, level and stale-capture checks through Velious. The deployed Loot Finder capture previously used the pre-optimization decoder at 8c6d6c3c3. Only the capture module from the existing 4e34a1900 source is needed to preserve the automated refresh under the same 1 GiB limit. The private test processed 15,360 public item records across 121 zones. Neither change alters static files, player credentials or game content.",
     "December 26. Main c0aeeddca and guide 58705e301 record the owner-approved activation, checks and recovery. Desktop 0.8.1, game 2026122602 and both worlds verified. Public 20261226-single-class-v2 retains the Gilded Court and dock crossings. All 967 files, home alias, search, AA deep links and 17 exclusions passed. Confirmed the regular-world catalog against the matching Loot Finder timestamp on HTTPS. Both readers and the 13 static outputs verified. No other player text, catalog policy, rewards, gameplay or timer changes in these operational records. Owner in-game acceptance and separate regular Velious article publication remain open.",
-    "December 26. Local candidate only. Reviewed changes from c0aeeddca through ec48a6fa6, including both Court art studies, both native builds, versioned quests, launcher pair, migration, paid map preservation and private rehearsal. The tunnel chest and Somnium gallery change directions on Home, Features, Tunnel, Commands, Changes and the dated log. Existing maps, prices, rewards and field claims carry over. The installed release still uses the original tunnel Court. Check both deployments and the NPC directory before publication."
+    "December 26. Local candidate only. Reviewed changes from c0aeeddca through ec48a6fa6, including both Court art studies, both native builds, versioned quests, launcher pair, migration, paid map preservation and private rehearsal. The tunnel chest and Somnium gallery change directions on Home, Features, Tunnel, Commands, Changes and the dated log. Existing maps, prices, rewards and field claims carry over. The installed release still uses the original tunnel Court. Check both deployments and the NPC directory before publication.",
+    "December 27. Owner authorized both OVH worlds. Reviewed the gallery date and game 2026122701 over 2026122602, the main pairing, and the public tunnel instructions. Retain the existing dynamic item and loot readers. No map price or reward changes."
   ],
-  "reviewed_wiki_revision": "68c5b59dec4a005955b13ab8812abc75adfaeac3"
+  "reviewed_wiki_revision": "3002ea7d172c2be22e94704fece21c3c82a2e309"
 }
