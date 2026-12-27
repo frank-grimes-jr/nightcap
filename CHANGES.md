@@ -1,3 +1,11 @@
+## December 26, 2026 - Gilded Court art revision for review
+
+The first release used a 16-color strip that made the chest panels,
+flags and gold read as solid blocks. The [revised Court](docs/economy/gilded-court/README.md)
+uses five existing EC wood and metal textures and six new mapped surfaces.
+Lantern verified all five models and the launcher now checks their new
+archive digest on this branch. No signed update, SQL or server change.
+
 ## December 26, 2026 - Single Class activation
 
 Desktop 0.8.1, proxy 0.14.8-dev and game 2026122602 passed the upgrade

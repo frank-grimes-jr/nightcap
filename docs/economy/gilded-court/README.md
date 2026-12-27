@@ -1,14 +1,46 @@
 # The Gilded Court
 
-**Live for owner QA on December 26.** Signed game 2026122601 and the
-paired server are active. Map sales are open. Connected gameplay and
-balance acceptance remain pending. See the [release and recovery record](../treasure-maps/release.md).
+**Revised art for review, December 26, 2026.** Game 2026122601 introduced
+the [live Court and treasure maps](../treasure-maps/release.md). Player
+feedback called out the flat, bright palette. This branch replaces the
+five decorative models and their UVs. Signed publication and native visual
+acceptance are open. The ten specialists, journal and locations stay as shipped.
 
-![Blender preview of the ten specialists and the treasure court](court.png)
+![Emerald standards and the woven runner approaching the compass seal](court.png)
 
-The preview uses the same prop triangles, colors and relative placements as
-the candidate. The people, stone surround, lights and metallic finish are
-illustrative. The original client uses a palette texture and zone lighting.
+Blender 5.2 rendered the actual Lantern 0.1.7 exports of the new archive and
+the EC tunnel. The cameras use fixed review lights. The scene omits NPCs
+and unrelated dynamic objects. Inspect the [sources, hashes and per-material
+triangle counts](../../../assets/gilded-court/materials.json).
+
+## Material choices
+
+EC already contains the wood and iron used on its furniture and fittings.
+The new material chains name five existing archive members. The chest and
+plinth use `post`, `bedwood` and `counterfrnt` for boards and inset panels.
+`burnmetal` and `nerbraz` supply the dark sockets, bases and vessels. These
+members have BMP filenames and DDS content. Lantern handles their orientation.
+The tunnel floor and walls still use `canwall1`.
+
+Freeport chest panels informed the narrow brass rims and wood grain.
+Its worn rugs informed the stepped motifs, flowering border and contrast
+of the red runner. Qeynos cloth proportions and Solusek's mottled gold
+informed the standards and bullion. Three original ImageGen paintings
+provided four square panels and two trim sheets. The Windows bitmap encoder
+converted those regions to six 512 × 512 indexed BMPs. The checked-in BMPs
+are the build inputs. All extracted EQ references stay local.
+
+* `ncgwing` spans the folded cloth. `ncgloom` repeats the central motif
+  three times, with a border at each end.
+* `ncgrose` follows concentric rings around the compass and raised stone.
+* `ncgtrim` supplies scrolls, studs, keyplates, emeralds and lion pulls.
+* `ncgmint` wraps the coin heaps and individual faces. `ncgcast` adds
+  milled edges, hallmarks and the shadow along each ingot.
+
+At heading zero, the first horizontal WLD coordinate runs north. Keep
+the runner along that axis. The seal sits 3.65 feet behind its pivot so
+its feet clear the trays. All 18 doors keep their IDs, coordinates, size
+and heading. No placement migration or server restart for this art change.
 
 ## Walkthrough
 
@@ -34,41 +66,66 @@ banking and tradeskills remain separate.
 Run from tools with Python 3.12, using -B. Run gilded_court.py to regenerate
 the ten ecommons Perl scripts. Run tests/test_gilded_court.py -v and
 python -B -m unittest discover -s tests -p test_classic_model_pfs.py -v.
-Blender 5.2 can regenerate court.png with -b --factory-startup -P render_gilded_court.py.
+Use the exported mesh and material paths below to reproduce the preview.
 
-* Five court tests and three PFS tests passed. Embedded Perl 5.24 mocked all
+* The original five court tests and three PFS tests passed. Embedded Perl 5.24 mocked all
   ten greetings, directory links and hand-in returns. Verify the actual zone API.
-* 6,225 terrain samples on the local ecommons.map and eight existing walker
+* 6,308 terrain samples on the local ecommons.map and eight existing walker
   routes passed. The October 13 scene supplies historical furniture and actor
   positions. Fresh geometry, line of sight and target occupancy remain open.
 * A disposable offline MariaDB 10.11 bootstrap used the captured EC table
   definitions. Install, reinstall after rollback, versioned door collision,
   replay, changed-name and saved-state rejection passed. Sample existing
   service and fire rows survived. No live preimages were used for installation.
-* gilded_archive.build takes bytes of the pinned ecommons_obj.s3d. It adds
-  five original actor definitions and a palette bitmap in memory. Existing
-  fragments, actor names and all unrelated archive entries are preserved.
-  The 8 KiB reader passed. The signed archive SHA-256 is
-  0d129a329ec6283e50b8080b7c6c7e8a8fb4a3d340fe28991b3f1e2a8ccc7c4a.
-  Test all 36,360 placed triangles in native RoF2 for alignment, palette,
-  collision, visibility, frame time, clickable props and nameplate occlusion.
+* The revised archive has 27,916 placed triangles, down from 36,360.
+  The new tests check per-face UVs, group counts, non-solid flags, actor
+  material chains, texture detail, the runner axis and tray clearance.
+  All seven Court and three PFS tests passed, including the 8 KiB reader.
+  The Go package, installer, manifest and preflight suites passed.
+
+To reproduce, run from tools with NIGHTCAP_TEST_ASSETS set to the original
+workspace. Set NIGHTCAP_GILDED_PREVIOUS to a private copy of the signed
+2026122601 object archive for the upgrade comparison. Both original
+inputs produced the same 3,256,993-byte file. In a separate study folder
+stage the generated object archive alongside copies of ecommons.s3d
+and the zone's EFF files. Run LanternExtractor 0.1.7 with format 0 on
+ecommons and ecommons_obj. Keep generated files out of both client trees.
+
+```text
+python -B tests/verify_gilded_lantern.py <study>/Exports/ecommons/Objects
+blender -b --factory-startup -P render_gilded_court.py -- <study>/Exports/ecommons <output> --width 1536 --views court approach crest coffer entry mint
+```
+
+The independent export check matched every face, position, UV and bitmap.
+Reopening the Blender study verified 18 placements and 13 linked images,
+including two terrain textures. Retain the local export beside the study.
 
 ## Package for QA
 
-December 26 promotion to main and production QA was authorized. Activation
-and gameplay acceptance remain separate. The isolated build excludes the
-unrelated AA Paths changes. Set NIGHTCAP_TEST_ASSETS to the original dev
-root if testing from a clean checkout. The Go packager requires the reviewed
-ecommons_obj.s3d and rejects a different digest before signing. The asset
-generator accepts the original archive or the identical reviewed result.
-Keep the generated archive private and outside Git.
+The new archive SHA-256 is
+`e8ad0c5270b6a03c07eaf9829899a01128141e3d3163dc9a6951706b6f21aa34`.
+The packager and builder pins must move together. The builder accepts
+only stock, the previous signed Court or this exact candidate. It verifies
+the recovered stock WLD before replacing the old palette. Keep the archive
+private. The previous release approval covers the original package only.
 
-Signed game 2026122601 adds ecommons_obj.s3d to the 151 retained files.
-Keep the [patch history](../../../eq-launcher/patch-notes.json) with the
-signed package. On any correction verify both current channels and use a
-higher release number. Check every asset against the active inventory.
+Before publishing, compare both current signed channels and preserve all
+later client work including Single Class. Assign a higher game release,
+append the correction at the top of the [patch history](../../../eq-launcher/patch-notes.json)
+and sign the complete retained inventory. Proposed fix text follows.
 
-## Release and recovery
+> The Gilded Court now has carved chests, woven griffin standards, stamped
+> gold bars and a compass seal in the East Commonlands tunnel.
+
+Fully exit EQ and use launcher Play. Approach from the east traders and
+walk the runner in both directions. Check the seal faces the entrance, cloth
+and keyholes are upright, coins sit on the ground and all 18 displays load
+without shimmer or missing textures. Check nameplates, interactions,
+frame time, Tessa's hail and both adjacent trader rows. Rezone and relog.
+Repeat on both worlds where the Court is present. Visual recovery needs a
+higher signed correction preserving the active client inventory.
+
+## Original server installation and recovery
 
 1. Verify current EC geometry, nearby actors, active paths, quests, door
    namespace, schema, backups and headroom on the intended target. Check
@@ -97,6 +154,11 @@ higher release number. Check every asset against the active inventory.
    bankers and existing trader interactions. No player QA recorded.
 
 ## Player documentation
+
+The verified guide source at 68c5b59de still gives the correct directions,
+emerald standards, prices, command names and restrictions. No feature,
+item, zone or gameplay guide change. At publication add a dated visual fix
+to Recent Changes. No wiki update has shipped for the proposed art.
 
 The [published guide](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
 covers directions, prices, commands and claims. Only Tessa sells a service.

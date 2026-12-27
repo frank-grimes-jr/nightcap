@@ -1,146 +1,153 @@
-"""Blender background preview. The NPC figures, lighting and cave are stand-ins."""
-import bpy
-import math
-import random
-import sys
+"""Render exported Lantern 0.1.7 meshes, materials and tile UVs, never substitute proxy props.
+
+blender -b --factory-startup -P render_gilded_court.py -- <Exports/ecommons> <output>
+Keep the local Lantern study directory beside the blend. Textures remain linked.
+"""
+import argparse
 from pathlib import Path
+import sys
+
+import bpy
 from mathutils import Vector
 
-sys.path.insert(0, str(Path(__file__).parent))
-from gilded_models import model, COLORS
-from gilded_court import DECOR, roster, CENTER, ROOT
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from gilded_court import CENTER, DECOR
 
+parser = argparse.ArgumentParser()
+parser.add_argument('export',type=Path)
+parser.add_argument('output',type=Path)
+parser.add_argument('--old',action='store_true',help='Compare the former palette at the intended presentation angle')
+parser.add_argument('--width',type=int,default=1440)
+parser.add_argument('--views',nargs='+',default=['court','approach','treasury','crest'])
+args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
+args.output.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 6
+scene.cycles.samples = 5
 scene.cycles.use_denoising = True
-scene.cycles.max_bounces = 3
-scene.render.resolution_x, scene.render.resolution_y = 1450, 870
+scene.cycles.max_bounces = 2
+scene.render.resolution_x = args.width
+scene.render.resolution_y = round(args.width*9/16)
 scene.render.resolution_percentage = 100
-scene.world = bpy.data.worlds.new('Cave fill')
-scene.world.color = (.16,.19,.24)
-scene.view_settings.view_transform = 'AgX'
-scene.view_settings.look = 'AgX - Medium High Contrast'
-rng = random.Random(14)
+scene.world = bpy.data.worlds.new('Tunnel')
+scene.world.color = (.08,.07,.055)
+scene.view_settings.view_transform = 'Khronos PBR Neutral'
+materials = {}
 
 
-def mat(hexcode, metal=0, glow=0):
-    m=bpy.data.materials.new(hexcode)
-    m.use_nodes=True
-    bs=m.node_tree.nodes.get('Principled BSDF')
-    color=tuple((k/255)**2.2 for k in bytes.fromhex(hexcode))+(1,)
-    bs.inputs['Base Color'].default_value=color
-    bs.inputs['Metallic'].default_value=metal
-    bs.inputs['Roughness'].default_value=.31 if metal else .64
-    bs.inputs['Emission Color'].default_value=color
-    bs.inputs['Emission Strength'].default_value=glow
+def material(path):
+    if path in materials:
+        return materials[path]
+    m = bpy.data.materials.new(path.stem)
+    m.use_nodes = True
+    tree = m.node_tree
+    bs = tree.nodes.get('Principled BSDF')
+    tex = tree.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(str(path))
+    tex.location = (-460,300)
+    tree.links.new(tex.outputs['Color'],bs.inputs['Base Color'])
+    # A small ambient component keeps shadowed surfaces legible. All
+    # material detail, including metal highlights, is in the game bitmap.
+    tree.links.new(tex.outputs['Color'],bs.inputs['Emission Color'])
+    bs.inputs['Emission Strength'].default_value = .105
+    bs.inputs['Roughness'].default_value = .93
+    bs.inputs['Specular IOR Level'].default_value = .035
+    materials[path] = m
     return m
 
 
-palette=[mat(c, .64 if 5<=i<=10 else .1, 1.15 if i==12 else .16 if 7<=i<=10 else 0)
-         for i,c in enumerate(COLORS)]
-stone=mat('51444a')
-nodes=stone.node_tree.nodes
-noise=nodes.new('ShaderNodeTexNoise')
-noise.inputs['Scale'].default_value=2
-noise.inputs['Detail'].default_value=5
-bump=nodes.new('ShaderNodeBump')
-bump.inputs['Strength'].default_value=.55
-bump.inputs['Distance'].default_value=.15
-links=stone.node_tree.links
-links.new(nodes.new('ShaderNodeTexCoord').outputs['Object'],noise.inputs['Vector'])
-links.new(noise.outputs['Fac'],bump.inputs['Height'])
-links.new(bump.outputs[0],nodes['Principled BSDF'].inputs['Normal'])
+def load_model(root, name, zone=False):
+    images = {}
+    for line in (root/'MaterialLists'/(name+'.txt')).read_text().splitlines():
+        if not line.startswith('#') and ':' in line:
+            slot, info, *_ = line.split(',')
+            images[int(slot)] = info.split(':')[1]
+    vertices, uvs, tris, ids = [],[],[],[]
+    for line in (root/'Meshes'/(name+'.txt')).read_text().splitlines():
+        code,*fields = line.split(',')
+        if code=='v':
+            north,height,west = map(float,fields)
+            if zone:
+                north -= CENTER[1]
+                west -= CENTER[0]
+            vertices.append((north,west,height) if args.old and not zone else (-west,north,height))
+        if code=='uv':
+            uvs.append(tuple(map(float,fields)))
+        if code=='i':
+            slot,a,b,c = map(int,fields)
+            if zone:
+                xyz = [vertices[k] for k in (a,b,c)]
+                if not any(abs(x)<610 and abs(y)<670 and -30<=z<=90 for x,y,z in xyz):
+                    continue
+                if slot not in images:
+                    continue
+            tris.append((c,b,a))
+            ids.append(slot)
+    assert len(vertices)==len(uvs)
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(vertices,[],tris)
+    palette = sorted(set(ids))
+    for slot in palette:
+        mesh.materials.append(material(root/'Textures'/(images[slot]+'.png')))
+    uv = mesh.uv_layers.new(name='Lantern UV')
+    for poly,slot in zip(mesh.polygons,ids):
+        poly.material_index = palette.index(slot)
+        for i in poly.loop_indices:
+            uv.data[i].uv = uvs[mesh.loops[i].vertex_index]
+    mesh.update()
+    print(name,len(tris),'triangles',*[images[s] for s in palette],flush=True)
+    return mesh
 
 
-def mesh(label, faces):
-    obj=bpy.data.meshes.new(label)
-    obj.from_pydata([v for c,t in faces for v in t],[],[(j,j+1,j+2) for j in range(0,3*len(faces),3)])
-    for m in palette:
-        obj.materials.append(m)
-    for f,(c,t) in zip(obj.polygons,faces):
-        f.material_index=c
-    obj.update()
-    return obj
-
-
-def lamp(x,y,z,power,color,size):
-    data=bpy.data.lights.new('Cavern light','POINT')
-    data.energy=power
-    data.color=color
-    data.shadow_soft_size=size
-    ob=bpy.data.objects.new('Cavern light',data)
-    scene.collection.objects.link(ob)
-    ob.location=(x,y,z)
-
-
-models={key:mesh(key,model(key)) for key in sorted(set(k for k,x,y in DECOR))}
-for key,x,y in DECOR:
-    ob=bpy.data.objects.new(key,models[key])
-    scene.collection.objects.link(ob)
-    ob.location=(x,y,0)
-    if key in ('NCGHOARD','NCGBARS'):
-        lamp(x,y+3,5,530,(1,.48,.105),1.4)
-    if key=='NCGFLAG':
-        lamp(x,y,14,930,(.1,.83,.75),1.4)
-lamp(0,-31,14,8000,(1,.62,.25),5)
-lamp(-17,-10,22,10500,(1,.73,.5),8)
-lamp(18,14,20,10500,(.58,.79,1),9)
-lamp(0,29,17,7500,(1,.63,.3),8)
-bpy.ops.mesh.primitive_plane_add(size=280)
-bpy.context.object.data.materials.append(stone)
-
-
-def sphere(loc,scale,m):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,location=loc)
-    ob=bpy.context.object
-    ob.scale=scale
-    ob.data.materials.append(m)
+def add(name,data,position,group=None):
+    ob = bpy.data.objects.new(name,data)
+    (group or scene.collection).objects.link(ob)
+    ob.location = position
     return ob
 
 
-for i in range(64):
-    for x,y in [(rng.uniform(-58,58),-56),(rng.choice([-51,51]),rng.uniform(-50,32))]:
-        s=rng.uniform(4,10)
-        ob=sphere((x,y,rng.uniform(2,21)),(s,s,1.9*s),stone)
-        ob.rotation_euler[2]=rng.random()*5
-for loc,scale in [((0,-69,20),(90,9,48)),((0,0,63),(130,130,12)),
-                  ((62,0,20),(10,100,44)),((-62,0,20),(10,100,44))]:
-    sphere(loc,scale,stone)
-skin=mat('be8262')
-for p in roster():
-    x,y=p['x']-CENTER[0],p['y']-CENTER[1]
-    h=p['size']/6
-    a=p['heading']*math.pi/256
-    fabric=mat(p['rgb'].hex(),.45 if p['texture']==3 else .05)
-    def at(dx,dy,z):
-        return (x+h*(dx*math.cos(a)+dy*math.sin(a)), y+h*(dy*math.cos(a)-dx*math.sin(a)),z*h)
-    def cone(r,b,z,d,m):
-        bpy.ops.mesh.primitive_cone_add(vertices=10,radius1=r*h,radius2=b*h,depth=h*d,location=at(0,0,z))
-        bpy.context.object.data.materials.append(m)
-    for s in (-1,1):
-        sphere(at(.36*s,0,1),(.31*h,.36*h,h),palette[11])
-        sphere(at(.9*s,0,3.6),(.26*h,.29*h,.85*h),fabric)
-        sphere(at(.85*s,0,4.26),(.45*h,.44*h,.37*h),palette[7])
-        sphere(at(.9*s,.1,2.86),(.22*h,.22*h,.32*h),palette[5])
-    cone(.94,.62,1.87,2.6,fabric)
-    cone(.68,.91,3.77,1.52,fabric)
-    cone(.72,.72,3.03,.24,palette[8])
-    cone(.96,.95,.63,.14,palette[7])
-    cone(.63,.48,4.65,.24,palette[7])
-    sphere(at(0,0,5.29),(.49*h,.48*h,.65*h),skin)
-    sphere(at(0,-.14,5.57),(.54*h,.51*h,.51*h),palette[15 if p['gender'] else 11])
-    cone(.54,.54,5.62,.13,palette[8])
-    for s in (-1,1):
-        sphere(at(.17*s,.43,5.33),(.055*h,.052*h,.052*h),palette[11])
+def lamp(name,loc,energy,color,radius):
+    light = bpy.data.lights.new(name,'POINT')
+    light.energy,light.color,light.shadow_soft_size = energy,color,radius
+    add(name,light,loc)
 
-out=ROOT/'docs/economy/gilded-court'
-out.mkdir(parents=True, exist_ok=True)
-bpy.ops.object.camera_add(location=(3,72,29))
-cam=bpy.context.object
-scene.camera=cam
-cam.rotation_euler=(Vector((0,-6,3))-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.lens=26
-scene.render.filepath=str(out/'court.png')
-bpy.ops.render.render(write_still=True)
+
+court = bpy.data.collections.new('Gilded Court')
+scene.collection.children.link(court)
+meshes = {}
+for key,x,y in DECOR:
+    if key not in meshes:
+        meshes[key] = load_model(args.export/'Objects',key.lower())
+    add(key,meshes[key],(-x,y,0),court)
+zone = args.export/'Zone'
+if args.old:
+    zone = args.export.parents[2]/'study/Exports/ecommons/Zone'
+add('East Commonlands',load_model(zone,'ecommons',True),(0,0,0))
+# Fixed review lights for the entire gallery, identical in the comparison.
+lamp('West',(-28,9,15),8300,(1,.8,.66),4)
+lamp('Crossing',(14,-8,20),13400,(.81,.86,1),6)
+lamp('Gallery',(-12,-26,19),10200,(1,.83,.69),5)
+lamp('Approach',(12,38,15),8400,(1,.91,.88),4)
+lamp('East',(38,14,19),8200,(.87,.90,1),7)
+lamp('Far passage',(-59,-31,14),7000,(1,.54,.25),8)
+views = {
+    'court': ((-3,67,11),(0,-14,4.5),28),
+    'approach': ((-3,35,5.7),(0,-9,5.1),24),
+    'treasury': ((23,18,6.4),(34,9.5,2.45),37),
+    'crest': ((8,-13,7),(0,-40,8.2),32),
+    'coffer': ((6,-6.5,6.55),(15,-17,2),41),
+    'entry': ((4,40,8.0),(17,21,7.1),26),
+    'mint': ((9,31,4.5),(15,22,1.75),37),
+}
+for name,(eye,target,lens) in views.items():
+    camera = add(name,bpy.data.cameras.new(name),eye)
+    camera.rotation_euler = (Vector(target)-camera.location).to_track_quat('-Z','Y').to_euler()
+    camera.data.lens = lens
+    if name == 'court':
+        scene.camera = camera
+bpy.ops.wm.save_as_mainfile(filepath=str(args.output/'Gilded Court.blend'),relative_remap=True)
+for name in args.views:
+    scene.camera = bpy.data.objects[name]
+    scene.render.filepath = str(args.output/(name+'.png'))
+    bpy.ops.render.render(write_still=True)

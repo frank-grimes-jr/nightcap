@@ -14,8 +14,10 @@ import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from gilded_court import ROOT,CENTER,DECOR,roster,quests
-from gilded_models import model
-from gilded_archive import NAMES,build,read_pfs
+from gilded_models import PAINTED, RESIDENT, model
+from gilded_archive import COURT, NAMES, WORLD, build, read_pfs, geometry, ordered
+from classic_model_archives import crypt
+from classic_model_materials import _Wld, validate_materials
 from test_classic_model_pfs import read_with_native_block_capacity
 from gilded_migration import SCOPES,generate,empty
 from tunnel_compact_layout import WALKERS
@@ -114,7 +116,7 @@ sys.exit(lib.RunPerl(4,args,(ct.c_char_p*1)(None)))
         triangles=list(map_faces())
         # Whole footprint, including banner tips, the rear bank and the aisle.
         for x in range(CENTER[0]-41,CENTER[0]+42):
-            for y in range(CENTER[1]-46,CENTER[1]+29):
+            for y in range(CENTER[1]-47,CENTER[1]+29):
                 levels=list(heights(triangles,x,y))
                 self.assertTrue(any(abs(z)<.02 for z in levels),(x,y,levels))
                 self.assertFalse(any(.02<z<21 for z in levels),(x,y,levels))
@@ -123,15 +125,93 @@ sys.exit(lib.RunPerl(4,args,(ct.c_char_p*1)(None)))
     def test_asset(self):
         archive=build(CLIENT.read_bytes())
         self.assertEqual(build(archive),archive)
+        previous=os.getenv('NIGHTCAP_GILDED_PREVIOUS')
+        if previous:
+            self.assertEqual(build(Path(previous).read_bytes()),archive)
         with self.assertRaises(ValueError):
             build(archive[:-1])
         self.assertEqual(read_with_native_block_capacity(archive),read_pfs(archive))
         with self.assertRaises(ValueError):
             build(b'wrong archive')
+        old,new=read_pfs(CLIENT.read_bytes()),read_pfs(archive)
+        self.assertEqual(new.keys()-old.keys(),{k+'.bmp' for k in PAINTED})
+        for key in old.keys()-{WORLD}:
+            self.assertEqual(old[key],new[key],key)
+        validate_materials(new[WORLD],['NCG'])
+        wld=_Wld(new[WORLD])
         for name in NAMES:
-            faces=model(name)
-            self.assertLess(len(faces)*3,32768)
-            self.assertTrue(all(0<=v[2]<=21 for c,tri in faces for v in tri))
+            index,=wld.by_name[name+'_MP']
+            actual=[]
+            for _,i in wld.references(index):
+                for kind in (0x30,5,4):
+                    self.assertEqual(wld.kind(i),kind)
+                    (_,i),=wld.references(i)
+                self.assertEqual(wld.kind(i),3)
+                member=crypt(wld.fragments[i-1][18:]).split(b'\0')[0].decode().lower()
+                self.assertIn(member,new)
+                actual.append(member)
+            self.assertEqual(actual,sorted({f.image+'.bmp' for f in model(name)}))
+
+    def test_painted_maps(self):
+        self.assertIn('"'+COURT+'"',(ROOT/'eq-launcher/cmd/nightcap-package/main.go').read_text())
+        for key in PAINTED:
+            buf=(ROOT/'assets/gilded-court'/(key+'.bmp')).read_bytes()
+            self.assertEqual(buf[:2],b'BM')
+            self.assertEqual(struct.unpack_from('<iiHHI',buf,18),(512,512,1,8,0))
+            pixels=buf[struct.unpack_from('<I',buf,10)[0]:]
+            self.assertEqual(len(pixels),512**2)
+            # Check detail in both dimensions. A strip can have 256
+            # colors yet leave every column perfectly flat.
+            rows=[pixels[i:i+512] for i in range(0,len(pixels),512)]
+            self.assertGreater(len(set(rows)),256,key)
+            self.assertGreater(len(set(zip(*rows))),256,key)
+            self.assertGreater(len(set(pixels)),64,key)
+
+    def test_mapped_geometry(self):
+        from itertools import groupby
+        seen=set()
+        meshes={}
+        for name in NAMES:
+            faces=ordered(name)
+            seen.update(f.image for f in faces)
+            self.assertTrue(all(0<=v[2]<=21 for f in faces for v in f.points))
+            raw=geometry(faces,1)
+            nv,uv,norm,colors,nf,_,ng,nvg,_,scale=struct.unpack_from('<10H',raw,72)
+            self.assertEqual((nv,uv,norm,colors,nf,scale),(3*len(faces),)*3+(0,len(faces),10))
+            self.assertLess(nv,32768)
+            meshes[name]=list(struct.iter_unpack('<3h',raw[92:92+6*nv]))
+            self.assertEqual(list(struct.iter_unpack('<hh',raw[92+6*nv:92+10*nv])),
+                             [pair for f in faces for pair in f.uv])
+            for f in faces:
+                (a,b),(c,d),(e,g)=f.uv
+                self.assertNotEqual((c-a)*(g-b),(e-a)*(d-b))
+            start=92+13*nv
+            for j in range(nf):
+                self.assertEqual(struct.unpack_from('<4H',raw,start+8*j),(16,3*j+2,3*j+1,3*j))
+            counts=[len(list(group)) for _,group in groupby(faces,key=lambda f:f.image)]
+            self.assertEqual((ng,nvg),(len(counts),)*2)
+            self.assertEqual(list(struct.iter_unpack('<HH',raw[start+8*nf:])),
+                             [(k*n,i) for k in (1,3) for i,n in enumerate(counts)])
+        self.assertEqual(seen,PAINTED|RESIDENT)
+        # Heading-zero actors in the EC WLD. Match the long axis of the
+        # aisle to north and keep the standards clear of the bullion stands.
+        north,west,_=zip(*meshes['NCGRUG'])
+        self.assertGreater(max(north)-min(north),54*1024)
+        self.assertEqual(max(west)-min(west),15*1024)
+        # At either side, the urns extend farther inward than the tray does.
+        def envelope(points,west_offset=0):
+            lo,hi={},{}
+            for j in range(0,len(points),3):
+                forward,side,_=zip(*points[j:j+3])
+                for column in range(min(side)//64+west_offset,max(side)//64+west_offset+1):
+                    lo[column]=min(lo.get(column,32768),min(forward))
+                    hi[column]=max(hi.get(column,-32768),max(forward))
+            return lo,hi
+        _,seal=envelope(meshes['NCGSEAL'])
+        for offset in (-11,11):
+            tray,_=envelope(meshes['NCGBARS'],16*offset)
+            for column in seal.keys() & tray.keys():
+                self.assertLess(seal[column],tray[column])
 
     @unittest.skipUnless(Path(DB).exists() and (SCENE/'production-scoped-before.json').exists(),'requires MariaDB and EC schema')
     def test_isolated_database(self):

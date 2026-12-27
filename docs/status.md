@@ -1,3 +1,10 @@
+## December 26, 2026 - Gilded Court art candidate
+
+[Textured props and in-game checks](economy/gilded-court/README.md).
+The original palette was rejected in player review. The revised archive
+passed offline checks. Visual approval, signed publication and RoF2 checks
+are open. Keep both worlds and Tessa's sales unchanged.
+
 ## December 26, 2026 - Single Class live on OVH for QA
 
 [Release and player route](ops/aa-paths/README.md). Restart the launcher

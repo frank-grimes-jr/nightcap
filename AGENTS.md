@@ -105,6 +105,9 @@ All commands run from `akk-stack/`:
   Pause new sales separately from claims. Preserve paid sites, wallet and
   receipt history. Rebuild every zone library after Client layout changes.
   Recovery and manual checks live in docs/economy/treasure-maps/release.md.
+  For art changes review local EQ materials and inspect Lantern exports of
+  the finished archive on actual tunnel surfaces. The textured Court is a
+  client candidate. See docs/economy/gilded-court/README.md.
 
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across

@@ -1,0 +1,216 @@
+{
+  "edition": "RoF2 development reference",
+  "extractor": "LanternExtractor 0.1.7, format 0",
+  "references": [
+    {
+      "archive": "ecommons.s3d",
+      "member": "canwall1.bmp",
+      "size": [
+        128,
+        128
+      ],
+      "format": "BMP",
+      "sha256": "e8df89289771b63d1f7558336709228ff76551da0ca65b6e0d4dae0c2deb5e23",
+      "role": "Tunnel preview, material 3"
+    },
+    {
+      "archive": "ecommons_obj.s3d",
+      "member": "burnmetal.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "8d39c0883b3abecd9b25c19a719e979a782b705aa49dcfdce8574027bf55fcc3",
+      "role": "Coffer and pedestal structure"
+    },
+    {
+      "archive": "ecommons_obj.s3d",
+      "member": "counterfrnt.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "d3ca5a9ad39f2e83f374392389879fa57ca965aa728c34aec286203ab1b3a22d",
+      "role": "Inset lid and wood panels"
+    },
+    {
+      "archive": "ecommons_obj.s3d",
+      "member": "nerbraz.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "29ae0657deabfbdd5fcb2a967e78f48022c61801ca02d48ff5436ae0bd362e3e",
+      "role": "Blue steel urns and flag sockets"
+    },
+    {
+      "archive": "ecommons_obj.s3d",
+      "member": "bedwood.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "9ecadce4328f141d6b8365f56c0b9ab1bf8980917913162ae53dcb478f54fa06",
+      "role": "Curved lid back and bullion tray"
+    },
+    {
+      "archive": "ecommons_obj.s3d",
+      "member": "post.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "b2ce37ed14a9f6f3f46ffc6a50dff5f0665efea69b98309258dc05a2e722e3e3",
+      "role": "Reddish side panels and staves"
+    },
+    {
+      "archive": "freportw_obj.s3d",
+      "member": "chestfrnt.bmp",
+      "size": [
+        256,
+        128
+      ],
+      "format": "DDS",
+      "sha256": "30fbc8531b82ee277be43619f791ddc0305920092122f271b6518de698fbe99c",
+      "role": "Lock and narrow brass surround"
+    },
+    {
+      "archive": "freportw_obj.s3d",
+      "member": "chesttop.bmp",
+      "size": [
+        256,
+        128
+      ],
+      "format": "DDS",
+      "sha256": "3ade2e27695cb6fd3e0fdbff9c8e34593d684d4aa9410ec25e59c15dbd96a0f0",
+      "role": "Transverse bands"
+    },
+    {
+      "archive": "freportw_obj.s3d",
+      "member": "rug1.bmp",
+      "size": [
+        512,
+        512
+      ],
+      "format": "DDS",
+      "sha256": "832c9e4d7787868dcc2a0d2d5ff2ea73b6d2ca5255dae28e447d9f305bc376ed",
+      "role": "Stepped floral field and contrast bands"
+    },
+    {
+      "archive": "freportn_obj.s3d",
+      "member": "rug2.bmp",
+      "size": [
+        512,
+        512
+      ],
+      "format": "DDS",
+      "sha256": "03f7325abc5fd1923a57d708b46233429f25b1809c2179bfe37a8787f7b4c92c",
+      "role": "Woven repeat spacing"
+    },
+    {
+      "archive": "soldungb_obj.s3d",
+      "member": "gold.bmp",
+      "size": [
+        256,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "f59179dbd591cf8845cc890940023edc4a6f4509c4799a0cd50bfda0399eb590",
+      "role": "Mixed bullion tones"
+    },
+    {
+      "archive": "qeynos_obj.s3d",
+      "member": "steelbann.bmp",
+      "size": [
+        128,
+        256
+      ],
+      "format": "DDS",
+      "sha256": "facf153e3a19753d0aab4bac991d25bf14efe3ea5dbd970b8b0f0c09fa1438dd",
+      "role": "Tall cloth proportions"
+    }
+  ],
+  "original_paintings": [
+    {
+      "sha256": "defa36ea0b6e107d257c3028a590ebb34f99d67a8ef64ff0311e0fdb98efb41c",
+      "tiles": [
+        "ncgloom",
+        "ncgrose",
+        "ncgwing",
+        "ncgmint"
+      ]
+    },
+    {
+      "sha256": "415311f4be9f1855543bef44d35489f1fac7a80abef5d174d48a553b1799f0de",
+      "tiles": [
+        "ncgtrim"
+      ]
+    },
+    {
+      "sha256": "493745db48c7d35955e9a1a38f318e3558c800880596215f0709bc6e6c9cb6ab",
+      "tiles": [
+        "ncgcast"
+      ]
+    }
+  ],
+  "output": {
+    "ncgcast.bmp": "234f001efe8f709610e380c5bc2b0e11271a6d9d90c5ace0c2e4f54c734c8889",
+    "ncgloom.bmp": "5b5ad65c2cb8111b5328718e25b0d4a4587c138dc3bc5dd3c073f0ed77977ad6",
+    "ncgmint.bmp": "476fc3d1ee58818a1d613b5659c538b53ca2a5c568735b573b2933f2bb33c554",
+    "ncgrose.bmp": "17a507da93fd8fe1c12cdc869157bb6ea7600c6a07208447658073d31e928f47",
+    "ncgtrim.bmp": "99bfda6edbbf6a757b9898577d7fb2c26588b816cf155dd68e10b5f67d53c059",
+    "ncgwing.bmp": "960ef125482f1002e6b3bb893d35431a85c02f07e261f6e588cf973bc3cc4e48"
+  },
+  "zone_sha256": "7239ac9d1fac7074dacda00b4673c0cd1b791d87b568224610f0820df613019a",
+  "candidate_sha256": "e8ad0c5270b6a03c07eaf9829899a01128141e3d3163dc9a6951706b6f21aa34",
+  "previous_sha256": "0d129a329ec6283e50b8080b7c6c7e8a8fb4a3d340fe28991b3f1e2a8ccc7c4a",
+  "verified": {
+    "triangles_per_material": {
+      "NCGBARS": {
+        "bedwood": 2,
+        "counterfrnt": 10,
+        "ncgcast": 960,
+        "ncgmint": 510,
+        "ncgtrim": 298,
+        "nerbraz": 128
+      },
+      "NCGFLAG": {
+        "burnmetal": 24,
+        "ncgcast": 194,
+        "ncgtrim": 334,
+        "ncgwing": 320,
+        "nerbraz": 24,
+        "post": 36
+      },
+      "NCGHOARD": {
+        "bedwood": 48,
+        "burnmetal": 2,
+        "counterfrnt": 48,
+        "ncgcast": 550,
+        "ncgmint": 462,
+        "ncgtrim": 288,
+        "post": 10
+      },
+      "NCGRUG": {
+        "ncgcast": 184,
+        "ncgloom": 10
+      },
+      "NCGSEAL": {
+        "burnmetal": 228,
+        "counterfrnt": 12,
+        "ncgcast": 590,
+        "ncgrose": 624,
+        "ncgtrim": 922,
+        "ncgwing": 640,
+        "nerbraz": 58,
+        "post": 72
+      }
+    },
+    "placed_triangles": 27916
+  }
+}
