@@ -1,3 +1,10 @@
+## December 27, 2026 - Court gallery release pairing
+
+The owner authorized main and both OVH worlds for live QA. Reserve game
+2026122701 over 2026122602 after confirming the live channels. Preserve the
+desktop 0.8.1 floor and previous patch notes. See the
+[gallery runbook](docs/economy/gilded-court/vault.md).
+
 ## December 26, 2026 - Gilded Court gallery candidate
 
 Move all ten specialists into the [Sanctum Somnium treasury](docs/economy/gilded-court/vault.md)

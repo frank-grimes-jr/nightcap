@@ -36,7 +36,7 @@ The packager pins both outputs. Keep all 497 original Somnium members, including
 - `ecommons_obj.s3d` — `e8ad0c5270b6a03c07eaf9829899a01128141e3d3163dc9a6951706b6f21aa34`
 - `somnium.eqg` — `7083f3706791781e0e6e1a999e25587c1f13463e140e69b652bf8ccd61f6da94`
 
-Check the current channel before assigning a final counter. 2026122603 in patch notes is provisional against observed game 2026122602 and desktop 0.8.1. Preserve the existing managed files, verify the replacement and the new file, and recheck the launcher upgrade from the previous manifest. Fully exit EQ before launcher Play.
+The December 27 release uses game 2026122701 against observed game 2026122602 and desktop 0.8.1. Preserve the existing managed files, verify the replacement and the new file, and recheck the launcher upgrade from the previous manifest. Fully exit EQ before launcher Play.
 
 ## Activation and recovery
 

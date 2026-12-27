@@ -539,6 +539,12 @@ claims about live state).
 
 ### Branch flow
 
+**December 27 Somnium gallery exception.** The owner approved the gallery
+and requested main, both OVH worlds, the launcher and wiki for live QA.
+Pair the two world-specific binaries with game 2026122701, v71 placement
+and quests. Native in-game checks remain open. This authority is specific
+to the Court migration. See docs/economy/gilded-court/vault.md.
+
 **December 26 Gilded Court exception.** The owner requested main and
 production for QA of the Court and Tessa's treasure maps. Scope covers
 the paired zone, scripts, content, signed game and guide. The Single Class
