@@ -100,18 +100,13 @@ All commands run from `akk-stack/`:
   completion is required. Never use the old five-activity draft for 9841.
   See the [verified regular deployment](docs/velious/release.md). Player QA remains open.
 
-- **Gilded Court and Tessa Farcoin, December 26.** Signed game 2026122601,
-  zone, ten EC scripts, placement and the map journal are paired for OVH QA.
-  Pause new sales separately from claims. Preserve paid sites, wallet and
-  receipt history. Rebuild every zone library after Client layout changes.
-  Recovery and manual checks live in docs/economy/treasure-maps/release.md.
-  For art changes review local EQ materials and inspect Lantern exports of
-  the finished archive on actual tunnel surfaces. The owner approved the
-  revised graphics in d077b428f and selected the Somnium treasury.
-  The offline candidate moves AtTessa and ten scripts to Somnium v71
-  instance 30708 per world. Pair both archives, versioned scripts, guarded
-  placement and each world's rebuilt zone. Public Somnium stays restricted.
-  See docs/economy/gilded-court/vault.md for release boundaries and native QA.
+- **Gilded Court live for QA on both worlds, December 27.** Main 5d98baf50,
+  game 2026122701, both archives, ten numeric somnium/v71 quests and each
+  world's own zone build are paired. Preserve private room 30708, public
+  expansion restrictions, current characters, map payments and receipts.
+  Never install the integrated checkout build over the distinct live binaries.
+  Keep the approved EQ textures. Use docs/economy/gilded-court/vault.md
+  for current admission, post-visit recovery and pending native checks.
 
 - **Keyless doors deployed October29; gameplay QA open:** main PR370 and operator
   follow-ups371/372 clear all194 existing door key/lock-picking requirements across

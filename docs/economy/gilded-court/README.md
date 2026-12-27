@@ -1,14 +1,16 @@
 # The Gilded Court
 
-**Somnium gallery selected, December 26, 2026.** The [local candidate](vault.md)
-moves the specialists to the treasury and keeps a chest between two
+**Somnium gallery live for owner QA on both worlds, December 27, 2026.**
+The [paired release](vault.md) keeps an emerald chest between two
 standards in the tunnel. The image below shows the earlier tunnel art study.
 
 Game 2026122601 introduced
 the [live Court and treasure maps](../treasure-maps/release.md). Player
 feedback called out the flat, bright palette. This branch replaces the
 five decorative models and their UVs. The owner approved the revised graphics
-in d077b428f. Signed publication and native visual acceptance are open.
+in d077b428f. Game 2026122701 includes the approved artwork. Native
+visual acceptance remains open.
+
 The [spacing and chest route study](spacing.md) records the earlier options.
 
 ![Emerald standards and the woven runner approaching the compass seal](court.png)
@@ -44,15 +46,14 @@ are the build inputs. All extracted EQ references stay local.
 
 At heading zero, the first horizontal WLD coordinate runs north. Keep
 the runner along that axis. The seal sits 3.65 feet behind its pivot so
-its feet clear the trays. All 18 doors keep their IDs, coordinates, size
-and heading. No placement migration or server restart for this art change.
+its feet clear the trays. The earlier tunnel study kept 18 doors. The
+December 27 release uses four in EC and five in the gallery.
 
 ## Walkthrough
 
-Continue south from the east traders in East Commonlands, version 0. Two
-emerald standards mark the approach. Follow the carpet to /loc -1798, -53,
-3.75 (Y, X, Z). The central path stays open. Eight open chests, six bullion
-displays, two standards, a runner and the gold seal use 18 static door records.
+Continue south from the east traders in East Commonlands. Click the
+emerald chest between the standards at `/loc -1780, -53`. Tessa is first
+on the left in the gallery. The matching chest behind you leads back to EC.
 
 | NPCs | Roles in order |
 |---|---|
@@ -149,9 +150,8 @@ describes the original tunnel release only.
 
 ## Player documentation
 
-The verified guide source at 68c5b59de describes the existing tunnel Court.
-The local gallery guide changes the route to Tessa and adds a return chest.
-Publish it only with the matching gameplay and client release.
+Guide 20261227-court-gallery-v1 describes the route through the emerald
+chest on both worlds. Prices, map tiers and field claims are unchanged.
 
 The [published guide](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
 covers directions, prices, commands and claims. Only Tessa sells a service.

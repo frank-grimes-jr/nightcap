@@ -1,6 +1,41 @@
 # The Gilded Court in Sanctum Somnium
 
-Local candidate for both Nightcap worlds, December 26, 2026. The owner selected the treasury gallery after the [spacing study](spacing.md) and approved the revised art. The original [tunnel release](../treasure-maps/release.md) remains the live reference. No live migration, release signature or player acceptance is recorded here.
+**Live for owner QA on both OVH worlds, December 27, 2026.** The owner
+approved the treasury and requested main, both deployments, the launcher
+and wiki. [Release receipt](gallery-release.json). The earlier
+[spacing study](spacing.md) and [tunnel release](../treasure-maps/release.md)
+remain historical.
+
+## Live pairing and recovery
+
+Main 5d98baf50 shipped on both worlds. Stop and backup procedures ran
+only after both world RPCs reported zero players and the gateway had zero
+sessions. Both stopped database dumps passed compression checks. Each
+guarded placement applied once from its own stopped capture. The exact
+afterimages matched, including public Somnium. Ten old EC checkpoints
+were invalidated on regular and none on Single Class. All 9,312 unrelated
+regular checkpoints and 114 protected tables per world matched across
+the restart. Regular advanced from market epoch 254 to 255 and Single
+Class from 5 to 6. Both had 42 offers. Runtime hashes, unchanged item
+and spell caches, registration, 12 plus four zone workers and both sales
+gates passed before admission resumed.
+
+Fully exit EQ and use launcher Play. Game 2026122701 over 2026122602
+retains 151 assets, replaces the EC archive and adds Somnium. The prior
+client upgraded in isolation, preserving the executable and settings.
+The unchanged 0.8.1 desktop, installer, signed channels and 153 managed
+files passed HTTPS checks. The [wiki](https://wiki.nightcapgame.org/tunnel.html#gilded-court)
+was updated after activation. These checks leave the native QA below open.
+
+The OVH release directory is /mnt/archive/court-gallery-20261227-v1.
+Keep its private stopped captures, per-world backups, manifests and
+receipts. The regular image extends the retained Velious image. Single
+Class uses the existing bind at /mnt/archive/nightcap-single/zone with
+the rebuilt Kunark executable. Preserve both distinct pairings. Check
+disk headroom before any staging. The gateway has reopened. Treat the
+pre-admission inverse below as expired. Pause sales separately from
+claims and use fresh preimages for forward repair. Never replay the
+migration, roll back a player database or downgrade a signed channel.
 
 ## Route and layout
 
@@ -82,7 +117,8 @@ build was exploratory. No test boot with player data was performed.
 | Regular | `30e82901c2191edbeac966f45d7b6522b7dea37e77f103373eeb60e9219bccb0` |
 | Single Class | `c945b8bb667448ada55c6282603eb5f7e65134556fcd71087ce9ea0f757fc9fd` |
 
-The separate local guide branch `feature/court-vault-wiki-1226` owns the
-route, commands, Features, Changes and dated log. Check the Home link,
-refresh the NPC directory from installed data and verify the final source
-ledger before publication. No item, price, drop or reward projection changes.
+Guide 20261227-court-gallery-v1 shipped from c1c850771 on the dedicated
+wiki branch. All 967 files, home alias, search and 17 private exclusions
+passed. Refresh any future NPC directory projection from installed data.
+
+No item, price, drop or reward projection changes.

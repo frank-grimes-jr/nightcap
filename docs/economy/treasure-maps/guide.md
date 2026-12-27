@@ -1,6 +1,6 @@
 # Tessa Farcoin’s treasure maps
 
-Look for the emerald standards just south of the east traders in the East Commonlands tunnel. Tessa stands by the gold at `/loc -1788, -82, 3.75`. Hail her and choose a map to see your quote.
+Walk south from the eastern tunnel traders to `/loc -1780, -53` in East Commonlands. Click the emerald chest between the two banners. Hail Tessa Farcoin, the first specialist on the left, and choose a map to see your quote. Click the matching chest by the entrance to return.
 
 | Map | Required access | Carried platinum | Chance of one bonus Essence of Ascension |
 |---|---|---:|---:|

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-27",
+  "source": "5d98baf50d6a18c0c4115d6bfd91a6845bb9800c",
+  "admission": "open",
+  "owner_gameplay": "pending",
+  "game": 2026122701,
+  "channel_sha256": "e6ea56cad1f2ecb6388e7553d59593b8c4d824aa9d852b678f15e683e2eb34a4",
+  "desktop": {
+    "release": 2026122601,
+    "channel": "70d686f0bf69ded56e01aefb7512dc52551a40eb22be16ffc26228c5dc68b960",
+    "verified": true
+  },
+  "hosted_managed_files": 153,
+  "retained": 151,
+  "isolated_upgrade": true,
+  "assets": {
+    "ecommons_obj.s3d": "e8ad0c5270b6a03c07eaf9829899a01128141e3d3163dc9a6951706b6f21aa34",
+    "somnium.eqg": "7083f3706791781e0e6e1a999e25587c1f13463e140e69b652bf8ccd61f6da94"
+  },
+  "wiki": "20261227-court-gallery-v1",
+  "wiki_https": 967,
+  "regular_image": "sha256:a83ed5cc2e7644b1609fb8b6fa998a579382ec3fe60ba1357bd029aa31669ba7",
+  "worlds": {
+    "regular": {
+      "zone_sha256": "30e82901c2191edbeac966f45d7b6522b7dea37e77f103373eeb60e9219bccb0",
+      "workers": 12,
+      "stopped_backup_verified": true,
+      "matched_checkpoints_removed": 10,
+      "other_checkpoints_preserved": 9312,
+      "protected_tables": 114,
+      "market_epoch": [
+        254,
+        255
+      ],
+      "sales_open": true
+    },
+    "single": {
+      "zone_sha256": "c945b8bb667448ada55c6282603eb5f7e65134556fcd71087ce9ea0f757fc9fd",
+      "workers": 4,
+      "stopped_backup_verified": true,
+      "matched_checkpoints_removed": 0,
+      "other_checkpoints_preserved": 0,
+      "protected_tables": 114,
+      "market_epoch": [
+        5,
+        6
+      ],
+      "sales_open": true
+    }
+  }
+}

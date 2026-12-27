@@ -1,10 +1,11 @@
-## December 26, 2026 - Gilded Court gallery candidate
+## December 27, 2026 - Gilded Court gallery live on both worlds
 
-The selected [Somnium gallery](economy/gilded-court/vault.md) moves ten
-specialists into a shared versioned room per world, reached through a
-chest in East Commonlands. The approved art, paired archives, guarded
-placement, scripts and zone changes are local. Both live worlds keep
-the existing tunnel Court. Publication, activation and native QA are open.
+[Release and QA](economy/gilded-court/vault.md). Fully exit EQ and use Play
+for game 2026122701. Click the chest at /loc -1780, -53 in East Commonlands.
+Tessa is first on the left. Regular has 12 zone workers and Single Class
+has four. Registration, admission, map sales, signed files and wiki verified.
+Owner gameplay acceptance is open. Review system disk space before staging
+another release. Post-activation free space was about 1.1 GiB on root.
 
 ## December 26, 2026 - Single Class live on OVH for QA
 

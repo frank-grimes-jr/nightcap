@@ -1,9 +1,11 @@
-## December 27, 2026 - Court gallery release pairing
+## December 27, 2026 - Gilded Court live on both OVH worlds
 
-The owner authorized main and both OVH worlds for live QA. Reserve game
-2026122701 over 2026122602 after confirming the live channels. Preserve the
-desktop 0.8.1 floor and previous patch notes. See the
-[gallery runbook](docs/economy/gilded-court/vault.md).
+Main 5d98baf50 and signed game 2026122701 move all ten specialists behind
+the emerald chest in the East Commonlands tunnel. The two world-specific
+zone builds, placements and scripts are active. Both markets rotated once.
+Sales and admission are open. All 153 managed downloads and the updated
+wiki were verified. Native clicks, character positioning, claims and balance
+remain owner QA. See [checks and recovery](docs/economy/gilded-court/vault.md).
 
 ## December 26, 2026 - Gilded Court gallery candidate
 

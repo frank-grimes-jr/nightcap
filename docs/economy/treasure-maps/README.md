@@ -1,13 +1,10 @@
 # Tessa Farcoin • treasure maps
 
-The [Somnium gallery candidate](../gilded-court/vault.md) changes the
-visit to Tessa on both worlds. Sales and claims beside Tessa require the
-new room in that build. The journal, prices and field claims stay intact.
-Live locations below describe the earlier deployment.
-
-**Live for owner QA on December 26.** Signed game 2026122601 and the
-paired server are active. Map sales are open. Connected gameplay and
-balance acceptance remain pending. See the [release and recovery record](release.md).
+**Live for owner QA on both worlds, December 27.** The
+[Somnium gallery](../gilded-court/vault.md) is reached through the
+emerald chest in East Commonlands. Tessa handles sales and nearby claims
+in the gallery. Journal, prices and field claims are unchanged. The
+[original release](release.md) records the earlier tunnel installation.
 
 [Player walkthrough](guide.md) · [Gilded Court placement and client prerequisites](../gilded-court/README.md)
 
